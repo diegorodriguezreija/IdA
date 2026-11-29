@@ -2,14 +2,14 @@
 // - Totales en el tiempo (demostradas, hipótesis, refutadas, heredadas) y las cifras del resumen del saber (T4b).
 // - La expectativa: aciertos y sorpresas acumulados y el error de predicción (rpe) de cada sorpresa.
 // - Un carril por proposición o requisito: su estado en cada tramo (color), su confianza (línea) y sus hechos
-//   (● aprende, ◆ duda, ✕ refuta). Filtros por clase, fuente, estado y tipo. Al pulsar, su historia completa.
+//   (● aprende, ◆ duda, ✕ refuta, ○ olvida). Filtros por clase, fuente, estado y tipo. Al pulsar, su historia completa.
 // Datos: las series de la fuente (ida/telemetria/analisis.py o lab/series.js): columnas «saber.*», «rpe», y «saber»,
 // la historia de cada saber sacada del campo «saber» (20 de más confianza en cognitivo; entero en completo), de
-// «requisitos» y de los hechos «aprende», «duda» y «refuta».
+// «requisitos» y de los hechos «aprende», «duda», «refuta» y «olvida» (C10).
 
 import { t } from '../i18n.js';
 import { esc } from '../componentes/util.js';
-import { clase as claseFrase, hechoFraseConCierre, requisitoFrase, saberFrase } from '../frases.js';
+import { clase as claseFrase, fuentesNombre, hechoFraseConCierre, requisitoFrase, saberFrase } from '../frases.js';
 import { ANCHO, leyenda, rangoDe, svgGrafica } from './graficas.js';
 
 export const FUENTES = ['manual', 'experiencia', 'herencia', 'biblioteca'];
@@ -72,6 +72,7 @@ function svgCarril(p, xDeN, fin, cursor) {
   for (const e of p.eventos) {
     const x = px(xDeN(e.n)).toFixed(1);
     const forma = e.tipo === 'aprende' ? `<circle cx="${x}" cy="${ALTO_CARRIL / 2}" r="4.2"/>`
+      : e.tipo === 'olvida' ? `<circle class="hueco" cx="${x}" cy="${ALTO_CARRIL / 2}" r="4.2"/>`
       : e.tipo === 'duda' ? `<polygon points="${x},${ALTO_CARRIL / 2 - 5} ${Number(x) + 4.5},${ALTO_CARRIL / 2} ${x},${ALTO_CARRIL / 2 + 5} ${Number(x) - 4.5},${ALTO_CARRIL / 2}"/>`
         : `<path d="M${Number(x) - 4},${ALTO_CARRIL / 2 - 4}L${Number(x) + 4},${ALTO_CARRIL / 2 + 4}M${Number(x) + 4},${ALTO_CARRIL / 2 - 4}L${Number(x) - 4},${ALTO_CARRIL / 2 + 4}"/>`;
     partes.push(`<g class="evento ${e.tipo} ${esc(e.estado || '')}"><title>${esc(`${t('lab.latido')} ${e.latido}: ${t(`epi.evento.${e.tipo}`)} (${t(`epi.estado.${e.estado}`)})`)}</title>${forma}</g>`);
@@ -101,7 +102,7 @@ export function htmlEpistemologia(ctx) {
     { clave: 'saber/refutadas', clase: 's-arcilla', etiqueta: t('epi.cifra.refutadas') },
     { clave: 'saber/heredadas', clase: 's-foco', etiqueta: t('epi.cifra.heredadas'), discontinua: true },
   ].filter((l) => col[l.clave]);
-  const marcasSaber = ctx.marcasDe(['aprende', 'duda', 'refuta']);
+  const marcasSaber = ctx.marcasDe(['aprende', 'duda', 'refuta', 'olvida']);
   const gTotales = svgGrafica({
     alto: 170, dominio, rango: rangoDe(totales.map((l) => col[l.clave]), { min: 0 }), cortes, cursor: iCursor, ejeX: ctx.ejeX,
     lineas: totales.map((l) => ({ xs, ys: col[l.clave], clase: l.clase, etiqueta: l.etiqueta, escalones: true, discontinua: l.discontinua })),
@@ -163,7 +164,7 @@ export function htmlEpistemologia(ctx) {
         <label class="mini">${esc(t('epi.filtro.estado'))}<select class="entrada" data-filtro="estado">${opciones(estados, filtros.estado, (e) => t(`epi.estado.${e}`))}</select></label>
       </div>
       <div class="leyenda-carril mini suave">${['hipotesis', 'demostrada', 'refutada', 'fuera'].map((e) => `<span><i class="tramo-muestra ${e}"></i>${esc(t(`epi.estado.${e}`))}</span>`).join('')}
-        <span>● ${esc(t('epi.evento.aprende'))}</span><span>◆ ${esc(t('epi.evento.duda'))}</span><span>✕ ${esc(t('epi.evento.refuta'))}</span><span>— ${esc(t('epi.linea_confianza'))}</span></div>
+        <span>● ${esc(t('epi.evento.aprende'))}</span><span>◆ ${esc(t('epi.evento.duda'))}</span><span>✕ ${esc(t('epi.evento.refuta'))}</span><span>○ ${esc(t('epi.evento.olvida'))}</span><span>— ${esc(t('epi.linea_confianza'))}</span></div>
       ${lista.length ? `<ul class="saberes">${filas}</ul>` : `<p class="suave">${esc(t('epi.nada_con_filtros'))}</p>`}
     </section></div>`;
 }
@@ -175,10 +176,12 @@ export function detalleSaber(series, clave, mundo, iDeN) {
   const nace = p.historia[0] || null;
   const primeraDemostrada = p.historia.find((h) => h[2] === 'demostrada' || h[2] === 'confirmado');
   const refutada = p.historia.find((h) => h[2] === 'refutada');
+  const olvido = p.eventos.find((e) => e.tipo === 'olvida');
   const resumen = [];
   if (nace) resumen.push(t('epi.resumen_nace', { latido: nace[1], estado: t(`epi.estado.${nace[2]}`) }));
   if (primeraDemostrada && primeraDemostrada !== nace) resumen.push(t('epi.resumen_demuestra', { latido: primeraDemostrada[1] }));
   if (refutada) resumen.push(t('epi.resumen_refuta', { latido: refutada[1] }));
+  if (olvido) resumen.push(t('epi.resumen_olvida', { latido: olvido.latido }));
   const eventos = new Map(p.eventos.map((e) => [e.n, e]));
   const filas = p.historia.map((h) => {
     const e = eventos.get(h[0]);
@@ -193,7 +196,7 @@ export function detalleSaber(series, clave, mundo, iDeN) {
       <td>${f.evento ? esc(hechoFraseConCierre(mundo, eventoComoHecho(p, f.evento)) || t(`epi.evento.${f.evento.tipo}`)) : ''}</td></tr>`).join('');
   const extra = p.tipo === 'requisito' && (p.requiere || p.efecto)
     ? `<p class="mini suave">${esc(t('epi.requisito_detalle', { requiere: Object.entries(p.requiere || {}).map(([c, n]) => `${n} ${claseFrase(mundo, c, 'nombre')}`).join(', ') || '–', efecto: Object.entries(p.efecto || {}).map(([c, n]) => `${n > 0 ? '+' : ''}${n} ${claseFrase(mundo, c, 'nombre')}`).join(', ') || '–' }))}</p>` : '';
-  return `<p class="mini suave">${esc(t(`epi.tipo.${p.tipo}`))}${p.fuente ? ` · ${esc(t(`epi.fuente.${p.fuente}`))}` : ''}</p>
+  return `<p class="mini suave">${esc(t(`epi.tipo.${p.tipo}`))}${p.fuente ? ` · ${esc(fuentesNombre(p, (f) => t(`epi.fuente.${f}`)))}` : ''}</p>
     <h3>${esc(fraseSaber(mundo, p))}</h3>
     ${resumen.length ? `<p>${esc(resumen.join(' '))}</p>` : ''}${extra}
     <h4>${esc(t('epi.historia', { n: filas.length }))}</h4>
@@ -203,6 +206,11 @@ export function detalleSaber(series, clave, mundo, iDeN) {
 }
 
 function eventoComoHecho(p, e) {
+  if (e.tipo === 'olvida') {
+    const s = p.tipo === 'requisito' ? { saber: 'requisito', verbo: p.verbo, clase: p.clase }
+      : { saber: 'proposicion', clase: p.sujeto, relacion: p.relacion };
+    return { tipo: 'olvida', saberes: [s], aristas: 0, cierre: e.cierre };
+  }
   if (p.tipo === 'requisito') {
     return { tipo: e.tipo, saber: 'requisito', verbo: p.verbo, clase: p.clase, requiere: p.requiere, cerca: p.cerca, efecto: p.efecto, confirmado: e.estado === 'confirmado', cierre: e.cierre };
   }

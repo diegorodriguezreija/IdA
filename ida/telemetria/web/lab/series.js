@@ -114,6 +114,7 @@ export class Series {
         if (!this.saber.has(clave)) this.saber.set(clave, { tipo: 'proposicion', sujeto: s.sujeto, relacion: s.relacion, historia: [], eventos: [] });
         const p = this.saber.get(clave);
         p.fuente = fuenteSaber(s);
+        if (Array.isArray(s.fuentes)) p.fuentes = s.fuentes.map(String);   // C10: todas, para el lateral de Epistemología
         this.paso(p, n, r, String(s.estado), num(s.confianza), p.fuente);
       }
       for (const [clave, p] of this.saber) {

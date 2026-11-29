@@ -16,7 +16,7 @@ import { avisar, esc } from '../componentes/util.js';
 import { radar } from '../componentes/radar.js';
 import {
   ICONOS_HECHO, ahoraFrase, accionFrase, barrasDelCuerpo, cargarFrases, capital, causaMuerte, clase, claseDeHecho,
-  etiquetaPuntos, fuenteDe, hechoFraseConCierre, logro, logrosDelMundo, planDeAccion, planNombre, requisitoFrase, saberFrase,
+  etiquetaPuntos, fuenteDe, fuentesNombre, hechoFraseConCierre, logro, logrosDelMundo, planDeAccion, planNombre, requisitoFrase, saberFrase,
   spriteDe, totalLogros, valorPuntos,
 } from '../frases.js';
 
@@ -377,12 +377,12 @@ class IdaVivero extends HTMLElement {
         const p = porClave.get(claveSaber(h));
         if (!p) continue;
         añadir(claveSaber(h), { clave: claveSaber(h), frase: saberFrase(mundo, p), clase: p.sujeto,
-          hipotesis: p.estado === 'hipotesis', fuente: fuenteDe(p), confianza: p.confianza });
+          hipotesis: p.estado === 'hipotesis', fuente: fuenteDe(p), fuentes: fuentesNombre(p), confianza: p.confianza });
       }
     }
     for (const p of saber) {
       añadir(claveSaber(p), { clave: claveSaber(p), frase: saberFrase(mundo, p), clase: p.sujeto,
-        hipotesis: p.estado === 'hipotesis', fuente: fuenteDe(p), confianza: p.confianza });
+        hipotesis: p.estado === 'hipotesis', fuente: fuenteDe(p), fuentes: fuentesNombre(p), confianza: p.confianza });
     }
     // Todos los requisitos (T4b: el registro cognitivo los trae, también los del manual que no cambian en la vida)
     const reqs = Array.isArray(r.requisitos) ? r.requisitos : [...this.requisitos.values()].filter((q) => q.vida === r.vida);
@@ -404,7 +404,7 @@ class IdaVivero extends HTMLElement {
     const nuevo = this.esNuevo(it.clave);
     const estado = it.hipotesis ? 'hipotesis' : 'demostrada';
     const extra = detalle ? `<span class="meta">
-        <span class="chip sin-punto fuente-${esc(it.fuente)}">${esc(t(`fuente.${it.fuente}`))}</span>
+        <span class="chip sin-punto fuente-${esc(it.fuente)}" title="${esc(it.fuentes || t(`fuente.${it.fuente}`))}">${esc(t(`fuente.${it.fuente}`))}</span>
         <span class="confianza" title="${esc(t('sabe.confianza'))}">${barra(Number(it.confianza) * 100, t('sabe.confianza'), { nivel: false })}
         <b>${Math.round(Number(it.confianza) * 100)} %</b></span>
         ${it.req ? `<span class="suave pequeno">${esc(this.cantidades(it.req))}</span>` : ''}</span>` : '';
@@ -547,7 +547,7 @@ class IdaVivero extends HTMLElement {
     const mundo = this.vida.mundo;
     const refutadas = (r.saber || []).filter((p) => p.estado === 'refutada')
       .map((p) => `<li class="saber refutada">${this.icono(p.sujeto)}<span class="texto"><span>${esc(saberFrase(mundo, p))}</span>
-        <span class="meta"><span class="chip sin-punto">${esc(t(`fuente.${fuenteDe(p)}`))}</span><b>${Math.round(p.confianza * 100)} %</b></span></span></li>`).join('');
+        <span class="meta"><span class="chip sin-punto" title="${esc(fuentesNombre(p))}">${esc(t(`fuente.${fuenteDe(p)}`))}</span><b>${Math.round(p.confianza * 100)} %</b></span></span></li>`).join('');
     const sorpresas = this.diario.filter((h) => h.tipo === 'sorpresa' || h.tipo === 'duda' || h.tipo === 'refuta').slice(-8).reverse()
       .map((h) => this.itemHecho(h)).join('');
     return `<div class="cifras">${cifras}</div>

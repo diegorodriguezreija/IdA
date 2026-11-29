@@ -823,6 +823,7 @@ pre.json { margin: 0; padding: 10px; border-radius: 10px; background: var(--supe
 .carril .evento circle, .carril .evento polygon { fill: var(--musgo); stroke: var(--superficie); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .carril .evento.duda polygon { fill: var(--foco); }
 .carril .evento.refuta path { stroke: var(--peligro); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.carril .evento.olvida circle { fill: var(--superficie); stroke: var(--linea-fuerte); stroke-width: 1.6; }
 .carril .evento.hipotesis circle, .carril .evento.sin_confirmar circle { fill: color-mix(in srgb, var(--sol) 80%, var(--tinta)); }
 .saberes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .saber-boton { width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; cursor: pointer; color: inherit; font: inherit; display: flex; flex-direction: column; gap: 4px; }

@@ -179,6 +179,8 @@ class Series:
                 p = self.saber.setdefault(clave, {"tipo": "proposicion", "sujeto": s.get("sujeto"), "relacion": s.get("relacion"),
                                                   "historia": [], "eventos": []})
                 p["fuente"] = fuente_saber(s)
+                if isinstance(s.get("fuentes"), list):   # C10: todas las fuentes, para el lateral de Epistemología
+                    p["fuentes"] = [str(f) for f in s["fuentes"]]
                 self._paso(p, n, r, str(s.get("estado")), _num(s.get("confianza")), p["fuente"])
             # La que estaba y ya no está: fuera de las 20 (cognitivo) u olvidada (completo, el saber es entero).
             for clave, p in self.saber.items():
