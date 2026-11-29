@@ -25,7 +25,7 @@ from ida.nucleo.onda import Onda
 from ida.nucleo.soma import VITALES
 from ida.nucleo.vocabulario import EstadoSaber
 from ida.telemetria.esquema import NIVELES, VERSION
-from ida.telemetria.hechos import Deductor, fuente, requisitos
+from ida.telemetria.hechos import Deductor, autoridad, fuente, requisitos
 
 RASGOS_ARQUETIPO = ("apertura", "responsabilidad", "neuroticismo", "extraversion", "umbral_miedo")
 SABER_COGNITIVO = 20      # proposiciones de más confianza en el nivel cognitivo (las que enseñaba el panel clásico)
@@ -90,6 +90,7 @@ class Observador:
             "v": VERSION, "nivel": self.nivel, "latido": onda.ciclo, "vida": self.vida, "generacion": int(arq.generacion),
             "individuo": str(arq.id), "mundo": str(org.mundo.nombre), "con_experiencia": bool(org.con_experiencia),
         }
+        self._hechos.mapa_fuentes(org)
         self._vital(org, onda, r)
         r["hechos"] = self._hechos.deducir(org, onda, r)
         if self._n >= 1:
@@ -113,6 +114,7 @@ class Observador:
         antes = previo["experiencia"]["aprendizaje"]
         r["experiencia"] = dict(previo["experiencia"], aprendizaje=textos[len(antes):] if textos[:len(antes)] == antes else textos,
                                 cambio_decision=False, expectativa="", episodio="")
+        self._hechos.mapa_fuentes(org)
         r["memoria"], r["resumen_saber"] = self._memoria(org, onda)
         if self._n >= 1:
             r["saber"] = self._saber(org, onda)
@@ -160,10 +162,10 @@ class Observador:
                 r["escena"] = escena
                 self._escena = escena
 
-    @staticmethod
-    def _memoria(org: Any, onda: Onda) -> Tuple[Dict[str, int], Dict[str, Any]]:
+    def _memoria(self, org: Any, onda: Onda) -> Tuple[Dict[str, int], Dict[str, Any]]:
         """Los recuentos de la memoria (``memoria``) y el resumen de todo lo que sabe (``resumen_saber``, T4b): totales
-        de proposiciones por estado, las heredadas, aciertos, sorpresas, requisitos y de qué fuente es cada saber."""
+        de proposiciones por estado, las heredadas, aciertos, sorpresas, requisitos y de qué fuente es cada saber (la
+        principal: ``hechos.Fuentes``)."""
         mem = org.memoria
         props = list(mem.saber.values())
         estados = [_estado(p, onda.ciclo) for p in props]
@@ -175,7 +177,7 @@ class Observador:
         reqs = requisitos(org)
         fuentes = {"manual": 0, "experiencia": 0, "herencia": 0, "biblioteca": 0}
         for p in props:
-            f = fuente(p)
+            f = fuente(self._hechos.fuentes_de(p))
             fuentes[f] = fuentes.get(f, 0) + 1
         for q in reqs:
             fuentes[q["fuente"]] = fuentes.get(q["fuente"], 0) + 1
@@ -263,10 +265,13 @@ class Observador:
 
     def _saber(self, org: Any, onda: Onda) -> List[Dict[str, Any]]:
         orden = sorted(org.memoria.saber.values(), key=lambda p: (-p.confianza, p.sujeto))
-        return [{"sujeto": p.sujeto, "relacion": p.relacion.name, "estado": _estado(p, onda.ciclo),
-                 "confianza": float(p.confianza), "heredada": bool(p.heredada),
-                 "autoridad": p.c_aut is not None and p.w_aut > 0.0}
-                for p in (orden if self._n >= 2 else orden[:SABER_COGNITIVO])]
+        salida = []
+        for p in (orden if self._n >= 2 else orden[:SABER_COGNITIVO]):
+            fuentes = self._hechos.fuentes_de(p)
+            salida.append({"sujeto": p.sujeto, "relacion": p.relacion.name, "estado": _estado(p, onda.ciclo),
+                           "confianza": float(p.confianza), "heredada": bool(p.heredada), "autoridad": autoridad(p),
+                           "fuente": fuente(fuentes), "fuentes": list(fuentes)})
+        return salida
 
     @staticmethod
     def _flujo(onda: Onda) -> List[Dict[str, str]]:

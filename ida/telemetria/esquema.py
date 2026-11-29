@@ -81,7 +81,7 @@ ESQUEMA: Dict[str, Dict[str, Any]] = {
             "por_sistema": ("map", ("map", "any")),
         },
         "saber": ("list", {"sujeto": "str", "relacion": "str", "estado": "str", "confianza": "num", "heredada": "bool",
-                           "autoridad": "bool"}),
+                           "autoridad": "bool", "?fuente": "str", "?fuentes": ("list", "str")}),   # C10: fuente y fuentes
         "?requisitos": ("list", {"verbo": "str", "clase": "str", "requiere": ("map", "any"), "cerca": ("list", "str"),
                                    "efecto": ("map", "any"), "confirmado": "bool", "fuente": "str", "confianza": "num"}),   # T4b
     },

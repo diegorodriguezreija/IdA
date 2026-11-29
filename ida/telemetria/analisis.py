@@ -52,8 +52,10 @@ def _num(x: Any) -> Optional[float]:
 
 
 def fuente_saber(s: Dict[str, Any]) -> str:
-    """La fuente de una proposición del campo ``saber`` (como ``hechos.fuente``): ``herencia``, ``manual`` o
-    ``experiencia``. La biblioteca solo se distingue en los requisitos (sección 12, límites conocidos)."""
+    """La fuente principal de una proposición del campo ``saber``: la que da el registro (``fuente``, desde C10, con la
+    biblioteca) o, en las grabaciones de antes, ``herencia``, ``manual`` (autoridad) o ``experiencia``."""
+    if s.get("fuente"):
+        return str(s["fuente"])
     if s.get("heredada"):
         return "herencia"
     if s.get("autoridad"):

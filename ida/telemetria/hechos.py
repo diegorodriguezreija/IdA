@@ -21,15 +21,26 @@ Lo que se compara:
 - ``estrategia``: una estrategia que entra en las activas (``inicio``) o sale (``fin``, con su estado final).
 - ``duerme`` / ``despierta``: cambios del sueño del cuerpo (``despierta`` lleva el motivo que anota el Core).
 - ``muere``: el latido en que la vitalidad llega a cero, con la causa que da el Core.
+
+La fuente de cada proposición (``Fuentes``): ``herencia`` (marca de herencia), ``biblioteca`` (tiene autoridad y una
+lectura ``leido`` de la biblioteca la contestó en esta vida, según el registro de lecturas de la memoria), ``manual``
+(tiene autoridad que no viene de la biblioteca, o ya la tenía al nacer) y ``experiencia`` (confirmaciones o
+refutaciones propias, más allá de las que pone la herencia; o ninguna otra fuente). ``fuentes`` son todas, en ese
+orden, y ``fuente`` (la principal) es la primera: sin biblioteca, la misma regla de antes (herencia, manual,
+experiencia).
 """
 
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from ida.nucleo.biblioteca import EstadoLectura
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.onda import Onda
 from ida.nucleo.vocabulario import Relacion
 
 Firma = Tuple[Any, ...]
+Clave = Tuple[str, str]            # (sujeto, nombre de la relación) o (verbo, clase)
+ORDEN_FUENTES = ("herencia", "biblioteca", "manual", "experiencia")   # ``fuente`` es la primera de ``fuentes``
 
 
 @dataclass
@@ -42,12 +53,68 @@ class _Instantanea:
     expectativa: Optional[Tuple[str, str, float]] = None                   # (verbo, clase, esperado)
 
 
-def _fuente(p: Any) -> str:
-    if p.heredada:
-        return "herencia"
-    if p.c_aut is not None and p.w_aut > 0.0:
-        return "manual"
-    return "experiencia"
+def autoridad(p: Any) -> bool:
+    """Si la proposición tiene testimonio de autoridad (``c_aut``): del manual o de la biblioteca."""
+    return p.c_aut is not None and p.w_aut > 0.0
+
+
+def leidas(org: Any) -> Set[Clave]:
+    """Las proposiciones que la biblioteca contestó en esta vida: las claves de la respuesta de cada lectura ``leido``
+    del registro de lecturas de la memoria (``Memoria.lecturas``, ``RegistroLectura.respuesta``, que escribe ``Estudio``
+    al aplicar la autoridad de la biblioteca). Solo lee."""
+    claves: Set[Clave] = set()
+    for reg in list(getattr(org.memoria, "lecturas", None) or []):
+        if reg.estado != EstadoLectura.LEIDO or not reg.respuesta:
+            continue
+        for k in reg.respuesta:
+            sujeto, _, relacion = str(k).rpartition(":")
+            claves.add((sujeto, relacion))
+    return claves
+
+
+class Fuentes:
+    """De qué fuentes viene cada saber de una vida. Una por organismo (va con su ``Deductor``).
+
+    Guarda la línea de partida (lo que el individuo trae al nacer): las proposiciones con autoridad (el manual, también
+    las heredadas que la conservan) y los recuerdos agregados heredados, por objeto. Así una proposición del manual que
+    después lee en la biblioteca lleva las dos fuentes, y una que se olvida y vuelve a nacer de la experiencia ya no es
+    del manual. Solo lee."""
+
+    def __init__(self) -> None:
+        self._iniciada = False
+        self._manual: Dict[Clave, Any] = {}       # (sujeto, relación) -> la proposición con autoridad al nacer
+        self._recuerdos: Dict[Clave, Any] = {}    # (verbo, clase) -> el recuerdo heredado
+
+    def calcular(self, org: Any) -> Dict[Clave, Tuple[str, ...]]:
+        """Las fuentes de cada proposición de la memoria, en el orden de ``ORDEN_FUENTES``."""
+        mem = org.memoria
+        leid = leidas(org)
+        if not self._iniciada:
+            self._iniciada = True
+            self._manual = {(p.sujeto, p.relacion.name): p for p in mem.saber.values()
+                            if autoridad(p) and (p.sujeto, p.relacion.name) not in leid}
+            self._recuerdos = {(str(getattr(v, "value", v)), str(c)): r for (v, c), r in mem.registros.items()}
+        return {(p.sujeto, p.relacion.name): self._de(p, leid) for p in mem.saber.values()}
+
+    def _de(self, p: Any, leid: Set[Clave]) -> Tuple[str, ...]:
+        clave = (p.sujeto, p.relacion.name)
+        fuentes: List[str] = []
+        if p.heredada:
+            fuentes.append("herencia")
+        if autoridad(p):
+            if clave in leid:
+                fuentes.append("biblioteca")
+            if clave not in leid or self._manual.get(clave) is p:
+                fuentes.append("manual")
+        base = Proposicion.CONFIRMACIONES_MINIMAS - 1 if p.heredada else 0   # las que pone la herencia (``heredar``)
+        if p.confirmaciones > base or p.refutaciones > 0 or not fuentes:
+            fuentes.append("experiencia")
+        return tuple(fuentes)
+
+    def recuerdo(self, clave: Clave, r: Any) -> str:
+        """La fuente de un recuerdo agregado (verbo × clase): ``herencia`` si es el heredado al nacer, si no
+        ``experiencia``."""
+        return "herencia" if self._recuerdos.get(clave) is r else "experiencia"
 
 
 def _requisitos(org: Any) -> Dict[Tuple[str, str], Any]:
@@ -71,9 +138,9 @@ def requisitos(org: Any) -> List[Dict[str, Any]]:
     return [requisito(k, r) for k, r in sorted(_requisitos(org).items())]
 
 
-def fuente(p: Any) -> str:
-    """La fuente de una proposición: ``herencia``, ``manual`` (autoridad) o ``experiencia``."""
-    return _fuente(p)
+def fuente(fuentes: Tuple[str, ...]) -> str:
+    """La fuente principal: la primera de ``fuentes`` (``herencia``, ``biblioteca``, ``manual`` o ``experiencia``)."""
+    return fuentes[0] if fuentes else "experiencia"
 
 
 def _firma(r: Any) -> Firma:
@@ -98,6 +165,19 @@ class Deductor:
     def __init__(self) -> None:
         self._previo: Optional[_Instantanea] = None
         self._acciones: Set[Tuple[str, str]] = set()
+        self.fuentes = Fuentes()
+        self._fuentes: Dict[Clave, Tuple[str, ...]] = {}   # las del registro en curso (``mapa_fuentes``)
+
+    def mapa_fuentes(self, org: Any) -> Dict[Clave, Tuple[str, ...]]:
+        """Las fuentes de cada proposición ahora (``Fuentes.calcular``). El observador lo pide al empezar cada registro
+        y los hechos de ese registro usan las mismas."""
+        self._fuentes = self.fuentes.calcular(org)
+        return self._fuentes
+
+    def fuentes_de(self, p: Any) -> Tuple[str, ...]:
+        """Las fuentes de una proposición en el registro en curso."""
+        f = self._fuentes.get((p.sujeto, p.relacion.name))
+        return f if f is not None else self.fuentes._de(p, set())
 
     def _instantanea(self, org: Any, onda: Onda, logros: List[str]) -> _Instantanea:
         mem = org.memoria
@@ -112,6 +192,8 @@ class Deductor:
         )
 
     def deducir(self, org: Any, onda: Onda, registro: Dict[str, Any]) -> List[Dict[str, Any]]:
+        if not self.fuentes._iniciada:
+            self.mapa_fuentes(org)
         logros: List[str] = registro["score"]["logros"]
         ahora = self._instantanea(org, onda, logros)
         previo, self._previo = self._previo, ahora
@@ -143,8 +225,7 @@ class Deductor:
             self._acciones.add(clave)
             hechos.append({"tipo": "primera_vez", "verbo": clave[0], "clase": clave[1]})
 
-    @staticmethod
-    def _saber(org: Any, onda: Onda, previo: _Instantanea, ahora: _Instantanea, hechos: List[Dict[str, Any]]) -> None:
+    def _saber(self, org: Any, onda: Onda, previo: _Instantanea, ahora: _Instantanea, hechos: List[Dict[str, Any]]) -> None:
         for (sujeto, rel), estado in ahora.saber.items():
             antes = previo.saber.get((sujeto, rel))
             if antes == estado:
@@ -154,8 +235,9 @@ class Deductor:
                 continue
             confianza = round(float(p.confianza), 3)
             if antes is None or estado == "demostrada" or (antes == "refutada" and estado == "hipotesis"):
+                fuentes = self.fuentes_de(p)
                 hechos.append({"tipo": "aprende", "saber": "proposicion", "clase": sujeto, "relacion": rel, "estado": estado,
-                               "fuente": _fuente(p), "confianza": confianza})
+                               "fuente": fuente(fuentes), "fuentes": list(fuentes), "confianza": confianza})
                 if rel == Relacion.PELIGROSO.name:
                     hechos.append({"tipo": "peligro", "clase": sujeto, "estado": estado, "dano": _dano(org, sujeto),
                                    "confianza": confianza})

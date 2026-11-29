@@ -18,6 +18,7 @@ function num(x) {
 }
 
 export function fuenteSaber(s) {
+  if (s.fuente) return String(s.fuente);   // C10: la del registro, con la biblioteca; las grabaciones de antes no la traen
   if (s.heredada) return 'herencia';
   if (s.autoridad) return 'manual';
   return 'experiencia';
