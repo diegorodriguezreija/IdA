@@ -83,6 +83,54 @@ def test_misma_decision_con_las_dos_contabilidades():
     assert nueva[:150] == antigua
 
 
+OPCIONALES_GENERALES = {"Apetencia", "Amenaza", "Afrontar", "Proteger"}
+
+
+def _nacidos(monkeypatch: pytest.MonkeyPatch, **kw: Any) -> List[Any]:
+    """Los Organismos que nacen en una evaluación corta (por el camino real de ``evaluar``)."""
+    nacidos: List[Any] = []
+
+    class Capturado(ev.Organismo):  # type: ignore[misc,valid-type]
+        def __init__(self, *a: Any, **k: Any) -> None:
+            super().__init__(*a, **k)
+            nacidos.append(self)
+
+    monkeypatch.setattr(ev, "Organismo", Capturado)
+    ev.evaluar(5, 31, **{**CONFIG, **kw})
+    return nacidos
+
+
+def _piezas(org: Any) -> List[Any]:
+    """Lo montado: Componentes (con la preatención) y definiciones de estrategia de los catálogos."""
+    defs = [d for s in org.sistemas for c in s.componentes() if c.tipo == "Estrategia" and hasattr(c, "catalogo")
+            for d in c.catalogo.todas()]
+    return [*org.montados(), *defs]
+
+
+def _de_crafter(x: Any) -> bool:
+    return ev.es_de_paquete(x, "ida.mundos.crafter")
+
+
+def test_sin_piezas_de_mundo_quita_solo_lo_de_crafter(monkeypatch):
+    completo = _piezas(_nacidos(monkeypatch)[0])
+    sin_mundo = _piezas(_nacidos(monkeypatch, piezas_de_mundo=False)[0])
+    nombres = {type(x).__name__ for x in sin_mundo}
+    assert not [type(x).__name__ for x in sin_mundo if _de_crafter(x)]
+    assert OPCIONALES_GENERALES <= nombres
+    # lo único que falta frente al montaje completo es lo definido en ida/mundos/crafter/
+    quitados = {type(x).__name__ for x in completo} - nombres
+    assert quitados == {type(x).__name__ for x in completo if _de_crafter(x)}
+    assert quitados == {"ValoracionCrafter", "Recinto", "SalirDelRecinto"}     # hoy (P0)
+
+
+def test_sin_piezas_de_mundo_en_el_json_y_excluyente_con_el_suelo():
+    res = ev.evaluar(5, 31, piezas_de_mundo=False, **CONFIG)
+    assert res["piezas_de_mundo"] is False and res["sin_estrategias_propias"] is False
+    assert ev.evaluar(5, 31, **CONFIG)["piezas_de_mundo"] is True
+    with pytest.raises(ValueError):
+        ev.evaluar(5, 31, piezas_de_mundo=False, sin_estrategias_propias=True, **CONFIG)
+
+
 def test_resumen_avisa_si_se_mezclan_contabilidades():
     ep = {"logros": ["collect_wood"]}
     viejo = {"semilla_base": 31, "tasas_logros": {"collect_wood": 100.0}, "por_episodio": [ep]}   # sin el campo: latidos

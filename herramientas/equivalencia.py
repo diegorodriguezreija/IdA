@@ -27,7 +27,8 @@ DIR_DATOS = os.path.join(RAIZ, "datos", "equivalencia")
 CLAVES_IGNORADAS: Set[str] = {"tiempo_segundos", "ms_por_paso", "plazo_logico"}
 # P0: claves que evaluar_crafter.py añadió al contar pasos del entorno. Las bases guardadas no las tienen (no se
 # regeneran); se comparan solo si la base las tiene. ``pasos`` sigue siendo latidos con ``--contar latidos``.
-CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primitivas_por_latido", "ms_por_latido"}
+CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primitivas_por_latido", "ms_por_latido",
+                              "piezas_de_mundo"}
 
 
 def argumentos_contabilidad(raiz_arbol: str) -> List[str]:

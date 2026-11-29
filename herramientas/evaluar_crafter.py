@@ -52,7 +52,7 @@ from ida.nucleo.azar import Azar  # noqa: E402
 from ida.core.latido import Organismo  # noqa: E402
 from ida.nucleo.linaje import Arquetipo, Linaje  # noqa: E402
 from ida.nucleo.memoria import Memoria  # noqa: E402
-from ida.nucleo.mundo import Registro  # noqa: E402
+from ida.nucleo.mundo import Alta, Registro  # noqa: E402
 from ida.nucleo.persistencia import Persistencia  # noqa: E402
 from ida.mundos import cargar  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
@@ -65,6 +65,23 @@ PERFILES = {
 }
 
 CONTABILIDADES = ("entorno", "latidos")   # qué cuenta el presupuesto: pasos del entorno (P0) o latidos (datos hasta v5)
+
+
+def es_de_paquete(objeto: Any, paquete: str) -> bool:
+    """Si la clase de ``objeto`` está definida en ``paquete`` o en un submódulo suyo."""
+    modulo = type(objeto).__module__
+    return modulo == paquete or modulo.startswith(paquete + ".")
+
+
+def sin_piezas_de(registro: Registro, paquete: str) -> Registro:
+    """El registro sin los Componentes ni las estrategias cuya clase es de ``paquete`` (``añade`` y ``sustituye``; sin un
+    sustituto del mundo queda el general). Conserva el cuerpo y los opcionales generales que nombra el mundo."""
+    def filtrar(altas: Dict[str, Alta]) -> Dict[str, Alta]:
+        return {k: Alta(añade=[x for x in a.añade if not es_de_paquete(x, paquete)],
+                        sustituye={n: s for n, s in a.sustituye.items() if not es_de_paquete(s, paquete)})
+                for k, a in altas.items()}
+    return Registro(componentes=filtrar(registro.componentes), estrategias=filtrar(registro.estrategias),
+                    cuerpo=registro.cuerpo, opcionales=list(registro.opcionales))
 
 
 def calcular_crafter_score(tasas_exito: Dict[str, float]) -> float:
@@ -125,12 +142,18 @@ def evaluar(
     plazo_logico: Optional[float] = None,
     legado_salida: Optional[str] = None,
     contar: str = "entorno",
+    piezas_de_mundo: bool = True,
 ) -> Dict[str, Any]:
     """``traza``: si se da, se le añade (episodio, latido, verbo, objetivo) de cada acción ejecutada.
     ``plazo_logico``: operaciones por ms de plazo (guillotina lógica); ``None`` = plazo de reloj.
-    ``contar``: ``entorno`` (el presupuesto son pasos del entorno) o ``latidos`` (la contabilidad anterior)."""
+    ``contar``: ``entorno`` (el presupuesto son pasos del entorno) o ``latidos`` (la contabilidad anterior).
+    ``piezas_de_mundo``: False quita solo los Componentes y estrategias definidos en el paquete del mundo
+    (``ida.mundos.crafter``) y conserva el cuerpo y los opcionales generales; ``sin_estrategias_propias`` quita además
+    los opcionales (deja solo el cuerpo)."""
     if contar not in CONTABILIDADES:
         raise ValueError(f"contabilidad desconocida: {contar!r} (se admite {', '.join(CONTABILIDADES)})")
+    if sin_estrategias_propias and not piezas_de_mundo:
+        raise ValueError("sin_estrategias_propias ya quita las piezas de mundo: usa solo una de las dos opciones")
     contar_entorno = contar == "entorno"
     import crafter.constants
 
@@ -140,6 +163,9 @@ def evaluar(
     registro_original = clase_crafter.registro
     if sin_estrategias_propias:
         clase_crafter.registro = lambda self: Registro(cuerpo=registro_original(self).cuerpo)   # conserva el cuerpo (D10)
+    elif not piezas_de_mundo:
+        paquete_mundo = clase_crafter.__module__.rsplit(".", 1)[0]    # ida.mundos.crafter (el adaptador vive en él)
+        clase_crafter.registro = lambda self: sin_piezas_de(registro_original(self), paquete_mundo)
     perfil_original = clase_crafter.perfil
     if mecanismos:      # interruptores de Perfil.mecanismos (bloques E y F)
         from dataclasses import replace
@@ -264,8 +290,7 @@ def evaluar(
     finally:
         m.cerrar()
         persistencia.cerrar()
-        if sin_estrategias_propias:
-            clase_crafter.registro = registro_original
+        clase_crafter.registro = registro_original
         clase_crafter.perfil = perfil_original
         shutil.rmtree(temp_dir, ignore_errors=True)
 
@@ -314,6 +339,7 @@ def evaluar(
         "semilla_base": semilla_base,
         "vista": vista,
         "sin_estrategias_propias": sin_estrategias_propias,
+        "piezas_de_mundo": piezas_de_mundo and not sin_estrategias_propias,
         "sin_herencia": sin_herencia,
         "manual": manual,
         "mecanismos": sorted(mecanismos or []),
@@ -330,7 +356,12 @@ def imprimir_informe(res: Dict[str, Any]) -> None:
     print("\n" + "=" * 65)
     print(" EVALUACIÓN OFICIAL CRAFTER · IdA")
     print("=" * 65)
-    config_estr = "SIN estrategias propias (suelo)" if res["sin_estrategias_propias"] else "CON estrategias propias"
+    if res["sin_estrategias_propias"]:
+        config_estr = "SIN estrategias propias ni opcionales (suelo)"
+    elif not res.get("piezas_de_mundo", True):
+        config_estr = "SIN piezas de mundo (con los opcionales generales)"
+    else:
+        config_estr = "CON estrategias propias"
     herencia_str = "SIN herencia" if res["sin_herencia"] else "CON linaje"
     print(f"Configuración: Perfil {res['perfil']} · Vista {res['vista']} · {config_estr} · {herencia_str}")
     print(f"Mecanismos:    {', '.join(res.get('mecanismos') or []) or 'ninguno'}")
@@ -374,7 +405,8 @@ def verificar_determinismo(args: argparse.Namespace) -> int:
         traza: List[Tuple[int, int, str, str]] = []
         res = evaluar(args.verificar_determinismo, args.semilla, perfil=args.perfil, vista=args.vista, longitud_episodio=args.longitud,
                       sin_estrategias_propias=args.sin_estrategias_propias, sin_herencia=args.sin_herencia, manual=args.manual,
-                      quiet=True, mecanismos=args.mecanismos, traza=traza, plazo_logico=args.plazo_logico, contar=args.contar)
+                      quiet=True, mecanismos=args.mecanismos, traza=traza, plazo_logico=args.plazo_logico, contar=args.contar,
+                      piezas_de_mundo=not getattr(args, "sin_piezas_de_mundo", False))
         trazas.append(traza)
         cortados.append(int(res["latidos_cortados"]))
     a, b = trazas
@@ -404,6 +436,8 @@ def main() -> int:
     parser.add_argument("--vista", type=str, default="oficial", choices=["oficial", "cuadrada"], help="Tipo de vista")
     parser.add_argument("--longitud", type=int, default=10000, help="Límite de pasos por episodio (oficial = 10000)")
     parser.add_argument("--sin-estrategias-propias", action="store_true", help="Evalúa el suelo (sin estrategias propias de Crafter)")
+    parser.add_argument("--sin-piezas-de-mundo", action="store_true",
+                        help="Quita solo los Componentes y estrategias de ida/mundos/crafter/; conserva los opcionales generales")
     parser.add_argument("--sin-herencia", action="store_true", help="Cada episodio empieza sin legado (sin herencia entre vidas)")
     parser.add_argument("--manual", type=str, default="estricto", choices=["estricto", "ampliado"],
                         help="Manual declarativo de Crafter (paso 2)")
@@ -434,6 +468,7 @@ def main() -> int:
         plazo_logico=args.plazo_logico,
         legado_salida=args.legado_salida,
         contar=args.contar,
+        piezas_de_mundo=not args.sin_piezas_de_mundo,
     )
     imprimir_informe(res)
     if args.salida:
