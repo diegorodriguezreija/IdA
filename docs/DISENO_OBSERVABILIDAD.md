@@ -93,10 +93,29 @@ validador de v1 acepta campos que no conoce); quitar o renombrar exige `v: 2` y 
 | `onda.operaciones`, `onda.guillotina`, `onda.excepciones` | operaciones del plazo lógico, si saltó la guillotina, usos de excepciones a la propiedad |
 | `tribunal` | `ganador` (`id` del candidato y `sistema`), `candidatos` (los 8 primeros, con `base`, `activa`, `proactiva`, `plus` y `total`), `cambio_experiencia`, `plus_decide` |
 | `estrategias` | `activas` (`id`, `sistema`, `nombre`) y `por_sistema` (lo que anota cada sistema: activas, ejecutada, abandonos, reflejo...) |
-| `saber` | las 20 proposiciones de más confianza: `sujeto`, `relacion`, `estado` (`hipotesis`, `demostrada`, `refutada`), `confianza`, `heredada`, `autoridad` |
+| `saber` | las 20 proposiciones de más confianza: `sujeto`, `relacion`, `estado` (`hipotesis`, `demostrada`, `refutada`), `confianza`, `heredada`, `autoridad` y, desde C10, `fuente` (la principal) y `fuentes` (todas; regla abajo) |
 
 **Nivel completo.** `tiempos_ms` (cada Componente), `fases` (`[nombre, inicio_ms, fin_ms]` desde el inicio del latido),
 `piezas` (todas las de `ef`, con `creada`, `actualizada`, `entradas`, `carga` y su `registro`) y `saber` entero.
+
+**Fuente de una proposición** (C10, `hechos.Fuentes`). `fuentes` es la lista de las que han contribuido, en este orden,
+y `fuente` es la primera:
+
+1. `herencia`: tiene la marca de herencia (`Proposicion.heredada`).
+2. `biblioteca`: tiene autoridad (`c_aut`) y una lectura de la biblioteca la afirmó o la negó en esta vida: una
+   `RegistroLectura` con estado `leido` en `Memoria.lecturas` cuya `respuesta` trae la clave `sujeto:RELACION` con
+   veredicto `afirma` o `niega` (con `no_sabe` o `invalido`, `aplicar_autoridad` no cambia nada).
+3. `manual`: tiene autoridad que no viene de la biblioteca (no hay lectura así) o ya la tenía al nacer. El observador
+   guarda la línea de partida en su primer registro de cada vida (las proposiciones con autoridad, por objeto); una
+   proposición del manual que se olvida y vuelve a nacer de la experiencia ya no es del manual.
+4. `experiencia`: confirmaciones o refutaciones propias, sin contar las que pone la herencia
+   (`CONFIRMACIONES_MINIMAS − 1`), o ninguna de las anteriores.
+
+Sin biblioteca, `fuente` es la de antes (herencia, manual, experiencia), y `autoridad` no cambia. El resumen del saber
+(`resumen_saber.fuentes`) cuenta cada saber por su fuente principal, y los hechos `aprende` de proposición llevan las
+dos. Límites: el reparto del peso entre manual y biblioteca no se calcula (una proposición con las dos las lista
+ambas); si el observador empieza a mitad de una vida, una proposición del manual ya leída en la biblioteca sale solo de
+la biblioteca.
 
 **Campos de tiempo** (`esquema.CAMPOS_TIEMPO`): `ritmo.ms`, `ritmo.ms_total`, `tiempos_ms` y `fases`. Son los únicos que
 pueden cambiar entre dos grabaciones de la misma vida con plazo lógico (con plazo de reloj, `ritmo.ms` y
@@ -128,7 +147,7 @@ motor. Lo que el individuo ya trae al nacer (manual, herencia) es la línea de p
 |---|---|---|---|
 | `nace` | `individuo`, `generacion`, `heredados` | primer latido de un organismo | «Nace Crafter_G2, generación 2, con 14 recuerdos heredados» |
 | `primera_vez` | `verbo`, `clase` | primera acción con éxito de ese verbo sobre esa clase en la vida | «Por primera vez: come una vaca» |
-| `aprende` | `saber: "proposicion"`, `clase`, `relacion`, `estado`, `fuente`, `confianza` | una proposición nueva, que pasa a demostrada o que vuelve de refutada | «Ha aprendido que el agua nutre» |
+| `aprende` | `saber: "proposicion"`, `clase`, `relacion`, `estado`, `fuente`, `confianza` y, desde C10, `fuentes` (sección 4) | una proposición nueva, que pasa a demostrada o que vuelve de refutada | «Ha aprendido que el agua nutre» |
 | `aprende` | `saber: "requisito"`, `verbo`, `clase`, `requiere`, `cerca`, `efecto`, `confirmado`, `fuente`, `confianza` | un requisito nuevo, que cambia lo que pide o produce, o que se cumple por primera vez (sección «requisitos») | «Ha aprendido que la mesa necesita madera» |
 | `duda` | `clase`, `relacion`, `confianza` | una proposición demostrada vuelve a hipótesis | «Ya no está segura de que la seta nutra» |
 | `refuta` | `clase`, `relacion`, `confianza` | una proposición pasa a refutada | «Ya no cree que el agua quite el hambre» |
@@ -140,13 +159,17 @@ motor. Lo que el individuo ya trae al nacer (manual, herencia) es la línea de p
 | `duerme` | — | el cuerpo pasa a dormido | «Se duerme» |
 | `despierta` | `motivo` (`alarma`, `descansado` o vacío) | el cuerpo deja de estar dormido | «Despierta por una alarma» |
 | `muere` | `causa`, `latidos`, `puntuacion` | la vitalidad llega a cero (la causa es la del Core) | «Muere de hambre tras 812 latidos» |
+| `olvida` | `saberes` (lista: `saber` = `proposicion` con `clase`, `relacion`, `estado`, `fuente`, `fuentes` y `confianza`; `requisito` con `verbo`, `clase`, `confirmado` y `fuente`; `recuerdo`, el agregado verbo × clase, con `verbo`, `clase`, `n`, `media` y `fuente`), `aristas` (cuántas aristas del mapa se olvidaron) | algo que estaba en el latido anterior ya no está (C10). Hoy solo lo quita `Memoria.consolidar` al dormir, así que sale en el registro del latido en que se duerme, junto a `duerme`. Cada saber va como era en el latido anterior | «Ha olvidado que la seta nutre, y 1 cosa más» |
 
 **Fuera de v1** (no se deducen sin tocar el motor, o se dejan para más adelante):
 
 - ~~Lo que se aprende de la acción que mató (`Organismo._aprender_de_la_muerte`) ocurre después del último latido
   observado: no da hechos (tampoco sale hoy en la consola).~~ Desde T4b lo da el registro de cierre (sección 13.5): sus
   hechos `aprende`, `peligro`, `duda` y `refuta`, con `cierre: true`. La consola sigue sin enseñarlo.
-- Las proposiciones olvidadas al dormir (olvido, reducción nocturna) no dan hecho: el catálogo no tiene `olvida`.
+- ~~Las proposiciones olvidadas al dormir (olvido, reducción nocturna) no dan hecho: el catálogo no tiene `olvida`.~~
+  Desde C10 dan el hecho `olvida`, con los requisitos, los recuerdos agregados y el número de aristas del mapa. Se
+  deduce comparando la instantánea del latido anterior con la de ahora; no se llama a nada que olvide. Los «dónde»
+  (`Memoria.donde`) que se olvidan al dormir no salen.
 - Los recuerdos agregados verbo × clase (`Memoria.registros`) cambian casi en cada acción: no dan `aprende`.
 - `duerme` no lleva la causa (sueño elegido o forzado por agotamiento): el Core no la deja en la Onda de forma
   estructurada.
@@ -373,6 +396,7 @@ No quedó fuera ninguna de las opciones propuestas. En sus valores por defecto d
 | 26/11/2026 | O1, O3, O7, O12, O13, O16, O19, secciones 11, 12 y 14 | T5a: base del Laboratorio (`#/lab`). Grabar desde la antesala y el Vivero en `<datos>/grabaciones/<mundo>-<fecha>.jsonl.gz` (nivel completo, desde el latido siguiente, cabecera con `origen` y `empieza_tras`), con un hilo propio que no alarga el latido; lista, descarga y borrado en dos pasos; el directo sin grabar (últimos 2000 latidos en memoria); reproductor con tres fuentes (directo, grabación, fichero), línea de tiempo con hechos, paso a paso, ir a un latido y velocidad; vista Latido (los 8 pasos de D1 con la Onda animada, piezas por autor, consumo, guillotina y tribunal); vista Ingeniería (mapa de Componentes desde `componentes.toml` con tiempos y medias); O13: `analogo` y `descripcion` en es/en en los 74 elementos (tres análogos vacíos a propósito) y ficha de Componente con su decisión. API nueva en la sección 11. Equivalencia OK; invariancia OK con observador completo en los cuatro mundos; 1345 tests | Rama `vista/t5a-laboratorio` |
 | 26/11/2026 | O1, O3, O5, O7, O13, O16, O19, secciones 11, 14 y 15 | T5b: vistas Epistemología (historia de cada proposición y requisito: estado, confianza, fuente y hechos; totales, aciertos, sorpresas y error de predicción; filtros), Biología (cuerpo con las etiquetas de cada mundo, química, afecto, indicadores y necesidades con hechos y sueño marcados; análogo de cada serie con su línea de código, tres sin análogo), Análisis y comparación (curvas de una vida; dos grabaciones alineadas por latido con la primera divergencia, `grabacion.divergencia` sobre `comparar`; estirpes generación a generación) y Cierre (la vida y lo aprendido al morir). `ida/telemetria/analisis.py` (series de una vida) y cuatro rutas de la API; ningún campo nuevo en el registro. Lo que sabe del Vivero lleva a Epistemología y Carácter y Estirpe a Análisis. Plurales `{n\|singular\|plural}` en 33 plantillas. Primera fila del Latido sin cortes. Equivalencia OK; invariancia OK con observador completo en los cuatro mundos; 1371 tests | Rama `vista/t5b-comprension` |
 | 27/11/2026 | O2, O14, O15, secciones 4, 7, 11, 15.1 y 16 | T6a: retirados `panel.html`, `antesala.html`, `compat.py`, la API sin versión y las rutas del linaje del panel (404); `--ver` abre el Vivero con la vida de la CLI y `--no-navegador`; lo único sin equivalente, lanzar con OpenTelemetry desde el navegador, se conserva (`otel` en `POST vidas`, `observabilidad` en `GET mundos`, interruptor en «Avanzado»); O15 hecho: OTel solo lee el registro, con las 13 métricas de siempre y 5 nuevas (`ida.consumo`, `ida.guillotinas.motivo`, `ida.hechos`, `ida.potencia`, `ida.componente.duracion`); `pip install .` no editable con los cinco mundos, la web y los manuales de Crafter, sin avisos; mensaje claro con Python < 3.12; series con `?cada=k` (5000 filas por defecto) que conservan los hechos marcados. Equivalencia OK; invariancia OK con observador completo en los cuatro mundos; 1391 tests | Rama `vista/t6a-cierre` |
+| 29/11/2026 | O3, O5, secciones 4, 5, 13.5, 15.1, 15.2 y 15.8 | C10: `saber[].fuente` (la principal) y `saber[].fuentes` (todas, en el orden herencia, biblioteca, manual, experiencia), con la biblioteca distinguida del manual por el registro de lecturas de la memoria; el hecho `olvida` (proposiciones, requisitos y recuerdos agregados con su estado y su fuente, y el número de aristas del mapa), deducido comparando el latido anterior con el actual. Plantillas es/en, diario del Vivero, marca ○ en Epistemología y todas las fuentes en el lateral y en «Lo que sabe». Campos añadidos: sigue siendo v1. Equivalencia OK; invariancia OK con observador completo en los cuatro mundos; 1409 tests | Rama `limpieza/c10-fuentes` |
 | 26/11/2026 | O1, O3, O12, O14, O16, O17, sección 11 | T3: servidor con API v1 (`/api/v1`: mundos, instalación, presets, vidas, ritmo y SSE), POST solo con Origin propio, estado de los mundos detectado en local, ritmo entre latidos con un regulador (×1 = lo de antes), aplicación web (`web/index.html`) con i18n es/en, tema claro/oscuro, antesala en tres pasos y esqueletos del Vivero y del Laboratorio; extra `[todos]`. Las rutas de antes siguen hasta T6. Equivalencia OK; invariancia OK con observador completo | Rama `vista/t3-antesala` |
 
 ## 11. API v1 del servidor (T3)
@@ -685,7 +709,7 @@ Son campos nuevos: el registro sigue siendo v1 (sección 4).
 | Campo | Nivel | Contenido |
 |---|---|---|
 | `cierre` | — | `true` solo en el **registro de cierre**: cuando una vida termina por muerte, después de `Organismo._aprender_de_la_muerte`, el ejecutor pide al observador un registro más con el mismo `latido`. Es el último registro de esa vida, con `memoria`, `resumen_saber` (y, en cognitivo, `saber` y `requisitos`) al día, `experiencia.aprendizaje` con lo que se apuntó al morir y `hechos` con lo que cambió en la memoria al morir (`aprende`, `peligro`, `duda`, `refuta`; nunca otra vez `muere`). Va a la grabación y a la SSE; no a la consola ni a `al_latir`, así que la salida de siempre no cambia |
-| `resumen_saber` | vital | totales de toda la memoria: `proposiciones`, `demostradas`, `hipotesis`, `refutadas`, `heredadas` (proposiciones con la marca de herencia), `aciertos`, `sorpresas`, `requisitos` y `requisitos_confirmados`, y `fuentes` (`{manual, experiencia, herencia, biblioteca}`: de cuántos saberes, proposiciones y requisitos, es cada fuente) |
+| `resumen_saber` | vital | totales de toda la memoria: `proposiciones`, `demostradas`, `hipotesis`, `refutadas`, `heredadas` (proposiciones con la marca de herencia), `aciertos`, `sorpresas`, `requisitos` y `requisitos_confirmados`, y `fuentes` (`{manual, experiencia, herencia, biblioteca}`: de cuántos saberes, proposiciones y requisitos, es cada fuente; la de una proposición es su fuente principal, sección 4, y desde C10 distingue la biblioteca) |
 | `requisitos` | cognitivo | todos los requisitos de acción de la sección «requisitos» (si el mundo la monta), con la forma del hecho `aprende` de requisito (`verbo`, `clase`, `requiere`, `cerca`, `efecto`, `confirmado`, `fuente`, `confianza`): así «Lo que sabe» enseña también los del manual que no cambian en la vida |
 
 Las cifras de «Lo que sabe» salen de `resumen_saber`, y «y N cosas más» = proposiciones no refutadas + requisitos −
@@ -862,8 +886,10 @@ registro en su fuente). Las columnas usan `/` (`cuerpo/vitalidad`, `saber/demost
 (requisitos) y dos que pone la vista: **`fuera`** (nivel cognitivo: la proposición salió de las 20 de más confianza; no
 se ve su confianza hasta que vuelve, sus hechos sí) y **`olvidada`** (nivel completo: ya no está en el saber entero).
 Con nivel vital no hay campo `saber`: la historia sale solo de los hechos. La fuente de una proposición es la del
-observador (`herencia` si es heredada, `manual` si tiene autoridad, `experiencia` si no); la biblioteca solo se distingue
-en los requisitos (límite de la sección 12).
+registro (`saber[].fuente`, sección 4, con la biblioteca desde C10, y `fuentes` para el lateral); en las grabaciones de
+antes de C10, `herencia` si es heredada, `manual` si tiene autoridad y `experiencia` si no. El hecho `olvida` pone un
+evento `olvida` en cada proposición y requisito olvidado y su historia pasa a `olvidada`, también con nivel cognitivo
+(antes se veía «fuera»).
 
 **Dónde se calcula.** El directo acumula las series con cada registro y las poda con lo que olvida (cada saber entra en
 lo que queda con su último estado); una grabación las calcula al abrirse, con las mismas líneas que lee para su índice.
@@ -887,8 +913,9 @@ mínimo de 400 latidos da 108 KB de series en JSON y se calculan en 32 ms (semil
 - La expectativa: aciertos y sorpresas acumulados (`memoria`) y el error de predicción de cada sorpresa (`rpe` de los
   hechos `sorpresa` de la expectativa).
 - Un **carril por saber**: el color de cada tramo es su estado, la línea su confianza y las marcas sus hechos (● aprende,
-  ◆ duda, ✕ refuta); el cursor, el latido del reproductor. Filtros por tipo (proposición o requisito), clase, fuente y
-  estado en el latido elegido.
+  ◆ duda, ✕ refuta, ○ olvida, desde C10); el cursor, el latido del reproductor. Filtros por tipo (proposición o
+  requisito), clase, fuente (con la biblioteca, desde C10) y estado en el latido elegido. El lateral da todas las
+  fuentes del saber («del manual + de la biblioteca»).
 - Al pulsar un saber, su **historia completa** en el lateral: una frase («Nace en el latido 13 como hipótesis. Se
   demuestra en el latido 67.») y una fila por cada cambio de estado, confianza o fuente y por cada hecho (con la frase
   del diario; † si fue al morir). Cada latido lleva a ese latido.
@@ -989,14 +1016,13 @@ Otras: [lado a lado, vitalidad](img/t5b_analisis_lado_a_lado.png), [curvas de un
 
 - **Confianza de lo que sale de las 20** (nivel cognitivo): se enseña como «fuera». Con nivel completo (el de la
   aplicación) no falta. No hace falta campo nuevo.
-- **Biblioteca en las proposiciones**: el registro da `autoridad`, no su origen. Haría falta `saber[].fuente` en el
-  registro (cognitivo), con `fuente(p)` de `hechos.py` extendida a la biblioteca.
-- **Olvido al dormir**: una proposición olvidada se ve desaparecer (completo), pero no por qué. Haría falta el hecho
-  `olvida` (sección 5, fuera de v1).
 - **Causa del sueño** (elegido o forzado): sigue sin estar en la Onda de forma estructurada (sección 5).
 - **Daño con su causa**: «daño» es la vitalidad que baja; quién lo hizo solo sale en la muerte. Haría falta un campo
   `cuerpo.dano` con la causa del `Efecto` del latido.
 - **Tiempo y lecturas de cada Componente plástico**: lo mismo que en T5a (sección 14.4).
+
+Ya no faltan (C10, 29/11/2026): la **biblioteca en las proposiciones** (`saber[].fuente` y `saber[].fuentes`, sección 4)
+y el **olvido al dormir** (hecho `olvida`, sección 5).
 
 ## 16. Cierre técnico (T6a)
 
