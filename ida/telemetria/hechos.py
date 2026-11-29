@@ -21,6 +21,10 @@ Lo que se compara:
 - ``estrategia``: una estrategia que entra en las activas (``inicio``) o sale (``fin``, con su estado final).
 - ``duerme`` / ``despierta``: cambios del sueño del cuerpo (``despierta`` lleva el motivo que anota el Core).
 - ``muere``: el latido en que la vitalidad llega a cero, con la causa que da el Core.
+- ``olvida``: lo que estaba en el latido anterior y ya no está (hoy solo lo quita ``Memoria.consolidar`` al dormir):
+  proposiciones, requisitos y recuerdos agregados (verbo × clase), cada uno con su estado y su fuente al olvidarse, y
+  las aristas del mapa olvidadas, solo como contador. Se deduce comparando las dos instantáneas: no se llama a nada que
+  olvide.
 
 La fuente de cada proposición (``Fuentes``): ``herencia`` (marca de herencia), ``biblioteca`` (tiene autoridad y una
 lectura ``leido`` de la biblioteca la contestó en esta vida, según el registro de lecturas de la memoria), ``manual``
@@ -51,6 +55,11 @@ class _Instantanea:
     estrategias: Dict[str, Any] = field(default_factory=dict)              # id -> pieza (para leer su estado al salir)
     dormido: bool = False
     expectativa: Optional[Tuple[str, str, float]] = None                   # (verbo, clase, esperado)
+    # C10, para ``olvida``: cómo era cada saber (lo olvidado ya no se puede leer en la memoria)
+    detalle: Dict[Clave, Dict[str, Any]] = field(default_factory=dict)      # (sujeto, relación) -> estado, fuente...
+    fuente_req: Dict[Clave, str] = field(default_factory=dict)              # (verbo, objetivo) -> fuente
+    recuerdos: Dict[Clave, Tuple[int, float, str]] = field(default_factory=dict)   # (verbo, clase) -> n, media, fuente
+    aristas: Set[Tuple[str, str]] = field(default_factory=set)              # (origen, destino) del mapa
 
 
 def autoridad(p: Any) -> bool:
@@ -182,13 +191,27 @@ class Deductor:
     def _instantanea(self, org: Any, onda: Onda, logros: List[str]) -> _Instantanea:
         mem = org.memoria
         exp = mem.expectativa
+        reqs = _requisitos(org)
+        detalle: Dict[Clave, Dict[str, Any]] = {}
+        for p in mem.saber.values():
+            fuentes = self.fuentes_de(p)
+            detalle[(p.sujeto, p.relacion.name)] = {"estado": p.estado(onda.ciclo).name.lower(), "fuente": fuente(fuentes),
+                                                    "fuentes": list(fuentes), "confianza": round(float(p.confianza), 3)}
+        recuerdos: Dict[Clave, Tuple[int, float, str]] = {}
+        for (v, c), reg in mem.registros.items():
+            clave = (str(getattr(v, "value", v)), str(c))
+            recuerdos[clave] = (int(reg.n), round(float(reg.media), 3), self.fuentes.recuerdo(clave, reg))
         return _Instantanea(
-            saber={(p.sujeto, p.relacion.name): p.estado(onda.ciclo).name.lower() for p in mem.saber.values()},
-            requisitos={k: _firma(r) for k, r in _requisitos(org).items()},
+            saber={k: d["estado"] for k, d in detalle.items()},
+            requisitos={k: _firma(r) for k, r in reqs.items()},
             logros=set(logros),
             estrategias=dict(onda.estrategias),
             dormido=bool(org.soma.dormido),
             expectativa=(str(exp.verbo.value), str(exp.clase), float(exp.esperado)) if exp is not None else None,
+            detalle=detalle,
+            fuente_req={k: str(r.fuente) for k, r in reqs.items()},
+            recuerdos=recuerdos,
+            aristas={(str(o), str(d)) for o, vecinos in mem.mapa.items() for d in vecinos},
         )
 
     def deducir(self, org: Any, onda: Onda, registro: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -205,6 +228,7 @@ class Deductor:
         self._accion(registro.get("accion"), hechos)
         self._saber(org, onda, previo, ahora, hechos)
         self._requisitos(org, previo, ahora, hechos)
+        self._olvida(previo, ahora, hechos)
         self._sorpresas(onda, previo, hechos)
         hechos.extend({"tipo": "logro", "nombre": n} for n in logros if n not in previo.logros)
         self._estrategias(previo, ahora, hechos)
@@ -254,6 +278,24 @@ class Deductor:
         reqs = _requisitos(org)
         for clave in cambiados:
             hechos.append({"tipo": "aprende", "saber": "requisito", **requisito(clave, reqs[clave])})
+
+    @staticmethod
+    def _olvida(previo: _Instantanea, ahora: _Instantanea, hechos: List[Dict[str, Any]]) -> None:
+        """Un hecho ``olvida`` con todo lo que estaba en el latido anterior y ya no está, tal como era entonces."""
+        saberes: List[Dict[str, Any]] = []
+        for (sujeto, rel), d in sorted(previo.detalle.items()):
+            if (sujeto, rel) not in ahora.detalle:
+                saberes.append({"saber": "proposicion", "clase": sujeto, "relacion": rel, **d})
+        for (verbo, clase), firma in sorted(previo.requisitos.items()):
+            if (verbo, clase) not in ahora.requisitos:
+                saberes.append({"saber": "requisito", "verbo": verbo, "clase": clase, "confirmado": bool(firma[3]),
+                                "fuente": previo.fuente_req.get((verbo, clase), "")})
+        for (verbo, clase), (n, media, origen) in sorted(previo.recuerdos.items()):
+            if (verbo, clase) not in ahora.recuerdos:
+                saberes.append({"saber": "recuerdo", "verbo": verbo, "clase": clase, "n": n, "media": media, "fuente": origen})
+        aristas = len(previo.aristas - ahora.aristas)
+        if saberes or aristas:
+            hechos.append({"tipo": "olvida", "saberes": saberes, "aristas": aristas})
 
     def cierre(self, org: Any, onda: Onda, registro: Dict[str, Any]) -> List[Dict[str, Any]]:
         """Los hechos de lo aprendido al morir (``Organismo._aprender_de_la_muerte``, después del último latido): solo lo

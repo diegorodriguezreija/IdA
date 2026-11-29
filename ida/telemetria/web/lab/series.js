@@ -6,7 +6,7 @@
 // Una diferencia: la Score de la colección (ida/historico.py, calcular_fitness) se calcula en el servidor; con un fichero
 // cargado la columna «score» va vacía y Análisis enseña la puntuación del mundo.
 
-const HECHOS_SERIES = new Set(['nace', 'primera_vez', 'aprende', 'logro', 'peligro', 'sorpresa', 'duda', 'refuta', 'muere', 'duerme', 'despierta']);
+const HECHOS_SERIES = new Set(['nace', 'primera_vez', 'aprende', 'logro', 'peligro', 'sorpresa', 'duda', 'refuta', 'muere', 'duerme', 'despierta', 'olvida']);
 const VITALES = ['vitalidad', 'alimentacion', 'energia', 'descanso'];
 const QUIMICA = ['dopamina', 'placer', 'estres'];
 const INDICADORES = ['peligro', 'tension', 'calma'];
@@ -26,6 +26,9 @@ export function fuenteSaber(s) {
 
 export const claveProposicion = (sujeto, relacion) => `p|${sujeto}|${relacion}`;
 export const claveRequisito = (verbo, clase) => `r|${verbo}|${clase}`;
+// La clave de un saber olvidado (hecho «olvida», C10); null para un recuerdo agregado (no tiene carril).
+const claveOlvidada = (s) => (s.saber === 'proposicion' ? claveProposicion(s.clase, s.relacion)
+  : s.saber === 'requisito' ? claveRequisito(s.verbo, s.clase) : null);
 
 export class Series {
   constructor() {
@@ -101,6 +104,8 @@ export class Series {
   }
 
   anadirSaber(r, n, hechos) {
+    const olvidadas = new Set();
+    for (const h of hechos) if (h.tipo === 'olvida') for (const s of h.saberes || []) olvidadas.add(claveOlvidada(s));
     if (Array.isArray(r.saber)) {
       const vistos = new Set();
       for (const s of r.saber) {
@@ -114,7 +119,7 @@ export class Series {
       for (const [clave, p] of this.saber) {
         const u = p.historia[p.historia.length - 1];
         if (p.tipo === 'proposicion' && !vistos.has(clave) && u && u[2] !== 'fuera' && u[2] !== 'olvidada') {
-          this.paso(p, n, r, r.nivel === 'completo' ? 'olvidada' : 'fuera', null, p.fuente);
+          this.paso(p, n, r, r.nivel === 'completo' || olvidadas.has(clave) ? 'olvidada' : 'fuera', null, p.fuente);
         }
       }
     }
@@ -128,6 +133,7 @@ export class Series {
       }
     }
     for (const h of hechos) {
+      if (h.tipo === 'olvida') this.anadirOlvido(r, n, h);
       if (!['aprende', 'duda', 'refuta'].includes(h.tipo)) continue;
       const req = h.saber === 'requisito';
       const clave = req ? claveRequisito(h.verbo, h.clase) : claveProposicion(h.clase, h.relacion);
@@ -141,6 +147,23 @@ export class Series {
       if (req) estado = h.confirmado ? 'confirmado' : 'sin_confirmar';
       p.eventos.push({ n, vida: r.vida, latido: r.latido, tipo: h.tipo, estado, confianza: num(h.confianza), ...(r.cierre ? { cierre: true } : {}) });
       if (!Array.isArray(req ? r.requisitos : r.saber)) this.paso(p, n, r, String(estado), num(h.confianza), p.fuente);
+    }
+  }
+
+  /** Lo olvidado (C10): un evento «olvida» en cada proposición y requisito, y su historia pasa a «olvidada». */
+  anadirOlvido(r, n, h) {
+    for (const s of h.saberes || []) {
+      const clave = claveOlvidada(s);
+      if (clave === null) continue;
+      if (!this.saber.has(clave)) {
+        this.saber.set(clave, s.saber === 'requisito' ? { tipo: 'requisito', verbo: s.verbo, clase: s.clase, historia: [], eventos: [] }
+          : { tipo: 'proposicion', sujeto: s.clase, relacion: s.relacion, historia: [], eventos: [] });
+      }
+      const p = this.saber.get(clave);
+      if (s.fuente && !p.fuente) p.fuente = s.fuente;
+      p.eventos.push({ n, vida: r.vida, latido: r.latido, tipo: 'olvida', estado: 'olvidada', confianza: num(s.confianza) });
+      const u = p.historia[p.historia.length - 1];
+      if (!u || u[2] !== 'olvidada') this.paso(p, n, r, 'olvidada', null, p.fuente);
     }
   }
 

@@ -107,6 +107,7 @@ HECHOS: Dict[str, Dict[str, Any]] = {
     "duerme": {},
     "despierta": {"motivo": "str"},
     "muere": {"causa": "str", "latidos": "int", "puntuacion": ("map", "any")},
+    "olvida": {"saberes": ("list", {"saber": "str", "clase": "str", "fuente": "str"}), "aristas": "int"},   # C10
 }
 
 # Parámetros obligatorios según la variante de ``aprende`` (``saber``).
