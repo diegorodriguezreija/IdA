@@ -27,7 +27,7 @@ Lo que se compara:
   olvide.
 
 La fuente de cada proposición (``Fuentes``): ``herencia`` (marca de herencia), ``biblioteca`` (tiene autoridad y una
-lectura ``leido`` de la biblioteca la contestó en esta vida, según el registro de lecturas de la memoria), ``manual``
+lectura ``leido`` de la biblioteca la afirmó o la negó en esta vida, según el registro de lecturas de la memoria), ``manual``
 (tiene autoridad que no viene de la biblioteca, o ya la tenía al nacer) y ``experiencia`` (confirmaciones o
 refutaciones propias, más allá de las que pone la herencia; o ninguna otra fuente). ``fuentes`` son todas, en ese
 orden, y ``fuente`` (la principal) es la primera: sin biblioteca, la misma regla de antes (herencia, manual,
@@ -37,7 +37,7 @@ experiencia).
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from ida.nucleo.biblioteca import EstadoLectura
+from ida.nucleo.biblioteca import EstadoLectura, Veredicto
 from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.onda import Onda
 from ida.nucleo.vocabulario import Relacion
@@ -45,6 +45,7 @@ from ida.nucleo.vocabulario import Relacion
 Firma = Tuple[Any, ...]
 Clave = Tuple[str, str]            # (sujeto, nombre de la relación) o (verbo, clase)
 ORDEN_FUENTES = ("herencia", "biblioteca", "manual", "experiencia")   # ``fuente`` es la primera de ``fuentes``
+VEREDICTOS_DE_AUTORIDAD = frozenset({Veredicto.AFIRMA.value, Veredicto.NIEGA.value})   # los que cambian ``c_aut``
 
 
 @dataclass
@@ -70,12 +71,15 @@ def autoridad(p: Any) -> bool:
 def leidas(org: Any) -> Set[Clave]:
     """Las proposiciones que la biblioteca contestó en esta vida: las claves de la respuesta de cada lectura ``leido``
     del registro de lecturas de la memoria (``Memoria.lecturas``, ``RegistroLectura.respuesta``, que escribe ``Estudio``
-    al aplicar la autoridad de la biblioteca). Solo lee."""
+    al aplicar la autoridad de la biblioteca) con veredicto ``afirma`` o ``niega``: con ``no_sabe`` o ``invalido``,
+    ``Proposicion.aplicar_autoridad`` no cambia nada. Solo lee."""
     claves: Set[Clave] = set()
     for reg in list(getattr(org.memoria, "lecturas", None) or []):
         if reg.estado != EstadoLectura.LEIDO or not reg.respuesta:
             continue
-        for k in reg.respuesta:
+        for k, v in reg.respuesta.items():
+            if not isinstance(v, dict) or v.get("veredicto") not in VEREDICTOS_DE_AUTORIDAD:
+                continue
             sujeto, _, relacion = str(k).rpartition(":")
             claves.add((sujeto, relacion))
     return claves
