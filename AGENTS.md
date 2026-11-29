@@ -7,6 +7,7 @@ Gran parte del código de IdA se escribió con agentes de IA bajo la dirección 
 Antes de cualquier cambio, lee:
 
 - [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md): la referencia de diseño (decisiones D1 a D17 y cómo se cambian). Manda sobre cualquier otro documento.
+- [`docs/MARCO_TEORICO.md`](docs/MARCO_TEORICO.md) y [`docs/VISION.md`](docs/VISION.md): horizonte exploratorio y no vinculante (marcos teóricos, puentes con la neurociencia y visión a largo plazo). Orientan las decisiones, pero no mandan: si chocan con DISENO_COMPONENTES.md, manda DISENO_COMPONENTES.md.
 - [`docs/DISENO_OBSERVABILIDAD.md`](docs/DISENO_OBSERVABILIDAD.md) manda sobre la telemetría, la antesala, el Vivero, el Laboratorio y la grabación (decisiones O1–O18). Nada de esa línea puede cambiar la conducta de IdA.
 - [`doc-repositorio/07_DISENO_VISUAL.md`](doc-repositorio/07_DISENO_VISUAL.md): el latido y los Componentes del núcleo y de cada mundo, en diagramas.
 - [`docs/PENDIENTES.md`](docs/PENDIENTES.md): qué queda por hacer y en qué orden (limpieza C, conducta B, validación V y M).
@@ -29,6 +30,7 @@ La reorganización por Componentes (fase A) está en `main` con la etiqueta `cra
   - En mínimo y archivos, `benchmark.py` pareado (N = 10) con `--plazo-logico 40`, frente a `datos/benchmark/v5_*_logico40.json`, sin empeoramiento significativo.
   - Se informa también de cada logro con un cambio significativo, aunque no decida.
   - Si no se cumple: un diagnóstico y una ronda. Si sigue sin cumplirse, el cambio queda tras un parámetro del cuerpo o del `Perfil` con el valor de la fase A, y se documenta como resultado negativo.
+- **El presupuesto de Crafter se cuenta en pasos del entorno** (`env.step`, P0), no en latidos: `evaluar_crafter.py --pasos N` da N pasos del entorno (N + 1 como mucho, por la segunda primitiva de una sinergia) y la referencia de D17 es `datos/evaluacion/v52_31.json` y `v52_32.json`. `--contar latidos` solo sirve para comparar con los datos anteriores (`v5_*.json`, `datos/equivalencia/`).
 - **Comprobar la equivalencia antes de tocar conducta:** en pasos que no cambian conducta, `.venv\Scripts\python.exe herramientas/equivalencia.py` debe terminar en `EQUIVALENCIA: OK`.
 - **Componentes de mundo:**
   - se declaran en el registro del mundo (`añade` o `sustituye`), nunca por el nombre de un fichero;
