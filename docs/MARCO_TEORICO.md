@@ -124,7 +124,7 @@ Si un mundo cambia sus reglas (por ejemplo, un material que dejaba pasar a un en
 
 La arquitectura de IdA ya distingue la confianza empírica (`c_exp`) de la autoridad externa (`c_aut`). El paso siguiente es consolidar que la **sorpresa repetida** invalide hechos heredados o declarados y fuerce a S3 a buscar alternativas, verificándolo sistemáticamente mediante baterías de perturbaciones.
 
-**[Nota de revisión]** Para verlo hace falta que el registro del latido diga la fuente de cada saber (`saber[].fuente`, que distinga manual y biblioteca) y lo que se olvida (el hecho `olvida`), hoy en la sección 15.8 de `DISENO_OBSERVABILIDAD.md`. Para medirlo, V2 (la batería de perturbaciones).
+**[Nota de revisión]** Para verlo hace falta que el registro del latido diga la fuente de cada saber (`saber[].fuente`, que distinga manual y biblioteca) y lo que se olvida (el hecho `olvida`), que están en el registro desde C10 (secciones 4 y 5 de `DISENO_OBSERVABILIDAD.md`). Para medirlo, V2 (la batería de perturbaciones).
 
 ### 3.3 Desacoplamiento real del cuerpo y del espacio
 

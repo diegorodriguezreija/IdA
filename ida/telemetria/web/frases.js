@@ -190,8 +190,34 @@ export function causaMuerte(mundo, causa) {
 /** Icono de cada tipo de hecho en el diario. */
 export const ICONOS_HECHO = {
   nace: '🌱', primera_vez: '✨', aprende: '💡', duda: '🤔', refuta: '✖️', sorpresa: '❗', logro: '🏅', peligro: '⚠️',
-  estrategia: '🧭', duerme: '🌙', despierta: '☀️', muere: '🕯️',
+  estrategia: '🧭', duerme: '🌙', despierta: '☀️', muere: '🕯️', olvida: '🍂',
 };
+
+/**
+ * Lo olvidado (hecho «olvida», C10): la primera cosa en frase (una proposición si la hay) y cuántas más; las aristas
+ * del mapa, solo como número. h.saberes: [{saber: proposicion|requisito|recuerdo, ...}], h.aristas.
+ */
+export function olvidoFrase(mundo, h) {
+  const saberes = h.saberes || [];
+  const caminos = Number(h.aristas) || 0;
+  let s = '';
+  if (saberes.length) {
+    const primero = saberes.find((x) => x.saber === 'proposicion') || saberes[0];
+    const accion = () => accionFrase(mundo, primero.verbo, primero.clase, '', 'inf');
+    const frase = primero.saber === 'proposicion' ? t('hecho.olvida', { frase: minuscula(saberFrase(mundo, primero)) })
+      : primero.saber === 'requisito' ? t('hecho.olvida_requisito', { accion: accion() })
+        : t('hecho.olvida_recuerdo', { accion: accion() });
+    s = saberes.length > 1 ? t('hecho.olvida_mas', { frase, n: saberes.length - 1 }) : frase;
+  }
+  if (caminos) s = s ? t('hecho.olvida_y_caminos', { frase: s, n: caminos }) : t('hecho.olvida_caminos', { n: caminos });
+  return capital(contraer(s));
+}
+
+/** Los nombres de todas las fuentes de un saber («Manual + Biblioteca»), para el título de su etiqueta. */
+export function fuentesNombre(p, nombre = (f) => t(`fuente.${f}`)) {
+  const fuentes = Array.isArray(p.fuentes) && p.fuentes.length ? p.fuentes : [fuenteDe(p)];
+  return fuentes.map(nombre).join(' + ');
+}
 
 /** Un hecho del registro en frase (sección 5). Devuelve '' para lo que no se cuenta. */
 export function hechoFrase(mundo, h) {
@@ -220,6 +246,7 @@ export function hechoFrase(mundo, h) {
     case 'duerme': return t('hecho.duerme');
     case 'despierta': return t(h.motivo === 'alarma' ? 'hecho.despierta_alarma' : h.motivo === 'descansado' ? 'hecho.despierta_descansada' : 'hecho.despierta');
     case 'muere': return t('hecho.muere', { causa: causaMuerte(mundo, h.causa), latidos: h.latidos });
+    case 'olvida': return olvidoFrase(mundo, h);
     default: return '';
   }
 }
@@ -247,6 +274,7 @@ export function barrasDelCuerpo(mundo) {
 /** Las clases que aparecen en un hecho (para su sprite). */
 export function claseDeHecho(h) {
   if (h.clase) return h.clase;
+  if (h.tipo === 'olvida') return (h.saberes || [])[0]?.clase || null;
   if (h.tipo === 'muere') return h.causa;
   return null;
 }

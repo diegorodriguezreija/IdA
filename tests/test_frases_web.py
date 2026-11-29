@@ -168,6 +168,8 @@ PLANTILLAS_HECHO = {
     "logro": ["hecho.logro"], "peligro": ["hecho.peligro", "hecho.peligro_hipotesis"],
     "estrategia": ["hecho.plan_inicio", "hecho.plan_fin"], "duerme": ["hecho.duerme"],
     "despierta": ["hecho.despierta", "hecho.despierta_alarma", "hecho.despierta_descansada"], "muere": ["hecho.muere"],
+    "olvida": ["hecho.olvida", "hecho.olvida_requisito", "hecho.olvida_recuerdo", "hecho.olvida_mas", "hecho.olvida_caminos",
+               "hecho.olvida_y_caminos"],
 }
 
 

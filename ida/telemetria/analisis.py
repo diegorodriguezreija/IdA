@@ -7,9 +7,10 @@ esto cambia la conducta de IdA (O3). Tres piezas:
   largo del tiempo, en columnas (una lista por serie, alineada con ``n``, la posición del registro en su fuente). Las
   grabaciones la calculan al abrirse (``laboratorio._Abierta``) y el directo, con cada registro (``laboratorio.Directo``).
 - La historia de cada proposición y de cada requisito: cuándo nace, cómo cambia su confianza y su estado, de qué fuente
-  es y cuándo da hechos (``aprende``, ``duda``, ``refuta``). Con nivel cognitivo el registro solo trae las 20
+  es y cuándo da hechos (``aprende``, ``duda``, ``refuta``, ``olvida``). Con nivel cognitivo el registro solo trae las 20
   proposiciones de más confianza (``saber``): una que sale de esas 20 queda «fuera» (no se sabe su confianza) hasta que
-  vuelve; con nivel completo el ``saber`` es entero y la que desaparece se ha olvidado. Los hechos se ven siempre.
+  vuelve; con nivel completo el ``saber`` es entero y la que desaparece se ha olvidado. Desde C10 el hecho ``olvida``
+  dice qué se olvidó también en cognitivo y en vital. Los hechos se ven siempre.
 - ``comparar_estirpes``: dos linajes (``Vivero.estirpe``) generación a generación.
 - ``reducir`` (T6a): las series de una grabación larga, una fila de cada ``k`` (``?cada=k``; sin él, las justas para no
   pasar de ``MAX_PUNTOS``), conservando las filas de los hechos marcados, los cierres y el principio y el fin de cada vida.
@@ -26,7 +27,7 @@ from ida.historico import calcular_fitness
 
 # Hechos que las vistas marcan sobre las series (los cambios de estrategia, muchos y técnicos, no).
 HECHOS_SERIES = frozenset({"nace", "primera_vez", "aprende", "logro", "peligro", "sorpresa", "duda", "refuta", "muere",
-                           "duerme", "despierta"})
+                           "duerme", "despierta", "olvida"})
 VITALES = ("vitalidad", "alimentacion", "energia", "descanso")
 QUIMICA = ("dopamina", "placer", "estres")
 INDICADORES = ("peligro", "tension", "calma")
@@ -52,8 +53,10 @@ def _num(x: Any) -> Optional[float]:
 
 
 def fuente_saber(s: Dict[str, Any]) -> str:
-    """La fuente de una proposición del campo ``saber`` (como ``hechos.fuente``): ``herencia``, ``manual`` o
-    ``experiencia``. La biblioteca solo se distingue en los requisitos (sección 12, límites conocidos)."""
+    """La fuente principal de una proposición del campo ``saber``: la que da el registro (``fuente``, desde C10, con la
+    biblioteca) o, en las grabaciones de antes, ``herencia``, ``manual`` (autoridad) o ``experiencia``."""
+    if s.get("fuente"):
+        return str(s["fuente"])
     if s.get("heredada"):
         return "herencia"
     if s.get("autoridad"):
@@ -67,6 +70,15 @@ def clave_proposicion(sujeto: Any, relacion: Any) -> str:
 
 def clave_requisito(verbo: Any, clase: Any) -> str:
     return f"r|{verbo}|{clase}"
+
+
+def _clave_olvidada(s: Dict[str, Any]) -> Optional[str]:
+    """La clave de un saber olvidado (``olvida.saberes[]``); ``None`` para un recuerdo agregado (no tiene carril)."""
+    if s.get("saber") == "proposicion":
+        return clave_proposicion(s.get("clase"), s.get("relacion"))
+    if s.get("saber") == "requisito":
+        return clave_requisito(s.get("verbo"), s.get("clase"))
+    return None
 
 
 def score_de(mundo: str, registro: Dict[str, Any]) -> float:
@@ -159,6 +171,7 @@ class Series:
     def _saber(self, r: Dict[str, Any], n: int, hechos: List[Dict[str, Any]]) -> None:
         nivel = r.get("nivel")
         vistos = set()
+        olvidadas = {_clave_olvidada(s) for h in hechos if h.get("tipo") == "olvida" for s in (h.get("saberes") or [])}
         if isinstance(r.get("saber"), list):
             for s in r["saber"]:
                 clave = clave_proposicion(s.get("sujeto"), s.get("relacion"))
@@ -166,11 +179,13 @@ class Series:
                 p = self.saber.setdefault(clave, {"tipo": "proposicion", "sujeto": s.get("sujeto"), "relacion": s.get("relacion"),
                                                   "historia": [], "eventos": []})
                 p["fuente"] = fuente_saber(s)
+                if isinstance(s.get("fuentes"), list):   # C10: todas las fuentes, para el lateral de Epistemología
+                    p["fuentes"] = [str(f) for f in s["fuentes"]]
                 self._paso(p, n, r, str(s.get("estado")), _num(s.get("confianza")), p["fuente"])
             # La que estaba y ya no está: fuera de las 20 (cognitivo) u olvidada (completo, el saber es entero).
             for clave, p in self.saber.items():
                 if p["tipo"] == "proposicion" and clave not in vistos and p["historia"] and p["historia"][-1][2] not in ("fuera", "olvidada"):
-                    self._paso(p, n, r, "olvidada" if nivel == "completo" else "fuera", None, p.get("fuente"))
+                    self._paso(p, n, r, "olvidada" if nivel == "completo" or clave in olvidadas else "fuera", None, p.get("fuente"))
         if isinstance(r.get("requisitos"), list):
             for q in r["requisitos"]:
                 clave = clave_requisito(q.get("verbo"), q.get("clase"))
@@ -180,6 +195,8 @@ class Series:
                 self._paso(p, n, r, "confirmado" if q.get("confirmado") else "sin_confirmar", _num(q.get("confianza")), p["fuente"])
         for h in hechos:
             tipo = h.get("tipo")
+            if tipo == "olvida":
+                self._olvida(r, n, h)
             if tipo in ("aprende", "duda", "refuta"):
                 if h.get("saber") == "requisito":
                     clave = clave_requisito(h.get("verbo"), h.get("clase"))
@@ -198,6 +215,26 @@ class Series:
                 # Sin el campo saber (nivel vital), la historia sale solo de los hechos.
                 if not isinstance(r.get("saber" if h.get("saber") != "requisito" else "requisitos"), list):
                     self._paso(p, n, r, str(estado), _num(h.get("confianza")), p.get("fuente"))
+
+    def _olvida(self, r: Dict[str, Any], n: int, h: Dict[str, Any]) -> None:
+        """Lo olvidado (C10): un evento ``olvida`` en cada proposición y requisito, y su historia pasa a «olvidada» (si el
+        campo ``saber`` del registro no lo ha hecho ya). Los recuerdos agregados no tienen carril."""
+        for s in h.get("saberes") or []:
+            clave = _clave_olvidada(s)
+            if clave is None:
+                continue
+            if s.get("saber") == "requisito":
+                nuevo: Dict[str, Any] = {"tipo": "requisito", "verbo": s.get("verbo"), "clase": s.get("clase"), "historia": [],
+                                         "eventos": []}
+            else:
+                nuevo = {"tipo": "proposicion", "sujeto": s.get("clase"), "relacion": s.get("relacion"), "historia": [], "eventos": []}
+            p = self.saber.setdefault(clave, nuevo)
+            if s.get("fuente"):
+                p.setdefault("fuente", s["fuente"])
+            p["eventos"].append({"n": n, "vida": r.get("vida"), "latido": r.get("latido"), "tipo": "olvida", "estado": "olvidada",
+                                 "confianza": _num(s.get("confianza"))})
+            if not p["historia"] or p["historia"][-1][2] != "olvidada":
+                self._paso(p, n, r, "olvidada", None, p.get("fuente"))
 
     @staticmethod
     def _paso(p: Dict[str, Any], n: int, r: Dict[str, Any], estado: str, confianza: Optional[float], fuente: Optional[str]) -> None:
