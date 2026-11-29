@@ -2,6 +2,7 @@
 
 **Fecha:** 24/11/2026. **Estado:** la fase A está cerrada (`reorg-a8`) y da la misma conducta que `crafter-general-v4` en Crafter, mínimo, archivos y ajedrez ([`COMPARACION_MUNDOS.md`](COMPARACION_MUNDOS.md)).
 **Fuentes:** la revisión del arquitecto y una segunda evaluación independiente, hechas el 24/11/2026.
+**Horizonte:** [MARCO_TEORICO.md](MARCO_TEORICO.md) y [VISION.md](VISION.md) (exploratorios, no vinculantes).
 
 Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se tacha aquí con su commit y se apunta en el registro de cambios de [`DISENO_COMPONENTES.md`](DISENO_COMPONENTES.md) si toca el diseño.
 
@@ -27,6 +28,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | C7b | **Mínimo registra su cuerpo (fase B, con B8).** Mínimo da ubicaciones `celda_x_y` y `datos["pos"]` sin registrar cuerpo: desde C1 lo general no ve su posición (sin efecto hoy: 0 llamadas a esas vías en 5 semillas × 3000 latidos). `ida/s1/comun.py` `_hacia` calcula todavía una distancia L1 sobre `datos["pos"]`, y Amenaza, `requisito.distancias` y `s3/comun._pos` leen `datos["pos"]` como par de enteros. Que mínimo registre un cuerpo con espacio y que esas lecturas pasen al cuerpo. Cambia la conducta de mínimo: criterio D17 con su benchmark pareado | D10 |
 | C8 | **Causa de muerte pública.** `ida/telemetria/hechos.py` llama a `Organismo._causa_de_muerte` (privado, de consulta pura). Exponerla como método público del Core y usarla desde los hechos. Con equivalencia | Que la telemetría no dependa de privados |
 | C9 | **Aprendizaje de `Estudio` como texto.** `Estudio` deja `notas["aprendizaje"]` como cadena en vez de lista, y la consola la imprime carácter a carácter (se conservó en T1 para que la consola fuera idéntica byte a byte). Corregir. Cambia la salida de la consola pero no la conducta: equivalencia | Defecto heredado |
+| C10 | **Telemetría para la revisión de creencias.** Que el registro del latido diga la fuente de cada saber (`saber[].fuente`: manual, biblioteca, experiencia, herencia) y emita el hecho `olvida` (sección 15.8 de DISENO_OBSERVABILIDAD.md). Solo lectura del observador: equivalencia e invariancia | MARCO_TEORICO 3.2; VISION 2.2 y 7.3 |
 | C11 | ~~**Herramientas de diagnóstico rotas.** `diagnostico_bucle`, `diagnostico_intensidad`, `diagnostico_tribunal` y `diagnostico_sitio` fallaban, y `diagnostico_sitio` y `diagnostico_paso3` medían en vacío con `sin_estrategias_propias`~~ Cerrado (28/11/2026, `f6c3eb6`, rama `medicion/p0-pasos-entorno`): `bucle`, `intensidad` y `tribunal` piden `nivel="cognitivo"` a `ejecutar` (sin consola el registro llegaba `None`) y leen la acción del registro v1 (`accion.verbo`, `.objetivo`, `.motivo`); `tribunal` reutilizaba la variable `original` y con `--sin-estrategias-propias` llamaba a `PerseguirMetas.proponer`; `sitio` importa `Recinto` de `ida/mundos/crafter/s1/interpretar/recinto.py`. `deuda14`, `sin_meta`, `sitio` y `paso3` ya no pasan `sin_estrategias_propias` a `evaluar()`: desde A6a (`002c1d5`) ese «suelo» quita `Recinto`, `SalirDelRecinto` y los opcionales, y `sitio` salía vacío (0 casos en 3000 latidos). Los que llaman a `evaluar()` fijan `contar="latidos"`, como en sus datos guardados | Que los diagnósticos sigan midiendo lo que medían |
 
 ## B · Cambios de conducta (fase B, criterio D17)
@@ -44,6 +46,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | B9 | **Retención del linaje.** `Linaje` conserva hasta 20 generaciones (las de más puntos): en estirpes largas, la línea de tiempo del Vivero tiene huecos. Conservar también las más recientes. Puede cambiar el legado heredado: criterio D17 | Hallado en T4b |
 | B10 | **Activación separada del estrés.** La activación de la emoción de S2 es hoy el propio estrés (`ida/s2/sentir/emocion.py:17`). En el afecto nuclear (Russell), activación y valencia son ejes independientes: hace falta activación agradable (la excitación de un logro). Cambia lo que atiende S2: criterio D17 | Hallado en T5b (Biología) |
 | B11 | **La dopamina no modula nada.** `soma.dopamina` se calcula como error de predicción, pero ningún Componente la lee; el aprendizaje usa el error directamente. En biología, la dopamina fásica dirige la plasticidad (Schultz) y modula el vigor y la exploración. Que module la plasticidad y la exploración: criterio D17 | Hallado en T5b (Biología) |
+| B12 | **`ValoracionCrafter` (fuga de rasgos valorados).** Lleva a la escena los rasgos «nutritivo» y «recurso» del manual y la novedad: es la fuga que D4 señala en Crafter. Sin ella se pierden unos 4 puntos junto con `Recinto` y `SalirDelRecinto` (P0). Convertirla en mecanismo general o que `Apetencia` aprenda lo mismo por sí sola. Criterio D17 | P0 (medición sin piezas de mundo) |
 
 ## Mediciones y validación
 
@@ -97,12 +100,16 @@ Para T6b, de T6a (27/11/2026): ~~(1) en una instalación no editable, sin `--dat
 
 T5a: análogos revisados por el arquitecto (9 corregidos: Exterocepción, Regulación, Saliencia, Objeto, Petición S1 y S2, Acción S1, Emoción y Sujeto). Objeto usa 7 (Miller) y la estimación actual es unos 4 (Cowan, 2001): si se quisiera acercar, es conducta (fase B, D17).
 
-## Orden propuesto (25/11/2026)
+## Orden propuesto (29/11/2026)
 
-Objetivo: dejar el sistema limpio antes de retos nuevos (un mundo nuevo o mejorar la Score).
+Objetivo inmediato: que IdA pueda entrar en el ranking de Crafter (External Knowledge) sin objeciones, sin reglas escritas para Crafter. Hecho: P0 (presupuesto en pasos del entorno; referencia D17 = datos/evaluacion/v52_31.json y v52_32.json) y README honesto (las tres piezas de Crafter declaradas y medidas: +4,0 puntos [2,9; 5,1]).
 
-0. Línea T cerrada (27/11/2026, etiqueta crafter-general-v5.2).
-1. Limpieza cerrada (25/11/2026, etiqueta crafter-general-v5.1): C1, C1b, C2, C3, C4, C5, C6 y C7a. Conducta idéntica a crafter-general-v5, que sigue siendo la referencia de D17.
-2. Fase B, primero la deuda de diseño (donde el mundo aún piensa por el organismo): B6, B7, B5 y B8 con C7b. Cada uno con D17.
-3. Fase B, fidelidad del latido: B1, B2, B3 y B4.
-4. Prueba de limpieza: V3 (un segundo mundo de cuadrícula sin tocar lo general) y V1 (semillas 41 y 42). Después V2 y M.
+**Semillas:** 31 y 32 para desarrollar; 41 y 42 para validar (una mejora solo se acepta si también mejora con ellas); 1000–1009 reservadas para M7, no se tocan antes.
+
+1. V1: medición oficial con las semillas 41 y 42 (validación de la referencia).
+2. Fugas del adaptador de Crafter, cada una con D17: B7 (atribución del daño) y después B5 (recorte a 14 entidades). Antes, C10 (telemetría, sin cambio de conducta).
+3. Mejoras de Score solo con mecanismos generales (pasan test_pureza y test_conceptos, nada nuevo en ida/mundos/crafter, sin empeorar mínimo ni archivos en el benchmark de D17): herramientas (deuda 14), supervivencia nocturna (deuda 11 y M2), luchar (deuda 12) y, si conviene, B11. Criterio de mejora: Δ ≥ +0,5 puntos con el límite inferior del IC > 0 en desarrollo, confirmado en validación.
+4. Química con sentido: B11 y B10 (si no entraron en el punto 3), y B12.
+5. V2: batería de perturbaciones.
+6. M7: evaluación publicable (1M de pasos del entorno, semillas 1000–1009) sobre la versión final.
+7. Recomendado: V3 (un segundo mundo de cuadrícula sin tocar lo general). El resto de la fase B (B1–B4, B6, B8, B9 y C7b) y la escalera de VISION.md, después.
