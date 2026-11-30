@@ -24,10 +24,8 @@ Pos = Tuple[int, int]
 DISPONIBLES = ["noop", "move_left", "move_right", "move_up", "move_down", "do", "sleep", "place_table", "make_wood_pickaxe"]
 
 
-def _ctx(aqui: Pos, cara: Pos, ext: Optional[Dict[str, Pos]] = None, vista: Optional[Dict[str, List[int]]] = None) -> Any:
-    yo = Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": f"celda_{aqui[0]}_{aqui[1]}",
-                                                      "cuerpo": {"orientacion": cara,
-                                                                 "vista": {k: {"clase": k.rsplit("_", 1)[0], "pos": v} for k, v in (vista or {}).items()}}})
+def _ctx(aqui: Pos, cara: Pos, ext: Optional[Dict[str, Pos]] = None) -> Any:
+    yo = Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": f"celda_{aqui[0]}_{aqui[1]}", "cuerpo": {"orientacion": cara}})
     piezas = {"Propiocepcion": {"yo": yo},
               "Exterocepcion": {i: Pieza(id=i, tipo="Exterocepcion", carga={"clase": i.split("_")[0], "rasgos": {}, "datos": {"pos": p}})
                                 for i, p in (ext or {}).items()}}
@@ -60,12 +58,13 @@ def test_golpe_con_y_sin_giro(verbo):
     assert m.primitivas(_intencion(verbo, "arbol_3_5"), _ctx((5, 5), (-1, 0)), DISPONIBLES) == []
 
 
-def test_objetivo_sin_coordenadas_por_pieza_y_por_vista():
+def test_objetivo_sin_coordenadas_por_pieza():
+    """B5: la posición de un objetivo sin coordenadas en el id sale solo de su pieza Exterocepcion (ya no hay ``vista``)."""
     m = MotorCuadricula()
-    ctx = _ctx((5, 5), (0, 1), ext={"vaca_1": (5, 6)}, vista={"vaca_2": [6, 5], "vaca_1": [0, 0]})
-    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_1"), ctx, DISPONIBLES) == ["do"]               # la pieza manda
-    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_2"), ctx, DISPONIBLES) == ["move_right", "do"]  # solo en la vista
-    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_3"), ctx, DISPONIBLES) == []
+    ctx = _ctx((5, 5), (0, 1), ext={"vaca_1": (5, 6), "vaca_2": (6, 5)})
+    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_1"), ctx, DISPONIBLES) == ["do"]
+    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_2"), ctx, DISPONIBLES) == ["move_right", "do"]
+    assert m.primitivas(_intencion(Verbo.ATACAR, "vaca_3"), ctx, DISPONIBLES) == []           # no se percibe: nada
 
 
 def test_usar_dormir_y_el_resto():
@@ -240,9 +239,10 @@ def test_el_efecto_por_primitivas_es_el_de_antes(semilla):
     assert dos > 0      # hubo golpes con giro: secuencias de dos primitivas
 
 
-def test_vecina_fuera_de_las_14_entidades():
-    """Con más de 14 entidades a la vista (lava alrededor, que va primero), una vaca vecina no está entre las piezas
-    Exterocepcion, pero el Motor la encuentra en ``vista``."""
+def test_todo_lo_que_se_ve_llega_en_las_piezas():
+    """B5 (D4): con más de 14 cosas a la vista (lava alrededor), el mundo las entrega todas, sin poner antes lo que el
+    manual declara peligroso: la vaca vecina llega como pieza Exterocepcion y el Motor la encuentra en ella. Ya no hay
+    ``cuerpo["vista"]``."""
     pytest.importorskip("crafter")
     from crafter import objects
 
@@ -262,10 +262,13 @@ def test_vecina_fuera_de_las_14_entidades():
     w[vaca] = "grass"
     w.add(objects.Cow(w, vaca))
     obs = m.observar()
-    vid = (obs.cuerpo or {})["vista"]
-    ids = [i for i, v in vid.items() if tuple(v["pos"]) == vaca and v["clase"] == "vaca"]
-    assert len(m._cosas()) > 14 and ids
-    assert ids[0] not in {e.id for e in obs.entidades}
+    assert "vista" not in (obs.cuerpo or {})
+    cosas = [e for e in obs.entidades if e.rasgos.get("lugar", 0.0) < 0.5]
+    assert len(cosas) == len(m._cosas()) > 14                                    # sin recorte
+    distancias = [abs(e.datos["pos"][0] - px) + abs(e.datos["pos"][1] - py) for e in cosas]
+    assert distancias == sorted(distancias)                                      # por distancia, no por el manual
+    ids = [e.id for e in cosas if tuple(e.datos["pos"]) == vaca and e.clase == "vaca"]
+    assert ids
     motor = MotorCuadricula()
     cara = tuple(m.jugador.facing)
     esperado = ["do"] if cara == (1, 0) else ["move_right", "do"]
