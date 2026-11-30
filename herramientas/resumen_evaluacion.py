@@ -86,15 +86,9 @@ def comparar_pareado(a: Dict[str, Any], b: Dict[str, Any], n_boot: int = 2000, a
     return {**res, "episodios": par["episodios"], "semilla_base": par["semilla_base"]}
 
 
-def comparar_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000, alpha: float = 0.05,
-                              semilla: int = 42) -> Dict[str, Any]:
-    """Comparación pareada que junta varias semillas. Cada par (A, B) es de la misma semilla base y se empareja como en
-    ``comparar_pareado`` (los primeros min(n1, n2) episodios). La Score y las tasas se calculan sobre todos los episodios
-    emparejados juntos. El IC es por bootstrap pareado estratificado: cada réplica remuestrea con reemplazo, dentro de
-    cada semilla, tantos índices como episodios emparejados tiene, y usa el mismo índice en A y en B.
-
-    Las diferencias van en puntos porcentuales. Lanza ``ValueError`` si un par no es de la misma semilla base o no guarda
-    ``por_episodio``."""
+def _bootstrap_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000,
+                                alpha: float = 0.05, semilla: int = 42) -> Dict[str, Any]:
+    """Núcleo de ``comparar_pareado_conjunto``; devuelve también ``ee`` de la Score."""
     if not pares:
         raise ValueError("hace falta al menos un par")
     for a, b in pares:
@@ -139,6 +133,7 @@ def comparar_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]]
         ic = _percentiles(boot, alpha)
         return {"diferencia": dif, "ic": ic, "excluye_cero": ic[0] > 0.0 or ic[1] < 0.0}
 
+    ee_score = statistics.stdev(boot_score) if len(boot_score) > 1 else 0.0
     return {
         "avisos": avisos_contabilidad(pares),
         "episodios_pareados": total,
@@ -146,10 +141,134 @@ def comparar_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]]
                          "episodios": (len(a["por_episodio"]), len(b["por_episodio"]))}
                         for (a, b), (_, n) in zip(pares, estratos, strict=True)],
         "n_boot": n_boot,
-        "score": {**fila(d_score, boot_score), "a": _score([100.0 * sum(f) / total for f in ma]),
+        "score": {**fila(d_score, boot_score), "ee": ee_score,
+                  "a": _score([100.0 * sum(f) / total for f in ma]),
                   "b": _score([100.0 * sum(f) / total for f in mb])},
         "logros": {lg: fila(d_logros[k], boot_logros[k]) for k, lg in enumerate(logros)},
     }
+
+
+def comparar_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000, alpha: float = 0.05,
+                              semilla: int = 42) -> Dict[str, Any]:
+    """Comparación pareada que junta varias semillas. Cada par (A, B) es de la misma semilla base y se empareja como en
+    ``comparar_pareado`` (los primeros min(n1, n2) episodios). La Score y las tasas se calculan sobre todos los episodios
+    emparejados juntos. El IC es por bootstrap pareado estratificado: cada réplica remuestrea con reemplazo, dentro de
+    cada semilla, tantos índices como episodios emparejados tiene, y usa el mismo índice en A y en B.
+
+    Las diferencias van en puntos porcentuales. Lanza ``ValueError`` si un par no es de la misma semilla base o no guarda
+    ``por_episodio``."""
+    return _bootstrap_pareado_conjunto(pares, n_boot=n_boot, alpha=alpha, semilla=semilla)
+
+
+MIRADAS_SECUENCIALES = ((0.25, 4.05), (0.50, 2.86), (0.75, 2.34), (1.00, 2.02))
+PRESUPUESTO_DESARROLLO = 200_000
+
+
+def cargar_evaluacion(ruta: str) -> Dict[str, Any]:
+    """Carga un JSON completo de ``evaluar_crafter.py`` o un JSONL parcial (``--parcial``)."""
+    if ruta.endswith(".jsonl"):
+        eps: List[Dict[str, Any]] = []
+        with open(ruta, encoding="utf-8") as fh:
+            for linea in fh:
+                texto = linea.strip()
+                if texto:
+                    eps.append(json.loads(texto))
+        if not eps:
+            raise ValueError(f"archivo jsonl vacío: {ruta}")
+        return {
+            "semilla_base": eps[0].get("semilla_base"),
+            "contabilidad": eps[0].get("contabilidad", "entorno"),
+            "pasos_entorno": sum(int(ep.get("pasos_entorno", ep.get("pasos", 0))) for ep in eps),
+            "tasas_logros": {},
+            "por_episodio": eps,
+        }
+    with open(ruta, encoding="utf-8") as fh:
+        return dict(json.load(fh))
+
+
+def veredicto_secuencial(tipo: str, mirada: float | None, delta: float, ic: Tuple[float, float] | None) -> str:
+    """Reglas de parada D17 (30/11/2026) para ``limpieza`` y ``mejora``."""
+    if mirada is None or ic is None:
+        return "AÚN NO"
+    ic_inf, ic_sup = ic
+    if tipo == "limpieza":
+        if delta >= -0.3 and ic_inf >= -1.0:
+            return "CUMPLE"
+        if ic_sup < -0.3 or mirada >= 1.0:
+            return "NO CUMPLE"
+        return "SEGUIR"
+    if tipo == "mejora":
+        if delta >= 0.5 and ic_inf > 0.0:
+            return "CUMPLE"
+        if ic_sup < 0.5 or mirada >= 1.0:
+            return "NO CUMPLE"
+        return "SEGUIR"
+    raise ValueError(f"tipo secuencial desconocido: {tipo!r}")
+
+
+def evaluar_secuencial(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], tipo: str = "limpieza",
+                       n_boot: int = 2000, semilla: int = 42,
+                       presupuesto: int = PRESUPUESTO_DESARROLLO) -> Dict[str, Any]:
+    """Protocolo secuencial D17 sobre pares ``(referencia, nueva)``.
+
+    Calcula ``Δ = nueva − referencia``, ``EE`` por bootstrap pareado estratificado e ``IC = Δ ± z·EE`` con la ``z``
+    de O'Brien-Fleming de la mirada alcanzada por ``pasos_entorno(nueva) / presupuesto``."""
+    comp = _bootstrap_pareado_conjunto([(nueva, ref) for ref, nueva in pares], n_boot=n_boot, semilla=semilla)
+    pasos_nueva = sum(int(nueva.get("pasos_entorno", nueva.get("pasos", 0))) for _, nueva in pares)
+    avance = pasos_nueva / max(1, presupuesto)
+    mirada, z = next(((m, z_) for m, z_ in reversed(MIRADAS_SECUENCIALES) if avance >= m), (None, None))
+    delta = float(comp["score"]["diferencia"])
+    ee = float(comp["score"]["ee"])
+    ic = (delta - z * ee, delta + z * ee) if z is not None else None
+    veredicto = veredicto_secuencial(tipo, mirada, delta, ic)
+    return {
+        "avisos": comp["avisos"],
+        "tipo": tipo,
+        "pasos_nueva": pasos_nueva,
+        "presupuesto": presupuesto,
+        "avance": avance,
+        "mirada": mirada,
+        "z": z,
+        "delta": delta,
+        "ee": ee,
+        "ic": ic,
+        "ic_95_percentil": comp["score"]["ic"],
+        "veredicto": veredicto,
+        "episodios_pareados": comp["episodios_pareados"],
+        "por_semilla": comp["por_semilla"],
+        "score_nueva": comp["score"]["a"],
+        "score_ref": comp["score"]["b"],
+        "n_boot": n_boot,
+    }
+
+
+def generar_tabla_secuencial(nombres: List[Tuple[str, str]], res: Dict[str, Any]) -> str:
+    """Resumen markdown de ``evaluar_secuencial``."""
+    f = formatear_float_es
+    pares_str = "; ".join(
+        f"{nueva} frente a {ref} (semilla {p['semilla_base']}, {p['episodios_pareados']} pareados)"
+        for (ref, nueva), p in zip(nombres, res["por_semilla"], strict=True)
+    )
+    mirada_str = f"{int(round(res['mirada'] * 100))} % (z = {f(res['z'])})" if res["mirada"] is not None else "AÚN NO (< 25 %)"
+    ic_str = f"[{f(res['ic'][0])}, {f(res['ic'][1])}] pp" if res["ic"] is not None else "—"
+    lineas = [
+        f"### Medición secuencial D17 ({res['tipo']}, {res['episodios_pareados']} episodios pareados, {res['n_boot']} réplicas)",
+        "",
+        f"Pares: {pares_str}.",
+        f"Avance: {res['pasos_nueva']:,} / {res['presupuesto']:,} pasos ({f(res['avance'] * 100, 1)} %) → Mirada: **{mirada_str}**",
+        f"Score en los episodios pareados: {f(res['score_nueva'])} % frente a {f(res['score_ref'])} %.",
+        "",
+        "| Medida | Valor |",
+        "|---|---|",
+        f"| Δ (nueva − ref) | {f(res['delta'])} pp |",
+        f"| EE (bootstrap estratificado) | {f(res['ee'])} pp |",
+        f"| IC secuencial (Δ ± z·EE) | {ic_str} |",
+    ]
+    if res["mirada"] == 1.0:
+        p_inf, p_sup = res["ic_95_percentil"]
+        lineas.append(f"| IC 95 % percentil (comparación) | [{f(p_inf)}, {f(p_sup)}] pp |")
+    lineas.append(f"| **Veredicto** | **{res['veredicto']}** |")
+    return "\n".join(lineas) + "\n"
 
 
 def generar_tabla_pareada(nombre_a: str, nombre_b: str, res: Dict[str, Any]) -> str:
@@ -1709,6 +1828,19 @@ def main() -> int:
              "todas las semillas juntos e IC por bootstrap pareado estratificado por semilla",
     )
     parser.add_argument(
+        "--secuencial",
+        nargs="+",
+        metavar="ARCHIVO",
+        default=None,
+        help="Protocolo secuencial D17 sobre pares REF1 NUEVA1 REF2 NUEVA2 ... (la nueva puede ser .json o .jsonl)",
+    )
+    parser.add_argument(
+        "--tipo",
+        choices=["limpieza", "mejora"],
+        default="limpieza",
+        help="Tipo de paso para --secuencial (defecto: limpieza)",
+    )
+    parser.add_argument(
         "--salida",
         type=str,
         default=None,
@@ -1716,7 +1848,20 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if args.pareada_conjunta:
+    if args.secuencial:
+        if len(args.secuencial) % 2:
+            print("No se puede evaluar: --secuencial necesita pares REF NUEVA")
+            return 1
+        try:
+            datos = [cargar_evaluacion(ruta) for ruta in args.secuencial]
+            res = evaluar_secuencial([(datos[i], datos[i + 1]) for i in range(0, len(datos), 2)], tipo=args.tipo)
+        except ValueError as exc:
+            print(f"No se puede evaluar: {exc}")
+            return 1
+        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.secuencial]
+        salida = generar_tabla_secuencial([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
+        salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
+    elif args.pareada_conjunta:
         if len(args.pareada_conjunta) % 2:
             print("No se puede comparar: --pareada-conjunta necesita pares A B")
             return 1
