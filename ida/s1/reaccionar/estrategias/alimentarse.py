@@ -35,11 +35,13 @@ class Alimentarse(Definicion):
     aceptable a la vista: no se come y se va a otro sitio, el lugar más nuevo y menos peligroso.
     Elegible mientras haya algo de eso; si no hay nada a la vista, se cierra y exploran otros sistemas.
 
-    **Por necesidad** (paso 0b, si ``Apetencia`` está registrada, D15): cada impulso al que sirve solo
+    **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
     considera comestible lo que satisface **su** necesidad (``Apetencia``: satisface ≥ ``SATISFACE_MIN``),
     elige entre ello por el deseo (aliestesia) y su arousal sale de la intensidad del impulso de origen,
     no del hambre global del cuerpo. El olor de los lugares solo guía si su rasgo no es ambiguo (una sola
-    necesidad declarada se satisface con él); si no, se acerca por posición percibida.
+    necesidad declarada se satisface con él); si no, se acerca por posición percibida. Sin piezas ``Apetencia`` en el
+    latido (no hay ``Apetencia`` o no ha valorado nada), decide por el rasgo ``nutritivo`` de lo percibido: reacciona a
+    lo que hay en la Onda, no a lo que hay montado.
     """
 
     nombre = "alimentarse"
@@ -51,6 +53,11 @@ class Alimentarse(Definicion):
         return _rechazado(ctx, o)
 
     # --- paso 0b: por necesidad ---------------------------------------------------------------
+    @staticmethod
+    def _por_necesidad(ctx: Contexto) -> bool:
+        """B6: si ``Apetencia`` ha emitido piezas en este latido (la aliestesia ha valorado algo a la vista)."""
+        return bool(ctx.onda.ev("Apetencia"))
+
     @staticmethod
     def _apetencia(ctx: Contexto, o: Pieza) -> Optional[Pieza]:
         return ctx.onda.ev("Apetencia").get(o.id)
@@ -130,13 +137,13 @@ class Alimentarse(Definicion):
 
     # --- conducta -----------------------------------------------------------------------------
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
-        if ctx.registrado("Apetencia"):
+        if self._por_necesidad(ctx):
             return self._elegible_por_necesidad(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza)
         return bool(aceptables or rechazados) or _destino_comida(ctx) is not None
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
-        if ctx.registrado("Apetencia"):
+        if self._por_necesidad(ctx):
             return self._paso_por_necesidad(ctx, str(estrategia.carga["impulso"]))
         aceptables, rechazados = _al_alcance(ctx, self.rechaza)
         if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0:
@@ -146,7 +153,7 @@ class Alimentarse(Definicion):
         return ACERCARSE if _destino_comida(ctx) is not None else BUSCAR
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
-        if ctx.registrado("Apetencia"):
+        if self._por_necesidad(ctx):
             return self._actuar_por_necesidad(ctx, estrategia)
         paso = estrategia.carga.get("paso")
         if paso == COMER:
