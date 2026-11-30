@@ -30,6 +30,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | C9 | **Aprendizaje de `Estudio` como texto.** `Estudio` deja `notas["aprendizaje"]` como cadena en vez de lista, y la consola la imprime carácter a carácter (se conservó en T1 para que la consola fuera idéntica byte a byte). Corregir. Cambia la salida de la consola pero no la conducta: equivalencia | Defecto heredado |
 | C10 | ~~**Telemetría para la revisión de creencias.** Que el registro del latido diga la fuente de cada saber (`saber[].fuente`: manual, biblioteca, experiencia, herencia) y emita el hecho `olvida` (sección 15.8 de DISENO_OBSERVABILIDAD.md). Solo lectura del observador: equivalencia e invariancia~~ Cerrado (29/11/2026, rama `limpieza/c10-fuentes`; pendiente de aprobación del autor): `saber[].fuente` y `saber[].fuentes` (orden herencia, biblioteca, manual, experiencia; la principal es la primera), la biblioteca por las lecturas `leido` con veredicto `afirma` o `niega` de `Memoria.lecturas`; hecho `olvida` deducido entre dos latidos (secciones 4 y 5 de DISENO_OBSERVABILIDAD.md). Equivalencia OK, invariancia con observador completo OK en los cuatro mundos, 1409 tests. `web/lab/series.js` sigue sin test automático (no hay Node) | MARCO_TEORICO 3.2; VISION 2.2 y 7.3 |
 | C11 | ~~**Herramientas de diagnóstico rotas.** `diagnostico_bucle`, `diagnostico_intensidad`, `diagnostico_tribunal` y `diagnostico_sitio` fallaban, y `diagnostico_sitio` y `diagnostico_paso3` medían en vacío con `sin_estrategias_propias`~~ Cerrado (28/11/2026, `f6c3eb6`, rama `medicion/p0-pasos-entorno`): `bucle`, `intensidad` y `tribunal` piden `nivel="cognitivo"` a `ejecutar` (sin consola el registro llegaba `None`) y leen la acción del registro v1 (`accion.verbo`, `.objetivo`, `.motivo`); `tribunal` reutilizaba la variable `original` y con `--sin-estrategias-propias` llamaba a `PerseguirMetas.proponer`; `sitio` importa `Recinto` de `ida/mundos/crafter/s1/interpretar/recinto.py`. `deuda14`, `sin_meta`, `sitio` y `paso3` ya no pasan `sin_estrategias_propias` a `evaluar()`: desde A6a (`002c1d5`) ese «suelo» quita `Recinto`, `SalirDelRecinto` y los opcionales, y `sitio` salía vacío (0 casos en 3000 latidos). Los que llaman a `evaluar()` fijan `contar="latidos"`, como en sus datos guardados | Que los diagnósticos sigan midiendo lo que medían |
+| C12 | **Coste del observador, bien medido.** La medición de C10 usó una vida de 174 latidos y tiempo de reloj con el arranque incluido (no concluyente). Medirlo en una vida larga de Crafter, con el tiempo por latido sin el arranque | Revisión de C10 |
 
 ## B · Cambios de conducta (fase B, criterio D17)
 
@@ -106,10 +107,10 @@ Objetivo inmediato: que IdA pueda entrar en el ranking de Crafter (External Know
 
 **Semillas:** 31 y 32 para desarrollar; 41 y 42 para validar (una mejora solo se acepta si también mejora con ellas); 1000–1009 reservadas para M7, no se tocan antes.
 
-1. V1: medición oficial con las semillas 41 y 42 (validación de la referencia).
-2. Fugas del adaptador de Crafter, cada una con D17: B7 (atribución del daño) y después B5 (recorte a 14 entidades). Antes, ~~C10 (telemetría, sin cambio de conducta)~~ (cerrado el 29/11/2026).
-3. Mejoras de Score solo con mecanismos generales (pasan test_pureza y test_conceptos, nada nuevo en ida/mundos/crafter, sin empeorar mínimo ni archivos en el benchmark de D17): herramientas (deuda 14), supervivencia nocturna (deuda 11 y M2), luchar (deuda 12) y, si conviene, B11. Criterio de mejora: Δ ≥ +0,5 puntos con el límite inferior del IC > 0 en desarrollo, confirmado en validación.
-4. Química con sentido: B11 y B10 (si no entraron en el punto 3), y B12.
+1. ~~V1~~ (sin indicio de sobreajuste, 29/11/2026) y ~~C10~~ (29/11/2026).
+2. Fugas de la percepción, cada una con D17 (desarrollo 31-32, confirmado en validación 41-42): B7 (atribución del daño), B5 (recorte a 14 entidades), y B12 con B6 (ValoracionCrafter y la pregunta de Alimentarse por Apetencia: restan piezas de Crafter).
+3. Mejoras de Score solo con mecanismos generales y bajo D18: herramientas (deuda 14), supervivencia nocturna (deuda 11 y M2) y luchar (deuda 12). Criterio de mejora: Δ ≥ +0,5 puntos con el límite inferior del IC > 0 en desarrollo, confirmado en validación, sin empeorar mínimo ni archivos.
+4. Química con sentido: B11 y B10.
 5. V2: batería de perturbaciones.
 6. M7: evaluación publicable (1M de pasos del entorno, semillas 1000–1009) sobre la versión final.
-7. Recomendado: V3 (un segundo mundo de cuadrícula sin tocar lo general). El resto de la fase B (B1–B4, B6, B8, B9 y C7b) y la escalera de VISION.md, después.
+7. Recomendado: V3. Después, el resto de la fase B (B1–B4, B8, B9 y C7b) y la escalera de VISION.md.
