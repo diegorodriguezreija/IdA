@@ -13,8 +13,10 @@ Traducción al vocabulario común:
   ``manual``): lo que declara NUTRITIVO y UTIL lo recibe ``ValoracionCrafter`` (valor 0,6). Sus proposiciones y
   requisitos entran en la memoria al nacer (``manual()``).
 - El mundo no da ``peligro`` (paso 6): lo calcula la base con lo que aprende (``ida.s1.sentir.amenaza``), con el previo de
-  lo que el manual declara PELIGROSO. La causa de un daño es lo peligroso **en contacto** (``_contacto``), sin geometría
-  de alcance.
+  lo que el manual declara PELIGROSO. El mundo tampoco da la causa de un daño (B7, D4): el ``Efecto`` lleva el daño en
+  bruto (``delta["vitalidad"]``) y ``causa=None``; la atribuye ``Amenaza`` con lo que percibe. El adaptador sigue
+  calculando lo peligroso **en contacto** (``_contacto``) solo para medir (``causa_diagnostico()``, que lee
+  ``herramientas/evaluar_crafter.py``); el organismo no lo lee.
 - Sin estrategias propias (paso 6d): la conducta de Crafter es la general de la base.
 - Verbos: MOVER, COMER (beber agua, comer vaca o planta), ATACAR, COGER (talar, picar, recoger
   un retoño), USAR (colocar o fabricar, con la receta en la carga), DORMIR y ESPERAR. El mundo ejecuta primitivas (las
@@ -259,6 +261,7 @@ class MundoCrafter(Mundo):
         self.env.reset()
         self.t, self.fin = 0, False
         self._causa_contacto: Optional[str] = None
+        self._diagnostico: Optional[str] = None      # B7: solo para medir (``causa_diagnostico``)
         # Identificador estable y repetible para cada criatura. La clave es el propio objeto (no id(obj)):
         # así sigue vivo y su dirección no se reutiliza para otra criatura, lo que hacía la vida no repetible.
         self._ids: Dict[object, str] = {}
@@ -469,10 +472,11 @@ class MundoCrafter(Mundo):
         return cerca
 
     def _contacto(self, antes: Dict[Any, Tuple[str, Pos]]) -> Optional[str]:
-        """Paso 6a: la causa de un daño es lo peligroso **en contacto**: lo que estaba junto a la casilla propia antes del
-        paso y ya no está (un proyectil se deshace al dañar, en el mismo paso: ``Arrow.update`` de ``crafter/objects.py``),
-        o, si no, lo que está junto a ella ahora (el zombi daña a distancia 1). Sin geometría de alcance. Entre varias, primero
-        lo que se mueve (criaturas) y después los materiales (la lava solo daña si se entra en ella)."""
+        """Paso 6a (desde B7, solo para medir: ``causa_diagnostico``): la causa de un daño es lo peligroso **en contacto**:
+        lo que estaba junto a la casilla propia antes del paso y ya no está (un proyectil se deshace al dañar, en el mismo
+        paso: ``Arrow.update`` de ``crafter/objects.py``), o, si no, lo que está junto a ella ahora (el zombi daña a
+        distancia 1). Sin geometría de alcance. Entre varias, primero lo que se mueve
+        (criaturas) y después los materiales (la lava solo daña si se entra en ella)."""
         pos = tuple(self.jugador.pos)
         ahora = self._peligrosos_cerca(3)
 
@@ -515,15 +519,22 @@ class MundoCrafter(Mundo):
         if inv["food"] > antes["food"] or inv["drink"] > antes["drink"]:   # comer o beber alimenta aunque la otra necesidad siga baja
             delta["alimentacion"] = max(delta["alimentacion"], (max(inv["food"] - antes["food"], inv["drink"] - antes["drink"])) * escala)
         delta = {k: round(v, 2) for k, v in delta.items() if v}
-        causa = self._causa_contacto if delta.get("vitalidad", 0) < 0 else None
+        self._diagnostico = self._causa_contacto if delta.get("vitalidad", 0) < 0 else None   # B7: solo para medir
         ganados = [INVENTARIO.get(k, k) for k in inv if inv[k] > antes.get(k, 0) and k not in ("health", "food", "drink", "energy")]
         logros = {k for k, v in p.achievements.items() if v} if isinstance(p.achievements, dict) else set(p.achievements)
         nuevos = sorted(logros - logros_antes)
-        return Efecto(True, delta, causa=causa, obtenido=ganados[0] if ganados else None,
+        return Efecto(True, delta, causa=None, obtenido=ganados[0] if ganados else None,
                       muerte=p.health <= 0, mensaje=("logro: " + ", ".join(nuevos)) if nuevos else "")
 
     def terminado(self) -> bool:
         return self.fin
+
+    def causa_diagnostico(self) -> Optional[str]:
+        """B7, canal de diagnóstico: lo peligroso en contacto en el último daño (``_contacto``, con la lista PELIGROSO del
+        manual y la identidad de los objetos del entorno), o None si la última acción no quitó salud. Solo para medir (las
+        causas de muerte de ``evaluar_crafter.py`` y la precisión de la atribución): no va en el ``Efecto`` ni en la
+        Observación, y ningún paquete de ``ida`` lo lee (``tests/test_atribucion.py``)."""
+        return self._diagnostico
 
 
     # --- resultados y vista --------------------------------------------------

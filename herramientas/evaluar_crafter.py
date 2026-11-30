@@ -16,6 +16,12 @@ da la misma vida aunque la máquina esté cargada. Sin la opción, la guillotina
 El JSON guarda por episodio (``por_episodio``) los pasos, los latidos, la causa de muerte y los logros, para la
 comparación pareada de ``resumen_evaluacion.py --pareada``.
 
+Causas (B7). ``causa_muerte`` y ``causas_muerte`` son «lo que pasó»: lo peligroso en contacto en el daño mortal, del canal
+de diagnóstico del adaptador (``causa_diagnostico()``, que el organismo no lee), o si no, la necesidad agotada (como la
+daba el Core hasta v52). ``causa_creida`` y ``causas_creidas`` son la del Core: lo que cree IdA (la atribución de
+``Amenaza``). ``atribucion`` cuenta, por cada daño, el par «diagnóstico->clase con más crédito» (``ninguna`` si no hay) y,
+por clase del diagnóstico, el crédito medio que recibió esa clase.
+
 Contabilidad (P0). Un latido ejecuta hasta ``max_sinergia`` primitivas del cuerpo y cada primitiva es un ``env.step``
 (``ida/mundos/crafter/adaptador.py``, ``_paso``). Por defecto (``--contar entorno``) el presupuesto cuenta pasos del
 entorno (el contador ``t`` del adaptador, sumado por episodio) y el último episodio se lanza con
@@ -82,6 +88,19 @@ def sin_piezas_de(registro: Registro, paquete: str) -> Registro:
                 for k, a in altas.items()}
     return Registro(componentes=filtrar(registro.componentes), estrategias=filtrar(registro.estrategias),
                     cuerpo=registro.cuerpo, opcionales=list(registro.opcionales))
+
+
+def _anotar_atribucion(atribucion: Dict[str, Any], diagnostico: str, reparto: Any) -> None:
+    """B7: un daño. ``diagnostico``: lo que pasó (``ninguna`` si nada peligroso en contacto); ``reparto``: el crédito por
+    clase que dejó ``Amenaza`` (``onda.notas["atribucion"]``) o nada. Cuenta el par «diagnóstico->clase con más crédito» y
+    el crédito que recibió la clase del diagnóstico."""
+    rep = reparto if isinstance(reparto, dict) else {}
+    creida = str(max(sorted(rep.items()), key=lambda kv: kv[1])[0]) if rep else "ninguna"
+    clave = f"{diagnostico}->{creida}"
+    atribucion["pares"][clave] = atribucion["pares"].get(clave, 0) + 1
+    s, n = atribucion["credito"].get(diagnostico, (0.0, 0))
+    acierto = (1.0 if not rep else 0.0) if diagnostico == "ninguna" else float(rep.get(diagnostico, 0.0))
+    atribucion["credito"][diagnostico] = (s + acierto, n + 1)
 
 
 def calcular_crafter_score(tasas_exito: Dict[str, float]) -> float:
@@ -182,6 +201,7 @@ def evaluar(
     pasos_entorno = 0             # env.step ejecutados (contador del adaptador)
     latidos = 0
     episodios: List[Dict[str, Any]] = []
+    atribucion: Dict[str, Any] = {"pares": {}, "credito": {}}   # B7: atribución de Amenaza frente al diagnóstico
     t_inicio = time.perf_counter()
     g = 0
     vivencia: Optional[Dict[str, float]] = None
@@ -224,14 +244,20 @@ def evaluar(
             org.al_dormir = lambda o: persistencia.volcar(o.memoria, o.arquetipo.id, o.ciclo)
 
             t0_ep = time.perf_counter()
-            if traza is None:
-                vividos = org.vivir(max_latidos_ep)
-            else:
-                def anotar(o: Any, onda: Any, ep: int = g + 1) -> None:
-                    a = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            estado: Dict[str, Any] = {"pendiente": None, "onda": None}
+
+            def anotar(o: Any, onda: Any, ep: int = g + 1, estado: Dict[str, Any] = estado) -> None:
+                a = onda.reactiva.ef.get("Accion", {}).get("Accion")
+                if traza is not None:
                     traza.append((ep, o.ciclo, str(getattr(a.carga.get("verbo"), "value", "")) if a else "",
                                   str(a.carga.get("objetivo", "")) if a else ""))
-                vividos = org.vivir(max_latidos_ep, al_latir=anotar)
+                pendiente = estado["pendiente"]     # (diagnóstico) del daño de la acción del latido anterior
+                if pendiente is not None:
+                    _anotar_atribucion(atribucion, pendiente, onda.notas.get("atribucion"))
+                danada = a is not None and float(a.carga.get("delta", {}).get("vitalidad", 0.0)) < 0.0
+                estado["pendiente"] = (m.causa_diagnostico() or "ninguna") if danada else None
+                estado["onda"] = onda
+            vividos = org.vivir(max_latidos_ep, al_latir=anotar)
             t_ep = time.perf_counter() - t0_ep
             pasos_ep = int(m.t)       # env.step de este episodio (el adaptador lo pone a 0 al reiniciar)
             pasos_entorno += pasos_ep
@@ -247,14 +273,19 @@ def evaluar(
                 "fraccion_hambre": org.contadores["hambre"] / total,
             }
 
-            # Un episodio que llega a longitud_episodio (10000) o que sigue vivo abre vida nueva sin causa de muerte
-            causa_muerte = org.causa_muerte if not org.soma.esta_vivo else None
+            # Un episodio que llega a longitud_episodio (10000) o que sigue vivo abre vida nueva sin causa de muerte.
+            # B7: «lo que pasó» (diagnóstico del adaptador o necesidad agotada) y lo que cree IdA (la del Core).
+            causa_creida = org.causa_muerte if not org.soma.esta_vivo else None
+            causa_muerte = None
+            if not org.soma.esta_vivo:
+                diagnostico = m.causa_diagnostico() if estado["pendiente"] is not None else None
+                causa_muerte = diagnostico or org._necesidad_agotada(estado["onda"])
             logros_ep = set(m.logros())
 
             resumen = {
                 "latidos": vividos,
                 "vivo": org.soma.esta_vivo,
-                "causa_muerte": causa_muerte,
+                "causa_muerte": causa_creida,
                 "puntuacion": m.puntuacion(),
                 "guillotinas": org.contadores["guillotinas"],
             }
@@ -271,6 +302,7 @@ def evaluar(
                 "latidos": vividos,
                 "vivo": org.soma.esta_vivo,
                 "causa_muerte": causa_muerte,
+                "causa_creida": causa_creida,
                 "logros": logros_ep,
                 "t_segundos": t_ep,
                 "latidos_cortados": org.contadores["guillotinas"],
@@ -313,6 +345,10 @@ def evaluar(
     for ep in episodios:
         c = ep["causa_muerte"] if ep["causa_muerte"] is not None else ("cortado por presupuesto" if ep["vivo"] else "desconocida")
         causas_conteo[c] = causas_conteo.get(c, 0) + 1
+    creidas_conteo: Dict[str, int] = {}
+    for ep in episodios:
+        c = ep["causa_creida"] if ep["causa_creida"] is not None else ("cortado por presupuesto" if ep["vivo"] else "desconocida")
+        creidas_conteo[c] = creidas_conteo.get(c, 0) + 1
 
     if legado_salida and legados is not None:
         import json
@@ -335,6 +371,9 @@ def evaluar(
         "score_ci_95": (round(ci_inf, 2), round(ci_sup, 2)),
         "tasas_logros": tasas_exito,
         "causas_muerte": causas_conteo,
+        "causas_creidas": creidas_conteo,
+        "atribucion": {"pares": dict(sorted(atribucion["pares"].items())),
+                       "credito_medio": {c: round(s / n, 4) for c, (s, n) in sorted(atribucion["credito"].items())}},
         "perfil": perfil,
         "semilla_base": semilla_base,
         "vista": vista,
@@ -347,7 +386,7 @@ def evaluar(
         "latidos_cortados_por_episodio": [ep["latidos_cortados"] for ep in episodios],
         "plazo_logico": plazo_logico,
         "por_episodio": [{"pasos": ep["pasos"], "pasos_entorno": ep["pasos_entorno"], "latidos": ep["latidos"],
-                          "causa_muerte": ep["causa_muerte"], "vivo": ep["vivo"],
+                          "causa_muerte": ep["causa_muerte"], "causa_creida": ep["causa_creida"], "vivo": ep["vivo"],
                           "logros": sorted(ep["logros"])} for ep in episodios],
     }
 
