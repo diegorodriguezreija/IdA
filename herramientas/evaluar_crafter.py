@@ -162,6 +162,7 @@ def evaluar(
     legado_salida: Optional[str] = None,
     contar: str = "entorno",
     piezas_de_mundo: bool = True,
+    parcial: Optional[str] = None,
 ) -> Dict[str, Any]:
     """``traza``: si se da, se le añade (episodio, latido, verbo, objetivo) de cada acción ejecutada.
     ``plazo_logico``: operaciones por ms de plazo (guillotina lógica); ``None`` = plazo de reloj.
@@ -207,6 +208,12 @@ def evaluar(
     vivencia: Optional[Dict[str, float]] = None
     p_params = PERFILES.get(perfil, PERFILES["Equilibrado"])
     legados: Optional[List[Dict[str, Any]]] = [] if legado_salida else None
+    f_parcial = None
+    if parcial:
+        import json as _json_parcial
+
+        os.makedirs(os.path.dirname(os.path.abspath(parcial)), exist_ok=True)
+        f_parcial = open(parcial, "w", encoding="utf-8")
 
     try:
         while pasos_acumulados < pasos_objetivo:
@@ -245,8 +252,10 @@ def evaluar(
 
             t0_ep = time.perf_counter()
             estado: Dict[str, Any] = {"pendiente": None, "onda": None}
+            atribucion_ep: Dict[str, Any] = {"pares": {}, "credito": {}}
 
-            def anotar(o: Any, onda: Any, ep: int = g + 1, estado: Dict[str, Any] = estado) -> None:
+            def anotar(o: Any, onda: Any, ep: int = g + 1, estado: Dict[str, Any] = estado,
+                       atribucion_ep: Dict[str, Any] = atribucion_ep) -> None:
                 a = onda.reactiva.ef.get("Accion", {}).get("Accion")
                 if traza is not None:
                     traza.append((ep, o.ciclo, str(getattr(a.carga.get("verbo"), "value", "")) if a else "",
@@ -254,6 +263,7 @@ def evaluar(
                 pendiente = estado["pendiente"]     # (diagnóstico) del daño de la acción del latido anterior
                 if pendiente is not None:
                     _anotar_atribucion(atribucion, pendiente, onda.notas.get("atribucion"))
+                    _anotar_atribucion(atribucion_ep, pendiente, onda.notas.get("atribucion"))
                 danada = a is not None and float(a.carga.get("delta", {}).get("vitalidad", 0.0)) < 0.0
                 estado["pendiente"] = (m.causa_diagnostico() or "ninguna") if danada else None
                 estado["onda"] = onda
@@ -309,6 +319,20 @@ def evaluar(
             }
             episodios.append(ep_info)
 
+            if f_parcial is not None:
+                linea_parcial = {
+                    **ep_info,
+                    "logros": sorted(logros_ep),
+                    "semilla_base": semilla_base,
+                    "contabilidad": contar,
+                    "atribucion": {
+                        "pares": dict(sorted(atribucion_ep["pares"].items())),
+                        "credito": {c: [s, n] for c, (s, n) in sorted(atribucion_ep["credito"].items())},
+                    },
+                }
+                f_parcial.write(_json_parcial.dumps(linea_parcial, ensure_ascii=False) + "\n")
+                f_parcial.flush()
+
             if not quiet:
                 estado = "vivo" if org.soma.esta_vivo else f"muerto ({causa_muerte or 'desconocida'})"
                 unidad = "pasos del entorno" if contar_entorno else "latidos"
@@ -320,6 +344,8 @@ def evaluar(
 
             g += 1
     finally:
+        if f_parcial is not None:
+            f_parcial.close()
         m.cerrar()
         persistencia.cerrar()
         clase_crafter.registro = registro_original
@@ -481,6 +507,8 @@ def main() -> int:
     parser.add_argument("--manual", type=str, default="estricto", choices=["estricto", "ampliado"],
                         help="Manual declarativo de Crafter (paso 2)")
     parser.add_argument("--salida", type=str, default=None, help="Ruta de archivo JSON donde guardar el resultado")
+    parser.add_argument("--parcial", type=str, default=None,
+                        help="Ruta de archivo JSONL donde volcar cada episodio al terminar (con flush)")
     parser.add_argument("--legado-salida", type=str, default=None, help="Ruta de archivo JSON donde guardar la lista de legados de cada vida")
     parser.add_argument("--quiet", action="store_true", help="Silencia el registro por episodio")
     parser.add_argument("--mecanismos", nargs="*", default=[],
@@ -508,6 +536,7 @@ def main() -> int:
         legado_salida=args.legado_salida,
         contar=args.contar,
         piezas_de_mundo=not args.sin_piezas_de_mundo,
+        parcial=args.parcial,
     )
     imprimir_informe(res)
     if args.salida:
