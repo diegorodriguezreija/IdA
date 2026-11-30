@@ -278,3 +278,33 @@ def test_amenaza_escribe_el_peligro_en_la_pieza_y_no_en_la_observacion() -> None
             assert p.carga["rasgos"]["peligro"] == esperados[-1][i]
         if mundo.terminado():
             break
+
+
+# --- B5c: espacio peripersonal en Saliencia ---------------------------------------------------------
+def _saliencias(con_espacio: bool, rasgos: Dict[str, Dict[str, float]]) -> Dict[str, float]:
+    """Arousal que pone ``Saliencia`` a piezas Exterocepcion con ``rasgos``, con o sin un cuerpo con espacio."""
+    from types import SimpleNamespace
+
+    from ida.nucleo.mundo import SIN_ESPACIO
+    from ida.nucleo.onda import Onda
+    from ida.cuerpos.cuadricula import Cuadricula
+    onda = Onda(1, 100, 1000.0)
+    for i, r in rasgos.items():
+        onda.percibir("Exterocepcion", Pieza(id=i, tipo="Exterocepcion", carga={"clase": "x", "rasgos": dict(r), "datos": {}}))
+    onda.preatencion = True
+    Saliencia().reactiva(SimpleNamespace(onda=onda, espacio=Cuadricula() if con_espacio else SIN_ESPACIO))  # type: ignore[arg-type]
+    return {i: p.arousal for i, p in onda.ev("Exterocepcion").items()}
+
+
+def test_saliencia_peripersonal_graduada_y_solo_con_espacio() -> None:
+    """B5c: lo cercano es saliente por sí mismo (0,3 · proximidad²), solo con un cuerpo con espacio y solo para los
+    objetos (no los lugares). No baja a nadie: es un término más del máximo."""
+    rasgos = {"vecina": {"proximidad": 1.0}, "a_dos": {"proximidad": 0.5}, "lejos": {"proximidad": 0.0},
+              "lugar": {"proximidad": 1.0, "lugar": 1.0},
+              "comida": {"proximidad": 0.5, "nutritivo": 0.6}, "peligro_lejos": {"proximidad": 0.1, "peligro": 1.0}}
+    con, sin = _saliencias(True, rasgos), _saliencias(False, rasgos)
+    assert sin["vecina"] == sin["a_dos"] == sin["lugar"] == 0.0                     # sin espacio, la fórmula de antes
+    assert (con["vecina"], con["a_dos"], con["lejos"], con["lugar"]) == (0.3, pytest.approx(0.075), 0.0, 0.0)
+    assert con["comida"] == sin["comida"] == pytest.approx(0.3)                     # lo nutritivo no cambia
+    assert con["peligro_lejos"] == sin["peligro_lejos"] == pytest.approx(0.3)       # lo peligroso no queda por debajo
+    assert all(con[i] >= sin[i] for i in rasgos)

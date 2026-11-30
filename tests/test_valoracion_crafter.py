@@ -1,8 +1,9 @@
 """ValoracionCrafter (A4, D4 y D5): la valoración de Crafter, del organismo y no del adaptador.
 
 - Latido a latido, en vidas con semilla, da los mismos ``nutritivo``, ``recurso`` y ``novedad`` que calculaba el
-  adaptador (``_valoracion_antigua``: copia literal de ``MundoCrafter.observar`` y de sus visitas antes de A4), con las
-  claves de los rasgos en el mismo orden.
+  adaptador (``_valoracion_antigua``: copia literal de ``MundoCrafter.observar`` y de sus visitas antes de A4, con la
+  observación de B5: todo lo que se ve, por distancia), con las claves de los rasgos en el mismo orden. El gradiente de
+  los lugares sale de lo nutritivo de todo lo que se ve; desde B5, ``ValoracionCrafter`` lo lee de las piezas.
 - La cuenta de primitivas del Motor (copia eferente) coincide en cada latido con los pasos del entorno (``self.t``).
 - ``Saliencia`` corre la última de la preatención, aunque el mundo registre después otro preatentivo.
 """
@@ -47,9 +48,9 @@ def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int]) -> Dict[str
     p = m.jugador
     pos = tuple(p.pos)
     cosas = m._cosas()
-    cosas.sort(key=lambda c: (c[1] not in m.peligrosos, _dist(pos, c[2])))
+    cosas.sort(key=lambda c: _dist(pos, c[2]))      # B5: todo lo que se ve, por distancia (antes: peligrosos primero y 14)
     salida: Dict[str, Dict[str, float]] = {}
-    for cid, clase, cpos, obj in cosas[:14]:
+    for cid, clase, cpos, obj in cosas:
         d = _dist(pos, cpos)
         salida[cid] = {
             "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * m.radio + 1)),

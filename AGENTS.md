@@ -25,7 +25,7 @@ La reorganización por Componentes (fase A) está en `main` con la etiqueta `cra
   - Nunca cambies la especificación para que pase un test.
 - **Ramas de trabajo:** cada paso sale de `main` en su propia rama (`limpieza/<paso>` o `conducta/<paso>`). Solo se fusiona en `main` cuando cumple su criterio (equivalencia para la limpieza, D17 para la conducta) y el autor lo autoriza. No hagas push a `main`: sube solo la rama de tu paso.
 - **Implementa solo el paso que te encarguen** (C1, B1...). Cada encargo dice qué partes de la base puede tocar; ese es el permiso expreso del no negociable 5.
-- **Fase B: cada cambio de conducta, por separado y medido** con el criterio de no inferioridad de D17, fijado antes de medir. Comparación pareada conjunta de las semillas 31 y 32 a 100 000 pasos (`resumen_evaluacion.py --pareada-conjunta`):
+- **Fase B: cada cambio de conducta, por separado y medido** con el criterio de D17, fijado antes de medir. Las mediciones de conducta siguen el protocolo secuencial de D17 (`herramientas/resumen_evaluacion.py --secuencial`). Comparación pareada conjunta de las semillas 31 y 32 a 100 000 pasos (`resumen_evaluacion.py --pareada-conjunta` / `--secuencial`):
   - La diferencia de Score tiene una estimación ≥ −0,3 puntos **y** el límite inferior de su IC 95 % ≥ −1,0 puntos.
   - En mínimo y archivos, `benchmark.py` pareado (N = 10) con `--plazo-logico 40`, frente a `datos/benchmark/v5_*_logico40.json`, sin empeoramiento significativo.
   - Se informa también de cada logro con un cambio significativo, aunque no decida.
@@ -62,6 +62,8 @@ La reorganización por Componentes (fase A) está en `main` con la etiqueta `cra
 10. **No importes `chess` fuera de `ida/mundos/ajedrez/`** (licencia, ver [`NOTICE`](NOTICE)).
 11. **Seguridad:** el mundo de archivos solo puede tocar su bioma; no amplíes esa frontera. El panel y la pila de observabilidad escuchan solo en local.
 12. **Sobriedad (D18).** Antes de crear un Componente, una estrategia o un parámetro, modifica uno existente. Las piezas propias de un mundo no pueden aumentar (`tests/test_trinquete_mundos.py`). Todo informe de conducta incluye el antes y el después de Componentes, piezas propias y parámetros nuevos.
+13. **Las tres preguntas de D18.** Una mejora de Score solo entra si supera las tres preguntas de D18 y se atribuye al sistema cuyo objetivo sirve.
+14. **Rebase tras conducta.** Tras fusionar un paso de conducta, la equivalencia y la invariancia se rebasan al nuevo `main`, en un paso explícito y autorizado.
 
 ## Antes de proponer un cambio
 
