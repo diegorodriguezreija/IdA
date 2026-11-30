@@ -5,14 +5,16 @@ Traducción al vocabulario común:
   del soma es el mínimo entre comida y bebida.
 - Entidades del entorno cercano (radio 4, como la vista oficial de 9×7; radio 2 de noche):
   árboles, agua, piedra, carbón, hierro, diamante, mesa, horno, lava, hierba, vacas, zombis,
-  esqueletos y plantas, en bruto: ``proximidad`` y ``agente`` (y ``datos["pos"]``; ``datos["madura"]`` de las plantas,
-  que se ve). Todas las que se ven, por distancia (B5): el mundo no prioriza ni recorta; la selección es del organismo.
+  esqueletos y plantas, en bruto: ``proximidad`` y ``agente`` (y ``datos["pos"]``). Todas las que se ven, por distancia
+  (B5): el mundo no prioriza ni recorta; la selección es del organismo. Cada cosa con la clase con la que se ve: una
+  planta que ha dado fruto se ve distinta («planta_madura») de la que no («planta») (B12).
 - Lugares: las casillas vecinas transitables, con ``lugar`` y ``proximidad``.
-- La valoración es del organismo (A4, D4): ``ValoracionCrafter`` (``s1/sentir/valoracion.py``), preatentivo de S1 que
-  registra este mundo, pone ``nutritivo`` y ``recurso`` a las cosas y ``nutritivo`` y ``novedad`` a los lugares.
+- La valoración es del organismo (A4, D4; B12): la pone ``Valoracion`` (``ida/s1/sentir/valoracion.py``), preatentivo
+  general de S1: ``nutritivo`` y ``recurso`` a las cosas, con lo que cree la memoria, y ``nutritivo`` (gradiente) y
+  ``novedad`` a los lugares, con el espacio del cuerpo. El mundo solo declara su escala (``alcance_gradiente``).
 - Manual declarativo (paso 2, ``crafter_manual.json`` o ``crafter_manual_ampliado.json``, opción
-  ``manual``): lo que declara NUTRITIVO y UTIL lo recibe ``ValoracionCrafter`` (valor 0,6). Sus proposiciones y
-  requisitos entran en la memoria al nacer (``manual()``).
+  ``manual``): sus proposiciones (NUTRITIVO, UTIL, PELIGROSO...) y requisitos entran en la memoria al nacer
+  (``manual()``), y de ahí los lee la valoración.
 - El mundo no da ``peligro`` (paso 6): lo calcula la base con lo que aprende (``ida.s1.sentir.amenaza``), con el previo de
   lo que el manual declara PELIGROSO. El mundo tampoco da la causa de un daño (B7, D4): el ``Efecto`` lleva el daño en
   bruto (``delta["vitalidad"]``) y ``causa=None``; la atribuye ``Amenaza`` con lo que percibe. El adaptador sigue
@@ -38,6 +40,7 @@ propiocepción incluye lo que hay delante (``cuerpo["delante"]``), que se ve, y 
 
 import collections
 import copy
+import dataclasses
 import json
 import os
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -45,7 +48,6 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from ida.nucleo.mundo import Alta, Efecto, Entidad, Escala, Mundo, Necesidad, Observacion, Perfil, Registro
 from ida.mundos.opciones import opcion
 from ida.cuerpos.cuadricula import Cuadricula
-from ida.mundos.crafter.s1.sentir.valoracion import ValoracionCrafter
 from ida.mundos.crafter.s1.interpretar.recinto import ALCANCE_SITIO, Recinto
 from ida.mundos.crafter.s1.reaccionar.estrategias.salir_del_recinto import SalirDelRecinto
 from ida.nucleo.vocabulario import Verbo
@@ -53,13 +55,14 @@ from ida.nucleo.vocabulario import Verbo
 MATERIALES = {"tree": "arbol", "water": "agua", "stone": "piedra", "coal": "carbon", "iron": "hierro",
               "diamond": "diamante", "table": "mesa", "furnace": "horno", "lava": "lava"}
 OBJETOS = {"Cow": "vaca", "Zombie": "zombi", "Skeleton": "esqueleto", "Plant": "planta", "Arrow": "flecha"}
-RECURSO_MANUAL = 0.6   # recurso de lo que el manual declara UTIL
-NUTRITIVO_MANUAL = 0.6   # paso 0b (aliestesia en la base): nutritivo de lo que el manual declara NUTRITIVO, constante
+# B12: una planta se ve distinta cuando ha dado fruto (textura «plant-ripe» frente a «plant» del juego): es otra
+# percepción, otra clase. La identidad (el id) sigue siendo la de la planta.
+PLANTA_MADURA = "planta_madura"
 SUELOS = {"grass": "hierba", "sand": "arena", "path": "camino"}   # solo para lo de delante (no son entidades)
 MANUALES = {"estricto": "crafter_manual.json", "ampliado": "crafter_manual_ampliado.json"}
 MOVIMIENTOS = {(-1, 0): "move_left", (1, 0): "move_right", (0, -1): "move_up", (0, 1): "move_down"}
 LETRA = {"arbol": "T", "agua": "~", "piedra": "#", "carbon": "c", "hierro": "i", "diamante": "D", "mesa": "M", "horno": "H",
-         "lava": "!", "vaca": "v", "zombi": "Z", "esqueleto": "S", "planta": "p", "flecha": "-"}
+         "lava": "!", "vaca": "v", "zombi": "Z", "esqueleto": "S", "planta": "p", PLANTA_MADURA: "p", "flecha": "-"}
 LOGROS = 22
 INVENTARIO = {"wood": "madera", "stone": "piedra", "coal": "carbon", "iron": "hierro", "diamond": "diamante", "sapling": "retoño",
               "wood_pickaxe": "pico_madera", "stone_pickaxe": "pico_piedra", "iron_pickaxe": "pico_hierro",
@@ -190,6 +193,11 @@ def cargar_manual(nombre: str = "estricto") -> Dict[str, Any]:
     return {"nombre": nombre, "fuentes": datos.get("fuentes", {}), "hechos": cargados, "inventario": sorted(INVENTARIO)}
 
 
+def _clase_vista(obj: Any) -> str:
+    """La clase de una criatura o planta tal como se ve: la de su tipo, salvo la planta madura, que se ve distinta."""
+    return PLANTA_MADURA if type(obj).__name__ == "Plant" and bool(getattr(obj, "ripe", False)) else OBJETOS[type(obj).__name__]
+
+
 def _sujetos(manual: Dict[str, Any], relacion: str) -> Set[str]:
     """Clases que el manual afirma con esa relación."""
     return {str(h["sujeto"]) for h in manual.get("hechos", [])
@@ -224,11 +232,11 @@ class MundoCrafter(Mundo):
         self._crafter = crafter
         self.constantes = constants
         self._manual = cargar_manual(str(manual))
-        self.peligrosos = _sujetos(self._manual, "PELIGROSO")
-        self.utiles = _sujetos(self._manual, "UTIL")
-        self.nutritivos = _sujetos(self._manual, "NUTRITIVO")
+        self.peligrosos = _sujetos(self._manual, "PELIGROSO")   # solo para medir (``causa_diagnostico``)
         self.acciones = {nombre: i for i, nombre in enumerate(constants.actions)}
         self.radio = int(radio)
+        # B12: el gradiente hacia lo nutritivo a la vista se apaga a 4 veces el radio de la vista (escala del mundo, D15)
+        self.perfil = dataclasses.replace(self.perfil, escala=dataclasses.replace(self.perfil.escala, alcance_gradiente=4.0 * self.radio))
         self.modo_vista = str(vista)
         self.longitud = int(longitud)
         self.ventana = ventana is True or str(ventana).lower() in ("1", "si", "sí", "true")
@@ -349,6 +357,13 @@ class MundoCrafter(Mundo):
         Lo que hay encima (criaturas, plantas) va aparte, como entidades. Para el mapa local de la base (paso 3)."""
         return {pos: MATERIALES.get(mat) or SUELOS.get(mat) or mat for pos, mat in self._vista_local().items()}
 
+    def _id(self, obj: Any) -> str:
+        """Identidad estable de una criatura o planta: la de la primera vez que se vio, con el nombre de su tipo (una
+        planta sigue siendo la misma al madurar, aunque se vea distinta)."""
+        if obj not in self._ids:
+            self._ids[obj] = f"{OBJETOS[type(obj).__name__]}_{len(self._ids) + 1}"
+        return str(self._ids[obj])
+
     def _cosas(self) -> List[Tuple[str, str, Pos, Any]]:
         """(id, clase, posición, objeto) de lo que hay en el radio de visión."""
         w, (px, py) = self.env._world, self.jugador.pos
@@ -362,10 +377,7 @@ class MundoCrafter(Mundo):
                 if mat in MATERIALES:
                     cosas.append((f"{MATERIALES[mat]}_{x}_{y}", MATERIALES[mat], (x, y), None))
                 if obj is not None and type(obj).__name__ in OBJETOS:
-                    clase = OBJETOS[type(obj).__name__]
-                    if obj not in self._ids:
-                        self._ids[obj] = f"{clase}_{len(self._ids) + 1}"
-                    cosas.append((self._ids[obj], clase, (x, y), obj))
+                    cosas.append((self._id(obj), _clase_vista(obj), (x, y), obj))
         return cosas
 
     def manual(self) -> Dict[str, Any]:
@@ -380,10 +392,7 @@ class MundoCrafter(Mundo):
             return None
         mat, obj = w[(x, y)]
         if obj is not None and type(obj).__name__ in OBJETOS:
-            clase = OBJETOS[type(obj).__name__]
-            if obj not in self._ids:
-                self._ids[obj] = f"{clase}_{len(self._ids) + 1}"
-            return {"id": self._ids[obj], "clase": clase}
+            return {"id": self._id(obj), "clase": _clase_vista(obj)}
         nombre = MATERIALES.get(str(mat)) or SUELOS.get(str(mat))
         return {"id": f"{nombre}_{x}_{y}", "clase": nombre} if nombre else None
 
@@ -400,12 +409,9 @@ class MundoCrafter(Mundo):
             d = _dist(pos, cpos)
             rasgos = {
                 "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * self.radio + 1)),
-                "agente": 1.0 if obj is not None and clase != "planta" else 0.0,
+                "agente": 1.0 if obj is not None and type(obj).__name__ != "Plant" else 0.0,
             }
-            datos: Dict[str, Any] = {"pos": cpos}
-            if clase == "planta":
-                datos["madura"] = bool(getattr(obj, "ripe", False))   # se ve en su textura (en bruto)
-            entidades.append(Entidad(cid, clase, rasgos, datos))
+            entidades.append(Entidad(cid, clase, rasgos, {"pos": cpos}))
         w = self.env._world
         for (dx, dy), _ in MOVIMIENTOS.items():
             c = (pos[0] + dx, pos[1] + dy)
@@ -422,15 +428,12 @@ class MundoCrafter(Mundo):
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
     def registro(self) -> Registro:
-        """Crafter es un mundo de cuadrícula: registra ese cuerpo (``ModeloDirecto``, ``MapaLocal`` y su Motor) y su
-        valoración preatentiva (``ValoracionCrafter``, D4), con lo que el manual declara NUTRITIVO y UTIL."""
-        cuerpo = Cuadricula()
-        valoracion = ValoracionCrafter(self.nutritivos, self.utiles, cuerpo, valor_nutritivo=NUTRITIVO_MANUAL,
-                                       valor_recurso=RECURSO_MANUAL, alcance_gradiente=4 * self.radio)
+        """Crafter es un mundo de cuadrícula: registra ese cuerpo (``ModeloDirecto``, ``MapaLocal`` y su Motor). La
+        valoración de lo que se ve es general (``Valoracion``, S1 · Sentir, B12): no hace falta registrarla."""
         return Registro(
-            componentes={"S1.Sentir": Alta(añade=[valoracion]), "S1.Interpretar": Alta(añade=[Recinto()])},
+            componentes={"S1.Interpretar": Alta(añade=[Recinto()])},
             estrategias={"S1": Alta(añade=[SalirDelRecinto()])},
-            cuerpo=cuerpo,
+            cuerpo=Cuadricula(),
             opcionales=["Apetencia", "Amenaza", "Afrontar", "Proteger"],   # generales opcionales que monta (D3, D15)
         )
 
@@ -555,8 +558,8 @@ class MundoCrafter(Mundo):
         for cid, clase, (x, y), obj in self._cosas():
             if obj is None:            # los materiales ya están en el fondo
                 continue
-            e: Dict[str, Any] = {"clase": clase, "x": int(x) - x0, "y": int(y) - y0, "id": cid}
-            if clase == "planta" and bool(getattr(obj, "ripe", False)):
+            e: Dict[str, Any] = {"clase": OBJETOS[type(obj).__name__], "x": int(x) - x0, "y": int(y) - y0, "id": cid}
+            if clase == PLANTA_MADURA:
                 e["estado"] = "madura"
             elif clase == "flecha":
                 e["estado"] = ORIENTACION.get((int(obj.facing[0]), int(obj.facing[1])), "")

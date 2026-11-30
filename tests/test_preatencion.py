@@ -220,9 +220,9 @@ def test_amenaza_va_antes_que_saliencia() -> None:
             reg.cuerpo = Cuadricula()   # C7a: Amenaza necesita un cuerpo con espacio
             return reg
 
-    assert [type(c).__name__ for c in _organismo().preatencion.componentes] == ["Saliencia"]
+    assert [type(c).__name__ for c in _organismo().preatencion.componentes] == ["Valoracion", "Saliencia"]   # B12
     org = _organismo(MundoConAmenaza())
-    assert [type(c).__name__ for c in org.preatencion.componentes] == ["Amenaza", "Saliencia"]
+    assert [type(c).__name__ for c in org.preatencion.componentes] == ["Amenaza", "Valoracion", "Saliencia"]
 
 
 def test_amenaza_escribe_el_peligro_en_la_pieza_y_no_en_la_observacion() -> None:

@@ -30,6 +30,7 @@ flowchart TB
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
+    PREATENCION_Valoracion["Valoracion"]:::general
   end
   P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
@@ -189,6 +190,7 @@ flowchart TB
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
+    PREATENCION_Valoracion["Valoracion"]:::general
   end
   P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
@@ -352,6 +354,7 @@ flowchart TB
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
+    PREATENCION_Valoracion["Valoracion"]:::general
   end
   P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
@@ -509,7 +512,6 @@ Añade al núcleo:
 
 - `ModeloDirecto` (componente, cuerpo: cuadricula) en 7 · Core · Actuar
 - `Amenaza` (componente, opcional (crafter)) en 3 · Preatención (S1 · Sentir, no paga atención, también dormido)
-- `ValoracionCrafter` (componente, mundo: crafter) en 3 · Preatención (S1 · Sentir, no paga atención, también dormido)
 - `Apetencia` (componente, opcional (crafter)) en S1 · Interpretar
 - `Recinto` (componente, mundo: crafter) en S1 · Interpretar
 - `MapaLocal` (componente, cuerpo: cuadricula) en S1 · Interpretar
@@ -534,7 +536,7 @@ flowchart TB
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Amenaza["Amenaza ✱"]:::opcional
-    PREATENCION_ValoracionCrafter["ValoracionCrafter"]:::mundo
+    PREATENCION_Valoracion["Valoracion"]:::general
   end
   P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]

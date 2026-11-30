@@ -120,7 +120,7 @@ def test_sin_piezas_de_mundo_quita_solo_lo_de_crafter(monkeypatch):
     # lo único que falta frente al montaje completo es lo definido en ida/mundos/crafter/
     quitados = {type(x).__name__ for x in completo} - nombres
     assert quitados == {type(x).__name__ for x in completo if _de_crafter(x)}
-    assert quitados == {"ValoracionCrafter", "Recinto", "SalirDelRecinto"}     # hoy (P0)
+    assert quitados == {"Recinto", "SalirDelRecinto"}     # hoy (B12: ``ValoracionCrafter`` pasó a la general ``Valoracion``)
 
 
 def test_sin_piezas_de_mundo_en_el_json_y_excluyente_con_el_suelo():

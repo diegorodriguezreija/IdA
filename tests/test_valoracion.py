@@ -1,23 +1,26 @@
-"""ValoracionCrafter (A4, D4 y D5): la valoración de Crafter, del organismo y no del adaptador.
+"""Valoracion (B12; D4 y D5): la valoración de lo que se ve, general, en S1 · Sentir (antes ``ValoracionCrafter``).
 
-- Latido a latido, en vidas con semilla, da los mismos ``nutritivo``, ``recurso`` y ``novedad`` que calculaba el
-  adaptador (``_valoracion_antigua``: copia literal de ``MundoCrafter.observar`` y de sus visitas antes de A4, con la
-  observación de B5: todo lo que se ve, por distancia), con las claves de los rasgos en el mismo orden. El gradiente de
-  los lugares sale de lo nutritivo de todo lo que se ve; desde B5, ``ValoracionCrafter`` lo lee de las piezas.
+- En Crafter, latido a latido y con el manual recién cargado, da los mismos ``nutritivo``, ``recurso`` y ``novedad`` que
+  daba ``ValoracionCrafter`` (``_valoracion_antigua``: su fórmula, con lo que el manual declara NUTRITIVO y UTIL y la
+  planta nutritiva solo madura), con las claves de los rasgos en el mismo orden. La planta madura se percibe ahora como
+  otra clase («planta_madura»): el adaptador no da ``datos["madura"]``.
+- Lo que se cree nutritivo o útil sale de la memoria (manual y experiencia), con el criterio de ``Memoria.peligrosa``.
+- Sin espacio no toca los lugares; los rasgos que el mundo declara hechos no se tocan.
 - La cuenta de primitivas del Motor (copia eferente) coincide en cada latido con los pasos del entorno (``self.t``).
-- ``Saliencia`` corre la última de la preatención, aunque el mundo registre después otro preatentivo.
+- ``Saliencia`` corre la última de la preatención.
 """
 
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 import pytest
 
-from ida.nucleo.azar import Azar
 from ida.core.latido import Organismo
+from ida.nucleo.azar import Azar
 from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.memoria import Memoria
 from ida.nucleo.mundo import Observacion
-from ida.nucleo.vocabulario import Verbo
+from ida.nucleo.vocabulario import Relacion, Verbo
+from ida.s1.sentir.valoracion import ORDEN_COSA as COSA, ORDEN_LUGAR as LUGAR, Valoracion, _ordenados
 from ida.sistemas import crear_sistemas
 
 ORDEN_COSA = ["proximidad", "nutritivo", "recurso", "agente"]
@@ -37,26 +40,32 @@ def _organismo(semilla: int, preparar: Any = None) -> Any:
     return org
 
 
+def _sujetos(manual: Dict[str, Any], relacion: str) -> Set[str]:
+    return {str(h["sujeto"]) for h in manual["hechos"]
+            if h.get("tipo") == "proposicion" and h.get("relacion") == relacion and h.get("veredicto", "afirma") == "afirma"}
+
+
 def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int]) -> Dict[str, Dict[str, float]]:
-    """Copia literal de la valoración que hacía ``MundoCrafter.observar`` antes de A4: id -> rasgos."""
-    from ida.mundos.crafter import MOVIMIENTOS, NUTRITIVO_MANUAL, RECURSO_MANUAL, _dist
+    """La valoración de ``ValoracionCrafter`` (y antes del adaptador), con el manual: id -> rasgos."""
+    from ida.mundos.crafter import MOVIMIENTOS, _dist
+    nutritivos, utiles = _sujetos(m.manual(), "NUTRITIVO"), _sujetos(m.manual(), "UTIL")
 
     def nutritivo_de(clase: str, obj: Any) -> float:
-        if clase not in m.nutritivos or (clase == "planta" and not (obj is not None and getattr(obj, "ripe", False))):
-            return 0.0
-        return NUTRITIVO_MANUAL
+        if clase == "planta_madura":           # antes: «planta» con ``datos["madura"]``
+            return 0.6 if obj is not None and getattr(obj, "ripe", False) else 0.0
+        return 0.6 if clase in nutritivos else 0.0
     p = m.jugador
     pos = tuple(p.pos)
     cosas = m._cosas()
-    cosas.sort(key=lambda c: _dist(pos, c[2]))      # B5: todo lo que se ve, por distancia (antes: peligrosos primero y 14)
+    cosas.sort(key=lambda c: _dist(pos, c[2]))
     salida: Dict[str, Dict[str, float]] = {}
     for cid, clase, cpos, obj in cosas:
         d = _dist(pos, cpos)
         salida[cid] = {
             "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * m.radio + 1)),
             "nutritivo": nutritivo_de(clase, obj),
-            "recurso": RECURSO_MANUAL if clase in m.utiles else 0.0,
-            "agente": 1.0 if obj is not None and clase != "planta" else 0.0,
+            "recurso": 0.6 if clase in utiles else 0.0,
+            "agente": 1.0 if obj is not None and type(obj).__name__ != "Plant" else 0.0,
         }
     deseables = [(c, nutritivo_de(c[1], c[3])) for c in cosas if nutritivo_de(c[1], c[3]) > 0.1]
     w = m.env._world
@@ -82,7 +91,7 @@ def _motor(org: Organismo) -> Any:
 
 
 @pytest.mark.parametrize("semilla", [3, 31])
-def test_misma_valoracion_que_el_adaptador(semilla: int) -> None:
+def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
     vistas: List[Tuple[Observacion, Dict[str, Dict[str, float]]]] = []
     visitas: Dict[Tuple[int, int], int] = {}
     ultimo: Dict[str, Any] = {}   # verbo de la intención que el Actuador acaba de pasar al Motor
@@ -97,7 +106,7 @@ def test_misma_valoracion_que_el_adaptador(semilla: int) -> None:
 
         def ejecutar_y_visitar(primitivas: List[str]) -> Any:
             ef = ejecutar(primitivas)
-            if ultimo.get("verbo") == Verbo.MOVER and primitivas:      # las visitas del adaptador antes de A4
+            if ultimo.get("verbo") == Verbo.MOVER and primitivas:
                 visitas[tuple(mundo.jugador.pos)] = mundo.t
             return ef
         mundo.observar = observar_y_valorar
@@ -121,6 +130,7 @@ def test_misma_valoracion_que_el_adaptador(semilla: int) -> None:
         assert list(antigua) == list(piezas)
         for e in obs.entidades:
             assert set(e.rasgos) <= {"proximidad", "agente", "lugar"}     # el adaptador no valora
+            assert set(e.datos) == {"pos"}                                  # ni da ``madura`` (B12)
             r, a = piezas[e.id].carga["rasgos"], antigua[e.id]
             if e.rasgos.get("lugar", 0.0) >= 0.5:
                 assert list(r)[:4] == ORDEN_LUGAR
@@ -144,39 +154,55 @@ def test_saliencia_la_ultima_de_la_preatencion() -> None:
     org = _organismo(1)
     nombres = [c.__class__.__name__ for c in org.preatencion.componentes]
     assert nombres[-1] == "Saliencia"
-    assert "ValoracionCrafter" in nombres and nombres.index("ValoracionCrafter") < nombres.index("Saliencia")
+    assert "Valoracion" in nombres and nombres.index("Valoracion") < nombres.index("Saliencia")
 
 
 def test_orden_de_las_claves_reconstruido() -> None:
-    from ida.mundos.crafter.s1.sentir.valoracion import ORDEN_COSA as COSA, ORDEN_LUGAR as LUGAR, _ordenados
     r: Dict[str, float] = {"proximidad": 1.0, "agente": 0.0, "peligro": 0.2}
     assert list(_ordenados(r, {"nutritivo": 0.6, "recurso": 0.0}, COSA)) == ORDEN_COSA + ["peligro"]
     assert list(_ordenados({"lugar": 1.0, "proximidad": 1.0}, {"nutritivo": 0.0, "novedad": 1.0}, LUGAR)) == ORDEN_LUGAR
 
 
-def test_conocimiento_declarado_por_el_registro() -> None:
-    """Crafter registra ``ValoracionCrafter`` en S1.Sentir con lo que su manual declara NUTRITIVO y UTIL, y el informe de
-    conocimiento del mundo (D3) lo muestra."""
-    pytest.importorskip("crafter")
-    import importlib.util
-    import pathlib
+def test_cree_lo_que_dice_la_memoria() -> None:
+    """Manual y experiencia: lo que el manual afirma se cree; una refutación de la experiencia lo quita; lo que se
+    confirma por experiencia acaba creyéndose; sin memoria no se cree nada."""
 
-    from ida.mundos.crafter import MundoCrafter
-    from ida.mundos.crafter.s1.sentir.valoracion import ValoracionCrafter
-    m = MundoCrafter()
-    reg = m.registro()
-    (v,) = reg.componentes["S1.Sentir"].añade
-    assert isinstance(v, ValoracionCrafter) and v.preatentivo
-    assert v.conocimiento_declarado() == {"NUTRITIVO": sorted(m.nutritivos), "UTIL": sorted(m.utiles)}
-    assert v.cuerpo is reg.cuerpo           # la cuenta de primitivas es la del Motor que usan los Actuadores
-    ruta = pathlib.Path(__file__).resolve().parent.parent / "herramientas" / "conocimiento_mundo.py"
-    spec = importlib.util.spec_from_file_location("conocimiento_mundo", ruta)
-    assert spec is not None and spec.loader is not None
-    herramienta = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(herramienta)
-    informe = herramienta.informe_mundo("crafter")
-    assert "ValoracionCrafter (preatentivo) {NUTRITIVO: agua, planta, vaca;" in informe
-    assert "`ida/mundos/crafter/s1/sentir/valoracion.py`" in informe
-    # A6a (D3, D15): los generales opcionales que registra Crafter; el mínimo, ninguno
-    assert "- **Opcionales:** `Apetencia`, `Amenaza`, `Afrontar`, `Proteger`" in informe
-    assert "- **Opcionales:** *(ninguno)*" in herramienta.informe_mundo("minimo")
+    class Ctx:
+        def __init__(self, memoria: Memoria) -> None:
+            self.memoria = memoria
+
+    mem = Memoria("completa")
+    mem.aplicar_manual({"hechos": [{"tipo": "proposicion", "sujeto": "baya", "relacion": "NUTRITIVO", "veredicto": "afirma"},
+                                   {"tipo": "proposicion", "sujeto": "seta", "relacion": "NUTRITIVO", "veredicto": "niega"}]})
+    ctx: Any = Ctx(mem)
+    assert Valoracion.cree(ctx, "baya", Relacion.NUTRITIVO)
+    assert not Valoracion.cree(ctx, "seta", Relacion.NUTRITIVO)
+    assert not Valoracion.cree(ctx, "piedra", Relacion.NUTRITIVO)
+    mem.aprender(Verbo.COMER, "baya", {}, None, None, True, ahora=5)          # comer con éxito sin que suba nada
+    assert not Valoracion.cree(ctx, "baya", Relacion.NUTRITIVO)
+    for t in range(3):
+        mem.aprender(Verbo.COGER, "rama", {}, None, None, True, ahora=10 + t)  # coger con éxito: UTIL
+    assert Valoracion.cree(ctx, "rama", Relacion.UTIL)
+    apagada = Memoria("apagada")
+    apagada.aplicar_manual({"hechos": [{"tipo": "proposicion", "sujeto": "baya", "relacion": "NUTRITIVO", "veredicto": "afirma"}]})
+    assert not Valoracion.cree(Ctx(apagada), "baya", Relacion.NUTRITIVO)
+
+
+@pytest.mark.parametrize("mundo", ["minimo", "archivos"])
+def test_neutra_sin_espacio_y_con_rasgos_declarados(mundo: str) -> None:
+    """En un mundo sin cuerpo con espacio que declara sus rasgos, ``Valoracion`` no modifica ninguna pieza."""
+    from ida.mundos import cargar
+    m = cargar(mundo)()
+    m.reiniciar(7)
+    azar = Azar(7)
+    org = Organismo(m, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(m.perfil.memoria), azar)
+    org.memoria.aplicar_manual(m.manual())
+    v = next(c for c in org.preatencion.componentes if isinstance(c, Valoracion))
+    assert not org.cuerpo or not org.cuerpo.con_espacio
+    for _ in range(60):
+        onda = org.latir()
+        for p in onda.ev("Exterocepcion").values():
+            assert not any(str(e.get("autor", "")).endswith(".Valoracion") for e in p.registro), p.id
+        assert not v.visitas
+        if not org.soma.esta_vivo or m.terminado():
+            break
