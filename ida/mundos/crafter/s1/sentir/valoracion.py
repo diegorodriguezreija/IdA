@@ -1,20 +1,20 @@
 """ValoracionCrafter (D4, D5): preatención de Crafter en S1 · Sentir.
 
-El adaptador de Crafter entrega la percepción en bruto (``proximidad``, ``agente`` y ``lugar``, más ``datos["madura"]``
-de las plantas, ``cuerpo["casillas"]`` y ``cuerpo["vista"]``). La interpretación es del organismo: este Componente
+El adaptador de Crafter entrega la percepción en bruto y entera (B5): ``proximidad``, ``agente`` y ``lugar``, más
+``datos["pos"]`` y ``datos["madura"]`` de las plantas. La interpretación es del organismo: este Componente
 escribe, en los rasgos de cada pieza ``Exterocepcion``, ``nutritivo`` y ``recurso`` (cosas) y ``nutritivo`` y ``novedad``
 (lugares), con las fórmulas que antes tenía ``MundoCrafter.observar``:
 
 - cosa: ``nutritivo`` = ``valor_nutritivo`` si el manual declara su clase NUTRITIVO y no se ve sin madurar
   (``datos["madura"]`` False); ``recurso`` = ``valor_recurso`` si la declara UTIL;
-- lugar: ``nutritivo`` = el máximo, entre lo nutritivo a la vista (``casillas`` y ``vista``) del que el lugar acerca,
+- lugar: ``nutritivo`` = el máximo, entre lo nutritivo a la vista (las piezas de las cosas) del que el lugar acerca,
   de ``valor_nutritivo · (1 − distancia / alcance_gradiente)``; ``novedad`` = 1 si nunca se ha llegado a ese lugar
   moviéndose, o ``min(1, (cuenta − visita) / olvido_novedad)``.
 
 Lo que sabe del mundo lo recibe en el constructor (conocimiento declarado del manual: clases nutritivas y útiles; y las
 escalas). La memoria de visitas es suya: tras un MOVER que ejecutó primitivas, apunta la posición propia actual con la
 cuenta de primitivas ejecutadas del Motor del cuerpo (copia eferente, ``Motor.ejecutadas``), que coincide con los pasos
-del entorno. Coste lineal en lo percibido y en lo que hay a la vista.
+del entorno. Coste lineal en lo percibido.
 """
 
 from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Tuple
@@ -72,25 +72,15 @@ class ValoracionCrafter(Componente):
     def _nutritivo(self, clase: str, madura: Any) -> float:
         return self.valor_nutritivo if clase in self.nutritivas and madura is not False else 0.0
 
-    def _deseables(self, cuerpo: Dict[str, Any]) -> List[Tuple[Pos, float]]:
-        """Lo nutritivo a la vista: materiales (``casillas``) y objetos (``vista``)."""
+    def _deseables(self, cosas: List[Any]) -> List[Tuple[Pos, float]]:
+        """Lo nutritivo a la vista: las piezas ``Exterocepcion`` que no son lugares (B5: llegan todas las que se ven)."""
         salida: List[Tuple[Pos, float]] = []
-        casillas = cuerpo.get("casillas")
-        if isinstance(casillas, dict):
-            for k, clase in casillas.items():
-                q = _par(k)
-                valor = self._nutritivo(str(clase), None)
-                if q is not None and valor > 0.1:
-                    salida.append((q, valor))
-        vista = cuerpo.get("vista")
-        if isinstance(vista, dict):
-            for v in vista.values():
-                if not isinstance(v, dict):
-                    continue
-                q = _par(v.get("pos"))
-                valor = self._nutritivo(str(v.get("clase", "")), v.get("madura"))
-                if q is not None and valor > 0.1:
-                    salida.append((q, valor))
+        for p in cosas:
+            datos = p.carga.get("datos", {})
+            q = _par(datos.get("pos"))
+            valor = self._nutritivo(str(p.carga.get("clase", "")), datos.get("madura"))
+            if q is not None and valor > 0.1:
+                salida.append((q, valor))
         return salida
 
     def reactiva(self, ctx: Contexto) -> None:
@@ -100,9 +90,9 @@ class ValoracionCrafter(Componente):
         previa = ctx.onda.ei("Accion").get("Accion")
         if previa is not None and aqui is not None and previa.carga.get("verbo") == Verbo.MOVER and previa.carga.get("primitivas"):
             self.visitas[aqui] = t
-        cuerpo = dict((yo.carga.get("cuerpo") or {}) if yo is not None else {})
+        piezas = list(ctx.onda.ev("Exterocepcion").values())
         deseables: Optional[List[Tuple[Pos, float]]] = None
-        for p in list(ctx.onda.ev("Exterocepcion").values()):
+        for p in piezas:
             rasgos = p.carga.get("rasgos", {})
             datos = p.carga.get("datos", {})
             if rasgos.get("lugar", 0.0) >= 0.5:
@@ -110,7 +100,7 @@ class ValoracionCrafter(Componente):
                 if c is None or aqui is None:
                     continue
                 if deseables is None:
-                    deseables = self._deseables(cuerpo)
+                    deseables = self._deseables([q for q in piezas if q.rasgo("lugar") < 0.5])
                 nutritivo = 0.0
                 for dpos, valor in deseables:
                     if _dist(c, dpos) < _dist(aqui, dpos):

@@ -5,7 +5,8 @@ Traducción al vocabulario común:
   del soma es el mínimo entre comida y bebida.
 - Entidades del entorno cercano (radio 4, como la vista oficial de 9×7; radio 2 de noche):
   árboles, agua, piedra, carbón, hierro, diamante, mesa, horno, lava, hierba, vacas, zombis,
-  esqueletos y plantas, en bruto: ``proximidad`` y ``agente`` (y ``datos["madura"]`` de las plantas, que se ve).
+  esqueletos y plantas, en bruto: ``proximidad`` y ``agente`` (y ``datos["pos"]``; ``datos["madura"]`` de las plantas,
+  que se ve). Todas las que se ven, por distancia (B5): el mundo no prioriza ni recorta; la selección es del organismo.
 - Lugares: las casillas vecinas transitables, con ``lugar`` y ``proximidad``.
 - La valoración es del organismo (A4, D4): ``ValoracionCrafter`` (``s1/sentir/valoracion.py``), preatentivo de S1 que
   registra este mundo, pone ``nutritivo`` y ``recurso`` a las cosas y ``nutritivo`` y ``novedad`` a los lugares.
@@ -387,12 +388,15 @@ class MundoCrafter(Mundo):
         return {"id": f"{nombre}_{x}_{y}", "clase": nombre} if nombre else None
 
     def observar(self) -> Observacion:
+        """Todo lo que se ve (B5, D4): sin ordenar por lo que declara el manual ni recortar. El orden es neutro y estable:
+        por distancia y, a igual distancia, por posición (el recorrido de ``_cosas``). Elegir a qué atender es del
+        organismo (``Saliencia``, ``Amenaza`` y ``Objeto``)."""
         p = self.jugador
         pos = tuple(p.pos)
         cosas = self._cosas()
-        cosas.sort(key=lambda c: (c[1] not in self.peligrosos, _dist(pos, c[2])))
+        cosas.sort(key=lambda c: _dist(pos, c[2]))
         entidades: List[Entidad] = []
-        for cid, clase, cpos, obj in cosas[:14]:
+        for cid, clase, cpos, obj in cosas:
             d = _dist(pos, cpos)
             rasgos = {
                 "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * self.radio + 1)),
@@ -411,22 +415,9 @@ class MundoCrafter(Mundo):
             if mat not in self.constantes.walkable or obj is not None:
                 continue
             entidades.append(Entidad(f"celda_{c[0]}_{c[1]}", "suelo", {"lugar": 1.0, "proximidad": 1.0}, {"pos": c}))
-
-        # B5: transitorio. ``vista`` = lo que se ve y cuyo id no lleva coordenadas (criaturas y plantas: los objetos de
-        # ``_cosas()``), en bruto y sin valorar: id -> {"clase", "pos": [x, y]} y, si es planta, "madura". Para que el Motor
-        # del cuerpo localice un objetivo y la valoración del organismo (``ValoracionCrafter``) vea lo que el corte de 14
-        # entidades de arriba deja fuera de las piezas. Los materiales a la vista ya van en ``casillas``. Desaparece al
-        # quitar el corte (B5).
-        vista: Dict[str, Dict[str, Any]] = {}
-        for cid, clase, cpos, obj in cosas:
-            if obj is not None:
-                vista[cid] = {"clase": clase, "pos": [int(cpos[0]), int(cpos[1])]}
-                if clase == "planta":
-                    vista[cid]["madura"] = bool(getattr(obj, "ripe", False))
         return Observacion(ubicacion=f"celda_{pos[0]}_{pos[1]}", entidades=entidades, vitales=self._vitales(), dormido=bool(p.sleeping),
                            inventario={k: float(v) for k, v in p.inventory.items()},
-                           cuerpo={"orientacion": (int(p.facing[0]), int(p.facing[1])), "delante": self._delante(), "casillas": self._casillas(),
-                                   "vista": vista},
+                           cuerpo={"orientacion": (int(p.facing[0]), int(p.facing[1])), "delante": self._delante(), "casillas": self._casillas()},
                            ambiente={"luz": float(w.daylight)})
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
