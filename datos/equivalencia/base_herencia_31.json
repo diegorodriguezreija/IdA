@@ -1,54 +1,79 @@
 {
+  "contabilidad": "latidos",
   "pasos": 3000,
-  "episodios": 13,
-  "tiempo_segundos": 52.79,
-  "ms_por_paso": 17.6,
-  "score": 12.26,
+  "pasos_entorno": 3096,
+  "latidos": 3000,
+  "primitivas_por_latido": 1.032,
+  "episodios": 10,
+  "tiempo_segundos": 45.29,
+  "ms_por_paso": 15.1,
+  "ms_por_latido": 15.1,
+  "score": 20.53,
   "score_ci_95": [
-    5.95,
-    14.62
+    13.15,
+    23.67
   ],
   "tasas_logros": {
-    "collect_coal": 7.69,
+    "collect_coal": 30.0,
     "collect_diamond": 0.0,
-    "collect_drink": 53.85,
+    "collect_drink": 60.0,
     "collect_iron": 0.0,
-    "collect_sapling": 15.38,
-    "collect_stone": 46.15,
-    "collect_wood": 92.31,
-    "defeat_skeleton": 15.38,
-    "defeat_zombie": 92.31,
-    "eat_cow": 76.92,
+    "collect_sapling": 30.0,
+    "collect_stone": 70.0,
+    "collect_wood": 100.0,
+    "defeat_skeleton": 30.0,
+    "defeat_zombie": 90.0,
+    "eat_cow": 80.0,
     "eat_plant": 0.0,
     "make_iron_pickaxe": 0.0,
     "make_iron_sword": 0.0,
-    "make_stone_pickaxe": 7.69,
-    "make_stone_sword": 7.69,
-    "make_wood_pickaxe": 76.92,
-    "make_wood_sword": 23.08,
-    "place_furnace": 15.38,
-    "place_plant": 7.69,
-    "place_stone": 38.46,
-    "place_table": 92.31,
-    "wake_up": 15.38
+    "make_stone_pickaxe": 30.0,
+    "make_stone_sword": 30.0,
+    "make_wood_pickaxe": 100.0,
+    "make_wood_sword": 80.0,
+    "place_furnace": 40.0,
+    "place_plant": 30.0,
+    "place_stone": 70.0,
+    "place_table": 100.0,
+    "wake_up": 30.0
   },
   "causas_muerte": {
-    "zombi": 11,
+    "zombi": 7,
+    "flecha": 1,
     "sed": 1,
     "cortado por presupuesto": 1
+  },
+  "causas_creidas": {
+    "zombi": 4,
+    "sed": 3,
+    "flecha": 1,
+    "desgaste": 1,
+    "cortado por presupuesto": 1
+  },
+  "atribucion": {
+    "pares": {
+      "flecha->flecha": 4,
+      "flecha->ninguna": 4,
+      "ninguna->ninguna": 13,
+      "zombi->lava": 2,
+      "zombi->zombi": 32
+    },
+    "credito_medio": {
+      "flecha": 0.2708,
+      "ninguna": 1.0,
+      "zombi": 0.9706
+    }
   },
   "perfil": "Equilibrado",
   "semilla_base": 31,
   "vista": "oficial",
   "sin_estrategias_propias": false,
+  "piezas_de_mundo": true,
   "sin_herencia": false,
   "manual": "estricto",
   "mecanismos": [],
   "latidos_cortados": 0,
   "latidos_cortados_por_episodio": [
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -64,7 +89,10 @@
   "por_episodio": [
     {
       "pasos": 241,
+      "pasos_entorno": 248,
+      "latidos": 241,
       "causa_muerte": "zombi",
+      "causa_creida": "zombi",
       "vivo": false,
       "logros": [
         "collect_stone",
@@ -80,12 +108,16 @@
       ]
     },
     {
-      "pasos": 205,
-      "causa_muerte": "sed",
+      "pasos": 202,
+      "pasos_entorno": 207,
+      "latidos": 202,
+      "causa_muerte": "zombi",
+      "causa_creida": "zombi",
       "vivo": false,
       "logros": [
         "collect_sapling",
         "collect_wood",
+        "defeat_skeleton",
         "defeat_zombie",
         "eat_cow",
         "make_wood_pickaxe",
@@ -95,66 +127,76 @@
       ]
     },
     {
-      "pasos": 185,
+      "pasos": 218,
+      "pasos_entorno": 226,
+      "latidos": 218,
       "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_stone",
-        "collect_wood",
-        "defeat_zombie",
-        "make_wood_pickaxe",
-        "place_stone",
-        "place_table"
-      ]
-    },
-    {
-      "pasos": 194,
-      "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_drink",
-        "collect_wood",
-        "defeat_zombie",
-        "eat_cow",
-        "make_wood_pickaxe",
-        "make_wood_sword",
-        "place_table"
-      ]
-    },
-    {
-      "pasos": 185,
-      "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_drink",
-        "defeat_skeleton",
-        "defeat_zombie",
-        "eat_cow"
-      ]
-    },
-    {
-      "pasos": 222,
-      "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_drink",
-        "collect_stone",
-        "collect_wood",
-        "defeat_zombie",
-        "eat_cow",
-        "make_wood_pickaxe",
-        "place_stone",
-        "place_table"
-      ]
-    },
-    {
-      "pasos": 258,
-      "causa_muerte": "zombi",
+      "causa_creida": "sed",
       "vivo": false,
       "logros": [
         "collect_coal",
         "collect_stone",
         "collect_wood",
+        "defeat_zombie",
+        "make_wood_pickaxe",
+        "place_furnace",
+        "place_stone",
+        "place_table"
+      ]
+    },
+    {
+      "pasos": 293,
+      "pasos_entorno": 302,
+      "latidos": 293,
+      "causa_muerte": "zombi",
+      "causa_creida": "zombi",
+      "vivo": false,
+      "logros": [
+        "collect_drink",
+        "collect_sapling",
+        "collect_stone",
+        "collect_wood",
+        "defeat_zombie",
+        "eat_cow",
+        "make_wood_pickaxe",
+        "make_wood_sword",
+        "place_plant",
+        "place_stone",
+        "place_table"
+      ]
+    },
+    {
+      "pasos": 189,
+      "pasos_entorno": 194,
+      "latidos": 189,
+      "causa_muerte": "flecha",
+      "causa_creida": "flecha",
+      "vivo": false,
+      "logros": [
+        "collect_drink",
+        "collect_stone",
+        "collect_wood",
+        "defeat_skeleton",
+        "defeat_zombie",
+        "eat_cow",
+        "make_wood_pickaxe",
+        "make_wood_sword",
+        "place_stone",
+        "place_table"
+      ]
+    },
+    {
+      "pasos": 621,
+      "pasos_entorno": 634,
+      "latidos": 621,
+      "causa_muerte": "zombi",
+      "causa_creida": "zombi",
+      "vivo": false,
+      "logros": [
+        "collect_drink",
+        "collect_stone",
+        "collect_wood",
+        "defeat_skeleton",
         "defeat_zombie",
         "eat_cow",
         "make_wood_pickaxe",
@@ -165,31 +207,34 @@
       ]
     },
     {
-      "pasos": 244,
-      "causa_muerte": "zombi",
+      "pasos": 328,
+      "pasos_entorno": 343,
+      "latidos": 328,
+      "causa_muerte": "sed",
+      "causa_creida": "sed",
       "vivo": false,
       "logros": [
-        "collect_drink",
+        "collect_coal",
+        "collect_stone",
         "collect_wood",
         "defeat_zombie",
         "eat_cow",
-        "place_table"
+        "make_stone_pickaxe",
+        "make_stone_sword",
+        "make_wood_pickaxe",
+        "make_wood_sword",
+        "place_furnace",
+        "place_stone",
+        "place_table",
+        "wake_up"
       ]
     },
     {
-      "pasos": 232,
+      "pasos": 212,
+      "pasos_entorno": 223,
+      "latidos": 212,
       "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_wood",
-        "defeat_zombie",
-        "eat_cow",
-        "place_table"
-      ]
-    },
-    {
-      "pasos": 209,
-      "causa_muerte": "zombi",
+      "causa_creida": "desgaste",
       "vivo": false,
       "logros": [
         "collect_drink",
@@ -197,49 +242,49 @@
         "defeat_zombie",
         "eat_cow",
         "make_wood_pickaxe",
+        "make_wood_sword",
         "place_table"
       ]
     },
     {
-      "pasos": 264,
+      "pasos": 509,
+      "pasos_entorno": 526,
+      "latidos": 509,
       "causa_muerte": "zombi",
+      "causa_creida": "sed",
       "vivo": false,
       "logros": [
+        "collect_coal",
+        "collect_drink",
         "collect_sapling",
         "collect_stone",
         "collect_wood",
-        "defeat_skeleton",
-        "make_wood_pickaxe",
-        "place_stone",
-        "place_table"
-      ]
-    },
-    {
-      "pasos": 248,
-      "causa_muerte": "zombi",
-      "vivo": false,
-      "logros": [
-        "collect_drink",
-        "collect_wood",
         "defeat_zombie",
         "eat_cow",
+        "make_stone_pickaxe",
+        "make_stone_sword",
         "make_wood_pickaxe",
-        "place_table"
+        "make_wood_sword",
+        "place_plant",
+        "place_stone",
+        "place_table",
+        "wake_up"
       ]
     },
     {
-      "pasos": 313,
+      "pasos": 187,
+      "pasos_entorno": 193,
+      "latidos": 187,
       "causa_muerte": null,
+      "causa_creida": null,
       "vivo": true,
       "logros": [
         "collect_drink",
-        "collect_stone",
         "collect_wood",
-        "defeat_zombie",
         "eat_cow",
         "make_wood_pickaxe",
-        "place_table",
-        "wake_up"
+        "make_wood_sword",
+        "place_table"
       ]
     }
   ]

@@ -22,9 +22,9 @@ sys.path.insert(0, RAIZ)
 SEMILLAS = (31, 32)
 PASOS = 3000
 PLAZO_LOGICO = "40"
-REF_DEFECTO = "eaeadaa"
+REF_DEFECTO = "573dd2d"
 DIR_DATOS = os.path.join(RAIZ, "datos", "equivalencia")
-CLAVES_IGNORADAS: Set[str] = {"tiempo_segundos", "ms_por_paso", "plazo_logico"}
+CLAVES_IGNORADAS: Set[str] = {"tiempo_segundos", "ms_por_paso", "ms_por_latido", "plazo_logico"}
 # P0: claves que evaluar_crafter.py añadió al contar pasos del entorno. Las bases guardadas no las tienen (no se
 # regeneran); se comparan solo si la base las tiene. ``pasos`` sigue siendo latidos con ``--contar latidos``.
 CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primitivas_por_latido", "ms_por_latido",
@@ -92,8 +92,9 @@ def generar_base(ref: str, solo_faltan: bool = False) -> int:
                 ejecutar_evaluacion(wt_dir, s, salida, con_herencia=False)
 
         salida_herencia = os.path.join(DIR_DATOS, "base_herencia_31.json")
-        if not (solo_faltan and os.path.exists(salida_herencia)):
-            ejecutar_evaluacion(wt_dir, 31, salida_herencia, con_herencia=True)
+        salida_legado = os.path.join(DIR_DATOS, "legado_herencia_31.json")
+        if not (solo_faltan and os.path.exists(salida_herencia) and os.path.exists(salida_legado)):
+            ejecutar_evaluacion(wt_dir, 31, salida_herencia, con_herencia=True, legado_salida=salida_legado)
 
         if not solo_faltan:
             ref_txt = os.path.join(DIR_DATOS, "base_ref.txt")
