@@ -1,0 +1,48 @@
+"""Test de trinquete de sobriedad (D18): las piezas propias de un mundo solo pueden disminuir."""
+
+from typing import Any, List
+
+import pytest
+
+from ida.core.latido import Organismo
+from ida.mundos import cargar
+from ida.nucleo.azar import Azar
+from ida.nucleo.linaje import Arquetipo
+from ida.nucleo.memoria import Memoria
+from ida.sistemas import crear_sistemas
+
+LIMITE_PIEZAS_CRAFTER = 3
+
+
+def _es_de_paquete(objeto: Any, paquete: str) -> bool:
+    """Misma regla que ``herramientas/evaluar_crafter.py:es_de_paquete``."""
+    modulo = type(objeto).__module__
+    return modulo == paquete or modulo.startswith(paquete + ".")
+
+
+def _piezas_montadas(org: Organismo) -> List[Any]:
+    """Componentes (incluida preatención) y definiciones de estrategia montadas en ``org``."""
+    defs = [
+        d
+        for s in org.sistemas
+        for c in s.componentes()
+        if c.tipo == "Estrategia" and hasattr(c, "catalogo")
+        for d in c.catalogo.todas()
+    ]
+    return [*org.montados(), *defs]
+
+
+def test_trinquete_piezas_propias_crafter():
+    pytest.importorskip("crafter")
+    clase_crafter = cargar("crafter")
+    mundo = clase_crafter(ventana=0)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria(), Azar(31))
+
+    propias = [type(p).__name__ for p in _piezas_montadas(org) if _es_de_paquete(p, "ida.mundos.crafter")]
+    n = len(propias)
+
+    assert n <= LIMITE_PIEZAS_CRAFTER, (
+        f"D18: las piezas propias de Crafter no pueden superar {LIMITE_PIEZAS_CRAFTER}; "
+        f"hay {n}: {propias}"
+    )
+    assert n == LIMITE_PIEZAS_CRAFTER, f"baja el límite del trinquete a {n} (piezas actuales: {propias})"

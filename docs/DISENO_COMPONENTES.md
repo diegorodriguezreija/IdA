@@ -285,6 +285,10 @@ Si no se cumple: un diagnóstico y una ronda. Si sigue sin cumplirse, el cambio 
 
 Al terminar la fase B se mide con semillas nuevas (V1: 41 y 42) para descartar el sobreajuste a 31 y 32.
 
+### D18. Sobriedad del diseño
+
+**D18 · Sobriedad del diseño.** (1) Primero se modifica un Componente existente; un Componente o una estrategia nuevos solo entran con un análogo biológico honesto o un papel de ingeniería justificado, su entrada en `componentes.toml` con su decisión, y una medición que demuestre lo que aportan. (2) Las piezas propias de un mundo (clases definidas en `ida/mundos/<mundo>/` y montadas en el organismo) solo pueden disminuir: hoy en Crafter son tres (`ValoracionCrafter`, `Recinto` y `SalirDelRecinto`) y un test de trinquete lo vigila. (3) Ningún parámetro nuevo sin un Componente dueño, un valor por defecto y una razón escrita; nada de umbrales ajustados a las semillas de desarrollo. (4) Todo informe de un paso de conducta dice el antes y el después: número de Componentes y estrategias montados en Crafter, piezas propias de Crafter y parámetros nuevos. (5) Una mejora que solo ayuda a Crafter no es general: el benchmark de mínimo y archivos (D17) y las semillas de validación lo vigilan.
+
 ---
 
 ## 4. Riesgos
@@ -395,3 +399,4 @@ Los `docs/*_PROGRESO.md` citados abajo se retiraron al cerrar la fase A; siguen 
 | 25/11/2026 | D15 | `Perfil.escala` se mantiene: es la escala declarada del mundo, no un cajón de parámetros. Aprobado por el autor (25/11/2026) | C4 (deuda de la fase A en `PENDIENTES.md`) |
 | 25/11/2026 | — | C3: montaje en `ida/core/montaje.py`; memoria por responsabilidades (paquete `ida/nucleo/memoria/`: `proposiciones`, `lugares`, `secciones`, `mecanismos` y la fachada `Memoria` en `almacen`). Sin decisión nueva | C3 (rama `limpieza/c3-ficheros`): legibilidad; equivalencia OK |
 | 28/11/2026 | D17 | La medición oficial cuenta pasos del entorno; nueva referencia v52_* (`datos/evaluacion/v52_31.json` y `v52_32.json`). Aprobado por el autor (29/11/2026) | P0: con sinergias de 2 primitivas, el presupuesto contado en latidos daba más pasos del entorno de los declarados (razón 1,029–1,031 en v52) |
+| 30/11/2026 | D18 | Sobriedad del diseño: piezas nuevas solo justificadas y medidas; las piezas propias de un mundo solo disminuyen (test de trinquete); parámetros con dueño; antes y después en cada informe | Revisión del plan antes de la fase B: evitar añadir complejidad con las mejoras de Score (Aprobado por el autor, 30/11/2026) |

@@ -61,6 +61,7 @@ La reorganización por Componentes (fase A) está en `main` con la etiqueta `cra
 9. **Sin lenguaje enfático.** Describe con cifras y límites. **Informes y documentación, en español** (también las respuestas al autor, los mensajes de PR y los resúmenes).
 10. **No importes `chess` fuera de `ida/mundos/ajedrez/`** (licencia, ver [`NOTICE`](NOTICE)).
 11. **Seguridad:** el mundo de archivos solo puede tocar su bioma; no amplíes esa frontera. El panel y la pila de observabilidad escuchan solo en local.
+12. **Sobriedad (D18).** Antes de crear un Componente, una estrategia o un parámetro, modifica uno existente. Las piezas propias de un mundo no pueden aumentar (`tests/test_trinquete_mundos.py`). Todo informe de conducta incluye el antes y el después de Componentes, piezas propias y parámetros nuevos.
 
 ## Antes de proponer un cambio
 
