@@ -23,7 +23,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
 |---|---|---|---|---|---|---|
 | `Saliencia` | componente | general | ✓ |  | D5 | ida/s1/sentir/saliencia.py; antes dentro de Exterocepcion, que ahora emite con arousal 0 |
-| `Amenaza` ✱ | componente | opcional (crafter) | ✓ |  | D5 | ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b) |
+| `Amenaza` ✱ | componente | opcional (crafter) | ✓ |  | D5 | ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b); atribuye la causa de cada daño cuando el mundo no la da, repartiendo el crédito entre lo percibido junto a uno según el daño que espera de cada clase (B7, D4) |
 | `ValoracionCrafter` | componente | mundo: crafter | ✓ |  | D4 | ida/mundos/crafter/s1/sentir/valoracion.py: nutritivo y recurso (cosas), nutritivo y novedad (lugares), con las fórmulas que tenía el adaptador; lleva su memoria de visitas con la cuenta de primitivas del Motor. Recibe del registro de Crafter las clases NUTRITIVO y UTIL del manual |
 
 ## 5 · Regulación de la Onda (Core)

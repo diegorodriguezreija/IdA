@@ -7,10 +7,18 @@ y después estima, y escribe el ``peligro`` en los rasgos de cada pieza ``Extero
 Solo en un mundo que da posiciones (ubicación ``<nombre>_x_y`` y
 ``datos["pos"]``) y no da su propio rasgo ``peligro``, la base aprende de la experiencia:
 
+- **atribución del daño** (B7, D4): si el mundo no da la causa (``Efecto.causa``; los que aún la dan, B8), la atribuye
+  el organismo. Candidatos: lo percibido junto a uno en el latido del daño y lo que estaba junto a uno en el anterior y
+  ya no está (un proyectil). El crédito se reparte por instancia en proporción al daño por golpe que ya se espera de su
+  clase en la condición del daño (``Peligros.reparto``: el previo de la memoria y lo aprendido); lo que no se espera que
+  dañe no recibe nada, y sin candidatos con peso el daño no se atribuye. Cada clase aprende el daño con su fracción de
+  crédito (``Media.anotar`` con peso), de modo que lo aprendido refleja la incertidumbre. Sin parámetros nuevos. El
+  reparto queda en ``onda.notas["atribucion"]`` y, sobre la acción que se va a hacer, en ``onda.notas["sospecha"]``: el
+  Core los usa como causa para la memoria y como causa de muerte;
 - **daño por contacto** de cada clase: media móvil de la vitalidad perdida en cada **encuentro** con una instancia suya
-  (desde que esa instancia está junto a uno, o le daña, hasta que deja de verse), con lo que el mundo atribuye a esa
-  clase (``Efecto.causa``, que el mundo da por contacto; el daño va a la instancia de esa clase más cercana). Un
-  encuentro sin daño cuenta 0. Mientras dura un encuentro, lo ya perdido en él es el mínimo del daño esperado.
+  (desde que esa instancia está junto a uno, o le daña, hasta que deja de verse), con el daño atribuido a esa instancia
+  (o, si el mundo da la causa, a la instancia de esa clase más cercana). Un encuentro sin daño cuenta 0. Mientras dura
+  un encuentro, lo ya perdido en él es el mínimo del daño esperado.
   Previo: ``DANO_PREVIO`` con peso ``PESO_PREVIO`` para lo que la memoria tiene por peligroso (el manual o la
   experiencia: ``Relacion.PELIGROSO`` no refutada); 0 para lo demás;
 - **daño por golpe** (cada daño atribuido) y **tasa** de daño de cada clase (daños por latido de exposición: latidos con
