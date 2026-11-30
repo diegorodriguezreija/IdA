@@ -7,10 +7,18 @@ y después estima, y escribe el ``peligro`` en los rasgos de cada pieza ``Extero
 Solo en un mundo que da posiciones (ubicación ``<nombre>_x_y`` y
 ``datos["pos"]``) y no da su propio rasgo ``peligro``, la base aprende de la experiencia:
 
+- **atribución del daño** (B7, D4): si el mundo no da la causa (``Efecto.causa``; los que aún la dan, B8), la atribuye
+  el organismo. Candidatos: lo percibido junto a uno en el latido del daño y lo que estaba junto a uno en el anterior y
+  ya no está (un proyectil). El crédito se reparte por instancia en proporción al daño por golpe que ya se espera de su
+  clase en la condición del daño (``Peligros.reparto``: el previo de la memoria y lo aprendido); lo que no se espera que
+  dañe no recibe nada, y sin candidatos con peso el daño no se atribuye. Cada clase aprende el daño con su fracción de
+  crédito (``Media.anotar`` con peso), de modo que lo aprendido refleja la incertidumbre. Sin parámetros nuevos. El
+  reparto queda en ``onda.notas["atribucion"]`` y, sobre la acción que se va a hacer, en ``onda.notas["sospecha"]``: el
+  Core los usa como causa para la memoria y como causa de muerte;
 - **daño por contacto** de cada clase: media móvil de la vitalidad perdida en cada **encuentro** con una instancia suya
-  (desde que esa instancia está junto a uno, o le daña, hasta que deja de verse), con lo que el mundo atribuye a esa
-  clase (``Efecto.causa``, que el mundo da por contacto; el daño va a la instancia de esa clase más cercana). Un
-  encuentro sin daño cuenta 0. Mientras dura un encuentro, lo ya perdido en él es el mínimo del daño esperado.
+  (desde que esa instancia está junto a uno, o le daña, hasta que deja de verse), con el daño atribuido a esa instancia
+  (o, si el mundo da la causa, a la instancia de esa clase más cercana). Un encuentro sin daño cuenta 0. Mientras dura
+  un encuentro, lo ya perdido en él es el mínimo del daño esperado.
   Previo: ``DANO_PREVIO`` con peso ``PESO_PREVIO`` para lo que la memoria tiene por peligroso (el manual o la
   experiencia: ``Relacion.PELIGROSO`` no refutada); 0 para lo demás;
 - **daño por golpe** (cada daño atribuido) y **tasa** de daño de cada clase (daños por latido de exposición: latidos con
@@ -102,12 +110,13 @@ def f_alcance(d: int, alcance: int) -> float:
 class Media:
     """Media móvil de una magnitud (los últimos ``VENTANA`` valores pesan por igual al principio)."""
 
-    n: int = 0
+    n: float = 0     # observaciones (B7: un crédito repartido cuenta su fracción)
     media: float = 0.0
 
-    def anotar(self, x: float) -> None:
-        self.n += 1
-        self.media += (x - self.media) / min(self.n, VENTANA)
+    def anotar(self, x: float, peso: float = 1) -> None:
+        """Un valor; con ``peso`` < 1 (B7: crédito repartido de un daño) cuenta como esa fracción de una observación."""
+        self.n += peso
+        self.media += peso * (x - self.media) / min(self.n, VENTANA)
 
     def estimar(self, previo: float, peso: float) -> float:
         w = min(self.n, VENTANA)
@@ -145,6 +154,8 @@ class Peligros(Seccion):
     emitidos: Dict[str, Tuple[str, Pos]] = field(default_factory=dict)        # id -> (clase del emisor, su posición al aparecer)
     golpeando: Dict[str, Tuple[str, int, FrozenSet[str]]] = field(default_factory=dict)   # id -> (clase, golpes, objetos)
     encuentros: Dict[str, Tuple[str, float]] = field(default_factory=dict)   # id -> (clase, daño acumulado en el encuentro)
+    cercanos: Dict[str, Tuple[str, Pos]] = field(default_factory=dict)       # B7: id -> (clase, posición) junto a uno, latido anterior
+    atribucion: Dict[str, Any] = field(default_factory=dict)                 # B7: clase -> crédito del daño de este latido
     aqui_previo: Optional[Pos] = None
     dormido_previo: bool = False
     objetos_previos: FrozenSet[str] = frozenset()
@@ -277,14 +288,35 @@ class Peligros(Seccion):
         return base * factor(clave), len(lista)
 
     # --- aprendizaje (cada latido, desde lo percibido) ----------------------------
+    def reparto(self, candidatos: Dict[str, Tuple[str, Pos]], peligrosa, dormido: bool) -> Dict[str, float]:
+        """B7: el crédito de un daño entre ``candidatos`` (id -> (clase, posición)), en proporción al daño por golpe que ya
+        se espera de cada clase en la condición dada (el previo de la memoria y lo aprendido). Lo que no se espera que dañe
+        no recibe nada; sin nada que se espere que dañe, el reparto queda vacío (el daño no se atribuye). Por instancia."""
+        pesos = {i: self.golpe(c, peligrosa(c), dormido) for i, (c, _) in sorted(candidatos.items())}
+        total = sum(pesos.values())
+        return {i: w / total for i, w in pesos.items() if w > 0.0} if total > 0.0 else {}
+
+    @staticmethod
+    def por_clase(reparto: Dict[str, float], candidatos: Dict[str, Tuple[str, Pos]]) -> Dict[str, Any]:
+        """El reparto por instancia sumado por clase. Con una sola clase, crédito entero (1)."""
+        clases: Dict[str, float] = {}
+        for i, r in reparto.items():
+            clases[candidatos[i][0]] = clases.get(candidatos[i][0], 0.0) + r
+        return dict.fromkeys(clases, 1) if len(clases) == 1 else clases
+
     def aprender(self, aqui: Pos, agentes: Dict[str, Tuple[str, Pos]], visibles: Set[Pos], objetos: FrozenSet[str],
                  verbo: Optional[str], objetivo: str, causa: Optional[str], perdida: float, peligrosa, dormido: bool = False,
-                 *, distancia: Distancia, contiguos: Contiguos) -> None:
+                 *, distancia: Distancia, contiguos: Contiguos, percibidos: Optional[Dict[str, Tuple[str, Pos]]] = None) -> None:
         """Un latido. ``agentes``: id -> (clase, posición) de lo que se mueve a la vista (no lugares); ``visibles``: las
         posiciones a la vista; ``objetos``: lo que se lleva ahora; ``verbo`` y ``objetivo``: la acción anterior; ``causa`` y
-        ``perdida``: el daño que dejó (clase y vitalidad perdida); ``dormido``: si se duerme ahora (el daño de la acción
-        anterior se recibió en la condición del latido anterior). ``distancia`` y ``contiguos``: el espacio del cuerpo."""
+        ``perdida``: el daño que dejó (clase, si el mundo la da, y vitalidad perdida); ``dormido``: si se duerme ahora (el
+        daño de la acción anterior se recibió en la condición del latido anterior). ``distancia`` y ``contiguos``: el espacio
+        del cuerpo. ``percibidos``: id -> (clase, posición) de todo lo percibido con posición que no es un lugar (si no se da,
+        lo que se mueve); de ahí salen los candidatos de la atribución (B7)."""
         previos = self.vistos
+        todos = agentes if percibidos is None else percibidos
+        cercanos = {i: v for i, v in todos.items() if distancia(aqui, v[1]) <= 1}
+        self.atribucion = {}
         por_clase: Dict[str, int] = {}     # distancia mínima a cada clase en el latido anterior (cuando se actuó)
         if self.aqui_previo is not None:
             for _, (c, p) in previos.items():
@@ -295,12 +327,25 @@ class Peligros(Seccion):
             for i, (c, p) in previos.items():
                 if i not in self.encuentros and distancia(self.aqui_previo, p) <= 1 and (peligrosa(c) or c in self.dano or c in self.dano_golpe):
                     self.encuentros[i] = (c, 0.0)
-        if causa and perdida > 0.0:
-            (self.dano_dormido if self.dormido_previo else self.dano_golpe).setdefault(str(causa), Media()).anotar(perdida)
-            ref = self.aqui_previo or aqui
-            candidatas = sorted((distancia(ref, p), i) for i, (c, p) in previos.items() if c == causa)
-            i = candidatas[0][1] if candidatas else f"?{causa}"
-            self.encuentros[i] = (str(causa), self.encuentros.get(i, (str(causa), 0.0))[1] + perdida)
+        if causa:                        # el mundo da la causa (los mundos que aún la dan: B8)
+            self.atribucion = {str(causa): 1}
+            if perdida > 0.0:
+                (self.dano_dormido if self.dormido_previo else self.dano_golpe).setdefault(str(causa), Media()).anotar(perdida)
+                ref = self.aqui_previo or aqui
+                candidatas = sorted((distancia(ref, p), i) for i, (c, p) in previos.items() if c == causa)
+                i = candidatas[0][1] if candidatas else f"?{causa}"
+                self.encuentros[i] = (str(causa), self.encuentros.get(i, (str(causa), 0.0))[1] + perdida)
+        elif perdida > 0.0:              # B7: la atribuye el organismo, con lo que percibía junto a sí
+            candidatos = dict(cercanos)
+            candidatos.update({i: v for i, v in self.cercanos.items() if i not in todos})   # junto a uno antes y ya no está
+            reparto = self.reparto(candidatos, peligrosa, self.dormido_previo)
+            self.atribucion = self.por_clase(reparto, candidatos)
+            golpes = self.dano_dormido if self.dormido_previo else self.dano_golpe
+            for c, r in self.atribucion.items():
+                golpes.setdefault(c, Media()).anotar(perdida, r)
+            for i, r in reparto.items():
+                c = candidatos[i][0]
+                self.encuentros[i] = (c, self.encuentros.get(i, (c, 0.0))[1] + r * perdida)
         for i in [i for i in self.encuentros if i not in agentes]:
             c, total = self.encuentros.pop(i)
             self.dano.setdefault(c, Media()).anotar(total)
@@ -309,8 +354,10 @@ class Peligros(Seccion):
             for c, d in por_clase.items():
                 if d <= self.alcance(c, peligrosa) and self.dano_esperado(c, peligrosa) > 0.0:
                     self.expuestos[c] = self.expuestos.get(c, 0) + 1
-                    if causa and (causa == c or causa in self.emitidas(c)):
-                        self.eventos[c] = self.eventos.get(c, 0) + 1
+                    emitidas = self.emitidas(c)
+                    parte = min(1.0, sum(r for k, r in self.atribucion.items() if k == c or k in emitidas))
+                    if parte > 0.0:
+                        self.eventos[c] = self.eventos.get(c, 0) + (1 if parte >= 1.0 else parte)
         # Golpes dados a una instancia adyacente
         if verbo is not None and objetivo in previos and self.aqui_previo is not None and distancia(self.aqui_previo, previos[objetivo][1]) <= 1:
             clase, n, _ = self.golpeando.get(objetivo, (previos[objetivo][0], 0, frozenset()))
@@ -357,6 +404,7 @@ class Peligros(Seccion):
         for i in [i for i in self.emitidos if i not in agentes]:
             del self.emitidos[i]
         self.vistos = dict(agentes)
+        self.cercanos = cercanos
         self.aqui_previo = aqui
         self.objetos_previos = objetos
         self.dormido_previo = dormido
@@ -522,9 +570,9 @@ class Amenaza(Componente):
         peligros = cast(Peligros, mem.seccion_propia("peligros", type(self).__name__))
         dormido = bool(ctx.soma.dormido)
         distancia = cast(Distancia, espacio.distancia)
+        percibidos = {p.id: (str(p.carga.get("clase", "")), q) for p, q in con_pos if p.rasgo("lugar") < 0.5}
         if ctx.con_experiencia and mem.activa:
-            agentes = {p.id: (str(p.carga.get("clase", "")), q) for p, q in con_pos
-                       if p.rasgo("lugar") < 0.5 and p.rasgo("agente") >= 0.5}
+            agentes = {p.id: percibidos[p.id] for p, _ in con_pos if p.id in percibidos and p.rasgo("agente") >= 0.5}
             percibidas = espacio.percibidas(yo.carga.get("cuerpo"))
             visibles = percibidas if percibidas else {q for _, q in con_pos}
             inv = dict(yo.carga.get("inventario") or {})
@@ -536,8 +584,16 @@ class Amenaza(Componente):
             golpe = verbo.value if verbo in (Verbo.ATACAR, Verbo.COMER) and verbo is not None else None
             peligros.aprender(aqui, agentes, visibles, objetos, golpe, str(c.get("objetivo", "")),
                                   c.get("causa"), max(0.0, -float(c.get("delta", {}).get("vitalidad", 0.0))), mem.peligrosa,
-                                  dormido=dormido, distancia=distancia, contiguos=espacio.contiguos)
-        entidades = [(str(p.carga.get("clase", "")), p.carga.get("rasgos", {}), p.carga.get("datos", {})) for p in piezas]
+                                  dormido=dormido, distancia=distancia, contiguos=espacio.contiguos, percibidos=percibidos)
+            if peligros.atribucion:   # B7: a quién cree que se debe el daño que dejó la acción anterior (lo lee el Core)
+                ctx.onda.notas["atribucion"] = dict(peligros.atribucion)
+        # B7: a quién culparía de un daño de la acción que va a hacer (lo junto a sí ahora). Es la causa de muerte del Core
+        # si esa acción acaba con la vida: el latido siguiente, que la atribuiría, no llega.
+        junto = {i: v for i, v in percibidos.items() if distancia(aqui, v[1]) <= 1}
+        sospecha = Peligros.por_clase(peligros.reparto(junto, mem.peligrosa, dormido), junto)
+        if sospecha:
+            ctx.onda.notas["sospecha"] = sospecha
+        entidades =[(str(p.carga.get("clase", "")), p.carga.get("rasgos", {}), p.carga.get("datos", {})) for p in piezas]
         for i, v in estimaciones(entidades, aqui, peligros, ctx.soma.vitalidad, mem.peligrosa, dormido=dormido, distancia=distancia):
             p = piezas[i]
             self.modificar(ctx, p, carga={"rasgos": {**p.carga["rasgos"], "peligro": v}})

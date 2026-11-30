@@ -139,7 +139,7 @@ registran = ["crafter"]
 decision = "D5"
 preatentivo = true
 aprende = true
-nota = "ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b)"
+nota = "ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b); atribuye la causa de cada daño cuando el mundo no la da, repartiendo el crédito entre lo percibido junto a uno según el daño que espera de cada clase (B7, D4)"
 analogo = { es = "Vía rápida de la amígdala (tálamo → amígdala lateral) y condicionamiento del miedo: aprende qué daña y valora el peligro antes de la atención", en = "The amygdala's fast route (thalamus → lateral amygdala) and fear conditioning: it learns what harms and appraises danger before attention" }
 descripcion = { es = "Aprende de la experiencia qué cosas hacen daño, cuánto y desde qué distancia, y estima el peligro de cada cosa percibida, también dormido.", en = "Learns from experience which things cause harm, how much and from what distance, and estimates the danger of each perceived thing, also while asleep." }
 

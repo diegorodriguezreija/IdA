@@ -248,10 +248,10 @@ class Organismo:
             clase_obj = c.get("obtenido") or c.get("clase") or ""
             if clase_obj:
                 self.memoria.registrar_donde(clase_obj, ubicacion, ctx.latido)
-        verbo = c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None
+        verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa(c, ctx.onda, "atribucion")
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
-        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), c.get("causa"), c.get("obtenido"), bool(c.get("exito")), ctx.latido)
+        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido)
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -261,15 +261,15 @@ class Organismo:
             ctx.onda.notas["aprendizaje"] = ap.textos
 
     def _causa_de_muerte(self, onda: Onda) -> str:
-        """Siempre una causa: la que dio el mundo (``Efecto.causa``); si no hay, la necesidad declarada
-        más agotada (déficit 1), sin contar la propia salud (p. ej. «hambre»); si no, «desgaste»."""
-        if self.ultimo_efecto is not None and self.ultimo_efecto.causa:
-            return str(self.ultimo_efecto.causa)
-        valores = {n: float(p.carga["valor"]) for n, p in onda.ev("Interocepcion").items()}
-        valores.update({n: float(getattr(self.soma, n)) for n in VITALES})
-        agotadas = [(d, n.nombre) for n in self.perfil.necesidades if "vitalidad" not in n.constantes
-                    for d in [n.deficit(valores)] if d is not None and d >= 0.99]
-        return max(agotadas)[1] if agotadas else "desgaste"
+        """Siempre una causa: la que dio el mundo (``Efecto.causa``); si no la da y la última acción quitó vitalidad, la que
+        cree el organismo (B7, ``_causa``): la «sospecha» de Amenaza, el reparto sobre lo que tenía junto a sí antes de esa
+        acción (el latido siguiente, que atribuiría el daño, no llega); si no, ``_necesidad_agotada``. Es la causa del
+        Core y del registro del latido (``muere``); una herramienta de medición puede dar además «lo que pasó» con un
+        canal de diagnóstico del mundo, que el organismo no lee.
+        """
+        e = self.ultimo_efecto
+        creida = self._causa({"causa": e.causa, "delta": e.delta}, onda, "sospecha") if e is not None else None
+        return creida or self._necesidad_agotada(onda)
 
     def _contrastar(self, ctx: Contexto) -> None:
         """Bloque F, F1 (decisión 24): contrasta las expectativas que S1 y S2 dejaron en el latido anterior
@@ -299,7 +299,7 @@ class Organismo:
         if ej is None or not self.con_experiencia:
             return
         c = ej.carga
-        ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), c.get("causa"), c.get("obtenido"),
+        ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa(c, onda, "sospecha"), c.get("obtenido"),
                                    bool(c.get("exito")), self.ciclo, mortal=True)
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
@@ -432,3 +432,24 @@ class Organismo:
         if self.con_experiencia and self.perfil.mecanismos.consolidacion and not self.perfil.duerme:
             self.memoria.consolidar_dia(self.ciclo)   # mundos sin sueño: al final de la vida o de la partida
         return self.ciclo
+
+    @staticmethod
+    def _causa(c: Dict[str, Any], onda: Onda, nota: str) -> Optional[str]:
+        """B7: la causa de un daño (``c``: la carga de la ``Accion`` o el efecto, con ``causa`` y ``delta``). La del mundo
+        si la da (los que aún la dan: B8); si no y hubo daño, la que cree el organismo: la clase con más crédito en el
+        reparto que Amenaza deja en ``onda.notas[nota]`` («atribucion»: el daño de la acción anterior; «sospecha»: el de la
+        acción de este latido), con los empates por orden alfabético. Si no, None."""
+        if c.get("causa"):
+            return str(c["causa"])
+        reparto = onda.notas.get(nota)
+        if float(c.get("delta", {}).get("vitalidad", 0.0)) >= 0.0 or not isinstance(reparto, dict) or not reparto:
+            return None
+        return str(max(sorted(reparto.items()), key=lambda kv: kv[1])[0])
+
+    def _necesidad_agotada(self, onda: Onda) -> str:
+        """La necesidad declarada más agotada (déficit 1), sin contar la propia salud (p. ej. «hambre»); si no, «desgaste»."""
+        valores = {n: float(p.carga["valor"]) for n, p in onda.ev("Interocepcion").items()}
+        valores.update({n: float(getattr(self.soma, n)) for n in VITALES})
+        agotadas = [(d, n.nombre) for n in self.perfil.necesidades if "vitalidad" not in n.constantes
+                    for d in [n.deficit(valores)] if d is not None and d >= 0.99]
+        return max(agotadas)[1] if agotadas else "desgaste"
