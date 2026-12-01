@@ -7,10 +7,15 @@ constantes vitales y la amplitud consumida, y al final la puntuación.
     python herramientas/invariancia.py --referencia   # guarda la referencia (antes de cambiar nada)
     python herramientas/invariancia.py                # compara: "OK" o el primer latido distinto
     python herramientas/invariancia.py --observador completo   # compara con el observador encendido (O3)
+    python herramientas/invariancia.py --constantes            # compara con las constantes por sistema (O22)
 
 Con ``--observador NIVEL`` el observador del registro del latido corre en cada latido a ese nivel (O3: no debe cambiar
 la conducta) y cada registro se valida contra el esquema v1. Los valores que se comparan se leen siempre del
 organismo y de la Onda, no del registro, así que son los mismos con el observador encendido y apagado.
+
+Con ``--constantes`` el acumulador de las constantes por sistema (O22, ``ida/telemetria/constantes.py``) corre en cada
+latido (se crea en el primero) y se cierra al final de cada vida; se imprimen las de la semilla 1 de cada mundo. Se
+puede combinar con ``--observador``.
 
 Las etiquetas (nombres de componentes y canales) no se comparan, porque los renombres las cambian.
 
@@ -31,6 +36,7 @@ sys.path.insert(0, RAIZ)
 
 from ida.nucleo.onda import Onda  # noqa: E402
 from ida.ejecutor import ejecutar  # noqa: E402
+from ida.telemetria.constantes import Constantes  # noqa: E402
 from ida.telemetria.esquema import NIVELES, validar  # noqa: E402
 
 MUNDOS = ("minimo", "archivos", "crafter", "ajedrez")
@@ -64,10 +70,16 @@ def _redondear(valores: Dict[str, Any]) -> Dict[str, Any]:
     return {k: round(v, DECIMALES) if isinstance(v, float) else v for k, v in sorted(valores.items())}
 
 
-def vida(mundo: str, semilla: int, observador: Optional[str] = None, invalidos: Optional[List[str]] = None) -> Dict[str, Any]:
+def vida(mundo: str, semilla: int, observador: Optional[str] = None, invalidos: Optional[List[str]] = None,
+         constantes: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     latidos: List[List[Any]] = []
+    acumulador: Dict[str, Any] = {}     # el organismo y sus constantes (O22), si se piden
 
     def al_latir(o: Any, onda: Any, registro: Optional[Dict[str, Any]]) -> None:
+        if constantes is not None:
+            if acumulador.get("org") is not o:
+                acumulador.update(org=o, constantes=Constantes(o))
+            acumulador["constantes"].latir(o, onda)
         ej = onda.reactiva.ef.get("Accion", {}).get("Accion")
         verbo = ej.carga["verbo"].value if ej else ""
         objetivo = ej.carga["objetivo"] if ej else ""
@@ -81,6 +93,8 @@ def vida(mundo: str, semilla: int, observador: Optional[str] = None, invalidos: 
         resumenes = ejecutar(mundo, latidos=LATIDOS, semilla=semilla, generaciones=1, tabula_rasa=True,
                              consola=False, datos=datos, al_latir=al_latir, nivel=observador)
     puntuacion = resumenes[0]["puntuacion"] if resumenes else None
+    if constantes is not None and acumulador:
+        constantes[f"{mundo}:{semilla}"] = acumulador["constantes"].cerrar(acumulador["org"])
     return {"latidos": latidos, "puntuacion": json.loads(json.dumps(puntuacion, default=str))}
 
 
@@ -103,14 +117,16 @@ def main() -> int:
     p.add_argument("--mundos", nargs="*", default=list(MUNDOS))
     p.add_argument("--mecanismos", nargs="*", default=[], help="interruptores de Perfil.mecanismos que se encienden (por defecto, ninguno)")
     p.add_argument("--observador", default=None, choices=NIVELES, help="enciende el observador del registro del latido a ese nivel")
+    p.add_argument("--constantes", action="store_true", help="calcula las constantes por sistema en cada latido (O22)")
     args = p.parse_args()
-    if args.referencia and args.observador:
-        p.error("la referencia se guarda con el observador apagado")
+    if args.referencia and (args.observador or args.constantes):
+        p.error("la referencia se guarda con el observador y las constantes apagados")
     _congelar_reloj()
     _apagar_mecanismos(args.mundos, args.mecanismos)
 
     invalidos: List[str] = []
-    actual = {f"{m}:{s}": vida(m, s, args.observador, invalidos) for m in args.mundos for s in SEMILLAS}
+    constantes: Optional[Dict[str, Any]] = {} if args.constantes else None
+    actual = {f"{m}:{s}": vida(m, s, args.observador, invalidos, constantes) for m in args.mundos for s in SEMILLAS}
     if args.referencia:
         os.makedirs(os.path.dirname(REFERENCIA), exist_ok=True)
         with open(REFERENCIA, "w", encoding="utf-8") as f:
@@ -135,6 +151,10 @@ def main() -> int:
         print(f"observador {args.observador}: " + ("todos los registros válidos (esquema v1)" if not invalidos
                                                    else f"{len(invalidos)} registros inválidos; el primero: {invalidos[0]}"))
         fallos += bool(invalidos)
+    if constantes is not None:
+        for m in args.mundos:
+            c = constantes.get(f"{m}:{SEMILLAS[0]}") or {}
+            print(f"constantes {m}:{SEMILLAS[0]}: " + ", ".join(f"{k}={v}" for k, v in c.items()))
     return 1 if fallos else 0
 
 

@@ -29,6 +29,10 @@ CLAVES_IGNORADAS: Set[str] = {"tiempo_segundos", "ms_por_paso", "ms_por_latido",
 # regeneran); se comparan solo si la base las tiene. ``pasos`` sigue siendo latidos con ``--contar latidos``.
 CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primitivas_por_latido", "ms_por_latido",
                               "piezas_de_mundo"}
+# O22: las constantes por sistema (arriba y en cada episodio de ``por_episodio``). Solo observan; se comparan solo si la
+# base las tiene, como las de P0.
+CLAVES_NUEVAS_O22: Set[str] = {"constantes"}
+CLAVES_NUEVAS: Set[str] = CLAVES_NUEVAS_P0 | CLAVES_NUEVAS_O22
 
 
 def argumentos_contabilidad(raiz_arbol: str) -> List[str]:
@@ -111,7 +115,7 @@ def comparar_estructuras(base: Any, actual: Any, ruta: str = "") -> List[str]:
     if isinstance(base, dict) and isinstance(actual, dict):
         todas_claves = sorted(set(base.keys()) | set(actual.keys()))
         for k in todas_claves:
-            if k in CLAVES_IGNORADAS or (k in CLAVES_NUEVAS_P0 and k not in base):
+            if k in CLAVES_IGNORADAS or (k in CLAVES_NUEVAS and k not in base):
                 continue
             subruta = f"{ruta}.{k}" if ruta else str(k)
             if k not in base:
