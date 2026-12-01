@@ -264,6 +264,26 @@ def test_seguir_en_movimiento_es_ultimo_recurso_sin_esperar_y_cede():
     assert nombres == [["seguir_en_movimiento"], ["seguir_en_movimiento"], ["comer"], ["comer"]]
 
 
+def test_seguir_en_movimiento_prefiere_lo_nuevo_y_desempata_al_azar():
+    """B14a: a igual valor, el lugar más nuevo; a igual novedad, al azar (no siempre el primero); sin novedad (sin
+    espacio), el primero de los mejores, como antes; la novedad no pesa contra lo nutritivo."""
+    from ida.nucleo.pieza import Pieza
+    from ida.s1.reaccionar.estrategias import SeguirEnMovimiento
+
+    def elegido(rasgos_por_lugar, semilla=1):
+        onda = Onda(1, 100, 1e9)
+        ctx = Contexto(onda, Soma(), Memoria(), Arquetipo(), Azar(semilla), Perfil(), {Verbo.MOVER}, con_experiencia=False)
+        for nombre, rasgos in rasgos_por_lugar:
+            onda.percibir("Exterocepcion", Pieza(nombre, "Exterocepcion", carga={"clase": "suelo", "rasgos": {"lugar": 1.0, **rasgos}}))
+        return SeguirEnMovimiento().actuar(ctx, None).objetivo
+
+    assert elegido([("a", {"novedad": 0.1}), ("b", {"novedad": 0.9}), ("c", {"novedad": 0.5})]) == "b"
+    assert elegido([("a", {"novedad": 1.0, "nutritivo": 0.0}), ("b", {"novedad": 0.0, "nutritivo": 0.2})]) == "b"
+    assert elegido([("a", {}), ("b", {}), ("c", {})]) == "a"                          # sin espacio: como antes
+    empatados = {elegido([("a", {"novedad": 1.0}), ("b", {"novedad": 1.0}), ("c", {"novedad": 1.0})], s) for s in range(20)}
+    assert empatados == {"a", "b", "c"}
+
+
 def test_alimentarse_elige_el_objeto_por_valor_y_si_se_valora_mal_vuelve_a_buscar():
     from ida.nucleo.pieza import Pieza
     from ida.s1.reaccionar.estrategias import Alimentarse
