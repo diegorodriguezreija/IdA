@@ -45,7 +45,13 @@ def _crafter() -> Any:
     return MundoCrafter()
 
 
-MUNDOS: Dict[str, Callable[[], Any]] = {"minimo": _minimo, "archivos": _archivos, "crafter": _crafter}
+def _minigrid() -> Any:
+    pytest.importorskip("minigrid")
+    from ida.mundos.minigrid import MundoMiniGrid
+    return MundoMiniGrid()
+
+
+MUNDOS: Dict[str, Callable[[], Any]] = {"minimo": _minimo, "archivos": _archivos, "crafter": _crafter, "minigrid": _minigrid}
 
 
 def _montado(mundo: Any) -> Montado:

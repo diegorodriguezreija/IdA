@@ -166,6 +166,6 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 |---|---|---|---|---|---|---|
 | `Geometria` | biblioteca | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/geometria.py: posición (pos_de, convención <nombre>_x_y), vecinos (DIRECCIONES), distancia, desplazamiento y radio de prueba, entorno, búsqueda en anchura. Cuadricula la ofrece al código general por la interfaz espacial de Cuerpo (C1) |
 | `BuscadorPosturas` | biblioteca | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/buscador.py: qué secuencia de MOVER deja en A mirando a C |
-| `Motor` | biblioteca | cuerpo: cuadricula | ✓ |  | D9 | ida/cuerpos/cuadricula/motor.py: intención → primitivas, con sinergias (máx. 2 en la fase A); juzga el éxito; cuenta las primitivas ejecutadas (copia eferente) |
+| `Motor` | biblioteca | cuerpo: cuadricula | ✓ |  | D9 | ida/cuerpos/cuadricula/motor.py: intención → primitivas, con sinergias (máx. 2 en la fase A; 3 en MiniGrid); juzga el éxito; cuenta las primitivas ejecutadas (copia eferente). Locomoción, parámetro del cuerpo (G1): directa (Crafter) o por giro (MiniGrid: girar y avanzar, con los nombres de primitivas que declara el mundo) |
 
 ✱ Tiene plasticidad: aprende en el paso 4 del latido (D6).

@@ -19,7 +19,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ESPEC = os.path.join(RAIZ, "doc-repositorio", "componentes.toml")
 DISENO = os.path.join(RAIZ, "docs", "DISENO_COMPONENTES.md")
 # Los mundos del mapa (los de ``herramientas/mapa_componentes.py``, en su orden).
-MUNDOS_MAPA = ("minimo", "archivos", "snake", "ajedrez", "crafter")
+MUNDOS_MAPA = ("minimo", "archivos", "snake", "ajedrez", "crafter", "minigrid")
 
 _cerrojo = threading.Lock()
 _cache: Dict[str, Any] = {"clave": None, "datos": None}
