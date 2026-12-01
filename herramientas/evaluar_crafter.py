@@ -32,6 +32,10 @@ cuerpo de Crafter). Ese paso se cuenta: el JSON da los pasos que el entorno ejec
 ``--contar latidos`` es la contabilidad anterior (la de los datos guardados hasta v5): el presupuesto y ``pasos``
 cuentan latidos y el entorno se lanza siempre con ``--longitud``. El JSON dice cuál se usó (``contabilidad``).
 
+Constantes por sistema (O22, ``ida/telemetria/constantes.py``). Cada episodio guarda las suyas (``constantes`` en
+``por_episodio`` y en ``--parcial``) y el JSON da la media por episodio de cada una con su IC 95 % (``constantes``).
+Solo leen: no cambian la vida. ``--sin-constantes`` no las calcula (para medir su coste).
+
 Uso:
     python herramientas/evaluar_crafter.py --pasos 10000 --semilla 31
     python herramientas/evaluar_crafter.py --verificar-determinismo 2000 --semilla 31 --sin-herencia --sin-estrategias-propias
@@ -62,6 +66,7 @@ from ida.nucleo.mundo import Alta, Registro  # noqa: E402
 from ida.nucleo.persistencia import Persistencia  # noqa: E402
 from ida.mundos import cargar  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
+from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
 
 PERFILES = {
     "Equilibrado": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
@@ -163,13 +168,15 @@ def evaluar(
     contar: str = "entorno",
     piezas_de_mundo: bool = True,
     parcial: Optional[str] = None,
+    constantes: bool = True,
 ) -> Dict[str, Any]:
     """``traza``: si se da, se le añade (episodio, latido, verbo, objetivo) de cada acción ejecutada.
     ``plazo_logico``: operaciones por ms de plazo (guillotina lógica); ``None`` = plazo de reloj.
     ``contar``: ``entorno`` (el presupuesto son pasos del entorno) o ``latidos`` (la contabilidad anterior).
     ``piezas_de_mundo``: False quita solo los Componentes y estrategias definidos en el paquete del mundo
     (``ida.mundos.crafter``) y conserva el cuerpo y los opcionales generales; ``sin_estrategias_propias`` quita además
-    los opcionales (deja solo el cuerpo)."""
+    los opcionales (deja solo el cuerpo).
+    ``constantes``: calcula las constantes por sistema de cada episodio (O22, solo lectura)."""
     if contar not in CONTABILIDADES:
         raise ValueError(f"contabilidad desconocida: {contar!r} (se admite {', '.join(CONTABILIDADES)})")
     if sin_estrategias_propias and not piezas_de_mundo:
@@ -253,9 +260,12 @@ def evaluar(
             t0_ep = time.perf_counter()
             estado: Dict[str, Any] = {"pendiente": None, "onda": None}
             atribucion_ep: Dict[str, Any] = {"pares": {}, "credito": {}}
+            const_ep = Constantes(org) if constantes else None
 
             def anotar(o: Any, onda: Any, ep: int = g + 1, estado: Dict[str, Any] = estado,
-                       atribucion_ep: Dict[str, Any] = atribucion_ep) -> None:
+                       atribucion_ep: Dict[str, Any] = atribucion_ep, const_ep: Optional[Constantes] = const_ep) -> None:
+                if const_ep is not None:
+                    const_ep.latir(o, onda)
                 a = onda.reactiva.ef.get("Accion", {}).get("Accion")
                 if traza is not None:
                     traza.append((ep, o.ciclo, str(getattr(a.carga.get("verbo"), "value", "")) if a else "",
@@ -317,6 +327,8 @@ def evaluar(
                 "t_segundos": t_ep,
                 "latidos_cortados": org.contadores["guillotinas"],
             }
+            if const_ep is not None:
+                ep_info["constantes"] = const_ep.cerrar(org)     # después de vivir: incluye lo aprendido al morir
             episodios.append(ep_info)
 
             if f_parcial is not None:
@@ -383,7 +395,7 @@ def evaluar(
         with open(legado_salida, "w", encoding="utf-8") as f:
             json.dump(legados, f, indent=2)
 
-    return {
+    res: Dict[str, Any] = {
         "contabilidad": contar,
         "pasos": pasos_acumulados,
         "pasos_entorno": pasos_entorno,
@@ -413,8 +425,12 @@ def evaluar(
         "plazo_logico": plazo_logico,
         "por_episodio": [{"pasos": ep["pasos"], "pasos_entorno": ep["pasos_entorno"], "latidos": ep["latidos"],
                           "causa_muerte": ep["causa_muerte"], "causa_creida": ep["causa_creida"], "vivo": ep["vivo"],
-                          "logros": sorted(ep["logros"])} for ep in episodios],
+                          "logros": sorted(ep["logros"]),
+                          **({"constantes": ep["constantes"]} if "constantes" in ep else {})} for ep in episodios],
     }
+    if constantes:
+        res["constantes"] = resumir([ep["constantes"] for ep in episodios])
+    return res
 
 
 def imprimir_informe(res: Dict[str, Any]) -> None:
@@ -457,6 +473,14 @@ def imprimir_informe(res: Dict[str, Any]) -> None:
     for causa, n in sorted(res["causas_muerte"].items(), key=lambda x: -x[1]):
         pct = (n / res["episodios"]) * 100.0
         print(f"  {causa:<22} {n:4d} episodios ({pct:5.1f} %)")
+    if res.get("constantes"):
+        print("-" * 65)
+        print("Constantes por sistema (O22; media por episodio, IC 95 %):")
+        for clave, c in res["constantes"].items():
+            if c["media"] is None:
+                print(f"  {clave:<28} sin datos")
+            else:
+                print(f"  {clave:<28} {c['media']:9.3f}  [{c['ic_95'][0]:.3f}, {c['ic_95'][1]:.3f}]  {c['unidad']} (n = {c['n']})")
     print("=" * 65 + "\n")
 
 
@@ -515,6 +539,8 @@ def main() -> int:
                         help="Interruptores de Perfil.mecanismos que se encienden (bloques E y F)")
     parser.add_argument("--plazo-logico", type=float, default=None, metavar="OPS",
                         help="Guillotina lógica: OPS operaciones (llamadas a control_vital) por ms de plazo, en vez de reloj")
+    parser.add_argument("--sin-constantes", action="store_true",
+                        help="No calcula las constantes por sistema (O22); para medir su coste")
     parser.add_argument("--verificar-determinismo", type=int, default=None, metavar="N",
                         help="Ejecuta dos veces los primeros N pasos con la misma configuración y falla si las decisiones difieren")
     args = parser.parse_args()
@@ -537,6 +563,7 @@ def main() -> int:
         contar=args.contar,
         piezas_de_mundo=not args.sin_piezas_de_mundo,
         parcial=args.parcial,
+        constantes=not args.sin_constantes,
     )
     imprimir_informe(res)
     if args.salida:

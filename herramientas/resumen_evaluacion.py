@@ -16,6 +16,12 @@ Contabilidad (P0): ``evaluar_crafter.py`` cuenta el presupuesto en pasos del ent
 ``--contar latidos``, en latidos (los JSON anteriores, sin el campo, cuentan como ``"latidos"``). Las dos comparaciones
 pareadas avisan si un par mezcla contabilidades: el último episodio se corta en sitios distintos y ``pasos`` no mide lo
 mismo.
+
+Constantes por sistema (O22). Si los episodios guardan ``constantes`` (``evaluar_crafter.py`` desde O22),
+``--pareada``, ``--pareada-conjunta`` y ``--secuencial`` dan además la diferencia pareada de la media por episodio de
+cada constante (A − B, o nueva − referencia), sobre los episodios emparejados en que las dos tienen dato, con su IC 95 %
+del mismo bootstrap (los mismos índices remuestreados que la Score). Es informativa: no entra en el veredicto de D17.
+Con una base sin constantes, la fila dice que no hay pares con dato.
 """
 
 import argparse
@@ -25,9 +31,14 @@ import os
 import random
 import statistics
 import sys
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+
+from ida.telemetria.constantes import CLAVES as CLAVES_CONSTANTES  # noqa: E402
+from ida.telemetria.constantes import UNIDADES as UNIDADES_CONSTANTES  # noqa: E402
+from ida.telemetria.constantes import valor_numerico  # noqa: E402
 DATOS_DIR = os.path.join(RAIZ, "datos", "evaluacion")
 
 
@@ -112,6 +123,7 @@ def _bootstrap_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]
         raise ValueError("ningún episodio emparejado")
     ma = [[1 if lg in ep else 0 for ep in eps_a] for lg in logros]
     mb = [[1 if lg in ep else 0 for ep in eps_b] for lg in logros]
+    const_a, const_b = _constantes_emparejadas(pares, estratos)
 
     def medir(idx: List[int]) -> Tuple[float, List[float]]:
         ta = [100.0 * sum(fila[i] for i in idx) / len(idx) for fila in ma]
@@ -119,6 +131,7 @@ def _bootstrap_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]
         return _score(ta) - _score(tb), [x - y for x, y in zip(ta, tb, strict=True)]
 
     d_score, d_logros = medir(list(range(total)))
+    boot_const: Dict[str, List[float]] = {clave: [] for clave in const_a}
     rnd = random.Random(semilla)
     boot_score: List[float] = []
     boot_logros: List[List[float]] = [[] for _ in logros]
@@ -128,6 +141,10 @@ def _bootstrap_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]
         boot_score.append(ds)
         for k, v in enumerate(dl):
             boot_logros[k].append(v)
+        for clave in const_a:       # O22: los mismos índices; no gasta azar, así que la Score y los logros no cambian
+            dc = _dif_constante(const_a[clave], const_b[clave], idx)
+            if dc is not None:
+                boot_const[clave].append(dc)
 
     def fila(dif: float, boot: List[float]) -> Dict[str, Any]:
         ic = _percentiles(boot, alpha)
@@ -145,7 +162,80 @@ def _bootstrap_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]
                   "a": _score([100.0 * sum(f) / total for f in ma]),
                   "b": _score([100.0 * sum(f) / total for f in mb])},
         "logros": {lg: fila(d_logros[k], boot_logros[k]) for k, lg in enumerate(logros)},
+        **({"constantes": _filas_constantes(const_a, const_b, boot_const, total, alpha)} if const_a else {}),
     }
+
+
+def _constantes_emparejadas(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], estratos: List[Tuple[int, int]]
+                            ) -> Tuple[Dict[str, List[Optional[float]]], Dict[str, List[Optional[float]]]]:
+    """O22: por constante, su valor numérico en cada episodio emparejado (en el orden global de ``estratos``), o
+    ``None``. Vacío si ningún episodio de A ni de B guarda constantes."""
+    if not any("constantes" in ep for a, b in pares for ep in (*a["por_episodio"], *b["por_episodio"])):
+        return {}, {}
+    va: Dict[str, List[Optional[float]]] = {k: [] for k in CLAVES_CONSTANTES}
+    vb: Dict[str, List[Optional[float]]] = {k: [] for k in CLAVES_CONSTANTES}
+    for (a, b), (_, n) in zip(pares, estratos, strict=True):
+        for ep_a, ep_b in zip(a["por_episodio"][:n], b["por_episodio"][:n], strict=True):
+            ca, cb = ep_a.get("constantes") or {}, ep_b.get("constantes") or {}
+            for k in CLAVES_CONSTANTES:
+                va[k].append(valor_numerico(ca.get(k)))
+                vb[k].append(valor_numerico(cb.get(k)))
+    return va, vb
+
+
+def _dif_constante(va: List[Optional[float]], vb: List[Optional[float]], idx: List[int]) -> Optional[float]:
+    """Media de A menos media de B en los índices ``idx`` con dato en los dos; ``None`` si no hay ninguno."""
+    sa = sb = 0.0
+    n = 0
+    for i in idx:
+        x, y = va[i], vb[i]
+        if x is not None and y is not None:
+            sa += x
+            sb += y
+            n += 1
+    return (sa - sb) / n if n else None
+
+
+def _filas_constantes(va: Dict[str, List[Optional[float]]], vb: Dict[str, List[Optional[float]]],
+                      boot: Dict[str, List[float]], total: int, alpha: float) -> Dict[str, Dict[str, Any]]:
+    """O22: por constante, la diferencia A − B en los pares con dato, su IC por percentiles del bootstrap y las medias."""
+    filas: Dict[str, Dict[str, Any]] = {}
+    for k in va:
+        con_dato = [(x, y) for x, y in zip(va[k], vb[k], strict=True) if x is not None and y is not None]
+        fila: Dict[str, Any] = {"unidad": UNIDADES_CONSTANTES[k], "n": len(con_dato),
+                                "con_dato": (sum(1 for x in va[k] if x is not None), sum(1 for y in vb[k] if y is not None))}
+        if con_dato and boot[k]:
+            ic = _percentiles(boot[k], alpha)
+            media_a = sum(x for x, _ in con_dato) / len(con_dato)
+            media_b = sum(y for _, y in con_dato) / len(con_dato)
+            fila.update({"diferencia": media_a - media_b, "ic": ic, "excluye_cero": ic[0] > 0.0 or ic[1] < 0.0,
+                         "a": media_a, "b": media_b})
+        filas[k] = fila
+    return filas
+
+
+def generar_tabla_constantes(res: Dict[str, Any], a: str = "A", b: str = "B") -> str:
+    """Tabla markdown de las constantes por sistema de una comparación pareada (O22, informativa). Vacía sin datos."""
+    filas = res.get("constantes")
+    if not filas:
+        return ""
+    f = formatear_float_es
+    lineas = [
+        "",
+        f"Constantes por sistema (O22; {a} − {b}, media por episodio en los pares con dato; informativo, no entra en el "
+        "veredicto de D17):",
+        "",
+        f"| Constante | Unidad | {a} | {b} | Diferencia | IC 95 % pareado | ¿Excluye el 0? | Pares con dato |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for k, x in filas.items():
+        if "diferencia" not in x:
+            lineas.append(f"| `{k}` | {x['unidad']} | — | — | sin pares con dato (episodios con dato: {x['con_dato'][0]} y "
+                          f"{x['con_dato'][1]}) | — | — | 0 |")
+            continue
+        lineas.append(f"| `{k}` | {x['unidad']} | {f(x['a'], 3)} | {f(x['b'], 3)} | {f(x['diferencia'], 3)} | "
+                      f"[{f(x['ic'][0], 3)}, {f(x['ic'][1], 3)}] | {'**Sí**' if x['excluye_cero'] else 'No'} | {x['n']} |")
+    return "\n".join(lineas) + "\n"
 
 
 def comparar_pareado_conjunto(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000, alpha: float = 0.05,
@@ -239,6 +329,7 @@ def evaluar_secuencial(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], tipo:
         "score_nueva": comp["score"]["a"],
         "score_ref": comp["score"]["b"],
         "n_boot": n_boot,
+        **({"constantes": comp["constantes"]} if "constantes" in comp else {}),
     }
 
 
@@ -268,7 +359,7 @@ def generar_tabla_secuencial(nombres: List[Tuple[str, str]], res: Dict[str, Any]
         p_inf, p_sup = res["ic_95_percentil"]
         lineas.append(f"| IC 95 % percentil (comparación) | [{f(p_inf)}, {f(p_sup)}] pp |")
     lineas.append(f"| **Veredicto** | **{res['veredicto']}** |")
-    return "\n".join(lineas) + "\n"
+    return "\n".join(lineas) + "\n" + generar_tabla_constantes(res, "nueva", "ref")
 
 
 def generar_tabla_pareada(nombre_a: str, nombre_b: str, res: Dict[str, Any]) -> str:
@@ -291,7 +382,7 @@ def generar_tabla_pareada(nombre_a: str, nombre_b: str, res: Dict[str, Any]) -> 
 
     lineas.append(linea("**Score**", s))
     lineas += [linea(f"`{lg}`", x) for lg, x in res["logros"].items()]
-    return "\n".join(lineas) + "\n"
+    return "\n".join(lineas) + "\n" + generar_tabla_constantes(res)
 
 
 def generar_tabla_pareada_conjunta(nombres: List[Tuple[str, str]], res: Dict[str, Any]) -> str:
@@ -318,7 +409,7 @@ def generar_tabla_pareada_conjunta(nombres: List[Tuple[str, str]], res: Dict[str
 
     lineas.append(linea("**Score**", s))
     lineas += [linea(f"`{lg}`", x) for lg, x in res["logros"].items()]
-    return "\n".join(lineas) + "\n"
+    return "\n".join(lineas) + "\n" + generar_tabla_constantes(res)
 
 
 # =====================================================================
