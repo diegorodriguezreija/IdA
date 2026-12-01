@@ -1,0 +1,264 @@
+"""Mundo MiniGrid (G1, ``docs/DISENO_MINIGRID.md``): adaptador, manual estricto, motivación, locomoción por giro y andamio.
+
+- La percepción coincide con la rejilla real: cada pieza en su casilla, con su clase, y los lugares son transitables.
+- El manual solo tiene hechos con cita literal de la documentación (el docstring de cada entorno en minigrid 3.3.0).
+- La alimentación baja con cada paso y llega a cero con ``max_steps``; la meta la sacia; la lava mata.
+- El Motor con locomoción por giro: giros más avance, sinergias y juicio del avance.
+- El diagnóstico y la recompensa no entran en el organismo.
+- El andamio de G1 (posición real) está presente: este test falla cuando G2 lo quite.
+"""
+
+import pathlib
+import re
+import unicodedata
+from types import SimpleNamespace
+from typing import Any, Dict, Iterator, List
+
+import pytest
+
+pytest.importorskip("minigrid")
+
+from ida.cuerpos.cuadricula import Cuadricula  # noqa: E402
+from ida.cuerpos.cuadricula.motor import MotorCuadricula  # noqa: E402
+from ida.mundos.minigrid import MundoMiniGrid  # noqa: E402
+from ida.mundos.minigrid import adaptador  # noqa: E402
+from ida.nucleo.mundo import Efecto  # noqa: E402
+from ida.nucleo.vocabulario import Verbo  # noqa: E402
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+GIRO = dict(adaptador.PRIMITIVAS_CUERPO)
+
+
+def _normalizar(texto: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", texto)).strip()
+
+
+def _paseo(m: MundoMiniGrid, n: int, semilla: int) -> Iterator[Any]:
+    """La observación de cada paso de un paseo con acciones de locomoción al azar (repetible), antes del paso siguiente."""
+    import random
+
+    rng = random.Random(semilla)
+    yield m.observar()
+    for _ in range(n):
+        if m.terminado():
+            return
+        m.ejecutar_primitivas([rng.choice(["left", "right", "forward", "forward"])])
+        if not m.terminado():
+            yield m.observar()
+
+
+@pytest.mark.parametrize("entorno", ["MiniGrid-Empty-8x8-v0", "MiniGrid-FourRooms-v0"])
+def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
+    m = MundoMiniGrid(entorno=entorno)
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    def clase_real(x: int, y: int) -> str:
+        """La de la rejilla; fuera de ella, pared: así rellena MiniGrid la vista más allá del borde (``Grid.slice``),
+        y es lo que ve cualquier agente."""
+        if not (0 <= x < base.width and 0 <= y < base.height):
+            return "pared"
+        celda = base.grid.get(x, y)
+        return adaptador.CLASES[celda.type] if celda is not None else adaptador.VACIO
+
+    vistos = 0
+    for o in _paseo(m, 60, 31):
+        assert o.ubicacion == f"celda_{base.agent_pos[0]}_{base.agent_pos[1]}"
+        assert tuple(o.cuerpo["orientacion"]) == tuple(int(v) for v in base.dir_vec)
+        for e in o.entidades:
+            x, y = e.datos["pos"]
+            if e.rasgos.get("lugar"):
+                celda = base.grid.get(x, y)
+                assert celda is None or celda.can_overlap(), e.id
+                assert abs(x - base.agent_pos[0]) + abs(y - base.agent_pos[1]) == 1
+            else:
+                assert clase_real(x, y) == e.clase, e.id
+                vistos += 1
+        for (x, y), clase in o.cuerpo["casillas"].items():
+            assert clase_real(x, y) == clase
+        assert m.observar().ubicacion == o.ubicacion   # observar no cambia el mundo
+    assert vistos > 100
+    m.cerrar()
+
+
+def test_no_ve_detras_ni_a_traves_de_las_paredes() -> None:
+    """La casilla de detrás nunca es un lugar (no se ve) y lo que MiniGrid marca «unseen» no llega."""
+    m = MundoMiniGrid(entorno="MiniGrid-FourRooms-v0")
+    m.reiniciar(32)
+    for o in _paseo(m, 40, 32):
+        rels = {tuple(e.datos["rel"]) for e in o.entidades}
+        assert all(adelante >= 0 for adelante, _ in rels)
+        assert (-1, 0) not in rels
+    assert all(t != "unseen" for _, t, _, _ in m._vistas())
+    m.cerrar()
+
+
+def test_andamio_g1_presente() -> None:
+    """Andamio G1, se quita en G2: la ubicación propia es la posición real del agente (``env.agent_pos``). Cuando G2 quite
+    el andamio (el cuerpo integrará su trayectoria), este test fallará y se sustituirá por la medida del error de
+    posición."""
+    assert adaptador.ANDAMIO_G1 is True
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    p = m.env.unwrapped.agent_pos
+    assert m.observar().ubicacion == f"celda_{p[0]}_{p[1]}"
+    m.cerrar()
+
+
+def test_manual_con_citas_literales() -> None:
+    """Cada cita del manual está, letra por letra (salvo espacios), en el docstring del entorno que dice su lugar."""
+    import minigrid
+
+    carpeta = pathlib.Path(minigrid.__file__).parent
+    manual = adaptador.cargar_manual()
+    sujetos = {(h.get("sujeto"), h.get("relacion")) for h in manual["hechos"] if h["tipo"] == "proposicion"}
+    assert {("meta", "NUTRITIVO"), ("lava", "PELIGROSO")} <= sujetos
+    assert any(h["tipo"] == "requisito" and h["objetivo"] == "puerta" and "llave" in h["requiere_inventario"] for h in manual["hechos"])
+    for h in manual["hechos"]:
+        if h["tipo"] == "nota":
+            continue
+        for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad"))):
+            if not cita:
+                continue
+            fichero = re.search(r"minigrid/(envs/\w+\.py)", lugar)
+            assert fichero, h["id"]
+            texto = _normalizar((carpeta / fichero.group(1)).read_text(encoding="utf-8"))
+            assert _normalizar(cita) in texto, f"{h['id']}: «{cita}» no está en {fichero.group(1)}"
+
+
+def test_alimentacion_baja_con_los_pasos_y_la_meta_sacia() -> None:
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    tope = m.env.unwrapped.max_steps
+    assert m.observar().vitales["alimentacion"] == 100.0
+    ef = m.ejecutar_primitivas(["forward"])          # (1,1) -> (2,1), mirando al este
+    assert m.observar().vitales["alimentacion"] == pytest.approx(100.0 * (1 - 1 / tope))
+    assert ef.delta["alimentacion"] < 0 and ef.medidas["avance"] is True
+    ef = m.ejecutar_primitivas(["forward", "right", "forward", "forward"])   # a la meta (3,3)
+    assert m.terminado() and m.diagnostico()["causa_fin"] == "meta"
+    assert ef.delta["alimentacion"] > 0 and not ef.muerte
+    assert m.observar().vitales["alimentacion"] == 100.0
+    assert "recompensa" not in vars(ef) and "recompensa" not in str(m.observar().cuerpo)
+    m.cerrar()
+
+
+def test_el_tiempo_agota_la_alimentacion() -> None:
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    while not m.terminado():
+        m.ejecutar_primitivas(["left"])
+    assert m.diagnostico()["causa_fin"] == "tiempo"
+    assert m.observar().vitales["alimentacion"] == 0.0
+
+
+def test_la_lava_mata() -> None:
+    from minigrid.core.world_object import Lava
+
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    base.grid.set(*base.front_pos, Lava())
+    ef = m.ejecutar_primitivas(["forward", "forward"])
+    assert ef.muerte and ef.delta["vitalidad"] < 0 and m.terminado()
+    assert m.diagnostico()["causa_fin"] == "lava" and m.t == 1     # tras el fin no se ejecuta nada más
+
+
+def test_avanzar_contra_una_pared_no_avanza() -> None:
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    ef = m.ejecutar_primitivas(["left", "forward"])        # mira al norte, contra la pared
+    assert ef.medidas["avance"] is False and m.observar().cuerpo["avance"] is False
+
+
+# --- Motor con locomoción por giro ---------------------------------------------------------------------------------
+
+class _Onda:
+    def __init__(self, ev: Dict[str, Dict[str, Any]]) -> None:
+        self._ev = ev
+
+    def ev(self, tipo: str) -> Dict[str, Any]:
+        return self._ev.get(tipo, {})
+
+
+def _ctx(aqui: Any, cara: Any) -> Any:
+    yo = SimpleNamespace(carga={"ubicacion": f"celda_{aqui[0]}_{aqui[1]}", "cuerpo": {"orientacion": cara}})
+    return SimpleNamespace(onda=_Onda({"Propiocepcion": {"yo": yo}}))
+
+
+def _intencion(verbo: Verbo, objetivo: str) -> Any:
+    return SimpleNamespace(carga={"verbo": verbo, "objetivo": objetivo})
+
+
+TODAS = list(adaptador.ACCIONES)
+
+
+@pytest.mark.parametrize("destino,esperado", [
+    ((3, 2), ["forward"]),                       # delante (mira al este)
+    ((2, 3), ["right", "forward"]),              # a la derecha (sur)
+    ((2, 1), ["left", "forward"]),               # a la izquierda (norte)
+    ((1, 2), ["right", "right", "forward"]),     # detrás: media vuelta
+    ((4, 2), []),                                # no es vecina
+])
+def test_motor_giro_mover(destino: Any, esperado: List[str]) -> None:
+    motor = MotorCuadricula(3, "giro", GIRO)
+    assert motor.primitivas(_intencion(Verbo.MOVER, f"celda_{destino[0]}_{destino[1]}"), _ctx((2, 2), (1, 0)), TODAS) == esperado
+
+
+def test_motor_giro_interacciones_y_sinergia() -> None:
+    motor = MotorCuadricula(3, "giro", GIRO)
+    ctx = _ctx((2, 2), (1, 0))
+    assert motor.primitivas(_intencion(Verbo.COMER, "meta_2_3"), ctx, TODAS) == ["right", "forward"]
+    assert motor.primitivas(_intencion(Verbo.COGER, "llave_3_2"), ctx, TODAS) == ["pickup"]
+    assert motor.primitivas(_intencion(Verbo.USAR, "puerta_2_1"), ctx, TODAS) == ["left", "toggle"]
+    assert motor.primitivas(_intencion(Verbo.SOLTAR, ""), ctx, TODAS) == ["drop"]
+    assert motor.primitivas(_intencion(Verbo.ATACAR, "bola_3_2"), ctx, TODAS) == []     # sin primitiva declarada
+    corto = MotorCuadricula(2, "giro", GIRO)                                           # no cabe: lo que falta, otro latido
+    assert corto.primitivas(_intencion(Verbo.MOVER, "celda_1_2"), ctx, TODAS) == ["right", "right"]
+
+
+def test_motor_giro_juzga_el_avance() -> None:
+    motor = MotorCuadricula(3, "giro", GIRO)
+    mover = _intencion(Verbo.MOVER, "celda_3_2")
+    assert motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": True}))
+    assert not motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": False}))
+    assert not motor.juzgar(mover, ["right", "right"], Efecto(medidas={"avance": None}))
+    directo = MotorCuadricula()                                                         # Crafter: como antes
+    assert directo.juzgar(mover, ["move_right"], Efecto())
+
+
+def test_locomocion_desconocida_o_incompleta() -> None:
+    with pytest.raises(ValueError):
+        Cuadricula(locomocion="volar")
+    with pytest.raises(ValueError):
+        Cuadricula(locomocion="giro", primitivas={"avanzar": "forward"})
+    assert Cuadricula().locomocion == "directa"
+
+
+# --- lo que el organismo no lee ---------------------------------------------------------------------------------------
+
+def test_el_diagnostico_solo_lo_leen_las_herramientas() -> None:
+    """Ningún módulo de ``ida`` fuera del adaptador de MiniGrid llama a ``diagnostico()`` ni lee la recompensa del
+    entorno: son solo para medir (``herramientas/evaluar_minigrid.py``)."""
+    patron = re.compile(r"\.diagnostico\(\)|\.recompensa\b")
+    culpables = [str(p.relative_to(RAIZ)) for p in (RAIZ / "ida").rglob("*.py")
+                 if "minigrid" not in p.parts and patron.search(p.read_text(encoding="utf-8"))]
+    assert culpables == []
+    assert "diagnostico()" in (RAIZ / "herramientas" / "evaluar_minigrid.py").read_text(encoding="utf-8")
+
+
+def test_una_vida_llega_a_la_meta_en_la_sala_pequena() -> None:
+    """Prueba de humo: un individuo recién nacido, con el manual, llega a la meta de Empty-5x5."""
+    from ida.core.latido import Organismo
+    from ida.nucleo.azar import Azar
+    from ida.nucleo.linaje import Arquetipo
+    from ida.nucleo.memoria import Memoria
+    from ida.sistemas import crear_sistemas
+
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    memoria = Memoria(m.perfil.memoria)
+    memoria.aplicar_manual(m.manual())
+    org = Organismo(m, crear_sistemas(), Arquetipo(linaje="MiniGrid"), memoria, Azar(31), con_experiencia=True)
+    org.ops_por_ms = 40.0
+    org.vivir(200)
+    assert m.diagnostico()["causa_fin"] == "meta"
+    m.cerrar()

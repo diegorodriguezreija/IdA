@@ -3,7 +3,7 @@
 La detección no usa la red ni importa las dependencias de los mundos:
 
 - **Paquetes de Python**: ``importlib.util.find_spec`` del paquete del que depende el mundo (``crafter``, ``playwright``,
-  ``chess``). Solo busca en las rutas de importación; no ejecuta el paquete.
+  ``chess``, ``minigrid``). Solo busca en las rutas de importación; no ejecuta el paquete.
 - **Chromium de Playwright** (Snake): que estén en la caché de navegadores de Playwright las carpetas de la revisión que
   pide el Playwright instalado (``chromium-<rev>`` y ``chromium_headless_shell-<rev>``, leídas de
   ``playwright/driver/package/browsers.json`` sin importar el paquete). Una carpeta de otra revisión, de una
@@ -40,9 +40,10 @@ DEPENDENCIAS: Dict[str, Tuple[Optional[str], Optional[str]]] = {
     "crafter": ("crafter", "crafter"),
     "snake": ("snake", "playwright"),
     "ajedrez": ("ajedrez", "chess"),
+    "minigrid": ("minigrid", "minigrid"),
 }
 # Orden en la antesala: Crafter, el mundo estrella, primero.
-ORDEN = ("crafter", "minimo", "archivos", "snake", "ajedrez")
+ORDEN = ("crafter", "minimo", "archivos", "snake", "ajedrez", "minigrid")
 ESTRELLA = "crafter"
 
 # O20: ritmo cómodo para seguir cada mundo a ojo, en ms por latido. Es de la telemetría, no del motor: el plazo del latido

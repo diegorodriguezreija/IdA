@@ -25,15 +25,16 @@ dependencies = []
 crafter = ["crafter>=1.8"]
 snake = ["playwright>=1.40"]
 ajedrez = ["chess>=1.10"]   # GPL-3.0-or-later: solo se importa en ida/mundos/ajedrez/ (ver NOTICE)
+minigrid = ["minigrid==3.3.0", "gymnasium==1.4.0"]   # G1 (docs/DISENO_MINIGRID.md, decisión 5 del autor): versiones fijadas
 observabilidad = [
     "opentelemetry-api>=1.30",
     "opentelemetry-sdk>=1.30",
     "opentelemetry-exporter-otlp-proto-http>=1.30",
 ]
-# Los tres mundos con dependencias, para probarlo todo (README). Debe ser la unión de crafter, snake y ajedrez
+# Los mundos con dependencias, para probarlo todo (README). Debe ser la unión de crafter, snake, ajedrez y minigrid
 # (lo comprueba tests/test_api_v1.py). Snake necesita además `python -m playwright install chromium`.
 # Sin [observabilidad]: OTel solo sirve con la pila de infra/ (Docker) y añade unos diez paquetes que el usuario casual no usa.
-todos = ["crafter>=1.8", "playwright>=1.40", "chess>=1.10"]
+todos = ["crafter>=1.8", "playwright>=1.40", "chess>=1.10", "minigrid==3.3.0", "gymnasium==1.4.0"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
 
 [project.scripts]
@@ -56,6 +57,7 @@ namespaces = false
 "ida.telemetria" = ["web/*", "web/**/*"]           # la aplicación: index, vistas, lab, componentes, i18n, sprites (O12)
 "ida.mundos.ajedrez" = ["*.md", "LICENSE"]         # licencia del rival (NOTICE)
 "ida.mundos.crafter" = ["*.json"]                  # manuales de Crafter (adaptador.cargar_manual)
+"ida.mundos.minigrid" = ["*.json"]                 # manual de MiniGrid (adaptador.cargar_manual)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -427,5 +427,5 @@ def test_extra_todos_es_la_union_de_los_mundos():
 
     with open(catalogo.PYPROJECT, "rb") as f:
         extras = tomllib.load(f)["project"]["optional-dependencies"]
-    assert sorted(extras["todos"]) == sorted(extras["crafter"] + extras["snake"] + extras["ajedrez"])
+    assert sorted(extras["todos"]) == sorted(extras["crafter"] + extras["snake"] + extras["ajedrez"] + extras["minigrid"])
     assert {e for e, _ in catalogo.DEPENDENCIAS.values() if e} <= set(catalogo.extras_conocidos())

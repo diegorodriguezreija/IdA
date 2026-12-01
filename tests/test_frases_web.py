@@ -97,6 +97,13 @@ def _declaradas(mundo):
         clases |= {"fondo", "cuerpo", "comida", "casilla", "pared"}   # escena() y las Entidad de observar()
     elif mundo == "minimo":
         clases |= {"pradera", "baya", "seta", "piedra", "lobo"}
+    elif mundo == "minigrid":
+        pytest.importorskip("minigrid")
+        from ida.mundos.minigrid import adaptador as a
+        clases |= set(a.CLASES.values()) | {a.VACIO, a.LUGAR} | set(a.INVENTARIO)
+        for h in a.cargar_manual()["hechos"]:
+            clases |= {h[k] for k in ("sujeto", "objetivo") if h.get(k)}
+            clases |= set(h.get("requiere_inventario") or {}) | set(h.get("requiere_cerca") or [])
     return clases
 
 

@@ -39,6 +39,8 @@
   "mundo.instalado": "{mundo} está listo.",
   "mundo.fallo_instalar": "La instalación de {mundo} falló (código {codigo}).",
   "mundo.instala_extra": "Instala el extra [{extra}]",
+  "mundo.minigrid.nombre": "MiniGrid",
+  "mundo.minigrid.desc": "Mundos de cuadrícula de la Farama Foundation: un cuerpo que gira y avanza, ve un cono delante y busca la meta verde.",
   "mundo.minimo.nombre": "Mínimo",
   "mundo.minimo.desc": "Una pradera pequeña con bayas, setas y un lobo. Ideal para ver cómo aprende lo básico.",
   "mundo.archivos.nombre": "Archivos",

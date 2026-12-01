@@ -1,0 +1,50 @@
+{
+  "nombre": "estricto",
+  "fuentes": {
+    "documentacion": "Farama Foundation, documentación de MiniGrid, https://minigrid.farama.org/environments/minigrid/ (páginas de cada entorno). Su texto es la cadena de documentación de cada clase en el paquete minigrid 3.3.0 (minigrid/envs/<entorno>.py), donde se verifican las citas (tests/test_minigrid.py)."
+  },
+  "hechos": [
+    {
+      "id": "P01",
+      "tipo": "proposicion",
+      "sujeto": "meta",
+      "relacion": "NUTRITIVO",
+      "veredicto": "afirma",
+      "cita": "the goal of the agent is to reach the green goal square",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/EmptyEnv/ (Description); minigrid/envs/empty.py",
+      "necesidad": "hambre",
+      "cita_necesidad": "A reward of '1 - 0.9 * (step_count / max_steps)' is given for success",
+      "lugar_necesidad": "https://minigrid.farama.org/environments/minigrid/EmptyEnv/ (Rewards); minigrid/envs/empty.py"
+    },
+    {
+      "id": "P02",
+      "tipo": "proposicion",
+      "sujeto": "lava",
+      "relacion": "PELIGROSO",
+      "veredicto": "afirma",
+      "cita": "Touching the lava terminate the episode with a zero reward.",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/LavaGapEnv/ (Description); minigrid/envs/lavagap.py"
+    },
+    {
+      "id": "R01",
+      "tipo": "requisito",
+      "verbo": "USAR",
+      "objetivo": "puerta",
+      "requiere_inventario": {"llave": null},
+      "requiere_cerca": ["puerta"],
+      "cita": "a key that the agent must pick up in order to unlock a door",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py"
+    },
+    {
+      "id": "N01",
+      "tipo": "nota",
+      "texto": "Decisión 3 del autor (1/12/2026, docs/DISENO_MINIGRID.md): la meta es comida. La necesidad «hambre» la declara el mundo (baja con cada paso y llega a cero al agotarse max_steps); la cita de P01 sobre la recompensa solo dice que llegar a la meta es el éxito. La recompensa numérica no entra en el organismo."
+    },
+    {
+      "id": "N02",
+      "tipo": "nota",
+      "texto": "Que la llave abre la puerta de su mismo color no tiene cita literal en la documentación de los entornos (solo en el código: Door.toggle de minigrid/core/world_object.py). R01 no distingue colores: el color va en los datos de cada pieza y la clase no lo lleva. Se decide en G3."
+    }
+  ],
+  "inventario": ["llave", "bola", "caja"]
+}
