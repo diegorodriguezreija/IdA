@@ -256,6 +256,7 @@ class MundoCrafter(Mundo):
         self.env: Any = None
         self.t = 0
         self.fin = False
+        self._recompensa_episodio: float = 0.0
         self._tk: Any = None
         self._label: Any = None
         self._photo: Any = None
@@ -286,6 +287,7 @@ class MundoCrafter(Mundo):
         self.t, self.fin = 0, False
         self._causa_contacto: Optional[str] = None
         self._diagnostico: Optional[str] = None      # B7: solo para medir (``causa_diagnostico``)
+        self._recompensa_episodio = 0.0              # M7: solo para medir (``recompensa_diagnostico``)
         # Identificador estable y repetible para cada criatura. La clave es el propio objeto (no id(obj)):
         # así sigue vivo y su dirección no se reutiliza para otra criatura, lo que hacía la vida no repetible.
         self._ids: Dict[object, str] = {}
@@ -491,7 +493,8 @@ class MundoCrafter(Mundo):
     def _paso(self, accion: str) -> None:
         salud, antes = self.jugador.health, self._peligrosos_cerca(2)
         desde = self._real()
-        _, _, terminado, _ = self.env.step(self.acciones[accion])
+        _, recompensa, terminado, _ = self.env.step(self.acciones[accion])
+        self._recompensa_episodio += float(recompensa)
         self.t += 1
         if accion.startswith("move_"):     # propiocepción: si el paso movió el cuerpo, hacia donde mira
             self._avance = self._real() != desde
@@ -582,6 +585,12 @@ class MundoCrafter(Mundo):
         causas de muerte de ``evaluar_crafter.py`` y la precisión de la atribución): no va en el ``Efecto`` ni en la
         Observación, y ningún paquete de ``ida`` lo lee (``tests/test_atribucion.py``)."""
         return self._diagnostico
+
+    def recompensa_diagnostico(self) -> float:
+        """M7, canal de diagnóstico: recompensa acumulada de Crafter en el episodio actual (suma de lo que devuelve
+        ``env.step``). Solo para medir en ``evaluar_crafter.py``: no entra en el ``Efecto`` ni en la ``Observacion``,
+        y ningún paquete de ``ida`` lo lee."""
+        return self._recompensa_episodio
 
 
     # --- resultados y vista --------------------------------------------------
