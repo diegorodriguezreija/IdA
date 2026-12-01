@@ -1,0 +1,4906 @@
+{
+ "herramienta": "evaluar_minigrid.py",
+ "fecha": "2026-12-01 15:46",
+ "semilla": 31,
+ "episodios": 50,
+ "configuracion": "azar",
+ "plazo_logico": null,
+ "herencia": false,
+ "entornos": [
+  {
+   "entorno": "MiniGrid-Empty-5x5-v0",
+   "episodios": 50,
+   "exitos": 28,
+   "tasa_exito": 56.0,
+   "ic95_exito": [
+    42.3,
+    68.8
+   ],
+   "recompensa_media": 0.25,
+   "pasos_medios": 78.48,
+   "pasos_medios_exito": 61.571,
+   "latidos_medios": 78.48,
+   "causas_fin": {
+    "meta": 28,
+    "tiempo": 22
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 0.196,
+   "t_segundos": 0.8,
+   "fallos": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      3
+     ]
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      2
+     ]
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      2
+     ]
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      2
+     ]
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      3
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      1
+     ]
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      3
+     ]
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      3,
+      1
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      1
+     ]
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      3
+     ]
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      3,
+      2
+     ]
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      3
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      3,
+      1
+     ]
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      3
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      3
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.433,
+     "pasos": 63,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.009,
+     "latidos": 63,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.739,
+     "pasos": 29,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.005,
+     "latidos": 29,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.136,
+     "pasos": 96,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 96,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.568,
+     "pasos": 48,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.006,
+     "latidos": 48,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      2
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.316,
+     "pasos": 76,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.01,
+     "latidos": 76,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.217,
+     "pasos": 87,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 87,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.658,
+     "pasos": 38,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.005,
+     "latidos": 38,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      2
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      2
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      3
+     ],
+     "t_segundos": 0.015,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.577,
+     "pasos": 47,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.006,
+     "latidos": 47,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.604,
+     "pasos": 44,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.006,
+     "latidos": 44,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.433,
+     "pasos": 63,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.009,
+     "latidos": 63,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.748,
+     "pasos": 28,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.004,
+     "latidos": 28,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.325,
+     "pasos": 75,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.01,
+     "latidos": 75,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      3
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.631,
+     "pasos": 41,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.006,
+     "latidos": 41,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.523,
+     "pasos": 53,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.009,
+     "latidos": 53,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.316,
+     "pasos": 76,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.011,
+     "latidos": 76,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.013,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.316,
+     "pasos": 76,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.011,
+     "latidos": 76,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.015,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.226,
+     "pasos": 86,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 86,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.014,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      2
+     ],
+     "t_segundos": 0.02,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.361,
+     "pasos": 71,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.026,
+     "latidos": 71,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.46,
+     "pasos": 60,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.045,
+     "latidos": 60,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.703,
+     "pasos": 33,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.005,
+     "latidos": 33,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.298,
+     "pasos": 78,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.011,
+     "latidos": 78,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      3
+     ],
+     "t_segundos": 0.022,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      1
+     ],
+     "t_segundos": 0.046,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.244,
+     "pasos": 84,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.026,
+     "latidos": 84,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      3
+     ],
+     "t_segundos": 0.026,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.37,
+     "pasos": 70,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.024,
+     "latidos": 70,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.775,
+     "pasos": 25,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.007,
+     "latidos": 25,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.568,
+     "pasos": 48,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.022,
+     "latidos": 48,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.298,
+     "pasos": 78,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.024,
+     "latidos": 78,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.28,
+     "pasos": 80,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.05,
+     "latidos": 80,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.361,
+     "pasos": 71,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.018,
+     "latidos": 71,
+     "latidos_cortados": 0
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Empty-8x8-v0",
+   "episodios": 50,
+   "exitos": 20,
+   "tasa_exito": 40.0,
+   "ic95_exito": [
+    27.6,
+    53.8
+   ],
+   "recompensa_media": 0.199,
+   "pasos_medios": 210.66,
+   "pasos_medios_exito": 142.65,
+   "latidos_medios": 210.66,
+   "causas_fin": {
+    "meta": 20,
+    "tiempo": 30
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 0.152,
+   "t_segundos": 1.6,
+   "fallos": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      2,
+      2
+     ]
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      6
+     ]
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      1
+     ]
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      1
+     ]
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      3
+     ]
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      5
+     ]
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      1
+     ]
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      3,
+      5
+     ]
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      3,
+      4
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      4,
+      3
+     ]
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      4,
+      6
+     ]
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      2,
+      5
+     ]
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      4
+     ]
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      3,
+      6
+     ]
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      1
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      1
+     ]
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      1
+     ]
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      2
+     ]
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      2,
+      5
+     ]
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      4
+     ]
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      2,
+      1
+     ]
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      5
+     ]
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      4,
+      1
+     ]
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      2
+     ]
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      5
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      6,
+      4
+     ]
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      3,
+      5
+     ]
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      5,
+      1
+     ]
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      4,
+      5
+     ]
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "causa_fin": "tiempo",
+     "pasos": 256,
+     "latidos": 256,
+     "pos_final": [
+      1,
+      1
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      2,
+      2
+     ],
+     "t_segundos": 0.119,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7117,
+     "pasos": 82,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.031,
+     "latidos": 82,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.557,
+     "pasos": 126,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.025,
+     "latidos": 126,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      6
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7926,
+     "pasos": 59,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.008,
+     "latidos": 59,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      1
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5957,
+     "pasos": 115,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.016,
+     "latidos": 115,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5148,
+     "pasos": 138,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.019,
+     "latidos": 138,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      3
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      5
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      1
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      3,
+      5
+     ],
+     "t_segundos": 0.039,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      3,
+      4
+     ],
+     "t_segundos": 0.039,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      4,
+      3
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      4,
+      6
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5922,
+     "pasos": 116,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.016,
+     "latidos": 116,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.2828,
+     "pasos": 204,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.028,
+     "latidos": 204,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      2,
+      5
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6133,
+     "pasos": 110,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.015,
+     "latidos": 110,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      4
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      3,
+      6
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7715,
+     "pasos": 65,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.009,
+     "latidos": 65,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      1
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.1984,
+     "pasos": 228,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.033,
+     "latidos": 228,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      1
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      1
+     ],
+     "t_segundos": 0.038,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4199,
+     "pasos": 165,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.023,
+     "latidos": 165,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4094,
+     "pasos": 168,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.023,
+     "latidos": 168,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      2
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      2,
+      5
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4445,
+     "pasos": 158,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.021,
+     "latidos": 158,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.1527,
+     "pasos": 241,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.033,
+     "latidos": 241,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      4
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      2,
+      1
+     ],
+     "t_segundos": 0.038,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      5
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.216,
+     "pasos": 223,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.03,
+     "latidos": 223,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4762,
+     "pasos": 149,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.02,
+     "latidos": 149,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      4,
+      1
+     ],
+     "t_segundos": 0.038,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      2
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      5
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      4
+     ],
+     "t_segundos": 0.037,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4199,
+     "pasos": 165,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.023,
+     "latidos": 165,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      3,
+      5
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4059,
+     "pasos": 169,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.025,
+     "latidos": 169,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      5,
+      1
+     ],
+     "t_segundos": 0.036,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6941,
+     "pasos": 87,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.012,
+     "latidos": 87,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      4,
+      5
+     ],
+     "t_segundos": 0.035,
+     "latidos": 256,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7012,
+     "pasos": 85,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.011,
+     "latidos": 85,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 256,
+     "max_pasos": 256,
+     "pos_final": [
+      1,
+      1
+     ],
+     "t_segundos": 0.039,
+     "latidos": 256,
+     "latidos_cortados": 0
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Empty-16x16-v0",
+   "episodios": 50,
+   "exitos": 6,
+   "tasa_exito": 12.0,
+   "ic95_exito": [
+    5.6,
+    23.8
+   ],
+   "recompensa_media": 0.054,
+   "pasos_medios": 976.34,
+   "pasos_medios_exito": 626.833,
+   "latidos_medios": 976.34,
+   "causas_fin": {
+    "meta": 6,
+    "tiempo": 44
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 0.141,
+   "t_segundos": 6.9,
+   "fallos": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      2,
+      3
+     ]
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      2,
+      11
+     ]
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      13,
+      8
+     ]
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      7,
+      4
+     ]
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      10
+     ]
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      5
+     ]
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      4,
+      2
+     ]
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      10,
+      3
+     ]
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      9
+     ]
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      1,
+      3
+     ]
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      4
+     ]
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      9,
+      5
+     ]
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      5
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      14
+     ]
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      11,
+      14
+     ]
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      13,
+      1
+     ]
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      5,
+      11
+     ]
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      6
+     ]
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      2
+     ]
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      8
+     ]
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      2,
+      1
+     ]
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      13,
+      3
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      2,
+      12
+     ]
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      6
+     ]
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      3,
+      2
+     ]
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      12,
+      4
+     ]
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      8,
+      1
+     ]
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      1,
+      6
+     ]
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      1,
+      9
+     ]
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      2,
+      14
+     ]
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      7,
+      12
+     ]
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      4
+     ]
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      5,
+      11
+     ]
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      3,
+      13
+     ]
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      3,
+      11
+     ]
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      5,
+      14
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      5,
+      5
+     ]
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      8,
+      12
+     ]
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      6,
+      1
+     ]
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      8,
+      11
+     ]
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      1,
+      4
+     ]
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      14,
+      11
+     ]
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      8,
+      4
+     ]
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 1024,
+     "pos_final": [
+      1,
+      11
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      2,
+      3
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      2,
+      11
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      13,
+      8
+     ],
+     "t_segundos": 0.145,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      7,
+      4
+     ],
+     "t_segundos": 0.141,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      10
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4006,
+     "pasos": 682,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.095,
+     "latidos": 682,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      5
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      4,
+      2
+     ],
+     "t_segundos": 0.146,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      10,
+      3
+     ],
+     "t_segundos": 0.141,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      9
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      1,
+      3
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      4
+     ],
+     "t_segundos": 0.143,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      9,
+      5
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      5
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      14
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.2441,
+     "pasos": 860,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.119,
+     "latidos": 860,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      11,
+      14
+     ],
+     "t_segundos": 0.141,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      13,
+      1
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4771,
+     "pasos": 595,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.084,
+     "latidos": 595,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      11
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      2
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      8
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      2,
+      1
+     ],
+     "t_segundos": 0.145,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      13,
+      3
+     ],
+     "t_segundos": 0.145,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      2,
+      12
+     ],
+     "t_segundos": 0.143,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      6
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      3,
+      2
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      12,
+      4
+     ],
+     "t_segundos": 0.143,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      8,
+      1
+     ],
+     "t_segundos": 0.145,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      1,
+      6
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      1,
+      9
+     ],
+     "t_segundos": 0.141,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      2,
+      14
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      7,
+      12
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      4
+     ],
+     "t_segundos": 0.146,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      11
+     ],
+     "t_segundos": 0.147,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4885,
+     "pasos": 582,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.081,
+     "latidos": 582,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.3839,
+     "pasos": 701,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.097,
+     "latidos": 701,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      3,
+      13
+     ],
+     "t_segundos": 0.148,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      3,
+      11
+     ],
+     "t_segundos": 0.149,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      14
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      5
+     ],
+     "t_segundos": 0.146,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      8,
+      12
+     ],
+     "t_segundos": 0.143,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      1
+     ],
+     "t_segundos": 0.148,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      8,
+      11
+     ],
+     "t_segundos": 0.142,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      1,
+      4
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7003,
+     "pasos": 341,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.046,
+     "latidos": 341,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      11
+     ],
+     "t_segundos": 0.146,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      8,
+      4
+     ],
+     "t_segundos": 0.189,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      1,
+      11
+     ],
+     "t_segundos": 0.144,
+     "latidos": 1024,
+     "latidos_cortados": 0
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-FourRooms-v0",
+   "episodios": 50,
+   "exitos": 1,
+   "tasa_exito": 2.0,
+   "ic95_exito": [
+    0.4,
+    10.5
+   ],
+   "recompensa_media": 0.016,
+   "pasos_medios": 98.48,
+   "pasos_medios_exito": 24.0,
+   "latidos_medios": 98.48,
+   "causas_fin": {
+    "meta": 1,
+    "tiempo": 49
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 0.188,
+   "t_segundos": 0.9,
+   "fallos": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      12,
+      17
+     ]
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      2
+     ]
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      9,
+      17
+     ]
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      5,
+      8
+     ]
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      7,
+      3
+     ]
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      14
+     ]
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      15,
+      16
+     ]
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      12
+     ]
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      11,
+      7
+     ]
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      1
+     ]
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      15,
+      14
+     ]
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      7,
+      3
+     ]
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      1,
+      12
+     ]
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      16,
+      3
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      12,
+      6
+     ]
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      8
+     ]
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      11,
+      17
+     ]
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      8,
+      11
+     ]
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      6,
+      2
+     ]
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      12,
+      14
+     ]
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      8,
+      10
+     ]
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      17
+     ]
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      8
+     ]
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      15,
+      3
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      16,
+      1
+     ]
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      10
+     ]
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      7
+     ]
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      12,
+      10
+     ]
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      8
+     ]
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      4,
+      8
+     ]
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      14
+     ]
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      2
+     ]
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      13
+     ]
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      12
+     ]
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      16,
+      7
+     ]
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      10,
+      1
+     ]
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      6,
+      13
+     ]
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      11,
+      12
+     ]
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      16,
+      2
+     ]
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      2,
+      6
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      3,
+      3
+     ]
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      8,
+      10
+     ]
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      12,
+      2
+     ]
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      8,
+      13
+     ]
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      3,
+      7
+     ]
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      8,
+      8
+     ]
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      6,
+      11
+     ]
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      17,
+      1
+     ]
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 100,
+     "pos_final": [
+      15,
+      3
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      17
+     ],
+     "t_segundos": 0.016,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      2
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      9,
+      17
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      8
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      7,
+      3
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      14
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      16
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      12
+     ],
+     "t_segundos": 0.016,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      7
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      1
+     ],
+     "t_segundos": 0.016,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      14
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      7,
+      3
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      12
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      3
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      6
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.784,
+     "pasos": 24,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      1
+     ],
+     "t_segundos": 0.005,
+     "latidos": 24,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      8
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      17
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      11
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      2
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      14
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      10
+     ],
+     "t_segundos": 0.02,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      17
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      8
+     ],
+     "t_segundos": 0.054,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      3
+     ],
+     "t_segundos": 0.022,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      1
+     ],
+     "t_segundos": 0.026,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      10
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      7
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      10
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      8
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      8
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      14
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      2
+     ],
+     "t_segundos": 0.016,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      13
+     ],
+     "t_segundos": 0.02,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      12
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      7
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      1
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      13
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      12
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      2
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      6
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      10
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      2
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      13
+     ],
+     "t_segundos": 0.019,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      7
+     ],
+     "t_segundos": 0.02,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      8
+     ],
+     "t_segundos": 0.015,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      11
+     ],
+     "t_segundos": 0.018,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      1
+     ],
+     "t_segundos": 0.016,
+     "latidos": 100,
+     "latidos_cortados": 0
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      3
+     ],
+     "t_segundos": 0.017,
+     "latidos": 100,
+     "latidos_cortados": 0
+    }
+   ]
+  }
+ ]
+}
