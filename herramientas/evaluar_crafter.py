@@ -50,6 +50,7 @@ import math
 import os
 import random
 import shutil
+import statistics
 import sys
 import tempfile
 import time
@@ -324,6 +325,7 @@ def evaluar(
                 "causa_muerte": causa_muerte,
                 "causa_creida": causa_creida,
                 "logros": logros_ep,
+                "recompensa": round(float(m.recompensa_diagnostico()), 6),
                 "t_segundos": t_ep,
                 "latidos_cortados": org.contadores["guillotinas"],
             }
@@ -377,6 +379,9 @@ def evaluar(
 
     score_total = calcular_crafter_score(tasas_exito)
     ci_inf, ci_sup = bootstrap_ci(episodios, logros_oficiales, n_boot=2000, semilla=semilla_base)
+    recompensas = [ep["recompensa"] for ep in episodios]
+    recompensa_media = statistics.mean(recompensas) if recompensas else 0.0
+    recompensa_std = statistics.stdev(recompensas) if len(recompensas) > 1 else 0.0
 
     # Desglose de causas de muerte / finalización
     causas_conteo: Dict[str, int] = {}
@@ -407,6 +412,8 @@ def evaluar(
         "ms_por_latido": round(ms_por_latido, 2),
         "score": round(score_total, 2),
         "score_ci_95": (round(ci_inf, 2), round(ci_sup, 2)),
+        "recompensa_media": round(recompensa_media, 4),
+        "recompensa_std": round(recompensa_std, 4),
         "tasas_logros": tasas_exito,
         "causas_muerte": causas_conteo,
         "causas_creidas": creidas_conteo,
@@ -425,7 +432,7 @@ def evaluar(
         "plazo_logico": plazo_logico,
         "por_episodio": [{"pasos": ep["pasos"], "pasos_entorno": ep["pasos_entorno"], "latidos": ep["latidos"],
                           "causa_muerte": ep["causa_muerte"], "causa_creida": ep["causa_creida"], "vivo": ep["vivo"],
-                          "logros": sorted(ep["logros"]),
+                          "recompensa": ep["recompensa"], "logros": sorted(ep["logros"]),
                           **({"constantes": ep["constantes"]} if "constantes" in ep else {})} for ep in episodios],
     }
     if constantes:
@@ -463,6 +470,8 @@ def imprimir_informe(res: Dict[str, Any]) -> None:
     print("-" * 65)
     etiqueta_score = "Score sin herencia" if res["sin_herencia"] else "Score con linaje"
     print(f"{etiqueta_score:<24}: {res['score']:.2f} %  (IC 95 %: [{res['score_ci_95'][0]:.2f}, {res['score_ci_95'][1]:.2f}] %)")
+    if "recompensa_media" in res:
+        print(f"{'Reward por episodio':<24}: {res['recompensa_media']:.4f} ± {res['recompensa_std']:.4f}")
     print("-" * 65)
     print("Tasa de éxito por logro (22 oficiales):")
     for logro, tasa in sorted(res["tasas_logros"].items(), key=lambda x: (-x[1], x[0])):

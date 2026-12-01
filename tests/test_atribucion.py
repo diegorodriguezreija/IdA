@@ -125,9 +125,9 @@ def test_crafter_da_el_dano_sin_causa_y_lo_guarda_en_el_diagnostico():
 
 
 def test_el_organismo_no_lee_el_canal_de_diagnostico():
-    """Solo el adaptador de Crafter define ``causa_diagnostico`` y solo las herramientas de medición lo leen: ningún módulo
-    de ``ida`` (ni el Core, ni los sistemas, ni los mundos) lo nombra."""
-    patron = re.compile(r"causa_diagnostico|_diagnostico\b")
+    """Solo el adaptador de Crafter define ``causa_diagnostico`` y ``recompensa_diagnostico``, y solo las herramientas
+    de medición lo leen: ningún módulo de ``ida`` (ni el Core, ni los sistemas, ni los mundos) los nombra."""
+    patron = re.compile(r"causa_diagnostico|_diagnostico\b|recompensa_diagnostico|_recompensa_episodio\b")
     for raiz, _, ficheros in os.walk(os.path.join(RAIZ, "ida")):
         for f in ficheros:
             if not f.endswith(".py"):
@@ -138,4 +138,32 @@ def test_el_organismo_no_lee_el_canal_de_diagnostico():
             with open(ruta, encoding="utf-8") as fh:
                 assert not patron.search(fh.read()), f"{ruta} lee el canal de diagnóstico"
     with open(os.path.join(RAIZ, "herramientas", "evaluar_crafter.py"), encoding="utf-8") as fh:
-        assert "causa_diagnostico()" in fh.read()
+        texto = fh.read()
+        assert "causa_diagnostico()" in texto
+        assert "recompensa_diagnostico()" in texto
+
+
+def test_recompensa_diagnostico_coincide_con_env_step():
+    """La recompensa de diagnóstico del adaptador acumula exactamente la suma de las recompensas de ``env.step``."""
+    pytest.importorskip("crafter")
+    from ida.mundos.crafter.adaptador import MundoCrafter
+
+    m = MundoCrafter()
+    m.reiniciar(31, longitud=50)
+    suma_manual = 0.0
+    step_orig = m.env.step
+
+    def step_espia(accion):
+        nonlocal suma_manual
+        obs, rew, done, info = step_orig(accion)
+        suma_manual += float(rew)
+        return obs, rew, done, info
+
+    m.env.step = step_espia
+    for primitiva in ["move_left", "move_up", "do", "move_right", "sleep", "noop"] * 3:
+        if m.terminado():
+            break
+        ef = m.ejecutar_primitivas([primitiva])
+        assert ef.causa is None
+    assert m.recompensa_diagnostico() == pytest.approx(suma_manual)
+    m.cerrar()

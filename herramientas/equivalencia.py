@@ -32,7 +32,9 @@ CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primi
 # O22: las constantes por sistema (arriba y en cada episodio de ``por_episodio``). Solo observan; se comparan solo si la
 # base las tiene, como las de P0.
 CLAVES_NUEVAS_O22: Set[str] = {"constantes"}
-CLAVES_NUEVAS: Set[str] = CLAVES_NUEVAS_P0 | CLAVES_NUEVAS_O22
+# M7: Reward de Crafter por episodio y su media/std global (solo diagnóstico, no entra en el organismo).
+CLAVES_NUEVAS_M7: Set[str] = {"recompensa", "recompensa_media", "recompensa_std"}
+CLAVES_NUEVAS: Set[str] = CLAVES_NUEVAS_P0 | CLAVES_NUEVAS_O22 | CLAVES_NUEVAS_M7
 
 
 def argumentos_contabilidad(raiz_arbol: str) -> List[str]:
