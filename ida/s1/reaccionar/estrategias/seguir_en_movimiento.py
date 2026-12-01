@@ -16,8 +16,8 @@ class SeguirEnMovimiento(Definicion):
 
     **B14a: buscar lo que no se ve, guiado por la novedad.** Entre los lugares igual de buenos (mismo
     ``nutritivo − 1,5·peligro``), el más nuevo (rasgo ``novedad`` que pone ``Valoracion`` con el espacio del cuerpo): los
-    lugares nuevos atraen y los recién visitados se evitan (inhibición de retorno; el bucle entre el hipocampo y la
-    dopamina que empuja a lo desconocido, Lisman y Grace, 2005). Si aún quedan empatados, uno al azar (``ctx.azar``), no
+    lugares nuevos atraen y los recién visitados se evitan (inhibición de retorno; el bucle entre el hipocampo y el área
+    tegmental ventral que empuja a lo desconocido, Lisman y Grace, 2005). Si aún quedan empatados, uno al azar (``ctx.azar``), no
     siempre el primero por su orden. La novedad solo desempata: no pesa contra lo nutritivo ni contra el peligro, así que
     no hace falta ningún parámetro. Sin novedad en los lugares (un mundo sin espacio), la elección es la de antes."""
 
