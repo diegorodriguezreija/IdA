@@ -1,0 +1,180 @@
+# IdA en MiniGrid: diseño de arquitectura
+
+1/12/2026 · Diego Rodríguez Reija (autor) · arquitecto: Claude
+
+> Copia en el repositorio del documento de diseño aprobado por el autor (1/12/2026). Los dos diagramas del original se transcriben aquí como texto.
+
+**Propuesta:** el siguiente mundo de IdA será MiniGrid, con un cuerpo orientado nuevo y sin tocar nada general. Después vendrá un laboratorio de conducta animal construido dentro de MiniGrid y, al final, el robot sobre una Raspberry Pi.
+
+## 1. Introducción
+
+IdA es un ser digital de inspiración biológica: un núcleo general (Core, S1 supervivencia, S2 valor, S3 verdad) que vive en mundos distintos a través de un cuerpo. Su objetivo no es una puntuación, sino una inteligencia natural de base capaz de enfrentarse a mundos que no conoce.
+
+Crafter queda cerrado como escaparate y banco de regresión. Tras limpiar las fugas de percepción, IdA saca un 17–18 % sin entrenamiento, y un 15–16 % sin ninguna pieza escrita para Crafter; M7 dará la cifra publicable. Las constantes de O22 señalan tres carencias que Crafter no deja ver bien:
+
+- **S2 no se adapta:** su error de valoración crece a lo largo de la vida.
+- **S3 casi no razona:** apenas hay planes que fallen, hipótesis que se refuten o modelo que acierte.
+- **El cuello de botella es la atención,** no el tiempo: el Core usa el 0,45 % de su plazo y agota la amplitud en el 40 % de los latidos.
+
+Este documento describe qué se quiere hacer y por qué, analiza qué reutiliza IdA y qué le falta, y diseña a alto nivel los pasos para empezar. No contiene código.
+
+## 2. Motivación: por qué MiniGrid primero
+
+MiniGrid va primero porque da a la vez tres cosas que IdA necesita: un cuerpo parecido al del robot, tareas que exigen razonar a S3 y una comparación externa limpia.
+
+**1. El cuerpo se parece al de un coche.** En Crafter, IdA se mueve directamente en cuatro direcciones y ve un recuadro centrado en ella. En MiniGrid gira a izquierda o derecha y avanza hacia donde mira; ve un cono de 7×7 casillas delante y no ve a través de paredes ni puertas cerradas. Así funciona un vehículo con sensores frontales. El cuerpo orientado que se construya aquí es el antecesor directo de `ida/cuerpos/robot/`.
+
+**2. Las tareas son experimentos de conducta animal.** Lo que en IA se llaman benchmarks son, mirados con ojos de neurociencia, los laberintos y cajas problema de toda la vida:
+
+| Tarea de MiniGrid | Experimento animal que reproduce | Sistema que pone a prueba |
+| --- | --- | --- |
+| Empty, FourRooms, MultiRoom | Rata en un laberinto; mapas cognitivos (Tolman, 1948) | Cuerpo y memoria espacial |
+| DoorKey, Unlock, KeyCorridor | Caja problema: encadenar actos para llegar a la recompensa (Thorndike) | S3: requisitos y planes |
+| Memory | Emparejamiento demorado con la muestra (*delayed match-to-sample*), clásico en primates | Memoria de trabajo |
+| LavaGap, DistShift | Evitar un lugar peligroso; generalizar a un recorrido nuevo | S1 y transferencia |
+| Dynamic-Obstacles | Esquivar a un depredador que se mueve | S1: reflejos y amenaza |
+
+**3. La comparación es limpia.** En Crafter, los agentes de aprendizaje por refuerzo ven píxeles e IdA ve la escena simbólica, así que la comparación tiene un asterisco. En MiniGrid, la observación estándar ya es simbólica: IdA recibe exactamente lo mismo que los agentes de RL. La única diferencia que se declara es el manual (conocimiento externo).
+
+**4. Expone a S3.** En Crafter, S3 apenas falla ni refuta nada. Las cadenas de llaves y puertas le obligan a planificar, y las constantes de O22 lo medirán.
+
+**5. Prepara A y el robot.** MiniGrid deja crear entornos propios en Python. El laboratorio de conducta animal (batería y base de carga, comida que madura, parches que se agotan, reglas que se invierten) se construirá dentro de MiniGrid con el mismo adaptador y el mismo cuerpo.
+
+## 3. Qué es MiniGrid
+
+MiniGrid es una colección de mundos de cuadrícula de la Farama Foundation, con la API de Gymnasium, muy usada en aprendizaje por refuerzo. BabyAI, integrada en la misma librería, añade misiones en lenguaje («ve a la bola roja»). Cada entorno se puede ajustar en tamaño y dificultad. Versión instalada: minigrid 3.3.0 con gymnasium 1.4.0.
+
+| Aspecto | Cómo es |
+| --- | --- |
+| Observación | `image`: 7×7×3 egocéntrica, en la dirección en la que mira; cada casilla = (tipo de objeto, color, estado de la puerta: abierta, cerrada o con llave). `direction`: rumbo (0–3). `mission`: frase de la misión |
+| Lo que no da | La posición absoluta del agente |
+| Acciones | girar a la izquierda, girar a la derecha, avanzar, coger, soltar, activar (abrir una puerta), terminar |
+| Recompensa | Al tener éxito, 1 − 0,9 · (pasos / máximo de pasos); si falla, 0. Dynamic-Obstacles da −1 al chocar |
+| Fin del episodio | Llegar a la meta, pisar lava, chocar, acertar o fallar la elección (Memory), o agotar el tiempo |
+| Objetos | pared, puerta, llave, bola, caja, meta, lava, con seis colores |
+
+**Cómo se mide en la literatura:** la tasa de éxito y la recompensa media por entorno, y la eficiencia de muestra (cuántos pasos de entrenamiento necesita un agente de RL para resolverlo). IdA no entrena, así que su dato natural es la tasa de éxito y la recompensa desde el primer episodio, frente a lo que el RL necesita para llegar ahí.
+
+Fuentes: [DoorKey](https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/) (observación, acciones, recompensa), [Memory](https://minigrid.farama.org/environments/minigrid/MemoryEnv/), [DistShift](https://minigrid.farama.org/environments/minigrid/DistShiftEnv/), [Dynamic Obstacles](https://minigrid.farama.org/environments/minigrid/DynamicObstaclesEnv/), [lista de entornos](https://minigrid.farama.org/environments/minigrid/), [BabyAI](https://arxiv.org/pdf/1810.08272).
+
+## 4. Análisis: qué tiene IdA y qué le falta
+
+Casi todo lo necesario existe ya. Faltan cuatro cosas: el adaptador del mundo, una forma de moverse girando, la integración de la trayectoria y un motivo para buscar la meta.
+
+### Lo que se reutiliza
+
+| Pieza | Estado | Nota |
+| --- | --- | --- |
+| Núcleo (Core, S1–S3, Onda, Tribunal, memoria) | Sin cambios | Es la prueba V3: cero cambios en lo general |
+| Cuerpo `Cuadricula` | Se reutiliza | Ya declara «cuadrícula 2D con orientación»: posición, rumbo, distancia Manhattan, mapa local y ruta |
+| Percepción general (Saliencia, Valoracion, Amenaza) | Sin cambios | Llaves, puertas y lava se valoran por lo que dice el manual y lo que se aprende |
+| Planificador de requisitos de S3 | Sin cambios | «Para abrir la puerta amarilla hace falta la llave amarilla» es un requisito como los de Crafter |
+| Manual estricto con citas | Mismo formato | Hechos sacados de la documentación de MiniGrid, cada uno con su cita |
+| Constantes de O22, protocolo de D17, Vivero y Laboratorio | Se reutilizan | La medición y la observación ya son generales |
+
+### Lo que falta
+
+1. **Adaptador `ida/mundos/minigrid/`.** Traduce la observación egocéntrica a piezas de exterocepción y los verbos de IdA a acciones de MiniGrid. Aquí vive todo lo propio del mundo, y el trinquete de piezas de mundo empieza en 0.
+2. **Locomoción por giro.** Hoy el motor de `Cuadricula` mueve en una dirección. En MiniGrid, ir a una casilla es girar las veces necesarias y avanzar: hasta tres primitivas por intención. Es una variante del motor, no un cuerpo nuevo.
+3. **Integración de la trayectoria.** MiniGrid no da la posición absoluta. Igual que hace un animal con sus células de lugar y de rejilla (O'Keefe; Moser), y un robot con su odometría, el cuerpo calcula dónde está sumando sus propios movimientos y comprobándolo con lo que ve. Es lo que más acerca este paso al robot.
+4. **Un motivo para buscar la meta.** En MiniGrid no hay hambre ni sed. Como una rata en un laberinto, la meta es comida y el mundo declara una necesidad que crece con el tiempo. Encaja con la recompensa del propio MiniGrid, que baja con cada paso.
+
+### Riesgos
+
+| Riesgo | Mitigación |
+| --- | --- |
+| Escribir estrategias propias de MiniGrid para resolver tareas | Trinquete de piezas de mundo en 0 y las tres preguntas de D18. Una pieza propia solo entra si se declara y se mide su aporte |
+| Que haga falta tocar lo general | Se permite solo si revela un acoplamiento a Crafter. Se documenta, y en Crafter debe dar equivalencia OK o cumplir D17 |
+| La trayectoria integrada se desvía | Se corrige con lo que ve (paredes y objetos conocidos). Se mide el error de posición como constante del cuerpo |
+| Misiones en lenguaje (BabyAI) | Fuera de la primera fase. Las tareas elegidas tienen misión fija |
+| Instalar `minigrid` | Instalado por el autor (3.3.0, gymnasium 1.4.0); se fija en `pyproject.toml` como dependencia opcional |
+
+## 5. Diseño de alto nivel
+
+El mundo entrega lo que ve tal como lo ve, el cuerpo sabe moverse y dónde está, y el núcleo no se entera de que ha cambiado de mundo.
+
+**Arquitectura** (diagrama del original, en texto): MiniGrid (vista 7×7 frontal, rumbo y misión, 7 acciones) ⇄ Adaptador (lo que ve, tal cual; verbos a acciones; manual con citas) ⇄ Cuerpo Cuadricula (girar y avanzar; integra su trayectoria; cono de visión) ⇄ Núcleo de IdA (Core, S1, S2, S3; sin cambios; la meta es comida). Del adaptador sale aparte el diagnóstico y la medición (posición real, recompensa, causa del fin; éxito, pasos y constantes de O22), que el organismo nunca lee.
+
+### 5.1 Adaptador `ida/mundos/minigrid/`
+
+- **Observar:** convierte cada casilla visible de la imagen 7×7 en una pieza de exterocepción con su clase («llave», «puerta», «lava»…), su color como rasgo y el estado de la puerta. La posición va relativa al cuerpo; el cuerpo la pasa a su marco propio. No ordena, no recorta y no valora nada (B5 y B12).
+- **Propiocepción:** el rumbo (`direction`), lo que lleva en la mano y el resultado del último movimiento (si avanzó o chocó). Nunca la posición absoluta.
+- **Ejecutar:** de verbos de IdA (MOVER, COGER, SOLTAR, USAR) a acciones de MiniGrid, a través del motor del cuerpo.
+- **Manual estricto:** hechos de la documentación de MiniGrid con su cita (la llave abre la puerta de su color; la lava termina el episodio; la meta es el cuadrado verde).
+- **Diagnóstico, solo para medir:** posición real, recompensa, causa del fin. El organismo no lo lee (como `causa_diagnostico` y la Reward de Crafter).
+- **Piezas propias de MiniGrid:** ninguna al empezar. Trinquete en 0.
+
+### 5.2 Cuerpo: `Cuadricula` con locomoción por giro e integración de trayectoria
+
+- **Locomoción por giro:** un parámetro del cuerpo dice cómo se mueve. En Crafter, la locomoción es directa; en MiniGrid, girar y avanzar. El motor traduce «ir a esa casilla» a los giros necesarios y un avance. Crafter debe dar equivalencia OK.
+- **Integración de trayectoria:** el cuerpo lleva su posición en un marco propio (el origen es donde nació), sumando cada avance que tuvo éxito. Cuando ve paredes u objetos ya conocidos, corrige la deriva. En MiniGrid el error debería ser cero; la pieza existe para el robot, donde no lo será.
+- **Ver por delante:** el cuerpo declara qué casillas percibe (el cono frontal y no lo que tapan las paredes). Así la memoria no da por vacío lo que no ha visto.
+
+### 5.3 Motivación: la meta es comida
+
+- El mundo declara una necesidad (alimentación) que baja con cada paso y llega a cero cuando se agotaría el tiempo del episodio, y el manual declara la meta como NUTRITIVO. Llegar a la meta la sacia. Así, S1 busca la meta como una rata busca la comida del laberinto, sin ninguna estrategia nueva.
+- La recompensa numérica de MiniGrid no entra en el organismo: es solo diagnóstico.
+- El resto de objetos (llave, puerta, caja) no valen nada por sí mismos. Su valor lo da S3 al encadenar requisitos hacia la meta.
+- Lava y obstáculos móviles: el manual declara la lava PELIGROSA; los obstáculos los aprende `Amenaza` al chocar.
+- Otras motivaciones (curiosidad, novedad) ya existen en el núcleo y se podrán reforzar después.
+
+### 5.4 Medición
+
+- **Banco de tareas por niveles** (sección 6), con semillas de desarrollo, validación y reservadas, como en Crafter.
+- **Por tarea:** tasa de éxito, recompensa media de MiniGrid, pasos medios y las constantes de O22.
+- **Dos configuraciones:** con manual (declarado, como en Crafter) y sin manual (solo experiencia).
+- **Referencias:** el azar; un planificador con vista completa (techo); y lo que la literatura de RL necesita para llegar a esa tasa de éxito.
+- **Auditoría de generalidad:** líneas cambiadas fuera de `ida/mundos/minigrid/` y `ida/cuerpos/`, y piezas propias del mundo. Es el número que demuestra que la separación es real.
+
+## 6. Pasos
+
+Siete fases, de G0 a G6, en unas dos semanas. Cada fase es una rama con su informe y no pasa a main sin cumplir su puerta y sin autorización del autor.
+
+| Fase | Contenido | Agente · tiempo | Puerta para pasar a la siguiente |
+| --- | --- | --- | --- |
+| G0 · Diseño y decisiones | Este documento; instalar y fijar minigrid | Autor y arquitecto · medio día | Documento aprobado; minigrid instalado (hecho, 1/12/2026) |
+| G1 · Adaptador y navegación | Adaptador, manual y locomoción por giro; Empty, FourRooms | Opus diseña, Flash cablea · 1–2 días | Navegación resuelta; Crafter: equivalencia OK |
+| G2 · Integración de trayectoria | El cuerpo calcula dónde está sin posición absoluta | Opus · 1 día | Error de posición medido; mismos éxitos que en G1 |
+| G3 · Objetos y planes de S3 | DoorKey, Unlock, UnlockPickup, KeyCorridor | Opus · 2–3 días | Sin piezas de MiniGrid; fallos de S3 diagnosticados |
+| G4 · Peligro y memoria | LavaGap, DistShift, Dynamic-Obstacles, Memory | Opus · 2 días | Tasas y causas de fallo; cambios generales justificados |
+| G5 · Medición publicable y revisión independiente | Protocolo previo, semillas reservadas, auditoría de generalidad | Flash mide, Opus sin contexto revisa · 1–2 días | Protocolo aprobado antes de medir; revisión superada |
+| G6 · Diseño del laboratorio animal (A) | Batería y base, maduración, parches, inversión de reglas | Arquitecto · medio día | Aprobado por el autor: se abre la fase A |
+
+G2 va aparte de G1 para no mezclar dos cambios: primero se comprueba la navegación con la posición real (solo para depurar) y después se le quita.
+
+**Banco de tareas por niveles**, de menos a más exigente:
+
+| Nivel | Tareas | Qué exige | Fase |
+| --- | --- | --- | --- |
+| 1 · Navegación | Empty, FourRooms, MultiRoom | Explorar, mapa y ruta | G1–G2 |
+| 2 · Objetos | DoorKey, Unlock, UnlockPickup, KeyCorridor | Encadenar requisitos (S3) | G3 |
+| 3 · Peligro | LavaGap, DistShift, Dynamic-Obstacles | Evitar y esquivar (S1), transferir | G4 |
+| 4 · Memoria | Memory | Recordar una muestra y elegir después | G4 |
+| 5 · Difícil | ObstructedMaze, BlockedUnlockPickup, LockedRoom | Planes largos con obstáculos | Medición en G5 |
+
+El nivel 5 se mide sin trabajar específicamente para él: dice cuánto generaliza lo hecho en los niveles 1 a 4.
+
+## 7. Después de MiniGrid: el laboratorio animal y el robot
+
+Cada paso deja hecha una pieza del siguiente: el cuerpo orientado y la integración de trayectoria de MiniGrid los usará el robot; la batería y la base de carga del laboratorio, también.
+
+| Etapa | Qué añade | Qué pone a prueba | Pieza que hereda el robot |
+| --- | --- | --- | --- |
+| B · MiniGrid estándar | Cuerpo orientado, integración de trayectoria | Planificación (S3), memoria de trabajo, peligro | Locomoción por giro, odometría corregida por la vista |
+| A · Laboratorio animal (entornos propios en MiniGrid) | Batería que se gasta y base de carga; comida que madura; parches que se agotan; estaciones que invierten las reglas | Adaptación (B11c), memoria de qué, dónde y cuándo, forrajeo desde un lugar central, aprendizaje de inversión | Homeostasis de la batería, volver a la base |
+| Gemelo digital | Una habitación real (por ejemplo, el salón con la base) modelada como entorno | Transferencia de simulación a realidad | El mapa de la casa |
+| Robot | Raspberry Pi sobre un chasis móvil, `ida/cuerpos/robot/` | El mundo físico: ruido, tiempo real, reflejos por debajo de la cognición | — |
+
+En A, la medida no será una puntuación inventada, sino la comparación con animales en los mismos experimentos: curvas de aprendizaje de inversión, tiempo de abandono de un parche (teorema del valor marginal, Charnov, 1976), recuperación de lo escondido (Clayton y Dickinson, 1998). Se diseñará en un documento propio al cerrar B.
+
+## 8. Decisiones del autor
+
+Tomadas por el autor el 1/12/2026.
+
+1. **Banco de tareas:** los cinco niveles de la sección 6.
+2. **Manual:** permitido y declarado, como en Crafter, y además una medición sin manual, para saber cuánto saca IdA solo de la experiencia.
+3. **Motivación:** la meta como comida. El mundo declara una necesidad de alimentación que baja con cada paso y llega a cero cuando se agotaría el tiempo del episodio; llegar a la meta la sacia. La recompensa numérica de MiniGrid no entra en el organismo: es solo diagnóstico. Otras motivaciones (curiosidad, novedad) ya existen en el núcleo y se podrán reforzar después.
+4. **BabyAI (lenguaje):** después de la fase B, como paso propio.
+5. **Versión de `minigrid`:** la última estable (3.3.0, con gymnasium 1.4.0), fijada en `pyproject.toml` como dependencia opcional. Instalada por el autor el 1/12/2026.
+
+**Abierto para G4:** en Memory, un animal aprende la regla («elige lo igual a la muestra») a lo largo de muchos ensayos. Además de la medición de individuos recién nacidos, habrá que medir a un mismo individuo a lo largo de varios episodios, con herencia, para ver su curva de aprendizaje.

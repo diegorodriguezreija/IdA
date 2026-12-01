@@ -1,0 +1,7711 @@
+{
+ "herramienta": "evaluar_minigrid.py",
+ "fecha": "2026-12-01 15:43",
+ "semilla": 31,
+ "episodios": 50,
+ "configuracion": "manual",
+ "plazo_logico": 40.0,
+ "herencia": false,
+ "entornos": [
+  {
+   "entorno": "MiniGrid-Empty-5x5-v0",
+   "episodios": 50,
+   "exitos": 50,
+   "tasa_exito": 100.0,
+   "ic95_exito": [
+    92.9,
+    100.0
+   ],
+   "recompensa_media": 0.915,
+   "pasos_medios": 9.44,
+   "pasos_medios_exito": 9.44,
+   "latidos_medios": 4.72,
+   "causas_fin": {
+    "meta": 50
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 4.176,
+   "t_segundos": 1.0,
+   "fallos": [],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.062,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.017,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.028,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.025,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.014,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.015,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.019,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.021,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.071,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.03,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.046,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.038,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.022,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.02,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.018,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.015,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.029,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.025,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.03,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.026,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.025,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.014,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.026,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3788,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.022,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.015,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.013,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "t_segundos": 0.012,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3822,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    }
+   ],
+   "constantes": {
+    "core.cortados": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.amplitud_agotada": {
+     "media": 50.0,
+     "ic_95": [
+      50.0,
+      50.0
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.uso_plazo": {
+     "media": 0.3816,
+     "ic_95": [
+      0.3812,
+      0.382
+     ],
+     "n": 50,
+     "unidad": "% del plazo"
+    },
+    "s1.confort": {
+     "media": 22.75,
+     "ic_95": [
+      21.4053,
+      24.0947
+     ],
+     "n": 50,
+     "unidad": "% latidos"
+    },
+    "s1.deficit_max": {
+     "media": 3.72,
+     "ic_95": [
+      3.2897,
+      4.1503
+     ],
+     "n": 50,
+     "unidad": "%"
+    },
+    "s1.dano_100": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "vitalidad / 100 latidos"
+    },
+    "s1.muerte_necesidad": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% vidas"
+    },
+    "s2.rpe_medio": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.rpe_tendencia": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.signo_primera": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "% clases"
+    },
+    "s3.acierto_modelo": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.acierto_requisitos": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.estrategias_completadas": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.demostradas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    },
+    "s3.refutadas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    }
+   }
+  },
+  {
+   "entorno": "MiniGrid-Empty-8x8-v0",
+   "episodios": 50,
+   "exitos": 50,
+   "tasa_exito": 100.0,
+   "ic95_exito": [
+    92.9,
+    100.0
+   ],
+   "recompensa_media": 0.784,
+   "pasos_medios": 61.48,
+   "pasos_medios_exito": 61.48,
+   "latidos_medios": 31.84,
+   "causas_fin": {
+    "meta": 50
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 2.895,
+   "t_segundos": 4.6,
+   "fallos": [],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.108,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7223,
+     "pasos": 79,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.116,
+     "latidos": 40,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.5,
+      "core.uso_plazo": 0.3658,
+      "s1.confort": 2.5,
+      "s1.deficit_max": 15.2343,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7152,
+     "pasos": 81,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.126,
+     "latidos": 42,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.619,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 2.381,
+      "s1.deficit_max": 15.9877,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.118,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.891,
+     "pasos": 31,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.047,
+     "latidos": 16,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 43.75,
+      "core.uso_plazo": 0.3723,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 5.6152,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.04,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8066,
+     "pasos": 55,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.089,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.6667,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 3.3333,
+      "s1.deficit_max": 10.7942,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6941,
+     "pasos": 87,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.125,
+     "latidos": 44,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.7273,
+      "core.uso_plazo": 0.3661,
+      "s1.confort": 2.2727,
+      "s1.deficit_max": 16.7968,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.042,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7152,
+     "pasos": 81,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.121,
+     "latidos": 42,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.619,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 2.381,
+      "s1.deficit_max": 15.9877,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.11,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6941,
+     "pasos": 87,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.125,
+     "latidos": 44,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.7273,
+      "core.uso_plazo": 0.3661,
+      "s1.confort": 2.2727,
+      "s1.deficit_max": 16.7968,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.042,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.108,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.04,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6098,
+     "pasos": 111,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.162,
+     "latidos": 56,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 48.2143,
+      "core.uso_plazo": 0.3669,
+      "s1.confort": 1.7857,
+      "s1.deficit_max": 21.4843,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7223,
+     "pasos": 79,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.115,
+     "latidos": 40,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.5,
+      "core.uso_plazo": 0.3658,
+      "s1.confort": 2.5,
+      "s1.deficit_max": 15.2343,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8348,
+     "pasos": 47,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.075,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.1538,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 3.8462,
+      "s1.deficit_max": 9.2698,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6941,
+     "pasos": 87,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.126,
+     "latidos": 44,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.7273,
+      "core.uso_plazo": 0.3661,
+      "s1.confort": 2.2727,
+      "s1.deficit_max": 16.7968,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.543,
+     "pasos": 130,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.187,
+     "latidos": 66,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 48.4848,
+      "core.uso_plazo": 0.3648,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 25.3432,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8348,
+     "pasos": 47,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.075,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.1538,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 3.8462,
+      "s1.deficit_max": 9.2698,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.112,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.109,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8066,
+     "pasos": 55,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.097,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.6667,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 3.3333,
+      "s1.deficit_max": 10.7942,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.04,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7223,
+     "pasos": 79,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.114,
+     "latidos": 40,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.5,
+      "core.uso_plazo": 0.3658,
+      "s1.confort": 2.5,
+      "s1.deficit_max": 15.2343,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.041,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8348,
+     "pasos": 47,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.074,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.1538,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 3.8462,
+      "s1.deficit_max": 9.2698,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6941,
+     "pasos": 87,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.125,
+     "latidos": 44,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.7273,
+      "core.uso_plazo": 0.3661,
+      "s1.confort": 2.2727,
+      "s1.deficit_max": 16.7968,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.039,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.042,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6379,
+     "pasos": 103,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.152,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 48.0769,
+      "core.uso_plazo": 0.3666,
+      "s1.confort": 1.9231,
+      "s1.deficit_max": 19.9218,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.659,
+     "pasos": 97,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.147,
+     "latidos": 50,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 48.0,
+      "core.uso_plazo": 0.3664,
+      "s1.confort": 2.0,
+      "s1.deficit_max": 19.1171,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6309,
+     "pasos": 105,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.161,
+     "latidos": 54,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 48.1481,
+      "core.uso_plazo": 0.3668,
+      "s1.confort": 1.8519,
+      "s1.deficit_max": 20.6814,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.042,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.112,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5359,
+     "pasos": 132,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.19,
+     "latidos": 66,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3648,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 25.3906,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8207,
+     "pasos": 51,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.082,
+     "latidos": 28,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 46.4286,
+      "core.uso_plazo": 0.37,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 9.9609,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.108,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.107,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7223,
+     "pasos": 79,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.118,
+     "latidos": 40,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.5,
+      "core.uso_plazo": 0.3658,
+      "s1.confort": 2.5,
+      "s1.deficit_max": 15.2343,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7152,
+     "pasos": 81,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.12,
+     "latidos": 42,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.619,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 2.381,
+      "s1.deficit_max": 15.9877,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7398,
+     "pasos": 74,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.109,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 47.3684,
+      "core.uso_plazo": 0.3655,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.3708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9086,
+     "pasos": 26,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "t_segundos": 0.04,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3715,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 4.8549,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    }
+   ],
+   "constantes": {
+    "core.cortados": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.amplitud_agotada": {
+     "media": 45.9212,
+     "ic_95": [
+      45.2933,
+      46.5492
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.uso_plazo": {
+     "media": 0.3682,
+     "ic_95": [
+      0.3675,
+      0.369
+     ],
+     "n": 50,
+     "unidad": "% del plazo"
+    },
+    "s1.confort": {
+     "media": 1.04,
+     "ic_95": [
+      0.6654,
+      1.4146
+     ],
+     "n": 50,
+     "unidad": "% latidos"
+    },
+    "s1.deficit_max": {
+     "media": 11.8877,
+     "ic_95": [
+      10.2264,
+      13.5491
+     ],
+     "n": 50,
+     "unidad": "%"
+    },
+    "s1.dano_100": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "vitalidad / 100 latidos"
+    },
+    "s1.muerte_necesidad": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% vidas"
+    },
+    "s2.rpe_medio": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.rpe_tendencia": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.signo_primera": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "% clases"
+    },
+    "s3.acierto_modelo": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.acierto_requisitos": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.estrategias_completadas": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.demostradas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    },
+    "s3.refutadas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    }
+   }
+  },
+  {
+   "entorno": "MiniGrid-Empty-16x16-v0",
+   "episodios": 50,
+   "exitos": 33,
+   "tasa_exito": 66.0,
+   "ic95_exito": [
+    52.2,
+    77.6
+   ],
+   "recompensa_media": 0.398,
+   "pasos_medios": 646.42,
+   "pasos_medios_exito": 451.909,
+   "latidos_medios": 329.12,
+   "causas_fin": {
+    "meta": 33,
+    "tiempo": 17
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 2.349,
+   "t_segundos": 38.7,
+   "fallos": [
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 522,
+     "pos_final": [
+      5,
+      5
+     ]
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 521,
+     "pos_final": [
+      3,
+      7
+     ]
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 522,
+     "pos_final": [
+      7,
+      2
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 518,
+     "pos_final": [
+      11,
+      3
+     ]
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 515,
+     "pos_final": [
+      3,
+      2
+     ]
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 522,
+     "pos_final": [
+      5,
+      2
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 516,
+     "pos_final": [
+      7,
+      2
+     ]
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 517,
+     "pos_final": [
+      7,
+      4
+     ]
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 519,
+     "pos_final": [
+      13,
+      4
+     ]
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 516,
+     "pos_final": [
+      11,
+      2
+     ]
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 517,
+     "pos_final": [
+      14,
+      1
+     ]
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 516,
+     "pos_final": [
+      5,
+      8
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 519,
+     "pos_final": [
+      11,
+      4
+     ]
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 517,
+     "pos_final": [
+      6,
+      1
+     ]
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 519,
+     "pos_final": [
+      9,
+      2
+     ]
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 515,
+     "pos_final": [
+      5,
+      6
+     ]
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "causa_fin": "tiempo",
+     "pasos": 1024,
+     "latidos": 519,
+     "pos_final": [
+      14,
+      7
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.608,
+     "pasos": 446,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.479,
+     "latidos": 230,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 17.3913,
+      "core.uso_plazo": 0.3059,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 21.4708,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7425,
+     "pasos": 293,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.373,
+     "latidos": 152,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 38.8158,
+      "core.uso_plazo": 0.3434,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 14.5045,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4604,
+     "pasos": 614,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.706,
+     "latidos": 314,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 24.5223,
+      "core.uso_plazo": 0.3203,
+      "s1.confort": 0.3185,
+      "s1.deficit_max": 29.7447,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4911,
+     "pasos": 579,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.718,
+     "latidos": 296,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 35.1351,
+      "core.uso_plazo": 0.3384,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 28.346,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.514,
+     "pasos": 553,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.771,
+     "latidos": 282,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 41.844,
+      "core.uso_plazo": 0.3443,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 27.0463,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4331,
+     "pasos": 645,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.81,
+     "latidos": 330,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 23.0303,
+      "core.uso_plazo": 0.326,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 31.6232,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5913,
+     "pasos": 465,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.585,
+     "latidos": 240,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 37.9167,
+      "core.uso_plazo": 0.3423,
+      "s1.confort": 0.4167,
+      "s1.deficit_max": 22.8882,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4261,
+     "pasos": 653,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.801,
+     "latidos": 334,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 31.4371,
+      "core.uso_plazo": 0.3402,
+      "s1.confort": 0.2994,
+      "s1.deficit_max": 32.0058,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5008,
+     "pasos": 568,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.613,
+     "latidos": 286,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 14.6853,
+      "core.uso_plazo": 0.3155,
+      "s1.confort": 0.3497,
+      "s1.deficit_max": 27.5568,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      5
+     ],
+     "t_segundos": 1.133,
+     "latidos": 522,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 18.3908,
+      "core.uso_plazo": 0.3155,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.7095,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7935,
+     "pasos": 235,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.306,
+     "latidos": 122,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 39.3443,
+      "core.uso_plazo": 0.3474,
+      "s1.confort": 0.8197,
+      "s1.deficit_max": 11.6811,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      3,
+      7
+     ],
+     "t_segundos": 1.216,
+     "latidos": 521,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.4971,
+      "core.uso_plazo": 0.3354,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.9138,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5667,
+     "pasos": 493,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.655,
+     "latidos": 254,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 40.1575,
+      "core.uso_plazo": 0.3534,
+      "s1.confort": 0.3937,
+      "s1.deficit_max": 24.1907,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      7,
+      2
+     ],
+     "t_segundos": 1.225,
+     "latidos": 522,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.6475,
+      "core.uso_plazo": 0.3353,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8672,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      11,
+      3
+     ],
+     "t_segundos": 1.199,
+     "latidos": 518,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 20.2703,
+      "core.uso_plazo": 0.3329,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8957,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.3716,
+     "pasos": 715,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.898,
+     "latidos": 368,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 33.4239,
+      "core.uso_plazo": 0.3377,
+      "s1.confort": 0.2717,
+      "s1.deficit_max": 34.8389,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4524,
+     "pasos": 623,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.719,
+     "latidos": 316,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 31.0127,
+      "core.uso_plazo": 0.327,
+      "s1.confort": 0.3165,
+      "s1.deficit_max": 30.4465,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7882,
+     "pasos": 241,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.314,
+     "latidos": 124,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 39.5161,
+      "core.uso_plazo": 0.3477,
+      "s1.confort": 0.8065,
+      "s1.deficit_max": 11.881,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5096,
+     "pasos": 558,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.666,
+     "latidos": 282,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 28.7234,
+      "core.uso_plazo": 0.3322,
+      "s1.confort": 0.3546,
+      "s1.deficit_max": 27.1297,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7653,
+     "pasos": 267,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.336,
+     "latidos": 140,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 37.1429,
+      "core.uso_plazo": 0.3401,
+      "s1.confort": 0.7143,
+      "s1.deficit_max": 13.1152,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4981,
+     "pasos": 571,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.683,
+     "latidos": 292,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 33.5616,
+      "core.uso_plazo": 0.3333,
+      "s1.confort": 0.3425,
+      "s1.deficit_max": 28.0501,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4823,
+     "pasos": 589,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.721,
+     "latidos": 302,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 31.457,
+      "core.uso_plazo": 0.339,
+      "s1.confort": 0.3311,
+      "s1.deficit_max": 28.6854,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5983,
+     "pasos": 457,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.557,
+     "latidos": 234,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 31.6239,
+      "core.uso_plazo": 0.3335,
+      "s1.confort": 0.4274,
+      "s1.deficit_max": 22.1041,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      3,
+      2
+     ],
+     "t_segundos": 1.18,
+     "latidos": 515,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 13.3981,
+      "core.uso_plazo": 0.3291,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.0043,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      2
+     ],
+     "t_segundos": 1.213,
+     "latidos": 522,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 18.7739,
+      "core.uso_plazo": 0.3329,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8335,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      7,
+      2
+     ],
+     "t_segundos": 1.209,
+     "latidos": 516,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 19.186,
+      "core.uso_plazo": 0.3342,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.0282,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      7,
+      4
+     ],
+     "t_segundos": 1.14,
+     "latidos": 517,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 20.1161,
+      "core.uso_plazo": 0.3214,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.929,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8198,
+     "pasos": 205,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.26,
+     "latidos": 106,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 38.6792,
+      "core.uso_plazo": 0.3428,
+      "s1.confort": 0.9434,
+      "s1.deficit_max": 9.9692,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      13,
+      4
+     ],
+     "t_segundos": 1.267,
+     "latidos": 519,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.1946,
+      "core.uso_plazo": 0.342,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8165,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      11,
+      2
+     ],
+     "t_segundos": 1.192,
+     "latidos": 516,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.124,
+      "core.uso_plazo": 0.3307,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.9654,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7741,
+     "pasos": 257,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.333,
+     "latidos": 132,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 39.3939,
+      "core.uso_plazo": 0.3471,
+      "s1.confort": 0.7576,
+      "s1.deficit_max": 12.6835,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6229,
+     "pasos": 429,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.558,
+     "latidos": 220,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 39.5455,
+      "core.uso_plazo": 0.3487,
+      "s1.confort": 0.4545,
+      "s1.deficit_max": 21.0369,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6212,
+     "pasos": 431,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.529,
+     "latidos": 220,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 37.7273,
+      "core.uso_plazo": 0.3394,
+      "s1.confort": 0.4545,
+      "s1.deficit_max": 20.9588,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      1
+     ],
+     "t_segundos": 1.213,
+     "latidos": 517,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 16.2476,
+      "core.uso_plazo": 0.3308,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8268,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7776,
+     "pasos": 253,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.333,
+     "latidos": 134,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 37.3134,
+      "core.uso_plazo": 0.3477,
+      "s1.confort": 0.7463,
+      "s1.deficit_max": 12.6552,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.4911,
+     "pasos": 579,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.694,
+     "latidos": 296,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 28.7162,
+      "core.uso_plazo": 0.3391,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 28.0471,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6915,
+     "pasos": 351,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.396,
+     "latidos": 178,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 24.1573,
+      "core.uso_plazo": 0.3263,
+      "s1.confort": 0.5618,
+      "s1.deficit_max": 17.0202,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.5403,
+     "pasos": 523,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.67,
+     "latidos": 268,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.1642,
+      "core.uso_plazo": 0.3466,
+      "s1.confort": 0.3731,
+      "s1.deficit_max": 25.5021,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      8
+     ],
+     "t_segundos": 0.985,
+     "latidos": 516,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 9.4961,
+      "core.uso_plazo": 0.2856,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.9267,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6599,
+     "pasos": 387,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.491,
+     "latidos": 196,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 41.3265,
+      "core.uso_plazo": 0.3453,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 19.038,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.6651,
+     "pasos": 381,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.456,
+     "latidos": 196,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 33.1633,
+      "core.uso_plazo": 0.3311,
+      "s1.confort": 0.5102,
+      "s1.deficit_max": 18.744,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      11,
+      4
+     ],
+     "t_segundos": 1.262,
+     "latidos": 519,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 22.5434,
+      "core.uso_plazo": 0.3365,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.0713,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      6,
+      1
+     ],
+     "t_segundos": 1.269,
+     "latidos": 517,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 26.1122,
+      "core.uso_plazo": 0.3419,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.16,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.3821,
+     "pasos": 703,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.811,
+     "latidos": 356,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 26.4045,
+      "core.uso_plazo": 0.3273,
+      "s1.confort": 0.2809,
+      "s1.deficit_max": 34.2515,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.7478,
+     "pasos": 287,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.375,
+     "latidos": 152,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 38.1579,
+      "core.uso_plazo": 0.3424,
+      "s1.confort": 0.6579,
+      "s1.deficit_max": 14.3388,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      9,
+      2
+     ],
+     "t_segundos": 1.147,
+     "latidos": 519,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.2216,
+      "core.uso_plazo": 0.3254,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.7563,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      5,
+      6
+     ],
+     "t_segundos": 1.061,
+     "latidos": 515,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 14.9515,
+      "core.uso_plazo": 0.3078,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.8872,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 1024,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      7
+     ],
+     "t_segundos": 1.214,
+     "latidos": 519,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 26.975,
+      "core.uso_plazo": 0.3343,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.0192,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.695,
+     "pasos": 347,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.499,
+     "latidos": 182,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 38.4615,
+      "core.uso_plazo": 0.3432,
+      "s1.confort": 0.5495,
+      "s1.deficit_max": 17.114,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.811,
+     "pasos": 215,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "t_segundos": 0.423,
+     "latidos": 112,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 40.1786,
+      "core.uso_plazo": 0.3465,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 10.6236,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    }
+   ],
+   "constantes": {
+    "core.cortados": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.amplitud_agotada": {
+     "media": 28.8655,
+     "ic_95": [
+      26.2678,
+      31.4633
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.uso_plazo": {
+     "media": 0.3343,
+     "ic_95": [
+      0.3308,
+      0.3377
+     ],
+     "n": 50,
+     "unidad": "% del plazo"
+    },
+    "s1.confort": {
+     "media": 0.249,
+     "ic_95": [
+      0.1694,
+      0.3287
+     ],
+     "n": 50,
+     "unidad": "% latidos"
+    },
+    "s1.deficit_max": {
+     "media": 31.558,
+     "ic_95": [
+      27.5001,
+      35.616
+     ],
+     "n": 50,
+     "unidad": "%"
+    },
+    "s1.dano_100": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "vitalidad / 100 latidos"
+    },
+    "s1.muerte_necesidad": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% vidas"
+    },
+    "s2.rpe_medio": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.rpe_tendencia": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.signo_primera": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "% clases"
+    },
+    "s3.acierto_modelo": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.acierto_requisitos": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.estrategias_completadas": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.demostradas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    },
+    "s3.refutadas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    }
+   }
+  },
+  {
+   "entorno": "MiniGrid-FourRooms-v0",
+   "episodios": 50,
+   "exitos": 19,
+   "tasa_exito": 38.0,
+   "ic95_exito": [
+    25.9,
+    51.8
+   ],
+   "recompensa_media": 0.307,
+   "pasos_medios": 70.14,
+   "pasos_medios_exito": 21.421,
+   "latidos_medios": 36.64,
+   "causas_fin": {
+    "meta": 19,
+    "tiempo": 31
+   },
+   "latidos_cortados": 0,
+   "ms_por_latido": 2.346,
+   "t_segundos": 4.3,
+   "fallos": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      11,
+      16
+     ]
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      11,
+      13
+     ]
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      1,
+      4
+     ]
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 50,
+     "pos_final": [
+      6,
+      4
+     ]
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 50,
+     "pos_final": [
+      4,
+      10
+     ]
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      12,
+      14
+     ]
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      5,
+      12
+     ]
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      11,
+      5
+     ]
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 53,
+     "pos_final": [
+      11,
+      5
+     ]
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 50,
+     "pos_final": [
+      1,
+      14
+     ]
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 54,
+     "pos_final": [
+      16,
+      3
+     ]
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      1,
+      6
+     ]
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 54,
+     "pos_final": [
+      8,
+      3
+     ]
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      8,
+      1
+     ]
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      16,
+      16
+     ]
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      15,
+      5
+     ]
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      15,
+      7
+     ]
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      16,
+      5
+     ]
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      10,
+      7
+     ]
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      15,
+      13
+     ]
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      13,
+      13
+     ]
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      11,
+      5
+     ]
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      4,
+      15
+     ]
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 53,
+     "pos_final": [
+      12,
+      14
+     ]
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      14,
+      1
+     ]
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 53,
+     "pos_final": [
+      3,
+      5
+     ]
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 50,
+     "pos_final": [
+      5,
+      6
+     ]
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 51,
+     "pos_final": [
+      6,
+      10
+     ]
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 52,
+     "pos_final": [
+      2,
+      7
+     ]
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 53,
+     "pos_final": [
+      13,
+      3
+     ]
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 53,
+     "pos_final": [
+      16,
+      3
+     ]
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 31000094,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      16
+     ],
+     "t_segundos": 0.126,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 23.5294,
+      "core.uso_plazo": 0.3594,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.3922,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 31000095,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      3
+     ],
+     "t_segundos": 0.015,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 33.3333,
+      "core.uso_plazo": 0.3747,
+      "s1.confort": 16.6667,
+      "s1.deficit_max": 4.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 31000096,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      13
+     ],
+     "t_segundos": 0.128,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.6863,
+      "core.uso_plazo": 0.3553,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.451,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 31000097,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      4
+     ],
+     "t_segundos": 0.118,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.5686,
+      "core.uso_plazo": 0.3459,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.098,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 31000098,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      4
+     ],
+     "t_segundos": 0.122,
+     "latidos": 50,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 12.0,
+      "core.uso_plazo": 0.3511,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 31000099,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      10
+     ],
+     "t_segundos": 0.113,
+     "latidos": 50,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 12.0,
+      "core.uso_plazo": 0.3406,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 31000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      14
+     ],
+     "t_segundos": 0.128,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 9.8039,
+      "core.uso_plazo": 0.3527,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.4902,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 31000101,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      12
+     ],
+     "t_segundos": 0.121,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 9.8039,
+      "core.uso_plazo": 0.3494,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0196,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 31000102,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      5
+     ],
+     "t_segundos": 0.121,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 11.7647,
+      "core.uso_plazo": 0.3454,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.9608,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 31000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.856,
+     "pasos": 16,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      7
+     ],
+     "t_segundos": 0.026,
+     "latidos": 11,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 27.2727,
+      "core.uso_plazo": 0.3549,
+      "s1.confort": 9.0909,
+      "s1.deficit_max": 8.5455,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 31000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      5
+     ],
+     "t_segundos": 0.128,
+     "latidos": 53,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 26.4151,
+      "core.uso_plazo": 0.355,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.6792,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 31000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.793,
+     "pasos": 23,
+     "max_pasos": 100,
+     "pos_final": [
+      7,
+      6
+     ],
+     "t_segundos": 0.035,
+     "latidos": 13,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 23.0769,
+      "core.uso_plazo": 0.3689,
+      "s1.confort": 7.6923,
+      "s1.deficit_max": 11.7692,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 31000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      14
+     ],
+     "t_segundos": 0.113,
+     "latidos": 50,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 16.0,
+      "core.uso_plazo": 0.3433,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 31000107,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      3
+     ],
+     "t_segundos": 0.128,
+     "latidos": 54,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 16.6667,
+      "core.uso_plazo": 0.352,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.2037,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 31000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      1,
+      6
+     ],
+     "t_segundos": 0.146,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.1538,
+      "core.uso_plazo": 0.3518,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.9231,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 31000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.901,
+     "pasos": 11,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      1
+     ],
+     "t_segundos": 0.017,
+     "latidos": 7,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 57.1429,
+      "core.uso_plazo": 0.3574,
+      "s1.confort": 14.2857,
+      "s1.deficit_max": 5.5714,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 31000110,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      3
+     ],
+     "t_segundos": 0.135,
+     "latidos": 54,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 18.5185,
+      "core.uso_plazo": 0.3519,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.7593,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 31000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.541,
+     "pasos": 51,
+     "max_pasos": 100,
+     "pos_final": [
+      14,
+      5
+     ],
+     "t_segundos": 0.062,
+     "latidos": 27,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 18.5185,
+      "core.uso_plazo": 0.3514,
+      "s1.confort": 3.7037,
+      "s1.deficit_max": 25.8148,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 31000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.946,
+     "pasos": 6,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      8
+     ],
+     "t_segundos": 0.01,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3702,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 2.75,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 31000113,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      1
+     ],
+     "t_segundos": 0.111,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.1538,
+      "core.uso_plazo": 0.3492,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.4038,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 31000114,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      16
+     ],
+     "t_segundos": 0.11,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 21.5686,
+      "core.uso_plazo": 0.3549,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.4902,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 31000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.874,
+     "pasos": 14,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      9
+     ],
+     "t_segundos": 0.017,
+     "latidos": 7,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3733,
+      "s1.confort": 14.2857,
+      "s1.deficit_max": 6.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 31000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.424,
+     "pasos": 64,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      2
+     ],
+     "t_segundos": 0.077,
+     "latidos": 34,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 23.5294,
+      "core.uso_plazo": 0.3574,
+      "s1.confort": 2.9412,
+      "s1.deficit_max": 32.3235,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 31000117,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      5
+     ],
+     "t_segundos": 0.114,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 17.3077,
+      "core.uso_plazo": 0.3514,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.2115,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 31000118,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      7
+     ],
+     "t_segundos": 0.117,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.6863,
+      "core.uso_plazo": 0.3548,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.9608,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 31000119,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      5
+     ],
+     "t_segundos": 0.116,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 19.2308,
+      "core.uso_plazo": 0.3535,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.75,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 31000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.901,
+     "pasos": 11,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      15
+     ],
+     "t_segundos": 0.026,
+     "latidos": 7,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3731,
+      "s1.confort": 14.2857,
+      "s1.deficit_max": 5.5714,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 31000121,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      7
+     ],
+     "t_segundos": 0.115,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 17.6471,
+      "core.uso_plazo": 0.3514,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.8235,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 31000122,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      13
+     ],
+     "t_segundos": 0.12,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 7.8431,
+      "core.uso_plazo": 0.3545,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.4902,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 31000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.937,
+     "pasos": 7,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      2
+     ],
+     "t_segundos": 0.01,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 25.0,
+      "core.uso_plazo": 0.3648,
+      "s1.confort": 25.0,
+      "s1.deficit_max": 3.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 31000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.802,
+     "pasos": 22,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      3
+     ],
+     "t_segundos": 0.027,
+     "latidos": 11,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 18.1818,
+      "core.uso_plazo": 0.3716,
+      "s1.confort": 9.0909,
+      "s1.deficit_max": 10.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 31000125,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      13
+     ],
+     "t_segundos": 0.122,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 17.3077,
+      "core.uso_plazo": 0.3493,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.5385,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 31000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.865,
+     "pasos": 15,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      6
+     ],
+     "t_segundos": 0.026,
+     "latidos": 9,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 44.4444,
+      "core.uso_plazo": 0.3659,
+      "s1.confort": 11.1111,
+      "s1.deficit_max": 7.4444,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 31000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.784,
+     "pasos": 24,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      17
+     ],
+     "t_segundos": 0.034,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3553,
+      "s1.confort": 7.1429,
+      "s1.deficit_max": 12.2857,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 31000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.676,
+     "pasos": 36,
+     "max_pasos": 100,
+     "pos_final": [
+      9,
+      15
+     ],
+     "t_segundos": 0.047,
+     "latidos": 19,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 31.5789,
+      "core.uso_plazo": 0.3664,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 16.8947,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 31000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      5
+     ],
+     "t_segundos": 0.124,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 19.2308,
+      "core.uso_plazo": 0.3516,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.3077,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 31000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.793,
+     "pasos": 23,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      3
+     ],
+     "t_segundos": 0.038,
+     "latidos": 15,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 33.3333,
+      "core.uso_plazo": 0.3671,
+      "s1.confort": 6.6667,
+      "s1.deficit_max": 12.3333,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 31000131,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      15
+     ],
+     "t_segundos": 0.122,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 19.2308,
+      "core.uso_plazo": 0.3523,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.5577,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 31000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      14
+     ],
+     "t_segundos": 0.122,
+     "latidos": 53,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.0943,
+      "core.uso_plazo": 0.3499,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.566,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 31000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.919,
+     "pasos": 9,
+     "max_pasos": 100,
+     "pos_final": [
+      10,
+      1
+     ],
+     "t_segundos": 0.016,
+     "latidos": 7,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 42.8571,
+      "core.uso_plazo": 0.3776,
+      "s1.confort": 14.2857,
+      "s1.deficit_max": 4.5714,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 31000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      14,
+      1
+     ],
+     "t_segundos": 0.108,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 19.6078,
+      "core.uso_plazo": 0.3473,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 31000135,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      5
+     ],
+     "t_segundos": 0.115,
+     "latidos": 53,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.0943,
+      "core.uso_plazo": 0.3517,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.7925,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 31000136,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      6
+     ],
+     "t_segundos": 0.125,
+     "latidos": 50,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 14.0,
+      "core.uso_plazo": 0.3635,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 31000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.874,
+     "pasos": 14,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      6
+     ],
+     "t_segundos": 0.019,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 37.5,
+      "core.uso_plazo": 0.376,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 6.875,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 31000138,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      10
+     ],
+     "t_segundos": 0.111,
+     "latidos": 51,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 27.451,
+      "core.uso_plazo": 0.353,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.7451,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 31000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.865,
+     "pasos": 15,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      4
+     ],
+     "t_segundos": 0.022,
+     "latidos": 8,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 50.0,
+      "core.uso_plazo": 0.3752,
+      "s1.confort": 12.5,
+      "s1.deficit_max": 7.0,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 31000140,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      7
+     ],
+     "t_segundos": 0.115,
+     "latidos": 52,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 17.3077,
+      "core.uso_plazo": 0.3537,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 50.9808,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 31000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.658,
+     "pasos": 38,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      16
+     ],
+     "t_segundos": 0.046,
+     "latidos": 20,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 25.0,
+      "core.uso_plazo": 0.3658,
+      "s1.confort": 5.0,
+      "s1.deficit_max": 17.85,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 31000142,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      3
+     ],
+     "t_segundos": 0.117,
+     "latidos": 53,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 15.0943,
+      "core.uso_plazo": 0.352,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 49.7925,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 31000143,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      3
+     ],
+     "t_segundos": 0.116,
+     "latidos": 53,
+     "latidos_cortados": 0,
+     "constantes": {
+      "core.cortados": 0.0,
+      "core.amplitud_agotada": 20.7547,
+      "core.uso_plazo": 0.3533,
+      "s1.confort": 0.0,
+      "s1.deficit_max": 51.283,
+      "s1.dano_100": 0.0,
+      "s1.muerte_necesidad": false,
+      "s2.rpe_medio": null,
+      "s2.rpe_tendencia": null,
+      "s2.signo_primera": null,
+      "s3.acierto_modelo": null,
+      "s3.acierto_requisitos": null,
+      "s3.estrategias_completadas": null,
+      "s3.demostradas": 0,
+      "s3.refutadas": 0
+     }
+    }
+   ],
+   "constantes": {
+    "core.cortados": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.amplitud_agotada": {
+     "media": 24.0972,
+     "ic_95": [
+      20.8256,
+      27.3689
+     ],
+     "n": 50,
+     "unidad": "% latidos despiertos"
+    },
+    "core.uso_plazo": {
+     "media": 0.3574,
+     "ic_95": [
+      0.3547,
+      0.36
+     ],
+     "n": 50,
+     "unidad": "% del plazo"
+    },
+    "s1.confort": {
+     "media": 4.225,
+     "ic_95": [
+      2.3447,
+      6.1053
+     ],
+     "n": 50,
+     "unidad": "% latidos"
+    },
+    "s1.deficit_max": {
+     "media": 35.4654,
+     "ic_95": [
+      29.8468,
+      41.084
+     ],
+     "n": 50,
+     "unidad": "%"
+    },
+    "s1.dano_100": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "vitalidad / 100 latidos"
+    },
+    "s1.muerte_necesidad": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "% vidas"
+    },
+    "s2.rpe_medio": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.rpe_tendencia": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "balance"
+    },
+    "s2.signo_primera": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "% clases"
+    },
+    "s3.acierto_modelo": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.acierto_requisitos": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.estrategias_completadas": {
+     "media": null,
+     "ic_95": null,
+     "n": 0,
+     "unidad": "%"
+    },
+    "s3.demostradas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    },
+    "s3.refutadas": {
+     "media": 0.0,
+     "ic_95": [
+      0.0,
+      0.0
+     ],
+     "n": 50,
+     "unidad": "proposiciones"
+    }
+   }
+  }
+ ]
+}

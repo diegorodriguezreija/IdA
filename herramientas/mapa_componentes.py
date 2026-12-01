@@ -46,8 +46,9 @@ TITULOS = {
     "CORE.Actuar": "7 · Core · Actuar",
     "cuerpo": "Bibliotecas de los cuerpos",
 }
-MUNDOS = ("minimo", "archivos", "snake", "ajedrez", "crafter")
-NOMBRES_MUNDO = {"minimo": "Mínimo", "archivos": "Archivos", "snake": "Snake", "ajedrez": "Ajedrez", "crafter": "Crafter"}
+MUNDOS = ("minimo", "archivos", "snake", "ajedrez", "crafter", "minigrid")
+NOMBRES_MUNDO = {"minimo": "Mínimo", "archivos": "Archivos", "snake": "Snake", "ajedrez": "Ajedrez", "crafter": "Crafter",
+                 "minigrid": "MiniGrid"}
 CAMPOS = ("nombre", "tipo", "clase", "dueno", "destino", "hoy", "hoy_en", "registran", "sustituye", "paso", "decision", "preatentivo", "aprende", "nota",
           "analogo", "descripcion")
 # O13 (docs/DISENO_OBSERVABILIDAD.md): campos para el Laboratorio, en los dos idiomas de la interfaz. No salen en 06 ni en 07.

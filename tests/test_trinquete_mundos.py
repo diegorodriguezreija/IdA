@@ -46,3 +46,17 @@ def test_trinquete_piezas_propias_crafter():
         f"hay {n}: {propias}"
     )
     assert n == LIMITE_PIEZAS_CRAFTER, f"baja el límite del trinquete a {n} (piezas actuales: {propias})"
+
+
+LIMITE_PIEZAS_MINIGRID = 0   # G1 (docs/DISENO_MINIGRID.md): el trinquete de MiniGrid empieza en 0
+
+
+def test_trinquete_piezas_propias_minigrid():
+    pytest.importorskip("minigrid")
+    mundo = cargar("minigrid")()
+    org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria(), Azar(31))
+
+    propias = [type(p).__name__ for p in _piezas_montadas(org) if _es_de_paquete(p, "ida.mundos.minigrid")]
+    assert len(propias) <= LIMITE_PIEZAS_MINIGRID, (
+        f"D18: las piezas propias de MiniGrid no pueden superar {LIMITE_PIEZAS_MINIGRID}; hay {len(propias)}: {propias}"
+    )

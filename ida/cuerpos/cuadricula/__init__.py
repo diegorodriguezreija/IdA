@@ -6,7 +6,8 @@ Componentes, en orden de montaje (y de ``aprender``):
 - ``MapaLocal`` (S1.Interpretar): mapa métrico de las casillas vistas, transformaciones y cierres.
 
 Y su capa motora (D9), ``MotorCuadricula`` (una biblioteca, no un Componente): traduce la intención a primitivas del
-mundo, con como mucho ``max_sinergia`` primitivas por Actuación, y juzga su éxito.
+mundo, con como mucho ``max_sinergia`` primitivas por Actuación, y juzga su éxito. Cómo se mueve el cuerpo es un
+parámetro (``locomocion``, G1): ``directa`` (Crafter) o ``giro`` (girar y avanzar, MiniGrid).
 
 El espacio (D10, C1): ``Cuadricula`` implementa la interfaz espacial de ``Cuerpo`` con la geometría de ``geometria.py``
 (posición ``<nombre>_x_y``, distancia Manhattan, desplazamiento ``(|dx|, |dy|)`` ordenado, cuatro vecinos y casillas a la
@@ -60,9 +61,14 @@ class Cuadricula(Cuerpo):
     junto: Hashable = (0, 1)
     con_espacio = True
 
-    def __init__(self, max_sinergia: int = 2, radio_prueba: int = RADIO_PRUEBA) -> None:
-        self._motor = MotorCuadricula(max_sinergia)
+    def __init__(self, max_sinergia: int = 2, radio_prueba: int = RADIO_PRUEBA, locomocion: str = "directa",
+                 primitivas: Optional[Dict[str, str]] = None) -> None:
+        """``locomocion`` (G1): ``directa`` (moverse en las cuatro direcciones, Crafter) o ``giro`` (girar y avanzar
+        hacia donde se mira, MiniGrid); con giro, ``primitivas`` da los nombres de las primitivas del mundo (ver
+        ``motor.py``)."""
+        self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas)
         self.radio_prueba = int(radio_prueba)
+        self.locomocion = locomocion
 
     # --- espacio (D10, C1) ----------------------------------------------------------
     posicion = staticmethod(pos_de)

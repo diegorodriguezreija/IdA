@@ -19,7 +19,7 @@ BASE = NUCLEO + CORE + SISTEMAS
 
 IMPORTS_PROHIBIDOS = {
     "ida.mundos", "ida.telemetria", "ida.bibliotecas", "playwright", "chess",
-    "crafter", "opentelemetry", "requests", "socket", "http", "shutil", "subprocess",
+    "crafter", "minigrid", "gymnasium", "opentelemetry", "requests", "socket", "http", "shutil", "subprocess",
 }
 IMPORTS_SOLO_PERSISTENCIA = {"os", "sqlite3", "json"}
 PALABRAS_DE_MUNDO = {
@@ -27,6 +27,7 @@ PALABRAS_DE_MUNDO = {
     "snake", "serpiente", "manzana", "ajedrez", "chess", "tablero", "jaque", "rey",
     "crafter", "zombi", "zombie", "vaca", "esqueleto", "árbol", "madera",
     "lobo", "baya", "seta", "pradera",
+    "minigrid", "gymnasium", "llave", "lava", "baldosa",
 }
 
 

@@ -1,0 +1,189 @@
+"""Evaluación de IdA en MiniGrid (G1, ``docs/DISENO_MINIGRID.md``, secciones 5.4 y 6).
+
+Por cada entorno, N episodios (``--episodios``) con la semilla base (``--semilla``). Cada episodio es una vida nueva sin
+herencia (un individuo recién nacido, con el arquetipo Equilibrado), con el manual estricto del mundo salvo con
+``--sin-manual``. La semilla del episodio (la del entorno y la del organismo) sale de ``Azar(semilla).derivar(k)``.
+
+Mide por entorno: tasa de éxito (llegar a la meta) con su IC 95 % de Wilson, recompensa media de MiniGrid (diagnóstico:
+el organismo no la ve), pasos del entorno medios (todos y en los éxitos), latidos, causas de fin (meta, lava, tiempo,
+latidos agotados, otra), latidos cortados por la guillotina, ms por latido y las constantes por sistema de O22 (media por
+episodio con IC 95 %). De cada fallo guarda el diagnóstico (posición real final, pasos, causa).
+
+``--azar``: referencia sin organismo, una política aleatoria uniforme sobre las 7 acciones de MiniGrid (con su propia
+semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida aunque la máquina esté cargada), como en
+``evaluar_crafter.py``.
+
+Semillas: 31 y 32 de desarrollo, 41 y 42 de validación. Las 1000 a 1009 están reservadas (G5) y la herramienta las
+rechaza.
+
+Uso:
+    python herramientas/evaluar_minigrid.py --entorno MiniGrid-Empty-5x5-v0 --episodios 50 --semilla 31
+    python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --sin-manual --salida datos/evaluacion/minigrid/g1_sin_manual_31.json
+    python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --azar
+"""
+
+import argparse
+import json
+import math
+import os
+import random
+import sys
+import time
+from typing import Any, Dict, List, Optional
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+
+from ida.core.latido import Organismo  # noqa: E402
+from ida.nucleo.azar import Azar  # noqa: E402
+from ida.nucleo.linaje import Arquetipo  # noqa: E402
+from ida.nucleo.memoria import Memoria  # noqa: E402
+from ida.sistemas import crear_sistemas  # noqa: E402
+from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
+
+ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
+EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
+RESERVADAS = range(1000, 1010)
+LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
+
+
+def wilson(exitos: int, n: int, z: float = 1.96) -> List[float]:
+    """IC 95 % de Wilson de una proporción, en %."""
+    if n == 0:
+        return [0.0, 0.0]
+    p = exitos / n
+    centro = (p + z * z / (2 * n)) / (1 + z * z / n)
+    margen = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return [round(100 * max(0.0, centro - margen), 1), round(100 * min(1.0, centro + margen), 1)]
+
+
+def _media(xs: List[float]) -> Optional[float]:
+    return round(sum(xs) / len(xs), 3) if xs else None
+
+
+def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
+    """Un episodio con la política aleatoria uniforme sobre las acciones de MiniGrid."""
+    rng = random.Random(semilla)
+    m.reiniciar(semilla)
+    acciones = m.primitivas()
+    while not m.terminado():
+        m.ejecutar_primitivas([rng.choice(acciones)])
+    return {"latidos": m.t, "latidos_cortados": 0}
+
+
+def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
+                    plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False) -> Dict[str, Any]:
+    from ida.mundos.minigrid import MundoMiniGrid
+
+    m = MundoMiniGrid(entorno=entorno)
+    base = Azar(semilla)
+    filas: List[Dict[str, Any]] = []
+    latidos_total, t0 = 0, time.perf_counter()
+    try:
+        for k in range(episodios):
+            azar_k = base.derivar(k + 1)
+            t_ep = time.perf_counter()
+            if azar:
+                vida = episodio_azar(m, azar_k.semilla)
+                const_ep = None
+            else:
+                m.reiniciar(azar_k.semilla)
+                memoria = Memoria(m.perfil.memoria)
+                if not sin_manual:
+                    memoria.aplicar_manual(m.manual())
+                org = Organismo(m, crear_sistemas(), Arquetipo(linaje="MiniGrid", **EQUILIBRADO), memoria, azar_k,
+                                con_experiencia=True)
+                org.ops_por_ms = plazo_logico
+                acumulador = Constantes(org) if constantes else None
+
+                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador) -> None:
+                    if c is not None:
+                        c.latir(o, onda)
+                vividos = org.vivir(LATIDOS_POR_PASO * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
+                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"])}
+                const_ep = acumulador.cerrar(org) if acumulador is not None else None
+            diag = m.diagnostico()
+            causa = diag["causa_fin"] or "latidos agotados"
+            fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": causa == "meta", "causa_fin": causa,
+                    "recompensa": diag["recompensa"], "pasos": diag["pasos"], "max_pasos": diag["max_pasos"],
+                    "pos_final": diag["pos"], "t_segundos": round(time.perf_counter() - t_ep, 3), **vida}
+            if const_ep is not None:
+                fila["constantes"] = const_ep
+            latidos_total += int(vida["latidos"])
+            filas.append(fila)
+            if not quiet:
+                print(f"  {entorno} ep {k + 1:3d} (semilla {azar_k.semilla}): {causa:16s} pasos {diag['pasos']:4d}"
+                      f" latidos {vida['latidos']:5d} recompensa {diag['recompensa']:.3f}")
+    finally:
+        m.cerrar()
+    t_total = time.perf_counter() - t0
+    exitos = [f for f in filas if f["exito"]]
+    causas: Dict[str, int] = {}
+    for f in filas:
+        causas[f["causa_fin"]] = causas.get(f["causa_fin"], 0) + 1
+    res: Dict[str, Any] = {
+        "entorno": entorno,
+        "episodios": len(filas),
+        "exitos": len(exitos),
+        "tasa_exito": round(100.0 * len(exitos) / max(1, len(filas)), 1),
+        "ic95_exito": wilson(len(exitos), len(filas)),
+        "recompensa_media": _media([f["recompensa"] for f in filas]),
+        "pasos_medios": _media([f["pasos"] for f in filas]),
+        "pasos_medios_exito": _media([f["pasos"] for f in exitos]),
+        "latidos_medios": _media([f["latidos"] for f in filas]),
+        "causas_fin": dict(sorted(causas.items())),
+        "latidos_cortados": sum(int(f["latidos_cortados"]) for f in filas),
+        "ms_por_latido": round(1000.0 * t_total / max(1, latidos_total), 3),
+        "t_segundos": round(t_total, 1),
+        "fallos": [{k: f[k] for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final")}
+                   for f in filas if not f["exito"]],
+        "por_episodio": filas,
+    }
+    if constantes and not azar:
+        res["constantes"] = resumir([f["constantes"] for f in filas if "constantes" in f])
+    return res
+
+
+def imprimir(res: Dict[str, Any]) -> None:
+    print(f"{res['entorno']}: éxito {res['tasa_exito']} % ({res['exitos']}/{res['episodios']}, IC 95 % {res['ic95_exito']}),"
+          f" recompensa media {res['recompensa_media']}, pasos medios {res['pasos_medios']}"
+          f" (en éxitos {res['pasos_medios_exito']}), latidos medios {res['latidos_medios']},"
+          f" causas {res['causas_fin']}, latidos cortados {res['latidos_cortados']}, {res['ms_por_latido']} ms/latido")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluación de IdA en MiniGrid (G1)")
+    parser.add_argument("--entorno", action="append", help="Entorno de MiniGrid (se puede repetir); por defecto, los de G1")
+    parser.add_argument("--episodios", type=int, default=50)
+    parser.add_argument("--semilla", type=int, default=31)
+    parser.add_argument("--sin-manual", action="store_true", help="Sin el manual del mundo: solo la experiencia")
+    parser.add_argument("--azar", action="store_true", help="Referencia: política aleatoria uniforme, sin organismo")
+    parser.add_argument("--plazo-logico", type=float, default=None, help="Guillotina lógica: operaciones por ms de plazo")
+    parser.add_argument("--sin-constantes", action="store_true", help="No calcula las constantes por sistema (O22)")
+    parser.add_argument("--salida", default=None, help="JSON de salida (p. ej. datos/evaluacion/minigrid/g1_31.json)")
+    parser.add_argument("--quiet", action="store_true")
+    args = parser.parse_args()
+    if args.semilla in RESERVADAS:
+        parser.error("las semillas 1000 a 1009 están reservadas (G5)")
+    if args.azar and args.sin_manual:
+        parser.error("--azar no usa el organismo: --sin-manual no tiene sentido con él")
+    entornos = args.entorno or list(ENTORNOS_G1)
+    resultados = []
+    for entorno in entornos:
+        res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
+                              not args.sin_constantes, args.quiet)
+        imprimir(res)
+        resultados.append(res)
+    if args.salida:
+        os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
+        salida = {"herramienta": "evaluar_minigrid.py", "fecha": time.strftime("%Y-%m-%d %H:%M"), "semilla": args.semilla,
+                  "episodios": args.episodios, "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
+                  "plazo_logico": args.plazo_logico, "herencia": False, "entornos": resultados}
+        with open(args.salida, "w", encoding="utf-8") as f:
+            json.dump(salida, f, ensure_ascii=False, indent=1, default=str)
+        print(f"Guardado en {args.salida}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

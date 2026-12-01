@@ -1,0 +1,207 @@
+{
+ "mundo": "minigrid",
+ "clases": {
+  "pared": {
+   "es": {
+    "el": "la pared",
+    "un": "una pared",
+    "g": "f"
+   },
+   "en": {
+    "el": "the wall",
+    "un": "a wall"
+   }
+  },
+  "baldosa": {
+   "es": {
+    "el": "la baldosa",
+    "un": "una baldosa",
+    "g": "f"
+   },
+   "en": {
+    "el": "the floor tile",
+    "un": "a floor tile"
+   }
+  },
+  "puerta": {
+   "es": {
+    "el": "la puerta",
+    "un": "una puerta",
+    "g": "f"
+   },
+   "en": {
+    "el": "the door",
+    "un": "a door"
+   }
+  },
+  "llave": {
+   "es": {
+    "el": "la llave",
+    "un": "una llave",
+    "g": "f"
+   },
+   "en": {
+    "el": "the key",
+    "un": "a key"
+   }
+  },
+  "bola": {
+   "es": {
+    "el": "la bola",
+    "un": "una bola",
+    "g": "f"
+   },
+   "en": {
+    "el": "the ball",
+    "un": "a ball"
+   }
+  },
+  "caja": {
+   "es": {
+    "el": "la caja",
+    "un": "una caja",
+    "g": "f"
+   },
+   "en": {
+    "el": "the box",
+    "un": "a box"
+   }
+  },
+  "meta": {
+   "es": {
+    "el": "la meta",
+    "un": "una meta",
+    "g": "f"
+   },
+   "en": {
+    "el": "the goal",
+    "un": "a goal"
+   }
+  },
+  "lava": {
+   "es": {
+    "el": "la lava",
+    "un": "una lava",
+    "g": "f"
+   },
+   "en": {
+    "el": "the lava",
+    "un": "some lava"
+   }
+  },
+  "agente": {
+   "es": {
+    "el": "el agente",
+    "un": "un agente",
+    "g": "m"
+   },
+   "en": {
+    "el": "the agent",
+    "un": "an agent"
+   }
+  },
+  "vacio": {
+   "es": {
+    "el": "la casilla vacía",
+    "un": "una casilla vacía",
+    "g": "f"
+   },
+   "en": {
+    "el": "the empty cell",
+    "un": "an empty cell"
+   }
+  },
+  "suelo": {
+   "es": {
+    "el": "el suelo",
+    "un": "un suelo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the floor",
+    "un": "a floor"
+   }
+  }
+ },
+ "acciones": {
+  "COMER:meta": {
+   "es": {
+    "inf": "llegar a {el}",
+    "pres": "llega a {el}"
+   },
+   "en": {
+    "inf": "reach {el}",
+    "pres": "reaches {el}"
+   }
+  },
+  "USAR:puerta": {
+   "es": {
+    "inf": "abrir o cerrar {el}",
+    "pres": "abre o cierra {el}"
+   },
+   "en": {
+    "inf": "open or close {el}",
+    "pres": "opens or closes {el}"
+   }
+  }
+ },
+ "logros": {},
+ "puntos": {
+  "exito": {
+   "es": "Llegó a la meta",
+   "en": "Reached the goal"
+  },
+  "recompensa": {
+   "es": "Recompensa de MiniGrid (diagnóstico)",
+   "en": "MiniGrid reward (diagnostic)"
+  },
+  "pasos": {
+   "es": "Pasos",
+   "en": "Steps"
+  },
+  "causa_fin": {
+   "es": "Causa del fin",
+   "en": "End cause"
+  }
+ },
+ "valores": {
+  "meta": {
+   "es": "Meta",
+   "en": "Goal"
+  },
+  "lava": {
+   "es": "Lava",
+   "en": "Lava"
+  },
+  "tiempo": {
+   "es": "Tiempo agotado",
+   "en": "Time out"
+  },
+  "otra": {
+   "es": "Otra",
+   "en": "Other"
+  }
+ },
+ "cuerpo": {
+  "vitalidad": {
+   "etiqueta": {
+    "es": "Vitalidad",
+    "en": "Vitality"
+   },
+   "ayuda": {
+    "es": "100 mientras vive; la lava la lleva a 0.",
+    "en": "100 while alive; lava takes it to 0."
+   }
+  },
+  "alimentacion": {
+   "etiqueta": {
+    "es": "Alimentación",
+    "en": "Food"
+   },
+   "ayuda": {
+    "es": "Baja con cada paso y llega a 0 cuando se agota el tiempo del episodio; la meta la sacia.",
+    "en": "Drops with every step and reaches 0 when the episode's time runs out; the goal fills it up."
+   }
+  }
+ }
+}
