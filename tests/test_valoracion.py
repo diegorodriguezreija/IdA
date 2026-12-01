@@ -82,7 +82,8 @@ def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int]) -> Dict[str
                 nutritivo = max(nutritivo, valor * (1.0 - _dist(c, dpos) / (4 * m.radio)))
         ultima = visitas.get(c)
         novedad = 1.0 if ultima is None else min(1.0, (m.t - ultima) / 50.0)
-        salida[f"celda_{c[0]}_{c[1]}"] = {"lugar": 1.0, "proximidad": 1.0, "nutritivo": nutritivo, "novedad": novedad}
+        f = m._marco(c)                 # G2: el id del lugar va en el marco propio del cuerpo
+        salida[f"celda_{f[0]}_{f[1]}"] = {"lugar": 1.0, "proximidad": 1.0, "nutritivo": nutritivo, "novedad": novedad}
     return salida
 
 
