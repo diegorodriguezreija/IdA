@@ -102,20 +102,23 @@ Para T6b, de T6a (27/11/2026): ~~(1) en una instalación no editable, sin `--dat
 
 T5a: análogos revisados por el arquitecto (9 corregidos: Exterocepción, Regulación, Saliencia, Objeto, Petición S1 y S2, Acción S1, Emoción y Sujeto). Objeto usa 7 (Miller) y la estimación actual es unos 4 (Cowan, 2001): si se quisiera acercar, es conducta (fase B, D17).
 
-## Orden propuesto (29/11/2026)
+## Orden propuesto (01/12/2026)
 
-Objetivo inmediato: que IdA pueda entrar en el ranking de Crafter (External Knowledge) sin objeciones, sin reglas escritas para Crafter. Hecho: P0 (presupuesto en pasos del entorno; referencia D17 = datos/evaluacion/v52_31.json y v52_32.json) y README honesto (las tres piezas de Crafter declaradas y medidas: +4,0 puntos [2,9; 5,1]).
+Objetivo inmediato: que IdA pueda entrar en el ranking de Crafter (External Knowledge) sin objeciones, sin reglas escritas para Crafter. Hecho: P0 (presupuesto en pasos del entorno; referencia D17 = datos/evaluacion/v52_31.json y v52_32.json) y README honesto (las dos piezas de Crafter declaradas y medidas).
 
 **Semillas:** 31 y 32 para desarrollar; 41 y 42 para validar (una mejora solo se acepta si también mejora con ellas); 1000–1009 reservadas para M7, no se tocan antes.
 
-1. ~~V1~~ (sin indicio de sobreajuste, 29/11/2026) y ~~C10~~ (29/11/2026).
-2. Fugas de la percepción, cada una con D17 (desarrollo 31-32, protocolo secuencial): ~~B7 (atribución del daño)~~ (30/11/2026: Δ +0,07 en desarrollo y −0,10 en validación), ~~B5 (recorte a 14 entidades)~~ (30/11/2026: Δ −0,08 frente a b7 en desarrollo), ~~B12 con B6~~ (30/11/2026: Δ +1,50 frente a b5c en desarrollo), y ~~validación de fin de la fase 1~~ (30/11/2026: fase1 − v52, mirada del 50 % con la semilla 41, 348 pareados: Δ +1,53 [−0,52; +3,58], CUMPLE; no hizo falta la 42. Informativo: fase1 − b7 en la 41, +1,56 [0,22; 2,89]).
-3. ~~O22 · **Constantes por sistema** (solo observación: indicadores del objetivo del Core, S1, S2 y S3; no se optimizan)~~ Hecho (01/12/2026, rama `medicion/o22-constantes`; pendiente de aprobación del autor): `ida/telemetria/constantes.py`, sección 17 de DISENO_OBSERVABILIDAD.md. Se calculan del organismo y de la Onda en cada latido, no del registro del latido, para que funcionen sin observador. Línea base de las constantes: `datos/evaluacion/f1c_31.json` y `f1c_32.json` (misma conducta y Score que f1). Siguiente paso de O22: llevar las constantes al registro del latido y al Laboratorio (vista Análisis), y a la web solo después.
-4. Mejoras de Score solo con mecanismos generales y bajo D18 (las tres preguntas): `eat_plant` primero, herramientas (deuda 14), supervivencia nocturna (deuda 11 y M2) y luchar (deuda 12). Criterio de mejora: Δ ≥ +0,5 puntos con el límite inferior del IC > 0 en desarrollo, confirmado en validación, sin empeorar mínimo ni archivos.
-5. Química con sentido: B11 y B10.
-6. V2: batería de perturbaciones.
-7. M7: evaluación publicable (1M de pasos del entorno, semillas 1000–1009) sobre la versión final.
-8. Recomendado: V3. Después, el resto de la fase B (B1–B4, B8, B9 y C7b) y la escalera de VISION.md.
-9. Opcional: B5b (límite de `Objeto` a partir de la amplitud de la Onda).
+**Completado antes de esta hoja de ruta (29/11–01/12/2026):**
+- ~~V1~~ (sin indicio de sobreajuste, 29/11/2026) y ~~C10~~ (29/11/2026).
+- Fugas de la percepción, cada una con D17 (desarrollo 31-32, protocolo secuencial): ~~B7 (atribución del daño)~~ (30/11/2026: Δ +0,07 en desarrollo y −0,10 en validación), ~~B5 (recorte a 14 entidades)~~ (30/11/2026: Δ −0,08 frente a b7 en desarrollo), ~~B12 con B6~~ (30/11/2026: Δ +1,50 frente a b5c en desarrollo), y ~~validación de fin de la fase 1~~ (30/11/2026: fase1 − v52, mirada del 50 % con la semilla 41, 348 pareados: Δ +1,53 [−0,52; +3,58], CUMPLE; no hizo falta la 42. Informativo: fase1 − b7 en la 41, +1,56 [0,22; 2,89]).
+- ~~O22 · **Constantes por sistema** (solo observación: indicadores del objetivo del Core, S1, S2 y S3; no se optimizan)~~ Hecho (01/12/2026, rama `medicion/o22-constantes`; aprobado por el autor, 01/12/2026): `ida/telemetria/constantes.py`, sección 17 de DISENO_OBSERVABILIDAD.md. Se calculan del organismo y de la Onda en cada latido, no del registro del latido, para que funcionen sin observador. Línea base de las constantes: `datos/evaluacion/f1c_31.json` y `f1c_32.json` (misma conducta y Score que f1). Lectura de la línea base f1c: `s2.rpe_tendencia` positiva en 31 y 32 (el error de valoración crece en la 2.ª mitad de la vida; posible relación con B11, a comprobar); `core.uso_plazo` 0,45 % frente a `core.amplitud_agotada` 40 % (el cuello de botella es la atención, no el tiempo); las constantes de S3 apenas informan en Crafter (revisarlas con un mundo que ponga a prueba S3); `s1.muerte_necesidad` es la creencia del organismo (relación con B13). Siguiente paso de O22: llevar las constantes al registro del latido y al Laboratorio (vista Análisis), y a la web solo después.
+- **Mejoras de Score en Crafter:** se aparcan (01/12/2026). Crafter queda como banco de regresión y escaparate. La Score solo se vuelve a medir si un cambio biológico la mueve. `eat_plant` queda descartado en Crafter: la planta solo crece con el jugador a menos de 18 casillas y muere con cualquier criatura al lado; la memoria de qué, dónde y cuándo se llevará a un mundo pensado para ella.
+
+**Hoja de ruta:**
+1. Publicar Crafter con rigor: protocolo de M7 y Reward → M7 (semillas 1000–1009) → R1 (revisión independiente: protocolo, fugas, reproducibilidad, hecha por un agente que no ha construido IdA) → ficha de publicación → envío al ranking (lo hace el autor).
+2. Deuda biológica del núcleo: B11 (la dopamina modula el aprendizaje) y B10 (separar activación y estrés), mirando también las constantes de O22.
+3. Un mundo nuevo, elegido por la capacidad que pone a prueba (candidatos: recompensas diferidas y memoria de qué, dónde y cuándo; otros agentes; reglas que cambian). V3 (segundo mundo de cuadrícula) y V2 (perturbaciones) se valoran aquí.
+4. Formas de pensar: conjuntos de componentes que se activan según las constantes de cada sistema (necesita O22 y el punto 2).
+5. Deuda técnica (B1–B4, B8, B9, C7b, C12, B13): se intercala cuando bloquee algo.
 
 Observación (B7): 4 atribuciones de daño a "agua" en 100 000 pasos (semilla 31), por un mecanismo anterior a B7 (COMER con pérdida de vitalidad confirma PELIGROSO, proposiciones.py:278-281). Sin efecto medible en la sed ni en collect_drink.
