@@ -1,6 +1,6 @@
 # Protocolo de evaluación M7 (Crafter)
 
-> **Estado:** *Pendiente de aprobación del autor.*
+> **Estado:** Aprobado por el autor (1/12/2026).
 
 ## 1. Objeto
 
@@ -16,12 +16,14 @@ Evaluación publicable de IdA sobre Crafter (**1 000 000 de pasos del entorno**)
 
 - **Entrenamiento:** sin entrenamiento (pesos ni parámetros ajustados por aprendizaje previo fuera de cada vida).
 - **Herencia:** desactivada (`--sin-herencia`); cada episodio comienza con un individuo recién nacido sin legado.
+- **Parámetros y aprendizaje:** Los parámetros de IdA se fijaron durante el desarrollo con las semillas 31 y 32 y se validaron con las 41 y 42. IdA aprende dentro de cada vida (memoria, valoración, atribución), pero nada pasa de una vida a otra: no hay entrenamiento ni herencia.
 - **Manual:** estricto (`--manual estricto`), con citas verificadas.
 - **Perfil:** Equilibrado (`--perfil Equilibrado`).
 - **Plazo lógico:** 40 operaciones/ms (`--plazo-logico 40`).
 - **Resto de opciones:** valores por defecto de `herramientas/evaluar_crafter.py`.
 - **Entrada declarada (External Knowledge):**
   - Escena simbólica (no píxeles).
+  - El organismo no recibe la posición absoluta del jugador: el cuerpo integra su trayectoria (G2) a partir de la orientación y de si cada movimiento tuvo éxito.
   - Manual declarativo estricto con citas verificadas.
   - 2 piezas propias de Crafter (`Recinto` y `SalirDelRecinto`).
 
@@ -54,7 +56,7 @@ Calculadas por `herramientas/resumen_m7.py` sobre los 10 ficheros JSON de cada m
 
 ## 8. Reproducción
 
-### Imagen Docker del repositorio
+### Imagen Docker del repositorio (proporcionada; no probada en esta evaluación; la ejecución oficial es la local)
 
 Construcción desde la raíz del repositorio (`Dockerfile`):
 
@@ -109,8 +111,8 @@ docker run --rm --entrypoint python -v "${PWD}/herramientas:/app/herramientas:ro
 **Resumen agregado de cada medición:**
 
 ```bash
-.venv\Scripts\python.exe herramientas/resumen_m7.py datos/evaluacion/m7_100*.json
-.venv\Scripts\python.exe herramientas/resumen_m7.py datos/evaluacion/m7_100*_sin_mundo.json
+.venv\Scripts\python.exe herramientas/resumen_m7.py datos/evaluacion/m7_100?.json
+.venv\Scripts\python.exe herramientas/resumen_m7.py datos/evaluacion/m7_100?_sin_mundo.json
 ```
 
 ## 9. Tiempo estimado
@@ -123,3 +125,12 @@ A partir de los tiempos reales de la línea base `f1c` en esta misma máquina (1
 - **Medición principal (10 semillas):** ~4,4 horas.
 - **Medición secundaria (`--sin-piezas-de-mundo`, 10 semillas):** ~4,4 horas (o algo menos al no ejecutar las 2 piezas de mundo).
 - **Total estimado (ambas mediciones secuenciales):** ~8,5–9 horas.
+
+## 10. Registro de ejecución
+
+Se rellena en `docs/M7_RESULTADOS.md` tras la ejecución:
+
+- **Commit y etiqueta:** commit de `main` y etiqueta `crafter-m7`.
+- **Sistema operativo:** sistema operativo de la máquina de ejecución.
+- **CPU:** modelo de procesador.
+- **Versiones:** versiones exactas de Python, `numpy` y `crafter`.
