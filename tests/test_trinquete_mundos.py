@@ -11,7 +11,7 @@ from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.memoria import Memoria
 from ida.sistemas import crear_sistemas
 
-LIMITE_PIEZAS_CRAFTER = 3
+LIMITE_PIEZAS_CRAFTER = 2
 
 
 def _es_de_paquete(objeto: Any, paquete: str) -> bool:

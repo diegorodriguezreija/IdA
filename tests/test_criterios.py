@@ -103,11 +103,8 @@ def test_criterio_d5_componentes_preatentivos() -> None:
     """D5: los Componentes preatentivos tienen preatentivo = True y viven en sentir/."""
     from ida.s1.sentir.saliencia import Saliencia
     from ida.s1.sentir.amenaza import Amenaza
-    clases: List[type] = [Saliencia, Amenaza]
-
-    pytest.importorskip("crafter")
-    from ida.mundos.crafter.s1.sentir.valoracion import ValoracionCrafter
-    clases.append(ValoracionCrafter)
+    from ida.s1.sentir.valoracion import Valoracion
+    clases: List[type] = [Saliencia, Amenaza, Valoracion]
 
     for cls in clases:
         assert getattr(cls, "preatentivo", False) is True, f"{cls.__name__} debe tener preatentivo = True"

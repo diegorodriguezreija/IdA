@@ -27,6 +27,7 @@ from ida.s1.reaccionar.reflejo import Reflejo
 from ida.s1.sentir.amenaza import Amenaza
 from ida.s1.sentir.imagen import Imagen
 from ida.s1.sentir.saliencia import Saliencia
+from ida.s1.sentir.valoracion import Valoracion
 
 
 def estrategias_s1() -> List[Definicion]:
@@ -42,7 +43,7 @@ def crear_s1() -> Sistema:
         Modulo("Interpretar", [Objeto(), Supervivencia(), Apetencia()]),   # Recinto: lo añade el mundo que lo usa (D16)
         Modulo("Reaccionar", [Reflejo(), Impulso(), Feedback(), Estrategia(catalogo, impulso_critico=SEGURIDAD), Peticion(catalogo)]),
         Modulo("Actuar", [Accion(catalogo), Anticipacion()]),
-    ], preatencion=[Amenaza(), Saliencia()])
+    ], preatencion=[Amenaza(), Valoracion(), Saliencia()])
 
 
 __all__ = ["crear_s1", "estrategias_s1"]

@@ -144,18 +144,16 @@ analogo = { es = "Vía rápida de la amígdala (tálamo → amígdala lateral) y
 descripcion = { es = "Aprende de la experiencia qué cosas hacen daño, cuánto y desde qué distancia, y estima el peligro de cada cosa percibida, también dormido.", en = "Learns from experience which things cause harm, how much and from what distance, and estimates the danger of each perceived thing, also while asleep." }
 
 [[componente]]
-nombre = "ValoracionCrafter"
+nombre = "Valoracion"
 tipo = "componente"
-clase = "mundo"
-dueno = "crafter"
+clase = "general"
 destino = "S1.Sentir"
 hoy = "S1.Sentir"
-hoy_en = ["crafter"]
-decision = "D4"
+decision = "D5"
 preatentivo = true
-nota = "ida/mundos/crafter/s1/sentir/valoracion.py: nutritivo y recurso (cosas), nutritivo y novedad (lugares), con las fórmulas que tenía el adaptador; lleva su memoria de visitas con la cuenta de primitivas del Motor. Recibe del registro de Crafter las clases NUTRITIVO y UTIL del manual"
+nota = "ida/s1/sentir/valoracion.py (B12, antes ValoracionCrafter de Crafter): nutritivo y recurso de las cosas con lo que cree la memoria (proposiciones NUTRITIVO y UTIL, del manual y de la experiencia); con espacio del cuerpo, nutritivo (gradiente) y novedad de los lugares, con su memoria de visitas y la cuenta de primitivas del Motor. No toca los rasgos que el mundo declara hechos. Parámetros: VALOR_NUTRITIVO y VALOR_RECURSO (0,6), OLVIDO_NOVEDAD (50) y Escala.alcance_gradiente"
 analogo = { es = "Valoración rápida del estímulo: lo comestible (hipotálamo lateral) y lo nuevo (hipocampo y área tegmental ventral), antes de la atención", en = "Fast stimulus appraisal: the edible (lateral hypothalamus) and the novel (hippocampus and ventral tegmental area), before attention" }
-descripcion = { es = "Propio de Crafter: anota en cada cosa vista si es comestible (las plantas, solo maduras) o útil según el manual, y en cada lugar lo nuevo que es según las visitas que recuerda.", en = "Crafter only: marks each thing seen as edible (plants only when ripe) or useful according to the manual, and each place as new according to the visits it remembers." }
+descripcion = { es = "Anota en cada cosa vista si es comestible o útil según lo que sabe su memoria (el manual y lo vivido) y, si el cuerpo tiene espacio, en cada lugar cuánto acerca a la comida a la vista y lo nuevo que es según las visitas que recuerda.", en = "Marks each thing seen as edible or useful according to what its memory knows (the manual and experience) and, if the body has space, each place by how much it brings closer to the food in sight and how new it is according to the visits it remembers." }
 
 [[componente]]
 nombre = "Imagen"
@@ -225,7 +223,7 @@ hoy_en = ["crafter"]
 registran = ["crafter"]
 decision = "D10"
 aprende = true
-nota = "ida/cuerpos/cuadricula/s1/interpretar/mapa_local.py: mapa métrico, transformaciones y cierres (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b): las transformaciones son geometría del cuerpo. Las visitas (novedad) no son suyas: las lleva ValoracionCrafter. Aprende en la fase «cuerpo» (D6, C4)"
+nota = "ida/cuerpos/cuadricula/s1/interpretar/mapa_local.py: mapa métrico, transformaciones y cierres (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b): las transformaciones son geometría del cuerpo. Las visitas (novedad) no son suyas: las lleva Valoracion (S1, general, B12). Aprende en la fase «cuerpo» (D6, C4)"
 analogo = { es = "Mapa métrico del entorno cercano: células de lugar del hipocampo y de rejilla de la corteza entorrinal", en = "Metric map of the nearby surroundings: hippocampal place cells and entorhinal grid cells" }
 descripcion = { es = "Del cuerpo cuadrícula: lleva el mapa de las casillas vistas (libres, ocupadas, peligrosas) y aprende qué hace cada acción con una casilla (talar un árbol la deja en hierba).", en = "From the grid body: keeps the map of the cells seen (free, occupied, dangerous) and learns what each action does to a cell (felling a tree leaves grass)." }
 

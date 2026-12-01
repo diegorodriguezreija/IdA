@@ -240,6 +240,7 @@ class Escala:
     coste_recordado: float = 15.0            # S3: coste estimado de ir a una casilla recordada (en pasos)
     coste_por_proximidad: float = 10.0       # S3: escala del coste por proximidad (en pasos)
     coste_sin_productor: float = 30.0        # S3: coste de reponer algo sin acción conocida (2 * coste_recordado)
+    alcance_gradiente: float = 16.0          # Valoracion (B12): distancia del cuerpo a la que se apaga el gradiente hacia lo nutritivo a la vista
 
 
 @dataclass

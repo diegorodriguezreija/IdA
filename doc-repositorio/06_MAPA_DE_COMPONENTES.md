@@ -24,7 +24,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 |---|---|---|---|---|---|---|
 | `Saliencia` | componente | general | ✓ |  | D5 | ida/s1/sentir/saliencia.py; antes dentro de Exterocepcion, que ahora emite con arousal 0 |
 | `Amenaza` ✱ | componente | opcional (crafter) | ✓ |  | D5 | ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b); atribuye la causa de cada daño cuando el mundo no la da, repartiendo el crédito entre lo percibido junto a uno según el daño que espera de cada clase (B7, D4) |
-| `ValoracionCrafter` | componente | mundo: crafter | ✓ |  | D4 | ida/mundos/crafter/s1/sentir/valoracion.py: nutritivo y recurso (cosas), nutritivo y novedad (lugares), con las fórmulas que tenía el adaptador; lleva su memoria de visitas con la cuenta de primitivas del Motor. Recibe del registro de Crafter las clases NUTRITIVO y UTIL del manual |
+| `Valoracion` | componente | general | ✓ |  | D5 | ida/s1/sentir/valoracion.py (B12, antes ValoracionCrafter de Crafter): nutritivo y recurso de las cosas con lo que cree la memoria (proposiciones NUTRITIVO y UTIL, del manual y de la experiencia); con espacio del cuerpo, nutritivo (gradiente) y novedad de los lugares, con su memoria de visitas y la cuenta de primitivas del Motor. No toca los rasgos que el mundo declara hechos. Parámetros: VALOR_NUTRITIVO y VALOR_RECURSO (0,6), OLVIDO_NOVEDAD (50) y Escala.alcance_gradiente |
 
 ## 5 · Regulación de la Onda (Core)
 
@@ -46,7 +46,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Supervivencia` | componente | general | ✓ |  | previo |  |
 | `Apetencia` ✱ | componente | opcional (crafter) | ✓ |  | D15 | Aliestesia; sustituye a Perfil.aliestesia, que desapareció en A6a. Dueño de la sección «satisface» de la Memoria (satisface, linea_base, n_base) y de su tipo Satisface (C4); aprende en la fase «efecto» (D6, D7, A7b) |
 | `Recinto` | componente | mundo: crafter | ✓ |  | D16 | ida/mundos/crafter/s1/interpretar/recinto.py: emite la afordancia de protección. Lo registra Crafter (A6a, A6b) |
-| `MapaLocal` ✱ | componente | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/s1/interpretar/mapa_local.py: mapa métrico, transformaciones y cierres (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b): las transformaciones son geometría del cuerpo. Las visitas (novedad) no son suyas: las lleva ValoracionCrafter. Aprende en la fase «cuerpo» (D6, C4) |
+| `MapaLocal` ✱ | componente | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/s1/interpretar/mapa_local.py: mapa métrico, transformaciones y cierres (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b): las transformaciones son geometría del cuerpo. Las visitas (novedad) no son suyas: las lleva Valoracion (S1, general, B12). Aprende en la fase «cuerpo» (D6, C4) |
 
 ## S1 · Reaccionar
 

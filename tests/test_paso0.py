@@ -40,7 +40,8 @@ class MundoDosNecesidades(Mundo):
     """Una baya y una charca siempre al alcance. Comer la baya sube la comida; beber de la charca, el agua."""
 
     nombre = "dos_necesidades"
-    perfil = Perfil(vitales_propios=True, duerme=False, necesidades=NECESIDADES_JUGUETE)
+    perfil = Perfil(vitales_propios=True, duerme=False, necesidades=NECESIDADES_JUGUETE,
+                    rasgos_declarados=("nutritivo",))   # D4: entrega «nutritivo» hecho (sin manual)
 
     def __init__(self, gasto_comida: float = 2.0, gasto_agua: float = 3.0, manual: bool = False):
         self.gasto = {"comida": gasto_comida, "agua": gasto_agua}
@@ -321,21 +322,24 @@ def test_en_una_vida_aprende_que_satisface_cada_clase_y_bebe_con_sed():
 
 
 def test_crafter_el_nutritivo_es_perceptivo_y_constante():
-    """Nadie en Crafter decide qué apetece en la percepción (``_deseo`` ya no existe): ``ValoracionCrafter`` (A4) pone
-    ``nutritivo`` 0,6 en lo que el manual declara NUTRITIVO (la planta, solo madura) y 0 en lo demás, sea cual sea la
-    sed o el hambre."""
+    """Nadie en Crafter decide qué apetece en la percepción (``_deseo`` ya no existe): ``Valoracion`` (general, B12) pone
+    ``nutritivo`` 0,6 en lo que la memoria cree NUTRITIVO (del manual: agua, vaca y la planta madura, que se ve como
+    otra clase) y 0 en lo demás, sea cual sea la sed o el hambre."""
     pytest.importorskip("crafter")
-    from ida.mundos.crafter import NUTRITIVO_MANUAL, MundoCrafter
-    from ida.mundos.crafter.s1.sentir.valoracion import ValoracionCrafter
+    from ida.mundos.crafter import MundoCrafter
+    from ida.s1.sentir.valoracion import Valoracion
+    NUTRITIVO_MANUAL = Valoracion.VALOR_NUTRITIVO
 
     assert not hasattr(MundoCrafter, "_deseo")
     m = MundoCrafter(vista="oficial")
     m.reiniciar(1)
     assert "Apetencia" in m.registro().opcionales           # hambre y sed comparten «nutritivo»: aliestesia (D15)
-    assert m.nutritivos == {"agua", "vaca", "planta"}
+    nutritivos = {h["sujeto"] for h in m.manual()["hechos"] if h.get("relacion") == "NUTRITIVO"}
+    assert nutritivos == {"agua", "vaca", "planta_madura"}
     azar = Azar(1)
     org = Organismo(m, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(m.perfil.memoria), azar)
-    assert any(isinstance(c, ValoracionCrafter) for c in org.preatencion.componentes)
+    org.memoria.aplicar_manual(m.manual())
+    assert any(isinstance(c, Valoracion) for c in org.preatencion.componentes)
     valores = set()
     vistas = 0
     for _ in range(60):

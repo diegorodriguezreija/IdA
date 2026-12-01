@@ -32,7 +32,7 @@
     {
       "id": "P03",
       "tipo": "proposicion",
-      "sujeto": "planta",
+      "sujeto": "planta_madura",
       "relacion": "NUTRITIVO",
       "veredicto": "afirma",
       "cita": "chasing cows or growing fruits to eat",
@@ -446,7 +446,7 @@
       "id": "M11",
       "tipo": "meta",
       "verbo": "COMER",
-      "objetivo": "planta",
+      "objetivo": "planta_madura",
       "logro": "eat_plant",
       "cita": "Eat Plant",
       "lugar": "artículo, figura 4"

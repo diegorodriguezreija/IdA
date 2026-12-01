@@ -14,7 +14,8 @@ def test_crafter_lee_el_manual():
 
     estricto = MundoCrafter(vista="oficial")
     assert estricto.peligrosos == {"zombi", "esqueleto", "flecha", "lava"}
-    assert estricto.utiles == {"arbol", "piedra", "carbon", "hierro", "diamante", "mesa", "horno"}
+    utiles = {h["sujeto"] for h in estricto.manual()["hechos"] if h.get("relacion") == "UTIL"}
+    assert utiles == {"arbol", "piedra", "carbon", "hierro", "diamante", "mesa", "horno"}
     req = {(h["verbo"], h["objetivo"]): h for h in estricto.manual()["hechos"] if h["tipo"] == "requisito"}
     assert req[("USAR", "place_table")]["requiere_inventario"] == {"wood": None}   # claves del inventario percibido
 
