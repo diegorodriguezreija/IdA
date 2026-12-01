@@ -31,10 +31,12 @@ Traducción al vocabulario común:
   paquete de ``ida`` lo lee (``tests/test_minigrid.py``), como el canal de diagnóstico de Crafter (B7).
 - **Sin piezas propias** (trinquete en 0, ``tests/test_trinquete_mundos.py``) y sin generales opcionales en G1.
 
-**Andamio G1, se quita en G2.** MiniGrid no da la posición absoluta. En G1, para separar problemas, la ubicación propia y
-la posición de cada pieza se calculan con la posición real del agente (``env.agent_pos``): ``_posicion_real`` y
-``ANDAMIO_G1``. En G2 el cuerpo integrará su trayectoria con ``datos["rel"]`` y ``cuerpo["avance"]``.
-``tests/test_minigrid.py::test_andamio_g1_presente`` falla cuando G2 lo quite.
+**Integración de trayectoria (G2).** MiniGrid no da la posición absoluta y el organismo no la recibe. La ubicación propia
+y la posición de cada pieza están en el marco propio del cuerpo (origen donde nació, ejes de la brújula de
+``obs["direction"]``): las calcula la odometría del cuerpo cuadrícula (``ida/cuerpos/cuadricula/odometria.py``) con cada
+avance que tuvo éxito (rumbo y ``cuerpo["avance"]``) y lo visto en coordenadas relativas. La posición real
+(``env.agent_pos``) solo se usa para medir (``diagnostico()``, con el error de posición) y para saber si el avance
+movió el cuerpo (propiocepción). El andamio de G1 ya no está (``tests/test_minigrid.py::test_sin_andamio_g1``).
 """
 
 import copy
@@ -43,6 +45,7 @@ import os
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.cuerpos.cuadricula import Cuadricula
+from ida.cuerpos.cuadricula.odometria import Odometria
 from ida.nucleo.mundo import Efecto, Entidad, Mundo, Necesidad, Observacion, Perfil, Registro
 from ida.nucleo.vocabulario import Verbo
 from ida.mundos.opciones import opcion
@@ -71,8 +74,6 @@ ENTORNOS = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16
 LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
          "agente": "A", VACIO: "."}
 
-# Andamio G1, se quita en G2: la posición propia y la de las piezas salen de la posición real del agente.
-ANDAMIO_G1 = True
 
 
 def _t(es: str, en: str) -> Dict[str, str]:
@@ -129,6 +130,8 @@ class MundoMiniGrid(Mundo):
         self.recompensa = 0.0
         self.causa_fin: Optional[str] = None
         self._avance: Optional[bool] = None
+        self.odometria = Odometria()      # integración de trayectoria del cuerpo (G2)
+        self.correcciones: List[Pos] = []
 
     @classmethod
     def opciones(cls) -> List[Dict[str, Any]]:
@@ -141,6 +144,9 @@ class MundoMiniGrid(Mundo):
         self._obs, _ = self.env.reset(seed=semilla)
         self.t, self.fin, self.saciado, self.muerto = 0, False, False, False
         self.recompensa, self.causa_fin, self._avance = 0.0, None, None
+        self.odometria.nacer()
+        self._nacimiento = self._posicion_real()   # solo para medir el error de posición
+        self.correcciones = []
 
     def cerrar(self) -> None:
         if self.env is not None:
@@ -150,19 +156,20 @@ class MundoMiniGrid(Mundo):
     def _base(self) -> Any:
         return self.env.unwrapped
 
-    # --- andamio G1 (se quita en G2) -----------------------------------------
+    # --- posición real: solo para medir y para la propiocepción del avance ----
     def _posicion_real(self) -> Pos:
-        """Andamio G1, se quita en G2: la posición real del agente (``env.agent_pos``). El organismo no la lee como
-        tal; da la ubicación propia y el marco de las posiciones de lo visto."""
+        """La posición real del agente (``env.agent_pos``). No llega al organismo: solo para el diagnóstico y para saber si
+        un avance movió el cuerpo."""
         p = self._base.agent_pos
         return int(p[0]), int(p[1])
 
-    def _absoluta(self, rel: Pos) -> Pos:
-        """Andamio G1, se quita en G2: de (delante, derecha) relativa al cuerpo a la posición en el marco real."""
-        (ax, ay), (dx, dy) = self._posicion_real(), DIRECCIONES[int(self._obs["direction"])]
-        adelante, derecha = rel
-        rx, ry = -dy, dx
-        return ax + adelante * dx + derecha * rx, ay + adelante * dy + derecha * ry
+    def _rumbo(self) -> Pos:
+        return DIRECCIONES[int(self._obs["direction"])]
+
+    def _en_brujula(self, rel: Pos) -> Pos:
+        """De (delante, derecha) a la posición relativa en los ejes de la brújula (este = +x, sur = +y)."""
+        (dx, dy), (adelante, derecha) = self._rumbo(), rel
+        return adelante * dx - derecha * dy, adelante * dy + derecha * dx
 
     # --- percepción ----------------------------------------------------------
     def _vistas(self) -> List[Tuple[Pos, str, Optional[str], Optional[str]]]:
@@ -201,15 +208,18 @@ class MundoMiniGrid(Mundo):
                 "descanso": 100.0}
 
     def observar(self) -> Observacion:
-        aqui = self._posicion_real()
+        vistas = sorted(self._vistas(), key=lambda v: (abs(v[0][0]) + abs(v[0][1]), v[0]))
+        correccion = self.odometria.percibir({self._en_brujula(rel): CLASES.get(tipo, VACIO) for rel, tipo, _, _ in vistas})
+        if correccion is not None:
+            self.correcciones.append(correccion)
+        aqui = self.odometria.posicion
         alcance = float(self._obs["image"].shape[0] + 3)       # la casilla visible más lejana está a 9 (6 + 3)
         entidades: List[Entidad] = []
         lugares: List[Entidad] = []
         casillas: Dict[Pos, str] = {}
         delante: Optional[Dict[str, str]] = None
-        vistas = sorted(self._vistas(), key=lambda v: (abs(v[0][0]) + abs(v[0][1]), v[0]))
         for rel, tipo, color, estado in vistas:
-            pos = self._absoluta(rel)
+            pos = self.odometria.en_marco(self._en_brujula(rel))
             clase = CLASES.get(tipo, VACIO)
             casillas[pos] = clase
             d = abs(rel[0]) + abs(rel[1])
@@ -265,6 +275,8 @@ class MundoMiniGrid(Mundo):
             self.recompensa += float(recompensa)
             if primitiva == "forward":
                 self._avance = self._posicion_real() != antes
+                if self._avance:
+                    self.odometria.avanzar(DIRECCIONES[int(self._obs["direction"])])
             if terminado:
                 tipo = delante.type if delante is not None else None
                 self.causa_fin = {"goal": "meta", "lava": "lava"}.get(str(tipo), "otra")
@@ -287,9 +299,17 @@ class MundoMiniGrid(Mundo):
     # --- diagnóstico, solo para medir ----------------------------------------
     def diagnostico(self) -> Dict[str, Any]:
         """Solo para medir (como el canal de diagnóstico de Crafter (B7)): la posición real, la recompensa de MiniGrid, la causa
-        del fin («meta», «lava», «tiempo», «otra» o None si no ha terminado) y los pasos. El organismo no lo lee."""
+        del fin («meta», «lava», «tiempo», «otra» o None si no ha terminado), los pasos y el error de posición de la
+        integración de trayectoria (G2): la distancia entre la posición integrada y la real contada desde el nacimiento,
+        y las correcciones de deriva. El organismo no lo lee."""
         return {"pos": list(self._posicion_real()), "recompensa": round(self.recompensa, 4), "causa_fin": self.causa_fin,
-                "pasos": self.t, "max_pasos": int(self._base.max_steps)}
+                "pasos": self.t, "max_pasos": int(self._base.max_steps), "error_posicion": self.error_posicion(),
+                "correcciones": len(self.correcciones)}
+
+    def error_posicion(self) -> int:
+        """Solo para medir: |posición integrada − (posición real − nacimiento)|, en casillas (Manhattan)."""
+        (x, y), (rx, ry), (nx, ny) = self.odometria.posicion, self._posicion_real(), self._nacimiento
+        return abs(x - (rx - nx)) + abs(y - (ry - ny))
 
     # --- resultados y vista --------------------------------------------------
     def puntuacion(self) -> Dict[str, Any]:

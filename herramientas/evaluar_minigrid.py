@@ -7,7 +7,8 @@ herencia (un individuo recién nacido, con el arquetipo Equilibrado), con el man
 Mide por entorno: tasa de éxito (llegar a la meta) con su IC 95 % de Wilson, recompensa media de MiniGrid (diagnóstico:
 el organismo no la ve), pasos del entorno medios (todos y en los éxitos), latidos, causas de fin (meta, lava, tiempo,
 latidos agotados, otra), latidos cortados por la guillotina, ms por latido y las constantes por sistema de O22 (media por
-episodio con IC 95 %). De cada fallo guarda el diagnóstico (posición real final, pasos, causa).
+episodio con IC 95 %). De cada fallo guarda el diagnóstico (posición real final, pasos, causa). G2: el error de posición
+de la integración de trayectoria (máximo por episodio, medido en cada latido) y las correcciones de deriva.
 
 ``--azar``: referencia sin organismo, una política aleatoria uniforme sobre las 7 acciones de MiniGrid (con su propia
 semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida aunque la máquina esté cargada), como en
@@ -68,7 +69,7 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
     acciones = m.primitivas()
     while not m.terminado():
         m.ejecutar_primitivas([rng.choice(acciones)])
-    return {"latidos": m.t, "latidos_cortados": 0}
+    return {"latidos": m.t, "latidos_cortados": 0, "error_posicion_max": m.error_posicion()}
 
 
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
@@ -96,17 +97,20 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 org.ops_por_ms = plazo_logico
                 acumulador = Constantes(org) if constantes else None
 
-                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador) -> None:
+                errores = [0]
+
+                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador, errores: List[int] = errores) -> None:
                     if c is not None:
                         c.latir(o, onda)
+                    errores[0] = max(errores[0], m.error_posicion())
                 vividos = org.vivir(LATIDOS_POR_PASO * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
-                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"])}
+                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0]}
                 const_ep = acumulador.cerrar(org) if acumulador is not None else None
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
             fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": causa == "meta", "causa_fin": causa,
                     "recompensa": diag["recompensa"], "pasos": diag["pasos"], "max_pasos": diag["max_pasos"],
-                    "pos_final": diag["pos"], "t_segundos": round(time.perf_counter() - t_ep, 3), **vida}
+                    "pos_final": diag["pos"], "correcciones": diag["correcciones"], "t_segundos": round(time.perf_counter() - t_ep, 3), **vida}
             if const_ep is not None:
                 fila["constantes"] = const_ep
             latidos_total += int(vida["latidos"])
@@ -133,6 +137,8 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
         "latidos_medios": _media([f["latidos"] for f in filas]),
         "causas_fin": dict(sorted(causas.items())),
         "latidos_cortados": sum(int(f["latidos_cortados"]) for f in filas),
+        "error_posicion_max": max((int(f["error_posicion_max"]) for f in filas), default=0),
+        "correcciones": sum(int(f["correcciones"]) for f in filas),
         "ms_por_latido": round(1000.0 * t_total / max(1, latidos_total), 3),
         "t_segundos": round(t_total, 1),
         "fallos": [{k: f[k] for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final")}
@@ -148,7 +154,8 @@ def imprimir(res: Dict[str, Any]) -> None:
     print(f"{res['entorno']}: éxito {res['tasa_exito']} % ({res['exitos']}/{res['episodios']}, IC 95 % {res['ic95_exito']}),"
           f" recompensa media {res['recompensa_media']}, pasos medios {res['pasos_medios']}"
           f" (en éxitos {res['pasos_medios_exito']}), latidos medios {res['latidos_medios']},"
-          f" causas {res['causas_fin']}, latidos cortados {res['latidos_cortados']}, {res['ms_por_latido']} ms/latido")
+          f" causas {res['causas_fin']}, latidos cortados {res['latidos_cortados']}, {res['ms_por_latido']} ms/latido,"
+          f" error de posición máximo {res['error_posicion_max']}, correcciones {res['correcciones']}")
 
 
 def main() -> int:
