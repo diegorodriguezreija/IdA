@@ -829,3 +829,17 @@ decision = "D9"
 nota = "ida/cuerpos/cuadricula/motor.py: intención → primitivas, con sinergias (máx. 2 en la fase A; 3 en MiniGrid); juzga el éxito; cuenta las primitivas ejecutadas (copia eferente). Locomoción, parámetro del cuerpo (G1): directa (Crafter) o por giro (MiniGrid: girar y avanzar, con los nombres de primitivas que declara el mundo)"
 analogo = { es = "Capa motora: sinergias de la médula espinal y el tronco encefálico, con la copia eferente de cada orden", en = "Motor layer: spinal and brainstem synergies, with the efference copy of each command" }
 descripcion = { es = "Traduce la intención decidida (comer esa vaca) en las primitivas del mundo (girar y golpear), juzga si salió bien comparando lo pretendido con lo medido y cuenta las primitivas que ejecuta.", en = "Translates the chosen intention (eat that cow) into the world's primitives (turn and hit), judges success by comparing the intended with the measured, and counts the primitives it executes." }
+
+[[componente]]
+nombre = "Odometria"
+tipo = "biblioteca"
+clase = "cuerpo"
+dueno = "cuadricula"
+destino = "cuerpo"
+hoy = "cuerpo"
+hoy_en = ["crafter", "minigrid"]
+registran = ["crafter", "minigrid"]
+decision = "D10"
+nota = "ida/cuerpos/cuadricula/odometria.py (G2): integración de trayectoria en un marco propio (origen donde nació, ejes de la brújula) con cada avance que tuvo éxito; pasa lo visto en relativo a ese marco y corrige la deriva con lo visto (RADIO_CORRECCION 1, UMBRAL_DERIVA 0,5, MIN_REFERENCIAS 8). La usa el adaptador de cada mundo al construir la observación"
+analogo = { es = "Integración de trayectoria: células de rejilla de la corteza entorrinal medial y células de lugar del hipocampo (O'Keefe, 1971; Hafting y colaboradores, 2005)", en = "Path integration: grid cells of the medial entorhinal cortex and hippocampal place cells (O'Keefe, 1971; Hafting et al., 2005)" }
+descripcion = { es = "Del cuerpo cuadrícula: sabe dónde está sumando sus propios pasos desde donde nació, sin que el mundo le diga su posición, y corrige el error si lo que ve no encaja con lo que recuerda.", en = "From the grid body: knows where it is by adding up its own steps since birth, without the world telling it its position, and corrects the error if what it sees does not match what it remembers." }
