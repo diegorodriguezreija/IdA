@@ -28,6 +28,16 @@ Traducción al vocabulario común:
 
 Diferencias con el benchmark oficial: IdA lee el estado simbólico del juego, no los píxeles.
 
+Integración de trayectoria (G2). La posición del jugador en el mapa (``jugador.pos``) no está en la observación oficial
+de Crafter y no llega al organismo. El mundo entrega lo que se ve en coordenadas relativas al cuerpo (la vista local) y la
+propiocepción del movimiento (la orientación y si el último paso movió el cuerpo, ``cuerpo["avance"]``); la odometría
+del cuerpo cuadrícula (``ida/cuerpos/cuadricula/odometria.py``) lo integra en un marco propio con el origen donde nació,
+y de ese marco salen la ubicación (``celda_x_y``), las posiciones (``datos["pos"]``), las casillas y los ids con
+posición. ``jugador.pos`` solo se lee en ``_real`` y desde ahí para: leer el mundo alrededor del cuerpo (el sensor, como
+la cámara de Crafter), saber si un paso movió el cuerpo (propiocepción), el canal de diagnóstico (``_contacto``,
+``causa_diagnostico``), el error de posición (``error_posicion``) y la escena y la vista de la interfaz, que el organismo
+no lee (``tests/test_trayectoria_crafter.py``).
+
 Escena (O6) y opciones (O8): ``escena()`` describe en rejilla lo que se ve (la misma ventana que ``vista()``) y
 ``opciones()`` declara las opciones con los valores por defecto de la medición oficial de D17 (``evaluar_crafter.py``).
 Los valores por defecto del constructor no cambian: son los de la invariancia.
@@ -48,6 +58,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from ida.nucleo.mundo import Alta, Efecto, Entidad, Escala, Mundo, Necesidad, Observacion, Perfil, Registro
 from ida.mundos.opciones import opcion
 from ida.cuerpos.cuadricula import Cuadricula
+from ida.cuerpos.cuadricula.odometria import Odometria
 from ida.mundos.crafter.s1.interpretar.recinto import ALCANCE_SITIO, Recinto
 from ida.mundos.crafter.s1.reaccionar.estrategias.salir_del_recinto import SalirDelRecinto
 from ida.nucleo.vocabulario import Verbo
@@ -248,6 +259,10 @@ class MundoCrafter(Mundo):
         self._tk: Any = None
         self._label: Any = None
         self._photo: Any = None
+        self.odometria = Odometria()      # integración de trayectoria del cuerpo (G2)
+        self.correcciones: List[Pos] = []
+        self._avance: Optional[bool] = None
+        self._nacimiento: Pos = (0, 0)
 
     @classmethod
     def opciones(cls) -> List[Dict[str, Any]]:
@@ -274,6 +289,10 @@ class MundoCrafter(Mundo):
         # Identificador estable y repetible para cada criatura. La clave es el propio objeto (no id(obj)):
         # así sigue vivo y su dirección no se reutiliza para otra criatura, lo que hacía la vida no repetible.
         self._ids: Dict[object, str] = {}
+        self.odometria.nacer()
+        self.correcciones = []
+        self._avance = None
+        self._nacimiento = self._real()   # solo para medir el error de posición
         self._actualizar_ventana()
 
     def _actualizar_ventana(self) -> None:
@@ -316,6 +335,22 @@ class MundoCrafter(Mundo):
     def jugador(self):
         return self.env._player
 
+    def _real(self) -> Pos:
+        """La posición del jugador en el mapa. No llega al organismo (ver el docstring del módulo)."""
+        p = self.jugador.pos
+        return int(p[0]), int(p[1])
+
+    def _marco(self, pos: Pos) -> Pos:
+        """De una casilla del mapa leída por el sensor a la posición en el marco propio: lo relativo al cuerpo, integrado
+        por la odometría."""
+        px, py = self._real()
+        return self.odometria.en_marco((pos[0] - px, pos[1] - py))
+
+    def error_posicion(self) -> int:
+        """Solo para medir: |posición integrada − (posición real − nacimiento)|, en casillas (Manhattan)."""
+        (x, y), (rx, ry), (nx, ny) = self.odometria.posicion, self._real(), self._nacimiento
+        return abs(x - (rx - nx)) + abs(y - (ry - ny))
+
     def inventario(self) -> Dict[str, int]:
         return dict(self.jugador.inventory)
 
@@ -341,7 +376,7 @@ class MundoCrafter(Mundo):
 
     def _vista_local(self) -> Dict[Pos, str]:
         """Rejilla cruda (coordenada -> material) de todas las casillas dentro del radio de visión actual."""
-        w, (px, py) = self.env._world, self.jugador.pos
+        w, (px, py) = self.env._world, self._real()
         rx, ry = self._limites_vista()
         vista: Dict[Pos, str] = {}
         for x in range(px - rx, px + rx + 1):
@@ -354,7 +389,8 @@ class MundoCrafter(Mundo):
 
     def _casillas(self) -> Dict[Pos, str]:
         """Clase de cada casilla a la vista (se ve), con los nombres de las entidades y de lo de delante: material o suelo.
-        Lo que hay encima (criaturas, plantas) va aparte, como entidades. Para el mapa local de la base (paso 3)."""
+        Lo que hay encima (criaturas, plantas) va aparte, como entidades. Para el mapa local de la base (paso 3). En
+        coordenadas del mapa: el sensor; ``observar`` las pasa al marco propio."""
         return {pos: MATERIALES.get(mat) or SUELOS.get(mat) or mat for pos, mat in self._vista_local().items()}
 
     def _id(self, obj: Any) -> str:
@@ -365,8 +401,9 @@ class MundoCrafter(Mundo):
         return str(self._ids[obj])
 
     def _cosas(self) -> List[Tuple[str, str, Pos, Any]]:
-        """(id, clase, posición, objeto) de lo que hay en el radio de visión."""
-        w, (px, py) = self.env._world, self.jugador.pos
+        """(id, clase, posición en el mapa, objeto) de lo que hay en el radio de visión. Los ids con posición van en el
+        marco propio; la posición del mapa es del sensor (``observar`` la pasa al marco) y de la escena."""
+        w, (px, py) = self.env._world, self._real()
         rx, ry = self._limites_vista()
         cosas = []
         for x in range(px - rx, px + rx + 1):
@@ -375,7 +412,8 @@ class MundoCrafter(Mundo):
                     continue
                 mat, obj = w[(x, y)]
                 if mat in MATERIALES:
-                    cosas.append((f"{MATERIALES[mat]}_{x}_{y}", MATERIALES[mat], (x, y), None))
+                    fx, fy = self._marco((x, y))
+                    cosas.append((f"{MATERIALES[mat]}_{fx}_{fy}", MATERIALES[mat], (x, y), None))
                 if obj is not None and type(obj).__name__ in OBJETOS:
                     cosas.append((self._id(obj), _clase_vista(obj), (x, y), obj))
         return cosas
@@ -387,43 +425,52 @@ class MundoCrafter(Mundo):
     def _delante(self) -> Optional[Dict[str, str]]:
         """Lo que hay en la casilla de delante (se ve): la criatura, si hay una, o el material o el suelo."""
         w, p = self.env._world, self.jugador
-        x, y = int(p.pos[0] + p.facing[0]), int(p.pos[1] + p.facing[1])
+        x, y = self._real()[0] + int(p.facing[0]), self._real()[1] + int(p.facing[1])
         if not (0 <= x < w.area[0] and 0 <= y < w.area[1]):
             return None
         mat, obj = w[(x, y)]
         if obj is not None and type(obj).__name__ in OBJETOS:
             return {"id": self._id(obj), "clase": _clase_vista(obj)}
         nombre = MATERIALES.get(str(mat)) or SUELOS.get(str(mat))
-        return {"id": f"{nombre}_{x}_{y}", "clase": nombre} if nombre else None
+        fx, fy = self._marco((x, y))
+        return {"id": f"{nombre}_{fx}_{fy}", "clase": nombre} if nombre else None
 
     def observar(self) -> Observacion:
         """Todo lo que se ve (B5, D4): sin ordenar por lo que declara el manual ni recortar. El orden es neutro y estable:
         por distancia y, a igual distancia, por posición (el recorrido de ``_cosas``). Elegir a qué atender es del
         organismo (``Saliencia``, ``Amenaza`` y ``Objeto``)."""
         p = self.jugador
-        pos = tuple(p.pos)
+        real = self._real()
+        vistas = self._casillas()
+        correccion = self.odometria.percibir({(x - real[0], y - real[1]): c for (x, y), c in vistas.items()})
+        if correccion is not None:
+            self.correcciones.append(correccion)
+        pos = self.odometria.posicion
         cosas = self._cosas()
-        cosas.sort(key=lambda c: _dist(pos, c[2]))
+        cosas.sort(key=lambda c: _dist(real, c[2]))
         entidades: List[Entidad] = []
         for cid, clase, cpos, obj in cosas:
-            d = _dist(pos, cpos)
+            d = _dist(real, cpos)
             rasgos = {
                 "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * self.radio + 1)),
                 "agente": 1.0 if obj is not None and type(obj).__name__ != "Plant" else 0.0,
             }
-            entidades.append(Entidad(cid, clase, rasgos, {"pos": cpos}))
+            entidades.append(Entidad(cid, clase, rasgos, {"pos": self._marco(cpos)}))
         w = self.env._world
         for (dx, dy), _ in MOVIMIENTOS.items():
-            c = (pos[0] + dx, pos[1] + dy)
+            c = (real[0] + dx, real[1] + dy)
             if not (0 <= c[0] < w.area[0] and 0 <= c[1] < w.area[1]):
                 continue
             mat, obj = w[c]
             if mat not in self.constantes.walkable or obj is not None:
                 continue
-            entidades.append(Entidad(f"celda_{c[0]}_{c[1]}", "suelo", {"lugar": 1.0, "proximidad": 1.0}, {"pos": c}))
+            f = (pos[0] + dx, pos[1] + dy)
+            entidades.append(Entidad(f"celda_{f[0]}_{f[1]}", "suelo", {"lugar": 1.0, "proximidad": 1.0}, {"pos": f}))
+        casillas = {self._marco(q): c for q, c in vistas.items()}
         return Observacion(ubicacion=f"celda_{pos[0]}_{pos[1]}", entidades=entidades, vitales=self._vitales(), dormido=bool(p.sleeping),
                            inventario={k: float(v) for k, v in p.inventory.items()},
-                           cuerpo={"orientacion": (int(p.facing[0]), int(p.facing[1])), "delante": self._delante(), "casillas": self._casillas()},
+                           cuerpo={"orientacion": (int(p.facing[0]), int(p.facing[1])), "delante": self._delante(), "casillas": casillas,
+                                   "avance": self._avance},
                            ambiente={"luz": float(w.daylight)})
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
@@ -443,8 +490,13 @@ class MundoCrafter(Mundo):
 
     def _paso(self, accion: str) -> None:
         salud, antes = self.jugador.health, self._peligrosos_cerca(2)
+        desde = self._real()
         _, _, terminado, _ = self.env.step(self.acciones[accion])
         self.t += 1
+        if accion.startswith("move_"):     # propiocepción: si el paso movió el cuerpo, hacia donde mira
+            self._avance = self._real() != desde
+            if self._avance:
+                self.odometria.avanzar((int(self.jugador.facing[0]), int(self.jugador.facing[1])))
         self.fin = self.fin or terminado
         if self.jugador.health < salud:
             causa = self._contacto(antes)
@@ -453,7 +505,7 @@ class MundoCrafter(Mundo):
 
     def _peligrosos_cerca(self, radio: int) -> Dict[Any, Tuple[str, Pos]]:
         """Lo que el manual declara peligroso a ``radio`` casillas o menos (se ve): objeto -> (clase, posición)."""
-        w, (px, py) = self.env._world, self.jugador.pos
+        w, (px, py) = self.env._world, self._real()
         cerca: Dict[Any, Tuple[str, Pos]] = {}
         for x in range(px - radio, px + radio + 1):
             for y in range(py - radio, py + radio + 1):
@@ -471,7 +523,7 @@ class MundoCrafter(Mundo):
         paso: ``Arrow.update`` de ``crafter/objects.py``), o, si no, lo que está junto a ella ahora (el zombi daña a
         distancia 1). Sin geometría de alcance. Entre varias, primero lo que se mueve
         (criaturas) y después los materiales (la lava solo daña si se entra en ella)."""
-        pos = tuple(self.jugador.pos)
+        pos = self._real()
         ahora = self._peligrosos_cerca(3)
 
         def orden(o: Any, c: str, p: Pos) -> Tuple[bool, str, Pos]:
@@ -494,6 +546,7 @@ class MundoCrafter(Mundo):
         inventario_antes = dict(p.inventory)
         logros_antes = {k for k, v in p.achievements.items() if v} if isinstance(p.achievements, dict) else set(p.achievements)
         self._causa_contacto = None
+        self._avance = None
         for primitiva in primitivas:
             self._paso(primitiva)
         ef = self._efecto(antes, logros_antes)
@@ -549,7 +602,7 @@ class MundoCrafter(Mundo):
         la que se ve por primera vez, pero el observador llama a ``vista()`` y a ``escena()`` al final del latido, sin
         que el entorno avance antes del ``observar()`` siguiente, así que los ids y su orden son los mismos."""
         p = self.jugador
-        px, py = int(p.pos[0]), int(p.pos[1])
+        px, py = self._real()
         rx, ry = self._limites_vista()
         x0, y0 = px - rx, py - ry
         fondo = self._casillas()
@@ -573,7 +626,7 @@ class MundoCrafter(Mundo):
                 "extra": {"luz": round(float(self.env._world.daylight), 2), "logros": self.logros()}}
 
     def vista(self) -> str:
-        pos = tuple(self.jugador.pos)
+        pos = self._real()
         mapa = {cpos: LETRA.get(clase, "?") for _, clase, cpos, _ in self._cosas()}
         filas = []
         rx, ry = self._limites_vista()
