@@ -244,9 +244,9 @@ def test_grabar_no_cambia_la_conducta(tmp_path):
 
 
 # --- mapa de Componentes (O13) -------------------------------------------------------------------------------------------
-def test_los_74_elementos_tienen_descripcion_y_analogo_validos():
+def test_los_75_elementos_tienen_descripcion_y_analogo_validos():
     espec = mc.cargar()
-    assert len(espec) == 74
+    assert len(espec) == 75                 # G2: + Odometria (biblioteca del cuerpo cuadrícula)
     for c in espec:
         assert set(c["descripcion"]) == {"es", "en"} and c["descripcion"]["es"].strip() and c["descripcion"]["en"].strip(), c["nombre"]
         assert set(c["analogo"]) == {"es", "en"} and bool(c["analogo"]["es"].strip()) == bool(c["analogo"]["en"].strip()), c["nombre"]
@@ -269,7 +269,7 @@ def test_el_validador_rechaza_textos_mal_formados():
 
 def test_el_catalogo_de_la_api_sale_de_componentes_toml(servidor):
     s, d, _ = _pedir(servidor, "GET", "componentes")
-    assert s == 200 and len(d["componentes"]) == 74
+    assert s == 200 and len(d["componentes"]) == 75
     espec = mc.cargar()
     for c, e in zip(d["componentes"], espec, strict=True):
         assert (c["nombre"], c["destino"], c["decision"]) == (e["nombre"], e["destino"], e["decision"])

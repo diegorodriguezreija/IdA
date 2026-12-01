@@ -521,6 +521,7 @@ Añade al núcleo:
 - `Geometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `BuscadorPosturas` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Motor` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
+- `Odometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 
 ```mermaid
 flowchart TB
@@ -682,6 +683,7 @@ flowchart TB
     cuerpo_Geometria[["Geometria"]]:::cuerpo
     cuerpo_BuscadorPosturas[["BuscadorPosturas"]]:::cuerpo
     cuerpo_Motor[["Motor"]]:::cuerpo
+    cuerpo_Odometria[["Odometria"]]:::cuerpo
   end
   P8 ~~~ CU
   classDef general fill:#f1f5f9,stroke:#64748b,color:#0f172a
@@ -700,6 +702,7 @@ Añade al núcleo:
 - `Geometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `BuscadorPosturas` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Motor` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
+- `Odometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 
 ```mermaid
 flowchart TB
@@ -855,6 +858,7 @@ flowchart TB
     cuerpo_Geometria[["Geometria"]]:::cuerpo
     cuerpo_BuscadorPosturas[["BuscadorPosturas"]]:::cuerpo
     cuerpo_Motor[["Motor"]]:::cuerpo
+    cuerpo_Odometria[["Odometria"]]:::cuerpo
   end
   P8 ~~~ CU
   classDef general fill:#f1f5f9,stroke:#64748b,color:#0f172a

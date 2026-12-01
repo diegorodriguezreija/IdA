@@ -124,7 +124,8 @@ def test_un_mundo_sin_cuerpo_no_cambia():
 def _posicion_antes(m: Any, objetivo: str) -> Optional[Pos]:
     partes = objetivo.rsplit("_", 2)
     if len(partes) == 3 and partes[1].lstrip("-").isdigit() and partes[2].lstrip("-").isdigit():
-        return int(partes[1]), int(partes[2])
+        nx, ny = m._nacimiento          # G2: los ids van en el marco propio (origen donde nació); la referencia, en el mapa
+        return int(partes[1]) + nx, int(partes[2]) + ny
     for cid, _, cpos, _ in m._cosas():
         if cid == objetivo:
             return cpos
@@ -265,9 +266,9 @@ def test_todo_lo_que_se_ve_llega_en_las_piezas():
     assert "vista" not in (obs.cuerpo or {})
     cosas = [e for e in obs.entidades if e.rasgos.get("lugar", 0.0) < 0.5]
     assert len(cosas) == len(m._cosas()) > 14                                    # sin recorte
-    distancias = [abs(e.datos["pos"][0] - px) + abs(e.datos["pos"][1] - py) for e in cosas]
+    distancias = [abs(e.datos["pos"][0]) + abs(e.datos["pos"][1]) for e in cosas]   # G2: marco propio, origen donde nació
     assert distancias == sorted(distancias)                                      # por distancia, no por el manual
-    ids = [e.id for e in cosas if tuple(e.datos["pos"]) == vaca and e.clase == "vaca"]
+    ids = [e.id for e in cosas if (e.datos["pos"][0] + px, e.datos["pos"][1] + py) == vaca and e.clase == "vaca"]
     assert ids
     motor = MotorCuadricula()
     cara = tuple(m.jugador.facing)

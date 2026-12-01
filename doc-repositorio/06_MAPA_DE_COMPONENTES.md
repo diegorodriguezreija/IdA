@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 74 · **en su destino:** 74 · **pendientes:** 0
+**Total:** 75 · **en su destino:** 75 · **pendientes:** 0
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -167,5 +167,6 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Geometria` | biblioteca | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/geometria.py: posición (pos_de, convención <nombre>_x_y), vecinos (DIRECCIONES), distancia, desplazamiento y radio de prueba, entorno, búsqueda en anchura. Cuadricula la ofrece al código general por la interfaz espacial de Cuerpo (C1) |
 | `BuscadorPosturas` | biblioteca | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/buscador.py: qué secuencia de MOVER deja en A mirando a C |
 | `Motor` | biblioteca | cuerpo: cuadricula | ✓ |  | D9 | ida/cuerpos/cuadricula/motor.py: intención → primitivas, con sinergias (máx. 2 en la fase A; 3 en MiniGrid); juzga el éxito; cuenta las primitivas ejecutadas (copia eferente). Locomoción, parámetro del cuerpo (G1): directa (Crafter) o por giro (MiniGrid: girar y avanzar, con los nombres de primitivas que declara el mundo) |
+| `Odometria` | biblioteca | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/odometria.py (G2): integración de trayectoria en un marco propio (origen donde nació, ejes de la brújula) con cada avance que tuvo éxito; pasa lo visto en relativo a ese marco y corrige la deriva con lo visto (RADIO_CORRECCION 1, UMBRAL_DERIVA 0,5, MIN_REFERENCIAS 8). La usa el adaptador de cada mundo al construir la observación |
 
 ✱ Tiene plasticidad: aprende en el paso 4 del latido (D6).

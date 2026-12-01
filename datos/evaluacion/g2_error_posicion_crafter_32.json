@@ -1,0 +1,564 @@
+{
+ "herramienta": "error_posicion.py",
+ "fecha": "2026-12-01 18:05",
+ "semilla": 32,
+ "pasos": 20000,
+ "vidas": 69,
+ "latidos": 19389,
+ "error_max": 0,
+ "correcciones": 0,
+ "por_vida": [
+  {
+   "vida": 1,
+   "semilla": 32000097,
+   "pasos": 219,
+   "latidos": 214,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 2,
+   "semilla": 32000098,
+   "pasos": 204,
+   "latidos": 202,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 3,
+   "semilla": 32000099,
+   "pasos": 253,
+   "latidos": 242,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 4,
+   "semilla": 32000100,
+   "pasos": 243,
+   "latidos": 229,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 5,
+   "semilla": 32000101,
+   "pasos": 202,
+   "latidos": 193,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 6,
+   "semilla": 32000102,
+   "pasos": 184,
+   "latidos": 171,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 7,
+   "semilla": 32000103,
+   "pasos": 300,
+   "latidos": 297,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 8,
+   "semilla": 32000104,
+   "pasos": 314,
+   "latidos": 303,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 9,
+   "semilla": 32000105,
+   "pasos": 317,
+   "latidos": 310,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 10,
+   "semilla": 32000106,
+   "pasos": 469,
+   "latidos": 446,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 11,
+   "semilla": 32000107,
+   "pasos": 243,
+   "latidos": 230,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 12,
+   "semilla": 32000108,
+   "pasos": 398,
+   "latidos": 388,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 13,
+   "semilla": 32000109,
+   "pasos": 522,
+   "latidos": 513,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 14,
+   "semilla": 32000110,
+   "pasos": 508,
+   "latidos": 492,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 15,
+   "semilla": 32000111,
+   "pasos": 266,
+   "latidos": 259,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 16,
+   "semilla": 32000112,
+   "pasos": 193,
+   "latidos": 182,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 17,
+   "semilla": 32000113,
+   "pasos": 291,
+   "latidos": 290,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 18,
+   "semilla": 32000114,
+   "pasos": 185,
+   "latidos": 184,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 19,
+   "semilla": 32000115,
+   "pasos": 213,
+   "latidos": 201,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 20,
+   "semilla": 32000116,
+   "pasos": 251,
+   "latidos": 238,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 21,
+   "semilla": 32000117,
+   "pasos": 215,
+   "latidos": 208,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 22,
+   "semilla": 32000118,
+   "pasos": 227,
+   "latidos": 225,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 23,
+   "semilla": 32000119,
+   "pasos": 219,
+   "latidos": 207,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 24,
+   "semilla": 32000120,
+   "pasos": 264,
+   "latidos": 259,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 25,
+   "semilla": 32000121,
+   "pasos": 262,
+   "latidos": 261,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 26,
+   "semilla": 32000122,
+   "pasos": 226,
+   "latidos": 222,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 27,
+   "semilla": 32000123,
+   "pasos": 198,
+   "latidos": 193,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 28,
+   "semilla": 32000124,
+   "pasos": 222,
+   "latidos": 217,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 29,
+   "semilla": 32000125,
+   "pasos": 181,
+   "latidos": 179,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 30,
+   "semilla": 32000126,
+   "pasos": 462,
+   "latidos": 456,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 31,
+   "semilla": 32000127,
+   "pasos": 366,
+   "latidos": 352,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 32,
+   "semilla": 32000128,
+   "pasos": 188,
+   "latidos": 183,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 33,
+   "semilla": 32000129,
+   "pasos": 242,
+   "latidos": 238,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 34,
+   "semilla": 32000130,
+   "pasos": 180,
+   "latidos": 176,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 35,
+   "semilla": 32000131,
+   "pasos": 185,
+   "latidos": 176,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 36,
+   "semilla": 32000132,
+   "pasos": 215,
+   "latidos": 206,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 37,
+   "semilla": 32000133,
+   "pasos": 228,
+   "latidos": 217,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 38,
+   "semilla": 32000134,
+   "pasos": 213,
+   "latidos": 207,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 39,
+   "semilla": 32000135,
+   "pasos": 211,
+   "latidos": 201,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 40,
+   "semilla": 32000136,
+   "pasos": 587,
+   "latidos": 568,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 41,
+   "semilla": 32000137,
+   "pasos": 532,
+   "latidos": 512,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 42,
+   "semilla": 32000138,
+   "pasos": 208,
+   "latidos": 207,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 43,
+   "semilla": 32000139,
+   "pasos": 168,
+   "latidos": 161,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 44,
+   "semilla": 32000140,
+   "pasos": 285,
+   "latidos": 275,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 45,
+   "semilla": 32000141,
+   "pasos": 226,
+   "latidos": 220,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 46,
+   "semilla": 32000142,
+   "pasos": 399,
+   "latidos": 392,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 47,
+   "semilla": 32000143,
+   "pasos": 197,
+   "latidos": 188,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 48,
+   "semilla": 32000144,
+   "pasos": 170,
+   "latidos": 165,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 49,
+   "semilla": 32000145,
+   "pasos": 472,
+   "latidos": 455,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 50,
+   "semilla": 32000146,
+   "pasos": 208,
+   "latidos": 199,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 51,
+   "semilla": 32000147,
+   "pasos": 371,
+   "latidos": 359,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 52,
+   "semilla": 32000148,
+   "pasos": 457,
+   "latidos": 446,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 53,
+   "semilla": 32000149,
+   "pasos": 205,
+   "latidos": 197,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 54,
+   "semilla": 32000150,
+   "pasos": 216,
+   "latidos": 209,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 55,
+   "semilla": 32000151,
+   "pasos": 213,
+   "latidos": 206,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 56,
+   "semilla": 32000152,
+   "pasos": 428,
+   "latidos": 420,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 57,
+   "semilla": 32000153,
+   "pasos": 448,
+   "latidos": 433,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 58,
+   "semilla": 32000154,
+   "pasos": 508,
+   "latidos": 496,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 59,
+   "semilla": 32000155,
+   "pasos": 202,
+   "latidos": 194,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 60,
+   "semilla": 32000156,
+   "pasos": 383,
+   "latidos": 372,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 61,
+   "semilla": 32000157,
+   "pasos": 318,
+   "latidos": 306,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 62,
+   "semilla": 32000158,
+   "pasos": 435,
+   "latidos": 425,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 63,
+   "semilla": 32000159,
+   "pasos": 460,
+   "latidos": 440,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 64,
+   "semilla": 32000160,
+   "pasos": 171,
+   "latidos": 159,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 65,
+   "semilla": 32000161,
+   "pasos": 347,
+   "latidos": 340,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 66,
+   "semilla": 32000162,
+   "pasos": 229,
+   "latidos": 224,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 67,
+   "semilla": 32000163,
+   "pasos": 211,
+   "latidos": 205,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 68,
+   "semilla": 32000164,
+   "pasos": 219,
+   "latidos": 214,
+   "error_max": 0,
+   "correcciones": 0
+  },
+  {
+   "vida": 69,
+   "semilla": 32000165,
+   "pasos": 448,
+   "latidos": 435,
+   "error_max": 0,
+   "correcciones": 0
+  }
+ ]
+}

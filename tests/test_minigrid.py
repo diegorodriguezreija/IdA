@@ -5,7 +5,8 @@
 - La alimentación baja con cada paso y llega a cero con ``max_steps``; la meta la sacia; la lava mata.
 - El Motor con locomoción por giro: giros más avance, sinergias y juicio del avance.
 - El diagnóstico y la recompensa no entran en el organismo.
-- El andamio de G1 (posición real) está presente: este test falla cuando G2 lo quite.
+- Sin andamio (G2): la posición propia y la de lo visto están en el marco propio del cuerpo (origen donde nació), con
+  error de posición 0; la posición real solo está en el diagnóstico.
 """
 
 import pathlib
@@ -52,7 +53,10 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
     m = MundoMiniGrid(entorno=entorno)
     m.reiniciar(31)
     base = m.env.unwrapped
+    nx, ny = (int(v) for v in base.agent_pos)       # el marco propio tiene el origen donde nació
+
     def clase_real(x: int, y: int) -> str:
+        x, y = x + nx, y + ny
         """La de la rejilla; fuera de ella, pared: así rellena MiniGrid la vista más allá del borde (``Grid.slice``),
         y es lo que ve cualquier agente."""
         if not (0 <= x < base.width and 0 <= y < base.height):
@@ -62,14 +66,15 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
 
     vistos = 0
     for o in _paseo(m, 60, 31):
-        assert o.ubicacion == f"celda_{base.agent_pos[0]}_{base.agent_pos[1]}"
+        assert o.ubicacion == f"celda_{base.agent_pos[0] - nx}_{base.agent_pos[1] - ny}"
+        assert m.error_posicion() == 0
         assert tuple(o.cuerpo["orientacion"]) == tuple(int(v) for v in base.dir_vec)
         for e in o.entidades:
             x, y = e.datos["pos"]
             if e.rasgos.get("lugar"):
-                celda = base.grid.get(x, y)
+                celda = base.grid.get(x + nx, y + ny)
                 assert celda is None or celda.can_overlap(), e.id
-                assert abs(x - base.agent_pos[0]) + abs(y - base.agent_pos[1]) == 1
+                assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
             else:
                 assert clase_real(x, y) == e.clase, e.id
                 vistos += 1
@@ -92,15 +97,25 @@ def test_no_ve_detras_ni_a_traves_de_las_paredes() -> None:
     m.cerrar()
 
 
-def test_andamio_g1_presente() -> None:
-    """Andamio G1, se quita en G2: la ubicación propia es la posición real del agente (``env.agent_pos``). Cuando G2 quite
-    el andamio (el cuerpo integrará su trayectoria), este test fallará y se sustituirá por la medida del error de
-    posición."""
-    assert adaptador.ANDAMIO_G1 is True
+def test_sin_andamio_g1() -> None:
+    """G2: el andamio de G1 (la posición real como ubicación) ya no está. El organismo nace en el origen de su marco
+    aunque el agente esté en otra casilla, y la posición real solo se lee en el diagnóstico y en la propiocepción del
+    avance."""
+    import inspect
+
+    assert not hasattr(adaptador, "ANDAMIO_G1")
     m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
     m.reiniciar(31)
-    p = m.env.unwrapped.agent_pos
-    assert m.observar().ubicacion == f"celda_{p[0]}_{p[1]}"
+    assert tuple(m.env.unwrapped.agent_pos) == (1, 1)
+    assert m.observar().ubicacion == "celda_0_0"
+    m.ejecutar_primitivas(["forward", "right", "forward"])
+    assert m.observar().ubicacion == "celda_1_1" and m.error_posicion() == 0
+    fuente = inspect.getsource(adaptador.MundoMiniGrid)
+    assert fuente.count("self._base.agent_pos") == 1                   # solo en _posicion_real
+    lectores = {n for n, f in vars(adaptador.MundoMiniGrid).items() if callable(f) and "_posicion_real()" in inspect.getsource(f)}
+    assert lectores == {"reiniciar", "ejecutar_primitivas", "error_posicion", "diagnostico"}
+    for nombre in ("observar", "_vistas", "_en_brujula"):
+        assert "_posicion_real" not in inspect.getsource(getattr(adaptador.MundoMiniGrid, nombre))
     m.cerrar()
 
 
@@ -262,3 +277,48 @@ def test_una_vida_llega_a_la_meta_en_la_sala_pequena() -> None:
     org.vivir(200)
     assert m.diagnostico()["causa_fin"] == "meta"
     m.cerrar()
+
+
+# --- integración de trayectoria (G2) ------------------------------------------------------------------------------------
+
+def test_odometria_integra_y_corrige_la_deriva() -> None:
+    from ida.cuerpos.cuadricula.odometria import Odometria
+
+    o = Odometria()
+    import random
+
+    rng = random.Random(3)
+    escena = {(x, y): rng.choice(["pared", "vacio", "lava", "bola"]) for x in range(-6, 7) for y in range(-6, 7)}
+
+    def vista(pos):     # lo que se ve desde la posición verdadera, relativo al cuerpo, sin la propia
+        return {(x - pos[0], y - pos[1]): c for (x, y), c in escena.items() if abs(x - pos[0]) <= 3 and abs(y - pos[1]) <= 3 and (x, y) != pos}
+
+    verdad = (0, 0)
+    assert o.percibir(vista(verdad)) is None
+    for paso in ((1, 0), (1, 0), (0, 1)):
+        verdad = (verdad[0] + paso[0], verdad[1] + paso[1])
+        o.avanzar(paso)
+        assert o.percibir(vista(verdad)) is None and o.posicion == verdad   # propiocepción exacta: no corrige
+    o.posicion = (o.posicion[0] + 1, o.posicion[1])                        # deriva de una casilla (un patinazo)
+    assert o.percibir(vista(verdad)) == (-1, 0) and o.posicion == verdad and o.correcciones == 1
+
+
+def test_error_de_posicion_cero_en_un_paseo() -> None:
+    m = MundoMiniGrid(entorno="MiniGrid-FourRooms-v0")
+    m.reiniciar(41)
+    for _ in _paseo(m, 80, 41):
+        assert m.error_posicion() == 0
+    assert m.diagnostico()["correcciones"] == 0
+    m.cerrar()
+
+
+def test_odometria_no_corrige_si_hay_dos_alternativas() -> None:
+    """Con una escena periódica (desplazar una casilla en diagonal la deja igual) la deriva es ambigua: no se corrige."""
+    from ida.cuerpos.cuadricula.odometria import Odometria
+
+    o = Odometria()
+    escena = {(x, y): ("pared" if (x * 7 + y * 3) % 5 == 0 else "vacio") for x in range(-6, 7) for y in range(-6, 7)}
+    o.percibir({(x, y): c for (x, y), c in escena.items() if abs(x) <= 3 and abs(y) <= 3 and (x, y) != (0, 0)})
+    o.posicion = (1, 0)
+    o.percibir({(x, y): c for (x, y), c in escena.items() if abs(x) <= 3 and abs(y) <= 3 and (x, y) != (0, 0)})
+    assert o.correcciones == 0
