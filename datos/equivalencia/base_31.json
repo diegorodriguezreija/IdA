@@ -1,63 +1,66 @@
 {
   "contabilidad": "latidos",
   "pasos": 3000,
-  "pasos_entorno": 3086,
+  "pasos_entorno": 3082,
   "latidos": 3000,
-  "primitivas_por_latido": 1.0287,
+  "primitivas_por_latido": 1.0273,
   "episodios": 13,
-  "tiempo_segundos": 51.89,
-  "ms_por_paso": 17.3,
-  "ms_por_latido": 17.3,
-  "score": 15.68,
+  "tiempo_segundos": 60.69,
+  "ms_por_paso": 20.23,
+  "ms_por_latido": 20.23,
+  "score": 14.84,
   "score_ci_95": [
-    9.19,
-    18.56
+    8.44,
+    17.71
   ],
+  "recompensa_media": 6.0615,
+  "recompensa_std": 3.7664,
   "tasas_logros": {
     "collect_coal": 7.69,
     "collect_diamond": 0.0,
     "collect_drink": 46.15,
     "collect_iron": 0.0,
-    "collect_sapling": 61.54,
-    "collect_stone": 53.85,
-    "collect_wood": 84.62,
-    "defeat_skeleton": 15.38,
-    "defeat_zombie": 46.15,
-    "eat_cow": 53.85,
+    "collect_sapling": 53.85,
+    "collect_stone": 46.15,
+    "collect_wood": 92.31,
+    "defeat_skeleton": 23.08,
+    "defeat_zombie": 30.77,
+    "eat_cow": 46.15,
     "eat_plant": 0.0,
     "make_iron_pickaxe": 0.0,
     "make_iron_sword": 0.0,
     "make_stone_pickaxe": 23.08,
     "make_stone_sword": 15.38,
-    "make_wood_pickaxe": 69.23,
+    "make_wood_pickaxe": 61.54,
     "make_wood_sword": 38.46,
-    "place_furnace": 30.77,
-    "place_plant": 61.54,
-    "place_stone": 53.85,
-    "place_table": 76.92,
+    "place_furnace": 23.08,
+    "place_plant": 53.85,
+    "place_stone": 46.15,
+    "place_table": 69.23,
     "wake_up": 15.38
   },
   "causas_muerte": {
-    "zombi": 10,
-    "sed": 2,
+    "zombi": 12,
     "cortado por presupuesto": 1
   },
   "causas_creidas": {
-    "zombi": 4,
-    "sed": 6,
+    "lava": 1,
+    "sed": 4,
     "desgaste": 1,
-    "hambre": 1,
+    "zombi": 4,
+    "hambre": 2,
     "cortado por presupuesto": 1
   },
   "atribucion": {
     "pares": {
-      "flecha->flecha": 2,
-      "flecha->ninguna": 2,
-      "ninguna->ninguna": 19,
-      "zombi->zombi": 36
+      "esqueleto->esqueleto": 1,
+      "flecha->ninguna": 1,
+      "ninguna->ninguna": 17,
+      "zombi->zombi": 37
     },
     "credito_medio": {
-      "flecha": 0.5,
+      "esqueleto": 0.5,
+      "flecha": 0.0,
       "ninguna": 1.0,
       "zombi": 1.0
     }
@@ -89,15 +92,17 @@
   "plazo_logico": 40.0,
   "por_episodio": [
     {
-      "pasos": 241,
-      "pasos_entorno": 248,
-      "latidos": 241,
+      "pasos": 183,
+      "pasos_entorno": 187,
+      "latidos": 183,
       "causa_muerte": "zombi",
-      "causa_creida": "zombi",
+      "causa_creida": "lava",
       "vivo": false,
+      "recompensa": 10.1,
       "logros": [
         "collect_stone",
         "collect_wood",
+        "defeat_skeleton",
         "defeat_zombie",
         "make_stone_pickaxe",
         "make_stone_sword",
@@ -106,7 +111,24 @@
         "place_furnace",
         "place_stone",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 20.2186,
+        "core.uso_plazo": 0.4413,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 43.2445,
+        "s1.dano_100": 60.7165,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 1.3606,
+        "s2.rpe_tendencia": 1.6193,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 85.1852,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 3,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 241,
@@ -115,6 +137,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "sed",
       "vivo": false,
+      "recompensa": 11.1,
       "logros": [
         "collect_sapling",
         "collect_stone",
@@ -128,7 +151,24 @@
         "place_plant",
         "place_stone",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 41.9087,
+        "core.uso_plazo": 0.4243,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 58.6978,
+        "s1.dano_100": 46.1033,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 2.9022,
+        "s2.rpe_tendencia": null,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 86.3636,
+        "s3.estrategias_completadas": 100.0,
+        "s3.demostradas": 2,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 173,
@@ -137,11 +177,29 @@
       "causa_muerte": "zombi",
       "causa_creida": "desgaste",
       "vivo": false,
+      "recompensa": 2.1,
       "logros": [
         "collect_sapling",
         "defeat_zombie",
         "place_plant"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 32.3699,
+        "core.uso_plazo": 0.4499,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 40.2366,
+        "s1.dano_100": 64.2261,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 9.9083,
+        "s2.rpe_tendencia": 10.0541,
+        "s2.signo_primera": 100.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 100.0,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 0,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 184,
@@ -150,6 +208,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "zombi",
       "vivo": false,
+      "recompensa": 7.1,
       "logros": [
         "collect_drink",
         "collect_sapling",
@@ -159,7 +218,24 @@
         "make_wood_sword",
         "place_plant",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 36.9565,
+        "core.uso_plazo": 0.4348,
+        "s1.confort": 3.2609,
+        "s1.deficit_max": 28.8191,
+        "s1.dano_100": 60.3865,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 1.0801,
+        "s2.rpe_tendencia": 1.6202,
+        "s2.signo_primera": 75.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 90.9091,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 226,
@@ -168,6 +244,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "zombi",
       "vivo": false,
+      "recompensa": 5.1,
       "logros": [
         "collect_drink",
         "collect_wood",
@@ -175,7 +252,24 @@
         "make_wood_pickaxe",
         "make_wood_sword",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 38.0531,
+        "core.uso_plazo": 0.4517,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 44.5465,
+        "s1.dano_100": 44.2478,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": null,
+        "s2.rpe_tendencia": null,
+        "s2.signo_primera": 100.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 88.8889,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 226,
@@ -184,6 +278,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "sed",
       "vivo": false,
+      "recompensa": 9.1,
       "logros": [
         "collect_coal",
         "collect_sapling",
@@ -195,21 +290,56 @@
         "place_plant",
         "place_stone",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 41.2037,
+        "core.uso_plazo": 0.43,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 56.2077,
+        "s1.dano_100": 44.2478,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 0.4914,
+        "s2.rpe_tendencia": -0.1989,
+        "s2.signo_primera": 0.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 84.0,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
-      "pasos": 206,
-      "pasos_entorno": 210,
-      "latidos": 206,
-      "causa_muerte": "sed",
-      "causa_creida": "sed",
+      "pasos": 191,
+      "pasos_entorno": 195,
+      "latidos": 191,
+      "causa_muerte": "zombi",
+      "causa_creida": "zombi",
       "vivo": false,
+      "recompensa": 3.1,
       "logros": [
         "collect_sapling",
+        "collect_wood",
         "defeat_skeleton",
-        "defeat_zombie",
         "place_plant"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 40.3141,
+        "core.uso_plazo": 0.4634,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 44.8329,
+        "s1.dano_100": 58.1734,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 12.6839,
+        "s2.rpe_tendencia": null,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 75.0,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 201,
@@ -218,10 +348,28 @@
       "causa_muerte": "zombi",
       "causa_creida": "zombi",
       "vivo": false,
+      "recompensa": 1.1,
       "logros": [
         "collect_drink",
         "collect_wood"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 36.8159,
+        "core.uso_plazo": 0.4361,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 40.9417,
+        "s1.dano_100": 60.8065,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 1.8998,
+        "s2.rpe_tendencia": -0.9244,
+        "s2.signo_primera": 100.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 50.0,
+        "s3.estrategias_completadas": 100.0,
+        "s3.demostradas": 2,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 213,
@@ -230,10 +378,28 @@
       "causa_muerte": "zombi",
       "causa_creida": "sed",
       "vivo": false,
+      "recompensa": 1.1,
       "logros": [
         "collect_wood",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 33.3333,
+        "core.uso_plazo": 0.4825,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 50.1596,
+        "s1.dano_100": 57.3803,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 15.2762,
+        "s2.rpe_tendencia": null,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 80.0,
+        "s3.estrategias_completadas": 100.0,
+        "s3.demostradas": 0,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 307,
@@ -242,6 +408,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "hambre",
       "vivo": false,
+      "recompensa": 9.1,
       "logros": [
         "collect_drink",
         "collect_sapling",
@@ -253,30 +420,55 @@
         "place_stone",
         "place_table",
         "wake_up"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 43.4263,
+        "core.uso_plazo": 0.4428,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 60.5083,
+        "s1.dano_100": 32.5733,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 0.0772,
+        "s2.rpe_tendencia": -0.1736,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 86.3636,
+        "s3.estrategias_completadas": 100.0,
+        "s3.demostradas": 2,
+        "s3.refutadas": 0
+      }
     },
     {
-      "pasos": 426,
-      "pasos_entorno": 434,
-      "latidos": 426,
-      "causa_muerte": "sed",
-      "causa_creida": "sed",
+      "pasos": 247,
+      "pasos_entorno": 251,
+      "latidos": 247,
+      "causa_muerte": "zombi",
+      "causa_creida": "hambre",
       "vivo": false,
+      "recompensa": 2.1,
       "logros": [
         "collect_drink",
-        "collect_sapling",
-        "collect_stone",
         "collect_wood",
-        "defeat_skeleton",
-        "defeat_zombie",
-        "eat_cow",
-        "make_wood_pickaxe",
-        "place_furnace",
-        "place_plant",
-        "place_stone",
-        "place_table",
-        "wake_up"
-      ]
+        "defeat_skeleton"
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 49.7976,
+        "core.uso_plazo": 0.4818,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 50.9644,
+        "s1.dano_100": 40.4858,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 3.1179,
+        "s2.rpe_tendencia": 2.0761,
+        "s2.signo_primera": 66.6667,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 50.0,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
       "pasos": 275,
@@ -285,6 +477,7 @@
       "causa_muerte": "zombi",
       "causa_creida": "sed",
       "vivo": false,
+      "recompensa": 10.1,
       "logros": [
         "collect_sapling",
         "collect_stone",
@@ -297,15 +490,33 @@
         "place_plant",
         "place_stone",
         "place_table"
-      ]
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 28.6765,
+        "core.uso_plazo": 0.4159,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 61.5852,
+        "s1.dano_100": 48.4848,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 3.3995,
+        "s2.rpe_tendencia": null,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 88.0,
+        "s3.estrategias_completadas": 100.0,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     },
     {
-      "pasos": 81,
-      "pasos_entorno": 86,
-      "latidos": 81,
+      "pasos": 333,
+      "pasos_entorno": 341,
+      "latidos": 333,
       "causa_muerte": null,
       "causa_creida": null,
       "vivo": true,
+      "recompensa": 7.6,
       "logros": [
         "collect_drink",
         "collect_stone",
@@ -313,8 +524,160 @@
         "eat_cow",
         "make_wood_pickaxe",
         "place_stone",
-        "place_table"
-      ]
+        "place_table",
+        "wake_up"
+      ],
+      "constantes": {
+        "core.cortados": 0.0,
+        "core.amplitud_agotada": 32.3308,
+        "core.uso_plazo": 0.4052,
+        "s1.confort": 0.0,
+        "s1.deficit_max": 63.5183,
+        "s1.dano_100": 13.3467,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 4.8723,
+        "s2.rpe_tendencia": 4.6289,
+        "s2.signo_primera": 50.0,
+        "s3.acierto_modelo": null,
+        "s3.acierto_requisitos": 90.0,
+        "s3.estrategias_completadas": null,
+        "s3.demostradas": 1,
+        "s3.refutadas": 0
+      }
     }
-  ]
+  ],
+  "constantes": {
+    "core.cortados": {
+      "media": 0.0,
+      "ic_95": [
+        0.0,
+        0.0
+      ],
+      "n": 13,
+      "unidad": "% latidos despiertos"
+    },
+    "core.amplitud_agotada": {
+      "media": 36.5696,
+      "ic_95": [
+        32.5255,
+        40.6137
+      ],
+      "n": 13,
+      "unidad": "% latidos despiertos"
+    },
+    "core.uso_plazo": {
+      "media": 0.4431,
+      "ic_95": [
+        0.4305,
+        0.4556
+      ],
+      "n": 13,
+      "unidad": "% del plazo"
+    },
+    "s1.confort": {
+      "media": 0.2508,
+      "ic_95": [
+        -0.2408,
+        0.7425
+      ],
+      "n": 13,
+      "unidad": "% latidos"
+    },
+    "s1.deficit_max": {
+      "media": 49.5587,
+      "ic_95": [
+        43.9705,
+        55.1468
+      ],
+      "n": 13,
+      "unidad": "%"
+    },
+    "s1.dano_100": {
+      "media": 48.5522,
+      "ic_95": [
+        40.7733,
+        56.3311
+      ],
+      "n": 13,
+      "unidad": "vitalidad / 100 latidos"
+    },
+    "s1.muerte_necesidad": {
+      "media": 46.1538,
+      "ic_95": [
+        17.9475,
+        74.3602
+      ],
+      "n": 13,
+      "unidad": "% vidas"
+    },
+    "s2.rpe_medio": {
+      "media": 4.7558,
+      "ic_95": [
+        1.8944,
+        7.6171
+      ],
+      "n": 12,
+      "unidad": "balance"
+    },
+    "s2.rpe_tendencia": {
+      "media": 2.3377,
+      "ic_95": [
+        -0.137,
+        4.8124
+      ],
+      "n": 8,
+      "unidad": "balance"
+    },
+    "s2.signo_primera": {
+      "media": 60.8974,
+      "ic_95": [
+        45.7162,
+        76.0787
+      ],
+      "n": 13,
+      "unidad": "% clases"
+    },
+    "s3.acierto_modelo": {
+      "media": null,
+      "ic_95": null,
+      "n": 0,
+      "unidad": "%"
+    },
+    "s3.acierto_requisitos": {
+      "media": 81.1316,
+      "ic_95": [
+        72.9862,
+        89.277
+      ],
+      "n": 13,
+      "unidad": "%"
+    },
+    "s3.estrategias_completadas": {
+      "media": 100.0,
+      "ic_95": [
+        100.0,
+        100.0
+      ],
+      "n": 5,
+      "unidad": "%"
+    },
+    "s3.demostradas": {
+      "media": 1.2308,
+      "ic_95": [
+        0.7785,
+        1.6831
+      ],
+      "n": 13,
+      "unidad": "proposiciones"
+    },
+    "s3.refutadas": {
+      "media": 0.0,
+      "ic_95": [
+        0.0,
+        0.0
+      ],
+      "n": 13,
+      "unidad": "proposiciones"
+    }
+  }
 }

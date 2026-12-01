@@ -22,7 +22,7 @@ sys.path.insert(0, RAIZ)
 SEMILLAS = (31, 32)
 PASOS = 3000
 PLAZO_LOGICO = "40"
-REF_DEFECTO = "66ff1a8"
+REF_DEFECTO = "feabfe8"
 DIR_DATOS = os.path.join(RAIZ, "datos", "equivalencia")
 CLAVES_IGNORADAS: Set[str] = {"tiempo_segundos", "ms_por_paso", "ms_por_latido", "plazo_logico"}
 # P0: claves que evaluar_crafter.py añadió al contar pasos del entorno. Las bases guardadas no las tienen (no se
