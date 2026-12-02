@@ -418,3 +418,20 @@ def test_unlock_abrir_la_puerta_sacia() -> None:
     assert ef.delta["alimentacion"] > 0 and ef.obtenido == "puerta"
     assert diag["primera_llave"] is not None and diag["puerta_abierta"] is not None
     m.cerrar()
+
+
+def test_esperar_gasta_un_paso() -> None:
+    """Un latido sin acción en el mundo (dos observaciones seguidas) gasta un paso con la acción que no hace nada: el
+    tiempo y el hambre corren; la primera observación tras nacer no gasta paso y «done» no termina el episodio."""
+    m = MundoMiniGrid(entorno="MiniGrid-DoorKey-5x5-v0")
+    m.reiniciar(31)
+    tope = m.env.unwrapped.max_steps
+    assert m.observar().vitales["alimentacion"] == 100.0 and m.t == 0
+    pos = m.diagnostico()["pos"]
+    obs = m.observar()
+    assert m.t == 1 and not m.terminado() and m.diagnostico()["pos"] == pos
+    assert obs.vitales["alimentacion"] == pytest.approx(100.0 * (1 - 1 / tope))
+    m.ejecutar_primitivas(["left"])
+    m.observar()
+    assert m.t == 2                                   # tras actuar, la observación no gasta paso
+    m.cerrar()

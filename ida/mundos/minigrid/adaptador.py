@@ -38,6 +38,12 @@ avance que tuvo éxito (rumbo y ``cuerpo["avance"]``) y lo visto en coordenadas 
 (``env.agent_pos``) solo se usa para medir (``diagnostico()``, con el error de posición) y para saber si el avance
 movió el cuerpo (propiocepción). El andamio de G1 ya no está (``tests/test_minigrid.py::test_sin_andamio_g1``).
 
+**ESPERAR gasta un paso (G3).** Si en un latido el organismo no toca el mundo (ESPERAR o ACECHAR sin verbo propio,
+o una intención que el Motor no traduce), antes de la observación siguiente el mundo da un paso con ``done``, la acción
+que no hace nada (en estas tareas no termina el episodio: ``MiniGridEnv.step`` la ignora y cuenta el paso), como el
+``noop`` de Crafter: el tiempo y el hambre corren aunque no se actúe. ESPERAR no se declara como verbo del mundo, para no
+cambiar lo que depende de que el mundo deje esperar (``SeguirEnMovimiento``, ACECHAR).
+
 **La misión como señal (G3).** El objetivo cambia por episodio y lo dice ``obs["mission"]``, que reciben todos los agentes
 (y que va en ``Observacion.mensaje``, que el organismo no lee). Este adaptador reconoce las plantillas fijas de las
 misiones (hechos de tipo «mision» del manual, cada uno con su cita literal de *Mission Space*) y declara el objetivo del
@@ -84,6 +90,7 @@ PRIMITIVAS_CUERPO = {"izquierda": "left", "derecha": "right", "avanzar": "forwar
 # la intención «progresar» del organismo es una fuga como las de B5 y B12. Sin ella, PerseguirMetas (S3) no sirve a
 # nada en MiniGrid. Se quitará cuando S3 planifique al servicio de una necesidad de S1 (propuesta de cambio de la base).
 INTENCIONES_ANDAMIO: Tuple[str, ...] = ("progresar",)
+ESPERA = "done"           # la acción que no hace nada («Unused» en estas tareas; ``MiniGridEnv.step``: ``pass``)
 MAX_SINERGIA = 3          # dar media vuelta y avanzar: dos giros y un avance en una Actuación
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
@@ -195,6 +202,7 @@ class MundoMiniGrid(Mundo):
         self.objetivo: Optional[Objetivo] = None    # G3: lo que pide la misión del episodio (None: no reconocida)
         self.plantilla: Optional[str] = None
         self.hitos: Dict[str, Any] = {}              # solo para medir (diagnóstico de los fallos)
+        self._actuado = True       # si desde la última observación se tocó el mundo (ESPERAR gasta un paso, G3)
 
     @classmethod
     def opciones(cls) -> List[Dict[str, Any]]:
@@ -206,6 +214,7 @@ class MundoMiniGrid(Mundo):
             self.env = self._gym.make(self.entorno, disable_env_checker=True)
         self._obs, _ = self.env.reset(seed=semilla)
         self.t, self.fin, self.saciado, self.muerto = 0, False, False, False
+        self._actuado = True       # la primera observación no gasta paso
         self.recompensa, self.causa_fin, self._avance = 0.0, None, None
         self.odometria.nacer()
         self._nacimiento = self._posicion_real()   # solo para medir el error de posición
@@ -277,6 +286,9 @@ class MundoMiniGrid(Mundo):
                 "descanso": 100.0}
 
     def observar(self) -> Observacion:
+        if not self._actuado and not self.fin:
+            self.ejecutar_primitivas([ESPERA])        # un latido sin acción en el mundo también gasta tiempo
+        self._actuado = False
         vistas = sorted(self._vistas(), key=lambda v: (abs(v[0][0]) + abs(v[0][1]), v[0]))
         correccion = self.odometria.percibir({self._en_brujula(rel): CLASES.get(tipo, VACIO) for rel, tipo, _, _ in vistas})
         if correccion is not None:
@@ -338,6 +350,7 @@ class MundoMiniGrid(Mundo):
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
         """Ejecuta las primitivas en orden (hasta que termine el episodio) y mide antes y después. ``exito`` queda en
         True: juzga el Motor del cuerpo con ``medidas`` (inventario antes y después, qué claves son objetos y si avanzó)."""
+        self._actuado = True
         base = self._base
         inventario_antes = self._inventario()
         vitales_antes = self._vitales()
