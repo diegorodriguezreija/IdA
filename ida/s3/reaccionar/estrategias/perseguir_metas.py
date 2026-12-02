@@ -357,7 +357,7 @@ class PerseguirMetas(ConPropuestas):
         tasa = req.tasa_estimada(verbo, objetivo) if req is not None else 1.0
         penal = 1.0 / max(tasa, 1e-6) - 1.0
         texto = f"{verbo.value} {objetivo}"
-        if verbo == Verbo.USAR:
+        if verbo == Verbo.USAR and not self._es_cosa(ctx, objetivo):
             d = delante(ctx)
             if r is not None and d is not None and d["clase"] in r.delante_fallido and r.requiere_delante:
                 sitio = mejor([lugar for lugar in lugares(ctx) if lugar.rasgo("peligro") < 0.5], lambda lugar: lugar.rasgo("novedad"))
@@ -368,6 +368,7 @@ class PerseguirMetas(ConPropuestas):
         d = delante(ctx)
         if d is not None and d["clase"] == objetivo:
             return Paso(verbo, str(d["id"]), objetivo, penal, confianza, [texto])
+        # USAR sobre una cosa: como COGER y COMER, sobre la instancia al alcance o yendo hacia ella.
         instancias = [p for p in _cosas(ctx) if p.clase == objetivo]
         cerca = [p for p in instancias if al_alcance(p)]
         if cerca:
@@ -382,6 +383,11 @@ class PerseguirMetas(ConPropuestas):
             ir.coste += penal
             ir.motivo.insert(0, texto)
         return ir
+
+    def _es_cosa(self, ctx: Contexto, objetivo: str) -> bool:
+        """Si el objetivo de USAR es la clase de una cosa (se ve o está en el mapa del cuerpo), se usa sobre una instancia
+        suya, como COGER y COMER; si no, es una receta (fabricar o colocar algo), sin instancia."""
+        return any(p.clase == objetivo for p in _cosas(ctx)) or self._por_el_mapa(ctx, objetivo, 0.5) is not None
 
     def _explorar_efectos(self, ctx: Contexto) -> None:
         """5.2 c: balbuceo motor. Con calma (nada peligroso a la vista) y cada ``CADA_EXPLORACION`` latidos,
