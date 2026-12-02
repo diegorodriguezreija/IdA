@@ -71,7 +71,10 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
         assert tuple(o.cuerpo["orientacion"]) == tuple(int(v) for v in base.dir_vec)
         for e in o.entidades:
             x, y = e.datos["pos"]
-            if e.rasgos.get("lugar"):
+            if e.datos.get("por_ver"):     # percepción activa (G3): vecina que el cuerpo nunca ha visto
+                assert (x, y) not in m.odometria.mapa and (x, y) not in o.cuerpo["casillas"], e.id
+                assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
+            elif e.rasgos.get("lugar"):
                 celda = base.grid.get(x + nx, y + ny)
                 assert celda is None or celda.can_overlap(), e.id
                 assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
@@ -86,11 +89,12 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
 
 
 def test_no_ve_detras_ni_a_traves_de_las_paredes() -> None:
-    """La casilla de detrás nunca es un lugar (no se ve) y lo que MiniGrid marca «unseen» no llega."""
+    """La casilla de detrás nunca es algo visto (solo puede ser un lugar «por ver», G3) y lo que MiniGrid marca «unseen» no
+    llega."""
     m = MundoMiniGrid(entorno="MiniGrid-FourRooms-v0")
     m.reiniciar(32)
     for o in _paseo(m, 40, 32):
-        rels = {tuple(e.datos["rel"]) for e in o.entidades}
+        rels = {tuple(e.datos["rel"]) for e in o.entidades if not e.datos.get("por_ver")}
         assert all(adelante >= 0 for adelante, _ in rels)
         assert (-1, 0) not in rels
     assert all(t != "unseen" for _, t, _, _ in m._vistas())
@@ -434,4 +438,17 @@ def test_esperar_gasta_un_paso() -> None:
     m.ejecutar_primitivas(["left"])
     m.observar()
     assert m.t == 2                                   # tras actuar, la observación no gasta paso
+    m.cerrar()
+
+
+def test_percepcion_activa_lugares_por_ver() -> None:
+    """Al nacer, la casilla de detrás no se ha visto: es un lugar «por ver» (detrás: rel = (-1, 0)); tras girarse a
+    mirarla deja de serlo. MapaLocal no la apunta como libre."""
+    m = MundoMiniGrid(entorno="MiniGrid-DoorKey-5x5-v0")
+    m.reiniciar(31)
+    por_ver = [e for e in m.observar().entidades if e.datos.get("por_ver")]
+    assert por_ver and all(e.rasgos["lugar"] == 1.0 for e in por_ver)
+    assert (-1, 0) in [tuple(e.datos["rel"]) for e in por_ver]
+    m.ejecutar_primitivas(["left", "left"])
+    assert not any(tuple(e.datos["rel"]) == (1, 0) for e in m.observar().entidades if e.datos.get("por_ver"))
     m.cerrar()

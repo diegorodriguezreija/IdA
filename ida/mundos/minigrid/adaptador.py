@@ -16,7 +16,8 @@ Traducción al vocabulario común:
   (por distancia y posición) y la valoración es del organismo (``Valoracion``, con lo que cree la memoria).
 - **Lugares.** Las casillas contiguas a la vista (delante, izquierda y derecha; la de detrás no se ve) en las que el
   cuerpo puede entrar según las reglas de MiniGrid (``can_overlap``: vacía, baldosa, meta, lava o puerta abierta), con
-  ``lugar`` y ``proximidad``.
+  ``lugar`` y ``proximidad``. Y las contiguas que el cuerpo nunca ha visto (``Odometria.por_ver``, percepción activa,
+  G3), con ``datos["por_ver"]``: ir a una es girarse a mirarla.
 - **Propiocepción.** El rumbo (``cuerpo["orientacion"]``, de ``obs["direction"]``), lo que lleva en la mano
   (``inventario``), lo que tiene delante (``cuerpo["delante"]``), la clase de cada casilla a la vista
   (``cuerpo["casillas"]``) y si el último avance tuvo éxito (``cuerpo["avance"]``: True, False o None si no avanzó).
@@ -249,6 +250,11 @@ class MundoMiniGrid(Mundo):
         (dx, dy), (adelante, derecha) = self._rumbo(), rel
         return adelante * dx - derecha * dy, adelante * dy + derecha * dx
 
+    def _de_brujula(self, b: Pos) -> Pos:
+        """De la posición relativa en los ejes de la brújula a (delante, derecha); inversa de ``_en_brujula``."""
+        dx, dy = self._rumbo()
+        return b[0] * dx + b[1] * dy, -b[0] * dy + b[1] * dx
+
     # --- percepción ----------------------------------------------------------
     def _vistas(self) -> List[Tuple[Pos, str, Optional[str], Optional[str]]]:
         """(posición relativa, tipo de MiniGrid, color, estado de la puerta) de cada casilla visible de ``obs["image"]``,
@@ -316,6 +322,11 @@ class MundoMiniGrid(Mundo):
                                        {"pos": pos, "rel": rel}))
             if rel == (1, 0):
                 delante = {"id": f"{clase}_{pos[0]}_{pos[1]}", "clase": clase}
+        for pos in self.odometria.por_ver():          # percepción activa (G3): vecinas sin ver, para girarse a mirar
+            brujula = (pos[0] - aqui[0], pos[1] - aqui[1])
+            rel = self._de_brujula(brujula)
+            lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},
+                                   {"pos": pos, "rel": rel, "por_ver": True}))
         orientacion = DIRECCIONES[int(self._obs["direction"])]
         return Observacion(ubicacion=f"celda_{aqui[0]}_{aqui[1]}", entidades=entidades + lugares, vitales=self._vitales(),
                            inventario=self._inventario(),

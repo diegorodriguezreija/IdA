@@ -19,9 +19,15 @@ robot). Parámetros, con dueño aquí:
 - ``UMBRAL_DERIVA`` = 0,5: solo se corrige si en la posición integrada falla la mitad o más de lo conocido; lo que el
   mundo cambia entre dos visitas queda muy por debajo.
 - ``MIN_REFERENCIAS`` = 8: casillas conocidas que deben coincidir en la alternativa, para no corregir con poca prueba.
+
+**Percepción activa (G3).** Un cuerpo que gira y ve solo por delante no sabe qué hay en las casillas vecinas que aún no
+ha visto (al nacer, la de detrás). ``por_ver()`` las da, en el marco propio: el adaptador las ofrece como lugares «por
+ver», y la búsqueda (con su novedad, máxima porque nunca se han visitado) puede girarse hacia ellas para mirar, como un
+animal mueve la cabeza para ver lo que le falta (percepción activa; Gibson, 1966; Findlay y Gilchrist, 2003). Si al
+girarse resulta ocupada, el avance falla y ya queda vista. Sin parámetros.
 """
 
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 Pos = Tuple[int, int]
 
@@ -58,6 +64,11 @@ class Odometria:
                 conocidas += 1
                 distintas += recordada != clase
         return conocidas, distintas
+
+    def por_ver(self) -> List[Pos]:
+        """Las casillas vecinas de la posición propia (cuatro direcciones) que nunca se han visto, en el marco propio."""
+        x, y = self.posicion
+        return [v for v in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)) if v not in self.mapa]
 
     def percibir(self, vistas: Dict[Pos, str]) -> Optional[Pos]:
         """Contrasta lo visto (posición relativa -> clase), corrige la deriva si procede y lo recuerda en el marco.
