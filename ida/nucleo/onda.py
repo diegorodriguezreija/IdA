@@ -28,6 +28,13 @@ pocos elementos, Cowan, 2001; selección de respuestas de una en una, Pashler, 1
 exentos. La potencia sigue siendo un único fondo. Sin ``amplitud_accion`` (None), un solo fondo, como antes. Los
 rechazos se cuentan también por etapa (``rechazos_etapa``). El plazo (la guillotina) sigue siendo un único tiempo.
 
+**Admisión por relevancia (G3, parte B; D14).** Cuando la amplitud de una etapa está llena, una pieza nueva no se
+rechaza por llegar tarde: se compara con las que esa etapa ya admitió (las que pagaron amplitud en este latido) y, si su
+arousal (la relevancia que ya existe: la saliencia en la percepción, la urgencia en la acción) supera al de la menos
+relevante, la desplaza; a igual arousal se queda la admitida. La desplazada sale de ``ev`` o ``acc`` y sigue en ``ef``
+(el registro), con la anotación «desplazada». En la memoria de trabajo, lo importante desplaza a lo trivial. Coste lineal
+en las admitidas. Sin cuotas por sistema. Se cuentan por etapa (``desplazamientos``).
+
 La guillotina es cooperativa y solo mira el plazo: cada operación pasa por ``control_vital``, que
 mira el reloj. Si se supera, salta ``LatidoAgotado``; el latido corta los componentes que faltan y el
 Tribunal decide con lo que ya haya en ``acc``.
@@ -137,6 +144,8 @@ class Onda:
         self.amplitud_accion_max = None if amplitud_accion is None else int(amplitud_accion)   # parte A: etapa de Actuar
         self.amplitud_accion_consumida = 0
         self.rechazos_etapa: Dict[str, int] = {"ev": 0, "acc": 0}
+        self.desplazamientos: Dict[str, int] = {"ev": 0, "acc": 0}          # parte B: admisión por relevancia
+        self._admitidas: Dict[str, List[Tuple[str, str, str]]] = {"ev": [], "acc": []}   # (fase, canal, id) que pagaron
         self.potencia_consumida = 0.0
         self.consumo: Dict[str, Dict[str, float]] = {}   # por sistema: gasto, rechazos y recortes
         self.amplitud_agotada = False                     # algún sistema se quedó sin amplitud
@@ -237,6 +246,36 @@ class Onda:
         c["potencia"] += gasto
         return despues
 
+    def _llena(self, etapa: str) -> bool:
+        """Si la etapa no tiene amplitud para una pieza nueva."""
+        if etapa == "acc" and self.amplitud_accion_max is not None:
+            return self.amplitud_accion_consumida + 1 > self.amplitud_accion_max
+        return self.amplitud_consumida + 1 > self.amplitud_max
+
+    def _fondo(self, etapa: str) -> str:
+        """El presupuesto del que cobra una etapa: el suyo con ``amplitud_accion``; si no, el único fondo («ev»)."""
+        return etapa if etapa == "ev" or self.amplitud_accion_max is not None else "ev"
+
+    def _desplazar(self, fondo: str, arousal: float) -> bool:
+        """Parte B: con el fondo lleno, saca la admitida menos relevante si la nueva la supera (``arousal`` mayor; a igual,
+        se queda la admitida). Deja su hueco a la nueva (True). Comprueba el plazo como cualquier cobro."""
+        self.control_vital(0, donde=f"admisión {fondo}")
+        fases = {"ev": self.reactiva.ev, "acc": self.reactiva.acc}
+        vivas = [(e, c, i) for e, c, i in self._admitidas[fondo] if i in fases[e].get(c, {})]
+        self._admitidas[fondo] = vivas
+        if not vivas:
+            return False
+        menor_e, menor_c, menor_i = min(vivas, key=lambda eci: fases[eci[0]][eci[1]][eci[2]].arousal)
+        menor = fases[menor_e][menor_c][menor_i]
+        if arousal <= menor.arousal:
+            return False
+        del fases[menor_e][menor_c][menor_i]
+        self._admitidas[fondo].remove((menor_e, menor_c, menor_i))
+        self.desplazamientos[menor_e] = self.desplazamientos.get(menor_e, 0) + 1
+        self.amplitud_agotada = True
+        self._anotar(menor, None, "desplazada")
+        return True
+
     def _limitar(self, antes: float, despues: float, autor: Optional[Autor] = None) -> float:
         """Recorta un cambio de arousal a la fuerza máxima por pieza (el Core, sin límite)."""
         if _exento(self.exento, autor):
@@ -289,10 +328,14 @@ class Onda:
         existente = fase.get(canal, {}).get(pieza.id)
         antes = existente.arousal if existente is not None else 0.0
         etapa = "acc" if fase is self.reactiva.acc else "ev"
-        resultado = self._cobrar(autor, 0 if existente is not None else 1, antes, self._limitar(antes, pieza.arousal, autor), canal,
-                                 etapa)
+        deseado = self._limitar(antes, pieza.arousal, autor)
+        nueva = existente is None and not _exento(self.exento, autor)
+        hueco = nueva and self._llena(etapa) and self._desplazar(self._fondo(etapa), deseado)
+        resultado = self._cobrar(autor, 0 if existente is not None or hueco else 1, antes, deseado, canal, etapa)
         if resultado is None:
             return False
+        if nueva:
+            self._admitidas[self._fondo(etapa)].append((etapa, canal, pieza.id))
         cambios = None
         if resultado != pieza.arousal:
             cambios = {"arousal_limitado": (pieza.arousal, resultado)}
