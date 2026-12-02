@@ -1,14 +1,18 @@
-"""Evaluación de IdA en MiniGrid (G1, ``docs/DISENO_MINIGRID.md``, secciones 5.4 y 6).
+"""Evaluación de IdA en MiniGrid (G1 y G3, ``docs/DISENO_MINIGRID.md``, secciones 5.4 y 6).
 
 Por cada entorno, N episodios (``--episodios``) con la semilla base (``--semilla``). Cada episodio es una vida nueva sin
 herencia (un individuo recién nacido, con el arquetipo Equilibrado), con el manual estricto del mundo salvo con
 ``--sin-manual``. La semilla del episodio (la del entorno y la del organismo) sale de ``Azar(semilla).derivar(k)``.
 
-Mide por entorno: tasa de éxito (llegar a la meta) con su IC 95 % de Wilson, recompensa media de MiniGrid (diagnóstico:
+Mide por entorno: tasa de éxito (cumplir el objetivo de la misión: llegar a la meta en G1 y DoorKey, abrir la puerta,
+coger el objeto pedido; G3) con su IC 95 % de Wilson, recompensa media de MiniGrid (diagnóstico:
 el organismo no la ve), pasos del entorno medios (todos y en los éxitos), latidos, causas de fin (meta, lava, tiempo,
 latidos agotados, otra), latidos cortados por la guillotina, ms por latido y las constantes por sistema de O22 (media por
 episodio con IC 95 %). De cada fallo guarda el diagnóstico (posición real final, pasos, causa). G2: el error de posición
-de la integración de trayectoria (máximo por episodio, medido en cada latido) y las correcciones de deriva.
+de la integración de trayectoria (máximo por episodio, medido en cada latido) y las correcciones de deriva. G3: los
+hitos de cada episodio para diagnosticar los fallos (misión reconocida, objetivo, cogidas, soltadas, activaciones, paso de
+la primera llave en la mano y de la primera puerta abierta, lo que lleva al final, casillas visitadas y las de los
+últimos 60 pasos). ``--nivel 1`` (G1, por defecto) o ``--nivel 2`` (G3) elige las tareas si no se da ``--entorno``.
 
 ``--azar``: referencia sin organismo, una política aleatoria uniforme sobre las 7 acciones de MiniGrid (con su propia
 semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida aunque la máquina esté cargada), como en
@@ -21,6 +25,7 @@ Uso:
     python herramientas/evaluar_minigrid.py --entorno MiniGrid-Empty-5x5-v0 --episodios 50 --semilla 31
     python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --sin-manual --salida datos/evaluacion/minigrid/g1_sin_manual_31.json
     python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --azar
+    python herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --plazo-logico 40
 """
 
 import argparse
@@ -44,6 +49,11 @@ from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
 
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
+ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
+               "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
+NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3}
+HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar", "primera_llave", "puerta_abierta",
+         "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")
 EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
 RESERVADAS = range(1000, 1010)
 LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
@@ -63,6 +73,18 @@ def _media(xs: List[float]) -> Optional[float]:
     return round(sum(xs) / len(xs), 3) if xs else None
 
 
+def _origen(onda: Any, accion: Any) -> str:
+    """Diagnóstico: «estrategia · verbo» de la acción del latido, o «sin candidatos» si el Tribunal no tuvo ninguno."""
+    c = accion.carga
+    if str(c.get("motivo", "")) == "sin candidatos":
+        return "sin candidatos"
+    est_id = (c.get("origen") or {}).get("estrategia", "")
+    est = onda.estrategias.get(est_id) if est_id else None
+    nombre = est.carga.get("nombre") if est is not None else (str(est_id).split(":")[0] if est_id else "?")
+    verbo = getattr(c.get("verbo"), "value", c.get("verbo"))
+    return f"{nombre} · {verbo}"
+
+
 def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
     """Un episodio con la política aleatoria uniforme sobre las acciones de MiniGrid."""
     rng = random.Random(semilla)
@@ -74,7 +96,8 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
 
 
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
-                    plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False) -> Dict[str, Any]:
+                    plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False,
+                    latidos_por_paso: int = LATIDOS_POR_PASO) -> Dict[str, Any]:
     from ida.mundos.minigrid import MundoMiniGrid
 
     m = MundoMiniGrid(entorno=entorno)
@@ -99,19 +122,27 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 acumulador = Constantes(org) if constantes else None
 
                 errores = [0]
+                acciones: Dict[str, int] = {}
 
-                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador, errores: List[int] = errores) -> None:
+                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador, errores: List[int] = errores,
+                           acciones: Dict[str, int] = acciones) -> None:
                     if c is not None:
                         c.latir(o, onda)
                     errores[0] = max(errores[0], m.error_posicion())
-                vividos = org.vivir(LATIDOS_POR_PASO * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
-                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0]}
+                    accion = onda.ef("Accion").get("Accion")
+                    if accion is not None:
+                        clave = _origen(onda, accion)
+                        acciones[clave] = acciones.get(clave, 0) + 1
+                vividos = org.vivir(latidos_por_paso * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
+                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0],
+                        "acciones": dict(sorted(acciones.items(), key=lambda kv: -kv[1])[:8])}
                 const_ep = acumulador.cerrar(org) if acumulador is not None else None
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
-            fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": causa == "meta", "causa_fin": causa,
+            fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]), "causa_fin": causa,
                     "recompensa": diag["recompensa"], "pasos": diag["pasos"], "max_pasos": diag["max_pasos"],
-                    "pos_final": diag["pos"], "correcciones": diag["correcciones"], "t_segundos": round(time.perf_counter() - t_ep, 3), **vida}
+                    "pos_final": diag["pos"], "correcciones": diag["correcciones"], "t_segundos": round(time.perf_counter() - t_ep, 3),
+                    **{h: diag.get(h) for h in HITOS}, **vida}
             if const_ep is not None:
                 fila["constantes"] = const_ep
             latidos_total += int(vida["latidos"])
@@ -142,7 +173,8 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
         "correcciones": sum(int(f["correcciones"]) for f in filas),
         "ms_por_latido": round(1000.0 * t_total / max(1, latidos_total), 3),
         "t_segundos": round(t_total, 1),
-        "fallos": [{k: f[k] for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final")}
+        "misiones_no_reconocidas": sum(1 for f in filas if not f["mision_reconocida"]),
+        "fallos": [{k: f.get(k) for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final", "acciones") + HITOS}
                    for f in filas if not f["exito"]],
         "por_episodio": filas,
     }
@@ -160,13 +192,17 @@ def imprimir(res: Dict[str, Any]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Evaluación de IdA en MiniGrid (G1)")
-    parser.add_argument("--entorno", action="append", help="Entorno de MiniGrid (se puede repetir); por defecto, los de G1")
+    parser = argparse.ArgumentParser(description="Evaluación de IdA en MiniGrid (G1 y G3)")
+    parser.add_argument("--entorno", action="append", help="Entorno de MiniGrid (se puede repetir); por defecto, los del nivel")
+    parser.add_argument("--nivel", type=int, choices=sorted(NIVELES), default=1,
+                        help="Banco de tareas: 1 (G1, navegación) o 2 (G3, objetos)")
     parser.add_argument("--episodios", type=int, default=50)
     parser.add_argument("--semilla", type=int, default=31)
     parser.add_argument("--sin-manual", action="store_true", help="Sin el manual del mundo: solo la experiencia")
     parser.add_argument("--azar", action="store_true", help="Referencia: política aleatoria uniforme, sin organismo")
     parser.add_argument("--plazo-logico", type=float, default=None, help="Guillotina lógica: operaciones por ms de plazo")
+    parser.add_argument("--latidos-por-paso", type=int, default=LATIDOS_POR_PASO,
+                        help="Tope de latidos por paso permitido (20; más bajo solo para diagnosticar)")
     parser.add_argument("--sin-constantes", action="store_true", help="No calcula las constantes por sistema (O22)")
     parser.add_argument("--salida", default=None, help="JSON de salida (p. ej. datos/evaluacion/minigrid/g1_31.json)")
     parser.add_argument("--quiet", action="store_true")
@@ -175,11 +211,11 @@ def main() -> int:
         parser.error("las semillas 1000 a 1009 están reservadas (G5)")
     if args.azar and args.sin_manual:
         parser.error("--azar no usa el organismo: --sin-manual no tiene sentido con él")
-    entornos = args.entorno or list(ENTORNOS_G1)
+    entornos = args.entorno or list(NIVELES[args.nivel])
     resultados = []
     for entorno in entornos:
         res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
-                              not args.sin_constantes, args.quiet)
+                              not args.sin_constantes, args.quiet, args.latidos_por_paso)
         imprimir(res)
         resultados.append(res)
     if args.salida:
@@ -193,6 +229,7 @@ def main() -> int:
             "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
             "plazo_logico": args.plazo_logico,
             "herencia": False,
+            "latidos_por_paso": args.latidos_por_paso,
             "entornos": resultados,
         }
         with open(args.salida, "w", encoding="utf-8") as f:

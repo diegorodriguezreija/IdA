@@ -30,6 +30,11 @@ class Regulacion(Componente):
 
     FUERZA_POR_PIEZA = 1.0   # potencia / amplitud
     FACTOR_AMPLITUD = 0.45   # amplitud = factor × amplitud base del perfil (escasez de atención)
+    # G3, parte A (D14): presupuesto propio de la etapa de Actuar (candidatos de acción nuevos por latido), separado del de
+    # la percepción. 4: la capacidad de la memoria de trabajo (Cowan, 2001) y la selección de respuestas de una en una
+    # (Pashler, 1994). Es un límite cognitivo, igual en todos los mundos (no una escala del mundo); con los datos de G3
+    # (como mucho 4 candidatos nuevos por latido en Crafter y 3 en MiniGrid) no recorta, pero acota.
+    AMPLITUD_ACCION = 4
 
     def ritmo(self, soma: Soma, frecuencia_base_ms: float, amplitud_base: int) -> Tuple[float, int, float]:
         """Frecuencia (plazo en ms), amplitud y potencia del próximo latido según el estado del cuerpo.

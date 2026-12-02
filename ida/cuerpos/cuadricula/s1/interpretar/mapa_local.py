@@ -5,7 +5,8 @@ En este orden:
    acción salió y la casilla no cambió, también («no la cambia»): así un primer intento real corrige lo inferido. Y
    los cierres: una casilla que el propio individuo cambió con USAR a algo por donde no pasa un peligro.
 2. Libres (lugares), ocupadas (algo encima de la casilla) y peligros (un agente peligroso encima), de las piezas
-   ``Exterocepcion``; ``mapa.ver_casillas``.
+   ``Exterocepcion``; ``mapa.ver_casillas``. Los lugares «por ver» (``datos["por_ver"]``, percepción activa del cuerpo
+   que gira, G3) no cuentan: aún no se sabe qué hay.
 3. ``mapa.yo_previo``: posición y orientación de este latido, para el contraste del siguiente.
 
 No actúa en los barridos: su trabajo va en ``aprender``, que el Core llama en ``Organismo._aprender`` (donde estaba
@@ -57,6 +58,8 @@ class MapaLocal(Componente):
             if not isinstance(pos, (list, tuple)) or len(pos) != 2:
                 continue
             p = (int(pos[0]), int(pos[1]))
+            if e.carga.get("datos", {}).get("por_ver"):
+                continue                 # percepción activa (G3): un lugar por ver no se sabe libre
             if e.rasgo("lugar") >= 0.5:
                 libres.add(p)
             elif e.carga.get("clase") != s.casillas.get(p):

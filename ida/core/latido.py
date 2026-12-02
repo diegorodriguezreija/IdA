@@ -107,7 +107,7 @@ class Organismo:
             soma.dormido = obs.dormido
         frecuencia, amplitud, potencia = self.regulacion.ritmo(soma, self.perfil.frecuencia_ms, self.perfil.amplitud)
         onda = Onda(self.ciclo, amplitud, frecuencia, self.ef_anterior, potencia_max=potencia, estrategias=self.estrategias,
-                    ops_por_ms=self.ops_por_ms)
+                    ops_por_ms=self.ops_por_ms, amplitud_accion=self.regulacion.AMPLITUD_ACCION)
         ctx = Contexto(
             onda,
             soma,

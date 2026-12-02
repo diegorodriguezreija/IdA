@@ -30,10 +30,125 @@
       "tipo": "requisito",
       "verbo": "USAR",
       "objetivo": "puerta",
-      "requiere_inventario": {"llave": null},
-      "requiere_cerca": ["puerta"],
+      "requiere_inventario": {
+        "llave": null
+      },
+      "requiere_cerca": [
+        "puerta"
+      ],
       "cita": "a key that the agent must pick up in order to unlock a door",
       "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py"
+    },
+    {
+      "id": "R02",
+      "tipo": "requisito",
+      "verbo": "COGER",
+      "objetivo": "llave",
+      "efecto": {
+        "llave": 1
+      },
+      "cita": "This environment has a key that the agent must pick up in order to unlock a door",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py"
+    },
+    {
+      "id": "R03",
+      "tipo": "requisito",
+      "verbo": "COGER",
+      "objetivo": "caja",
+      "efecto": {
+        "caja": 1
+      },
+      "cita": "The agent has to pick up a box which is placed in another room, behind a locked door.",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py"
+    },
+    {
+      "id": "R04",
+      "tipo": "requisito",
+      "verbo": "COGER",
+      "objetivo": "bola",
+      "efecto": {
+        "bola": 1
+      },
+      "cita": "The agent has to pick up an object which is behind a locked door.",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py"
+    },
+    {
+      "id": "M01",
+      "tipo": "mision",
+      "plantilla": "get to the green goal square",
+      "verbo": "COMER",
+      "objetivo": "meta",
+      "cita": "\"get to the green goal square\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/EmptyEnv/ (Mission Space); minigrid/envs/empty.py"
+    },
+    {
+      "id": "M02",
+      "tipo": "mision",
+      "plantilla": "reach the goal",
+      "verbo": "COMER",
+      "objetivo": "meta",
+      "cita": "\"reach the goal\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/FourRoomsEnv/ (Mission Space); minigrid/envs/fourrooms.py"
+    },
+    {
+      "id": "M03",
+      "tipo": "mision",
+      "plantilla": "use the key to open the door and then get to the goal",
+      "verbo": "COMER",
+      "objetivo": "meta",
+      "cita": "\"use the key to open the door and then get to the goal\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ],
+      "cita_pasos": "use the key to open the door and then get to the goal",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py"
+    },
+    {
+      "id": "M04",
+      "tipo": "mision",
+      "plantilla": "open the door",
+      "verbo": "USAR",
+      "objetivo": "puerta",
+      "cita": "\"open the door\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockEnv/ (Mission Space); minigrid/envs/unlock.py"
+    },
+    {
+      "id": "M05",
+      "tipo": "mision",
+      "plantilla": "pick up the {color} box",
+      "verbo": "COGER",
+      "objetivo": "caja",
+      "cita": "\"pick up the {color} box\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Mission Space); minigrid/envs/unlockpickup.py",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ],
+      "cita_pasos": "The agent has to pick up a box which is placed in another room, behind a locked door.",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py"
+    },
+    {
+      "id": "M06",
+      "tipo": "mision",
+      "plantilla": "pick up the {color} {obj_type}",
+      "verbo": "COGER",
+      "cita": "\"pick up the {color} {obj_type}\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Mission Space); minigrid/envs/keycorridor.py",
+      "objetivo_de": "obj_type",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ],
+      "cita_pasos": "The agent has to pick up an object which is behind a locked door.",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py"
     },
     {
       "id": "N01",
@@ -43,8 +158,17 @@
     {
       "id": "N02",
       "tipo": "nota",
-      "texto": "Que la llave abre la puerta de su mismo color no tiene cita literal en la documentación de los entornos (solo en el código: Door.toggle de minigrid/core/world_object.py). R01 no distingue colores: el color va en los datos de cada pieza y la clase no lo lleva. Se decide en G3."
+      "texto": "Que la llave abre la puerta de su mismo color no tiene cita literal en las páginas de DoorKey, Unlock, UnlockPickup ni KeyCorridor (buscado en sus docstrings de minigrid 3.3.0; solo está en el código: Door.toggle de minigrid/core/world_object.py). No se declara: R01 no distingue colores (el color va en los datos de cada pieza y la clase no lo lleva). Decidido en G3 (2/12/2026): queda para la experiencia; en estas cuatro tareas hay una sola llave y su color es el de la única puerta cerrada con llave, así que no se pone a prueba."
+    },
+    {
+      "id": "N03",
+      "tipo": "nota",
+      "texto": "G3 (2/12/2026): las misiones (tipo «mision») son la señal del episodio (obs[\"mission\"], que recibe todo agente). El adaptador reconoce sus plantillas fijas ({color} y {obj_type} son las palabras de la documentación) y declara el objetivo del episodio: cumplirlo sacia el hambre, como llegar a la meta en G1. Con manual, la plantilla reconocida entra como una meta (verbo y objetivo) del episodio; sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión sin plantilla queda en el diagnóstico y el episodio cuenta como fallo. En UnlockPickup y KeyCorridor la documentación da «drop» y «toggle» por «Unused» aunque hagan falta: no se cita."
     }
   ],
-  "inventario": ["llave", "bola", "caja"]
+  "inventario": [
+    "llave",
+    "bola",
+    "caja"
+  ]
 }

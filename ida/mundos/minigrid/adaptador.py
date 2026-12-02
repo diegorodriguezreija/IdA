@@ -16,7 +16,9 @@ Traducción al vocabulario común:
   (por distancia y posición) y la valoración es del organismo (``Valoracion``, con lo que cree la memoria).
 - **Lugares.** Las casillas contiguas a la vista (delante, izquierda y derecha; la de detrás no se ve) en las que el
   cuerpo puede entrar según las reglas de MiniGrid (``can_overlap``: vacía, baldosa, meta, lava o puerta abierta), con
-  ``lugar`` y ``proximidad``.
+  ``lugar`` y ``proximidad``. Y las contiguas que el cuerpo nunca ha visto (``Odometria.por_ver``, percepción activa,
+  G3), o que ha dejado fuera de la vista y no recuerda como pared, con ``datos["por_ver"]``: ir a una es girarse a
+  mirarla.
 - **Propiocepción.** El rumbo (``cuerpo["orientacion"]``, de ``obs["direction"]``), lo que lleva en la mano
   (``inventario``), lo que tiene delante (``cuerpo["delante"]``), la clase de cada casilla a la vista
   (``cuerpo["casillas"]``) y si el último avance tuvo éxito (``cuerpo["avance"]``: True, False o None si no avanzó).
@@ -37,11 +39,28 @@ y la posición de cada pieza están en el marco propio del cuerpo (origen donde 
 avance que tuvo éxito (rumbo y ``cuerpo["avance"]``) y lo visto en coordenadas relativas. La posición real
 (``env.agent_pos``) solo se usa para medir (``diagnostico()``, con el error de posición) y para saber si el avance
 movió el cuerpo (propiocepción). El andamio de G1 ya no está (``tests/test_minigrid.py::test_sin_andamio_g1``).
+
+**ESPERAR gasta un paso (G3).** Si en un latido el organismo no toca el mundo (ESPERAR o ACECHAR sin verbo propio,
+o una intención que el Motor no traduce), antes de la observación siguiente el mundo da un paso con ``done``, la acción
+que no hace nada (en estas tareas no termina el episodio: ``MiniGridEnv.step`` la ignora y cuenta el paso), como el
+``noop`` de Crafter: el tiempo y el hambre corren aunque no se actúe. ESPERAR no se declara como verbo del mundo, para no
+cambiar lo que depende de que el mundo deje esperar (``SeguirEnMovimiento``, ACECHAR).
+
+**La misión como señal (G3).** El objetivo cambia por episodio y lo dice ``obs["mission"]``, que reciben todos los agentes
+(y que va en ``Observacion.mensaje``, que el organismo no lee). Este adaptador reconoce las plantillas fijas de las
+misiones (hechos de tipo «mision» del manual, cada uno con su cita literal de *Mission Space*) y declara el objetivo del
+episodio, (verbo, clase, color): llegar a la meta verde (COMER meta), abrir la puerta (USAR puerta) o coger el objeto de
+ese color y ese tipo (COGER). Es conocimiento de MiniGrid que vive aquí. Cumplirlo, juzgado con el estado del mundo y no
+con la recompensa, sacia el hambre, como llegar a la meta en G1 (referente: en los experimentos con animales, una señal
+indica qué respuesta da comida). Con manual, la plantilla reconocida entra como una meta del episodio (``manual()``);
+sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión que no casa con
+ninguna plantilla queda en el diagnóstico (``mision_reconocida``) y el episodio cuenta como fallo.
 """
 
 import copy
 import json
 import os
+import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.cuerpos.cuadricula import Cuadricula
@@ -69,8 +88,13 @@ ACCIONES = {"left": 0, "right": 1, "forward": 2, "pickup": 3, "drop": 4, "toggle
 PRIMITIVAS_CUERPO = {"izquierda": "left", "derecha": "right", "avanzar": "forward",
                      Verbo.COMER.value: "forward",      # llegar a la meta es avanzar sobre ella
                      Verbo.COGER.value: "pickup", Verbo.SOLTAR.value: "drop", Verbo.USAR.value: "toggle"}
+NECESIDAD = "hambre"      # cumplir la misión sacia el hambre (decisión 3 del autor; G3)
+ESPERA = "done"           # la acción que no hace nada («Unused» en estas tareas; ``MiniGridEnv.step``: ``pass``)
 MAX_SINERGIA = 3          # dar media vuelta y avanzar: dos giros y un avance en una Actuación
-ENTORNOS = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
+ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
+ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
+               "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
+ENTORNOS = ENTORNOS_G1 + ENTORNOS_G3
 LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
          "agente": "A", VACIO: "."}
 
@@ -83,12 +107,19 @@ def _t(es: str, en: str) -> Dict[str, str]:
 OPCIONES = [
     opcion("entorno", "opcion", ENTORNOS[0],
            _t("Entorno", "Environment"),
-           _t("Entorno de MiniGrid (G1: navegación).", "MiniGrid environment (G1: navigation)."),
+           _t("Entorno de MiniGrid (G1: navegación; G3: objetos).", "MiniGrid environment (G1: navigation; G3: objects)."),
            valores=list(ENTORNOS),
            etiquetas_valores={"MiniGrid-Empty-5x5-v0": _t("Sala vacía 5×5", "Empty room 5×5"),
                               "MiniGrid-Empty-8x8-v0": _t("Sala vacía 8×8", "Empty room 8×8"),
                               "MiniGrid-Empty-16x16-v0": _t("Sala vacía 16×16", "Empty room 16×16"),
-                              "MiniGrid-FourRooms-v0": _t("Cuatro habitaciones", "Four rooms")}),
+                              "MiniGrid-FourRooms-v0": _t("Cuatro habitaciones", "Four rooms"),
+                              "MiniGrid-DoorKey-5x5-v0": _t("Llave y puerta 5×5", "Door and key 5×5"),
+                              "MiniGrid-DoorKey-6x6-v0": _t("Llave y puerta 6×6", "Door and key 6×6"),
+                              "MiniGrid-DoorKey-8x8-v0": _t("Llave y puerta 8×8", "Door and key 8×8"),
+                              "MiniGrid-Unlock-v0": _t("Abrir la puerta", "Unlock"),
+                              "MiniGrid-UnlockPickup-v0": _t("Abrir y coger", "Unlock and pick up"),
+                              "MiniGrid-KeyCorridorS3R1-v0": _t("Pasillo con llave S3R1", "Key corridor S3R1"),
+                              "MiniGrid-KeyCorridorS3R2-v0": _t("Pasillo con llave S3R2", "Key corridor S3R2")}),
 ]
 
 
@@ -98,6 +129,40 @@ def cargar_manual() -> Dict[str, Any]:
         datos = dict(json.load(f))
     return {"nombre": datos["nombre"], "fuentes": datos.get("fuentes", {}), "hechos": list(datos["hechos"]),
             "inventario": list(datos.get("inventario", INVENTARIO))}
+
+
+# Palabras de las plantillas de misión (las de la documentación) -> palabras de la percepción.
+TIPOS_MISION = {"box": "caja", "ball": "bola", "key": "llave"}
+Objetivo = Tuple[str, str, Optional[str]]     # (verbo, clase, color o None): lo que pide la misión del episodio
+
+
+def plantillas(manual: Dict[str, Any]) -> List[Tuple["re.Pattern[str]", Dict[str, Any]]]:
+    """Las plantillas de misión del manual (hechos de tipo «mision»), como expresiones regulares exactas: ``{color}`` y
+    ``{obj_type}`` solo admiten las palabras que la documentación dice que pueden ir ahí."""
+    salida = []
+    for h in manual.get("hechos", []):
+        if h.get("tipo") != "mision":
+            continue
+        patron = re.escape(str(h["plantilla"]))
+        patron = patron.replace(re.escape("{color}"), "(?P<color>" + "|".join(COLORES) + ")")
+        patron = patron.replace(re.escape("{obj_type}"), "(?P<obj_type>" + "|".join(TIPOS_MISION) + ")")
+        salida.append((re.compile("^" + patron + "$"), h))
+    return salida
+
+
+def objetivo_de_mision(mision: str, manual: Dict[str, Any]) -> Optional[Tuple[Objetivo, str]]:
+    """G3, la misión como señal: (objetivo del episodio, id de la plantilla) si la misión casa con una plantilla fija del
+    manual; None si no (no se interpreta lenguaje libre)."""
+    for patron, h in plantillas(manual):
+        m = patron.match(mision.strip())
+        if m is None:
+            continue
+        grupos = m.groupdict()
+        # El objetivo lo da la plantilla, o la palabra de la misión que dice ``objetivo_de`` (``{obj_type}``).
+        clase = TIPOS_MISION[grupos["obj_type"]] if h.get("objetivo_de") == "obj_type" else str(h["objetivo"])
+        color = COLORES.get(grupos["color"]) if grupos.get("color") else None
+        return (str(h["verbo"]), clase, color), str(h["id"])
+    return None
 
 
 def _dist(a: Pos, b: Pos) -> int:
@@ -132,6 +197,10 @@ class MundoMiniGrid(Mundo):
         self._avance: Optional[bool] = None
         self.odometria = Odometria()      # integración de trayectoria del cuerpo (G2)
         self.correcciones: List[Pos] = []
+        self.objetivo: Optional[Objetivo] = None    # G3: lo que pide la misión del episodio (None: no reconocida)
+        self.plantilla: Optional[str] = None
+        self.hitos: Dict[str, Any] = {}              # solo para medir (diagnóstico de los fallos)
+        self._actuado = True       # si desde la última observación se tocó el mundo (ESPERAR gasta un paso, G3)
 
     @classmethod
     def opciones(cls) -> List[Dict[str, Any]]:
@@ -143,10 +212,17 @@ class MundoMiniGrid(Mundo):
             self.env = self._gym.make(self.entorno, disable_env_checker=True)
         self._obs, _ = self.env.reset(seed=semilla)
         self.t, self.fin, self.saciado, self.muerto = 0, False, False, False
+        self._actuado = True       # la primera observación no gasta paso
         self.recompensa, self.causa_fin, self._avance = 0.0, None, None
         self.odometria.nacer()
         self._nacimiento = self._posicion_real()   # solo para medir el error de posición
         self.correcciones = []
+        mision = str(self._obs.get("mission", ""))
+        reconocida = objetivo_de_mision(mision, self._manual)
+        self.objetivo, self.plantilla = reconocida if reconocida is not None else (None, None)
+        self.hitos = {"mision": mision, "mision_reconocida": reconocida is not None, "coger": 0, "soltar": 0,
+                      "activar": 0, "primera_llave": None, "puerta_abierta": None, "visitadas": {self._nacimiento},
+                      "recientes": [self._nacimiento]}
 
     def cerrar(self) -> None:
         if self.env is not None:
@@ -170,6 +246,11 @@ class MundoMiniGrid(Mundo):
         """De (delante, derecha) a la posición relativa en los ejes de la brújula (este = +x, sur = +y)."""
         (dx, dy), (adelante, derecha) = self._rumbo(), rel
         return adelante * dx - derecha * dy, adelante * dy + derecha * dx
+
+    def _de_brujula(self, b: Pos) -> Pos:
+        """De la posición relativa en los ejes de la brújula a (delante, derecha); inversa de ``_en_brujula``."""
+        dx, dy = self._rumbo()
+        return b[0] * dx + b[1] * dy, -b[0] * dy + b[1] * dx
 
     # --- percepción ----------------------------------------------------------
     def _vistas(self) -> List[Tuple[Pos, str, Optional[str], Optional[str]]]:
@@ -208,6 +289,9 @@ class MundoMiniGrid(Mundo):
                 "descanso": 100.0}
 
     def observar(self) -> Observacion:
+        if not self._actuado and not self.fin:
+            self.ejecutar_primitivas([ESPERA])        # un latido sin acción en el mundo también gasta tiempo
+        self._actuado = False
         vistas = sorted(self._vistas(), key=lambda v: (abs(v[0][0]) + abs(v[0][1]), v[0]))
         correccion = self.odometria.percibir({self._en_brujula(rel): CLASES.get(tipo, VACIO) for rel, tipo, _, _ in vistas})
         if correccion is not None:
@@ -235,6 +319,13 @@ class MundoMiniGrid(Mundo):
                                        {"pos": pos, "rel": rel}))
             if rel == (1, 0):
                 delante = {"id": f"{clase}_{pos[0]}_{pos[1]}", "clase": clase}
+        for pos in self.odometria.por_ver(casillas):  # percepción activa (G3): vecinas fuera de la vista, para mirarlas
+            if self.odometria.mapa.get(pos) == CLASES["wall"]:
+                continue                               # una pared recordada no tiene nada que ver
+            brujula = (pos[0] - aqui[0], pos[1] - aqui[1])
+            rel = self._de_brujula(brujula)
+            lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},
+                                   {"pos": pos, "rel": rel, "por_ver": True}))
         orientacion = DIRECCIONES[int(self._obs["direction"])]
         return Observacion(ubicacion=f"celda_{aqui[0]}_{aqui[1]}", entidades=entidades + lugares, vitales=self._vitales(),
                            inventario=self._inventario(),
@@ -243,7 +334,20 @@ class MundoMiniGrid(Mundo):
                            mensaje=str(self._obs.get("mission", "")))
 
     def manual(self) -> Dict[str, Any]:
-        return copy.deepcopy(self._manual)
+        """El manual estricto y, si la misión del episodio casa con una de sus plantillas (G3), las metas del episodio:
+        hechos «meta» con el verbo y el objetivo de la plantilla (sin color: la clase no lo lleva, N02), precedidos de
+        los pasos que la misión nombra (``pasos``: «use the key to open the door and then get to the goal» nombra abrir
+        la puerta), todos con la necesidad que sacia cumplir la misión (``NECESIDAD``). Se lee al nacer, después de
+        ``reiniciar``."""
+        manual = copy.deepcopy(self._manual)
+        if self.objetivo is not None:
+            hecho = next(h for h in manual["hechos"] if h.get("id") == self.plantilla)
+            verbo, clase, _ = self.objetivo
+            metas = [(str(v), str(o)) for v, o in hecho.get("pasos", [])] + [(verbo, clase)]
+            for i, (v, o) in enumerate(metas):
+                manual["hechos"].append({"id": f"{self.plantilla}@episodio.{i + 1}", "tipo": "meta", "verbo": v, "objetivo": o,
+                                         "necesidad": NECESIDAD, "cita": self.hitos.get("mision", "")})
+        return manual
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
     def registro(self) -> Registro:
@@ -261,6 +365,7 @@ class MundoMiniGrid(Mundo):
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
         """Ejecuta las primitivas en orden (hasta que termine el episodio) y mide antes y después. ``exito`` queda en
         True: juzga el Motor del cuerpo con ``medidas`` (inventario antes y después, qué claves son objetos y si avanzó)."""
+        self._actuado = True
         base = self._base
         inventario_antes = self._inventario()
         vitales_antes = self._vitales()
@@ -273,14 +378,21 @@ class MundoMiniGrid(Mundo):
             self._obs, recompensa, terminado, truncado, _ = self.env.step(ACCIONES[primitiva])
             self.t += 1
             self.recompensa += float(recompensa)
+            despues = self._posicion_real()
+            self._anotar_hitos(primitiva, delante, despues)
             if primitiva == "forward":
-                self._avance = self._posicion_real() != antes
+                self._avance = despues != antes
                 if self._avance:
                     self.odometria.avanzar(DIRECCIONES[int(self._obs["direction"])])
             if terminado:
                 tipo = delante.type if delante is not None else None
-                self.causa_fin = {"goal": "meta", "lava": "lava"}.get(str(tipo), "otra")
-                self.saciado = self.causa_fin == "meta"
+                if tipo == "lava":
+                    self.causa_fin = "lava"
+                elif self._cumple_objetivo(primitiva, delante):
+                    self.causa_fin = "meta" if tipo == "goal" else "objetivo"
+                else:
+                    self.causa_fin = "otra"
+                self.saciado = self.causa_fin in ("meta", "objetivo")
                 self.muerto = self.causa_fin == "lava"
                 self.fin = True
             elif truncado:
@@ -288,7 +400,8 @@ class MundoMiniGrid(Mundo):
         vitales = self._vitales()
         delta = {k: round(vitales[k] - vitales_antes[k], 4) for k in ("vitalidad", "alimentacion")
                  if vitales[k] != vitales_antes[k]}
-        return Efecto(True, delta, obtenido="meta" if self.saciado and delta.get("alimentacion", 0.0) > 0 else None,
+        obtenido = self.objetivo[1] if self.objetivo is not None else None
+        return Efecto(True, delta, obtenido=obtenido if self.saciado and delta.get("alimentacion", 0.0) > 0 else None,
                       muerte=self.muerto,
                       medidas={"inventario_antes": inventario_antes, "inventario_despues": self._inventario(),
                                "objetos": list(INVENTARIO), "avance": self._avance})
@@ -296,15 +409,58 @@ class MundoMiniGrid(Mundo):
     def terminado(self) -> bool:
         return self.fin
 
+    # --- G3: el objetivo del episodio (la misión como señal) -------------------
+    def _cumple_objetivo(self, primitiva: str, delante: Any) -> bool:
+        """Si lo que acaba de terminar el episodio cumple el objetivo de la misión, con el estado del mundo (no con la
+        recompensa): llegar a la meta (avanzar sobre ella), abrir la puerta (activarla y que quede abierta) o coger el
+        objeto de esa clase y ese color. Sin misión reconocida, nada lo cumple."""
+        if self.objetivo is None or delante is None:
+            return False
+        verbo, clase, color = self.objetivo
+        tipo = CLASES.get(str(delante.type))
+        if verbo == Verbo.COMER.name:
+            return primitiva == "forward" and tipo == clase
+        if verbo == Verbo.USAR.name:
+            return primitiva == "toggle" and tipo == clase and bool(getattr(delante, "is_open", False))
+        if verbo == Verbo.COGER.name:
+            llevado = self._base.carrying
+            return (primitiva == "pickup" and llevado is not None and CLASES.get(str(llevado.type)) == clase
+                    and (color is None or COLORES.get(str(llevado.color)) == color))
+        return False
+
+    def _anotar_hitos(self, primitiva: str, delante: Any, pos: Pos) -> None:
+        """Solo para medir: hitos del episodio para diagnosticar los fallos (coger, soltar, activar, primera llave en la
+        mano, primera puerta abierta, casillas visitadas y las de los últimos 60 pasos)."""
+        h, paso = self.hitos, self.t
+        if primitiva in ("pickup", "drop", "toggle"):
+            h[{"pickup": "coger", "drop": "soltar", "toggle": "activar"}[primitiva]] += 1
+        llevado = self._base.carrying
+        if h["primera_llave"] is None and llevado is not None and llevado.type == "key":
+            h["primera_llave"] = paso
+        abierta = primitiva == "toggle" and delante is not None and delante.type == "door" and bool(delante.is_open)
+        if h["puerta_abierta"] is None and abierta:
+            h["puerta_abierta"] = paso
+        h["visitadas"].add(pos)
+        h["recientes"] = (h["recientes"] + [pos])[-60:]
+
     # --- diagnóstico, solo para medir ----------------------------------------
     def diagnostico(self) -> Dict[str, Any]:
         """Solo para medir (como el canal de diagnóstico de Crafter (B7)): la posición real, la recompensa de MiniGrid, la causa
         del fin («meta», «lava», «tiempo», «otra» o None si no ha terminado), los pasos y el error de posición de la
         integración de trayectoria (G2): la distancia entre la posición integrada y la real contada desde el nacimiento,
         y las correcciones de deriva. El organismo no lo lee."""
+        h = self.hitos
+        llevado = self._base.carrying
         return {"pos": list(self._posicion_real()), "recompensa": round(self.recompensa, 4), "causa_fin": self.causa_fin,
+                "exito": self.causa_fin in ("meta", "objetivo"),
                 "pasos": self.t, "max_pasos": int(self._base.max_steps), "error_posicion": self.error_posicion(),
-                "correcciones": len(self.correcciones)}
+                "correcciones": len(self.correcciones),
+                "mision": h.get("mision"), "mision_reconocida": h.get("mision_reconocida"),
+                "objetivo": list(self.objetivo) if self.objetivo is not None else None,
+                "llevado_al_final": f"{llevado.color} {llevado.type}" if llevado is not None else None,
+                "coger": h.get("coger", 0), "soltar": h.get("soltar", 0), "activar": h.get("activar", 0),
+                "primera_llave": h.get("primera_llave"), "puerta_abierta": h.get("puerta_abierta"),
+                "casillas_visitadas": len(h.get("visitadas", ())), "casillas_ultimas_60": len(set(h.get("recientes", ())))}
 
     def error_posicion(self) -> int:
         """Solo para medir: |posición integrada − (posición real − nacimiento)|, en casillas (Manhattan)."""
@@ -313,7 +469,7 @@ class MundoMiniGrid(Mundo):
 
     # --- resultados y vista --------------------------------------------------
     def puntuacion(self) -> Dict[str, Any]:
-        return {"exito": self.causa_fin == "meta", "recompensa": round(self.recompensa, 4), "pasos": self.t,
+        return {"exito": self.causa_fin in ("meta", "objetivo"), "recompensa": round(self.recompensa, 4), "pasos": self.t,
                 "causa_fin": self.causa_fin}
 
     def vista(self) -> str:

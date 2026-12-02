@@ -71,7 +71,10 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
         assert tuple(o.cuerpo["orientacion"]) == tuple(int(v) for v in base.dir_vec)
         for e in o.entidades:
             x, y = e.datos["pos"]
-            if e.rasgos.get("lugar"):
+            if e.datos.get("por_ver"):     # percepción activa (G3): vecina que el cuerpo nunca ha visto
+                assert (x, y) not in o.cuerpo["casillas"], e.id      # fuera de la vista ahora
+                assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
+            elif e.rasgos.get("lugar"):
                 celda = base.grid.get(x + nx, y + ny)
                 assert celda is None or celda.can_overlap(), e.id
                 assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
@@ -86,11 +89,12 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
 
 
 def test_no_ve_detras_ni_a_traves_de_las_paredes() -> None:
-    """La casilla de detrás nunca es un lugar (no se ve) y lo que MiniGrid marca «unseen» no llega."""
+    """La casilla de detrás nunca es algo visto (solo puede ser un lugar «por ver», G3) y lo que MiniGrid marca «unseen» no
+    llega."""
     m = MundoMiniGrid(entorno="MiniGrid-FourRooms-v0")
     m.reiniciar(32)
     for o in _paseo(m, 40, 32):
-        rels = {tuple(e.datos["rel"]) for e in o.entidades}
+        rels = {tuple(e.datos["rel"]) for e in o.entidades if not e.datos.get("por_ver")}
         assert all(adelante >= 0 for adelante, _ in rels)
         assert (-1, 0) not in rels
     assert all(t != "unseen" for _, t, _, _ in m._vistas())
@@ -131,7 +135,9 @@ def test_manual_con_citas_literales() -> None:
     for h in manual["hechos"]:
         if h["tipo"] == "nota":
             continue
-        for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad"))):
+        assert not h.get("pasos") or h.get("cita_pasos"), f"{h['id']}: pasos sin cita"
+        for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad")),
+                            (h.get("cita_pasos"), h.get("lugar_pasos"))):
             if not cita:
                 continue
             fichero = re.search(r"minigrid/(envs/\w+\.py)", lugar)
@@ -322,3 +328,144 @@ def test_odometria_no_corrige_si_hay_dos_alternativas() -> None:
     o.posicion = (1, 0)
     o.percibir({(x, y): c for (x, y), c in escena.items() if abs(x) <= 3 and abs(y) <= 3 and (x, y) != (0, 0)})
     assert o.correcciones == 0
+
+
+# --- G3: la misión como señal --------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("mision, esperado", [
+    ("get to the green goal square", ("COMER", "meta", None)),
+    ("reach the goal", ("COMER", "meta", None)),
+    ("use the key to open the door and then get to the goal", ("COMER", "meta", None)),
+    ("open the door", ("USAR", "puerta", None)),
+    ("pick up the purple box", ("COGER", "caja", "morado")),
+    ("pick up the red ball", ("COGER", "bola", "rojo")),
+    ("pick up the grey key", ("COGER", "llave", "gris")),
+])
+def test_plantillas_de_mision(mision: str, esperado: Any) -> None:
+    reconocida = adaptador.objetivo_de_mision(mision, adaptador.cargar_manual())
+    assert reconocida is not None and reconocida[0] == esperado
+
+
+@pytest.mark.parametrize("mision", ["pick up the pink box", "go to the red ball", "open the door please", ""])
+def test_sin_lenguaje_libre(mision: str) -> None:
+    """Lo que no casa con una plantilla fija no se interpreta."""
+    assert adaptador.objetivo_de_mision(mision, adaptador.cargar_manual()) is None
+
+
+@pytest.mark.parametrize("entorno", adaptador.ENTORNOS)
+def test_cada_tarea_tiene_su_mision_y_su_meta(entorno: str) -> None:
+    """Cada tarea del banco reconoce su misión; con manual, la meta del episodio entra como hecho «meta»."""
+    m = MundoMiniGrid(entorno=entorno)
+    m.reiniciar(31)
+    assert m.diagnostico()["mision_reconocida"] and m.objetivo is not None
+    metas = [h for h in m.manual()["hechos"] if h["tipo"] == "meta"]
+    assert (metas[-1]["verbo"], metas[-1]["objetivo"]) == m.objetivo[:2]
+    assert all(h["necesidad"] == "hambre" for h in metas)
+    con_puerta = any(t in entorno for t in ("DoorKey", "UnlockPickup", "KeyCorridor"))
+    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta")] if con_puerta else [])
+    assert "mission" not in str(m.observar().cuerpo)
+    m.cerrar()
+
+
+def test_mision_desconocida_es_fallo() -> None:
+    """Una misión sin plantilla: sin meta del episodio y, aunque MiniGrid termine con éxito, el episodio es un fallo."""
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    m.objetivo, m.plantilla = None, None
+    m.hitos["mision_reconocida"] = False
+    assert not any(h["tipo"] == "meta" for h in m.manual()["hechos"])
+    ef = m.ejecutar_primitivas(["forward", "forward", "right", "forward", "forward"])
+    assert m.terminado() and m.diagnostico()["causa_fin"] == "otra" and not m.diagnostico()["exito"]
+    assert "alimentacion" not in ef.delta or ef.delta["alimentacion"] < 0
+    m.cerrar()
+
+
+def _plan_bfs(m: MundoMiniGrid, destino: Any) -> List[str]:
+    """Primitivas para quedar delante de ``destino`` (posición real), por BFS sobre (posición, rumbo) en la rejilla real
+    (solo para preparar el test)."""
+    from collections import deque
+
+    base = m.env.unwrapped
+    inicio = (tuple(int(v) for v in base.agent_pos), int(base.agent_dir))
+    vec = adaptador.DIRECCIONES
+    previo: Dict[Any, Any] = {inicio: None}
+    cola = deque([inicio])
+    while cola:
+        (x, y), d = estado = cola.popleft()
+        if (x + vec[d][0], y + vec[d][1]) == tuple(destino):
+            pasos: List[str] = []
+            while previo[estado] is not None:
+                estado, accion = previo[estado]
+                pasos.append(accion)
+            return pasos[::-1]
+        dx, dy = vec[d]
+        celda = base.grid.get(x + dx, y + dy)
+        for siguiente, accion in ((((x, y), (d - 1) % 4), "left"), (((x, y), (d + 1) % 4), "right"),
+                                  (((x + dx, y + dy), d), "forward")):
+            if accion == "forward" and not (celda is None or celda.can_overlap()):
+                continue
+            if siguiente not in previo:
+                previo[siguiente] = (estado, accion)
+                cola.append(siguiente)
+    raise AssertionError("sin camino")
+
+
+def test_unlock_abrir_la_puerta_sacia() -> None:
+    """Unlock: coger la llave y abrir la puerta cumple la misión: termina con éxito y sube la alimentación."""
+    m = MundoMiniGrid(entorno="MiniGrid-Unlock-v0")
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    llave = next((x, y) for x in range(base.width) for y in range(base.height)
+                 if (c := base.grid.get(x, y)) is not None and c.type == "key")
+    m.ejecutar_primitivas(_plan_bfs(m, llave) + ["pickup"])
+    assert m.observar().inventario["llave"] == 1.0
+    puerta = next((x, y) for x in range(base.width) for y in range(base.height)
+                  if (c := base.grid.get(x, y)) is not None and c.type == "door")
+    ef = m.ejecutar_primitivas(_plan_bfs(m, puerta) + ["toggle"])
+    diag = m.diagnostico()
+    assert m.terminado() and diag["causa_fin"] == "objetivo" and diag["exito"]
+    assert ef.delta["alimentacion"] > 0 and ef.obtenido == "puerta"
+    assert diag["primera_llave"] is not None and diag["puerta_abierta"] is not None
+    m.cerrar()
+
+
+def test_esperar_gasta_un_paso() -> None:
+    """Un latido sin acción en el mundo (dos observaciones seguidas) gasta un paso con la acción que no hace nada: el
+    tiempo y el hambre corren; la primera observación tras nacer no gasta paso y «done» no termina el episodio."""
+    m = MundoMiniGrid(entorno="MiniGrid-DoorKey-5x5-v0")
+    m.reiniciar(31)
+    tope = m.env.unwrapped.max_steps
+    assert m.observar().vitales["alimentacion"] == 100.0 and m.t == 0
+    pos = m.diagnostico()["pos"]
+    obs = m.observar()
+    assert m.t == 1 and not m.terminado() and m.diagnostico()["pos"] == pos
+    assert obs.vitales["alimentacion"] == pytest.approx(100.0 * (1 - 1 / tope))
+    m.ejecutar_primitivas(["left"])
+    m.observar()
+    assert m.t == 2                                   # tras actuar, la observación no gasta paso
+    m.cerrar()
+
+
+def test_percepcion_activa_lugares_por_ver() -> None:
+    """Al nacer, la casilla de detrás no se ve: es un lugar «por ver» (detrás: rel = (-1, 0)); tras girarse a mirarla deja
+    de serlo y la que queda a la espalda pasa a serlo."""
+    m = MundoMiniGrid(entorno="MiniGrid-DoorKey-5x5-v0")
+    m.reiniciar(31)
+    por_ver = [e for e in m.observar().entidades if e.datos.get("por_ver")]
+    assert por_ver and all(e.rasgos["lugar"] == 1.0 for e in por_ver)
+    assert (-1, 0) in [tuple(e.datos["rel"]) for e in por_ver]
+    m.ejecutar_primitivas(["left", "left"])
+    assert not any(tuple(e.datos["rel"]) == (1, 0) for e in m.observar().entidades if e.datos.get("por_ver"))
+    m.cerrar()
+
+
+def test_en_crafter_perseguir_metas_no_sirve_al_hambre_ni_a_la_sed() -> None:
+    """G3 (regla 1.a del arquitecto): ninguna meta del manual de Crafter declara la necesidad que sacia, así que
+    PerseguirMetas no es elegible para hambre ni sed allí (comer o beber no pasa por S3)."""
+    import json as _json
+    from ida.mundos.crafter import adaptador as crafter
+
+    for nombre in crafter.MANUALES.values():
+        ruta = pathlib.Path(crafter.__file__).parent / nombre
+        hechos = _json.loads(ruta.read_text(encoding="utf-8"))["hechos"]
+        assert not any(h.get("tipo") == "meta" and h.get("necesidad") for h in hechos), nombre
