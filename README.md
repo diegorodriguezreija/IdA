@@ -119,7 +119,7 @@ Evaluación de Crafter con el protocolo oficial: `python herramientas/evaluar_cr
 
   *Sobre el presupuesto:* desde el 28/11/2026 se cuenta en pasos del entorno (`env.step`). Antes se contaba en latidos, y como un latido puede ejecutar dos primitivas, los «100 000 pasos» de versiones anteriores eran unos 103 000 pasos del entorno.
 
-  Versión publicada: etiqueta `crafter-publicacion-v1` (código medido: `crafter-m7`).
+  Versión publicada: etiqueta `crafter-publicacion-v1.1` (código medido: `crafter-m7`).
 
   Enviado al ranking oficial de Crafter (categoría External Knowledge): [PR #39](https://github.com/danijar/crafter/pull/39), 2/12/2026.
 - **Coste y tiempo real.** IdA decide cada paso en unos 15 ms (M7) en un PC normal, sin GPU, sin red y sin coste por consulta, con una guillotina que le obliga a actuar a tiempo. [SPRING](https://arxiv.org/abs/2305.15486) (27,3 %, GPT-4 leyendo el artículo de Crafter) encadena 9 consultas a GPT-4 por paso (IdA se evaluó en M7 con 3523 episodios). Crafter es por turnos y no penaliza pensar despacio. En un mundo que no espera, como Snake, que IdA juega en tiempo real en una web real, o un robot, la latencia por decisión se convierte en parte del problema. Esa es la condición para la que está diseñado IdA.

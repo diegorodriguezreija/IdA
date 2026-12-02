@@ -125,7 +125,7 @@ The full design is in [`docs/DISENO_OBSERVABILIDAD.md`](docs/DISENO_OBSERVABILID
 
   *About the budget:* since 28/11/2026 it is counted in environment steps (`env.step`). It used to be counted in heartbeats, and since a heartbeat can execute two primitives, the "100,000 steps" of earlier versions were about 103,000 environment steps.
 
-  Published version: tag `crafter-publicacion-v1` (measured code: `crafter-m7`).
+  Published version: tag `crafter-publicacion-v1.1` (measured code: `crafter-m7`).
 
   Submitted to the official Crafter scoreboard (External Knowledge): [PR #39](https://github.com/danijar/crafter/pull/39), 2/12/2026.
 - **Cost and real time.** IdA decides each step in about 15 ms (M7) on an ordinary PC, without GPU, network or per-query cost, with a guillotine that forces it to act in time. [SPRING](https://arxiv.org/abs/2305.15486) (27.3%, GPT-4 reading the Crafter paper) chains 9 GPT-4 queries per step (IdA was evaluated in M7 on 3,523 episodes). Crafter is turn-based and does not penalize slow thinking. In a world that does not wait, such as Snake, which IdA plays in real time on a real website, or a robot, latency per decision becomes part of the problem. That is the condition IdA is designed for.
