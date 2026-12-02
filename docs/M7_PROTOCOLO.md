@@ -27,6 +27,23 @@ Evaluación publicable de IdA sobre Crafter (**1 000 000 de pasos del entorno**)
   - Manual declarativo estricto con citas verificadas.
   - 2 piezas propias de Crafter (`Recinto` y `SalirDelRecinto`).
 
+### Entrada declarada completa (tras R1)
+
+Tras la revisión independiente ([`docs/R1_REVISION.md`](R1_REVISION.md)) y por decisión del autor (2/12/2026), se declara íntegramente todo el conocimiento de Crafter que recibe el organismo en la ejecución de M7:
+
+- **Observación simbólica:** escena de la vista local oficial (9×7; de noche, reducida a 5×5), con la clase de cada casilla y criatura, identidad estable de cada criatura entre latidos, luz del día como número exacto (`ambiente["luz"]` y cobijo derivado), inventario y vitales.
+- **Sin posición absoluta:** el organismo no recibe `jugador.pos`; el cuerpo de cuadrícula integra su trayectoria (G2) a partir del rumbo y de `cuerpo["avance"]`.
+- **Casillas vecinas transitables:** solo se entregan como lugares (`suelo`) las vecinas cuyo material pertenece a `constants.walkable` de Crafter (`grass`, `path`, `sand`), tomado del código, lo que excluye la lava.
+- **Manual declarativo estricto:** 62 hechos del artículo de Crafter y el README de `danijar/crafter` con citas verificadas, más la correspondencia logro → acción del adaptador (M01–M22), que incluye «retoño de la hierba» (`M05`: `collect_sapling` → `COGER hierba`) y «madera del árbol» (`M07`: `collect_wood` → `COGER arbol`) sin cita en el artículo ni en el README.
+- **Previo de daño:** `dano_previo = 100 · 2/9` en `Perfil.escala`, tomado del código de Crafter (daño del zombi y de la flecha).
+- **Nombres de acciones:** los nombres de las acciones del entorno (`move_left`, `move_right`, `move_up`, `move_down`, `do`, `sleep`, `noop`) están por defecto en el cuerpo de rejilla (`ida/cuerpos/cuadricula/motor.py`).
+- **Parche de repetibilidad del entorno:** el adaptador sustituye `world.reset` para fijar el orden de inserción de `_chunks` y hacer el entorno repetible con semilla; no cambia la distribución del entorno (R1, M4).
+- **Piezas montadas:** 2 piezas propias de Crafter (`Recinto` y `SalirDelRecinto`), además del cuerpo `Cuadricula` y los cuatro opcionales generales que monta el adaptador (`Apetencia`, `Amenaza`, `Afrontar` y `Proteger`). Parámetros ajustados a mano en desarrollo (semillas 31 y 32); sin entrenamiento ni herencia entre episodios.
+
+> **Notas sobre la ejecución de M7 (R1):**
+> 1. **Commit medido:** M7 se midió sobre `crafter-m7` (`9e7abbf`), dos commits posterior al de la fusión de `medicion/m7-protocolo` (`a91f59a`). Entre ambos commits no hubo cambios en `ida/` ni en `herramientas/evaluar_crafter.py` (solo documentación, referencias de equivalencia/invariancia y el valor por defecto en `herramientas/equivalencia.py`).
+> 2. **Episodios cortados por presupuesto:** los 11 episodios que terminan vivos en cada medición (principal y `--sin-piezas-de-mundo`) cuentan en el denominador de las tasas de éxito y la Score, lo que es conservador (R1, M9).
+
 ## 4. Presupuesto y semillas
 
 - **Presupuesto total:** 1 000 000 de pasos del entorno (`--pasos 100000 --contar entorno` por semilla).
