@@ -37,8 +37,8 @@ class PerseguirMetas(ConPropuestas):
     **Al servicio de una necesidad de S1 (G3).** Sirve también al impulso de una necesidad con rasgo (el hambre, con
     ``nutritivo``), sin depender de «progresar», pero solo cuando esa necesidad no puede saciarse directamente: es
     elegible si no hay a la vista nada (cosa o lugar) con el rasgo de la necesidad (≥ ``COMESTIBLE``; si lo hay, se
-    encarga S1) y hay una meta pendiente que el manual dice que la sacia (``Meta.necesidad``), con requisitos (exige un
-    plan) y con un primer paso. Entonces solo persigue esas metas y su arousal sale de la urgencia de la necesidad
+    encarga S1: la necesidad se sacia directamente) y hay una meta pendiente que el manual dice que la sacia
+    (``Meta.necesidad``) con un primer paso. Entonces solo persigue esas metas y su arousal sale de la urgencia de la necesidad
     (``urgencia``, como la de ``Alimentarse`` al acercarse), no del 0,5 fijo. Referente: la conducta dirigida a metas
     sirve a los impulsos y aparece cuando la respuesta directa no basta (Balleine y Dickinson, 1998).
     """
@@ -112,17 +112,12 @@ class PerseguirMetas(ConPropuestas):
         return any(p.rasgo(rasgo) >= self.COMESTIBLE for p in ctx.onda.ev("Exterocepcion").values())
 
     def _metas_necesidad(self, ctx: Contexto, impulso: str) -> List[Tuple[Verbo, str]]:
-        """Metas pendientes que sacian la necesidad ``impulso`` según el manual y exigen un plan (tienen requisitos)."""
+        """Metas pendientes que sacian la necesidad ``impulso`` según el manual (``Meta.necesidad``)."""
         req = self._requisitos(ctx)
         if req is None:
             return []
-        salida = []
-        for clave, m in req.metas.items():
-            r = req.requisitos.get(clave)
-            if (not m.conseguida and m.necesidad == impulso and m.verbo in self.VERBOS_PLAN and r is not None
-                    and (r.requiere_inventario or r.requiere_cerca)):
-                salida.append(clave)
-        return salida
+        return [clave for clave, m in req.metas.items()
+                if not m.conseguida and m.necesidad == impulso and m.verbo in self.VERBOS_PLAN]
 
     def _plan_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[Paso, str]]:
         """El primer paso más barato de las metas que sacian ``impulso`` (y su meta), o None."""
