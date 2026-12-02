@@ -22,7 +22,7 @@ sys.path.insert(0, RAIZ)
 SEMILLAS = (31, 32)
 PASOS = 3000
 PLAZO_LOGICO = "40"
-REF_DEFECTO = "feabfe8"
+REF_DEFECTO = "ee1712e"
 DIR_DATOS = os.path.join(RAIZ, "datos", "equivalencia")
 CLAVES_IGNORADAS: Set[str] = {
     "tiempo_segundos",

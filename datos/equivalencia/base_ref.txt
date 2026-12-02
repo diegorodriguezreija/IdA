@@ -1,2 +1,2 @@
-feabfe8965e239c02b8a02767f308b191c390fb8
-python.exe herramientas/equivalencia.py --base --ref feabfe8
+ee1712eda795cd0d5efab64cb212a0095b779076
+python.exe herramientas/equivalencia.py --base --ref ee1712e
