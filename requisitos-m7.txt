@@ -1,0 +1,8 @@
+# Versiones exactas del entorno de ejecución de M7 (Python 3.15.1, .venv)
+# Generado a partir de `pip freeze` del .venv sin modificar pyproject.toml.
+crafter==1.8.3
+ImageIO==2.38.1
+numpy==2.5.4
+opensimplex==0.4.5.1
+pillow==13.0.0
+ruamel.yaml==0.19.1
