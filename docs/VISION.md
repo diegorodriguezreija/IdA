@@ -130,7 +130,7 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
 
   | Operación | En IdA | Estado (2/12/2026) |
   |---|---|---|
-  | Atender | Onda, Saliencia, amplitud por etapa y admisión por relevancia (G3) | Fuerte; desde G3 el orden de llegada ya no decide quién cabe (pendiente de aprobación) |
+  | Atender | Onda, Saliencia, amplitud por etapa y admisión por relevancia (G3) | Fuerte; desde G3 el orden de llegada ya no decide quién cabe (aprobado por el autor (2/12/2026)) |
   | Valorar | S2, Valoracion | Bien |
   | Recordar | Memoria | A medias |
   | Predecir | Expectativas, ModeloDirecto | Débil (F1 apagado) |

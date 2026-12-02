@@ -179,7 +179,7 @@ Tomadas por el autor el 1/12/2026.
 
 **Abierto para G4:** en Memory, un animal aprende la regla («elige lo igual a la muestra») a lo largo de muchos ensayos. Además de la medición de individuos recién nacidos, habrá que medir a un mismo individuo a lo largo de varios episodios, con herencia, para ver su curva de aprendizaje.
 
-## 9. G3: objetos y planes de S3 (2/12/2026, pendiente de aprobación del autor)
+## 9. G3: objetos y planes de S3 (aprobado por el autor (2/12/2026))
 
 **La misión como señal.** El objetivo cambia por episodio y lo dice `obs["mission"]`, que reciben todos los agentes. El adaptador reconoce las plantillas fijas de las misiones (hechos «mision» del manual, con la cita literal de su *Mission Space*: «get to the green goal square», «reach the goal», «use the key to open the door and then get to the goal», «open the door», «pick up the {color} box», «pick up the {color} {obj_type}») y declara el objetivo del episodio (verbo, clase, color). Es conocimiento de MiniGrid que vive en el adaptador. Cumplirlo, juzgado con el estado del mundo y no con la recompensa, sacia el hambre, como llegar a la meta en G1 (referente: en los experimentos con animales, una señal indica qué respuesta da comida). Con manual, la plantilla entra como meta del episodio con `necesidad` «hambre», precedida de los pasos que nombra la documentación con cita literal (USAR puerta: DoorKey por su misión; UnlockPickup y KeyCorridor por su *Description*, «behind a locked door»). Sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión sin plantilla queda en el diagnóstico y el episodio cuenta como fallo.
 
