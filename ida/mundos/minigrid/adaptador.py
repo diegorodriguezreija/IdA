@@ -80,6 +80,10 @@ ACCIONES = {"left": 0, "right": 1, "forward": 2, "pickup": 3, "drop": 4, "toggle
 PRIMITIVAS_CUERPO = {"izquierda": "left", "derecha": "right", "avanzar": "forward",
                      Verbo.COMER.value: "forward",      # llegar a la meta es avanzar sobre ella
                      Verbo.COGER.value: "pickup", Verbo.SOLTAR.value: "drop", Verbo.USAR.value: "toggle"}
+# ANDAMIO G3 (solo para diagnosticar, no es solución de fondo; revisión del arquitecto, 2/12/2026): que el mundo declare
+# la intención «progresar» del organismo es una fuga como las de B5 y B12. Sin ella, PerseguirMetas (S3) no sirve a
+# nada en MiniGrid. Se quitará cuando S3 planifique al servicio de una necesidad de S1 (propuesta de cambio de la base).
+INTENCIONES_ANDAMIO: Tuple[str, ...] = ("progresar",)
 MAX_SINERGIA = 3          # dar media vuelta y avanzar: dos giros y un avance en una Actuación
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
@@ -166,7 +170,7 @@ class MundoMiniGrid(Mundo):
     # la alimentación baja con los pasos (decisión 3); la vitalidad solo cae con la lava; no hay cansancio.
     perfil = Perfil(tiempo_real=False, frecuencia_ms=1000.0, duerme=False, hogar=False, vitales_propios=True,
                     necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),),
-                    rasgos_declarados=(), intenciones=("progresar",))
+                    rasgos_declarados=(), intenciones=INTENCIONES_ANDAMIO)
 
     def __init__(self, entorno: str = ENTORNOS[0], **_: Any) -> None:
         import gymnasium                     # dependencias solo de este mundo

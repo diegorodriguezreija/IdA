@@ -96,7 +96,8 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
 
 
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
-                    plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False) -> Dict[str, Any]:
+                    plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False,
+                    latidos_por_paso: int = LATIDOS_POR_PASO) -> Dict[str, Any]:
     from ida.mundos.minigrid import MundoMiniGrid
 
     m = MundoMiniGrid(entorno=entorno)
@@ -132,7 +133,7 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                     if accion is not None:
                         clave = _origen(onda, accion)
                         acciones[clave] = acciones.get(clave, 0) + 1
-                vividos = org.vivir(LATIDOS_POR_PASO * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
+                vividos = org.vivir(latidos_por_paso * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
                 vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0],
                         "acciones": dict(sorted(acciones.items(), key=lambda kv: -kv[1])[:8])}
                 const_ep = acumulador.cerrar(org) if acumulador is not None else None
@@ -200,6 +201,8 @@ def main() -> int:
     parser.add_argument("--sin-manual", action="store_true", help="Sin el manual del mundo: solo la experiencia")
     parser.add_argument("--azar", action="store_true", help="Referencia: política aleatoria uniforme, sin organismo")
     parser.add_argument("--plazo-logico", type=float, default=None, help="Guillotina lógica: operaciones por ms de plazo")
+    parser.add_argument("--latidos-por-paso", type=int, default=LATIDOS_POR_PASO,
+                        help="Tope de latidos por paso permitido (20; más bajo solo para diagnosticar)")
     parser.add_argument("--sin-constantes", action="store_true", help="No calcula las constantes por sistema (O22)")
     parser.add_argument("--salida", default=None, help="JSON de salida (p. ej. datos/evaluacion/minigrid/g1_31.json)")
     parser.add_argument("--quiet", action="store_true")
@@ -212,7 +215,7 @@ def main() -> int:
     resultados = []
     for entorno in entornos:
         res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
-                              not args.sin_constantes, args.quiet)
+                              not args.sin_constantes, args.quiet, args.latidos_por_paso)
         imprimir(res)
         resultados.append(res)
     if args.salida:
@@ -226,6 +229,7 @@ def main() -> int:
             "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
             "plazo_logico": args.plazo_logico,
             "herencia": False,
+            "latidos_por_paso": args.latidos_por_paso,
             "entornos": resultados,
         }
         with open(args.salida, "w", encoding="utf-8") as f:
