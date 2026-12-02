@@ -3,6 +3,8 @@
 Ejecuta episodios sucesivos bajo un linaje continuo hasta acumular N pasos (--pasos).
 Calcula la Crafter Score oficial, la tasa de éxito por logro, la puntuación de la primera vida,
 el intervalo de confianza del 95 % por remuestreo de episodios (bootstrap) y el desglose de causas de muerte.
+Nota: la Score por semilla se calcula con tasas redondeadas a dos decimales; ``resumen_m7.py`` no redondea las
+tasas antes de agregar.
 
 Reproducibilidad: el Core corta un latido que pasa de ``Perfil.frecuencia_ms`` en tiempo de reloj (guillotina); con la
 máquina cargada (varias evaluaciones a la vez) se cortan latidos que solos no se cortarían y la vida cambia. El JSON
@@ -59,6 +61,7 @@ from typing import Any, Dict, List, Optional, Tuple
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
+from herramientas.metadatos_ejecucion import metadatos_ejecucion  # noqa: E402
 from ida.nucleo.azar import Azar  # noqa: E402
 from ida.core.latido import Organismo  # noqa: E402
 from ida.nucleo.linaje import Arquetipo, Linaje  # noqa: E402
@@ -401,6 +404,7 @@ def evaluar(
             json.dump(legados, f, indent=2)
 
     res: Dict[str, Any] = {
+        **metadatos_ejecucion(RAIZ, ("numpy", "crafter")),
         "contabilidad": contar,
         "pasos": pasos_acumulados,
         "pasos_entorno": pasos_entorno,

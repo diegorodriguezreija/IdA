@@ -35,6 +35,7 @@ from typing import Any, Dict, List, Optional
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
+from herramientas.metadatos_ejecucion import metadatos_ejecucion  # noqa: E402
 from ida.core.latido import Organismo  # noqa: E402
 from ida.nucleo.azar import Azar  # noqa: E402
 from ida.nucleo.linaje import Arquetipo  # noqa: E402
@@ -183,9 +184,17 @@ def main() -> int:
         resultados.append(res)
     if args.salida:
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
-        salida = {"herramienta": "evaluar_minigrid.py", "fecha": time.strftime("%Y-%m-%d %H:%M"), "semilla": args.semilla,
-                  "episodios": args.episodios, "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
-                  "plazo_logico": args.plazo_logico, "herencia": False, "entornos": resultados}
+        salida = {
+            "herramienta": "evaluar_minigrid.py",
+            "fecha": time.strftime("%Y-%m-%d %H:%M"),
+            **metadatos_ejecucion(RAIZ, ("numpy", "minigrid", "gymnasium")),
+            "semilla": args.semilla,
+            "episodios": args.episodios,
+            "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
+            "plazo_logico": args.plazo_logico,
+            "herencia": False,
+            "entornos": resultados,
+        }
         with open(args.salida, "w", encoding="utf-8") as f:
             json.dump(salida, f, ensure_ascii=False, indent=1, default=str)
         print(f"Guardado en {args.salida}")

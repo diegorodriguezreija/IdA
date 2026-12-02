@@ -167,3 +167,28 @@ def test_recompensa_diagnostico_coincide_con_env_step():
         assert ef.causa is None
     assert m.recompensa_diagnostico() == pytest.approx(suma_manual)
     m.cerrar()
+
+
+def test_ningun_modulo_lee_mensaje_logro_de_accion():
+    """R1 (M6): ningún módulo de ``ida`` fuera de ``ida/mundos`` ni de ``ida/telemetria`` lee el mensaje «logro» que el
+    actuador copia en la pieza ``Accion`` (``ida/s3/sentir/comunicacion.py`` solo lee ``datos.mensaje`` de ``Observacion``)."""
+    patron_logro = re.compile(r"""["']logro\s*:""")
+    patron_leer_mensaje = re.compile(r"""(\[["']mensaje["']\]|\.get\(\s*["']mensaje["'])""")
+    raiz_ida = os.path.normpath(os.path.join(RAIZ, "ida"))
+    excluidos = (
+        os.path.normpath(os.path.join(raiz_ida, "mundos")) + os.sep,
+        os.path.normpath(os.path.join(raiz_ida, "telemetria")) + os.sep,
+    )
+    comunicacion = os.path.normpath(os.path.join(raiz_ida, "s3", "sentir", "comunicacion.py"))
+    for raiz, _, ficheros in os.walk(raiz_ida):
+        for f in ficheros:
+            if not f.endswith(".py"):
+                continue
+            ruta = os.path.normpath(os.path.join(raiz, f))
+            if ruta.startswith(excluidos):
+                continue
+            with open(ruta, encoding="utf-8") as fh:
+                texto = fh.read()
+            assert not patron_logro.search(texto), f"{ruta} nombra el mensaje de logro"
+            if ruta != comunicacion:
+                assert not patron_leer_mensaje.search(texto), f"{ruta} lee la clave 'mensaje' de una pieza"
