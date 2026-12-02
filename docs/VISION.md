@@ -95,3 +95,51 @@ Lo que esta visión cambia de lo que viene ahora, sin comprometer nada más all�
 5. **Fuentes y otros individuos, un solo mecanismo:** para IdA, una fuente de conocimiento y otro individuo (sección 3.4 del Marco teórico) son lo mismo: informantes con una fiabilidad que se aprende.
 6. **El robot tiene la arquitectura a favor:** el reflejo por debajo de la cognición encaja con D9 y D10 (la seguridad y las sinergias viven en el cuerpo, `ida/cuerpos/robot/`); el latido con plazo y guillotina ya separa pensar de actuar a tiempo; desacoplar la cámara del latido es la misma idea que la Onda copiada del latido anterior.
 7. **Medir la subjetividad (duda 5):** hay criterio si la variación entre individuos (por carácter y linaje) es mayor que la de un mismo individuo en el tiempo; hay curiosidad útil si el saber ganado por unidad de estudio supera al de un explorador aleatorio en el mismo mundo. Ambas cosas se pueden medir con el Laboratorio, las grabaciones y D17.
+
+## 8. Ideas del diseño original (2/12/2026)
+
+No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al diagnosticar un problema o diseñar una solución, por si alguna da una solución más biológica y funcional.
+
+### a) Las tres dimensiones de la Experiencia (decisión 24, `DISENO_COMPONENTES.md`)
+
+- **Qué es:** reactiva = el presente (la Onda y la memoria a corto plazo); activa = el pasado (la Memoria semántica y episódica); proactiva = el futuro (expectativas, prospectiva, planes e imaginación). Hoy la reactiva es la más fuerte y la proactiva la más débil (O22: el modelo predictivo y los planes están apagados; S3 apenas predice ni refuta). Criterio: cada mejora dice a qué dimensión sirve, además de a qué sistema.
+- **Referente biológico:** jerarquía temporal de la cognición (percepción/acción inmediata, memoria declarativa/episódica consolidada, y simulación prospectiva y planificación prefrontal-hipocampal).
+- **Qué problema podría resolver:** evitar que todas las mejoras refuercen solo la capa reactiva, equilibrar las capacidades del organismo hacia la memoria y la anticipación, y hacer explícito qué dimensión temporal cubre cada cambio.
+
+### b) El linaje y la herencia
+
+- **Qué es:** existe en el código pero se apaga en las evaluaciones (`--sin-herencia`) para medir sin trampas. Pregunta de diseño: qué se hereda. Genética: predisposiciones (valores previos, umbrales, parámetros), no recuerdos. Cultural: conocimiento transmitido entre individuos. Una posible fase futura, L · Linaje, que entrará cuando un diagnóstico la pida.
+- **Referente biológico:** la selección favorece a quien aprende mejor (efecto Baldwin: Hinton y Nowlan, 1987) y la transmisión cultural complementa la herencia genética sin mezclar recuerdos episódicos con predisposiciones innatas.
+- **Qué problema podría resolver:** lo que un individuo no puede descubrir en una sola vida (por ejemplo, que la meta alimenta en MiniGrid sin manual) y las curvas de aprendizaje entre generaciones.
+
+### c) El cuerpo como puente entre el núcleo y el mundo
+
+- **Qué es:** lo elige y registra el mundo, porque es lo que ese mundo permite, pero hay familias de cuerpos compartidas entre mundos (la cuadrícula en Crafter y MiniGrid; el robot tendrá la suya). Lo que no depende de ningún mundo es el núcleo.
+- **Referente biológico:** cognición encarnada (*embodied cognition*): la morfología y las capacidades sensoriomotoras del cuerpo median la relación entre el cerebro y el entorno.
+- **Qué problema podría resolver:** reutilizar familias de cuerpos entre mundos distintos sin filtrar detalles específicos de un mundo hacia el núcleo.
+
+### d) Consolidar la memoria según el momento
+
+- **Qué es:** usar en cada momento la valoración de cada sistema (Core, S1, S2, S3) junto con el arousal de la Onda para decidir cuánto se graba en la memoria; cuantos más sistemas valoran el momento, más se consolida y mejor se recuerda o se predice después. No contradice «medir no es optimizar»: las constantes de O22 siguen siendo observación; esto es un mecanismo de plasticidad. Da sentido a B11: no basta conectar la dopamina; importa que el organismo recuerde más lo que fue significativo para varios de sus sistemas. Sitio natural: el laboratorio animal (fase A).
+- **Referente biológico:** lo emocionante se recuerda mejor (amígdala y noradrenalina, McGaugh); marcado y captura sináptica (Frey y Morris); la dopamina abre el hipocampo a lo nuevo y relevante (Lisman y Grace).
+- **Qué problema podría resolver:** dar prioridad de consolidación a los episodios y hechos relevantes para varios sistemas a la vez en lugar de grabar con igual peso experiencias triviales, haciendo que el aprendizaje de valor y predicción aproveche la señal dopaminérgica y el arousal.
+
+### e) Las operaciones esenciales del pensamiento y los Componentes que piensan despacio
+
+- **Qué es:** la base de IdA debe ofrecer las operaciones esenciales del pensamiento de los mamíferos como mecanismos generales, para que la capacidad pueda crecer sin límite añadiendo Componentes. Imaginar es generar lo que debería aparecer en la dimensión reactiva para alcanzar una meta, y comparar después con lo que de verdad aparece; ese contraste es aprendizaje.
+
+  | Operación | En IdA | Estado (2/12/2026) |
+  |---|---|---|
+  | Atender | Onda, Saliencia | Fuerte |
+  | Valorar | S2, Valoracion | Bien |
+  | Recordar | Memoria | A medias |
+  | Predecir | Expectativas, ModeloDirecto | Débil (F1 apagado) |
+  | Simular o imaginar | Prospectiva | Casi nada |
+  | Encadenar medios y fines | Planificador de requisitos | En construcción (G3) |
+  | Inhibir | Tribunal, plazo | Parcial |
+  | Generalizar | s2.signo_primera lo mide | Parcial |
+
+- **Componentes basados en LLM o en agentes:** la Onda funciona como un espacio de trabajo global; un Componente puede ser una regla o un modelo de lenguaje. Lo que permite crecer sin romper IdA es el contrato que cumple todo Componente, sea lo que sea por dentro: publica piezas con dueño, origen y confianza (ninguna fuente es verdad absoluta, sección 2.2); respeta el plazo y el coste (guillotina y amplitud); se mide igual que los demás (D17, O22); y compite en el Tribunal, no está por encima.
+- **Pensar despacio sin detener el latido:** el latido nunca espera a un LLM. Las peticiones son asíncronas y pueden tardar muchos latidos en responder. El Componente que las use debe gestionarlas: cada petición lleva una «foto» de la situación (latido, contexto y para qué era); tiene condiciones de validez y caduca o se libera si la situación ya pasó; hay prioridad y orden entre peticiones y respeto del presupuesto de cuota; se guardan puntos de control para no perder resultados parciales; y cuando llega la respuesta, se comprueba si sigue siendo relevante antes de publicarla como pieza, con su origen, su confianza y su retraso.
+- **Referente biológico:** espacio de trabajo global (Baars) y sociedad de la mente (Minsky); la imaginación construye escenas con la misma maquinaria que la percepción (Hassabis y Maguire) y permite el viaje mental en el tiempo (Suddendorf y Corballis); pensamiento rápido y lento (Kahneman); incubación y «¡eureka!» (Wallas; Bowden y Jung-Beeman); memoria prospectiva: intenciones a la espera que se activan cuando llega el momento.
+- **Qué problema podría resolver:** dar a IdA la dimensión proactiva (predecir, imaginar, planificar) como mecanismos generales, e integrar en el futuro Componentes potentes pero lentos (LLM, agentes) sin perder el tiempo real, la legibilidad ni la regla de que todo compite en igualdad.
