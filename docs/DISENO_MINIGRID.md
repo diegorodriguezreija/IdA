@@ -178,3 +178,25 @@ Tomadas por el autor el 1/12/2026.
 5. **Versión de `minigrid`:** la última estable (3.3.0, con gymnasium 1.4.0), fijada en `pyproject.toml` como dependencia opcional. Instalada por el autor el 1/12/2026.
 
 **Abierto para G4:** en Memory, un animal aprende la regla («elige lo igual a la muestra») a lo largo de muchos ensayos. Además de la medición de individuos recién nacidos, habrá que medir a un mismo individuo a lo largo de varios episodios, con herencia, para ver su curva de aprendizaje.
+
+## 9. G3: objetos y planes de S3 (2/12/2026, pendiente de aprobación del autor)
+
+**La misión como señal.** El objetivo cambia por episodio y lo dice `obs["mission"]`, que reciben todos los agentes. El adaptador reconoce las plantillas fijas de las misiones (hechos «mision» del manual, con la cita literal de su *Mission Space*: «get to the green goal square», «reach the goal», «use the key to open the door and then get to the goal», «open the door», «pick up the {color} box», «pick up the {color} {obj_type}») y declara el objetivo del episodio (verbo, clase, color). Es conocimiento de MiniGrid que vive en el adaptador. Cumplirlo, juzgado con el estado del mundo y no con la recompensa, sacia el hambre, como llegar a la meta en G1 (referente: en los experimentos con animales, una señal indica qué respuesta da comida). Con manual, la plantilla entra como meta del episodio con `necesidad` «hambre», precedida de los pasos que nombra la documentación con cita literal (USAR puerta: DoorKey por su misión; UnlockPickup y KeyCorridor por su *Description*, «behind a locked door»). Sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión sin plantilla queda en el diagnóstico y el episodio cuenta como fallo.
+
+**N02 (la llave abre la puerta de su color).** No hay cita literal en las páginas de DoorKey, Unlock, UnlockPickup ni KeyCorridor (comprobado en sus docstrings de minigrid 3.3.0 y en minigrid.farama.org); solo está en el código (`Door.toggle`). No se declara: queda para la experiencia. En estas cuatro tareas hay una sola llave, del color de la única puerta cerrada con llave, así que no se pone a prueba. Tampoco hay cita de que solo se lleve un objeto a la vez (la documentación da «drop» por «Unused»): no se declara, y S3 no lo aprende (ver abajo).
+
+**Otros cambios del mundo y del cuerpo.** ESPERAR gasta un paso del entorno con «done» (la acción que no hace nada en estas tareas), para que el tiempo y el hambre corran aunque no se actúe. Percepción activa del cuerpo cuadrícula: las casillas vecinas fuera de la vista (salvo las recordadas como pared) son lugares «por ver», para girarse a mirar; al nacer, 28 de 50 episodios de DoorKey-5x5 y los 50 de KeyCorridorS3R1 no ven ningún lugar libre.
+
+**Resultado** (`evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --plazo-logico 40`; `datos/evaluacion/minigrid/g3_final_*_31.json`; 0 latidos cortados):
+
+| Tarea | Con manual | Sin manual | Azar |
+| --- | --- | --- | --- |
+| DoorKey-5x5 | 86 % [73,8; 93,0] | 0 % | 6 % |
+| DoorKey-6x6 | 94 % [83,8; 97,9] | 0 % | 8 % |
+| DoorKey-8x8 | 92 % [81,2; 96,8] | 0 % | 6 % |
+| Unlock | 100 % [92,9; 100] | 0 % | 6 % |
+| UnlockPickup | 0 % | 0 % | 0 % |
+| KeyCorridorS3R1 | 0 % | 0 % | 4 % |
+| KeyCorridorS3R2 | 0 % | 0 % | 0 % |
+
+Criterio de G3 (DoorKey-5x5 y 6x6 ≥ 80 % con manual) cumplido. Sin manual no hay metas: la señal no significa nada para un recién nacido (la medición con herencia es de G5). Fallos con manual, diagnosticados: DoorKey (14 de 150), nace sin lugares y el plan exige también llegar a la puerta, cuya ruta no conoce (el planificador solo da un primer paso si todas las carencias tienen plan); UnlockPickup (50), coge la llave y abre la puerta pero no suelta la llave para coger la caja (S3 no aprende precondiciones negativas); KeyCorridor (100), R01 («USAR puerta requiere llave») vale para toda puerta, así que nadie prueba a abrir las puertas sin llave que rodean la sala de salida.

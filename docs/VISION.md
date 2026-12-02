@@ -130,12 +130,12 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
 
   | Operación | En IdA | Estado (2/12/2026) |
   |---|---|---|
-  | Atender | Onda, Saliencia | Fuerte |
+  | Atender | Onda, Saliencia, amplitud por etapa y admisión por relevancia (G3) | Fuerte; desde G3 el orden de llegada ya no decide quién cabe (pendiente de aprobación) |
   | Valorar | S2, Valoracion | Bien |
   | Recordar | Memoria | A medias |
   | Predecir | Expectativas, ModeloDirecto | Débil (F1 apagado) |
   | Simular o imaginar | Prospectiva | Casi nada |
-  | Encadenar medios y fines | Planificador de requisitos | En construcción (G3) |
+  | Encadenar medios y fines | Planificador de requisitos, al servicio de las necesidades (G3) | Cadenas cortas (G3: DoorKey 86–94 %, Unlock 100 %); faltan precondiciones negativas (soltar) y planes parciales |
   | Inhibir | Tribunal, plazo | Parcial |
   | Generalizar | s2.signo_primera lo mide | Parcial |
 
@@ -143,3 +143,9 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
 - **Pensar despacio sin detener el latido:** el latido nunca espera a un LLM. Las peticiones son asíncronas y pueden tardar muchos latidos en responder. El Componente que las use debe gestionarlas: cada petición lleva una «foto» de la situación (latido, contexto y para qué era); tiene condiciones de validez y caduca o se libera si la situación ya pasó; hay prioridad y orden entre peticiones y respeto del presupuesto de cuota; se guardan puntos de control para no perder resultados parciales; y cuando llega la respuesta, se comprueba si sigue siendo relevante antes de publicarla como pieza, con su origen, su confianza y su retraso.
 - **Referente biológico:** espacio de trabajo global (Baars) y sociedad de la mente (Minsky); la imaginación construye escenas con la misma maquinaria que la percepción (Hassabis y Maguire) y permite el viaje mental en el tiempo (Suddendorf y Corballis); pensamiento rápido y lento (Kahneman); incubación y «¡eureka!» (Wallas; Bowden y Jung-Beeman); memoria prospectiva: intenciones a la espera que se activan cuando llega el momento.
 - **Qué problema podría resolver:** dar a IdA la dimensión proactiva (predecir, imaginar, planificar) como mecanismos generales, e integrar en el futuro Componentes potentes pero lentos (LLM, agentes) sin perder el tiempo real, la legibilidad ni la regla de que todo compite en igualdad.
+
+### f) Formas de pensar: el arbitraje entre sistemas (anotado en G3, 2/12/2026)
+
+- **Qué es:** las formas de pensar (punto 4 de la hoja de ruta de `PENDIENTES.md`) son conjuntos de Componentes que se activan según las constantes de cada sistema. Una parte es el arbitraje entre sistemas: dar más control al sistema cuyas predicciones son más fiables en ese momento, medido por sus **errores de predicción** (lo que esperaba frente a lo que pasó), no por su propio indicador. G3 dejó el reparto de la atención por relevancia (D14, parte B), sin cuotas por sistema; el arbitraje sería el paso siguiente: que la relevancia de lo que propone cada sistema dependa de lo bien que viene acertando.
+- **Referente biológico:** arbitraje por incertidumbre entre el control habitual y el dirigido a metas (Daw, Niv y Dayan, 2005); el córtex prefrontal arbitra según la fiabilidad de cada sistema (Lee, Shimojo y O'Doherty, 2014).
+- **Qué problema podría resolver:** que S3 gane peso cuando sus planes aciertan (en MiniGrid, `s3.acierto_requisitos`) y lo pierda cuando fallan, y lo mismo S1 y S2, sin reglas fijas de prioridad.
