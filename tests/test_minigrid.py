@@ -135,7 +135,9 @@ def test_manual_con_citas_literales() -> None:
     for h in manual["hechos"]:
         if h["tipo"] == "nota":
             continue
-        for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad"))):
+        assert not h.get("pasos") or h.get("cita_pasos"), f"{h['id']}: pasos sin cita"
+        for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad")),
+                            (h.get("cita_pasos"), h.get("lugar_pasos"))):
             if not cita:
                 continue
             fichero = re.search(r"minigrid/(envs/\w+\.py)", lugar)
@@ -359,7 +361,8 @@ def test_cada_tarea_tiene_su_mision_y_su_meta(entorno: str) -> None:
     metas = [h for h in m.manual()["hechos"] if h["tipo"] == "meta"]
     assert (metas[-1]["verbo"], metas[-1]["objetivo"]) == m.objetivo[:2]
     assert all(h["necesidad"] == "hambre" for h in metas)
-    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta")] if "DoorKey" in entorno else [])
+    con_puerta = any(t in entorno for t in ("DoorKey", "UnlockPickup", "KeyCorridor"))
+    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta")] if con_puerta else [])
     assert "mission" not in str(m.observar().cuerpo)
     m.cerrar()
 
@@ -454,3 +457,15 @@ def test_percepcion_activa_lugares_por_ver() -> None:
     m.ejecutar_primitivas(["left", "left"])
     assert not any(tuple(e.datos["rel"]) == (1, 0) for e in m.observar().entidades if e.datos.get("por_ver"))
     m.cerrar()
+
+
+def test_en_crafter_perseguir_metas_no_sirve_al_hambre_ni_a_la_sed() -> None:
+    """G3 (regla 1.a del arquitecto): ninguna meta del manual de Crafter declara la necesidad que sacia, así que
+    PerseguirMetas no es elegible para hambre ni sed allí (comer o beber no pasa por S3)."""
+    import json as _json
+    from ida.mundos.crafter import adaptador as crafter
+
+    for nombre in crafter.MANUALES.values():
+        ruta = pathlib.Path(crafter.__file__).parent / nombre
+        hechos = _json.loads(ruta.read_text(encoding="utf-8"))["hechos"]
+        assert not any(h.get("tipo") == "meta" and h.get("necesidad") for h in hechos), nombre

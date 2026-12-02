@@ -103,7 +103,9 @@
           "USAR",
           "puerta"
         ]
-      ]
+      ],
+      "cita_pasos": "use the key to open the door and then get to the goal",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py"
     },
     {
       "id": "M04",
@@ -121,7 +123,15 @@
       "verbo": "COGER",
       "objetivo": "caja",
       "cita": "\"pick up the {color} box\"",
-      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Mission Space); minigrid/envs/unlockpickup.py"
+      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Mission Space); minigrid/envs/unlockpickup.py",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ],
+      "cita_pasos": "The agent has to pick up a box which is placed in another room, behind a locked door.",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py"
     },
     {
       "id": "M06",
@@ -130,7 +140,15 @@
       "verbo": "COGER",
       "cita": "\"pick up the {color} {obj_type}\"",
       "lugar": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Mission Space); minigrid/envs/keycorridor.py",
-      "objetivo_de": "obj_type"
+      "objetivo_de": "obj_type",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ],
+      "cita_pasos": "The agent has to pick up an object which is behind a locked door.",
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py"
     },
     {
       "id": "N01",
