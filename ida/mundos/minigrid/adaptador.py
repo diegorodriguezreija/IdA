@@ -88,10 +88,7 @@ ACCIONES = {"left": 0, "right": 1, "forward": 2, "pickup": 3, "drop": 4, "toggle
 PRIMITIVAS_CUERPO = {"izquierda": "left", "derecha": "right", "avanzar": "forward",
                      Verbo.COMER.value: "forward",      # llegar a la meta es avanzar sobre ella
                      Verbo.COGER.value: "pickup", Verbo.SOLTAR.value: "drop", Verbo.USAR.value: "toggle"}
-# ANDAMIO G3 (solo para diagnosticar, no es solución de fondo; revisión del arquitecto, 2/12/2026): que el mundo declare
-# la intención «progresar» del organismo es una fuga como las de B5 y B12. Sin ella, PerseguirMetas (S3) no sirve a
-# nada en MiniGrid. Se quitará cuando S3 planifique al servicio de una necesidad de S1 (propuesta de cambio de la base).
-INTENCIONES_ANDAMIO: Tuple[str, ...] = ("progresar",)
+NECESIDAD = "hambre"      # cumplir la misión sacia el hambre (decisión 3 del autor; G3)
 ESPERA = "done"           # la acción que no hace nada («Unused» en estas tareas; ``MiniGridEnv.step``: ``pass``)
 MAX_SINERGIA = 3          # dar media vuelta y avanzar: dos giros y un avance en una Actuación
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
@@ -179,7 +176,7 @@ class MundoMiniGrid(Mundo):
     # la alimentación baja con los pasos (decisión 3); la vitalidad solo cae con la lava; no hay cansancio.
     perfil = Perfil(tiempo_real=False, frecuencia_ms=1000.0, duerme=False, hogar=False, vitales_propios=True,
                     necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),),
-                    rasgos_declarados=(), intenciones=INTENCIONES_ANDAMIO)
+                    rasgos_declarados=())
 
     def __init__(self, entorno: str = ENTORNOS[0], **_: Any) -> None:
         import gymnasium                     # dependencias solo de este mundo
@@ -338,14 +335,19 @@ class MundoMiniGrid(Mundo):
                            mensaje=str(self._obs.get("mission", "")))
 
     def manual(self) -> Dict[str, Any]:
-        """El manual estricto y, si la misión del episodio casa con una de sus plantillas (G3), la meta del episodio: un
-        hecho «meta» con el verbo y el objetivo de la plantilla (sin color: la clase no lo lleva, N02). Se lee al nacer,
-        después de ``reiniciar``."""
+        """El manual estricto y, si la misión del episodio casa con una de sus plantillas (G3), las metas del episodio:
+        hechos «meta» con el verbo y el objetivo de la plantilla (sin color: la clase no lo lleva, N02), precedidos de
+        los pasos que la misión nombra (``pasos``: «use the key to open the door and then get to the goal» nombra abrir
+        la puerta), todos con la necesidad que sacia cumplir la misión (``NECESIDAD``). Se lee al nacer, después de
+        ``reiniciar``."""
         manual = copy.deepcopy(self._manual)
         if self.objetivo is not None:
+            hecho = next(h for h in manual["hechos"] if h.get("id") == self.plantilla)
             verbo, clase, _ = self.objetivo
-            manual["hechos"].append({"id": f"{self.plantilla}@episodio", "tipo": "meta", "verbo": verbo, "objetivo": clase,
-                                     "cita": self.hitos.get("mision", "")})
+            metas = [(str(v), str(o)) for v, o in hecho.get("pasos", [])] + [(verbo, clase)]
+            for i, (v, o) in enumerate(metas):
+                manual["hechos"].append({"id": f"{self.plantilla}@episodio.{i + 1}", "tipo": "meta", "verbo": v, "objetivo": o,
+                                         "necesidad": NECESIDAD, "cita": self.hitos.get("mision", "")})
         return manual
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------

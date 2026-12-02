@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import ConPropuestas
-from ida.nucleo.pieza import Pieza
+from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
 from ida.s3.comun import (
     Paso,
@@ -33,6 +33,14 @@ class PerseguirMetas(ConPropuestas):
       del manual, pero se cumplen por otras vías.
     - Sin plan, con calma y con poca frecuencia, prueba COGER sobre lo que tiene delante si aún no lo ha
       probado en esta vida (exploración de efectos, 5.2 c).
+
+    **Al servicio de una necesidad de S1 (G3).** Sirve también al impulso de una necesidad con rasgo (el hambre, con
+    ``nutritivo``), sin depender de «progresar», pero solo cuando esa necesidad no puede saciarse directamente: es
+    elegible si no hay a la vista nada (cosa o lugar) con el rasgo de la necesidad (≥ ``COMESTIBLE``; si lo hay, se
+    encarga S1) y hay una meta pendiente que el manual dice que la sacia (``Meta.necesidad``), con requisitos (exige un
+    plan) y con un primer paso. Entonces solo persigue esas metas y su arousal sale de la urgencia de la necesidad
+    (``urgencia``, como la de ``Alimentarse`` al acercarse), no del 0,5 fijo. Referente: la conducta dirigida a metas
+    sirve a los impulsos y aparece cuando la respuesta directa no basta (Balleine y Dickinson, 1998).
     """
 
     nombre = "perseguir_metas"
@@ -45,6 +53,7 @@ class PerseguirMetas(ConPropuestas):
     VERBOS_PLAN = (Verbo.USAR, Verbo.COGER, Verbo.COMER)
     SIN_ACERCARSE = 8             # propuestas seguidas de MOVER al mismo destino sin que baje la distancia...
     APARCAR = 30                  # ...que lo dejan aparcado durante estos latidos
+    COMESTIBLE = 0.3              # rasgo a partir del cual algo a la vista sacia directamente (el criterio de S3 · Impulso)
 
     def __init__(self) -> None:
         super().__init__()
@@ -83,7 +92,51 @@ class PerseguirMetas(ConPropuestas):
             return cast(Requisitos, ctx.memoria.seccion("requisitos"))
         return None
 
+    def sirve(self, impulso: str, rasgo: Optional[str]) -> bool:
+        """«progresar» y, desde G3, el impulso de cualquier necesidad con rasgo (lo filtra ``elegible``)."""
+        return impulso in self.impulsos or rasgo is not None
+
+    @staticmethod
+    def urgencia(ctx: Contexto, impulso: str) -> float:
+        """Arousal al servicio de una necesidad: el de ``Alimentarse`` al acercarse a la comida, con la intensidad del
+        impulso de origen (0,25 + 0,6 · ganas, ganas = 0,25 + 0,75 · intensidad)."""
+        imp = ctx.onda.ef("Impulso").get(impulso)
+        intensidad = float(imp.carga["intensidad"]) if imp is not None else 0.0
+        return acotar(0.25 + 0.6 * (0.25 + 0.75 * intensidad))
+
+    def _directo(self, ctx: Contexto, impulso: str) -> bool:
+        """Si la necesidad puede saciarse directamente: algo a la vista (cosa o lugar) con su rasgo."""
+        rasgo = next((n.rasgo for n in ctx.perfil.necesidades if n.nombre == impulso), None)
+        if rasgo is None:
+            return True                      # sin rasgo no se sabe qué la sacia: no es de este planificador
+        return any(p.rasgo(rasgo) >= self.COMESTIBLE for p in ctx.onda.ev("Exterocepcion").values())
+
+    def _metas_necesidad(self, ctx: Contexto, impulso: str) -> List[Tuple[Verbo, str]]:
+        """Metas pendientes que sacian la necesidad ``impulso`` según el manual y exigen un plan (tienen requisitos)."""
+        req = self._requisitos(ctx)
+        if req is None:
+            return []
+        salida = []
+        for clave, m in req.metas.items():
+            r = req.requisitos.get(clave)
+            if (not m.conseguida and m.necesidad == impulso and m.verbo in self.VERBOS_PLAN and r is not None
+                    and (r.requiere_inventario or r.requiere_cerca)):
+                salida.append(clave)
+        return salida
+
+    def _plan_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[Paso, str]]:
+        """El primer paso más barato de las metas que sacian ``impulso`` (y su meta), o None."""
+        inv = inventario(ctx)
+        mejor_paso: Optional[Tuple[Paso, str]] = None
+        for clave in self._metas_necesidad(ctx, impulso):
+            paso = self._resolver(ctx, clave, inv, frozenset(), 0)
+            if paso is not None and (mejor_paso is None or paso.coste < mejor_paso[0].coste):
+                mejor_paso = (paso, clave[1])
+        return mejor_paso
+
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
+        if impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
+            return bool(ctx.con_experiencia) and not self._directo(ctx, impulso) and self._plan_necesidad(ctx, impulso) is not None
         req = self._requisitos(ctx)
         metas = req.metas if req is not None else {}
         return bool(ctx.con_experiencia) and (any(not m.conseguida and m.verbo in self.VERBOS_PLAN for m in metas.values())
@@ -105,6 +158,16 @@ class PerseguirMetas(ConPropuestas):
         return min(pasos, key=lambda q: q.coste) if pasos else None
 
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
+        impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
+        if impulso and impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
+            plan = self._plan_necesidad(ctx, impulso)
+            if plan is not None:
+                primero, meta_n = plan
+                self._vigilar(ctx, primero)
+                motivo = f"metas ({impulso}): " + meta_n + "".join(f" ← {m}" for m in primero.motivo)
+                self.proponer(ctx, primero.verbo, primero.objetivo, self.urgencia(ctx, impulso), primero.confianza, motivo,
+                              clase=primero.clase, **primero.datos)
+            return
         inv = inventario(ctx)
         mejor_paso: Optional[Paso] = None
         meta_mejor = ""

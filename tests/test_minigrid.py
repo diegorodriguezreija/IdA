@@ -357,7 +357,9 @@ def test_cada_tarea_tiene_su_mision_y_su_meta(entorno: str) -> None:
     m.reiniciar(31)
     assert m.diagnostico()["mision_reconocida"] and m.objetivo is not None
     metas = [h for h in m.manual()["hechos"] if h["tipo"] == "meta"]
-    assert [(h["verbo"], h["objetivo"]) for h in metas] == [m.objetivo[:2]]
+    assert (metas[-1]["verbo"], metas[-1]["objetivo"]) == m.objetivo[:2]
+    assert all(h["necesidad"] == "hambre" for h in metas)
+    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta")] if "DoorKey" in entorno else [])
     assert "mission" not in str(m.observar().cuerpo)
     m.cerrar()
 

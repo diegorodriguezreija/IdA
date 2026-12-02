@@ -97,7 +97,13 @@
       "verbo": "COMER",
       "objetivo": "meta",
       "cita": "\"use the key to open the door and then get to the goal\"",
-      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py"
+      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py",
+      "pasos": [
+        [
+          "USAR",
+          "puerta"
+        ]
+      ]
     },
     {
       "id": "M04",
