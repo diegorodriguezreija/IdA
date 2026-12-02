@@ -1,8 +1,8 @@
 """Verifica literalmente las citas de los manuales de Crafter (paso 2.1 de la fase de generalización).
 
-- Manual estricto (``ida/mundos/crafter_manual.json``): cada cita debe aparecer en el texto del artículo
+- Manual estricto (``ida/mundos/crafter/crafter_manual.json``): cada cita debe aparecer en el texto del artículo
   (PDF de arXiv:2109.06780v2, extraído con ``pdftotext``) o en el README de ``danijar/crafter``.
-- Manual ampliado (``ida/mundos/crafter_manual_ampliado.json``): cada cita de código debe aparecer en la
+- Manual ampliado (``ida/mundos/crafter/crafter_manual_ampliado.json``): cada cita de código debe aparecer en la
   línea que indica su ``lugar`` (``crafter/<fichero>:<línea>``) del paquete ``crafter`` instalado.
 
 La comparación normaliza el texto (NFKC, guiones de corte de línea y espacios), nada más.
