@@ -113,3 +113,23 @@ def test_el_core_escribe_con_autor_sin_pagar_y_percibir_devuelve_none_si_se_rech
     assert onda.percibir("Sorpresa", s, autor=AutorCore("Sorpresa"))         # el Core no paga ni se recorta
     assert s.arousal == 0.85 and s.registro[-1]["autor"] == "CORE.Organismo"
     assert onda.amplitud_consumida == 1 and onda.potencia_consumida == 0.0
+
+
+def test_presupuesto_por_etapa_la_percepcion_llena_no_deja_sin_sitio_a_la_accion():
+    """G3, parte A (D14): con ``amplitud_accion``, los candidatos de acción cobran de su propio presupuesto. Con la
+    percepción llena, un sistema aún puede proponer; con la etapa de Actuar llena, el candidato nuevo se rechaza."""
+    onda = Onda(1, 2, 1e9, potencia_max=10.0, amplitud_accion=1)
+    ctx, v, a = _ctx(onda), _comp(_Valor), _comp(_Accion, "S3")
+    assert v.percibir(ctx, v.pieza(ctx, "a", 0.2)) and v.percibir(ctx, v.pieza(ctx, "b", 0.2))
+    assert not v.percibir(ctx, v.pieza(ctx, "c", 0.2)) and onda.rechazos_etapa == {"ev": 1, "acc": 0}
+    assert a.proponer(ctx, Verbo.MOVER, "x", 0.5, 0.5, "m") is not None
+    assert onda.amplitud_consumida == 2 and onda.amplitud_accion_consumida == 1
+    assert a.proponer(ctx, Verbo.MOVER, "y", 0.5, 0.5, "m") is None and onda.rechazos_etapa["acc"] == 1
+
+
+def test_sin_presupuesto_de_accion_un_solo_fondo():
+    """Sin ``amplitud_accion`` (None), como antes: un único fondo para percibir y proponer."""
+    onda = Onda(1, 1, 1e9, potencia_max=10.0)
+    ctx, v, a = _ctx(onda), _comp(_Valor), _comp(_Accion, "S3")
+    assert v.percibir(ctx, v.pieza(ctx, "a", 0.2))
+    assert a.proponer(ctx, Verbo.MOVER, "x", 0.5, 0.5, "m") is None and onda.rechazos_etapa == {"ev": 0, "acc": 1}
