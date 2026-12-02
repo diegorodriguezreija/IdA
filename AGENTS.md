@@ -12,6 +12,8 @@ Antes de cualquier cambio, lee:
 - [`doc-repositorio/07_DISENO_VISUAL.md`](doc-repositorio/07_DISENO_VISUAL.md): el latido y los Componentes del núcleo y de cada mundo, en diagramas.
 - [`docs/PENDIENTES.md`](docs/PENDIENTES.md): qué queda por hacer y en qué orden (limpieza C, conducta B, validación V y M).
 
+Al diagnosticar un problema o diseñar una solución, revisa las ideas del diseño original ([`docs/VISION.md`](docs/VISION.md)) por si alguna da una solución más biológica y funcional.
+
 El rediseño anterior ([`docs/historico/REDISENO_BASE.md`](docs/historico/REDISENO_BASE.md), [`docs/historico/PLAN_IMPLEMENTACION.md`](docs/historico/PLAN_IMPLEMENTACION.md), bloques A a F) está terminado y solo sirve de contexto.
 
 ## Fase actual: limpieza y cambios de conducta sobre `crafter-general-v5`
