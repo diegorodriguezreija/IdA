@@ -128,9 +128,9 @@
       "tipo": "mision",
       "plantilla": "pick up the {color} {obj_type}",
       "verbo": "COGER",
-      "objetivo": "{obj_type}",
       "cita": "\"pick up the {color} {obj_type}\"",
-      "lugar": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Mission Space); minigrid/envs/keycorridor.py"
+      "lugar": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Mission Space); minigrid/envs/keycorridor.py",
+      "objetivo_de": "obj_type"
     },
     {
       "id": "N01",

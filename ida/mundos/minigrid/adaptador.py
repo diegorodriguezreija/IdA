@@ -158,9 +158,8 @@ def objetivo_de_mision(mision: str, manual: Dict[str, Any]) -> Optional[Tuple[Ob
         if m is None:
             continue
         grupos = m.groupdict()
-        clase = str(h["objetivo"])
-        if grupos.get("obj_type"):
-            clase = clase.replace("{obj_type}", TIPOS_MISION[grupos["obj_type"]])
+        # El objetivo lo da la plantilla, o la palabra de la misión que dice ``objetivo_de`` (``{obj_type}``).
+        clase = TIPOS_MISION[grupos["obj_type"]] if h.get("objetivo_de") == "obj_type" else str(h["objetivo"])
         color = COLORES.get(grupos["color"]) if grupos.get("color") else None
         return (str(h["verbo"]), clase, color), str(h["id"])
     return None
