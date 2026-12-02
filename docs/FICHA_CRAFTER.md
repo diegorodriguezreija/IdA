@@ -3,7 +3,7 @@
 ## Row for `danijar/crafter` README (External Knowledge)
 
 ```markdown
-| IdA | 17.5 ± 0.8% | 7.5 ± 0.2 | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
+| IdA | 17.5±0.8 | 7.5±0.2 | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
 ```
 
 *(Exact values from `scores/crafter_noreward-ida.json` using `danijar/crafter` `analysis/common.py`: Score `17.49% ± 0.79` across 10 seeds (`n - 1` std; `0.75` with `n`), Reward `7.50 ± 0.18` (`7.4970 ± 0.1790`).)*
@@ -14,59 +14,49 @@
 
 ### Title
 
-`Add IdA (17.5 ± 0.8%, External Knowledge, no training)`
+`Add IdA to the External Knowledge scoreboard (17.5% score, no training)`
 
 ### Body
 
-This PR adds **IdA** (*Identidad Artificial*) to the **External Knowledge** table in `README.md`.
+This PR adds **IdA** to the External Knowledge table.
 
-#### What is IdA?
-IdA is a bio-inspired agent framework without trained neural networks. It runs a general-purpose core organized into three cognitive systems—survival (S1), value (S2), and truth/reasoning (S3)—regulated by bodily state and a cooperative deadline ("guillotine"). There is **no training, no GPU, and no LLM**; decisions run in ~15 ms/step on a standard CPU.
+| Algorithm | Score (%) | Reward | Interaction | Open Source |
+|---|---|---|---|---|
+| IdA | 17.5±0.8 | 7.5±0.2 | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
 
-#### Declared Input (External Knowledge)
-In accordance with the External Knowledge category, IdA does not learn from raw pixels. Its full declared input in Crafter is:
-- **Symbolic observation:** Official local view (9×7; 5×5 at night) with tile and creature classes, stable creature identity across steps, exact daylight value, inventory, and vitals.
-- **No absolute position:** The agent does not receive `player.pos`; its grid body performs path integration from heading and step success.
-- **Walkable neighbors:** Only neighboring tiles whose material is in Crafter's `constants.walkable` (`grass`, `path`, `sand`, excluding lava) are exposed as walkable places.
-- **Strict declarative manual:** 62 facts extracted from the Crafter paper and `danijar/crafter` README with verified citations, plus the adapter's achievement-to-action mapping (M01–M22, including "sapling from grass" and "wood from tree" without paper citations).
-- **Damage prior:** `100 * 2/9` from Crafter's zombie/arrow damage code.
-- **Action names:** Environment action names (`move_left`, `move_right`, `move_up`, `move_down`, `do`, `sleep`, `noop`) in the grid body.
-- **Repeatability patch:** `world.reset` is patched to fix `_chunks` insertion order for deterministic seeding without altering the environment distribution.
-- **Mounted components:** Only 2 Crafter-specific components (`Recinto` and `SalirDelRecinto`) alongside the general `Cuadricula` body and 4 general optional components (`Apetencia`, `Amenaza`, `Afrontar`, `Proteger`). Parameters were tuned by hand on development seeds `31` and `32`; there is no training or inheritance across episodes.
+**What it is.** IdA is a bio-inspired agent without trained neural networks: a general core with three cognitive systems (survival, value and reasoning) regulated by bodily state and a decision deadline. No training, no GPU and no LLM; it decides in about 15 ms per step on a standard CPU. The same core also runs in other worlds (chess, a file system, Snake in a real browser, MiniGrid).
 
-#### Evaluation & Calculation Method
-- **Budget & seeds:** 10 held-out seeds (`1000`–`1009`), **100,000 environment steps per seed** (**1,000,000 steps total**, 3,523 episodes of up to 10,000 steps, 0 cut heartbeats). Each episode starts in a fresh world with no memory or lineage carried over.
-- **Why 100k steps per seed:** Because IdA does not train or learn across episodes, the expected per-seed Crafter Score does not depend on whether each seed runs 100k or 1M steps; using 100k steps per seed makes the inter-seed standard deviation wider (more conservative) than 1M steps per seed.
-- **Calculation method:** Following `danijar/crafter` (`analysis/common.py`: `compute_success_rates` and `compute_scores`), the table reports the **mean and sample standard deviation (`n - 1`) of the 10 per-seed Scores**: **17.49% ± 0.79** (Reward **7.50 ± 0.18**). Pooling all 3,523 episodes together yields **17.53%** (95% stratified bootstrap CI: 17.13–17.93%). The 11 episodes truncated by the 100k budget are included in the denominator (conservative).
+**Results.** Mean and sample standard deviation over 10 held-out seeds (1000–1009) of the per-seed Crafter Score, computed exactly as in `analysis/common.py`: **17.49% ± 0.79**; Reward **7.50 ± 0.18**. 3,523 episodes, each in a fresh world with a newborn agent: nothing carries over between episodes. Interaction is 0 because there is no training phase.
 
-#### Ablation (without Crafter-specific components)
-Running the exact same setup with `--sin-piezas-de-mundo` (removing `Recinto` and `SalirDelRecinto`, keeping only the general core and general optional components) over seeds `1000`–`1009` (3,966 episodes, 1M steps total) yields:
-- **Score:** **15.55% ± 0.64** per-seed mean (`15.63%` pooled)
-- **Reward:** **7.18 ± 0.14**
+**Budget.** Each seed ran 100k environment steps (1M in total), not 1M per seed. Since IdA does not learn across episodes, the expected per-seed score does not depend on this; the spread across seeds is just wider (conservative). `analysis/common.py` will warn that runs end at 100k steps; the rates and scores it computes are the ones reported here.
 
-#### Reproducibility & Independent Review
-- **Tag:** `crafter-m7` at [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA)
-- **Scores file:** `scores/crafter_noreward-ida.json` (and ablation `scores/crafter_noreward-ida_sin_piezas_de_mundo.json`) in `danijar/crafter` format.
-- **Commands:**
-  ```bash
-  # Per-seed evaluation (seeds 1000..1009)
-  python herramientas/evaluar_crafter.py --pasos 100000 --semilla 1000 --vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40 --salida datos/evaluacion/m7_1000.json
-  # Aggregate & export official format
-  python herramientas/resumen_m7.py datos/evaluacion/m7_100?.json
-  python herramientas/exportar_scores_crafter.py --entrada "datos/evaluacion/m7_100?.json" --salida scores/crafter_noreward-ida.json
-  ```
-- **Independent review (R1):** Seed `1000` was reproduced bit-for-bit and all summary metrics were independently recomputed (`docs/R1_REVISION.md`).
+**Declared input (why External Knowledge).**
+- Symbolic version of the official local view (9×7; 5×5 at night): class of each tile and creature, stable creature identity, daylight as a number, inventory and vitals. No pixels.
+- No absolute position: the agent integrates its own path from heading and movement success.
+- Walkable neighbouring tiles taken from Crafter's `constants.walkable` (lava excluded).
+- A manual of 62 facts from the Crafter paper and README, each with a quoted citation, plus a mapping from achievements to actions that includes two facts without a citation (saplings come from grass, wood from trees).
+- A prior of 2/9 for unknown damage, taken from the game code; the environment's action names; a patch to `world.reset` so seeding is repeatable (the environment distribution is unchanged).
+- Two Crafter-specific components (night shelter: `Recinto`, `SalirDelRecinto`); everything else is general. Parameters were tuned by hand on development seeds 31–32 and validated on 41–42.
+
+**Ablation.** Without the two Crafter-specific components: **15.55% ± 0.64**, Reward 7.18 ± 0.14. Their contribution comes almost entirely from surviving the night (`wake_up` 4.7% → 26.1%).
+
+**Reproducibility.** Code at tag [`crafter-m7`](https://github.com/diegorodriguezreija/IdA/tree/crafter-m7); protocol, results and per-episode data in [`docs/M7_PROTOCOLO.md`](https://github.com/diegorodriguezreija/IdA/blob/main/docs/M7_PROTOCOLO.md) and [`docs/M7_RESULTADOS.md`](https://github.com/diegorodriguezreija/IdA/blob/main/docs/M7_RESULTADOS.md); scores in this repository's format in [`scores/crafter_noreward-ida.json`](https://github.com/diegorodriguezreija/IdA/blob/main/scores/crafter_noreward-ida.json). An independent review reproduced seed 1003 bit for bit and recomputed every summary figure ([`docs/R1_REVISION.md`](https://github.com/diegorodriguezreija/IdA/blob/main/docs/R1_REVISION.md)). The documentation is mostly in Spanish; happy to answer any question here.
 
 ---
 
 ## Para el autor
 
-Pasos para abrir el pull request en `danijar/crafter`:
+Comprobaciones previas antes de abrir el Pull Request:
 
-1. Haz un **fork** de [`danijar/crafter`](https://github.com/danijar/crafter) en GitHub y clónalo en local (o trabaja desde la interfaz web).
-2. En el `README.md` del fork, busca la tabla **External Knowledge** y añade la fila de arriba:
+- Verifica que el repositorio [`diegorodriguezreija/IdA`](https://github.com/diegorodriguezreija/IdA) sea público (el PR enlaza directamente a sus ficheros y etiquetas).
+- Comprueba que todos los enlaces del cuerpo del PR funcionan correctamente (`crafter-m7`, `docs/M7_PROTOCOLO.md`, `docs/M7_RESULTADOS.md`, `scores/crafter_noreward-ida.json`, `docs/R1_REVISION.md`).
+
+Pasos para abrir el pull request desde la web de GitHub en `danijar/crafter`:
+
+1. Haz un **fork** de [`danijar/crafter`](https://github.com/danijar/crafter) en GitHub.
+2. En el `README.md` de tu fork, edita la tabla **External Knowledge** desde la interfaz web y añade la fila siguiente después de **Achievement Distillation** y antes de **ELLM**:
    ```markdown
-   | IdA | 17.5 ± 0.8% | 7.5 ± 0.2 | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
+   | IdA | 17.5±0.8 | 7.5±0.2 | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
    ```
-3. *(Opcional, si decides incluir el fichero de scores en el PR)*: copia `scores/crafter_noreward-ida.json` de este repositorio a la carpeta `scores/` del fork de `danijar/crafter`.
-4. Haz commit de los cambios en una rama de tu fork y abre el **Pull Request** contra `danijar/crafter` usando el título y el cuerpo en inglés de arriba.
+3. Haz commit del cambio en una rama de tu fork.
+4. Abre el **Pull Request** contra `danijar/crafter` usando literalmente el título y el cuerpo en inglés de arriba.
