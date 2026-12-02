@@ -166,7 +166,7 @@ class MundoMiniGrid(Mundo):
     # la alimentación baja con los pasos (decisión 3); la vitalidad solo cae con la lava; no hay cansancio.
     perfil = Perfil(tiempo_real=False, frecuencia_ms=1000.0, duerme=False, hogar=False, vitales_propios=True,
                     necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),),
-                    rasgos_declarados=())
+                    rasgos_declarados=(), intenciones=("progresar",))
 
     def __init__(self, entorno: str = ENTORNOS[0], **_: Any) -> None:
         import gymnasium                     # dependencias solo de este mundo

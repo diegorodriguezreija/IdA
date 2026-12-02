@@ -73,6 +73,18 @@ def _media(xs: List[float]) -> Optional[float]:
     return round(sum(xs) / len(xs), 3) if xs else None
 
 
+def _origen(onda: Any, accion: Any) -> str:
+    """Diagnóstico: «estrategia · verbo» de la acción del latido, o «sin candidatos» si el Tribunal no tuvo ninguno."""
+    c = accion.carga
+    if str(c.get("motivo", "")) == "sin candidatos":
+        return "sin candidatos"
+    est_id = (c.get("origen") or {}).get("estrategia", "")
+    est = onda.estrategias.get(est_id) if est_id else None
+    nombre = est.carga.get("nombre") if est is not None else (str(est_id).split(":")[0] if est_id else "?")
+    verbo = getattr(c.get("verbo"), "value", c.get("verbo"))
+    return f"{nombre} · {verbo}"
+
+
 def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
     """Un episodio con la política aleatoria uniforme sobre las acciones de MiniGrid."""
     rng = random.Random(semilla)
@@ -109,13 +121,20 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 acumulador = Constantes(org) if constantes else None
 
                 errores = [0]
+                acciones: Dict[str, int] = {}
 
-                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador, errores: List[int] = errores) -> None:
+                def anotar(o: Any, onda: Any, c: Optional[Constantes] = acumulador, errores: List[int] = errores,
+                           acciones: Dict[str, int] = acciones) -> None:
                     if c is not None:
                         c.latir(o, onda)
                     errores[0] = max(errores[0], m.error_posicion())
+                    accion = onda.ef("Accion").get("Accion")
+                    if accion is not None:
+                        clave = _origen(onda, accion)
+                        acciones[clave] = acciones.get(clave, 0) + 1
                 vividos = org.vivir(LATIDOS_POR_PASO * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
-                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0]}
+                vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0],
+                        "acciones": dict(sorted(acciones.items(), key=lambda kv: -kv[1])[:8])}
                 const_ep = acumulador.cerrar(org) if acumulador is not None else None
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
@@ -154,7 +173,7 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
         "ms_por_latido": round(1000.0 * t_total / max(1, latidos_total), 3),
         "t_segundos": round(t_total, 1),
         "misiones_no_reconocidas": sum(1 for f in filas if not f["mision_reconocida"]),
-        "fallos": [{k: f[k] for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final") + HITOS}
+        "fallos": [{k: f.get(k) for k in ("episodio", "semilla", "causa_fin", "pasos", "latidos", "pos_final", "acciones") + HITOS}
                    for f in filas if not f["exito"]],
         "por_episodio": filas,
     }
