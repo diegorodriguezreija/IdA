@@ -322,3 +322,99 @@ def test_odometria_no_corrige_si_hay_dos_alternativas() -> None:
     o.posicion = (1, 0)
     o.percibir({(x, y): c for (x, y), c in escena.items() if abs(x) <= 3 and abs(y) <= 3 and (x, y) != (0, 0)})
     assert o.correcciones == 0
+
+
+# --- G3: la misión como señal --------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("mision, esperado", [
+    ("get to the green goal square", ("COMER", "meta", None)),
+    ("reach the goal", ("COMER", "meta", None)),
+    ("use the key to open the door and then get to the goal", ("COMER", "meta", None)),
+    ("open the door", ("USAR", "puerta", None)),
+    ("pick up the purple box", ("COGER", "caja", "morado")),
+    ("pick up the red ball", ("COGER", "bola", "rojo")),
+    ("pick up the grey key", ("COGER", "llave", "gris")),
+])
+def test_plantillas_de_mision(mision: str, esperado: Any) -> None:
+    reconocida = adaptador.objetivo_de_mision(mision, adaptador.cargar_manual())
+    assert reconocida is not None and reconocida[0] == esperado
+
+
+@pytest.mark.parametrize("mision", ["pick up the pink box", "go to the red ball", "open the door please", ""])
+def test_sin_lenguaje_libre(mision: str) -> None:
+    """Lo que no casa con una plantilla fija no se interpreta."""
+    assert adaptador.objetivo_de_mision(mision, adaptador.cargar_manual()) is None
+
+
+@pytest.mark.parametrize("entorno", adaptador.ENTORNOS)
+def test_cada_tarea_tiene_su_mision_y_su_meta(entorno: str) -> None:
+    """Cada tarea del banco reconoce su misión; con manual, la meta del episodio entra como hecho «meta»."""
+    m = MundoMiniGrid(entorno=entorno)
+    m.reiniciar(31)
+    assert m.diagnostico()["mision_reconocida"] and m.objetivo is not None
+    metas = [h for h in m.manual()["hechos"] if h["tipo"] == "meta"]
+    assert [(h["verbo"], h["objetivo"]) for h in metas] == [m.objetivo[:2]]
+    assert "mission" not in str(m.observar().cuerpo)
+    m.cerrar()
+
+
+def test_mision_desconocida_es_fallo() -> None:
+    """Una misión sin plantilla: sin meta del episodio y, aunque MiniGrid termine con éxito, el episodio es un fallo."""
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    m.objetivo, m.plantilla = None, None
+    m.hitos["mision_reconocida"] = False
+    assert not any(h["tipo"] == "meta" for h in m.manual()["hechos"])
+    ef = m.ejecutar_primitivas(["forward", "forward", "right", "forward", "forward"])
+    assert m.terminado() and m.diagnostico()["causa_fin"] == "otra" and not m.diagnostico()["exito"]
+    assert "alimentacion" not in ef.delta or ef.delta["alimentacion"] < 0
+    m.cerrar()
+
+
+def _plan_bfs(m: MundoMiniGrid, destino: Any) -> List[str]:
+    """Primitivas para quedar delante de ``destino`` (posición real), por BFS sobre (posición, rumbo) en la rejilla real
+    (solo para preparar el test)."""
+    from collections import deque
+
+    base = m.env.unwrapped
+    inicio = (tuple(int(v) for v in base.agent_pos), int(base.agent_dir))
+    vec = adaptador.DIRECCIONES
+    previo: Dict[Any, Any] = {inicio: None}
+    cola = deque([inicio])
+    while cola:
+        (x, y), d = estado = cola.popleft()
+        if (x + vec[d][0], y + vec[d][1]) == tuple(destino):
+            pasos: List[str] = []
+            while previo[estado] is not None:
+                estado, accion = previo[estado]
+                pasos.append(accion)
+            return pasos[::-1]
+        dx, dy = vec[d]
+        celda = base.grid.get(x + dx, y + dy)
+        for siguiente, accion in ((((x, y), (d - 1) % 4), "left"), (((x, y), (d + 1) % 4), "right"),
+                                  (((x + dx, y + dy), d), "forward")):
+            if accion == "forward" and not (celda is None or celda.can_overlap()):
+                continue
+            if siguiente not in previo:
+                previo[siguiente] = (estado, accion)
+                cola.append(siguiente)
+    raise AssertionError("sin camino")
+
+
+def test_unlock_abrir_la_puerta_sacia() -> None:
+    """Unlock: coger la llave y abrir la puerta cumple la misión: termina con éxito y sube la alimentación."""
+    m = MundoMiniGrid(entorno="MiniGrid-Unlock-v0")
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    llave = next((x, y) for x in range(base.width) for y in range(base.height)
+                 if (c := base.grid.get(x, y)) is not None and c.type == "key")
+    m.ejecutar_primitivas(_plan_bfs(m, llave) + ["pickup"])
+    assert m.observar().inventario["llave"] == 1.0
+    puerta = next((x, y) for x in range(base.width) for y in range(base.height)
+                  if (c := base.grid.get(x, y)) is not None and c.type == "door")
+    ef = m.ejecutar_primitivas(_plan_bfs(m, puerta) + ["toggle"])
+    diag = m.diagnostico()
+    assert m.terminado() and diag["causa_fin"] == "objetivo" and diag["exito"]
+    assert ef.delta["alimentacion"] > 0 and ef.obtenido == "puerta"
+    assert diag["primera_llave"] is not None and diag["puerta_abierta"] is not None
+    m.cerrar()
