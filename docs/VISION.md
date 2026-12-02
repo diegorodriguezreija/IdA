@@ -123,3 +123,23 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
 - **Qué es:** usar en cada momento la valoración de cada sistema (Core, S1, S2, S3) junto con el arousal de la Onda para decidir cuánto se graba en la memoria; cuantos más sistemas valoran el momento, más se consolida y mejor se recuerda o se predice después. No contradice «medir no es optimizar»: las constantes de O22 siguen siendo observación; esto es un mecanismo de plasticidad. Da sentido a B11: no basta conectar la dopamina; importa que el organismo recuerde más lo que fue significativo para varios de sus sistemas. Sitio natural: el laboratorio animal (fase A).
 - **Referente biológico:** lo emocionante se recuerda mejor (amígdala y noradrenalina, McGaugh); marcado y captura sináptica (Frey y Morris); la dopamina abre el hipocampo a lo nuevo y relevante (Lisman y Grace).
 - **Qué problema podría resolver:** dar prioridad de consolidación a los episodios y hechos relevantes para varios sistemas a la vez en lugar de grabar con igual peso experiencias triviales, haciendo que el aprendizaje de valor y predicción aproveche la señal dopaminérgica y el arousal.
+
+### e) Las operaciones esenciales del pensamiento y los Componentes que piensan despacio
+
+- **Qué es:** la base de IdA debe ofrecer las operaciones esenciales del pensamiento de los mamíferos como mecanismos generales, para que la capacidad pueda crecer sin límite añadiendo Componentes. Imaginar es generar lo que debería aparecer en la dimensión reactiva para alcanzar una meta, y comparar después con lo que de verdad aparece; ese contraste es aprendizaje.
+
+  | Operación | En IdA | Estado (2/12/2026) |
+  |---|---|---|
+  | Atender | Onda, Saliencia | Fuerte |
+  | Valorar | S2, Valoracion | Bien |
+  | Recordar | Memoria | A medias |
+  | Predecir | Expectativas, ModeloDirecto | Débil (F1 apagado) |
+  | Simular o imaginar | Prospectiva | Casi nada |
+  | Encadenar medios y fines | Planificador de requisitos | En construcción (G3) |
+  | Inhibir | Tribunal, plazo | Parcial |
+  | Generalizar | s2.signo_primera lo mide | Parcial |
+
+- **Componentes basados en LLM o en agentes:** la Onda funciona como un espacio de trabajo global; un Componente puede ser una regla o un modelo de lenguaje. Lo que permite crecer sin romper IdA es el contrato que cumple todo Componente, sea lo que sea por dentro: publica piezas con dueño, origen y confianza (ninguna fuente es verdad absoluta, sección 2.2); respeta el plazo y el coste (guillotina y amplitud); se mide igual que los demás (D17, O22); y compite en el Tribunal, no está por encima.
+- **Pensar despacio sin detener el latido:** el latido nunca espera a un LLM. Las peticiones son asíncronas y pueden tardar muchos latidos en responder. El Componente que las use debe gestionarlas: cada petición lleva una «foto» de la situación (latido, contexto y para qué era); tiene condiciones de validez y caduca o se libera si la situación ya pasó; hay prioridad y orden entre peticiones y respeto del presupuesto de cuota; se guardan puntos de control para no perder resultados parciales; y cuando llega la respuesta, se comprueba si sigue siendo relevante antes de publicarla como pieza, con su origen, su confianza y su retraso.
+- **Referente biológico:** espacio de trabajo global (Baars) y sociedad de la mente (Minsky); la imaginación construye escenas con la misma maquinaria que la percepción (Hassabis y Maguire) y permite el viaje mental en el tiempo (Suddendorf y Corballis); pensamiento rápido y lento (Kahneman); incubación y «¡eureka!» (Wallas; Bowden y Jung-Beeman); memoria prospectiva: intenciones a la espera que se activan cuando llega el momento.
+- **Qué problema podría resolver:** dar a IdA la dimensión proactiva (predecir, imaginar, planificar) como mecanismos generales, e integrar en el futuro Componentes potentes pero lentos (LLM, agentes) sin perder el tiempo real, la legibilidad ni la regla de que todo compite en igualdad.
