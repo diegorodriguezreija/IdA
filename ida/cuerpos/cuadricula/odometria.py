@@ -20,14 +20,15 @@ robot). Parámetros, con dueño aquí:
   mundo cambia entre dos visitas queda muy por debajo.
 - ``MIN_REFERENCIAS`` = 8: casillas conocidas que deben coincidir en la alternativa, para no corregir con poca prueba.
 
-**Percepción activa (G3).** Un cuerpo que gira y ve solo por delante no sabe qué hay en las casillas vecinas que aún no
-ha visto (al nacer, la de detrás). ``por_ver()`` las da, en el marco propio: el adaptador las ofrece como lugares «por
-ver», y la búsqueda (con su novedad, máxima porque nunca se han visitado) puede girarse hacia ellas para mirar, como un
-animal mueve la cabeza para ver lo que le falta (percepción activa; Gibson, 1966; Findlay y Gilchrist, 2003). Si al
-girarse resulta ocupada, el avance falla y ya queda vista. Sin parámetros.
+**Percepción activa (G3).** Un cuerpo que gira y ve solo por delante no ve las casillas vecinas que quedan fuera de su
+vista (al nacer, la de detrás; después, lo que deja a su espalda, como una llave recordada junto a él). ``por_ver()``
+las da, en el marco propio: el adaptador las ofrece como lugares «por ver», y la búsqueda (con su novedad: máxima si
+nunca se han visitado) puede girarse hacia ellas para mirar, como un animal mueve la cabeza para ver lo que le falta
+(percepción activa; Gibson, 1966; Findlay y Gilchrist, 2003). Si al girarse resulta ocupada, el avance falla y ya queda
+a la vista. Sin parámetros.
 """
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 Pos = Tuple[int, int]
 
@@ -65,10 +66,12 @@ class Odometria:
                 distintas += recordada != clase
         return conocidas, distintas
 
-    def por_ver(self) -> List[Pos]:
-        """Las casillas vecinas de la posición propia (cuatro direcciones) que nunca se han visto, en el marco propio."""
+    def por_ver(self, a_la_vista: Iterable[Pos]) -> List[Pos]:
+        """Las casillas vecinas de la posición propia (cuatro direcciones) que no están ahora a la vista (``a_la_vista``,
+        en el marco propio): las que nunca se han visto y las que se vieron y han quedado fuera de la vista."""
         x, y = self.posicion
-        return [v for v in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)) if v not in self.mapa]
+        vistas = set(a_la_vista)
+        return [v for v in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)) if v not in vistas]
 
     def percibir(self, vistas: Dict[Pos, str]) -> Optional[Pos]:
         """Contrasta lo visto (posición relativa -> clase), corrige la deriva si procede y lo recuerda en el marco.

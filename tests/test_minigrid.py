@@ -72,7 +72,7 @@ def test_la_percepcion_coincide_con_la_rejilla(entorno: str) -> None:
         for e in o.entidades:
             x, y = e.datos["pos"]
             if e.datos.get("por_ver"):     # percepción activa (G3): vecina que el cuerpo nunca ha visto
-                assert (x, y) not in m.odometria.mapa and (x, y) not in o.cuerpo["casillas"], e.id
+                assert (x, y) not in o.cuerpo["casillas"], e.id      # fuera de la vista ahora
                 assert abs(x + nx - base.agent_pos[0]) + abs(y + ny - base.agent_pos[1]) == 1
             elif e.rasgos.get("lugar"):
                 celda = base.grid.get(x + nx, y + ny)
@@ -442,8 +442,8 @@ def test_esperar_gasta_un_paso() -> None:
 
 
 def test_percepcion_activa_lugares_por_ver() -> None:
-    """Al nacer, la casilla de detrás no se ha visto: es un lugar «por ver» (detrás: rel = (-1, 0)); tras girarse a
-    mirarla deja de serlo. MapaLocal no la apunta como libre."""
+    """Al nacer, la casilla de detrás no se ve: es un lugar «por ver» (detrás: rel = (-1, 0)); tras girarse a mirarla deja
+    de serlo y la que queda a la espalda pasa a serlo."""
     m = MundoMiniGrid(entorno="MiniGrid-DoorKey-5x5-v0")
     m.reiniciar(31)
     por_ver = [e for e in m.observar().entidades if e.datos.get("por_ver")]

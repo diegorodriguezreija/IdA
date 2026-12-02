@@ -17,7 +17,8 @@ Traducción al vocabulario común:
 - **Lugares.** Las casillas contiguas a la vista (delante, izquierda y derecha; la de detrás no se ve) en las que el
   cuerpo puede entrar según las reglas de MiniGrid (``can_overlap``: vacía, baldosa, meta, lava o puerta abierta), con
   ``lugar`` y ``proximidad``. Y las contiguas que el cuerpo nunca ha visto (``Odometria.por_ver``, percepción activa,
-  G3), con ``datos["por_ver"]``: ir a una es girarse a mirarla.
+  G3), o que ha dejado fuera de la vista y no recuerda como pared, con ``datos["por_ver"]``: ir a una es girarse a
+  mirarla.
 - **Propiocepción.** El rumbo (``cuerpo["orientacion"]``, de ``obs["direction"]``), lo que lleva en la mano
   (``inventario``), lo que tiene delante (``cuerpo["delante"]``), la clase de cada casilla a la vista
   (``cuerpo["casillas"]``) y si el último avance tuvo éxito (``cuerpo["avance"]``: True, False o None si no avanzó).
@@ -322,7 +323,9 @@ class MundoMiniGrid(Mundo):
                                        {"pos": pos, "rel": rel}))
             if rel == (1, 0):
                 delante = {"id": f"{clase}_{pos[0]}_{pos[1]}", "clase": clase}
-        for pos in self.odometria.por_ver():          # percepción activa (G3): vecinas sin ver, para girarse a mirar
+        for pos in self.odometria.por_ver(casillas):  # percepción activa (G3): vecinas fuera de la vista, para mirarlas
+            if self.odometria.mapa.get(pos) == CLASES["wall"]:
+                continue                               # una pared recordada no tiene nada que ver
             brujula = (pos[0] - aqui[0], pos[1] - aqui[1])
             rel = self._de_brujula(brujula)
             lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},
