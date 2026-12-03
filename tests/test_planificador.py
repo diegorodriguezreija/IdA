@@ -340,3 +340,52 @@ def test_el_material_se_busca_tambien_en_el_mapa_local():
     mapa.casillas[(6, 0)] = "suelo"          # el mapa ya no recuerda ningún árbol
     sin_mapa = PerseguirMetas().actuar(_ctx(m, entidades, {}, ubicacion="celda_0_0", latido=2, cuerpo=Cuadricula()), None)
     assert not any("(mapa," in p.motivo for p in sin_mapa), [p.motivo for p in sin_mapa]
+
+
+def test_lo_que_estorba_se_aprende_por_contraste():
+    """G3-a: COGER funcionó con las manos vacías y falla siempre llevando la llave: la llave estorba a COGER caja. Antes
+    del tercer fallo sin causa conocida, nada; un éxito de COGER llevándola lo descarta."""
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["llave", "caja"]})
+    req = requisitos(m)
+    req.aprender_requisito(Verbo.COGER, "llave", {}, {"llave": 1.0}, set(), True)
+    for _ in range(2):
+        req.aprender_requisito(Verbo.COGER, "caja", {"llave": 1.0}, {"llave": 1.0}, set(), True)
+    assert req.estorba(Verbo.COGER, "caja", {"llave": 1.0}) == set()
+    req.aprender_requisito(Verbo.COGER, "caja", {"llave": 1.0}, {"llave": 1.0}, set(), True)
+    assert req.estorba(Verbo.COGER, "caja", {"llave": 1.0}) == {"llave"}
+    assert req.estorba(Verbo.COGER, "caja", {}) == set()           # sin llevarla, no estorba
+    req.aprender_requisito(Verbo.COGER, "otra", {"llave": 1.0}, {"llave": 1.0, "caja": 1.0}, set(), True)
+    assert req.estorbos == {}
+
+
+def test_sin_exitos_del_verbo_no_hay_contraste():
+    """Sin ningún éxito del verbo no hay con qué contrastar: los fallos solos no hacen estorbar a nada."""
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["llave", "caja"]})
+    for _ in range(5):
+        requisitos(m).aprender_requisito(Verbo.COGER, "caja", {"llave": 1.0}, {"llave": 1.0}, set(), True)
+    assert requisitos(m).estorbos == {}
+
+
+def test_el_plan_suelta_lo_que_estorba():
+    """G3-a: con la llave estorbando a COGER caja, el primer paso es SOLTAR si delante no hay ninguna cosa; si la hay,
+    moverse a un lugar contiguo. Si el cuerpo no puede soltar, el plan sigue como antes."""
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["llave", "caja"], "hechos": [{"tipo": "meta", "verbo": "COGER", "objetivo": "caja"}]})
+    req = requisitos(m)
+    req.aprender_requisito(Verbo.COGER, "llave", {}, {"llave": 1.0}, set(), True)
+    for _ in range(3):
+        req.aprender_requisito(Verbo.COGER, "caja", {"llave": 1.0}, {"llave": 1.0}, set(), True)
+    plan = PerseguirMetas()
+    caja = _entidad("caja_1", "caja", 1.0)
+    suelo = _entidad("celda_1", "suelo", 1.0, lugar=1.0)
+    ctx = _ctx(m, [caja, suelo], {"llave": 1.0}, delante={"id": "vacio_2", "clase": "vacio"})
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, None)] == [(Verbo.SOLTAR, "llave")]
+    ctx = _ctx(m, [caja, suelo], {"llave": 1.0}, delante={"id": "caja_1", "clase": "caja"})
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, None)] == [(Verbo.MOVER, "celda_1")]
+    ctx = _ctx(m, [caja, suelo], {"llave": 0.0}, delante={"id": "caja_1", "clase": "caja"})
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, None)] == [(Verbo.COGER, "caja_1")]
+    ctx = _ctx(m, [caja, suelo], {"llave": 1.0}, delante={"id": "caja_1", "clase": "caja"})
+    ctx.verbos = set(Verbo) - {Verbo.SOLTAR}
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, None)] == [(Verbo.COGER, "caja_1")]

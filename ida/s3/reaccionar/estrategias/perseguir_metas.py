@@ -31,6 +31,8 @@ class PerseguirMetas(ConPropuestas):
       experiencia) no se bloquea por fallos seguidos: su coste crece con ellos.
     - No persigue metas de ATACAR (lo arbitra Seguridad) ni de DORMIR (no decide cuándo dormir): son metas
       del manual, pero se cumplen por otras vías.
+    - G3-a: si se lleva algo que estorba a la acción (``Requisitos.estorba``) y el cuerpo puede soltar, el primer paso es
+      soltarlo, delante si no hay ninguna cosa; si la hay, antes se mueve a un lugar contiguo.
     - Sin plan, con calma y con poca frecuencia, prueba COGER sobre lo que tiene delante si aún no lo ha
       probado en esta vida (exploración de efectos, 5.2 c).
 
@@ -228,7 +230,8 @@ class PerseguirMetas(ConPropuestas):
         for c in sorted(r.requiere_cerca if r else ()):
             if r is None or not any(r.cerca_basta(c, d, ctx.espacio) for d in desplazamientos_a_clase(ctx, c)):
                 faltan_cerca.append(c)
-        if not faltan_inv and not faltan_cerca:
+        estorba = req.estorba(*accion, inv) if req is not None and Verbo.SOLTAR in ctx.verbos else set()
+        if not faltan_inv and not faltan_cerca and not estorba:
             return self._ejecutar(ctx, accion, r)
         # Cada carencia necesita su propio plan; si alguna no lo tiene, la acción no es alcanzable. Se ejecuta
         # primero la carencia más barata y el coste es la suma de todas.
@@ -261,11 +264,30 @@ class PerseguirMetas(ConPropuestas):
             if p is None:
                 return None
             planes.append(p)
+        if estorba:                       # G3-a: primero se suelta lo que estorba; el coste cuenta también las carencias
+            soltar = self._soltar(ctx, sorted(estorba)[0], r.confianza if r else 0.5)
+            if soltar is None:
+                return None
+            soltar.coste += 1.0 + sum(q.coste for q in planes)
+            return soltar
         # Primero lo que se lleva (inventario) y después el sitio: ir junto a algo antes de tener lo que se usa allí obliga a
         # volver. El coste cuenta todas las carencias.
         primero = min(planes[:len(faltan_inv)] or planes, key=lambda q: q.coste)
         primero.coste = sum(q.coste for q in planes)
         return primero
+
+    @staticmethod
+    def _soltar(ctx: Contexto, objeto: str, confianza: float) -> Optional[Paso]:
+        """G3-a: soltar ``objeto`` delante si ahí no hay ninguna cosa percibida; si la hay, moverse antes a un lugar contiguo
+        sin peligro (el más nuevo). None si no hay adónde."""
+        texto = f"estorba {objeto}"
+        d = delante(ctx)
+        if d is None or not any(p.id == d["id"] for p in _cosas(ctx)):
+            return Paso(Verbo.SOLTAR, objeto, objeto, 0.0, confianza, [texto])
+        sitio = mejor([lugar for lugar in lugares(ctx) if lugar.rasgo("peligro") < 0.5], lambda lugar: lugar.rasgo("novedad"))
+        if sitio is None:
+            return None
+        return Paso(Verbo.MOVER, sitio.id, sitio.clase, 1.0, confianza, [texto, f"delante {d['clase']}"])
 
     def _con_consumo(self, ctx: Contexto, accion: Tuple[Verbo, str], paso: Optional[Paso], inv: Dict[str, float],
                      visitado: frozenset, prof: int) -> Optional[Paso]:
