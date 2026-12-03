@@ -65,7 +65,7 @@ Además, el coste computacional actual del núcleo de IdA (del orden de unos poc
 Para llegar a ese horizonte sin perder el rigor ingenieril ni disparar la complejidad antes de tiempo, el camino natural sigue una progresión por capas:
 
 1. **Cierre del ciclo actual (corto plazo):** completar la línea de observabilidad (Fase T), cerrar las brechas de la Fase B en Crafter (B5, B7, B1) y completar la validación independiente (V1, V2, M7) para consolidar la posición en External Knowledge.
-2. **Validación en nuevos mundos discretos (medio plazo):** conectar MiniGrid (prueba de reutilización de `ida/cuerpos/cuadricula/` sin tocar el núcleo, V3) y TextWorld (demostrar que el núcleo funciona sin cuadrícula 2D).
+2. **Validación en nuevos mundos discretos (medio plazo):** conectar MiniGrid (prueba de reutilización de `ida/cuerpos/cuadricula/` corrigiendo el núcleo solo de forma general, con la auditoría de generalidad de D20, V3) y TextWorld (demostrar que el núcleo funciona sin cuadrícula 2D).
 3. **Motor epistémico y mundo de conocimiento (medio-largo plazo):** abordar M6 (motivación por reducción de incertidumbre) y construir el primer mundo de adquisición de conocimiento con gustos propios y códec lingüístico.
 4. **Cuerpo continuo en simulación (largo plazo):** crear `ida/cuerpos/continuo/` (velocidad, ángulo, inercia, batería y base de carga en 2D) para resolver la capa motora y los reflejos físicos antes de tocar hardware.
 5. **Encarnación física en Raspberry Pi (horizonte final):** conectar el mismo núcleo a sensores reales, cámara, motores y estación de carga, integrando la comunicación por voz/texto con el humano.

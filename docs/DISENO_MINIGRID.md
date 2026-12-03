@@ -65,7 +65,7 @@ Casi todo lo necesario existe ya. Faltan cuatro cosas: el adaptador del mundo, u
 
 | Pieza | Estado | Nota |
 | --- | --- | --- |
-| Núcleo (Core, S1–S3, Onda, Tribunal, memoria) | Sin cambios | Es la prueba V3: cero cambios en lo general |
+| Núcleo (Core, S1–S3, Onda, Tribunal, memoria) | Cambios generales, con auditoría (D20) | Se corrige de forma general cuando MiniGrid revela una carencia; cada cambio pasa la auditoría de generalidad (D20) |
 | Cuerpo `Cuadricula` | Se reutiliza | Ya declara «cuadrícula 2D con orientación»: posición, rumbo, distancia Manhattan, mapa local y ruta |
 | Percepción general (Saliencia, Valoracion, Amenaza) | Sin cambios | Llaves, puertas y lava se valoran por lo que dice el manual y lo que se aprende |
 | Planificador de requisitos de S3 | Sin cambios | «Para abrir la puerta amarilla hace falta la llave amarilla» es un requisito como los de Crafter |
