@@ -220,7 +220,7 @@ Criterio de G3 (DoorKey-5x5 y 6x6 ≥ 80 % con manual) cumplido. Sin manual no h
 
 **Fallos que aparecen.** UnlockPickup: «no suelta lo que lleva» (G3-a), como se esperaba. KeyCorridor: **el fallo no es G3-a ni R01**. Ya sin requisito sobre la puerta normal, nada propone USAR sobre ella. En S3R1 los 10 episodios nacen en una casilla rodeada de paredes, la puerta con llave y una puerta normal; en S3R2, en un pasillo de 3 casillas con puertas a los lados. PerseguirMetas no tiene plan: la bola y la llave no se ven, y `_resolver` devuelve None si alguna carencia no tiene plan (`ida/s3/reaccionar/estrategias/perseguir_metas.py:246-250`). Su balbuceo motor solo prueba COGER sobre lo que tiene delante (`perseguir_metas.py:450-464`). La exploración (S2) solo mueve a lugares transitables, y una puerta cerrada no lo es. En S3R1, 1876 de 2153 latidos acaban «sin candidatos». Que el cuerpo pruebe a USAR una puerta normal exige un cambio de la base (balbuceo motor con USAR, o planes parciales, G3-b): fuera de G3-c, que no toca la base.
 
-## 11. G3-a: aprender de los fracasos, lo que estorba (pendiente de aprobación del autor)
+## 11. G3-a: aprender de los fracasos, lo que estorba (aprobado por el autor, 3/12/2026)
 
 **El fallo.** UnlockPickup, 10 de 10 (sección 10): coge la llave, abre la puerta y después intenta coger la caja una y otra vez con la llave en la mano, sin soltarla (274 intentos de coger, 0 de soltar en 10 episodios). S3 recordaba los intentos fallidos (`Requisitos.intentos`), pero solo inducía por diferencia lo que hace falta llevar (requisitos de inventario tras un éxito), no lo que estorba. COGER caja no tiene ningún éxito con el que comparar: la diferencia está entre verbos de la misma clase de acción.
 
