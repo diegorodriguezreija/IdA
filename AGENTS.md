@@ -6,34 +6,38 @@ Gran parte del código de IdA se escribió con agentes de IA bajo la dirección 
 
 Antes de cualquier cambio, lee:
 
-- [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md): la referencia de diseño (decisiones D1 a D17 y cómo se cambian). Manda sobre cualquier otro documento.
+- [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md): la referencia de diseño (decisiones D1 a D20 y cómo se cambian). Manda sobre cualquier otro documento en el *qué* y el *cómo*.
 - [`docs/MARCO_TEORICO.md`](docs/MARCO_TEORICO.md) y [`docs/VISION.md`](docs/VISION.md): horizonte exploratorio y no vinculante (marcos teóricos, puentes con la neurociencia y visión a largo plazo). Orientan las decisiones, pero no mandan: si chocan con DISENO_COMPONENTES.md, manda DISENO_COMPONENTES.md.
 - [`docs/DISENO_OBSERVABILIDAD.md`](docs/DISENO_OBSERVABILIDAD.md) manda sobre la telemetría, la antesala, el Vivero, el Laboratorio y la grabación (decisiones O1–O18). Nada de esa línea puede cambiar la conducta de IdA.
 - [`doc-repositorio/07_DISENO_VISUAL.md`](doc-repositorio/07_DISENO_VISUAL.md): el latido y los Componentes del núcleo y de cada mundo, en diagramas.
-- [`docs/PENDIENTES.md`](docs/PENDIENTES.md): qué queda por hacer y en qué orden (limpieza C, conducta B, validación V y M).
+- [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md): el orden de trabajo vigente y la referencia actual de D17. Manda sobre el orden de cualquier otro documento.
+- [`docs/PENDIENTES.md`](docs/PENDIENTES.md): las tareas abiertas, con su detalle. Lo cerrado está en `docs/historico/PENDIENTES_CERRADOS.md`.
 
 Al diagnosticar un problema o diseñar una solución, revisa las ideas del diseño original ([`docs/VISION.md`](docs/VISION.md)) por si alguna da una solución más biológica y funcional.
 
 El rediseño anterior ([`docs/historico/REDISENO_BASE.md`](docs/historico/REDISENO_BASE.md), [`docs/historico/PLAN_IMPLEMENTACION.md`](docs/historico/PLAN_IMPLEMENTACION.md), bloques A a F) está terminado y solo sirve de contexto.
 
-## Fase actual: limpieza y cambios de conducta sobre `crafter-general-v5`
+## Fase actual: MiniGrid (fase B), con Crafter como banco de regresión
 
-La reorganización por Componentes (fase A) está en `main` con la etiqueta `crafter-general-v5`, con la misma conducta y la misma Score que `crafter-general-v4` ([`docs/COMPARACION_MUNDOS.md`](docs/COMPARACION_MUNDOS.md)). Esa es la referencia fija. Lo siguiente es la limpieza sin cambio de conducta (pasos C) y la fase B, en el orden de [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
+El orden de trabajo está en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md). Crafter está publicado (M7, etiqueta `crafter-publicacion-v1`) y sirve de banco de regresión: todo cambio de la base se comprueba allí con la equivalencia o con D17. MiniGrid es el mundo en el que se desarrolla ahora el núcleo.
+
+- **Reparto de trabajo:** Flash ejecuta y mide, y copia documentos ya aprobados; no redacta diseño ni interpreta resultados (si algo no cuadra, lo dice y para). Opus diseña dentro de lo fijado e implementa. El arquitecto principal redacta los documentos de diseño y los encargos y revisa los informes; un segundo arquitecto hace la revisión doble. El autor aprueba.
+- **Auditoría de generalidad (D20):** todo informe de un paso que toque la base la incluye.
 
 - **Proceso de cambio de diseño:** la especificación vive en [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md) y [`doc-repositorio/componentes.toml`](doc-repositorio/componentes.toml). La pureza y los límites biológicos se vigilan con `tests/test_pureza.py` y `tests/test_criterios.py`. Los cambios de limpieza sin cambio de conducta se aceptan con `.venv\Scripts\python.exe herramientas/equivalencia.py` (`EQUIVALENCIA: OK`); los cambios de conducta, con el criterio de no inferioridad **D17**. La lista viva de tareas pendientes está en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
 - **El mapa de Componentes es la especificación:** [`doc-repositorio/componentes.toml`](doc-repositorio/componentes.toml) dice dónde debe vivir cada Componente (`destino`) y dónde está hoy (`hoy`); `tests/test_mapa_componentes.py` comprueba que el código coincide con `hoy` en cada mundo.
   - Si mueves, añades o quitas un Componente o una estrategia, actualiza `hoy` (y `hoy_en`, `paso`) en el mismo cambio y regenera los documentos 06 (tabla) y 07 (diagramas): `.venv\Scripts\python.exe herramientas/mapa_componentes.py --escribir`. Nunca se editan a mano.
   - **No cambies `destino`, `clase`, `registran` ni `decision`** sin una decisión nueva o modificada en `docs/DISENO_COMPONENTES.md`, aprobada por el autor. Si el código no puede llegar al destino, para y explica por qué.
   - Nunca cambies la especificación para que pase un test.
-- **Ramas de trabajo:** cada paso sale de `main` en su propia rama (`limpieza/<paso>` o `conducta/<paso>`). Solo se fusiona en `main` cuando cumple su criterio (equivalencia para la limpieza, D17 para la conducta) y el autor lo autoriza. No hagas push a `main`: sube solo la rama de tu paso.
+- **Ramas de trabajo:** cada paso sale de `main` en su propia rama (`limpieza/`, `conducta/`, `mundo/`, `medicion/` o `docs/`, seguido del paso). Solo se fusiona en `main` cuando cumple su criterio (equivalencia para la limpieza, D17 para la conducta) y el autor lo autoriza. No hagas push a `main`: sube solo la rama de tu paso.
 - **Implementa solo el paso que te encarguen** (C1, B1...). Cada encargo dice qué partes de la base puede tocar; ese es el permiso expreso del no negociable 5.
-- **Fase B: cada cambio de conducta, por separado y medido** con el criterio de D17, fijado antes de medir. Las mediciones de conducta siguen el protocolo secuencial de D17 (`herramientas/resumen_evaluacion.py --secuencial`). Comparación pareada conjunta de las semillas 31 y 32 a 100 000 pasos (`resumen_evaluacion.py --pareada-conjunta` / `--secuencial`):
+- **Fase B: cada cambio de conducta, por separado y medido** con el criterio de D17, fijado antes de medir. Las mediciones de conducta siguen el protocolo secuencial de D17 (`herramientas/resumen_evaluacion.py --secuencial`). Comparación pareada frente a la referencia de D17, en desarrollo (semillas 31 y 32) y, cuando el paso lo pida, en validación (41 y 42), a 100 000 pasos (`resumen_evaluacion.py --pareada-conjunta` / `--secuencial`):
   - La diferencia de Score tiene una estimación ≥ −0,3 puntos **y** el límite inferior de su IC 95 % ≥ −1,0 puntos.
   - En mínimo y archivos, `benchmark.py` pareado (N = 10) con `--plazo-logico 40`, frente a `datos/benchmark/v5_*_logico40.json`, sin empeoramiento significativo. Mínimo, archivos y ajedrez se quedan siempre en la equivalencia. Su benchmark solo se mide si su equivalencia cambia: si sale idéntica, el benchmark da Δ = 0 por construcción.
   - Se informa también de cada logro con un cambio significativo, aunque no decida.
   - Los informes de conducta dan también las constantes del sistema al que sirve el cambio (O22), como información.
   - Si no se cumple: un diagnóstico y una ronda. Si sigue sin cumplirse, el cambio queda tras un parámetro del cuerpo o del `Perfil` con el valor de la fase A, y se documenta como resultado negativo.
-- **El presupuesto de Crafter se cuenta en pasos del entorno** (`env.step`, P0), no en latidos: `evaluar_crafter.py --pasos N` da N pasos del entorno (N + 1 como mucho, por la segunda primitiva de una sinergia) y la referencia de D17 es `datos/evaluacion/v52_31.json` y `v52_32.json`. `--contar latidos` solo sirve para comparar con los datos anteriores (`v5_*.json`, `datos/equivalencia/`).
+- **El presupuesto de Crafter se cuenta en pasos del entorno** (`env.step`, P0), no en latidos: `evaluar_crafter.py --pasos N` da N pasos del entorno (N + 1 como mucho, por la segunda primitiva de una sinergia) y la referencia de D17 es la última medición de `main` en Crafter, anotada en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md) con el commit de cada fichero. `--contar latidos` solo sirve para comparar con los datos anteriores (`v5_*.json`, `datos/equivalencia/`).
 - **Comprobar la equivalencia antes de tocar conducta:** en pasos que no cambian conducta, `.venv\Scripts\python.exe herramientas/equivalencia.py` debe terminar en `EQUIVALENCIA: OK`.
 - **Componentes de mundo:**
   - se declaran en el registro del mundo (`añade` o `sustituye`), nunca por el nombre de un fichero;
@@ -67,6 +71,8 @@ La reorganización por Componentes (fase A) está en `main` con la etiqueta `cra
 12. **Sobriedad (D18).** Antes de crear un Componente, una estrategia o un parámetro, modifica uno existente. Las piezas propias de un mundo no pueden aumentar (`tests/test_trinquete_mundos.py`). Todo informe de conducta incluye el antes y el después de Componentes, piezas propias y parámetros nuevos.
 13. **Las tres preguntas de D18.** Una mejora de Score solo entra si supera las tres preguntas de D18 y se atribuye al sistema cuyo objetivo sirve.
 14. **Rebase tras conducta.** Tras fusionar un paso de conducta, la equivalencia y la invariancia se rebasan al nuevo `main`, en un paso explícito y autorizado.
+15. **Conocimiento de partida (D19).** Cada hecho de un manual se clasifica como invariante del nicho o regla de tarea y lleva cita literal o no se declara. Antes de publicar una cifra con manual, su efecto se mide con una curva de ablación.
+16. **Validación antes de afirmar.** Una cifra de un mundo solo se da por buena con semillas de validación que no se han usado para desarrollar. Lo medido solo con la semilla de desarrollo se presenta como tal.
 
 ## Antes de proponer un cambio
 
