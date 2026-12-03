@@ -125,6 +125,7 @@ Notas del arquitecto sobre G3-b (3/12/2026):
 - KeyCorridorS3R2 (2 %): no se resuelve subiendo la confianza del balbuceo (sería ajustar un número hasta que funcione). Causa de fondo: el plus de continuidad de la conducta en marcha («seguir en movimiento») se mantiene aunque no progrese. Siguiente paso propuesto, «Frustración»: el plus de continuidad se desvanece cuando la conducta no produce progreso (nada nuevo, ninguna necesidad que baje). Referente: paso de explotar a explorar (locus coeruleus, ganancia adaptativa: Aston-Jones y Cohen, 2005). Relación con la idea f) de `VISION.md` (arbitraje entre sistemas).
 - `VERBOS_PROBAR = (COGER, USAR)` es una lista fija; lo ideal sería derivarla de lo que el cuerpo permite hacer sobre una cosa (`Motor.actua_sobre_cosa`). Sin urgencia.
 - Orden: Frustración → evaluación nueva de Crafter (semillas 2000–2009) → G4.
+- **Paso 1 de la hoja de ruta:** `main` (commit `e7a3df6`) medido en Crafter frente a `g3_<s>` (commits de referencia: `0256d9e` en 31; `01e6463` en 41): desarrollo (semilla 31, 100 000 pasos), idéntico en 346 de 350 episodios, veredicto D17 CUMPLE en la mirada del 50 % (`Δ +0,02 pp`, `IC [−0,03, 0,06] pp`; semilla 32 no medida por parada del protocolo); validación (semilla 41, 100 000 pasos), idéntico en 351 de 351 episodios, veredicto D17 CUMPLE en la mirada del 50 % (`Δ 0,00 pp`, `IC [0,00, 0,00] pp`; semilla 42 no medida por parada del protocolo).
 
 ## Orden propuesto (01/12/2026)
 
