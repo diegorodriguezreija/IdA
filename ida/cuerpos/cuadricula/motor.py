@@ -145,6 +145,13 @@ class MotorCuadricula(Motor):
         secuencia = giros + [final]
         return secuencia if all(p in disponibles for p in secuencia) else []
 
+    def actua_sobre_cosa(self, verbo: Verbo) -> bool:
+        """G3-b: con giro, los verbos de interacción con primitiva declarada; directa, los que se hacen con [do] (USAR es
+        una receta, sin acto sobre una cosa)."""
+        if self.locomocion == "giro":
+            return verbo in INTERACCIONES and verbo.value in self.nombres
+        return verbo in (Verbo.COMER, Verbo.ATACAR, Verbo.COGER)
+
     def juzgar(self, intencion: Pieza, primitivas: List[str], efecto: Efecto) -> bool:
         if not primitivas:
             return False

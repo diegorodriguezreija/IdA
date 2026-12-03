@@ -949,7 +949,7 @@ fuera del Soma y de la telemetría lee la dopamina. **Para revisión del arquite
 | Peligro | máximo de peligro × proximidad de lo percibido, o la señal de supervivencia | detección de amenaza (amígdala) | `core/latido.py:320-323` |
 | Tensión | media del arousal de las piezas no sensoriales del latido | **ninguno** | `core/latido.py:325` |
 | Calma | 1 − máx(peligro, tensión, estrés) | **ninguno** | `soma.py:99` |
-| Déficit de una necesidad | `Necesidad.deficit` de cada necesidad declarada | señales interoceptivas de déficit homeostático (impulso) | `nucleo/mundo.py:189` |
+| Déficit de una necesidad | `Necesidad.deficit` de cada necesidad declarada | señales interoceptivas de déficit homeostático (impulso) | `nucleo/mundo.py:194` |
 
 Las rutas son relativas a `ida/` (`soma.py` es `ida/nucleo/soma.py`). La tabla también está en la propia vista.
 

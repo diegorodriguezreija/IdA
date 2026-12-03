@@ -20,7 +20,8 @@ Traducción al vocabulario común:
 - **Lugares.** Las casillas contiguas a la vista (delante, izquierda y derecha; la de detrás no se ve) en las que el
   cuerpo puede entrar según las reglas de MiniGrid (``can_overlap``: vacía, baldosa, meta, lava o puerta abierta), con
   ``lugar`` y ``proximidad``. Y las contiguas que el cuerpo nunca ha visto (``Odometria.por_ver``, percepción activa,
-  G3), o que ha dejado fuera de la vista y no recuerda como pared, con ``datos["por_ver"]``: ir a una es girarse a
+  G3), o que ha dejado fuera de la vista y no recuerda como pared ni como obstáculo (G3-b: una casilla vista por última vez
+  ocupada por algo que no se puede coger, como una puerta cerrada), con ``datos["por_ver"]``: ir a una es girarse a
   mirarla.
 - **Propiocepción.** El rumbo (``cuerpo["orientacion"]``, de ``obs["direction"]``), lo que lleva en la mano
   (``inventario``), lo que tiene delante (``cuerpo["delante"]``), la clase de cada casilla a la vista
@@ -214,6 +215,7 @@ class MundoMiniGrid(Mundo):
         self.recompensa = 0.0
         self.causa_fin: Optional[str] = None
         self._avance: Optional[bool] = None
+        self._obstaculos: Set[Pos] = set()   # G3-b: casillas vistas por última vez ocupadas por algo que no se puede coger
         self.odometria = Odometria()      # integración de trayectoria del cuerpo (G2)
         self.correcciones: List[Pos] = []
         self.objetivo: Optional[Objetivo] = None    # G3: lo que pide la misión del episodio (None: no reconocida)
@@ -234,6 +236,7 @@ class MundoMiniGrid(Mundo):
         self._actuado = True       # la primera observación no gasta paso
         self.recompensa, self.causa_fin, self._avance = 0.0, None, None
         self.odometria.nacer()
+        self._obstaculos = set()   # casillas vistas por última vez ocupadas por algo que no se puede coger
         self._nacimiento = self._posicion_real()   # solo para medir el error de posición
         self.correcciones = []
         mision = str(self._obs.get("mission", ""))
@@ -334,14 +337,18 @@ class MundoMiniGrid(Mundo):
                 entidades.append(Entidad(f"{clase}_{pos[0]}_{pos[1]}", clase,
                                          {"proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / alcance),
                                           "agente": 1.0 if tipo == "agent" else 0.0}, datos))
+            if self._transitable(tipo, estado) or CLASES.get(tipo) in INVENTARIO:
+                self._obstaculos.discard(pos)
+            else:
+                self._obstaculos.add(pos)
             if d == 1 and self._transitable(tipo, estado):
                 lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},
                                        {"pos": pos, "rel": rel}))
             if rel == (1, 0):
                 delante = {"id": f"{clase}_{pos[0]}_{pos[1]}", "clase": clase}
         for pos in self.odometria.por_ver(casillas):  # percepción activa (G3): vecinas fuera de la vista, para mirarlas
-            if self.odometria.mapa.get(pos) == CLASES["wall"]:
-                continue                               # una pared recordada no tiene nada que ver
+            if self.odometria.mapa.get(pos) == CLASES["wall"] or pos in self._obstaculos:
+                continue                               # una pared o un obstáculo recordados (G3-b: una puerta cerrada) no tienen nada que ver
             brujula = (pos[0] - aqui[0], pos[1] - aqui[1])
             rel = self._de_brujula(brujula)
             lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},

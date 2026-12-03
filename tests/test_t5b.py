@@ -364,7 +364,7 @@ CITAS = {
     "ida/core/actuar/tribunal.py:50": "base = arousal * estres + c.confianza * (1.0 - estres)",
     "ida/s2/sentir/emocion.py:17": "arousal=ctx.soma.estres",
     "ida/nucleo/arquitectura.py:57": "soma.placer",
-    "ida/nucleo/mundo.py:189": "def deficit",
+    "ida/nucleo/mundo.py:194": "def deficit",
 }
 
 

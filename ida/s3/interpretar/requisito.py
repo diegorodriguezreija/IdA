@@ -107,6 +107,10 @@ class Requisitos(Seccion):
     contraste entre las veces que el verbo funcionó y las que falla: lo que solo está en los fallos predice el fracaso
     (inhibidor condicionado, Rescorla, 1969). Un éxito del verbo llevándolo lo descarta. Se aprende de la experiencia
     propia; el manual no lo declara.
+
+    **El efecto sobre la cosa (G3-b).** Una acción que no cambia el inventario también tiene efecto si cambia la cosa
+    sobre la que se hizo (``Requisito._cambio``: cambia lo que se percibe en su sitio, como una puerta que se abre y deja
+    paso). Cuenta para el requisito y para la meta. Solo para USAR y COGER, y solo con el sitio a la vista.
     """
 
     orden_legado = 1     # D7: su parte va la primera tras lo del Core (la forma de antes)
@@ -253,10 +257,12 @@ class Requisitos(Seccion):
         delante: Optional[str] = None,
         distancias: Optional[Dict[str, Hashable]] = None,
         espacio: Cuerpo = SIN_ESPACIO,
+        cambio: bool = False,
     ) -> None:
         """Tras una acción con objetivo: contrasta el inventario de antes y de después.
 
-        - Hay efecto si la acción tuvo éxito **y** el inventario cambió. Lo consumido fija la cantidad exacta;
+        - Hay efecto si la acción tuvo éxito **y** el inventario cambió o, G3-b, cambió la cosa sobre la que se actuó
+          (``cambio``: lo que se percibe en su sitio, como una puerta que se abre). Lo consumido fija la cantidad exacta;
           un requisito que no se conocía se descubre (fuente «experiencia»). Lo que aparece cerca y antes no
           estaba queda en ``aparece``. Si antes había fallado, lo que hay ahora y faltaba en todos los fallos
           se induce como requisito (5.2 a) y esos intentos se olvidan.
@@ -292,7 +298,7 @@ class Requisitos(Seccion):
         self._tenidos_iniciado = True
         clave = (verbo, objetivo)
         r = self.requisitos.get(clave)
-        if exito and delta:
+        if exito and (delta or cambio):
             llevado = {k for k, v in antes.items() if v >= 1}       # G3-a: llevarlo no impide este verbo
             self.llevado_en_exito.setdefault(verbo, set()).update(llevado)
             for k_e in [k_e for k_e in self.estorbos if k_e[0] == verbo]:
@@ -354,15 +360,16 @@ class Requisitos(Seccion):
         inv_antes: Optional[Dict[str, float]],
         inv_despues: Optional[Dict[str, float]],
         delta_vitales: Dict[str, float],
+        cambio: bool = False,
     ) -> bool:
         """Paso 5 (5.0): una meta se consigue con el primer ``Efecto`` con éxito de su verbo sobre su objetivo
-        que además cambia algo: el inventario de objetos o alguna constante vital que sube (beber, comer,
-        descansar). Devuelve si se ha conseguido ahora."""
+        que además cambia algo: el inventario de objetos, alguna constante vital que sube (beber, comer,
+        descansar) o, G3-b, la cosa sobre la que se actuó (``cambio``). Devuelve si se ha conseguido ahora."""
         meta = self.metas.get((verbo, objetivo))
         if meta is None or meta.conseguida or not exito:
             return False
         cambio_inv = inv_antes is not None and inv_despues is not None and self.objetos(inv_antes) != self.objetos(inv_despues)
-        if cambio_inv or any(float(v) > 0.0 for v in delta_vitales.values()):
+        if cambio_inv or cambio or any(float(v) > 0.0 for v in delta_vitales.values()):
             meta.conseguida = True
             return True
         return False
@@ -380,6 +387,21 @@ def situacion_inventario(ctx: Contexto) -> Optional[Situacion]:
     return (dict(yo.carga["inventario"]), cerca,
             (str(delante.get("clase")) if isinstance(delante, dict) and delante.get("clase") else None),
             distancias(ctx.espacio, str(yo.carga.get("ubicacion") or ""), piezas))
+
+
+def firmas(ctx: Contexto) -> Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]:
+    """G3-b: dónde está cada cosa percibida (su posición, ``datos["pos"]``, o su id si no la tiene) y lo que se percibe en
+    cada sitio: (clase, es lugar) de las piezas ``Exterocepcion`` que hay en él. Para ver si una acción cambió la cosa
+    sobre la que se hizo."""
+    sitio: Dict[str, Hashable] = {}
+    hay: Dict[Hashable, List[Tuple[str, bool]]] = {}
+    for p in ctx.onda.ev("Exterocepcion").values():
+        pos = (p.carga.get("datos") or {}).get("pos")
+        clave: Hashable = (int(pos[0]), int(pos[1])) if isinstance(pos, (list, tuple)) and len(pos) == 2 else p.id
+        if p.rasgo("lugar") < 0.5:
+            sitio[p.id] = clave
+        hay.setdefault(clave, []).append((p.clase, p.rasgo("lugar") >= 0.5))
+    return sitio, {k: tuple(sorted(v)) for k, v in hay.items()}
 
 
 def distancias(espacio: Cuerpo, ubicacion: str, piezas: List[Pieza]) -> Dict[str, Hashable]:
@@ -414,6 +436,7 @@ class Requisito(Componente):
     def __init__(self, nombre: Optional[str] = None) -> None:
         super().__init__(nombre)
         self._antes: Optional[Situacion] = None   # inventario, cerca, delante y desplazamientos antes de actuar
+        self._firmas: Optional[Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]] = None   # G3-b
 
     def activo(self, onda: Onda) -> bool:
         return False   # sin barridos: no cobra ni cuenta operaciones en el latido
@@ -424,6 +447,7 @@ class Requisito(Componente):
 
     def marcar_elegibilidad(self, ctx: Contexto) -> None:
         self._antes = situacion_inventario(ctx)   # D6, traza de elegibilidad: lo que había antes de actuar (requisitos)
+        self._firmas = firmas(ctx) if self._antes is not None else None   # G3-b: lo que había en el sitio de cada cosa
 
     def aprender(self, ctx: Contexto) -> None:
         """Tras una acción, con experiencia (lo llama el Core): contrasta el inventario de antes y de después para sus
@@ -436,9 +460,21 @@ class Requisito(Componente):
         ahora_inv = situacion_inventario(ctx)
         objetivo = str(c.get("clase") or c.get("objetivo") or "")
         antes = self._antes
+        cambio = (c["verbo"] in (Verbo.USAR, Verbo.COGER) and bool(c.get("exito"))
+                  and self._cambio(ctx, str(c.get("objetivo") or "")))
         if c["verbo"] in (Verbo.USAR, Verbo.COGER) and antes is not None and ahora_inv is not None:
             req.aprender_requisito(c["verbo"], objetivo, antes[0], ahora_inv[0], antes[1], bool(c.get("exito")),
-                                   cerca_despues=ahora_inv[1], delante=antes[2], distancias=antes[3], espacio=ctx.espacio)
+                                   cerca_despues=ahora_inv[1], delante=antes[2], distancias=antes[3], espacio=ctx.espacio,
+                                   cambio=cambio)
         if req.metas:   # paso 5: metas del manual (solo si el mundo las declara)
             req.registrar_meta(c["verbo"], objetivo, bool(c.get("exito")), antes[0] if antes is not None else None,
-                               ahora_inv[0] if ahora_inv is not None else None, dict(c.get("delta", {})))
+                               ahora_inv[0] if ahora_inv is not None else None, dict(c.get("delta", {})), cambio=cambio)
+
+    def _cambio(self, ctx: Contexto, objetivo: str) -> bool:
+        """G3-b: si cambió lo que se percibe en el sitio de la cosa sobre la que se actuó (``objetivo``, su id). Solo con
+        el sitio aún a la vista: lo que deja de verse no cuenta como cambio."""
+        if self._firmas is None or objetivo not in self._firmas[0]:
+            return False
+        clave = self._firmas[0][objetivo]
+        despues = firmas(ctx)[1]
+        return clave in despues and despues[clave] != self._firmas[1].get(clave)

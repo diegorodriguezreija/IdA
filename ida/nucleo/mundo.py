@@ -115,6 +115,11 @@ class Motor:
         """Si la intención tuvo éxito, con lo medido en bruto."""
         return bool(primitivas)
 
+    def actua_sobre_cosa(self, verbo: "Verbo") -> bool:
+        """G3-b: si el cuerpo tiene un acto propio para hacer ``verbo`` sobre una cosa vecina. Es el repertorio con el que
+        se explora manipulando (lo que una cosa permite hacer depende del cuerpo; Gibson, 1979). Por defecto, sí."""
+        return True
+
     def contar(self, primitivas: List[str]) -> None:
         for p in primitivas:
             self.ejecutadas[p] = self.ejecutadas.get(p, 0) + 1

@@ -460,6 +460,23 @@ def test_percepcion_activa_lugares_por_ver() -> None:
     m.cerrar()
 
 
+def test_percepcion_activa_no_ofrece_un_obstaculo_recordado() -> None:
+    """G3-b: una puerta cerrada que queda a la espalda ya se vio y no se puede coger: no es un lugar «por ver» (si lo
+    fuera, con dos puertas enfrentadas el cuerpo se giraría de una a otra sin fin). Lo que se puede coger sí lo es."""
+    m = MundoMiniGrid(entorno="MiniGrid-KeyCorridorS3R1-v0")
+    m.reiniciar(31)
+    for _ in range(4):
+        delante = m.observar().cuerpo["delante"]
+        if delante is not None and delante["clase"] in ("puerta", adaptador.PUERTA_CON_LLAVE):
+            break
+        m.ejecutar_primitivas(["left"])
+    assert delante is not None and delante["clase"] in ("puerta", adaptador.PUERTA_CON_LLAVE)
+    m.ejecutar_primitivas(["left", "left"])
+    detras = [e for e in m.observar().entidades if e.datos.get("por_ver") and tuple(e.datos["rel"]) == (-1, 0)]
+    assert detras == []
+    m.cerrar()
+
+
 def test_en_crafter_perseguir_metas_no_sirve_al_hambre_ni_a_la_sed() -> None:
     """G3 (regla 1.a del arquitecto): ninguna meta del manual de Crafter declara la necesidad que sacia, así que
     PerseguirMetas no es elegible para hambre ni sed allí (comer o beber no pasa por S3)."""
