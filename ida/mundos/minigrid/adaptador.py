@@ -10,7 +10,10 @@ Traducción al vocabulario común:
   «llave», «bola», «caja», «meta», «lava»...), su posición (``datos["pos"]``), su posición relativa al cuerpo
   (``datos["rel"]`` = casillas hacia delante y hacia la derecha), su color (``datos["color"]``) y, en las puertas, su
   estado (``datos["estado"]``: abierta, cerrada o con llave). El color y el estado van en ``datos`` porque los rasgos
-  son un vocabulario cerrado de valores en [0, 1] (``ida/nucleo/vocabulario.py``). Rasgos en bruto: ``proximidad``
+  son un vocabulario cerrado de valores en [0, 1] (``ida/nucleo/vocabulario.py``). **G3-c:** la puerta cerrada con
+  llave se ve distinta (MiniGrid la entrega con su propio estado, ``STATE`` 2) y es otra clase percibida,
+  «puerta_con_llave», como «planta» y «planta_madura» en Crafter (B12); la abierta y la cerrada siguen siendo «puerta».
+  Al abrirla con la llave pasa a verse como «puerta». Rasgos en bruto: ``proximidad``
   y ``agente``. Una casilla vacía (``empty`` en MiniGrid) no es una cosa: va en ``cuerpo["casillas"]`` (como la hierba
   de Crafter) y, si es contigua, como lugar. El mundo no ordena por valor, no recorta y no valora: el orden es neutro
   (por distancia y posición) y la valoración es del organismo (``Valoracion``, con lo que cree la memoria).
@@ -78,6 +81,7 @@ VACIO = "vacio"           # «empty»: casilla sin objeto (no es una cosa; va en
 LUGAR = "suelo"           # clase de los lugares, como en Crafter
 COLORES = {"red": "rojo", "green": "verde", "blue": "azul", "purple": "morado", "yellow": "amarillo", "grey": "gris"}
 ESTADOS_PUERTA = {0: "abierta", 1: "cerrada", 2: "con_llave"}   # «STATE refers to the door state» (documentación)
+PUERTA_CON_LLAVE = "puerta_con_llave"   # G3-c: la cerrada con llave se ve distinta (estado 2): otra clase percibida
 # Dónde puede entrar el cuerpo (``WorldObj.can_overlap`` de minigrid/core/world_object.py): vacío, baldosa, meta,
 # lava y puerta abierta.
 TRANSITABLES = {"empty", "floor", "goal", "lava"}
@@ -95,7 +99,7 @@ ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
                "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
 ENTORNOS = ENTORNOS_G1 + ENTORNOS_G3
-LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
+LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", PUERTA_CON_LLAVE: "L", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
          "agente": "A", VACIO: "."}
 
 
@@ -165,6 +169,21 @@ def objetivo_de_mision(mision: str, manual: Dict[str, Any]) -> Optional[Tuple[Ob
     return None
 
 
+def clase_vista(tipo: str, estado: Optional[str]) -> str:
+    """La clase con la que se ve una casilla: la de su tipo, salvo la puerta cerrada con llave (G3-c)."""
+    if tipo == "door" and estado == "con_llave":
+        return PUERTA_CON_LLAVE
+    return CLASES.get(tipo, VACIO)
+
+
+def clase_de_objeto(obj: Any) -> Optional[str]:
+    """La clase con la que se ve un objeto de la rejilla de MiniGrid (None si la casilla está vacía)."""
+    if obj is None:
+        return None
+    estado = ("con_llave" if obj.is_locked else "abierta" if obj.is_open else "cerrada") if obj.type == "door" else None
+    return clase_vista(str(obj.type), estado)
+
+
 def _dist(a: Pos, b: Pos) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
@@ -221,7 +240,8 @@ class MundoMiniGrid(Mundo):
         reconocida = objetivo_de_mision(mision, self._manual)
         self.objetivo, self.plantilla = reconocida if reconocida is not None else (None, None)
         self.hitos = {"mision": mision, "mision_reconocida": reconocida is not None, "coger": 0, "soltar": 0,
-                      "activar": 0, "primera_llave": None, "puerta_abierta": None, "visitadas": {self._nacimiento},
+                      "activar": 0, "primera_llave": None, "puerta_abierta": None, "puertas_abiertas": 0,
+                      "con_llave_abierta": None, "visitadas": {self._nacimiento},
                       "recientes": [self._nacimiento]}
 
     def cerrar(self) -> None:
@@ -293,7 +313,7 @@ class MundoMiniGrid(Mundo):
             self.ejecutar_primitivas([ESPERA])        # un latido sin acción en el mundo también gasta tiempo
         self._actuado = False
         vistas = sorted(self._vistas(), key=lambda v: (abs(v[0][0]) + abs(v[0][1]), v[0]))
-        correccion = self.odometria.percibir({self._en_brujula(rel): CLASES.get(tipo, VACIO) for rel, tipo, _, _ in vistas})
+        correccion = self.odometria.percibir({self._en_brujula(rel): clase_vista(tipo, estado) for rel, tipo, _, estado in vistas})
         if correccion is not None:
             self.correcciones.append(correccion)
         aqui = self.odometria.posicion
@@ -304,7 +324,7 @@ class MundoMiniGrid(Mundo):
         delante: Optional[Dict[str, str]] = None
         for rel, tipo, color, estado in vistas:
             pos = self.odometria.en_marco(self._en_brujula(rel))
-            clase = CLASES.get(tipo, VACIO)
+            clase = clase_vista(tipo, estado)
             casillas[pos] = clase
             d = abs(rel[0]) + abs(rel[1])
             if tipo != "empty":
@@ -375,11 +395,12 @@ class MundoMiniGrid(Mundo):
                 break
             antes = self._posicion_real()
             delante = base.grid.get(*base.front_pos)
+            clase_delante = clase_de_objeto(delante)        # como se veía antes de actuar (abrir cambia la puerta)
             self._obs, recompensa, terminado, truncado, _ = self.env.step(ACCIONES[primitiva])
             self.t += 1
             self.recompensa += float(recompensa)
             despues = self._posicion_real()
-            self._anotar_hitos(primitiva, delante, despues)
+            self._anotar_hitos(primitiva, delante, clase_delante, despues)
             if primitiva == "forward":
                 self._avance = despues != antes
                 if self._avance:
@@ -388,7 +409,7 @@ class MundoMiniGrid(Mundo):
                 tipo = delante.type if delante is not None else None
                 if tipo == "lava":
                     self.causa_fin = "lava"
-                elif self._cumple_objetivo(primitiva, delante):
+                elif self._cumple_objetivo(primitiva, delante, clase_delante):
                     self.causa_fin = "meta" if tipo == "goal" else "objetivo"
                 else:
                     self.causa_fin = "otra"
@@ -410,36 +431,41 @@ class MundoMiniGrid(Mundo):
         return self.fin
 
     # --- G3: el objetivo del episodio (la misión como señal) -------------------
-    def _cumple_objetivo(self, primitiva: str, delante: Any) -> bool:
+    def _cumple_objetivo(self, primitiva: str, delante: Any, clase_delante: Optional[str]) -> bool:
         """Si lo que acaba de terminar el episodio cumple el objetivo de la misión, con el estado del mundo (no con la
-        recompensa): llegar a la meta (avanzar sobre ella), abrir la puerta (activarla y que quede abierta) o coger el
-        objeto de esa clase y ese color. Sin misión reconocida, nada lo cumple."""
+        recompensa): llegar a la meta (avanzar sobre ella), abrir la puerta (activar la que se veía de esa clase y que
+        quede abierta) o coger el objeto de esa clase y ese color. Sin misión reconocida, nada lo cumple."""
         if self.objetivo is None or delante is None:
             return False
         verbo, clase, color = self.objetivo
-        tipo = CLASES.get(str(delante.type))
         if verbo == Verbo.COMER.name:
-            return primitiva == "forward" and tipo == clase
+            return primitiva == "forward" and clase_delante == clase
         if verbo == Verbo.USAR.name:
-            return primitiva == "toggle" and tipo == clase and bool(getattr(delante, "is_open", False))
+            return primitiva == "toggle" and clase_delante == clase and bool(getattr(delante, "is_open", False))
         if verbo == Verbo.COGER.name:
             llevado = self._base.carrying
             return (primitiva == "pickup" and llevado is not None and CLASES.get(str(llevado.type)) == clase
                     and (color is None or COLORES.get(str(llevado.color)) == color))
         return False
 
-    def _anotar_hitos(self, primitiva: str, delante: Any, pos: Pos) -> None:
+    def _anotar_hitos(self, primitiva: str, delante: Any, clase_delante: Optional[str], pos: Pos) -> None:
         """Solo para medir: hitos del episodio para diagnosticar los fallos (coger, soltar, activar, primera llave en la
-        mano, primera puerta abierta, casillas visitadas y las de los últimos 60 pasos)."""
+        mano, primera puerta abierta, puertas abiertas (G3-c: cuántas veces se abrió una puerta) y primera vez que se
+        abrió la cerrada con llave, casillas visitadas y las de los últimos 60 pasos)."""
         h, paso = self.hitos, self.t
         if primitiva in ("pickup", "drop", "toggle"):
             h[{"pickup": "coger", "drop": "soltar", "toggle": "activar"}[primitiva]] += 1
         llevado = self._base.carrying
         if h["primera_llave"] is None and llevado is not None and llevado.type == "key":
             h["primera_llave"] = paso
+        # Activar una puerta la abre o la cierra: si queda abierta, se acaba de abrir.
         abierta = primitiva == "toggle" and delante is not None and delante.type == "door" and bool(delante.is_open)
         if h["puerta_abierta"] is None and abierta:
             h["puerta_abierta"] = paso
+        if abierta:
+            h["puertas_abiertas"] += 1
+            if h["con_llave_abierta"] is None and clase_delante == PUERTA_CON_LLAVE:
+                h["con_llave_abierta"] = paso
         h["visitadas"].add(pos)
         h["recientes"] = (h["recientes"] + [pos])[-60:]
 
@@ -460,6 +486,7 @@ class MundoMiniGrid(Mundo):
                 "llevado_al_final": f"{llevado.color} {llevado.type}" if llevado is not None else None,
                 "coger": h.get("coger", 0), "soltar": h.get("soltar", 0), "activar": h.get("activar", 0),
                 "primera_llave": h.get("primera_llave"), "puerta_abierta": h.get("puerta_abierta"),
+                "puertas_abiertas": h.get("puertas_abiertas", 0), "con_llave_abierta": h.get("con_llave_abierta"),
                 "casillas_visitadas": len(h.get("visitadas", ())), "casillas_ultimas_60": len(set(h.get("recientes", ())))}
 
     def error_posicion(self) -> int:
@@ -477,7 +504,7 @@ class MundoMiniGrid(Mundo):
         img = self._obs["image"]
         lado = int(img.shape[0])
         rejilla = [[" "] * lado for _ in range(lado)]
-        for (adelante, derecha), tipo, _, _ in self._vistas():
-            rejilla[lado - 1 - adelante][derecha + lado // 2] = LETRA.get(CLASES.get(tipo, VACIO), "?")
+        for (adelante, derecha), tipo, _, estado in self._vistas():
+            rejilla[lado - 1 - adelante][derecha + lado // 2] = LETRA.get(clase_vista(tipo, estado), "?")
         rejilla[lado - 1][lado // 2] = "^"
         return "\n".join("".join(f) for f in rejilla) + f"\n{self._obs.get('mission', '')} · paso {self.t}"

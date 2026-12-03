@@ -34,6 +34,17 @@
     "un": "a door"
    }
   },
+  "puerta_con_llave": {
+   "es": {
+    "el": "la puerta cerrada con llave",
+    "un": "una puerta cerrada con llave",
+    "g": "f"
+   },
+   "en": {
+    "el": "the locked door",
+    "un": "a locked door"
+   }
+  },
   "llave": {
    "es": {
     "el": "la llave",
@@ -142,6 +153,16 @@
    "en": {
     "inf": "open or close {el}",
     "pres": "opens or closes {el}"
+   }
+  },
+  "USAR:puerta_con_llave": {
+   "es": {
+    "inf": "abrir {el}",
+    "pres": "abre {el}"
+   },
+   "en": {
+    "inf": "unlock {el}",
+    "pres": "unlocks {el}"
    }
   }
  },

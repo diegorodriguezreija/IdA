@@ -131,13 +131,14 @@ def test_manual_con_citas_literales() -> None:
     manual = adaptador.cargar_manual()
     sujetos = {(h.get("sujeto"), h.get("relacion")) for h in manual["hechos"] if h["tipo"] == "proposicion"}
     assert {("meta", "NUTRITIVO"), ("lava", "PELIGROSO")} <= sujetos
-    assert any(h["tipo"] == "requisito" and h["objetivo"] == "puerta" and "llave" in h["requiere_inventario"] for h in manual["hechos"])
+    assert any(h["tipo"] == "requisito" and h["objetivo"] == "puerta_con_llave" and "llave" in h["requiere_inventario"] for h in manual["hechos"])
     for h in manual["hechos"]:
         if h["tipo"] == "nota":
             continue
         assert not h.get("pasos") or h.get("cita_pasos"), f"{h['id']}: pasos sin cita"
         for cita, lugar in ((h["cita"], h["lugar"]), (h.get("cita_necesidad"), h.get("lugar_necesidad")),
-                            (h.get("cita_pasos"), h.get("lugar_pasos"))):
+                            (h.get("cita_pasos"), h.get("lugar_pasos")),
+                            (h.get("cita_con_llave"), h.get("lugar_con_llave"))):
             if not cita:
                 continue
             fichero = re.search(r"minigrid/(envs/\w+\.py)", lugar)
@@ -336,7 +337,7 @@ def test_odometria_no_corrige_si_hay_dos_alternativas() -> None:
     ("get to the green goal square", ("COMER", "meta", None)),
     ("reach the goal", ("COMER", "meta", None)),
     ("use the key to open the door and then get to the goal", ("COMER", "meta", None)),
-    ("open the door", ("USAR", "puerta", None)),
+    ("open the door", ("USAR", "puerta_con_llave", None)),
     ("pick up the purple box", ("COGER", "caja", "morado")),
     ("pick up the red ball", ("COGER", "bola", "rojo")),
     ("pick up the grey key", ("COGER", "llave", "gris")),
@@ -362,7 +363,7 @@ def test_cada_tarea_tiene_su_mision_y_su_meta(entorno: str) -> None:
     assert (metas[-1]["verbo"], metas[-1]["objetivo"]) == m.objetivo[:2]
     assert all(h["necesidad"] == "hambre" for h in metas)
     con_puerta = any(t in entorno for t in ("DoorKey", "UnlockPickup", "KeyCorridor"))
-    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta")] if con_puerta else [])
+    assert [(h["verbo"], h["objetivo"]) for h in metas[:-1]] == ([("USAR", "puerta_con_llave")] if con_puerta else [])
     assert "mission" not in str(m.observar().cuerpo)
     m.cerrar()
 
@@ -424,7 +425,7 @@ def test_unlock_abrir_la_puerta_sacia() -> None:
     ef = m.ejecutar_primitivas(_plan_bfs(m, puerta) + ["toggle"])
     diag = m.diagnostico()
     assert m.terminado() and diag["causa_fin"] == "objetivo" and diag["exito"]
-    assert ef.delta["alimentacion"] > 0 and ef.obtenido == "puerta"
+    assert ef.delta["alimentacion"] > 0 and ef.obtenido == "puerta_con_llave"
     assert diag["primera_llave"] is not None and diag["puerta_abierta"] is not None
     m.cerrar()
 
@@ -469,3 +470,71 @@ def test_en_crafter_perseguir_metas_no_sirve_al_hambre_ni_a_la_sed() -> None:
         ruta = pathlib.Path(crafter.__file__).parent / nombre
         hechos = _json.loads(ruta.read_text(encoding="utf-8"))["hechos"]
         assert not any(h.get("tipo") == "meta" and h.get("necesidad") for h in hechos), nombre
+
+
+# --- G3-c: puerta cerrada y puerta cerrada con llave ---------------------------------------------------------------------
+
+def _delante(m: MundoMiniGrid) -> Any:
+    """La entidad que el cuerpo tiene justo delante (rel = (1, 0)) en la observación de ahora."""
+    return next(e for e in m.observar().entidades if tuple(e.datos["rel"]) == (1, 0) and not e.rasgos.get("lugar"))
+
+
+def test_puerta_cerrada_y_con_llave_son_clases_distintas() -> None:
+    """G3-c: la cerrada con llave se ve como «puerta_con_llave»; la cerrada y la abierta, como «puerta» (con su estado).
+    USAR abre la cerrada sin llave; la cerrada con llave no se abre sin llave y, con ella, se abre y pasa a «puerta»."""
+    from minigrid.core.world_object import Door, Key
+
+    m = MundoMiniGrid(entorno="MiniGrid-Empty-5x5-v0")
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    base.grid.set(*base.front_pos, Door("yellow", is_locked=True))
+    m.ejecutar_primitivas([adaptador.ESPERA])               # una observación nueva, con la puerta puesta
+    e = _delante(m)
+    assert e.clase == adaptador.PUERTA_CON_LLAVE and e.datos["estado"] == "con_llave"
+    assert m.observar().cuerpo["delante"]["clase"] == adaptador.PUERTA_CON_LLAVE
+    m.ejecutar_primitivas(["toggle"])                       # sin llave no se abre
+    assert _delante(m).clase == adaptador.PUERTA_CON_LLAVE
+    base.carrying = Key("yellow")
+    m.ejecutar_primitivas(["toggle"])                       # con la llave se abre y se ve como una puerta abierta
+    e = _delante(m)
+    assert e.clase == "puerta" and e.datos["estado"] == "abierta"
+    assert m.diagnostico()["con_llave_abierta"] == m.t and m.diagnostico()["puertas_abiertas"] == 1
+
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    base.grid.set(*base.front_pos, Door("blue"))
+    m.ejecutar_primitivas([adaptador.ESPERA])
+    e = _delante(m)
+    assert e.clase == "puerta" and e.datos["estado"] == "cerrada"
+    assert not any(x.rasgos.get("lugar") and tuple(x.datos["rel"]) == (1, 0) for x in m.observar().entidades)
+    m.ejecutar_primitivas(["toggle"])                       # sin llave y sin requisitos: se abre
+    assert _delante(m).datos["estado"] == "abierta"
+    assert any(x.rasgos.get("lugar") and tuple(x.datos["rel"]) == (1, 0) for x in m.observar().entidades)
+    assert m.diagnostico()["con_llave_abierta"] is None and m.diagnostico()["puertas_abiertas"] == 1
+    m.cerrar()
+
+
+def test_el_requisito_de_la_llave_solo_en_la_cerrada_con_llave() -> None:
+    """G3-c: el manual solo pide llave para USAR la cerrada con llave; de la puerta cerrada no declara nada. Todo hecho que
+    nombra la cerrada con llave lleva la cita literal que dice que está cerrada con llave («lock»)."""
+    hechos = adaptador.cargar_manual()["hechos"]
+    con_llave = [h for h in hechos if h["tipo"] == "requisito" and "llave" in (h.get("requiere_inventario") or {})]
+    assert [(h["verbo"], h["objetivo"]) for h in con_llave] == [("USAR", adaptador.PUERTA_CON_LLAVE)]
+    assert not any(h.get("objetivo") == "puerta" or ["USAR", "puerta"] in h.get("pasos", []) for h in hechos)
+    for h in hechos:
+        if h["tipo"] == "nota":
+            continue
+        nombra = h.get("objetivo") == adaptador.PUERTA_CON_LLAVE or any(o == adaptador.PUERTA_CON_LLAVE for _, o in h.get("pasos", []))
+        if nombra:
+            assert "lock" in h.get("cita_con_llave", ""), h["id"]
+
+
+def test_keycorridor_tiene_puertas_de_las_dos_clases() -> None:
+    """En KeyCorridor hay puertas cerradas sin llave alrededor de la sala donde se nace y una cerrada con llave."""
+    m = MundoMiniGrid(entorno="MiniGrid-KeyCorridorS3R2-v0")
+    m.reiniciar(31)
+    base = m.env.unwrapped
+    clases = [adaptador.clase_de_objeto(c) for x in range(base.width) for y in range(base.height)
+              if (c := base.grid.get(x, y)) is not None and c.type == "door"]
+    assert clases.count(adaptador.PUERTA_CON_LLAVE) == 1 and "puerta" in clases
+    m.cerrar()

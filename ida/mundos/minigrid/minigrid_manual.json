@@ -29,15 +29,17 @@
       "id": "R01",
       "tipo": "requisito",
       "verbo": "USAR",
-      "objetivo": "puerta",
+      "objetivo": "puerta_con_llave",
       "requiere_inventario": {
         "llave": null
       },
       "requiere_cerca": [
-        "puerta"
+        "puerta_con_llave"
       ],
       "cita": "a key that the agent must pick up in order to unlock a door",
-      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py"
+      "lugar": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py",
+      "cita_con_llave": "`STATE` refers to the door state with 0=open, 1=closed and 2=locked",
+      "lugar_con_llave": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Observation Encoding); minigrid/envs/doorkey.py"
     },
     {
       "id": "R02",
@@ -101,20 +103,24 @@
       "pasos": [
         [
           "USAR",
-          "puerta"
+          "puerta_con_llave"
         ]
       ],
       "cita_pasos": "use the key to open the door and then get to the goal",
-      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py"
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Mission Space); minigrid/envs/doorkey.py",
+      "cita_con_llave": "a key that the agent must pick up in order to unlock a door",
+      "lugar_con_llave": "https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/ (Description); minigrid/envs/doorkey.py"
     },
     {
       "id": "M04",
       "tipo": "mision",
       "plantilla": "open the door",
       "verbo": "USAR",
-      "objetivo": "puerta",
+      "objetivo": "puerta_con_llave",
       "cita": "\"open the door\"",
-      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockEnv/ (Mission Space); minigrid/envs/unlock.py"
+      "lugar": "https://minigrid.farama.org/environments/minigrid/UnlockEnv/ (Mission Space); minigrid/envs/unlock.py",
+      "cita_con_llave": "The agent has to open a locked door.",
+      "lugar_con_llave": "https://minigrid.farama.org/environments/minigrid/UnlockEnv/ (Description); minigrid/envs/unlock.py"
     },
     {
       "id": "M05",
@@ -127,11 +133,13 @@
       "pasos": [
         [
           "USAR",
-          "puerta"
+          "puerta_con_llave"
         ]
       ],
       "cita_pasos": "The agent has to pick up a box which is placed in another room, behind a locked door.",
-      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py"
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py",
+      "cita_con_llave": "behind a locked door",
+      "lugar_con_llave": "https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv/ (Description); minigrid/envs/unlockpickup.py"
     },
     {
       "id": "M06",
@@ -144,11 +152,13 @@
       "pasos": [
         [
           "USAR",
-          "puerta"
+          "puerta_con_llave"
         ]
       ],
       "cita_pasos": "The agent has to pick up an object which is behind a locked door.",
-      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py"
+      "lugar_pasos": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py",
+      "cita_con_llave": "behind a locked door",
+      "lugar_con_llave": "https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv/ (Description); minigrid/envs/keycorridor.py"
     },
     {
       "id": "N01",
@@ -164,6 +174,11 @@
       "id": "N03",
       "tipo": "nota",
       "texto": "G3 (2/12/2026): las misiones (tipo «mision») son la señal del episodio (obs[\"mission\"], que recibe todo agente). El adaptador reconoce sus plantillas fijas ({color} y {obj_type} son las palabras de la documentación) y declara el objetivo del episodio: cumplirlo sacia el hambre, como llegar a la meta en G1. Con manual, la plantilla reconocida entra como una meta (verbo y objetivo) del episodio; sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión sin plantilla queda en el diagnóstico y el episodio cuenta como fallo. En UnlockPickup y KeyCorridor la documentación da «drop» y «toggle» por «Unused» aunque hagan falta: no se cita."
+    },
+    {
+      "id": "N04",
+      "tipo": "nota",
+      "texto": "G3-c (3/12/2026): la puerta cerrada con llave se ve distinta (la observación da su estado: 0=open, 1=closed, 2=locked) y es otra clase percibida, «puerta_con_llave»; la abierta y la cerrada son «puerta». R01 (USAR requiere llave) se aplica solo a «puerta_con_llave»: su cita dice «unlock», que solo se dice de una puerta cerrada con llave. Las misiones que nombran la puerta (M03 a M06) la señalan como «puerta_con_llave», cada una con la cita literal que dice que está cerrada con llave (cita_con_llave). De la puerta cerrada sin llave no se declara nada: ninguna página de estas tareas dice cómo se abre (de «toggle» solo dicen «Toggle/activate an object», en general, y KeyCorridor lo da por «Unused»; que la abre sin requisitos está en el código, Door.toggle de minigrid/core/world_object.py, que no es documentación). Lo aprende la experiencia."
     }
   ],
   "inventario": [
