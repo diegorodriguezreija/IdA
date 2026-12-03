@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-datos/
+datos/*
+!datos/evaluacion/
+datos/evaluacion/*
+!datos/evaluacion/minigrid/
 .env
 bin/
 .mypy_cache/
