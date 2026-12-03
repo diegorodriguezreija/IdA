@@ -18,8 +18,9 @@ la primera llave en la mano y de la primera puerta abierta, lo que lleva al fina
 semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida aunque la máquina esté cargada), como en
 ``evaluar_crafter.py``.
 
-Semillas: 31 y 32 de desarrollo, 41 y 42 de validación. Las 1000 a 1009 están reservadas (G5) y la herramienta las
-rechaza.
+Semillas (``docs/PROTOCOLO_MINIGRID.md``, apartado 3): 31 y 32 de desarrollo, 41 y 42 de validación (43 y 44 cuando se
+gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza. Las tareas reservadas del apartado 4
+(``TAREAS_RESERVADAS``) solo se ejecutan con ``--reservada``, que solo se usa en G5.
 
 Uso:
     python herramientas/evaluar_minigrid.py --entorno MiniGrid-Empty-5x5-v0 --episodios 50 --semilla 31
@@ -52,10 +53,14 @@ ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
                "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
 NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3}
+# Tareas reservadas (PROTOCOLO_MINIGRID.md, apartado 4): no están en NIVELES y solo se ejecutan con --reservada (G5).
+TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
+                     "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
+                     "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0")
 HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar", "primera_llave", "puerta_abierta",
          "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")
 EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
-RESERVADAS = range(1000, 1010)
+RESERVADAS = range(3000, 3010)   # semillas reservadas de MiniGrid (G5, PROTOCOLO_MINIGRID.md)
 LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
 
 
@@ -191,7 +196,7 @@ def imprimir(res: Dict[str, Any]) -> None:
           f" error de posición máximo {res['error_posicion_max']}, correcciones {res['correcciones']}")
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluación de IdA en MiniGrid (G1 y G3)")
     parser.add_argument("--entorno", action="append", help="Entorno de MiniGrid (se puede repetir); por defecto, los del nivel")
     parser.add_argument("--nivel", type=int, choices=sorted(NIVELES), default=1,
@@ -206,9 +211,14 @@ def main() -> int:
     parser.add_argument("--sin-constantes", action="store_true", help="No calcula las constantes por sistema (O22)")
     parser.add_argument("--salida", default=None, help="JSON de salida (p. ej. datos/evaluacion/minigrid/g1_31.json)")
     parser.add_argument("--quiet", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--reservada", action="store_true",
+                        help="Admite las tareas reservadas (solo G5, PROTOCOLO_MINIGRID.md)")
+    args = parser.parse_args(argv)
     if args.semilla in RESERVADAS:
-        parser.error("las semillas 1000 a 1009 están reservadas (G5)")
+        parser.error("las semillas 3000 a 3009 están reservadas (G5, PROTOCOLO_MINIGRID.md)")
+    reservadas = [e for e in (args.entorno or []) if e in TAREAS_RESERVADAS]
+    if reservadas and not args.reservada:
+        parser.error(f"tareas reservadas (solo G5, PROTOCOLO_MINIGRID.md, apartado 4): {', '.join(reservadas)}")
     if args.azar and args.sin_manual:
         parser.error("--azar no usa el organismo: --sin-manual no tiene sentido con él")
     entornos = args.entorno or list(NIVELES[args.nivel])
