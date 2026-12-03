@@ -125,6 +125,7 @@ El mundo entrega lo que ve tal como lo ve, el cuerpo sabe moverse y dónde está
 - **Dos configuraciones:** con manual (declarado, como en Crafter) y sin manual (solo experiencia).
 - **Referencias:** el azar; un planificador con vista completa (techo); y lo que la literatura de RL necesita para llegar a esa tasa de éxito.
 - **Auditoría de generalidad:** líneas cambiadas fuera de `ida/mundos/minigrid/` y `ida/cuerpos/`, y piezas propias del mundo. Es el número que demuestra que la separación es real.
+- **Protocolo:** [`PROTOCOLO_MINIGRID.md`](PROTOCOLO_MINIGRID.md) (paso 2 de la hoja de ruta, aprobado por el autor el 3/12/2026). Manda sobre esta sección en semillas, tareas reservadas y métodos.
 
 ## 6. Pasos
 
