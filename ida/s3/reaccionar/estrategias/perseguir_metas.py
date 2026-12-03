@@ -31,6 +31,10 @@ class PerseguirMetas(ConPropuestas):
       experiencia) no se bloquea por fallos seguidos: su coste crece con ellos.
     - No persigue metas de ATACAR (lo arbitra Seguridad) ni de DORMIR (no decide cuándo dormir): son metas
       del manual, pero se cumplen por otras vías.
+    - G3-b, plan parcial: si lo que falta llevar tiene plan y solo algún sitio (``requiere_cerca``) no lo tiene, el primer
+      paso es el de lo que se lleva; el sitio se deja para la exploración y suma el coste de buscarlo
+      (``Escala.coste_sin_productor``). Si lo que falta llevar no tiene plan, ningún paso: ir antes al sitio obligaría a
+      volver.
     - G3-a: si se lleva algo que estorba a la acción (``Requisitos.estorba``) y el cuerpo puede soltar, el primer paso es
       soltarlo, delante si no hay ninguna cosa; si la hay, antes se mueve a un lugar contiguo.
     - Sin plan, con calma y con poca frecuencia (``CADA_EXPLORACION``), balbuceo motor (5.2 c; G3-b, explorar manipulando):
@@ -248,8 +252,11 @@ class PerseguirMetas(ConPropuestas):
         if not faltan_inv and not faltan_cerca and not estorba:
             return self._ejecutar(ctx, accion, r)
         # Cada carencia necesita su propio plan; si alguna no lo tiene, la acción no es alcanzable. Se ejecuta
-        # primero la carencia más barata y el coste es la suma de todas.
+        # primero la carencia más barata y el coste es la suma de todas. G3-b, plan parcial: si lo que falta llevar tiene
+        # plan y solo algún sitio no lo tiene, se da el primer paso de lo que se lleva y el sitio se deja para la exploración,
+        # con el coste de buscarlo (``Escala.coste_sin_productor``).
         planes: List[Paso] = []
+        sin_plan: List[str] = []
 
         def mejor_de(opciones: List[Optional[Paso]], texto: str) -> Optional[Paso]:
             validas = [p for p in opciones if p is not None]
@@ -276,18 +283,23 @@ class PerseguirMetas(ConPropuestas):
                          for k in colocadoras]
             p = mejor_de(opciones, f"falta cerca {clase}")
             if p is None:
-                return None
+                sin_plan.append(clase)
+                continue
             planes.append(p)
+        if sin_plan and not faltan_inv:       # sin nada que llevar, ningún primer paso sirve: lo busca la exploración
+            return None
+        buscar = ctx.perfil.escala.coste_sin_productor * len(sin_plan)
         if estorba:                       # G3-a: primero se suelta lo que estorba; el coste cuenta también las carencias
             soltar = self._soltar(ctx, sorted(estorba)[0], r.confianza if r else 0.5)
             if soltar is None:
                 return None
-            soltar.coste += 1.0 + sum(q.coste for q in planes)
+            soltar.coste += 1.0 + sum(q.coste for q in planes) + buscar
             return soltar
         # Primero lo que se lleva (inventario) y después el sitio: ir junto a algo antes de tener lo que se usa allí obliga a
         # volver. El coste cuenta todas las carencias.
         primero = min(planes[:len(faltan_inv)] or planes, key=lambda q: q.coste)
-        primero.coste = sum(q.coste for q in planes)
+        primero.coste = sum(q.coste for q in planes) + buscar
+        primero.motivo += [f"sin plan cerca {c}" for c in sin_plan]
         return primero
 
     @staticmethod

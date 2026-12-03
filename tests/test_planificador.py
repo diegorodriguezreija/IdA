@@ -458,3 +458,23 @@ def test_el_cambio_en_la_cosa_es_efecto_y_cumple_la_meta():
     assert (Verbo.USAR, "puerta_con_llave") not in req.intentos
     assert not req.registrar_meta(Verbo.USAR, "puerta_con_llave", True, {"llave": 1.0}, {"llave": 1.0}, {})
     assert req.registrar_meta(Verbo.USAR, "puerta_con_llave", True, {"llave": 1.0}, {"llave": 1.0}, {}, cambio=True)
+
+
+def test_plan_parcial_primero_lo_que_se_lleva():
+    """G3-b: USAR puerta pide llevar la llave y estar cerca de la puerta. Con la llave a la vista y la puerta sin ver ni
+    recordar, el primer paso es coger la llave (la puerta se deja para la exploración, con el coste de buscarla); sin la
+    llave a la vista, ningún paso (ir antes al sitio obligaría a volver)."""
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["llave"], "hechos": [
+        {"tipo": "meta", "verbo": "USAR", "objetivo": "puerta"},
+        {"tipo": "requisito", "verbo": "USAR", "objetivo": "puerta", "requiere_inventario": {"llave": None},
+         "requiere_cerca": ["puerta"]},
+        {"tipo": "requisito", "verbo": "COGER", "objetivo": "llave", "efecto": {"llave": 1}}]})
+    plan = PerseguirMetas()
+    ctx = _ctx(m, [_entidad("llave_1", "llave", 1.0)], {})
+    propuestas = plan.actuar(ctx, None)
+    assert [(p.verbo, p.objetivo) for p in propuestas] == [(Verbo.COGER, "llave_1")]
+    assert "sin plan cerca puerta" in propuestas[0].motivo
+    paso = plan._resolver(ctx, (Verbo.USAR, "puerta"), {}, frozenset(), 0)
+    assert paso is not None and paso.coste >= Perfil().escala.coste_sin_productor
+    assert PerseguirMetas().actuar(_ctx(m, [], {}), None) == []
