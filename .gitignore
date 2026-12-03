@@ -4,6 +4,7 @@ __pycache__/
 datos/*
 !datos/evaluacion/
 datos/evaluacion/*
+!datos/evaluacion/*.json
 !datos/evaluacion/minigrid/
 .env
 bin/
