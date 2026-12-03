@@ -245,3 +245,59 @@ Criterio de G3 (DoorKey-5x5 y 6x6 ≥ 80 % con manual) cumplido. Sin manual no h
 **UnlockPickup en detalle.** En los 10 episodios: coge la llave (primera llave en la mano entre los pasos 3 y 13), abre la puerta (pasos 9 a 20), intenta coger la caja 3 veces con la llave, aprende que la llave estorba, se aparta de la caja a una casilla contigua (con la caja delante no suelta), suelta la llave (soltar = 1 en los 10), vuelve y coge la caja (lo llevado al final: la caja, 10 de 10). Coger: 5 por episodio (1 llave, 3 fallos, 1 caja), 50 en total frente a 274 antes; soltar: 10 frente a 0. `s3.acierto_requisitos` 5,7 % → 20,0 % (media por episodio).
 
 **Crafter, mínimo, archivos y ajedrez.** `herramientas/equivalencia.py`: EQUIVALENCIA: OK (Crafter 31, 32, 31h y 31h legado idénticos; mínimo, archivos y ajedrez OK). Sin cambio de conducta: no hace falta D17 ni benchmark. Crafter no admite SOLTAR, así que el plan no cambia; no se ha medido si llega a aprender algún estorbo (no verificado).
+
+## 12. G3-b: explorar manipulando y planes parciales (pendiente de aprobación del autor)
+
+**El fallo.** KeyCorridor, 20 de 20 (sección 10): en S3R1 se nace en una casilla entre paredes, la puerta con llave y una puerta normal. Nadie propone abrir la puerta normal: `PerseguirMetas` no tiene plan (la bola y la llave no se ven), su balbuceo motor solo probaba COGER sobre lo de delante y solo en la vía «progresar» (que MiniGrid no declara), y la exploración no cruza una puerta cerrada. 1876 de 2153 latidos acababan «sin candidatos».
+
+**Corrección del mundo (sin tocar la base, commit `f135dc7`).** Al probar el diseño apareció otro fallo, del adaptador: la percepción activa ofrecía como lugar «por ver» cualquier casilla vecina fuera de la vista salvo una pared recordada; con una puerta cerrada a la espalda y otra delante, el cuerpo se giraba de una a otra sin fin. El adaptador recuerda ahora las casillas vistas por última vez ocupadas por algo que no se puede coger (no transitable y fuera de `INVENTARIO`) y no las ofrece (`ida/mundos/minigrid/adaptador.py:343` y `:350`). Diagnóstico: los 110 episodios idénticos a `main` salvo 3 de KeyCorridorS3R1 (0/10 igual).
+
+**Cambio 1: explorar manipulando (S3, commit `6a4468c`).**
+
+- **Dueño: `PerseguirMetas` (S3 · Reaccionar), con el aprendizaje en la sección «requisitos» (S3 · Interpretar).** El balbuceo motor ya vivía ahí (5.2 c) y S3 es quien aprende el efecto de USAR y COGER. Se valoró S2 (`Explorar`, la curiosidad): su impulso sale de la novedad de lugares y objetos, y los objetos no tienen novedad (`Valoracion` solo la da a los lugares), así que habría hecho falta tocar también S1 y el impulso de S2, y la curiosidad de S2 corre a menudo en Crafter. La conducta que falta es la del animal hambriento encerrado que manipula lo que le rodea hasta dar con lo que abre (Thorndike, 1898): exploración al servicio de una necesidad sin plan, que es la vía de G3 de `PerseguirMetas`.
+- **Qué prueba.** Una de `VERBOS_PROBAR` = (COGER, USAR), las acciones cuyo efecto aprende la sección «requisitos», si el mundo las admite y si el cuerpo tiene un acto propio para ella sobre una cosa (`Motor.actua_sobre_cosa`, `ida/nucleo/mundo.py:118`, «sí» por defecto; cuerpo cuadrícula, `ida/cuerpos/cuadricula/motor.py:148`: con giro, los verbos con primitiva declarada; directa, los que se hacen con [do], porque USAR es una receta). Lo que una cosa permite hacer depende del cuerpo (Gibson, 1979).
+- **Dónde.** En la vía «progresar», solo lo de delante (como antes). Al servicio de una necesidad sin plan (`_probar_por`, `perseguir_metas.py:144`), `PerseguirMetas` pasa a ser elegible y prueba sobre las cosas al alcance, la de delante primero (`_probar`, `perseguir_metas.py:499`).
+- **Freno.** La frecuencia de siempre (`CADA_EXPLORACION` = 5 latidos) y lo aprendido: cada (verbo, clase) se prueba una vez en la vida. Si tuvo efecto queda un requisito; si no, un intento; en los dos casos ya no se prueba.
+- **Aprender el efecto.** Antes, una acción con éxito que no cambiaba el inventario se guardaba como intento fallido: abrir una puerta con la llave subía lo que pide USAR a «2 llaves» y la meta «abrir la puerta» nunca se daba por cumplida. Ahora `Requisito._cambio` (`ida/s3/interpretar/requisito.py:473`) compara lo que se percibe en el sitio de la cosa antes y después (`firmas`, `requisito.py:392`): si cambió (la puerta se abre y deja paso), es un éxito con efecto, para el requisito y para la meta. Solo USAR y COGER, y solo con el sitio a la vista.
+
+**Cambio 2: planes parciales (S3, commit `ec738ab`).** `_resolver` devolvía None si alguna carencia no tenía plan. Ahora, si lo que falta llevar tiene plan y solo algún sitio no lo tiene, el primer paso es el de lo que se lleva, y el sitio suma el coste de buscarlo (`Escala.coste_sin_productor`) y queda para la exploración (`perseguir_metas.py:286`). Si lo que falta llevar no tiene plan, ningún paso, como antes: ir antes al sitio obligaría a volver.
+
+**Diagnóstico** (`evaluar_minigrid.evaluar_entorno`, 10 episodios, semilla 31, plazo lógico 40, tope de 5 latidos por paso, con manual, sin herencia; 0 latidos cortados; 3/12/2026; antes = `main` 78a2ad6):
+
+| Tarea | `main` | Mundo | Cambio 1 | Cambio 2 | Pasos medios (main → cambio 2) |
+| --- | --- | --- | --- | --- | --- |
+| Empty-5x5 | 10 | 10 | 10 | 10 | 9,5 → 9,5 |
+| Empty-8x8 | 10 | 10 | 10 | 10 | 25,6 → 29,0 |
+| Empty-16x16 | 10 | 10 | 10 | 10 | 270,1 → 172,0 |
+| FourRooms | 4 | 4 | 3 | 3 | 72,2 → 75,3 |
+| DoorKey-5x5 | 10 | 10 | 10 | 10 | 20,2 → 19,6 |
+| DoorKey-6x6 | 10 | 10 | 10 | 10 | 25,7 → 26,5 |
+| DoorKey-8x8 | 8 | 8 | 8 | 10 | 156,8 → 45,5 |
+| Unlock | 10 | 10 | 10 | 10 | 12,5 → 12,3 |
+| UnlockPickup | 10 | 10 | 10 | 10 | 28,3 → 27,7 |
+| KeyCorridorS3R1 | 0 | 0 | 10 | 10 | 270,0 → 46,8 |
+| KeyCorridorS3R2 | 0 | 0 | 0 | 0 | 270,0 → 270,0 |
+
+En G1, el cambio 1 cambia las trayectorias (sin plan para la meta, prueba una vez COGER y USAR sobre la pared); el cambio 2 deja G1 idéntico. `s3.acierto_requisitos` (media por episodio): DoorKey-8x8 50 → 100 %, UnlockPickup 20 → 40 %, KeyCorridorS3R1 sin dato → 50 % (abrir la puerta con llave ya es un acierto); `s3.refutadas` y `s3.demostradas`, 0 en todo.
+
+**KeyCorridor en detalle.** S3R1, con el cambio 1, en los 10 episodios: prueba coger y usar la pared, coger la puerta y usar la puerta (la abre), ve la llave, la coge, abre la puerta con llave, ve la bola, falla 3 veces al cogerla con la llave en la mano, aprende que la llave estorba (G3-a), la suelta y coge la bola (abre alguna puerta 10/10, coge la llave 10/10, abre la de la llave 10/10, suelta 10/10). S3R2, 0/10: nace en un pasillo de 3 casillas con puertas a los lados; abre alguna puerta en 2 de 10, no coge la llave en ninguno. El balbuceo propone, pero pierde en el Tribunal frente al último recurso de S1 («seguir en movimiento»), que va y viene por el pasillo: en calma la puntuación es la confianza (0,5 las dos) y la estrategia en curso suma el plus de continuidad (hasta 0,1). Experimento temporal, no incluido (semilla 31, episodios 1 a 6): con confianza 0,6 en el balbuceo por necesidad, 5 de 6 éxitos si además lo que tuvo efecto se prueba en cada cosa nueva de su clase, 3 de 6 sin eso. Resolverlo es un tercer cambio de la base (el arbitraje entre un último recurso de un sistema y una opción real de otro; `VISION.md`, idea f), fuera de este encargo.
+
+**Crafter, mínimo, archivos y ajedrez.** Tras cada cambio, `herramientas/equivalencia.py`: EQUIVALENCIA: OK (Crafter 31, 32, 31h y 31h legado idénticos; mínimo, archivos y ajedrez OK). Sin D17 ni benchmark. En Crafter, USAR solo es una receta, así que el cuerpo no tiene acto de USAR sobre una cosa y el balbuceo no lo prueba; ninguna meta de Crafter declara la necesidad que sacia (`tests/test_minigrid.py`, `test_en_crafter_perseguir_metas_no_sirve_al_hambre_ni_a_la_sed`), así que la vía nueva no se usa; y en 10 000 pasos (semilla 31) no se propone ningún plan parcial (7807 propuestas de `PerseguirMetas`, 0 parciales). Comprobado también, con el código final, que el balbuceo de Crafter propone lo mismo que el anterior en 3000 latidos (semilla 31, 618 llamadas; semilla 32, 160; 0 diferencias).
+
+**Medición final de G3** (`evaluar_minigrid.py --nivel 2|1 --episodios 50 --semilla 31 --plazo-logico 40`, tope normal de 20 latidos por paso, sin herencia; `datos/evaluacion/minigrid/g3b_final_*_31.json`; 0 latidos cortados en todo; 3/12/2026). «G3» es la medición final de la sección 9 (`g3_final_*_31.json`, antes de G3-c, G3-a y G3-b):
+
+| Tarea | Con manual (G3 → G3-b) | Sin manual | Azar |
+| --- | --- | --- | --- |
+| DoorKey-5x5 | 86 % → 100 % [92,9; 100] | 0 % → 0 % | 6 % |
+| DoorKey-6x6 | 94 % → 100 % [92,9; 100] | 0 % → 0 % | 8 % |
+| DoorKey-8x8 | 92 % → 100 % [92,9; 100] | 0 % → 0 % | 6 % |
+| Unlock | 100 % → 100 % [92,9; 100] | 0 % → 0 % | 6 % |
+| UnlockPickup | 0 % → 100 % [92,9; 100] | 0 % → 0 % | 0 % |
+| KeyCorridorS3R1 | 0 % → 100 % [92,9; 100] | 0 % → 0 % | 4 % |
+| KeyCorridorS3R2 | 0 % → 2 % [0,4; 10,5] | 0 % → 0 % | 0 % |
+| Empty-5x5 | 100 % → 100 % | 100 % → 100 % | 56 % |
+| Empty-8x8 | 100 % → 100 % | 100 % → 100 % | 40 % |
+| Empty-16x16 | 100 % → 100 % | 68 % → 68 % | 12 % |
+| FourRooms | 50 % → 54 % [40,4; 67,0] | 24 % → 24 % | 2 % |
+
+Pasos medios en los éxitos con manual: DoorKey-5x5 19,9; 6x6 24,8; 8x8 42,6; Unlock 12,5; UnlockPickup 28,1; KeyCorridorS3R1 47,3; S3R2 194 (1 éxito). El azar es el mismo que en G3 (no depende del organismo). Sin manual siguen en 0 todas las tareas de G3: la misión no significa nada para un recién nacido (la medición con herencia es de G5). Fallo que queda: KeyCorridorS3R2 (49 de 50), el arbitraje descrito arriba.

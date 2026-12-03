@@ -135,7 +135,7 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
   | Recordar | Memoria | A medias |
   | Predecir | Expectativas, ModeloDirecto | Débil (F1 apagado) |
   | Simular o imaginar | Prospectiva | Casi nada |
-  | Encadenar medios y fines | Planificador de requisitos, al servicio de las necesidades (G3) | Cadenas cortas (G3: DoorKey 86–94 %, Unlock 100 %); desde G3-a aprende lo que estorba por contraste y lo suelta (UnlockPickup 10/10 en el diagnóstico corto; aprobado por el autor, 3/12/2026); faltan planes parciales y el balbuceo motor con todas las acciones (G3-b) |
+  | Encadenar medios y fines | Planificador de requisitos, al servicio de las necesidades (G3) | Cadenas cortas (G3: DoorKey 86–94 %, Unlock 100 %); desde G3-a aprende lo que estorba por contraste y lo suelta (UnlockPickup 10/10 en el diagnóstico corto; aprobado por el autor, 3/12/2026); desde G3-b explora manipulando lo que no sabe usar (aprende el efecto que no es de inventario, como abrir una puerta) y da planes parciales, primero lo que se lleva (medición final con manual: DoorKey, Unlock, UnlockPickup y KeyCorridorS3R1 100 %, S3R2 2 %; pendiente de aprobación del autor); falta predecir el efecto antes de probar (F1) |
   | Inhibir | Tribunal, plazo | Parcial |
   | Generalizar | s2.signo_primera lo mide | Parcial |
 
