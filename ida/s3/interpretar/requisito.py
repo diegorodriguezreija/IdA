@@ -99,7 +99,15 @@ Situacion = Tuple[Dict[str, float], Set[str], Optional[str], Dict[str, Hashable]
 
 class Requisitos(Seccion):
     """Sección «requisitos» de la Memoria (D7): requisitos de las acciones e intentos fallidos (paso 2), metas del manual,
-    bloqueo por fallos seguidos y objetos ya tenidos (paso 5)."""
+    bloqueo por fallos seguidos y objetos ya tenidos (paso 5), y lo que estorba a cada acción (G3-a).
+
+    **Lo que estorba (G3-a, inhibición condicionada).** Además de lo que hace falta llevar, se aprende lo que impide la
+    acción: un objeto que se llevaba en todos los fallos sin causa conocida de (verbo, objetivo), al menos
+    ``FALLOS_BLOQUEO``, y que nunca se llevaba en ningún éxito del mismo verbo (sobre cualquier objetivo). Es un
+    contraste entre las veces que el verbo funcionó y las que falla: lo que solo está en los fallos predice el fracaso
+    (inhibidor condicionado, Rescorla, 1969). Un éxito del verbo llevándolo lo descarta. Se aprende de la experiencia
+    propia; el manual no lo declara.
+    """
 
     orden_legado = 1     # D7: su parte va la primera tras lo del Core (la forma de antes)
     PASO_CONFIANZA_REQUISITO = 0.1
@@ -114,6 +122,8 @@ class Requisitos(Seccion):
         self.fallos_seguidos: Dict[Tuple[Verbo, str], int] = {}
         self._tenidos: Set[str] = set()
         self._tenidos_iniciado = False
+        self.estorbos: Dict[Tuple[Verbo, str], Set[str]] = {}   # G3-a: objetos cuya presencia impide (verbo, objetivo)
+        self.llevado_en_exito: Dict[Verbo, Set[str]] = {}       # G3-a: objetos llevados en algún éxito de cada verbo
 
     # --- sección de la Memoria (D7) ---------------------------------------------
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
@@ -213,6 +223,24 @@ class Requisitos(Seccion):
         total = exitos + fallos + w
         return (exitos + w) / total if total > 0 else 1.0
 
+    def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
+        """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
+        return {k for k in self.estorbos.get((verbo, objetivo), set()) if inventario.get(k, 0.0) >= 1}
+
+    def _contrastar(self, clave: Tuple[Verbo, str], r: Optional[RequisitoAccion]) -> None:
+        """G3-a: tras un fallo, lo que se llevaba en todos los fallos sin causa conocida (al menos ``FALLOS_BLOQUEO``) y en
+        ningún éxito del verbo (que ha tenido alguno) pasa a estorbar a la acción."""
+        exitos = self.llevado_en_exito.get(clave[0])
+        if exitos is None:
+            return
+        fallidos = [f for f in self.intentos.get(clave, []) if r is None or r.cumple_inventario(f)]
+        if len(fallidos) < self.FALLOS_BLOQUEO:
+            return
+        comunes = {k for k in fallidos[0] if all(f.get(k, 0.0) >= 1 for f in fallidos)}
+        estorba = comunes - exitos - (set(r.requiere_inventario) if r is not None else set())
+        if estorba:
+            self.estorbos[clave] = estorba
+
     def aprender_requisito(
         self,
         verbo: Verbo,
@@ -237,6 +265,7 @@ class Requisitos(Seccion):
         - ``delante``: la clase de lo que había delante; las clases donde funcionó forman ``requiere_delante``
           y aquellas donde solo ha fallado, ``delante_fallido`` (5.2 d).
         - Ganar un tipo de objeto que no se tenía desbloquea todas las acciones bloqueadas (5.2 b).
+        - G3-a: con éxito, lo que se llevaba deja de estorbar a ese verbo; con fallo, se contrasta (``_contrastar``).
         - Un requisito descubierto por un primer éxito sin fallos previos solo registra el efecto: los requisitos
           de inventario los añade la inducción por diferencia.
         - ``distancias`` (clase → posición relativa que da el cuerpo, ``espacio``, hasta su ``radio_prueba``): con
@@ -264,6 +293,12 @@ class Requisitos(Seccion):
         clave = (verbo, objetivo)
         r = self.requisitos.get(clave)
         if exito and delta:
+            llevado = {k for k, v in antes.items() if v >= 1}       # G3-a: llevarlo no impide este verbo
+            self.llevado_en_exito.setdefault(verbo, set()).update(llevado)
+            for k_e in [k_e for k_e in self.estorbos if k_e[0] == verbo]:
+                self.estorbos[k_e] -= llevado
+                if not self.estorbos[k_e]:
+                    del self.estorbos[k_e]
             nuevo = r is None
             if r is None:
                 r = self.requisitos[clave] = RequisitoAccion(verbo, objetivo, {}, set(), fuente="experiencia")
@@ -293,6 +328,7 @@ class Requisitos(Seccion):
         lista.append({k: v for k, v in antes.items() if v})
         del lista[: max(0, len(lista) - self.MAX_INTENTOS)]
         self.fallos_seguidos[clave] = self.fallos_seguidos.get(clave, 0) + 1
+        self._contrastar(clave, r)
         if r is not None and r.cumple_inventario(antes):
             contiguo = espacio.magnitud(espacio.junto)
             for c in r.requiere_cerca:
