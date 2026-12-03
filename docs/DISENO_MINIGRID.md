@@ -201,7 +201,7 @@ Tomadas por el autor el 1/12/2026.
 
 Criterio de G3 (DoorKey-5x5 y 6x6 ≥ 80 % con manual) cumplido. Sin manual no hay metas: la señal no significa nada para un recién nacido (la medición con herencia es de G5). Fallos con manual, diagnosticados: DoorKey (14 de 150), nace sin lugares y el plan exige también llegar a la puerta, cuya ruta no conoce (el planificador solo da un primer paso si todas las carencias tienen plan); UnlockPickup (50), coge la llave y abre la puerta pero no suelta la llave para coger la caja (S3 no aprende precondiciones negativas); KeyCorridor (100), R01 («USAR puerta requiere llave») vale para toda puerta, así que nadie prueba a abrir las puertas sin llave que rodean la sala de salida.
 
-## 10. G3-c: puerta cerrada y puerta cerrada con llave (pendiente de aprobación del autor)
+## 10. G3-c: puerta cerrada y puerta cerrada con llave (aprobado por el autor, 3/12/2026)
 
 **Decisión.** MiniGrid entrega el estado de cada puerta en la observación (`STATE`: 0 abierta, 1 cerrada, 2 cerrada con llave) y la cerrada con llave se ve distinta. El mundo la entrega tal como se ve: es otra **clase percibida**, «puerta_con_llave», como «planta» y «planta_madura» en Crafter (B12, D4). La abierta y la cerrada siguen siendo «puerta», con su estado en `datos["estado"]`; al abrirla con la llave pasa a verse como «puerta». No es un rasgo de la misma clase porque los rasgos son un vocabulario cerrado de valores en [0, 1] (`ida/nucleo/vocabulario.py`): un rasgo nuevo exigiría tocar la base, y la memoria, los requisitos y las metas se guardan por clase. Es lo que menos cambia: una constante y dos funciones en el adaptador (`clase_vista`, `clase_de_objeto`), seis valores del manual y la etiqueta web de la clase.
 
