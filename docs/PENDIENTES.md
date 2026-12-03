@@ -140,6 +140,8 @@ Objetivo inmediato: que IdA pueda entrar en el ranking de Crafter (External Know
 4. Formas de pensar: conjuntos de componentes que se activan según las constantes de cada sistema (necesita O22 y el punto 2). Una parte, el arbitraje entre sistemas por la fiabilidad de sus predicciones: `VISION.md`, idea f.
 5. Deuda técnica (B1–B4, B8, B9, C7b, C12, B13, B15): se intercala cuando bloquee algo.
 6. **Entorno de Python aislado** (decisión del autor, 01/12/2026): cuando se cierre Crafter, crear un `.venv` aislado con versiones fijadas. Hoy `numpy` y `crafter` vienen del Python global (el `.venv` solo tiene `minigrid` y `gymnasium`, instalados por el autor).
+   - **Segundo PC (G3-c, 3/12/2026):** Python 3.15.2 (el de M7 usó 3.15.1) e ImageIO 2.38.2 (2.38.1 en M7, `requisitos-m7.txt`); crafter 1.8.3, numpy 2.5.4, opensimplex 0.4.5.1, pillow 13.0.0, ruamel.yaml 0.19.1, minigrid 3.3.0 y gymnasium 1.4.0, como en el primero. Resultado entre los dos PC: `herramientas/equivalencia.py` da **EQUIVALENCIA: OK** (31, 32, 31h y 31h legado idénticos; mínimo, archivos, crafter y ajedrez OK) e `invariancia.py` OK en los cuatro mundos; 1527 tests, ruff y mypy sin errores, en `main` (5808b1b). En Crafter, ImageIO solo carga las texturas para dibujar la imagen (`crafter/engine.py:126`) y guarda vídeo (`crafter/recorder.py:99`); IdA percibe desde `env._world` y no lo importa (búsqueda en `ida/`, `herramientas/` y `tests/`: sin usos).
+   - **Pendiente:** un `requisitos-minigrid.txt` con `minigrid==3.3.0` y `gymnasium==1.4.0`, para que quede registrado como el de Crafter (`requisitos-m7.txt` es solo de la evaluación de Crafter).
 
 ## Tiempo real (Snake y MiniGrid)
 
