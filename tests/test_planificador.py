@@ -389,3 +389,72 @@ def test_el_plan_suelta_lo_que_estorba():
     ctx = _ctx(m, [caja, suelo], {"llave": 1.0}, delante={"id": "caja_1", "clase": "caja"})
     ctx.verbos = set(Verbo) - {Verbo.SOLTAR}
     assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, None)] == [(Verbo.COGER, "caja_1")]
+
+
+# --- G3-b: explorar manipulando -----------------------------------------------------------------------------------
+_GIRO = {"izquierda": "left", "derecha": "right", "avanzar": "forward", "COGER": "pickup", "USAR": "toggle"}
+
+
+def _con_hambre(latido: int = 5, delante: Optional[Dict[str, str]] = None, cuerpo: Optional[Any] = None) -> Any:
+    """Encerrado y con hambre: la meta (COGER bola) sacia el hambre, la bola no se ve; al alcance, una pared y una puerta."""
+    from ida.nucleo.mundo import Necesidad
+
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["bola"],
+                      "hechos": [{"tipo": "meta", "verbo": "COGER", "objetivo": "bola", "necesidad": "hambre"}]})
+    perfil = Perfil(necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),))
+    cosas = [_entidad("pared_0_-1", "pared", 1.0, pos=(0, -1)), _entidad("puerta_-1_0", "puerta", 1.0, pos=(-1, 0))]
+    return _ctx(m, cosas, {}, delante=delante or {"id": "pared_0_-1", "clase": "pared"}, latido=latido, ubicacion="celda_0_0",
+                perfil=perfil, cuerpo=cuerpo or Cuadricula(locomocion="giro", primitivas=_GIRO))
+
+
+def test_sin_plan_para_una_necesidad_prueba_lo_que_hay_al_alcance():
+    """G3-b: sin plan para el hambre, PerseguirMetas es elegible para ella (cada ``CADA_EXPLORACION`` latidos) y prueba sobre
+    lo que tiene al alcance, la cosa de delante primero, cada (verbo, clase) una vez: lo que aprende la sección «requisitos»
+    del resultado (un intento sin efecto, un requisito con él) es el freno."""
+    ctx = _con_hambre()
+    plan = PerseguirMetas()
+    hambre = Pieza(id="S3:perseguir_metas:hambre", tipo="Estrategia", carga={"impulso": "hambre"})
+    assert plan.elegible(ctx, "hambre", 0.1)
+    assert not plan.elegible(_con_hambre(latido=6), "hambre", 0.1)          # con poca frecuencia
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.COGER, "pared_0_-1")]
+    req = requisitos(ctx.memoria)
+    req.aprender_requisito(Verbo.COGER, "pared", {}, {}, set(), False)
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.USAR, "pared_0_-1")]
+    req.aprender_requisito(Verbo.USAR, "pared", {}, {}, set(), True)           # sin efecto: un intento
+    req.aprender_requisito(Verbo.COGER, "puerta", {}, {}, set(), False)
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.USAR, "puerta_-1_0")]
+    req.aprender_requisito(Verbo.USAR, "puerta", {}, {}, set(), True, cambio=True)   # se abrió: un requisito
+    assert (Verbo.USAR, "puerta") in req.requisitos
+    assert plan.actuar(ctx, hambre) == [] and not plan.elegible(ctx, "hambre", 0.1)
+
+
+def test_el_balbuceo_solo_prueba_lo_que_el_cuerpo_sabe_hacer_sobre_una_cosa():
+    """G3-b: con un cuerpo cuyo USAR es solo una receta (cuadrícula directa, como Crafter), USAR no se prueba sobre una cosa;
+    sin plan para la meta de «progresar», el balbuceo sigue mirando solo lo que hay delante (como en 5.2 c)."""
+    ctx = _con_hambre(cuerpo=Cuadricula())
+    plan = PerseguirMetas()
+    hambre = Pieza(id="S3:perseguir_metas:hambre", tipo="Estrategia", carga={"impulso": "hambre"})
+    requisitos(ctx.memoria).aprender_requisito(Verbo.COGER, "pared", {}, {}, set(), False)
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.COGER, "puerta_-1_0")]
+    requisitos(ctx.memoria).aprender_requisito(Verbo.COGER, "puerta", {}, {}, set(), False)
+    assert plan.actuar(ctx, hambre) == []
+    assert Cuadricula().motor().actua_sobre_cosa(Verbo.COGER) and not Cuadricula().motor().actua_sobre_cosa(Verbo.USAR)
+    giro = Cuadricula(locomocion="giro", primitivas=_GIRO).motor()
+    assert giro.actua_sobre_cosa(Verbo.USAR) and not giro.actua_sobre_cosa(Verbo.ATACAR)
+
+
+def test_el_cambio_en_la_cosa_es_efecto_y_cumple_la_meta():
+    """G3-b: USAR con éxito que no cambia el inventario pero cambia la cosa (una puerta que se abre) es un éxito con efecto:
+    un requisito, no un intento fallido (antes subía lo que pide a lo que se llevaba + 1), y cumple la meta."""
+    m = memoria_con_secciones()
+    m.aplicar_manual({"inventario": ["llave"], "hechos": [
+        {"tipo": "meta", "verbo": "USAR", "objetivo": "puerta_con_llave"},
+        {"tipo": "requisito", "verbo": "USAR", "objetivo": "puerta_con_llave", "requiere_inventario": {"llave": None}}]})
+    req = requisitos(m)
+    req.aprender_requisito(Verbo.USAR, "puerta_con_llave", {"llave": 1.0}, {"llave": 1.0}, set(), True, cambio=True)
+    r = req.requisitos[(Verbo.USAR, "puerta_con_llave")]
+    assert r.exitos == 1 and r.fallos == 0 and r.requiere_inventario == {"llave": None}
+    assert (Verbo.USAR, "puerta_con_llave") not in req.intentos
+    assert not req.registrar_meta(Verbo.USAR, "puerta_con_llave", True, {"llave": 1.0}, {"llave": 1.0}, {})
+    assert req.registrar_meta(Verbo.USAR, "puerta_con_llave", True, {"llave": 1.0}, {"llave": 1.0}, {}, cambio=True)

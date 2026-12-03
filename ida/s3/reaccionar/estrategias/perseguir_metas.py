@@ -33,8 +33,13 @@ class PerseguirMetas(ConPropuestas):
       del manual, pero se cumplen por otras vías.
     - G3-a: si se lleva algo que estorba a la acción (``Requisitos.estorba``) y el cuerpo puede soltar, el primer paso es
       soltarlo, delante si no hay ninguna cosa; si la hay, antes se mueve a un lugar contiguo.
-    - Sin plan, con calma y con poca frecuencia, prueba COGER sobre lo que tiene delante si aún no lo ha
-      probado en esta vida (exploración de efectos, 5.2 c).
+    - Sin plan, con calma y con poca frecuencia (``CADA_EXPLORACION``), balbuceo motor (5.2 c; G3-b, explorar manipulando):
+      prueba sobre lo que tiene delante una acción cuyo efecto no conoce en esta vida, de ``VERBOS_PROBAR`` (COGER y USAR, las
+      que aprende la sección «requisitos») y solo si el cuerpo tiene un acto propio para ella sobre una cosa
+      (``Motor.actua_sobre_cosa``). Lo que aprende la sección del resultado (un requisito si tuvo efecto, un intento si no)
+      es el freno: cada (verbo, clase) se prueba una vez. Al servicio de una necesidad sin plan (G3-b), también es elegible y
+      prueba sobre todas las cosas al alcance, la de delante primero: el animal hambriento encerrado manipula lo que le
+      rodea hasta dar con lo que abre (Thorndike, 1898); aprender lo que cada cosa permite hacer (Gibson, 1979).
 
     **Al servicio de una necesidad de S1 (G3).** Sirve también al impulso de una necesidad con rasgo (el hambre, con
     ``nutritivo``), sin depender de «progresar», pero solo cuando esa necesidad no puede saciarse directamente: es
@@ -53,6 +58,7 @@ class PerseguirMetas(ConPropuestas):
     AROUSAL = 0.5
     CADA_EXPLORACION = 5          # latidos entre pruebas de efectos
     VERBOS_PLAN = (Verbo.USAR, Verbo.COGER, Verbo.COMER)
+    VERBOS_PROBAR = (Verbo.COGER, Verbo.USAR)   # G3-b: las acciones sobre una cosa cuyo efecto aprende S3 (requisitos)
     SIN_ACERCARSE = 8             # propuestas seguidas de MOVER al mismo destino sin que baje la distancia...
     APARCAR = 30                  # ...que lo dejan aparcado durante estos latidos
     COMESTIBLE = 0.3              # rasgo a partir del cual algo a la vista sacia directamente (el criterio de S3 · Impulso)
@@ -131,9 +137,15 @@ class PerseguirMetas(ConPropuestas):
                 mejor_paso = (paso, clave[1])
         return mejor_paso
 
+    def _probar_por(self, ctx: Contexto, impulso: str) -> bool:
+        """G3-b: sin plan para la necesidad pero con metas que la sacian, toca probar algo (``_explorar_efectos``)."""
+        return (not ctx.latido % self.CADA_EXPLORACION and bool(self._metas_necesidad(ctx, impulso))
+                and self._probar(ctx, alrededor=True) is not None)
+
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         if impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
-            return bool(ctx.con_experiencia) and not self._directo(ctx, impulso) and self._plan_necesidad(ctx, impulso) is not None
+            return bool(ctx.con_experiencia) and not self._directo(ctx, impulso) and (
+                self._plan_necesidad(ctx, impulso) is not None or self._probar_por(ctx, impulso))
         req = self._requisitos(ctx)
         metas = req.metas if req is not None else {}
         return bool(ctx.con_experiencia) and (any(not m.conseguida and m.verbo in self.VERBOS_PLAN for m in metas.values())
@@ -164,6 +176,8 @@ class PerseguirMetas(ConPropuestas):
                 motivo = f"metas ({impulso}): " + meta_n + "".join(f" ← {m}" for m in primero.motivo)
                 self.proponer(ctx, primero.verbo, primero.objetivo, self.urgencia(ctx, impulso), primero.confianza, motivo,
                               clase=primero.clase, **primero.datos)
+            elif self._metas_necesidad(ctx, impulso):     # G3-b: sin plan, probar lo que no se sabe usar
+                self._explorar_efectos(ctx, alrededor=True)
             return
         inv = inventario(ctx)
         mejor_paso: Optional[Paso] = None
@@ -469,18 +483,41 @@ class PerseguirMetas(ConPropuestas):
         suya, como COGER y COMER; si no, es una receta (fabricar o colocar algo), sin instancia."""
         return any(p.clase == objetivo for p in _cosas(ctx)) or self._por_el_mapa(ctx, objetivo, 0.5) is not None
 
-    def _explorar_efectos(self, ctx: Contexto) -> None:
-        """5.2 c: balbuceo motor. Con calma (nada peligroso a la vista) y cada ``CADA_EXPLORACION`` latidos,
-        COGER sobre lo que hay delante si en esta vida aún no se ha probado."""
-        if ctx.latido % self.CADA_EXPLORACION or any(p.rasgo("peligro") > 0.0 for p in _cosas(ctx)):
-            return
-        d = delante(ctx)
-        if d is None:
-            return
-        clave = (Verbo.COGER, str(d["clase"]))
+    # --- G3-b: explorar manipulando (balbuceo motor, 5.2 c) ----------------------------------------------------
+    def _probar(self, ctx: Contexto, alrededor: bool = False) -> Optional[Tuple[Verbo, str, str]]:
+        """Qué probar (verbo, id, clase): con calma (nada peligroso a la vista), una de ``VERBOS_PROBAR`` que el mundo admita y
+        el cuerpo sepa hacer sobre una cosa (``Motor.actua_sobre_cosa``) sobre lo que hay delante y, con ``alrededor``, sobre
+        las cosas al alcance, cuyo uso no se conoce en esta vida: (verbo, clase) sin requisito (nunca ha tenido efecto ni lo
+        declara el manual) y sin intentos fallidos. Lo que aprende la sección «requisitos» del resultado es el freno: con
+        efecto o sin él, (verbo, clase) ya no se prueba."""
+        cosas = _cosas(ctx)
+        if any(p.rasgo("peligro") > 0.0 for p in cosas):
+            return None
         req = self._requisitos(ctx)
         reqs = req.requisitos if req is not None else {}
         intentos = req.intentos if req is not None else {}
-        if clave in reqs or clave in intentos:
+        motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
+        verbos = [v for v in self.VERBOS_PROBAR if v in ctx.verbos and (motor is None or motor.actua_sobre_cosa(v))]
+        d = delante(ctx)
+        if alrededor:     # las cosas al alcance, la de delante primero
+            frente = str(d["id"]) if d is not None else ""
+            candidatas = [(p.id, p.clase) for p in sorted(cosas, key=lambda q: (q.id != frente, q.id)) if al_alcance(p) or p.id == frente]
+        else:             # lo que hay delante, sea lo que sea (como el balbuceo de 5.2 c)
+            candidatas = [(str(d["id"]), str(d["clase"]))] if d is not None else []
+        for pieza_id, clase in candidatas:
+            for verbo in verbos:
+                if (verbo, clase) not in reqs and (verbo, clase) not in intentos:
+                    return verbo, pieza_id, clase
+        return None
+
+    def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False) -> None:
+        """5.2 c y G3-b: balbuceo motor. Cada ``CADA_EXPLORACION`` latidos, prueba una acción cuyo efecto no conoce
+        (``_probar``). El efecto (o su falta) lo aprende la sección «requisitos». Al servicio de una necesidad sin plan
+        (``alrededor``), sobre las cosas que tiene al alcance; si no, solo sobre lo que tiene delante."""
+        if ctx.latido % self.CADA_EXPLORACION:
             return
-        self.proponer(ctx, Verbo.COGER, str(d["id"]), 0.3, 0.5, f"metas: probar a coger {d['clase']} (sin plan)", clase=str(d["clase"]))
+        prueba = self._probar(ctx, alrededor)
+        if prueba is None:
+            return
+        verbo, pieza_id, clase = prueba
+        self.proponer(ctx, verbo, pieza_id, 0.3, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
