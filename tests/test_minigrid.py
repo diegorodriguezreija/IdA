@@ -555,3 +555,44 @@ def test_keycorridor_tiene_puertas_de_las_dos_clases() -> None:
               if (c := base.grid.get(x, y)) is not None and c.type == "door"]
     assert clases.count(adaptador.PUERTA_CON_LLAVE) == 1 and "puerta" in clases
     m.cerrar()
+
+# --- Paso 2: clasificación del manual (D19) y misiones de las tareas reservadas (PROTOCOLO_MINIGRID.md, 4.2 y 8) --------
+
+def test_hechos_del_manual_clasificados() -> None:
+    """Todo hecho de tipo proposicion, requisito o mision declara su clase de D19: «invariante» o «tarea». Las notas,
+    no (no son hechos)."""
+    manual = adaptador.cargar_manual()
+    for h in manual["hechos"]:
+        if h["tipo"] in ("proposicion", "requisito", "mision"):
+            assert h.get("clase") in ("invariante", "tarea"), h["id"]
+        elif h["tipo"] == "nota":
+            assert "clase" not in h, h["id"]
+    clases = {h["id"]: h.get("clase") for h in manual["hechos"]}
+    assert clases["P01"] == clases["P02"] == "invariante"
+    assert all(clases[i] == "tarea" for i in ("R01", "R02", "R03", "R04", "M01", "M02", "M03", "M04", "M05", "M06"))
+
+
+def test_misiones_de_las_reservadas_sin_pasos() -> None:
+    """Regla 4.2: las plantillas de misión de las tareas reservadas solo dicen el verbo y el objetivo final, con cita;
+    sin pasos ni requisitos nuevos, y de clase «tarea»."""
+    manual = adaptador.cargar_manual()
+    nuevas = [h for h in manual["hechos"] if h["id"] in ("M07", "M08", "M09")]
+    assert len(nuevas) == 3
+    for h in nuevas:
+        assert h["tipo"] == "mision" and h["clase"] == "tarea" and h["cita"] and h["lugar"]
+        assert not ({"pasos", "cita_pasos", "requiere_inventario", "requiere_cerca", "efecto"} & set(h)), h["id"]
+    assert sum(1 for h in manual["hechos"] if h["tipo"] == "requisito") == 4
+
+
+@pytest.mark.parametrize("mision, plantilla", [
+    ("traverse the rooms to get to the goal", "M07"),                      # MultiRoom-N2-S4
+    ("use the key to open the door and then get to the goal", "M03"),      # DoorKey-16x16
+    ("pick up the yellow ball", "M06"),                                    # KeyCorridorS3R3
+    ("avoid the lava and get to the green goal square", "M08"),            # LavaCrossingS9N1
+    ("pick up the blue ball", "M06"),                                      # ObstructedMaze-1Dl
+    ("pick up the green box", "M05"),                                      # BlockedUnlockPickup
+])
+def test_misiones_de_las_reservadas_reconocidas(mision: str, plantilla: str) -> None:
+    """Las misiones literales de las tareas reservadas (minigrid 3.3.0) casan con su plantilla, sin ejecutar ninguna."""
+    reconocida = adaptador.objetivo_de_mision(mision, adaptador.cargar_manual())
+    assert reconocida is not None and reconocida[1] == plantilla
