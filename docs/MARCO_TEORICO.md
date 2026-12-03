@@ -130,7 +130,7 @@ La arquitectura de IdA ya distingue la confianza empírica (`c_exp`) de la autor
 
 Para confirmar que el núcleo no arrastra sesgos de cuadrícula 2D, el horizonte natural incluye enfrentar el mismo núcleo a tres tipos de entornos con cuerpos distintos:
 
-1. **Otro mundo de cuadrícula** (p. ej., *MiniGrid* o *MiniHack*): reutilizando `ida/cuerpos/cuadricula/` con cero cambios en el núcleo, como prueba de que la separación de componentes es real (V3).
+1. **Otro mundo de cuadrícula** (p. ej., *MiniGrid* o *MiniHack*): reutilizando `ida/cuerpos/cuadricula/` corrigiendo el núcleo solo de forma general, con la auditoría de generalidad (D20), como prueba de que la separación de componentes es real (V3).
 2. **Un mundo puramente topológico o textual** (p. ej., *TextWorld*): sin coordenadas ni geometría 2D, apoyado únicamente en el mapa topológico de `Memoria`, el manual y el planificador de S3. **[Nota de revisión]** Usaría la vía sin espacio métrico (`SIN_ESPACIO`) que existe desde C1.
 3. **Un cuerpo continuo sencillo:** con velocidad, orientación continua e inercia, para validar si la capa motora, las sinergias y la guillotina de tiempo real escalan fuera de entornos discretos.
 
