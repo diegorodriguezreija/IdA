@@ -246,7 +246,7 @@ Criterio de G3 (DoorKey-5x5 y 6x6 ≥ 80 % con manual) cumplido. Sin manual no h
 
 **Crafter, mínimo, archivos y ajedrez.** `herramientas/equivalencia.py`: EQUIVALENCIA: OK (Crafter 31, 32, 31h y 31h legado idénticos; mínimo, archivos y ajedrez OK). Sin cambio de conducta: no hace falta D17 ni benchmark. Crafter no admite SOLTAR, así que el plan no cambia; no se ha medido si llega a aprender algún estorbo (no verificado).
 
-## 12. G3-b: explorar manipulando y planes parciales (pendiente de aprobación del autor)
+## 12. G3-b: explorar manipulando y planes parciales (aprobado por el autor, 3/12/2026)
 
 **El fallo.** KeyCorridor, 20 de 20 (sección 10): en S3R1 se nace en una casilla entre paredes, la puerta con llave y una puerta normal. Nadie propone abrir la puerta normal: `PerseguirMetas` no tiene plan (la bola y la llave no se ven), su balbuceo motor solo probaba COGER sobre lo de delante y solo en la vía «progresar» (que MiniGrid no declara), y la exploración no cruza una puerta cerrada. 1876 de 2153 latidos acababan «sin candidatos».
 
