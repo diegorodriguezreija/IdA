@@ -333,6 +333,28 @@ def evaluar_secuencial(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], tipo:
     }
 
 
+SEMILLAS_AMPLIACION_D17 = 4
+PRESUPUESTO_AMPLIACION_D17 = 400_000
+
+
+def evaluar_ampliacion_d17(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000,
+                           semilla: int = 42) -> Dict[str, Any]:
+    """Ampliación única de D17 de limpieza (AGENTS.md, 4/12/2026): tras un NO CUMPLE solo por el límite inferior, se
+    decide con las cuatro semillas (las dos de desarrollo y las de validación 41 y 42, 100 000 pasos cada una en las dos
+    versiones): IC = Δ ± z·EE con la z de la última mirada del protocolo secuencial; cumple con la regla de limpieza
+    (Δ ≥ −0,3 y límite inferior ≥ −1,0). Pares ``(referencia, nueva)`` de cuatro semillas base distintas."""
+    semillas = [ref.get("semilla_base") for ref, _ in pares]
+    if len(pares) != SEMILLAS_AMPLIACION_D17 or len(set(semillas)) != SEMILLAS_AMPLIACION_D17:
+        raise ValueError(f"la ampliación de D17 necesita {SEMILLAS_AMPLIACION_D17} pares de semillas base distintas; "
+                         f"hay {len(pares)} ({semillas})")
+    res = evaluar_secuencial(pares, tipo="limpieza", n_boot=n_boot, semilla=semilla,
+                             presupuesto=PRESUPUESTO_AMPLIACION_D17)
+    if res["mirada"] is not None and res["mirada"] < 1.0:
+        res["veredicto"] = "AÚN NO"          # la ampliación solo decide con el presupuesto completo de las cuatro
+    res["tipo"] = "limpieza, ampliación con cuatro semillas"
+    return res
+
+
 def generar_tabla_secuencial(nombres: List[Tuple[str, str]], res: Dict[str, Any]) -> str:
     """Resumen markdown de ``evaluar_secuencial``."""
     f = formatear_float_es
@@ -1926,6 +1948,14 @@ def main() -> int:
         help="Protocolo secuencial D17 sobre pares REF1 NUEVA1 REF2 NUEVA2 ... (la nueva puede ser .json o .jsonl)",
     )
     parser.add_argument(
+        "--ampliacion-d17",
+        nargs="+",
+        metavar="ARCHIVO",
+        default=None,
+        help="Ampliación única de D17 de limpieza (AGENTS.md, 4/12/2026): cuatro pares REF NUEVA de semillas distintas; "
+             "IC con la z de la última mirada",
+    )
+    parser.add_argument(
         "--tipo",
         choices=["limpieza", "mejora"],
         default="limpieza",
@@ -1939,17 +1969,19 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if args.secuencial:
-        if len(args.secuencial) % 2:
-            print("No se puede evaluar: --secuencial necesita pares REF NUEVA")
+    if args.secuencial or args.ampliacion_d17:
+        rutas = args.secuencial or args.ampliacion_d17
+        if len(rutas) % 2:
+            print("No se puede evaluar: hacen falta pares REF NUEVA")
             return 1
         try:
-            datos = [cargar_evaluacion(ruta) for ruta in args.secuencial]
-            res = evaluar_secuencial([(datos[i], datos[i + 1]) for i in range(0, len(datos), 2)], tipo=args.tipo)
+            datos = [cargar_evaluacion(ruta) for ruta in rutas]
+            pares = [(datos[i], datos[i + 1]) for i in range(0, len(datos), 2)]
+            res = evaluar_ampliacion_d17(pares) if args.ampliacion_d17 else evaluar_secuencial(pares, tipo=args.tipo)
         except ValueError as exc:
             print(f"No se puede evaluar: {exc}")
             return 1
-        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.secuencial]
+        nombres = [os.path.splitext(os.path.basename(r))[0] for r in rutas]
         salida = generar_tabla_secuencial([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
         salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
     elif args.pareada_conjunta:
