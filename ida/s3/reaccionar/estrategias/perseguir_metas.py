@@ -17,6 +17,7 @@ from ida.s3.comun import (
     ir_por_el_mapa,
 )
 from ida.s3.interpretar.requisito import Requisitos, cargando
+from ida.sistemas.motivacion import calma
 from ida.sistemas.piezas import al_alcance, lugares, mejor
 
 
@@ -215,7 +216,7 @@ class PerseguirMetas(ConPropuestas):
             motivo = "metas: " + meta_mejor + "".join(f" ← {m}" for m in mejor_paso.motivo)
             self.proponer(ctx, mejor_paso.verbo, mejor_paso.objetivo, self.AROUSAL, mejor_paso.confianza, motivo,
                           clase=mejor_paso.clase, **mejor_paso.datos)
-        else:
+        elif calma(ctx):     # M6-2c: el balbuceo por curiosidad (sin necesidad a la que sirva), solo en calma
             self._explorar_efectos(ctx)
         self._atender_peticiones(ctx, inv)
 

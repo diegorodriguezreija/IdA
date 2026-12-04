@@ -8,6 +8,7 @@ import pytest
 from ida.nucleo.memoria import Memoria
 from ida.nucleo.mundo import Perfil
 from ida.nucleo.pieza import Pieza
+from ida.nucleo.soma import Soma
 from ida.nucleo.vocabulario import Verbo
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.s3.reaccionar.estrategias import PerseguirMetas
@@ -47,7 +48,8 @@ def _ctx(memoria: Memoria, entidades: List[Pieza], inventario: Dict[str, float],
     onda = _Onda({"Exterocepcion": {e.id: e for e in entidades}, "Propiocepcion": {"yo": yo}})
     return SimpleNamespace(memoria=memoria, onda=onda, con_experiencia=True, latido=latido,
                            ubicacion=lambda: ubicacion, verbos=set(Verbo), perfil=perfil or Perfil(), cuerpo=cuerpo,
-                           espacio=cuerpo or Cuadricula())   # C1: las posiciones (de cuadrícula) las da el cuerpo
+                           espacio=cuerpo or Cuadricula(),   # C1: las posiciones (de cuadrícula) las da el cuerpo
+                           soma=Soma())                      # M6-2c: el balbuceo por curiosidad mira la calma
 
 
 def test_planificador_encadena_hacia_atras():

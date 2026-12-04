@@ -6,8 +6,8 @@ from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
-from ida.s2.comun import EXPLORACION, _peligro
-from ida.sistemas.motivacion import cautela
+from ida.s2.comun import EXPLORACION
+from ida.sistemas.motivacion import calma, cautela
 from ida.sistemas.piezas import al_alcance, lugares, mejor, objetos
 
 
@@ -29,7 +29,7 @@ class Explorar(Definicion):
 
     @staticmethod
     def _calma(ctx: Contexto) -> bool:
-        return _peligro(ctx) < 0.3 and ctx.soma.hambre() < 0.6
+        return calma(ctx)
 
     @staticmethod
     def _nuevo(ctx: Contexto) -> Optional[Pieza]:

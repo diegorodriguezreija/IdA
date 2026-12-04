@@ -63,18 +63,24 @@ def _vida_minimo(semilla: int = 3, latidos: int = 400):
     def anotar(o, onda):
         curva.append(o.soma.curiosidad)
         imp = onda.ef("Impulso").get("exploracion")
+        alarma = onda.ev("Supervivencia").get("alarma")
         if imp is not None:
-            impulsos.append((float(imp.carga["intensidad"]), o.soma.curiosidad))
+            impulsos.append((float(imp.carga["intensidad"]), o.soma.curiosidad,
+                             float(alarma.carga["peligro"]) if alarma else 0.0, o.soma.hambre()))
 
     org.vivir(latidos, al_latir=anotar)
     return curva, impulsos
 
 
-def test_en_una_vida_la_curiosidad_baja_y_modula_la_exploracion() -> None:
+def test_en_una_vida_la_curiosidad_baja_y_modula_la_exploracion_en_calma() -> None:
     curva, impulsos = _vida_minimo()
     assert curva and max(curva) <= 1.0 and min(curva) >= 0.0
     assert curva[-1] < curva[0]                        # el mundo mínimo deja de enseñar
-    assert all(i <= c + 1e-4 for i, c in impulsos)     # intensidad = apertura × novedad × curiosidad ≤ curiosidad
+    # M6-2c: en calma (con margen, porque el hambre se mide al final del latido), intensidad = apertura × novedad ×
+    # curiosidad ≤ curiosidad; fuera de ella, la curiosidad no pesa.
+    en_calma = [(i, c) for k, (i, c, peligro, hambre) in enumerate(impulsos)
+                if k and peligro < 0.25 and hambre < 0.55 and impulsos[k - 1][3] < 0.55]   # comer cambia el hambre a mitad
+    assert en_calma and all(i <= c + 1e-4 for i, c in en_calma)
 
 
 # --- M6-2b: sin «televisor ruidoso» -------------------------------------------------------------------------------------
@@ -101,3 +107,40 @@ def test_abrir_y_cerrar_no_es_saber_nuevo() -> None:
     for _ in range(10):                    # cerrar y abrir, una y otra vez: nada nuevo
         cerrar_y_abrir()
     assert mem.saber_conocido() == primera
+
+
+# --- M6-2c: curiosidad solo en calma -----------------------------------------------------------------------------------
+def _ctx_impulso(alimentacion: float, peligro: float, curiosidad: float):
+    from types import SimpleNamespace
+
+    from ida.nucleo.pieza import Pieza
+
+    soma = Soma(alimentacion=alimentacion)
+    soma.curiosidad = curiosidad
+    canales = {"Supervivencia": {"alarma": Pieza(id="alarma", tipo="Supervivencia", carga={"peligro": peligro})}}
+    return SimpleNamespace(soma=soma, onda=SimpleNamespace(ev=lambda canal: canales.get(canal, {})))
+
+
+def test_la_calma_de_la_exploracion() -> None:
+    from ida.sistemas.motivacion import calma
+
+    assert calma(_ctx_impulso(80.0, 0.0, 0.1))
+    assert not calma(_ctx_impulso(80.0, 0.5, 0.1))       # peligro
+    assert not calma(_ctx_impulso(20.0, 0.0, 0.1))       # hambre (≥ 0,6)
+
+
+def test_el_balbuceo_por_curiosidad_solo_en_calma() -> None:
+    from test_planificador import _ctx
+
+    from ida.nucleo.memoria import Memoria as _Memoria
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+    from _secciones import memoria_con_secciones
+
+    m: _Memoria = memoria_con_secciones()
+    m.aplicar_manual({"hechos": [{"tipo": "meta", "verbo": "USAR", "objetivo": "imposible"},
+                                 {"tipo": "requisito", "verbo": "USAR", "objetivo": "imposible", "requiere_inventario": {"llave": 1}}],
+                      "inventario": ["llave"]})
+    ctx = _ctx(m, [], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
+    assert [(p.verbo, p.objetivo) for p in PerseguirMetas().actuar(ctx, None)] == [(Verbo.COGER, "d_1_2")]
+    ctx.soma = Soma(alimentacion=20.0)                    # con hambre: no se balbucea por curiosidad
+    assert PerseguirMetas().actuar(ctx, None) == []
