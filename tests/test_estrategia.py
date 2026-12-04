@@ -614,3 +614,60 @@ def test_el_organismo_nace_con_el_ritmo_del_perfil_y_lo_aprende():
     assert org.soma.dopamina_tonica == 0.5
     org.vivir(20)
     assert 0.0 < org.soma.dopamina_tonica < 0.5        # el progreso real por latido es mucho menor que 0,5
+
+
+def _vida_ultimo_recurso(intensidades, gracia=3):
+    """S1 con una estrategia «a» y el último recurso; enfriamiento largo para que «a» no vuelva."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+    activas: dict = {}
+    vistas = []
+    for n, intensidad in enumerate(intensidades, start=1):
+        en_curso = next(iter(activas), None)
+        _s1_latido(n, activas, None, comp, intensidad, Perfil(gracia_estrategia=gracia, enfriamiento_estrategia=1000), ejecutada=en_curso)
+        p = next(iter(activas.values()))
+        vistas.append((p.carga["nombre"], p.carga["inicio"], p.carga["agotamiento"]))
+    return vistas
+
+
+def test_la_frustracion_sobrevive_al_reinicio_sin_progreso():
+    """Amsel (1958): una conducta agotada que vuelve sin que la necesidad haya bajado vuelve frustrada (agotamiento 1),
+    sin plus de continuidad; se cierra otra vez al acabar su gracia si sigue sin progresar."""
+    vistas = _vida_ultimo_recurso([0.9] * 80)
+    ultimo = [v for v in vistas if v[0] == "ultimo"]
+    inicios = sorted({v[1] for v in ultimo})
+    assert len(inicios) >= 3
+    primero = [v for v in ultimo if v[1] == inicios[0]]
+    assert primero[0][2] == 0.0                                  # la primera vez, sin frustración
+    for inicio in inicios[1:]:
+        vuelta = [v for v in ultimo if v[1] == inicio]
+        assert vuelta[0][2] == pytest.approx(1.0)                # vuelve frustrada
+    assert inicios[2] - inicios[1] == 3                          # y dura su gracia (3) antes de cerrarse otra vez
+
+
+def test_la_frustracion_se_olvida_si_la_necesidad_baja():
+    """«a» se agota en el latido 22 y se enfría 10 latidos; si mientras tanto la necesidad baja, vuelve sin frustración."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    def vuelta_de_a(intensidades):
+        comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+        activas: dict = {}
+        for n, intensidad in enumerate(intensidades, start=1):
+            en_curso = next(iter(activas), None)
+            _s1_latido(n, activas, None, comp, intensidad, Perfil(gracia_estrategia=3, enfriamiento_estrategia=10), ejecutada=en_curso)
+            p = next(iter(activas.values()))
+            if p.carga["nombre"] == "a" and p.carga["inicio"] > 1:
+                return p.carga["agotamiento"]
+        return None
+
+    assert vuelta_de_a([0.9] * 40) == pytest.approx(1.0)
+    assert vuelta_de_a([0.9] * 25 + [0.5] * 15) == 0.0
+
+
+def test_el_progreso_alivia_la_frustracion_tambien_en_la_gracia():
+    c = dict(est.nueva("S1", _Huir(), "seguridad", 0.8, 0.0, latido=0, agotamiento=1.0).carga)
+    c.update(est.avanzar(c, 0.4, True, latido=1, gracia=3, ritmo_esperado=0.02))
+    assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
+    c.update(est.avanzar(c, 0.4, True, latido=2, gracia=3, ritmo_esperado=0.02))     # sin progreso y en la gracia: igual
+    assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
