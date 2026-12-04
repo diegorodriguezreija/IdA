@@ -3,7 +3,7 @@ Core: proposiciones, registros verbo × clase y expectativa del latido siguiente
 
 import math
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Dict, List, Optional, Tuple, cast
+from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple, cast
 
 from ida.nucleo.pieza import acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
@@ -177,6 +177,7 @@ class Proposiciones:
     expectativa: Optional[Expectativa]
     aciertos: int
     fallos: int
+    reabiertos: Set[Tuple[Verbo, str]]     # M6-1 (``almacen.py``)
 
     if TYPE_CHECKING:
         @property
@@ -299,6 +300,11 @@ class Proposiciones:
                 self.fallos += 1
                 ap.sorpresa = True
                 ap.textos.append(f"esperaba {exp.esperado:+.1f} y obtuvo {balance:+.1f}: sorpresa")
+        if verbo is not None and clase:     # M6-1: una sorpresa reabre el par; probarlo sin sorpresa lo cierra
+            if ap.sorpresa:
+                self.reabiertos.add((verbo, clase))
+            else:
+                self.reabiertos.discard((verbo, clase))
         self.expectativa = None
         return ap
 

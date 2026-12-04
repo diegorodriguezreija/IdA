@@ -63,6 +63,13 @@ class MapaCuadricula(Seccion):
         return (bool(clase) and clase not in self.pisadas and clase not in self.descritas
                 and self.paso_bloqueado.get(str(clase), 0) == 0)
 
+    def incertidumbre(self, verbo: Any, clase: str, contexto: Optional[str] = None) -> Optional[float]:
+        """M6-1: la sección sabe de MOVER: 1 si la clase no se ha probado (``no_probada``: ni pisada, ni vista cerrada al
+        paso, ni descrita por el manual), 0 si sí. De los demás verbos no sabe (None)."""
+        if verbo != Verbo.MOVER or not clase:
+            return None
+        return 1.0 if self.no_probada(clase) else 0.0
+
     def transitable(self, clase: Optional[str]) -> Optional[bool]:
         """Si se puede pasar por una casilla de ``clase``: sí si alguna vez fue un lugar (casilla a la que ir); no si,
         vacía, nunca lo fue; None si no hay pruebas."""

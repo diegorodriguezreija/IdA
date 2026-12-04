@@ -68,6 +68,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         self._secciones: Dict[str, Tuple[str, Seccion]] = {}
         self._diferido: List[Tuple[str, Dict[str, Any], float]] = []   # ("manual" | "legado", datos, tasa)
         self.heredados = 0                                             # hechos heredados, con los de las secciones
+        self.reabiertos: Set[Tuple[Verbo, str]] = set()                # M6-1: pares que una sorpresa ha reabierto
 
     @property
     def activa(self) -> bool:
@@ -101,6 +102,35 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
     def ver_clase(self, clase: str) -> int:
         self.clases_vistas[clase] = self.clases_vistas.get(clase, 0) + 1
         return self.clases_vistas[clase]
+
+    # --- M6-1: incertidumbre en un solo sitio ------------------------------------
+    # Lo que vale la incertidumbre de un par (verbo, clase) que se sabía y una sorpresa ha desmentido: lo que creía saber
+    # resultó falso y vuelve a interesar, pero menos que lo nunca probado (versión mínima de B11c; Behrens y colaboradores,
+    # 2007). Dueño: la Memoria. Se cierra al volver a probarlo sin sorpresa.
+    REAPERTURA = 0.5
+
+    def incertidumbre(self, verbo: Verbo, clase: str, contexto: Optional[str] = None) -> float:
+        """M6-1: cuánto no sé del efecto de ``verbo`` sobre ``clase`` llevando ``contexto``, en [0, 1]. Responde la primera
+        sección que sabe de ese verbo (``Seccion.incertidumbre``: el mapa del cuerpo para MOVER, «requisitos» para COGER y
+        USAR); si ninguna, los recuerdos agregados (con alguno, 0; sin ninguno, 1). Un par reabierto por una sorpresa vale
+        al menos ``REAPERTURA``. Es la vista única del saber; los almacenes siguen donde están."""
+        if not self.activa or not clase:
+            return 1.0
+        valor: Optional[float] = None
+        for _, seccion in self._secciones.values():
+            valor = seccion.incertidumbre(verbo, clase, contexto)
+            if valor is not None:
+                break
+        if valor is None:
+            valor = 0.0 if (verbo, clase) in self.registros else 1.0
+        if (verbo, clase) in self.reabiertos:
+            valor = max(valor, self.REAPERTURA)
+        return max(0.0, min(1.0, valor))
+
+    def reabrir(self, verbo: Verbo, clase: str) -> None:
+        """M6-1: una sorpresa sobre (verbo, clase) lo reabre (``REAPERTURA``)."""
+        if self.activa and clase:
+            self.reabiertos.add((verbo, clase))
 
     # --- sueño: lo costoso, fuera del camino crítico --------------------------
     def consolidar(self, ahora: int, reduccion: bool = False) -> Dict[str, int]:

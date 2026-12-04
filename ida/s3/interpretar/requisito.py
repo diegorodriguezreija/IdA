@@ -227,6 +227,16 @@ class Requisitos(Seccion):
         total = exitos + fallos + w
         return (exitos + w) / total if total > 0 else 1.0
 
+    VERBOS_INCERTIDUMBRE = (Verbo.COGER, Verbo.USAR)   # M6-1: los verbos cuyo efecto aprende la sección
+
+    def incertidumbre(self, verbo: Any, clase: str, contexto: Optional[str] = None) -> Optional[float]:
+        """M6-1: de COGER y USAR, 0 si se conoce un requisito (del manual, previo D19; heredado; o de un efecto visto) o
+        hay intentos fallidos (lo que estorba, G3-a, se aprende de ellos); 1 si no se ha probado. De los demás, None."""
+        if verbo not in self.VERBOS_INCERTIDUMBRE or not clase:
+            return None
+        clave = (verbo, clase)
+        return 0.0 if (clave in self.requisitos or clave in self.intentos) else 1.0
+
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
         return {k for k in self.estorbos.get((verbo, objetivo), set()) if inventario.get(k, 0.0) >= 1}
