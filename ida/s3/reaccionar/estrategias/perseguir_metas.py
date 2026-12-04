@@ -62,6 +62,7 @@ class PerseguirMetas(ConPropuestas):
     PROFUNDIDAD = 5
     AROUSAL = 0.5
     CADA_EXPLORACION = 5          # latidos entre pruebas de efectos
+    FUERZA_PRUEBA = 0.3           # arousal de una prueba; M6-3: × curiosidad si es por curiosidad (no por una necesidad)
     VERBOS_PLAN = (Verbo.USAR, Verbo.COGER, Verbo.COMER)
     VERBOS_PROBAR = (Verbo.COGER, Verbo.USAR)   # G3-b: las acciones sobre una cosa cuyo efecto aprende S3 (requisitos)
     SIN_ACERCARSE = 8             # propuestas seguidas de MOVER al mismo destino sin que baje la distancia...
@@ -527,11 +528,13 @@ class PerseguirMetas(ConPropuestas):
     def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False) -> None:
         """5.2 c y G3-b: balbuceo motor. Cada ``CADA_EXPLORACION`` latidos, prueba una acción cuyo efecto no conoce
         (``_probar``). El efecto (o su falta) lo aprende la sección «requisitos». Al servicio de una necesidad sin plan
-        (``alrededor``), sobre las cosas que tiene al alcance; si no, solo sobre lo que tiene delante."""
+        (``alrededor``), sobre las cosas que tiene al alcance; si no, solo sobre lo que tiene delante. M6-3: la fuerza de
+        una prueba por curiosidad es ``FUERZA_PRUEBA`` × la curiosidad del soma; al servicio de una necesidad, la de siempre."""
         if ctx.latido % self.CADA_EXPLORACION:
             return
         prueba = self._probar(ctx, alrededor)
         if prueba is None:
             return
         verbo, pieza_id, clase = prueba
-        self.proponer(ctx, verbo, pieza_id, 0.3, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
+        fuerza = self.FUERZA_PRUEBA * (1.0 if alrededor else ctx.soma.curiosidad)   # M6-3: por curiosidad, lo que valga
+        self.proponer(ctx, verbo, pieza_id, fuerza, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
