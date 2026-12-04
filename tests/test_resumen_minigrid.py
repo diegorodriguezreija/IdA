@@ -248,6 +248,34 @@ def test_pareada_no_concluyente_cuenta_como_no_cumple() -> None:
     assert res["veredicto"] == "NO CUMPLE" and "no concluyente en" in texto
 
 
+def _fila(conf: str, tarea: str, veredicto: str, p: float) -> dict:
+    return {"configuracion": conf, "entorno": tarea, "veredicto": veredicto, "p": p}
+
+
+def test_coste_tolerado_con_mejora_en_otra_tarea() -> None:
+    filas = [_fila("manual", TAREAS[6], "NO CONCLUYENTE", 0.19), _fila("sin_manual", TAREAS[3], "NO INFERIOR", 1.0)]
+    _, res = rm.veredicto_ampliacion(filas, ["manual/MiniGrid-FourRooms-v0"])
+    assert res["veredicto"] == "CUMPLE" and res["tolerados"] == [f"manual/{TAREAS[6]}"]
+
+
+def test_coste_tolerado_no_vale_sin_mejora_ni_con_la_propia() -> None:
+    filas = [_fila("manual", TAREAS[6], "NO CONCLUYENTE", 0.19)]
+    assert rm.veredicto_ampliacion(filas, [])[1]["veredicto"] == "NO CUMPLE"
+    assert rm.veredicto_ampliacion(filas, [f"manual/{TAREAS[6]}"])[1]["veredicto"] == "NO CUMPLE"   # la mejora, en otra
+
+
+def test_inferior_bloquea_siempre() -> None:
+    filas = [_fila("sin_manual", TAREAS[2], "INFERIOR", 0.016)]
+    _, res = rm.veredicto_ampliacion(filas, ["manual/MiniGrid-FourRooms-v0"])
+    assert res["veredicto"] == "NO CUMPLE" and res["bloquean"] == [f"sin_manual/{TAREAS[2]}"]
+
+
+def test_tercer_par_de_validacion() -> None:
+    ref = [_todas("manual", s, 200, 100) for s in (51, 52)]
+    _, res = rm.pareada(ref, ref)
+    assert res["veredicto"] == "CUMPLE"
+
+
 def test_pareada_rechaza_semillas_distintas() -> None:
     ref = [_todas("manual", 41, 10, 5)]
     with pytest.raises(rm.ErrorProtocolo):

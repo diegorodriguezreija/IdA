@@ -50,9 +50,9 @@ Z = 1.96   # IC 95 %, el mismo valor que usan Newcombe (1998a, 1998b) y evaluar_
 # Configuración fija (PROTOCOLO_MINIGRID.md, apartado 2)
 CONFIG_FIJA = {"plazo_logico": 40.0, "latidos_por_paso": 20, "herencia": False}
 SEMILLAS_DESARROLLO = (31, 32)
-SEMILLAS_VALIDACION = (41, 42, 43, 44)
+SEMILLAS_VALIDACION = (41, 42, 43, 44, 51, 52)   # 51 y 52: tercer par (paso 4c, regla 3.2)
 SEMILLAS_RESERVADAS = range(3000, 3010)
-EPISODIOS_PROTOCOLO = {31: 50, 32: 200, 41: 200, 42: 200, 43: 200, 44: 200}
+EPISODIOS_PROTOCOLO = {31: 50, 32: 200, 41: 200, 42: 200, 43: 200, 44: 200, 51: 200, 52: 200}
 UMBRAL_CAIDA = 0.10          # apartado 5: caída de 10 puntos o más
 MARGEN_NO_INFERIORIDAD = -0.05   # apartado 6: límite inferior > −5 puntos
 ALFA = 0.05
@@ -355,8 +355,38 @@ def veredicto_pareado(mejora: bool, no_inferior: bool, b: int, c: int, p: float,
     return "NO CONCLUYENTE"
 
 
+def veredicto_ampliacion(filas: Sequence[Dict[str, Any]], mejora_previa: Sequence[str]) -> Tuple[str, Dict[str, Any]]:
+    """Apartado 6, ampliación y coste tolerado (4/12/2026), sobre las tareas ampliadas (800 pareados). Cada una: NO
+    INFERIOR (o MEJORA) pasa; INFERIOR bloquea siempre; NO CONCLUYENTE con McNemar p ≥ 0,05 es COSTE TOLERADO si el paso
+    da MEJORA en al menos otra tarea (``mejora_previa``: las tareas con MEJORA en la comparación de 400 pareados, como
+    «configuración/tarea» o solo la tarea); si no, bloquea. D17 en Crafter se juzga aparte."""
+    lineas = ["## Veredicto de la ampliación (apartado 6: ampliación y coste tolerado)", ""]
+    por_tarea: Dict[str, str] = {}
+    tolerados: List[str] = []
+    bloquean: List[str] = []
+    for r in filas:
+        clave = f"{r['configuracion']}/{r['entorno']}"
+        otras = [m for m in mejora_previa if m not in (clave, r["entorno"])]
+        if r["veredicto"] in ("MEJORA", "NO INFERIOR"):
+            final = r["veredicto"]
+        elif r["veredicto"] == "NO CONCLUYENTE" and r["p"] >= ALFA and otras:
+            final = "COSTE TOLERADO"
+            tolerados.append(clave)
+        else:
+            final = f"{r['veredicto']} (bloquea)"
+            bloquean.append(clave)
+        por_tarea[clave] = final
+        lineas.append(f"- {clave}: {final}")
+    global_ = "NO CUMPLE" if bloquean else "CUMPLE"
+    lineas += ["", f"Mejora en otra tarea (400 pareados): {', '.join(mejora_previa) if mejora_previa else 'ninguna'}. "
+               + (f"Costes tolerados, a anotar en HOJA_DE_RUTA.md: {', '.join(tolerados)}. " if tolerados else "")
+               + (f"Bloquean: {', '.join(bloquean)}. " if bloquean else "") + f"**{global_}** (D17 en Crafter, aparte)."]
+    return "\n".join(lineas), {"tareas": por_tarea, "tolerados": tolerados, "bloquean": bloquean, "veredicto": global_}
+
+
 def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]], objetivo: Optional[str] = None,
-            m6: bool = False) -> Tuple[str, Dict[str, Any]]:
+            m6: bool = False, ampliacion: bool = False,
+            mejora_previa: Optional[Sequence[str]] = None) -> Tuple[str, Dict[str, Any]]:
     """Apartado 6. Devuelve (Markdown, resultado)."""
     comprobar_configuracion([*referencia, *nueva])
     comprobar_semillas(referencia, SEMILLAS_VALIDACION, "validación")
@@ -430,6 +460,9 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
                    + ", ".join(f"{t} ({c})" for c, t in solo)]
 
     res: Dict[str, Any] = {"tareas": filas_res, "veredicto": global_, "faltan": faltan}
+    if ampliacion:
+        texto_amp, res["ampliacion"] = veredicto_ampliacion(filas_res, mejora_previa or [])
+        lineas += ["", texto_amp]
     if m6:
         lineas += ["", "## Criterio de M6 (versión nueva): sin manual por encima del azar", "",
                    "| Tarea | Sin manual | Azar | Lím. inf. sin manual > lím. sup. azar |", "|---|---|---|---|"]
@@ -466,12 +499,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_p.add_argument("--objetivo", default=None, help="Tarea en la que se pide mejora (las demás, no inferioridad)")
     p_p.add_argument("--m6", action="store_true", help="Criterio de M6: sin manual por encima del azar (versión nueva)")
     p_p.add_argument("--salida", default=None, help="Fichero Markdown de salida")
+    p_p.add_argument("--ampliacion", action="store_true",
+                     help="Los JSON son la ampliación (400 por semilla): veredicto con la regla de coste tolerado")
+    p_p.add_argument("--mejora-previa", nargs="*", default=[],
+                     help="Con --ampliacion: tareas con MEJORA en la comparación de 400 pareados (configuración/tarea)")
     args = parser.parse_args(argv)
     try:
         if args.orden == "sobreajuste":
             texto, _ = sobreajuste(leer(args.desarrollo), leer(args.validacion), leer(args.control))
         else:
-            texto, _ = pareada(leer(args.referencia), leer(args.nueva), args.objetivo, args.m6)
+            texto, _ = pareada(leer(args.referencia), leer(args.nueva), args.objetivo, args.m6, args.ampliacion,
+                               args.mejora_previa)
     except ErrorProtocolo as e:
         print(f"ERROR (protocolo): {e}", file=sys.stderr)
         return 2
