@@ -18,7 +18,8 @@ acumulado mientras se ejecutó, decisión 23) y ``reflejo``.
 
 Progreso y agotamiento (decisión 16): el progreso se mide sobre la **intensidad cruda** del impulso,
 no sobre su arousal modulado. Tras unos latidos de gracia, el agotamiento crece si el progreso por
-latido es menor que el esperado y baja si es mejor (teorema del valor marginal).
+latido es menor que el esperado y baja si es mejor (teorema del valor marginal). Lo esperado es la tasa media de
+progreso que obtiene el organismo, la dopamina tónica de ``Soma`` (paso 3; Charnov, 1976; Niv y colaboradores, 2007).
 """
 
 from dataclasses import dataclass

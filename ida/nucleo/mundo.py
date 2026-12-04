@@ -270,7 +270,7 @@ class Perfil:
     umbral_reflejo: float = 0.4               # salto del peligro entre latidos que dispara el reflejo
     duracion_reflejo: int = 3                 # latidos fijos que dura el reflejo
     gracia_estrategia: int = 10               # latidos antes de que una estrategia pueda agotarse
-    ritmo_esperado_estrategia: float = 0.02   # progreso por latido esperado (por defecto, sin aprender)
+    ritmo_esperado_estrategia: float = 0.02   # progreso por latido esperado al nacer; después lo aprende la dopamina tónica
     enfriamiento_estrategia: int = 10         # latidos sin volver a elegir una estrategia agotada
     # Rasgos valorados ("peligro", "nutritivo", "recurso", "novedad") entregados hechos por el mundo (D4)
     rasgos_declarados: Tuple[str, ...] = ()

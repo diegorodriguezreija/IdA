@@ -16,6 +16,10 @@ class Soma:
     energia: float = 90.0
     descanso: float = 90.0
     dopamina: float = 35.0        # «querer»: sube con el error de predicción positivo, vuelve a 35
+    # Dopamina tónica: la tasa media de progreso por latido que obtiene el organismo (en las unidades del progreso de una
+    # estrategia, decisión 16). Es el ritmo esperado frente al que se agota una conducta (Charnov, 1976; Niv y
+    # colaboradores, 2007). El Core la inicia con ``Perfil.ritmo_esperado_estrategia`` y la mueve con ``aprender_ritmo``.
+    dopamina_tonica: float = 0.02
     placer: float = 20.0          # «disfrutar»: sube al comer, baja solo
     estres: float = 0.05          # en [0, 1]
     dormido: bool = False
@@ -26,6 +30,10 @@ class Soma:
     agotado_previo: bool = False               # el latido anterior agotó la amplitud
 
     DOPAMINA_BASAL = 35.0
+    # Paso de la media móvil de la dopamina tónica por latido: una ventana de unos 100 latidos, la vida de unas tres
+    # conductas sin progreso (10 de gracia y 20 hasta agotarse, decisión 16), mucho más lenta que la vuelta de la
+    # fásica a su basal (0,15 por latido): la tasa media del entorno, no la del último intento.
+    TASA_TONICA = 0.01
     HAMBRE_CRITICA = 15.0
 
     # --- estado -------------------------------------------------------------
@@ -90,6 +98,12 @@ class Soma:
     def error_prediccion(self, rpe: float) -> None:
         """Dopamina: sube o baja con el error de predicción de recompensa."""
         self.dopamina = acotar(self.dopamina + rpe, 0.0, 100.0)
+
+    def aprender_ritmo(self, ritmo: float) -> None:
+        """Dopamina tónica: media móvil del progreso por latido de la conducta ejecutada (0 si no progresó ni hubo
+        conducta). Es la tasa media de recompensa del entorno (Niv y colaboradores, 2007): el listón del teorema del valor
+        marginal (Charnov, 1976)."""
+        self.dopamina_tonica += self.TASA_TONICA * (max(0.0, ritmo) - self.dopamina_tonica)
 
     # --- indicadores y afecto ----------------------------------------------
     def actualizar_indicadores(self, peligro: float, tension: float, novedad: float) -> None:

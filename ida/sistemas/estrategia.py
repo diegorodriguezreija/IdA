@@ -65,7 +65,7 @@ class Estrategia(Componente):
                 continue
             imp = impulsos.get(c["impulso"])
             intensidad = float(imp.carga["intensidad"]) if imp is not None else 0.0
-            cambios = est.avanzar(c, intensidad, p.id == ejecutada, ctx.latido, perfil.gracia_estrategia, perfil.ritmo_esperado_estrategia)
+            cambios = est.avanzar(c, intensidad, p.id == ejecutada, ctx.latido, perfil.gracia_estrategia, ctx.soma.dopamina_tonica)
             if p.id == ejecutada:          # el mérito se lo lleva la estrategia que se ejecutó (decisión 23)
                 cambios["merito"] = float(c.get("merito", 0.0)) + float(feedback.get(c["impulso"], 0.0))
             definicion = self.catalogo.get(c["nombre"])

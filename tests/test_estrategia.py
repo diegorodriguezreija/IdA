@@ -155,14 +155,14 @@ def test_tribunal_suma_el_plus_a_la_estrategia_en_curso():
 
 
 # --- C1.5: S1 con impulsos, estrategias y reflejo ------------------------------------------------
-def _s1_latido(n, activas, previo_ef, estrategia_comp, intensidad, perfil, ejecutada=None, alarmas=(None, None)):
+def _s1_latido(n, activas, previo_ef, estrategia_comp, intensidad, perfil, ejecutada=None, alarmas=(None, None), soma=None):
     from ida.nucleo.pieza import Pieza
 
     ef_anterior = dict(previo_ef or {})
     if ejecutada is not None:
         ef_anterior["Accion"] = {"Accion": Pieza("Accion", "Accion", carga={"verbo": Verbo.MOVER, "origen": {"estrategia": ejecutada}})}
     onda = Onda(n, 100, 1e9, ef_anterior=ef_anterior, estrategias=activas)
-    ctx = Contexto(onda, Soma(), Memoria(), Arquetipo(), Azar(1), perfil, {Verbo.MOVER, Verbo.ESPERAR}, con_experiencia=False)
+    ctx = Contexto(onda, soma or Soma(), Memoria(), Arquetipo(), Azar(1), perfil, {Verbo.MOVER, Verbo.ESPERAR}, con_experiencia=False)
     imp = _comp(lambda: _Tipo("Impulso"))
     imp.registrar(ctx, imp.pieza(ctx, "seguridad", intensidad, carga={"intensidad": intensidad, "objetivo": 0.0, "rasgo": None}))
     estrategia_comp.reactiva(ctx)
@@ -568,3 +568,49 @@ def test_creencia_con_trust_y_fuentes_incluida_la_afectiva():
     c = onda.ef("Creencia")["x|PELIGROSO"].carga
     assert c["fuentes"]["herencia"] is True and c["fuentes"]["afectiva"] == pytest.approx(0.6)
     assert c["trust"] == pytest.approx((0.5 + 0.1 * 0.6) / 1.1, abs=1e-3) and c["sostiene"] is False
+
+
+# --- Paso 3: frustración con la dopamina ---------------------------------------------------------
+def test_dopamina_tonica_es_la_media_movil_del_progreso():
+    s = Soma(dopamina_tonica=0.02)
+    s.aprender_ritmo(-0.3)                       # empeorar no cuenta como progreso negativo: cuenta como 0
+    assert s.dopamina_tonica == pytest.approx(0.02 * (1 - Soma.TASA_TONICA))
+    for _ in range(99):
+        s.aprender_ritmo(0.0)
+    assert s.dopamina_tonica == pytest.approx(0.02 * (1 - Soma.TASA_TONICA) ** 100)
+    antes = s.dopamina_tonica
+    s.aprender_ritmo(0.5)
+    assert s.dopamina_tonica == pytest.approx(antes + Soma.TASA_TONICA * (0.5 - antes))
+
+
+def test_el_agotamiento_se_mide_frente_a_la_dopamina_tonica():
+    """Un progreso lento (0,0044 por latido) agota la conducta si lo esperado es alto y no si el entorno rinde menos."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    def agotamiento(tonica):
+        comp = _comp(lambda: Estrategia(est.Catalogo([_def("huir", 10)])))
+        activas: dict = {}
+        soma = Soma(dopamina_tonica=tonica)
+        for n in range(1, 8):
+            _s1_latido(n, activas, None, comp, 0.9 - 0.004 * n, Perfil(gracia_estrategia=0), ejecutada="S1:huir:seguridad", soma=soma)
+        return activas["S1:huir:seguridad"].carga["agotamiento"]
+
+    assert agotamiento(0.02) > 0.0
+    assert agotamiento(0.001) == 0.0
+
+
+def test_el_organismo_nace_con_el_ritmo_del_perfil_y_lo_aprende():
+    from dataclasses import replace
+
+    from ida.core.latido import Organismo
+    from ida.mundos.minimo import MundoMinimo
+    from ida.sistemas import crear_sistemas
+
+    mundo = MundoMinimo()
+    mundo.reiniciar(3)
+    mundo.perfil = replace(mundo.perfil, ritmo_esperado_estrategia=0.5)
+    azar = Azar(3)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert org.soma.dopamina_tonica == 0.5
+    org.vivir(20)
+    assert 0.0 < org.soma.dopamina_tonica < 0.5        # el progreso real por latido es mucho menor que 0,5
