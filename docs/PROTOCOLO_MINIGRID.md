@@ -79,6 +79,7 @@ Para comparar una versión nueva con su referencia en las mismas semillas y epis
 - **No inferioridad** en el resto: el límite inferior del IC 95 % de la diferencia pareada (nueva − referencia) es mayor que −5 puntos. Método: Newcombe (1998b), método 10 para proporciones pareadas (intervalos de Wilson combinados con corrección por la correlación).
 - Las puertas de la hoja de ruta que dicen «mejora en validación» usan estas dos reglas: mejora en la tarea nombrada y no inferioridad en todas las demás tareas de desarrollo de los niveles 1 y 2.
 - Para M6 (paso 6), «por encima del azar» es: el límite inferior del IC 95 % de Wilson de la tasa sin manual está por encima del límite superior del azar en esa misma tarea y semillas.
+- **Pasos de conducta:** las dos fases de muestra y los bloques de semillas de [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) sustituyen, en esos pasos, a la ampliación única.
 
 Referencias de los métodos: Newcombe, R. G. (1998a). Interval estimation for the difference between independent proportions: comparison of eleven methods. *Statistics in Medicine*, 17, 873–890. Newcombe, R. G. (1998b). Improved confidence intervals for the difference between binomial proportions based on paired data. *Statistics in Medicine*, 17, 2635–2650.
 
