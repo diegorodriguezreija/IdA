@@ -4,7 +4,7 @@ qué hace cada acción con la casilla sobre la que actúa (las transformaciones 
 propio cuerpo. Escriben en ella ``ModeloDirecto`` y ``MapaLocal``; leerla es libre (``memoria.seccion("cuadricula")``).
 """
 
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.memoria import Seccion
 from ida.cuerpos.cuadricula.geometria import DIRECCIONES, Pos, pos_de
@@ -23,6 +23,22 @@ class MapaCuadricula(Seccion):
         self.cierres: Set[Pos] = set()              # casillas cerradas por el propio individuo
         self.yo_previo: Optional[Tuple[Pos, Optional[Pos]]] = None   # posición y orientación del latido anterior
         self.pisadas: Set[str] = set()              # paso 4b: clases de casilla sobre las que ha estado el propio cuerpo
+        self.descritas: Set[str] = set()            # paso 4c: lo que nombra algún hecho del manual (D19: no se tantea)
+
+    def aplicar_manual(self, manual: Dict[str, Any]) -> None:
+        """Paso 4c (D19): las cadenas que nombra algún hecho del manual. El conocimiento de partida es un previo: una clase
+        de la que el manual dice algo no se tantea (``no_probada``)."""
+        def recorrer(x: Any) -> None:
+            if isinstance(x, str):
+                self.descritas.add(x)
+            elif isinstance(x, dict):
+                for v in x.values():
+                    recorrer(v)
+            elif isinstance(x, (list, tuple)):
+                for v in x:
+                    recorrer(v)
+
+        recorrer((manual or {}).get("hechos", []))
 
     def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
         """Paso 4b (volver a lo visto): las ubicaciones ``<nombre>_x_y`` contiguas a ``ubicacion`` cuya casilla se ha visto
@@ -42,8 +58,10 @@ class MapaCuadricula(Seccion):
 
     def no_probada(self, clase: Optional[str]) -> bool:
         """Paso 4b: una clase de casilla vista que el cuerpo nunca ha pisado y que, a su lado, no se ha visto cerrada al
-        paso. Entrar en ella es la prueba de lo que permite (affordances; Gibson, 1979)."""
-        return bool(clase) and clase not in self.pisadas and self.paso_bloqueado.get(str(clase), 0) == 0
+        paso. Entrar en ella es la prueba de lo que permite (affordances; Gibson, 1979). Paso 4c: lo que el manual
+        describe no se prueba (D19)."""
+        return (bool(clase) and clase not in self.pisadas and clase not in self.descritas
+                and self.paso_bloqueado.get(str(clase), 0) == 0)
 
     def transitable(self, clase: Optional[str]) -> Optional[bool]:
         """Si se puede pasar por una casilla de ``clase``: sí si alguna vez fue un lugar (casilla a la que ir); no si,

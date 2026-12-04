@@ -117,6 +117,24 @@ def test_no_probada_es_lo_nunca_pisado() -> None:
     assert not mapa.no_probada("meta") and not mapa.no_probada(None)
 
 
+def test_paso4c_lo_que_describe_el_manual_no_se_prueba() -> None:
+    """D19: una clase que nombra algún hecho del manual no es destino de una prueba; sin manual, sí."""
+    mapa = _con_meta()
+    mapa.aplicar_manual({"hechos": [{"id": "g", "tipo": "meta", "verbo": "COMER", "objetivo": "meta", "cita": "x"}]})
+    assert "meta" in mapa.descritas and not mapa.no_probada("meta")
+    assert ir_a_la_frontera(_ctx(mapa, (0, 0), [])) is None
+    assert ir_a_la_frontera(_ctx(_con_meta(), (0, 0), [])) == ((1, 0), 3)
+
+
+def test_paso4c_la_seccion_recibe_el_manual_al_registrarse() -> None:
+    from ida.nucleo.memoria import Memoria
+    mem = Memoria()
+    mem.aplicar_manual({"hechos": [{"id": "a", "tipo": "requisito", "verbo": "COGER", "objetivo": "madera", "lugar": "arbol"}]})
+    mapa = MapaCuadricula()
+    mem.registrar_seccion("cuadricula", "cuadricula", mapa)
+    assert {"arbol", "madera"} <= mapa.descritas and not mapa.no_probada("arbol") and mapa.no_probada("arena")
+
+
 def test_explorar_sin_frontera_elige_como_antes() -> None:
     piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
     assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, espacio=SIN_ESPACIO)).id == "celda_0_0"
