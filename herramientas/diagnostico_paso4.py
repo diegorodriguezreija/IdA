@@ -66,7 +66,7 @@ def ejecutar(args: argparse.Namespace) -> int:
                                  "ganadores_perdida": Counter(), "ganadores_tramo": {n: Counter() for _, _, n in TRAMOS},
                                  "recordar_posible": 0, "hambre_al_perder": None, "impulso_tramo": {n: [] for _, _, n in TRAMOS}}
 
-            def anotar(o: Any, onda: Any, e: Dict[str, Any] = e) -> None:
+            def anotar(o: Any, onda: Any, e: Dict[str, Any] = e, maximo: int = maximo) -> None:
                 paso = int(m._base.step_count)
                 frac = paso / maximo
                 vista = any(p.carga.get("clase") == "meta" for p in onda.ev("Exterocepcion").values())
