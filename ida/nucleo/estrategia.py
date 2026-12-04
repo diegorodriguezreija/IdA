@@ -18,7 +18,8 @@ acumulado mientras se ejecutó, decisión 23) y ``reflejo``.
 
 Progreso y agotamiento (decisión 16): el progreso se mide sobre la **intensidad cruda** del impulso,
 no sobre su arousal modulado. Tras unos latidos de gracia, el agotamiento crece si el progreso por
-latido es menor que el esperado y baja si es mejor (teorema del valor marginal).
+latido es menor que el esperado; si es mejor, baja, también en la gracia (teorema del valor marginal). Lo esperado es la tasa media de
+progreso que obtiene el organismo, la dopamina tónica de ``Soma`` (paso 3; Charnov, 1976; Niv y colaboradores, 2007).
 """
 
 from dataclasses import dataclass
@@ -208,14 +209,15 @@ class ConPropuestas(Definicion):
             self._propuestas.append(Propuesta(verbo, objetivo, arousal, confianza, motivo, clase, dict(datos) or None))
 
 
-def nueva(sistema: str, definicion: Definicion, impulso: str, intensidad: float, objetivo: float, latido: int, paso: Any = 0) -> Pieza:
-    """Pieza ``Estrategia`` recién activada para ``impulso``."""
+def nueva(sistema: str, definicion: Definicion, impulso: str, intensidad: float, objetivo: float, latido: int, paso: Any = 0,
+          agotamiento: float = 0.0) -> Pieza:
+    """Pieza ``Estrategia`` recién activada para ``impulso``. ``agotamiento``: la frustración con que vuelve (paso 3)."""
     return Pieza(
         id=f"{sistema}:{definicion.nombre}:{impulso}",
         tipo="Estrategia",
         arousal=acotar(intensidad),
         carga={"nombre": definicion.nombre, "impulso": impulso, "valor_inicial": acotar(intensidad), "objetivo": objetivo,
-               "progreso": 0.0, "agotamiento": 0.0, "esfuerzo": 0, "inicio": latido, "estado": ACTIVA, "paso": paso, "merito": 0.0,
+               "progreso": 0.0, "agotamiento": acotar(agotamiento), "esfuerzo": 0, "inicio": latido, "estado": ACTIVA, "paso": paso, "merito": 0.0,
                "reflejo": definicion.reflejo},
         sistema=sistema,
         creada=latido,
@@ -236,9 +238,9 @@ def avanzar(carga: Dict[str, Any], intensidad: float, ejecutada: bool, latido: i
     nuevo = progreso(carga, intensidad)
     ritmo = nuevo - carga["progreso"]
     agotamiento = carga["agotamiento"]
-    if latido - carga["inicio"] >= gracia:
-        if ritmo >= ritmo_esperado and ritmo > 0.0:
-            agotamiento = acotar(agotamiento - BAJADA_AGOTAMIENTO)
-        else:
-            agotamiento = acotar(agotamiento + SUBIDA_AGOTAMIENTO)
+    if ritmo >= ritmo_esperado and ritmo > 0.0:
+        # El progreso alivia también en la gracia: solo cambia algo si la conducta volvió frustrada (paso 3).
+        agotamiento = acotar(agotamiento - BAJADA_AGOTAMIENTO)
+    elif latido - carga["inicio"] >= gracia:
+        agotamiento = acotar(agotamiento + SUBIDA_AGOTAMIENTO)
     return {"progreso": nuevo, "agotamiento": agotamiento, "esfuerzo": carga["esfuerzo"] + (1 if ejecutada else 0)}

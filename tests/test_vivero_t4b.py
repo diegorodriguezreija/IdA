@@ -256,18 +256,39 @@ def test_ranking_por_mundo(tmp_path):
 
 
 # --- registro de cierre ---------------------------------------------------------------------------------------------------------
-def test_registro_de_cierre_con_lo_aprendido_al_morir(tmp_path):
-    """Archivos, semilla 6 (plazo lógico 40): muere por el depredador y, al morir, aprende que es peligroso."""
+ACCION_MORTAL = 30   # la acción del mundo que mata en el test del registro de cierre
+
+
+def test_registro_de_cierre_con_lo_aprendido_al_morir(tmp_path, monkeypatch):
+    """Archivos, semilla 6 (plazo lógico 40), con una muerte provocada: la acción número ``ACCION_MORTAL`` devuelve un
+    efecto mortal causado por el depredador. Al morir, el organismo aprende que el depredador es peligroso y el registro
+    de cierre lo recoge. No depende de cómo muera una vida natural (paso 3, 4/12/2026)."""
+    from ida.mundos.archivos.adaptador import MundoArchivos
+    from ida.nucleo.mundo import Efecto
+
+    original = MundoArchivos.ejecutar
+    acciones = [0]
+
+    def ejecutar_mortal(self, verbo, objetivo, datos):
+        acciones[0] += 1
+        if acciones[0] == ACCION_MORTAL:
+            return Efecto(exito=False, delta={"vitalidad": -100.0}, causa="depredador", muerte=True, mensaje="muerte provocada")
+        return original(self, verbo, objetivo, datos)
+
+    monkeypatch.setattr(MundoArchivos, "ejecutar", ejecutar_mortal)
     vistos: List[Dict[str, Any]] = []
     ruta = str(tmp_path / "g.jsonl.gz")
     ejecutar("archivos", latidos=600, semilla=6, consola=False, datos=str(tmp_path / "archivos"), plazo_logico=40,
              nivel="cognitivo", grabar=ruta, al_latir=lambda o, onda, r: vistos.append(r))
     _, regs = leer(ruta)
     cierre, ultimo = regs[-1], regs[-2]
+    assert acciones[0] == ACCION_MORTAL   # la vida acabó en la acción mortal
     assert len(regs) == len(vistos) + 1 and not any(r.get("cierre") for r in vistos)   # al_latir no recibe el cierre
     assert cierre["cierre"] is True and "cierre" not in ultimo and cierre["latido"] == ultimo["latido"]
     assert validar(cierre) == []
     assert any(h["tipo"] == "muere" for h in ultimo["hechos"]) and not any(h["tipo"] == "muere" for h in cierre["hechos"])
+    assert next(h for h in ultimo["hechos"] if h["tipo"] == "muere")["causa"] == "depredador"
+    assert not any(p["sujeto"] == "depredador" and p["relacion"] == "PELIGROSO" for p in ultimo.get("saber", []))   # lo aprende al morir
     aprende = [h for h in cierre["hechos"] if h["tipo"] == "aprende"]
     assert aprende and aprende[0]["clase"] == "depredador" and aprende[0]["relacion"] == "PELIGROSO"
     assert any(h["tipo"] == "peligro" for h in cierre["hechos"])

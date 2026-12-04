@@ -66,7 +66,8 @@ class Organismo:
         self.azar = azar
         self.con_experiencia = con_experiencia
         self.biblioteca = biblioteca
-        self.soma = Soma(vitales_propios=tuple(VITALES) if self.perfil.vitales_propios else ())
+        self.soma = Soma(vitales_propios=tuple(VITALES) if self.perfil.vitales_propios else (),
+                         dopamina_tonica=self.perfil.ritmo_esperado_estrategia)
         self.ops_por_ms: Optional[float] = None   # plazo lógico de la guillotina (``Onda``); None = reloj
 
         montar(self)   # al nacer: registro del mundo, opcionales, cuerpo, comprobaciones y secciones de memoria (D3, D7)
@@ -145,6 +146,11 @@ class Organismo:
             with onda.fase("dormir"):
                 self._dormir(ctx)
         else:
+            # Dopamina tónica (paso 3): el progreso de este latido de la conducta que se ejecutó en el anterior. La pieza se
+            # guarda antes de los sistemas porque, si se cierra, sale de las activas (su progreso ya está actualizado).
+            previa_acc = onda.ei("Accion").get("Accion")
+            ejecutada = self.estrategias.get((previa_acc.carga.get("origen") or {}).get("estrategia", "")) if previa_acc is not None else None
+            progreso_antes = float(ejecutada.carga["progreso"]) if ejecutada is not None else 0.0
             try:
                 for s in self.sistemas:
                     onda.control_vital(0, donde=f"antes de {s.nombre}")
@@ -155,6 +161,7 @@ class Organismo:
                 onda.guillotina = True
                 onda.motivo_guillotina = str(exc)
                 self.contadores["guillotinas"] += 1
+            soma.aprender_ritmo(float(ejecutada.carga["progreso"]) - progreso_antes if ejecutada is not None else 0.0)
             if Verbo.DORMIR in self.verbos and self.perfil.duerme and min(soma.energia, soma.descanso) <= 5.0:
                 self._candidato_core(ctx, Verbo.DORMIR, "agotamiento: sueño ineludible")
         onda.notas["ms_cognicion"] = round(onda.ms_transcurridos(), 2)

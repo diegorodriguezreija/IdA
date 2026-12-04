@@ -155,14 +155,14 @@ def test_tribunal_suma_el_plus_a_la_estrategia_en_curso():
 
 
 # --- C1.5: S1 con impulsos, estrategias y reflejo ------------------------------------------------
-def _s1_latido(n, activas, previo_ef, estrategia_comp, intensidad, perfil, ejecutada=None, alarmas=(None, None)):
+def _s1_latido(n, activas, previo_ef, estrategia_comp, intensidad, perfil, ejecutada=None, alarmas=(None, None), soma=None):
     from ida.nucleo.pieza import Pieza
 
     ef_anterior = dict(previo_ef or {})
     if ejecutada is not None:
         ef_anterior["Accion"] = {"Accion": Pieza("Accion", "Accion", carga={"verbo": Verbo.MOVER, "origen": {"estrategia": ejecutada}})}
     onda = Onda(n, 100, 1e9, ef_anterior=ef_anterior, estrategias=activas)
-    ctx = Contexto(onda, Soma(), Memoria(), Arquetipo(), Azar(1), perfil, {Verbo.MOVER, Verbo.ESPERAR}, con_experiencia=False)
+    ctx = Contexto(onda, soma or Soma(), Memoria(), Arquetipo(), Azar(1), perfil, {Verbo.MOVER, Verbo.ESPERAR}, con_experiencia=False)
     imp = _comp(lambda: _Tipo("Impulso"))
     imp.registrar(ctx, imp.pieza(ctx, "seguridad", intensidad, carga={"intensidad": intensidad, "objetivo": 0.0, "rasgo": None}))
     estrategia_comp.reactiva(ctx)
@@ -568,3 +568,177 @@ def test_creencia_con_trust_y_fuentes_incluida_la_afectiva():
     c = onda.ef("Creencia")["x|PELIGROSO"].carga
     assert c["fuentes"]["herencia"] is True and c["fuentes"]["afectiva"] == pytest.approx(0.6)
     assert c["trust"] == pytest.approx((0.5 + 0.1 * 0.6) / 1.1, abs=1e-3) and c["sostiene"] is False
+
+
+# --- Paso 3: frustración con la dopamina ---------------------------------------------------------
+def test_dopamina_tonica_es_la_media_movil_del_progreso():
+    s = Soma(dopamina_tonica=0.02)
+    s.aprender_ritmo(-0.3)                       # empeorar no cuenta como progreso negativo: cuenta como 0
+    assert s.dopamina_tonica == pytest.approx(0.02 * (1 - Soma.TASA_TONICA))
+    for _ in range(99):
+        s.aprender_ritmo(0.0)
+    assert s.dopamina_tonica == pytest.approx(0.02 * (1 - Soma.TASA_TONICA) ** 100)
+    antes = s.dopamina_tonica
+    s.aprender_ritmo(0.5)
+    assert s.dopamina_tonica == pytest.approx(antes + Soma.TASA_TONICA * (0.5 - antes))
+
+
+def test_el_agotamiento_se_mide_frente_a_la_dopamina_tonica():
+    """Un progreso lento (0,0044 por latido) agota la conducta si lo esperado es alto y no si el entorno rinde menos."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    def agotamiento(tonica):
+        comp = _comp(lambda: Estrategia(est.Catalogo([_def("huir", 10)])))
+        activas: dict = {}
+        soma = Soma(dopamina_tonica=tonica)
+        for n in range(1, 8):
+            _s1_latido(n, activas, None, comp, 0.9 - 0.004 * n, Perfil(gracia_estrategia=0), ejecutada="S1:huir:seguridad", soma=soma)
+        return activas["S1:huir:seguridad"].carga["agotamiento"]
+
+    assert agotamiento(0.02) > 0.0
+    assert agotamiento(0.001) == 0.0
+
+
+def test_el_organismo_nace_con_el_ritmo_del_perfil_y_lo_aprende():
+    from dataclasses import replace
+
+    from ida.core.latido import Organismo
+    from ida.mundos.minimo import MundoMinimo
+    from ida.sistemas import crear_sistemas
+
+    mundo = MundoMinimo()
+    mundo.reiniciar(3)
+    mundo.perfil = replace(mundo.perfil, ritmo_esperado_estrategia=0.5)
+    azar = Azar(3)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert org.soma.dopamina_tonica == 0.5
+    org.vivir(20)
+    assert 0.0 < org.soma.dopamina_tonica < 0.5        # el progreso real por latido es mucho menor que 0,5
+
+
+def _vida_ultimo_recurso(intensidades, gracia=3):
+    """S1 con una estrategia «a» y el último recurso; enfriamiento largo para que «a» no vuelva."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+    activas: dict = {}
+    vistas = []
+    for n, intensidad in enumerate(intensidades, start=1):
+        en_curso = next(iter(activas), None)
+        _s1_latido(n, activas, None, comp, intensidad, Perfil(gracia_estrategia=gracia, enfriamiento_estrategia=1000), ejecutada=en_curso)
+        p = next(iter(activas.values()))
+        vistas.append((p.carga["nombre"], p.carga["inicio"], p.carga["agotamiento"]))
+    return vistas
+
+
+def test_la_frustracion_sobrevive_al_reinicio_sin_progreso():
+    """Amsel (1958): una conducta agotada que vuelve sin que la necesidad haya bajado vuelve frustrada (agotamiento 1),
+    sin plus de continuidad; se cierra otra vez al acabar su gracia si sigue sin progresar."""
+    vistas = _vida_ultimo_recurso([0.9] * 80)
+    ultimo = [v for v in vistas if v[0] == "ultimo"]
+    inicios = sorted({v[1] for v in ultimo})
+    assert len(inicios) >= 3
+    primero = [v for v in ultimo if v[1] == inicios[0]]
+    assert primero[0][2] == 0.0                                  # la primera vez, sin frustración
+    for inicio in inicios[1:]:
+        vuelta = [v for v in ultimo if v[1] == inicio]
+        assert vuelta[0][2] == pytest.approx(1.0)                # vuelve frustrada
+    assert inicios[2] - inicios[1] == 3                          # y dura su gracia (3) antes de cerrarse otra vez
+
+
+def test_la_frustracion_se_olvida_si_la_necesidad_baja():
+    """«a» se agota en el latido 22 y se enfría 10 latidos; si mientras tanto la necesidad baja, vuelve sin frustración."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    def vuelta_de_a(intensidades):
+        comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+        activas: dict = {}
+        for n, intensidad in enumerate(intensidades, start=1):
+            en_curso = next(iter(activas), None)
+            _s1_latido(n, activas, None, comp, intensidad, Perfil(gracia_estrategia=3, enfriamiento_estrategia=10), ejecutada=en_curso)
+            p = next(iter(activas.values()))
+            if p.carga["nombre"] == "a" and p.carga["inicio"] > 1:
+                return p.carga["agotamiento"]
+        return None
+
+    assert vuelta_de_a([0.9] * 40) == pytest.approx(1.0)
+    assert vuelta_de_a([0.9] * 25 + [0.5] * 15) == 0.0
+
+
+def test_el_progreso_alivia_la_frustracion_tambien_en_la_gracia():
+    c = dict(est.nueva("S1", _Huir(), "seguridad", 0.8, 0.0, latido=0, agotamiento=1.0).carga)
+    c.update(est.avanzar(c, 0.4, True, latido=1, gracia=3, ritmo_esperado=0.02))
+    assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
+    c.update(est.avanzar(c, 0.4, True, latido=2, gracia=3, ritmo_esperado=0.02))     # sin progreso y en la gracia: igual
+    assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
+
+
+def _estrategia_s1():
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    return _comp(lambda: Estrategia(est.Catalogo([_def("a", 10)])))
+
+
+def test_la_frustracion_dura_lo_que_el_enfriamiento():
+    """Inspirado en la recuperación espontánea (Pavlov, 1927): dentro del enfriamiento (latido − abandono ≤ 10) y sin
+    bajada de la necesidad, vuelve con el agotamiento de su abandono; pasado ese tiempo, con 0."""
+    comp = _estrategia_s1()
+    comp.frustracion[("seguridad", "a")] = (0.7, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.9, 20, 10) == pytest.approx(0.7)
+    assert comp._frustracion("seguridad", "a", 0.9, 30, 10) == pytest.approx(0.7)     # justo al acabar el enfriamiento
+    assert comp._frustracion("seguridad", "a", 0.95, 30, 10) == pytest.approx(0.7)    # la necesidad subió: sigue
+    assert comp._frustracion("seguridad", "a", 0.9, 31, 10) == 0.0                    # fuera de la ventana: se olvida
+    assert ("seguridad", "a") not in comp.frustracion
+    assert comp._frustracion("seguridad", "a", 0.9, 25, 10) == 0.0                    # y no vuelve
+
+
+def test_la_frustracion_se_olvida_si_la_necesidad_baja_dentro_de_la_ventana():
+    comp = _estrategia_s1()
+    comp.frustracion[("seguridad", "a")] = (1.0, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.8, 25, 10) == 0.0
+    assert ("seguridad", "a") not in comp.frustracion
+    comp.frustracion[("seguridad", "a")] = (1.0, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.8, 40, 10) == 0.0                    # fuera y con bajada: 0
+
+
+def test_el_abandono_anota_el_latido_y_la_frustracion_caduca_en_la_vida():
+    """Al agotarse, «a» anota el latido de su abandono; con el último recurso ocupando el impulso, vuelve al acabar el
+    enfriamiento (10 latidos después, dentro de la ventana) y vuelve frustrada."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+    activas: dict = {}
+    abandono = vuelta = None
+    for n in range(1, 60):
+        _s1_latido(n, activas, None, comp, 0.9, Perfil(gracia_estrategia=3, enfriamiento_estrategia=10), ejecutada=next(iter(activas), None))
+        if abandono is None and ("seguridad", "a") in comp.frustracion:
+            abandono = n
+            assert comp.frustracion[("seguridad", "a")][2] == n
+        p = activas.get("S1:a:seguridad")
+        if abandono is not None and p is not None and p.carga["inicio"] > abandono:
+            vuelta = p
+            break
+    assert abandono is not None and vuelta is not None
+    assert vuelta.carga["inicio"] - abandono == 10 and vuelta.carga["agotamiento"] == pytest.approx(1.0)
+
+
+def test_la_frustracion_empieza_vacia_en_cada_vida():
+    from ida.core.latido import Organismo
+    from ida.mundos.minimo import MundoMinimo
+    from ida.sistemas import crear_sistemas
+    from ida.sistemas.estrategia import Estrategia
+
+    def estrategias(org):
+        return [c for s in org.sistemas for m in s.modulos for c in m.componentes if isinstance(c, Estrategia)]
+
+    mundo = MundoMinimo()
+    mundo.reiniciar(3)
+    azar = Azar(3)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert estrategias(org) and all(c.frustracion == {} for c in estrategias(org))
+    org.vivir(50)
+    for c in estrategias(org):
+        c.frustracion[("x", "y")] = (1.0, 1.0, 1)        # lo que dejó la vida anterior
+    mundo.reiniciar(4)
+    otro = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert all(c.frustracion == {} for c in estrategias(otro))

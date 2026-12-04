@@ -358,9 +358,9 @@ CITAS = {
     "ida/nucleo/soma.py:97": "urgencia = max(peligro",
     "ida/nucleo/soma.py:98": "0.7 * self.estres + 0.3 * urgencia",
     "ida/nucleo/soma.py:99": "calma = acotar(1.0 - max(peligro, tension, self.estres))",
-    "ida/core/latido.py:256": "error_prediccion",
-    "ida/core/latido.py:310": "descanso >= 95.0",
-    "ida/core/latido.py:325": "tension = sum(cognitivas)",
+    "ida/core/latido.py:263": "error_prediccion",
+    "ida/core/latido.py:317": "descanso >= 95.0",
+    "ida/core/latido.py:332": "tension = sum(cognitivas)",
     "ida/core/actuar/tribunal.py:50": "base = arousal * estres + c.confianza * (1.0 - estres)",
     "ida/s2/sentir/emocion.py:17": "arousal=ctx.soma.estres",
     "ida/nucleo/arquitectura.py:57": "soma.placer",
@@ -388,17 +388,23 @@ def test_las_citas_de_la_tabla_de_analogos_dicen_lo_que_la_tabla_les_atribuye():
 
 
 def test_la_dopamina_no_la_lee_ningun_componente_para_decidir():
-    """Lo que dice su fila de la tabla: fuera del Soma y de la telemetría, nadie lee ``dopamina``."""
-    lectores = []
+    """Lo que dice su fila de la tabla: fuera del Soma y de la telemetría, nadie lee la dopamina fásica (``dopamina``).
+    Desde el paso 3, la tónica (``dopamina_tonica``, otro campo, sin serie en la tabla) la lee solo ``Estrategia`` para
+    decidir el agotamiento y la escribe solo el Core al nacer y en cada latido."""
+    lectores, tonica = [], []
     for raiz, _, ficheros in os.walk(os.path.join(RAIZ, "ida")):
         if "telemetria" in raiz:
             continue
         for f in ficheros:
             if f.endswith(".py") and f != "soma.py":
                 with open(os.path.join(raiz, f), encoding="utf-8") as fh:
-                    if "dopamina" in fh.read():
-                        lectores.append(f)
+                    texto = fh.read()
+                if re.search(r"\.dopamina\b", texto):
+                    lectores.append(f)
+                if "dopamina_tonica" in texto or "aprender_ritmo" in texto:
+                    tonica.append(os.path.relpath(os.path.join(raiz, f), RAIZ).replace(os.sep, "/"))
     assert lectores == []
+    assert sorted(tonica) == ["ida/core/latido.py", "ida/sistemas/estrategia.py"]
 
 
 def test_series_sin_registros():
