@@ -64,7 +64,8 @@ def ejecutar(args: argparse.Namespace) -> int:
                             con_experiencia=True)
             org.ops_por_ms = args.plazo_logico
             maximo = int(m.diagnostico()["max_pasos"])
-            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "paso_donde": None, "recordando": 0, "junto_meta": 0, "latidos_perdida": 0,
+            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "paso_donde": None, "recordando": 0, "junto_meta": 0,
+                                 "latidos_perdida": 0,
                                  "ganadores_perdida": Counter(), "ganadores_tramo": {n: Counter() for _, _, n in TRAMOS},
                                  "recordar_posible": 0, "hambre_al_perder": None, "impulso_tramo": {n: [] for _, _, n in TRAMOS}}
 
