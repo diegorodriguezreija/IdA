@@ -304,6 +304,69 @@ def test_main_se_niega_con_configuraciones_distintas(tmp_path: Any, capsys: Any)
     assert "latidos_por_paso" in capsys.readouterr().err
 
 
+# ---------------------------------------------------------------- muestra (PUERTAS_CONDUCTA.md, apartado 3)
+
+
+def test_pares_fase2_caso_a_mano() -> None:
+    # d = 0,30: (1,96 + 1,75)² · 0,30 / 0,05² = 13,7641 · 0,30 / 0,0025 = 1651,69 → 1652 pares;
+    # 1652 / 2 = 826 por semilla → 900 (múltiplo de 100 hacia arriba) → 1800 pares
+    assert rm.pares_fase2(0.30, 2) == (1652, 900)
+
+
+def test_pares_fase2_minimo_y_maximo() -> None:
+    # d por debajo del mínimo cuenta como 0,05: 13,7641 · 0,05 / 0,0025 = 275,28 → 276 → 138 por semilla → 200
+    assert rm.pares_fase2(0.02, 2) == (276, 200)
+    assert rm.pares_fase2(0.0, 2) == rm.pares_fase2(0.05, 2)
+    # d = 0,95: 13,7641 · 0,95 / 0,0025 = 5230,36 → 5231 → 2616 por semilla → 2700, con el máximo de 1000 por semilla
+    assert rm.pares_fase2(0.95, 2) == (5231, 1000)
+
+
+def _tabla_por_semilla(a: int, b: int, c: int, d: int) -> tuple:
+    """Éxitos (referencia, nueva) de una semilla con la tabla pareada (a, b, c, d) dada (b: solo la nueva)."""
+    ref = [True] * a + [True] * c + [False] * b + [False] * d
+    nueva = [True] * a + [False] * c + [True] * b + [False] * d
+    return ref, nueva
+
+
+def test_muestra_amplia_solo_las_no_concluyentes() -> None:
+    ref_ok, nueva_ok = _tabla_por_semilla(70, 28, 32, 70)      # por semilla; con las dos, b = 56, c = 64, n = 400
+    ref = [_json(s, "manual", {t: (ref_ok if t == TAREAS[0] else [i < 100 for i in range(200)]) for t in TAREAS})
+           for s in (43, 44)]
+    nueva = [_json(s, "manual", {t: (nueva_ok if t == TAREAS[0] else [i < 100 for i in range(200)]) for t in TAREAS})
+             for s in (43, 44)]
+    texto, res = rm.muestra(ref, nueva)
+    por = {r["entorno"]: r for r in res["tareas"]}
+    t0 = por[TAREAS[0]]
+    assert t0["veredicto"] == "NO CONCLUYENTE"
+    assert t0["pares_fase1"] == 400 and t0["discordantes"] == 120 and t0["d"] == pytest.approx(0.30)
+    assert (t0["n"], t0["por_semilla"], t0["pares_fase2"]) == (1652, 900, 1800)
+    assert all(por[t]["veredicto"] == "NO INFERIOR" and "por_semilla" not in por[t] for t in TAREAS[1:])
+    assert [f["entorno"] for f in res["ampliar"]] == [TAREAS[0]]
+    assert "900 episodios por semilla" in texto
+
+
+def test_muestra_sin_fase_2_y_main(tmp_path: Any, capsys: Any) -> None:
+    import json
+    ref = [_todas("manual", s, 200, 100) for s in (43, 44)]
+    _, res = rm.muestra(ref, ref)
+    assert res["ampliar"] == []
+    rutas = []
+    for i, d in enumerate(ref):
+        p = tmp_path / f"{i}.json"
+        p.write_text(json.dumps({k: v for k, v in d.items() if k != "_ruta"}), encoding="utf-8")
+        rutas.append(str(p))
+    salida = tmp_path / "muestra.md"
+    assert rm.main(["muestra", "--referencia", *rutas, "--nueva", *rutas, "--salida", str(salida)]) == 0
+    assert "Sin fase 2" in salida.read_text(encoding="utf-8")
+    capsys.readouterr()
+
+
+def test_semillas_de_los_bloques_de_conducta_son_de_validacion() -> None:
+    for s in (43, 44, 45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 81, 82, 83, 84):
+        assert s in rm.SEMILLAS_VALIDACION
+    assert not set(rm.SEMILLAS_VALIDACION) & {31, 32, 33}
+
+
 # ---------------------------------------------------------------- evaluar_minigrid: reservas
 
 

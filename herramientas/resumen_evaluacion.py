@@ -22,6 +22,11 @@ Constantes por sistema (O22). Si los episodios guardan ``constantes`` (``evaluar
 cada constante (A − B, o nueva − referencia), sobre los episodios emparejados en que las dos tienen dato, con su IC 95 %
 del mismo bootstrap (los mismos índices remuestreados que la Score). Es informativa: no entra en el veredicto de D17.
 Con una base sin constantes, la fila dice que no hay pares con dato.
+
+``--d17-conducta REF1 NUEVA1 REF2 NUEVA2 ...`` con ``--alcance paso|fase``: D17 de los pasos de conducta
+(``docs/PUERTAS_CONDUCTA.md``, apartado 4). Por paso, 3 semillas y margen −1,5 pp; control de fase, 7 semillas y margen
+−1,0 pp; en los dos, 100 000 pasos por semilla sin parada temprana, Δ ≥ −0,3 pp e IC 95 % pareado por bootstrap
+estratificado por semilla. Los 22 logros, con su IC y la p de McNemar corregida por Holm (informan, no deciden).
 """
 
 import argparse
@@ -38,6 +43,7 @@ sys.path.insert(0, RAIZ)
 
 from ida.telemetria.constantes import CLAVES as CLAVES_CONSTANTES  # noqa: E402
 from ida.telemetria.constantes import UNIDADES as UNIDADES_CONSTANTES  # noqa: E402
+from herramientas.resumen_minigrid import mcnemar_exacto  # noqa: E402
 from ida.telemetria.constantes import valor_numerico  # noqa: E402
 DATOS_DIR = os.path.join(RAIZ, "datos", "evaluacion")
 
@@ -381,6 +387,166 @@ def generar_tabla_secuencial(nombres: List[Tuple[str, str]], res: Dict[str, Any]
         p_inf, p_sup = res["ic_95_percentil"]
         lineas.append(f"| IC 95 % percentil (comparación) | [{f(p_inf)}, {f(p_sup)}] pp |")
     lineas.append(f"| **Veredicto** | **{res['veredicto']}** |")
+    return "\n".join(lineas) + "\n" + generar_tabla_constantes(res, "nueva", "ref")
+
+
+# =====================================================================
+# D17 de conducta (docs/PUERTAS_CONDUCTA.md, apartado 4)
+# =====================================================================
+
+# Por alcance: el margen del límite inferior (pp) y cuántas semillas base distintas hacen falta.
+ALCANCES_D17_CONDUCTA: Dict[str, Dict[str, float]] = {
+    "paso": {"margen": -1.5, "semillas": 3},    # D17 de conducta por paso: semillas 31, 32 y 33
+    "fase": {"margen": -1.0, "semillas": 7},    # control de fase: el bloque de la fase (61–67 en la actual)
+}
+MEDIA_MINIMA_D17 = -0.3            # Δ ≥ −0,3 pp
+PASOS_D17_CONDUCTA = 100_000       # por semilla y versión, sin parada temprana
+ALFA_LOGROS = 0.05                 # p de Holm < 0,05 para citar un logro como cambio
+LOGROS_CRAFTER = (
+    "collect_coal", "collect_diamond", "collect_drink", "collect_iron", "collect_sapling", "collect_stone",
+    "collect_wood", "defeat_skeleton", "defeat_zombie", "eat_cow", "eat_plant", "make_iron_pickaxe", "make_iron_sword",
+    "make_stone_pickaxe", "make_stone_sword", "make_wood_pickaxe", "make_wood_sword", "place_furnace", "place_plant",
+    "place_stone", "place_table", "wake_up",
+)
+
+
+def holm(pvalores: Dict[str, float]) -> Dict[str, float]:
+    """p corregidas por Holm (1979): con las m p ordenadas de menor a mayor, la i-ésima (desde 1) vale
+    max_{j ≤ i} min(1, (m − j + 1) · p_(j)). Devuelve las corregidas con las mismas claves."""
+    orden = sorted(pvalores, key=lambda k: pvalores[k])
+    m = len(orden)
+    ajustadas: Dict[str, float] = {}
+    previo = 0.0
+    for j, clave in enumerate(orden):
+        previo = max(previo, min(1.0, (m - j) * pvalores[clave]))
+        ajustadas[clave] = previo
+    return ajustadas
+
+
+def veredicto_d17_conducta(delta: float, ic_inf: float, margen: float) -> str:
+    """CUMPLE si Δ ≥ −0,3 pp y el límite inferior del IC 95 % pareado ≥ el margen del alcance; si no, NO CUMPLE."""
+    return "CUMPLE" if delta >= MEDIA_MINIMA_D17 and ic_inf >= margen else "NO CUMPLE"
+
+
+def _tabla_logro(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], logro: str) -> Tuple[int, int, int]:
+    """(a, b, c) del logro en los episodios emparejados (los primeros min(n1, n2) de cada semilla, como el bootstrap):
+    a, lo consiguen las dos; b, solo la nueva; c, solo la referencia."""
+    a = b = c = 0
+    for ref, nueva in pares:
+        n = min(len(ref["por_episodio"]), len(nueva["por_episodio"]))
+        for ep_r, ep_n in zip(ref["por_episodio"][:n], nueva["por_episodio"][:n], strict=True):
+            en_r, en_n = logro in ep_r["logros"], logro in ep_n["logros"]
+            a += en_r and en_n
+            b += en_n and not en_r
+            c += en_r and not en_n
+    return a, b, c
+
+
+def evaluar_d17_conducta(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], alcance: str = "paso",
+                         n_boot: int = 2000, semilla: int = 42,
+                         pasos_minimos: int = PASOS_D17_CONDUCTA) -> Dict[str, Any]:
+    """D17 de conducta (PUERTAS_CONDUCTA.md, apartado 4) sobre pares ``(referencia, nueva)``, uno por semilla base.
+
+    ``alcance`` «paso» (margen −1,5 pp, 3 semillas) o «fase» (control de fase: margen −1,0 pp, 7 semillas). Sin parada
+    temprana: cada JSON debe tener al menos ``pasos_minimos`` pasos del entorno. Δ = nueva − referencia de la Score en
+    todos los episodios emparejados juntos; IC 95 % pareado por percentiles de un bootstrap estratificado por semilla
+    (``_bootstrap_pareado_conjunto``). Cumple si Δ ≥ −0,3 pp y el límite inferior ≥ el margen.
+
+    Logros (informan, no deciden): los 22, cada uno con su diferencia, su IC del mismo bootstrap y la p de la prueba
+    exacta de McNemar sobre los episodios emparejados, corregida por Holm entre los 22. Se marca como cambio el logro
+    con p de Holm < 0,05; si además baja, el informe debe llevar su diagnóstico."""
+    if alcance not in ALCANCES_D17_CONDUCTA:
+        raise ValueError(f"alcance desconocido: {alcance!r} (paso o fase)")
+    conf = ALCANCES_D17_CONDUCTA[alcance]
+    margen, n_semillas = float(conf["margen"]), int(conf["semillas"])
+    semillas = [ref.get("semilla_base") for ref, _ in pares]
+    if len(pares) != n_semillas or len(set(semillas)) != n_semillas:
+        raise ValueError(f"D17 de conducta ({alcance}) necesita {n_semillas} pares de semillas base distintas; "
+                         f"hay {len(pares)} ({semillas})")
+    for ref, nueva in pares:
+        for nombre, d in (("referencia", ref), ("nueva", nueva)):
+            pasos = int(d.get("pasos_entorno", d.get("pasos", 0)))
+            if pasos < pasos_minimos:
+                raise ValueError(f"la {nombre} de la semilla {d.get('semilla_base')} tiene {pasos} pasos del entorno; "
+                                 f"D17 de conducta no tiene parada temprana y pide {pasos_minimos}")
+    comp = _bootstrap_pareado_conjunto([(nueva, ref) for ref, nueva in pares], n_boot=n_boot, semilla=semilla)
+    faltan = [lg for lg in LOGROS_CRAFTER if lg not in comp["logros"]]
+    if faltan:
+        raise ValueError(f"faltan logros en ``tasas_logros``: {', '.join(faltan)}")
+
+    tablas = {lg: _tabla_logro(pares, lg) for lg in LOGROS_CRAFTER}
+    p = {lg: mcnemar_exacto(tablas[lg][1], tablas[lg][2]) for lg in LOGROS_CRAFTER}
+    p_holm = holm(p)
+    total = comp["episodios_pareados"]
+    logros: Dict[str, Dict[str, Any]] = {}
+    for lg in LOGROS_CRAFTER:
+        x = comp["logros"][lg]
+        a, b, c = tablas[lg]
+        cambio = p_holm[lg] < ALFA_LOGROS
+        logros[lg] = {"diferencia": x["diferencia"], "ic": x["ic"], "b": b, "c": c, "p": p[lg], "p_holm": p_holm[lg],
+                      "cambio": cambio, "baja": cambio and c > b,
+                      "tasa_ref": 100.0 * (a + c) / total, "tasa_nueva": 100.0 * (a + b) / total}
+    delta = float(comp["score"]["diferencia"])
+    ic = (float(comp["score"]["ic"][0]), float(comp["score"]["ic"][1]))
+    return {
+        "avisos": comp["avisos"],
+        "alcance": alcance,
+        "margen": margen,
+        "delta": delta,
+        "ic": ic,
+        "ee": comp["score"]["ee"],
+        "veredicto": veredicto_d17_conducta(delta, ic[0], margen),
+        "episodios_pareados": total,
+        "por_semilla": comp["por_semilla"],
+        "score_nueva": comp["score"]["a"],
+        "score_ref": comp["score"]["b"],
+        "n_boot": n_boot,
+        "logros": logros,
+        "cambios": [lg for lg in LOGROS_CRAFTER if logros[lg]["cambio"]],
+        "bajan": [lg for lg in LOGROS_CRAFTER if logros[lg]["baja"]],
+        **({"constantes": comp["constantes"]} if "constantes" in comp else {}),
+    }
+
+
+def generar_tabla_d17_conducta(nombres: List[Tuple[str, str]], res: Dict[str, Any]) -> str:
+    """Resumen markdown de ``evaluar_d17_conducta``."""
+    f = formatear_float_es
+    titulo = "D17 de conducta por paso" if res["alcance"] == "paso" else "Control de fase"
+    pares_str = "; ".join(
+        f"{nueva} frente a {ref} (semilla {p['semilla_base']}, {p['episodios_pareados']} pareados)"
+        for (ref, nueva), p in zip(nombres, res["por_semilla"], strict=True)
+    )
+    lineas = [
+        f"### {titulo} (PUERTAS_CONDUCTA.md, apartado 4; {res['episodios_pareados']} episodios pareados, "
+        f"{res['n_boot']} réplicas estratificadas por semilla)",
+        "",
+        f"Pares: {pares_str}.",
+        f"Score en los episodios pareados: {f(res['score_nueva'])} % (nueva) frente a {f(res['score_ref'])} % (ref).",
+        f"Regla: Δ ≥ {f(MEDIA_MINIMA_D17, 1)} pp y límite inferior del IC 95 % pareado ≥ {f(res['margen'], 1)} pp.",
+        "",
+        "| Medida | Valor |",
+        "|---|---|",
+        f"| Δ (nueva − ref) | {f(res['delta'])} pp |",
+        f"| EE (bootstrap estratificado) | {f(res['ee'])} pp |",
+        f"| IC 95 % pareado (percentiles) | [{f(res['ic'][0])}, {f(res['ic'][1])}] pp |",
+        f"| **Veredicto** | **{res['veredicto']}** |",
+        "",
+        "Logros (informan, no deciden): diferencia nueva − ref con el IC del mismo bootstrap; p de McNemar exacta sobre "
+        f"los episodios emparejados, corregida por Holm entre los {len(LOGROS_CRAFTER)}. Solo se cita como cambio un "
+        f"logro con p de Holm < {f(ALFA_LOGROS)}.",
+        "",
+        "| Logro | Ref (%) | Nueva (%) | Diferencia (pp) | IC 95 % pareado (pp) | b (solo nueva) | c (solo ref.) | p | "
+        "p de Holm | ¿Cambio? |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for lg, x in res["logros"].items():
+        marca = ("**Sí, baja (diagnóstico obligatorio)**" if x["baja"] else "**Sí, sube**") if x["cambio"] else "No"
+        lineas.append(f"| `{lg}` | {f(x['tasa_ref'], 1)} | {f(x['tasa_nueva'], 1)} | {f(x['diferencia'])} | "
+                      f"[{f(x['ic'][0])}, {f(x['ic'][1])}] | {x['b']} | {x['c']} | {f(x['p'], 4)} | "
+                      f"{f(x['p_holm'], 4)} | {marca} |")
+    if res["bajan"]:
+        lineas += ["", f"Logros que bajan con p de Holm < {f(ALFA_LOGROS)}: {', '.join(res['bajan'])}. El informe debe "
+                   "escribir su diagnóstico (no bloquea)."]
     return "\n".join(lineas) + "\n" + generar_tabla_constantes(res, "nueva", "ref")
 
 
@@ -1956,6 +2122,22 @@ def main() -> int:
              "IC con la z de la última mirada",
     )
     parser.add_argument(
+        "--d17-conducta",
+        nargs="+",
+        metavar="ARCHIVO",
+        default=None,
+        help="D17 de conducta (docs/PUERTAS_CONDUCTA.md, apartado 4) sobre pares REF1 NUEVA1 REF2 NUEVA2 ... de semillas "
+             "distintas, 100 000 pasos, sin parada temprana; IC 95 %% pareado por bootstrap estratificado por semilla y "
+             "logros con Holm. El margen y las semillas, con --alcance",
+    )
+    parser.add_argument(
+        "--alcance",
+        choices=sorted(ALCANCES_D17_CONDUCTA),
+        default="paso",
+        help="Para --d17-conducta: paso (margen -1,5 pp, 3 semillas; defecto) o fase (control de fase: margen -1,0 pp, "
+             "7 semillas)",
+    )
+    parser.add_argument(
         "--tipo",
         choices=["limpieza", "mejora"],
         default="limpieza",
@@ -1969,7 +2151,20 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if args.secuencial or args.ampliacion_d17:
+    if args.d17_conducta:
+        if len(args.d17_conducta) % 2:
+            print("No se puede evaluar: --d17-conducta necesita pares REF NUEVA")
+            return 1
+        try:
+            datos = [cargar_evaluacion(ruta) for ruta in args.d17_conducta]
+            res = evaluar_d17_conducta([(datos[i], datos[i + 1]) for i in range(0, len(datos), 2)], alcance=args.alcance)
+        except ValueError as exc:
+            print(f"No se puede evaluar: {exc}")
+            return 1
+        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.d17_conducta]
+        salida = generar_tabla_d17_conducta([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
+        salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
+    elif args.secuencial or args.ampliacion_d17:
         rutas = args.secuencial or args.ampliacion_d17
         if len(rutas) % 2:
             print("No se puede evaluar: hacen falta pares REF NUEVA")

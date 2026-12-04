@@ -2,7 +2,7 @@
 ``herramientas/evaluar_minigrid.py``. Quien mide no interpreta: la herramienta calcula las tasas, los intervalos y los
 veredictos con los métodos que fija el protocolo.
 
-Dos órdenes:
+Tres órdenes:
 
 ``sobreajuste`` (apartado 5, puerta del paso 2): JSON de desarrollo (semilla 31), de validación (41 y 42, que agrega)
 y, opcional, de control (32). Por tarea y configuración: éxitos, n y tasa con su IC 95 % de Wilson. Con manual, además,
@@ -19,6 +19,12 @@ superior < 0, o p < 0,05 con menos éxitos) o NO CONCLUYENTE (el IC cruza el mar
 de M6 sobre los JSON de la versión nueva: el límite inferior de Wilson de la tasa sin manual por encima del límite
 superior del azar, en la misma tarea y semillas.
 
+``muestra`` (``docs/PUERTAS_CONDUCTA.md``, apartado 3, pasos de conducta): JSON de la fase 1 de las dos versiones (200
+episodios por semilla de validación). Por tarea y configuración, el veredicto de ``pareada`` y la proporción de
+discordantes d; para las NO CONCLUYENTE, los pares de la fase 2, n = (1,96 + 1,75)² · d / 0,05² (d mínimo 0,05),
+redondeado hacia arriba a un múltiplo de 100 por semilla, con un máximo de 1000 por semilla. Se escribe antes de medir
+la fase 2.
+
 Todos los JSON deben tener la configuración fija del apartado 2 (plazo lógico 40, 20 latidos por paso, sin herencia);
 si dos difieren o alguno no la declara, la herramienta se niega y lo dice.
 
@@ -27,6 +33,8 @@ Uso:
         --validacion V41_g1.json V41_g3.json V42_g1.json V42_g3.json --control C32_g1.json C32_g3.json --salida informe.md
     python herramientas/resumen_minigrid.py pareada --referencia R41.json R42.json --nueva N41.json N42.json \\
         --objetivo MiniGrid-KeyCorridorS3R2-v0 --m6
+    python herramientas/resumen_minigrid.py muestra --referencia R43.json R44.json --nueva N43.json N44.json \\
+        --salida muestra_fase2.md
 
 Métodos: Wilson (1927), sin corrección de continuidad. Newcombe, R. G. (1998a). Interval estimation for the difference
 between independent proportions: comparison of eleven methods. Statistics in Medicine, 17, 873–890 (método 10).
@@ -50,13 +58,21 @@ Z = 1.96   # IC 95 %, el mismo valor que usan Newcombe (1998a, 1998b) y evaluar_
 # Configuración fija (PROTOCOLO_MINIGRID.md, apartado 2)
 CONFIG_FIJA = {"plazo_logico": 40.0, "latidos_por_paso": 20, "herencia": False}
 SEMILLAS_DESARROLLO = (31, 32)
-SEMILLAS_VALIDACION = (41, 42, 43, 44, 51, 52)   # 51 y 52: tercer par (paso 4c, regla 3.2)
+SEMILLAS_VALIDACION = (41, 42, 43, 44, 51, 52,   # 51 y 52: tercer par (paso 4c, regla 3.2)
+                       # bloques de PUERTAS_CONDUCTA.md, apartado 5: por paso de conducta y de fin de fase
+                       45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 81, 82, 83, 84, 85, 86, 87, 88)
 SEMILLAS_RESERVADAS = range(3000, 3010)
 EPISODIOS_PROTOCOLO = {31: 50, 32: 200, 41: 200, 42: 200, 43: 200, 44: 200, 51: 200, 52: 200}
 UMBRAL_CAIDA = 0.10          # apartado 5: caída de 10 puntos o más
 MARGEN_NO_INFERIORIDAD = -0.05   # apartado 6: límite inferior > −5 puntos
 ALFA = 0.05
 CONFIGURACIONES = ("manual", "sin_manual", "azar")
+# Fase 2 de los pasos de conducta (PUERTAS_CONDUCTA.md, apartado 3)
+Z_POTENCIA = 1.75            # 96 % de potencia por tarea
+MARGEN_MUESTRA = 0.05        # margen de 5 pp
+D_MINIMO_MUESTRA = 0.05      # proporción de discordantes mínima
+MULTIPLO_POR_SEMILLA = 100
+MAXIMO_POR_SEMILLA = 1000
 
 
 class ErrorProtocolo(Exception):
@@ -485,6 +501,56 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
     return "\n".join(lineas) + "\n", res
 
 
+def pares_fase2(d: float, semillas: int) -> Tuple[int, int]:
+    """PUERTAS_CONDUCTA.md, apartado 3. Pares que dan un 96 % de potencia para el margen de 5 pp con la proporción de
+    discordantes ``d`` (mínimo 0,05): n = (1,96 + 1,75)² · d / 0,05², hacia arriba. Devuelve (n, episodios por
+    semilla): n repartido entre las ``semillas``, redondeado hacia arriba a un múltiplo de 100 y con un máximo de 1000."""
+    d = max(d, D_MINIMO_MUESTRA)
+    n = math.ceil((Z + Z_POTENCIA) ** 2 * d / MARGEN_MUESTRA ** 2 - 1e-9)
+    por_semilla = math.ceil(n / semillas / MULTIPLO_POR_SEMILLA - 1e-9) * MULTIPLO_POR_SEMILLA
+    return n, min(MAXIMO_POR_SEMILLA, por_semilla)
+
+
+def muestra(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]]) -> Tuple[str, Dict[str, Any]]:
+    """PUERTAS_CONDUCTA.md, apartado 3: con los JSON de la fase 1 de las dos versiones, los veredictos por tarea (los
+    de ``pareada``) y, para las NO CONCLUYENTE, los pares de la fase 2 (``pares_fase2`` con la proporción de
+    discordantes observada). Devuelve (Markdown, resultado)."""
+    _, res_p = pareada(referencia, nueva)
+    semillas = sorted({d["semilla"] for d in nueva})
+    lineas = ["# Muestra de la fase 2 de MiniGrid (PUERTAS_CONDUCTA.md, apartado 3)", ""]
+    lineas.append(f"Semillas: {', '.join(map(str, semillas))}. Fase 2 solo para las tareas NO CONCLUYENTE de la fase 1: "
+                  f"n = (1,96 + 1,75)² · d / 0,05², con d la proporción de discordantes (mínimo "
+                  f"{pct(D_MINIMO_MUESTRA)} %), repartido entre las {len(semillas)} semillas y redondeado hacia arriba a "
+                  f"un múltiplo de {MULTIPLO_POR_SEMILLA} por semilla, con un máximo de {MAXIMO_POR_SEMILLA} por semilla.")
+    lineas += ["", "| Configuración | Tarea | Pares (fase 1) | b + c | d | Veredicto (fase 1) | n (fórmula) | "
+               "Episodios por semilla (fase 2) | Pares (fase 2) |", "|---|---|---|---|---|---|---|---|---|"]
+    filas: List[Dict[str, Any]] = []
+    for r in res_p["tareas"]:
+        a, b, c, d_ = r["tabla"]
+        n1 = a + b + c + d_
+        prop = (b + c) / n1
+        fila: Dict[str, Any] = {"configuracion": r["configuracion"], "entorno": r["entorno"], "pares_fase1": n1,
+                                "discordantes": b + c, "d": prop, "veredicto": r["veredicto"]}
+        if r["veredicto"] == "NO CONCLUYENTE":
+            n, por_semilla = pares_fase2(prop, len(semillas))
+            fila.update(n=n, por_semilla=por_semilla, pares_fase2=por_semilla * len(semillas))
+            lineas.append(f"| {r['configuracion']} | {r['entorno']} | {n1} | {b + c} | {pct(prop)} % | "
+                          f"**{r['veredicto']}** | {n} | **{por_semilla}** | {por_semilla * len(semillas)} |")
+        else:
+            lineas.append(f"| {r['configuracion']} | {r['entorno']} | {n1} | {b + c} | {pct(prop)} % | "
+                          f"{r['veredicto']} | — | — | — |")
+        filas.append(fila)
+    ampliar = [f for f in filas if "por_semilla" in f]
+    lineas.append("")
+    if ampliar:
+        lineas.append(f"**Fase 2:** {len(ampliar)} tarea(s), en las dos versiones y con las mismas semillas: "
+                      + "; ".join(f"{f['entorno']} ({f['configuracion']}), {f['por_semilla']} episodios por semilla"
+                                  for f in ampliar) + ". Los veredictos se dan con los pares finales.")
+    else:
+        lineas.append("**Sin fase 2:** ninguna tarea sale NO CONCLUYENTE en la fase 1.")
+    return "\n".join(lineas) + "\n", {"tareas": filas, "ampliar": ampliar, "semillas": semillas}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Veredictos de MiniGrid (PROTOCOLO_MINIGRID.md, apartados 5 y 6)")
     sub = parser.add_subparsers(dest="orden", required=True)
@@ -503,10 +569,17 @@ def main(argv: Optional[List[str]] = None) -> int:
                      help="Los JSON son la ampliación (400 por semilla): veredicto con la regla de coste tolerado")
     p_p.add_argument("--mejora-previa", nargs="*", default=[],
                      help="Con --ampliacion: tareas con MEJORA en la comparación de 400 pareados (configuración/tarea)")
+    p_m = sub.add_parser("muestra", help="PUERTAS_CONDUCTA.md, apartado 3: pares de la fase 2 de las tareas NO "
+                                         "CONCLUYENTE de la fase 1")
+    p_m.add_argument("--referencia", nargs="+", required=True, help="JSON de la fase 1 de la referencia")
+    p_m.add_argument("--nueva", nargs="+", required=True, help="JSON de la fase 1 de la versión nueva")
+    p_m.add_argument("--salida", default=None, help="Fichero Markdown de salida (se escribe antes de medir la fase 2)")
     args = parser.parse_args(argv)
     try:
         if args.orden == "sobreajuste":
             texto, _ = sobreajuste(leer(args.desarrollo), leer(args.validacion), leer(args.control))
+        elif args.orden == "muestra":
+            texto, _ = muestra(leer(args.referencia), leer(args.nueva))
         else:
             texto, _ = pareada(leer(args.referencia), leer(args.nueva), args.objetivo, args.m6, args.ampliacion,
                                args.mejora_previa)
