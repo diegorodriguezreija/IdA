@@ -61,3 +61,47 @@ def ir_por_el_mapa(
         primero = previo[primero]
     x, y = junto[llegada]
     return (primero, d, (x, y))
+
+
+def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
+    """Paso 4 (B2, exploración hacia la frontera): la casilla siguiente hacia la casilla conocida más cercana por el mapa
+    local que linda con lo no visto (una vecina que nunca se ha visto), y los pasos hasta ella. La ruta solo pasa por
+    casillas de clases que se sabe transitables, como ``ir_por_el_mapa``, y con el mismo tope (``MAX_RUTA_MAPA``). None
+    sin posiciones o sin mapa, si ya se está en la frontera (entonces basta mirar alrededor) o si no hay ninguna al
+    alcance. Biología: búsqueda de información hacia lo que falta por ver; lo ya visto no atrae (inhibición de retorno)."""
+    if not ctx.memoria.tiene_seccion("cuadricula"):
+        return None
+    mem = cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
+    aqui = _pos_propia(ctx)
+    if aqui is None or not ctx.con_experiencia or not mem.casillas:
+        return None
+
+    def frontera(p: Tuple[int, int]) -> bool:
+        return any((p[0] + dx, p[1] + dy) not in mem.casillas for dx, dy in VECINAS)
+
+    if frontera(aqui):
+        return None
+    previo: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    frontera_bfs, d, llegada = [aqui], 0, None
+    while frontera_bfs and llegada is None and d < MAX_RUTA_MAPA:
+        d += 1
+        siguiente = []
+        for x, y in frontera_bfs:
+            for dx, dy in VECINAS:
+                v = (x + dx, y + dy)
+                if v in previo or v == aqui or mem.transitable(mem.casillas.get(v)) is not True:
+                    continue
+                previo[v] = (x, y)
+                if frontera(v):
+                    llegada = v
+                    break
+                siguiente.append(v)
+            if llegada is not None:
+                break
+        frontera_bfs = siguiente
+    if llegada is None:
+        return None
+    primero = llegada
+    while previo[primero] != aqui:
+        primero = previo[primero]
+    return primero, d

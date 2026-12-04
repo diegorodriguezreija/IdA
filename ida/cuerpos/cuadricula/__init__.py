@@ -30,7 +30,7 @@ from ida.cuerpos.cuadricula.geometria import (
     entorno,
     pos_de,
 )
-from ida.cuerpos.cuadricula.mapa import ir_por_el_mapa
+from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera, ir_por_el_mapa
 from ida.cuerpos.cuadricula.core.actuar.modelo_directo import ModeloDirecto
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.cuerpos.cuadricula.s1.interpretar.mapa_local import MapaLocal
@@ -126,3 +126,16 @@ class Cuadricula(Cuerpo):
             return None
         primero, d, (x, y) = ruta
         return primero, d, f"{clase}@{x}_{y}"
+
+    def ir_a_la_frontera(self, ctx: Contexto) -> Optional[str]:
+        """Paso 4 (B2): el id del lugar a la vista (pieza ``Exterocepcion`` con rasgo ``lugar``) que inicia la ruta hacia la
+        frontera de lo visto (``mapa.ir_a_la_frontera``), o None."""
+        ruta = ir_a_la_frontera(ctx)
+        if ruta is None:
+            return None
+        primero = ruta[0]
+        for p in ctx.onda.ev("Exterocepcion").values():
+            pos = p.carga.get("datos", {}).get("pos")
+            if p.rasgo("lugar") >= 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == primero:
+                return p.id
+        return None

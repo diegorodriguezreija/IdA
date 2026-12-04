@@ -1,0 +1,85 @@
+"""Paso 4, B2 (exploración hacia la frontera): la cuadrícula ofrece el primer paso hacia la casilla conocida más cercana
+que linda con lo no visto, y Explorar lo toma sin ver coordenadas. Un cuerpo que no ofrece frontera explora como antes."""
+
+from types import SimpleNamespace
+from typing import Any, Dict, List, Optional, Tuple
+
+from ida.cuerpos.cuadricula import Cuadricula
+from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera
+from ida.cuerpos.cuadricula.memoria import MapaCuadricula
+from ida.nucleo.mundo import SIN_ESPACIO
+from ida.nucleo.pieza import Pieza
+from ida.s2.reaccionar.estrategias.explorar import Explorar
+
+
+def _pasillo(abierta: bool = True) -> MapaCuadricula:
+    """Un pasillo de (0, 0) a (3, 0) entre paredes. Con ``abierta``, la casilla (4, 0) nunca se ha visto."""
+    mapa = MapaCuadricula()
+    for x in range(-1, 6):
+        for y in (-1, 1):
+            mapa.casillas[(x, y)] = "pared"
+    mapa.casillas[(-1, 0)] = "pared"
+    for x in range(4):
+        mapa.casillas[(x, 0)] = "vacio"
+    if not abierta:
+        mapa.casillas[(4, 0)] = "pared"
+    mapa.paso_libre["vacio"] = 1
+    mapa.paso_bloqueado["pared"] = 1
+    return mapa
+
+
+def _lugar(x: int, y: int, novedad: float = 0.0) -> Pieza:
+    return Pieza(f"celda_{x}_{y}", "Exterocepcion", carga={"clase": "suelo", "rasgos": {"lugar": 1.0, "proximidad": 1.0,
+                                                                                       "novedad": novedad},
+                                                           "datos": {"pos": (x, y)}})
+
+
+class _Onda:
+    def __init__(self, piezas: List[Pieza]) -> None:
+        self._piezas = {p.id: p for p in piezas}
+
+    def ev(self, tipo: str) -> Dict[str, Pieza]:
+        return dict(self._piezas) if tipo == "Exterocepcion" else {}
+
+    def ei(self, tipo: str) -> Dict[str, Pieza]:
+        return {}
+
+
+def _ctx(mapa: Optional[MapaCuadricula], aqui: Tuple[int, int], piezas: List[Pieza], espacio: Any = None) -> Any:
+    memoria = SimpleNamespace(tiene_seccion=lambda n: mapa is not None and n == "cuadricula", seccion=lambda n: mapa,
+                              activa=True, valor_lugar=lambda lugar: 0.0)
+    return SimpleNamespace(memoria=memoria, con_experiencia=True, ubicacion=lambda: f"celda_{aqui[0]}_{aqui[1]}",
+                           onda=_Onda(piezas), espacio=espacio if espacio is not None else Cuadricula(),
+                           soma=SimpleNamespace(hambre=lambda: 0.0, cargando=None))
+
+
+def test_la_frontera_es_la_casilla_conocida_mas_cercana_que_linda_con_lo_no_visto() -> None:
+    assert ir_a_la_frontera(_ctx(_pasillo(), (0, 0), [])) == ((1, 0), 3)
+
+
+def test_en_la_frontera_o_sin_frontera_no_hay_ruta() -> None:
+    assert ir_a_la_frontera(_ctx(_pasillo(), (3, 0), [])) is None          # ya está en ella: basta mirar
+    assert ir_a_la_frontera(_ctx(_pasillo(abierta=False), (0, 0), [])) is None   # todo visto
+    assert ir_a_la_frontera(_ctx(None, (0, 0), [])) is None                 # sin mapa
+
+
+def test_la_cuadricula_da_el_lugar_a_la_vista_del_primer_paso() -> None:
+    piezas = [_lugar(1, 0)]
+    assert Cuadricula().ir_a_la_frontera(_ctx(_pasillo(), (0, 0), piezas)) == "celda_1_0"
+    assert Cuadricula().ir_a_la_frontera(_ctx(_pasillo(), (0, 0), [])) is None   # el primer paso no está a la vista
+
+
+def test_un_cuerpo_sin_frontera_no_la_ofrece() -> None:
+    assert SIN_ESPACIO.ir_a_la_frontera(_ctx(_pasillo(), (0, 0), [])) is None
+
+
+def test_explorar_va_hacia_la_frontera_aunque_el_vecino_no_sea_nuevo() -> None:
+    """De (1, 0): el vecino nuevo es (0, 0), pero la frontera está hacia (2, 0)."""
+    piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
+    assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas)).id == "celda_2_0"
+
+
+def test_explorar_sin_frontera_elige_como_antes() -> None:
+    piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
+    assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, espacio=SIN_ESPACIO)).id == "celda_0_0"
+    assert Explorar._nuevo(_ctx(_pasillo(abierta=False), (1, 0), piezas)).id == "celda_0_0"

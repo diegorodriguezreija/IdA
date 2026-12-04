@@ -14,7 +14,12 @@ from ida.sistemas.piezas import al_alcance, lugares, mejor, objetos
 class Explorar(Definicion):
     """Exploración (antes ``Curiosidad``): sin peligro (< 0,3) ni mucha hambre (< 0,6), recorrer el
     lugar más nuevo (ponderado por lo que se recuerda de él) y coger lo útil al alcance. Son dos
-    acciones de la misma fase: las propone las dos y decide el Tribunal, como antes."""
+    acciones de la misma fase: las propone las dos y decide el Tribunal, como antes.
+
+    **Paso 4 (B2), exploración hacia la frontera.** Si el cuerpo ofrece la frontera de lo visto
+    (``Cuerpo.ir_a_la_frontera``), el lugar a recorrer es el primer paso hacia el lugar conocido más cercano que linda con
+    lo no visto; si no la ofrece, o ya se está en ella, el más nuevo de los vecinos, como antes. Búsqueda de información
+    con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)
@@ -33,7 +38,13 @@ class Explorar(Definicion):
             return s
 
         evitar = cautela(ctx)[1]
-        nuevo = mejor([lugar for lugar in lugares(ctx) if lugar.id not in evitar], puntuar)
+        permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
+        # Paso 4 (B2): hacia la frontera de lo visto, si el cuerpo la ofrece; si no, el lugar vecino más nuevo.
+        frontera = ctx.espacio.ir_a_la_frontera(ctx) if ctx.con_experiencia else None
+        paso = next((lugar for lugar in permitidos if lugar.id == frontera and lugar.rasgo("peligro") < 0.5), None)
+        if paso is not None:
+            return paso
+        nuevo = mejor(permitidos, puntuar)
         return nuevo if nuevo is not None and nuevo.rasgo("novedad") > 0.0 and nuevo.rasgo("peligro") < 0.5 else None
 
     @staticmethod

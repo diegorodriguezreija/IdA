@@ -101,6 +101,11 @@ class Cuerpo:
         siguiente, pasos, destino) o None. El destino es un identificador del cuerpo para lo recordado."""
         return None
 
+    def ir_a_la_frontera(self, ctx: "Contexto") -> Optional[str]:
+        """Paso 4 (B2, exploración hacia la frontera), si el cuerpo la ofrece: el id del lugar a la vista que inicia la ruta
+        hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
+        return None
+
 
 SIN_ESPACIO = Cuerpo()   # el espacio de un mundo sin cuerpo registrado (``Contexto.espacio``)
 
