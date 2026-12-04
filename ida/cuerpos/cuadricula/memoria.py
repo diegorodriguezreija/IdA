@@ -22,6 +22,12 @@ class MapaCuadricula(Seccion):
         self.cuerpo: Dict[Tuple[str, bool], List[int]] = {}   # (acción, destino libre) -> [n, avanza, queda mirando hacia allí]
         self.cierres: Set[Pos] = set()              # casillas cerradas por el propio individuo
         self.yo_previo: Optional[Tuple[Pos, Optional[Pos]]] = None   # posición y orientación del latido anterior
+        self.pisadas: Set[str] = set()              # paso 4b: clases de casilla sobre las que ha estado el propio cuerpo
+
+    def no_probada(self, clase: Optional[str]) -> bool:
+        """Paso 4b: una clase de casilla vista que el cuerpo nunca ha pisado y que, a su lado, no se ha visto cerrada al
+        paso. Entrar en ella es la prueba de lo que permite (affordances; Gibson, 1979)."""
+        return bool(clase) and clase not in self.pisadas and self.paso_bloqueado.get(str(clase), 0) == 0
 
     def transitable(self, clase: Optional[str]) -> Optional[bool]:
         """Si se puede pasar por una casilla de ``clase``: sí si alguna vez fue un lugar (casilla a la que ir); no si,

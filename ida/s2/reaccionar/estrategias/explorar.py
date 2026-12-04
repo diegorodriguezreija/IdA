@@ -19,7 +19,9 @@ class Explorar(Definicion):
     **Paso 4 (B2), exploración hacia la frontera.** Si el cuerpo ofrece la frontera de lo visto
     (``Cuerpo.ir_a_la_frontera``), el lugar a recorrer es el primer paso hacia el lugar conocido más cercano que linda con
     lo no visto; si no la ofrece, o ya se está en ella, el más nuevo de los vecinos, como antes. Búsqueda de información
-    con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar."""
+    con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar. **Paso
+    4b:** el destino del cuerpo puede ser también una casilla de una clase vista que nunca ha pisado y que no sabe
+    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``)."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)

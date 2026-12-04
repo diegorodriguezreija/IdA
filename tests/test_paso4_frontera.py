@@ -25,6 +25,7 @@ def _pasillo(abierta: bool = True) -> MapaCuadricula:
         mapa.casillas[(4, 0)] = "pared"
     mapa.paso_libre["vacio"] = 1
     mapa.paso_bloqueado["pared"] = 1
+    mapa.pisadas.add("vacio")
     return mapa
 
 
@@ -45,9 +46,10 @@ class _Onda:
         return {}
 
 
-def _ctx(mapa: Optional[MapaCuadricula], aqui: Tuple[int, int], piezas: List[Pieza], espacio: Any = None) -> Any:
+def _ctx(mapa: Optional[MapaCuadricula], aqui: Tuple[int, int], piezas: List[Pieza], espacio: Any = None,
+         peligrosas: Tuple[str, ...] = ()) -> Any:
     memoria = SimpleNamespace(tiene_seccion=lambda n: mapa is not None and n == "cuadricula", seccion=lambda n: mapa,
-                              activa=True, valor_lugar=lambda lugar: 0.0)
+                              activa=True, valor_lugar=lambda lugar: 0.0, peligrosa=lambda clase: clase in peligrosas)
     return SimpleNamespace(memoria=memoria, con_experiencia=True, ubicacion=lambda: f"celda_{aqui[0]}_{aqui[1]}",
                            onda=_Onda(piezas), espacio=espacio if espacio is not None else Cuadricula(),
                            soma=SimpleNamespace(hambre=lambda: 0.0, cargando=None))
@@ -77,6 +79,42 @@ def test_explorar_va_hacia_la_frontera_aunque_el_vecino_no_sea_nuevo() -> None:
     """De (1, 0): el vecino nuevo es (0, 0), pero la frontera está hacia (2, 0)."""
     piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
     assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas)).id == "celda_2_0"
+
+
+def _con_meta(abierta: bool = False) -> MapaCuadricula:
+    """El pasillo con una meta (clase nunca pisada) en (3, 0)."""
+    mapa = _pasillo(abierta)
+    mapa.casillas[(3, 0)] = "meta"
+    return mapa
+
+
+def test_paso4b_prueba_lo_no_probado_en_vez_de_rodearlo() -> None:
+    """Todo visto (sin frontera): la meta, nunca pisada y no peligrosa, es destino; la ruta termina entrando en ella."""
+    assert ir_a_la_frontera(_ctx(_con_meta(), (0, 0), [])) == ((1, 0), 3)
+    assert ir_a_la_frontera(_ctx(_con_meta(), (2, 0), [])) == ((3, 0), 1)   # al lado: se prueba ya
+
+
+def test_paso4b_no_prueba_lo_peligroso_ni_lo_ya_probado() -> None:
+    assert ir_a_la_frontera(_ctx(_con_meta(), (0, 0), [], peligrosas=("meta",))) is None
+    pisada = _con_meta()
+    pisada.pisadas.add("meta")
+    assert ir_a_la_frontera(_ctx(pisada, (0, 0), [])) is None
+    cerrada = _con_meta()
+    cerrada.paso_bloqueado["meta"] = 1          # a su lado se vio que no deja pasar
+    assert ir_a_la_frontera(_ctx(cerrada, (0, 0), [])) is None
+
+
+def test_paso4b_lo_no_probado_cercano_gana_a_la_frontera_lejana() -> None:
+    mapa = _pasillo(abierta=True)
+    mapa.casillas[(-1, 0)] = "baldosa"            # a un paso del origen, nunca pisada; la frontera está a 4
+    assert ir_a_la_frontera(_ctx(mapa, (0, 0), [])) == ((-1, 0), 1)
+
+
+def test_no_probada_es_lo_nunca_pisado() -> None:
+    mapa = MapaCuadricula()
+    assert mapa.no_probada("meta")
+    mapa.pisadas.add("meta")
+    assert not mapa.no_probada("meta") and not mapa.no_probada(None)
 
 
 def test_explorar_sin_frontera_elige_como_antes() -> None:

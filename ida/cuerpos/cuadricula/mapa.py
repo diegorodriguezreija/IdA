@@ -68,7 +68,14 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
     local que linda con lo no visto (una vecina que nunca se ha visto), y los pasos hasta ella. La ruta solo pasa por
     casillas de clases que se sabe transitables, como ``ir_por_el_mapa``, y con el mismo tope (``MAX_RUTA_MAPA``). None
     sin posiciones o sin mapa, si ya se está en la frontera (entonces basta mirar alrededor) o si no hay ninguna al
-    alcance. Biología: búsqueda de información hacia lo que falta por ver; lo ya visto no atrae (inhibición de retorno)."""
+    alcance. Biología: búsqueda de información hacia lo que falta por ver; lo ya visto no atrae (inhibición de retorno).
+
+    **Paso 4b, probar lo no probado.** También es destino una casilla vista de una clase que el cuerpo nunca ha pisado
+    ni ha visto cerrada al paso (``MapaCuadricula.no_probada``) y que la memoria no tiene por peligrosa
+    (``Memoria.peligrosa``: por el manual o por la experiencia). La ruta llega a ella por casillas transitables y el
+    último paso es entrar: el intento es la prueba, y lo que pase se aprende como el efecto de cualquier movimiento. Si
+    hay una al lado, se prueba antes de mirar alrededor. Biología: exploración de objetos nuevos y aprendizaje de lo que
+    permiten (affordances; Gibson, 1979)."""
     if not ctx.memoria.tiene_seccion("cuadricula"):
         return None
     mem = cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
@@ -79,6 +86,13 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
     def frontera(p: Tuple[int, int]) -> bool:
         return any((p[0] + dx, p[1] + dy) not in mem.casillas for dx, dy in VECINAS)
 
+    def probar(p: Tuple[int, int]) -> bool:
+        clase = mem.casillas.get(p)
+        return mem.no_probada(clase) and not ctx.memoria.peligrosa(str(clase))
+
+    al_lado = next(((aqui[0] + dx, aqui[1] + dy) for dx, dy in VECINAS if probar((aqui[0] + dx, aqui[1] + dy))), None)
+    if al_lado is not None:
+        return al_lado, 1
     if frontera(aqui):
         return None
     previo: Dict[Tuple[int, int], Tuple[int, int]] = {}
@@ -89,7 +103,13 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
         for x, y in frontera_bfs:
             for dx, dy in VECINAS:
                 v = (x + dx, y + dy)
-                if v in previo or v == aqui or mem.transitable(mem.casillas.get(v)) is not True:
+                if v in previo or v == aqui:
+                    continue
+                if probar(v):
+                    previo[v] = (x, y)
+                    llegada = v
+                    break
+                if mem.transitable(mem.casillas.get(v)) is not True:
                     continue
                 previo[v] = (x, y)
                 if frontera(v):
