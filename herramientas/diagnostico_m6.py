@@ -205,7 +205,8 @@ def crafter(args: argparse.Namespace) -> int:
     res = ec.evaluar(args.pasos, args.semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0,
                      constantes=False)
     guardar(args.salida, {"mundo": "crafter", "modo": "curiosidad" if args.curiosidad else "pruebas", "semilla": args.semilla,
-                          "pasos": args.pasos,
+                          "pasos": args.pasos, "score": res.get("score"), "episodios": res.get("episodios"),
+                          "tasas_logros": res.get("tasas_logros"),
                           "latidos_cortados": res.get("latidos_cortados"), **reg.datos()})
     return 0
 
