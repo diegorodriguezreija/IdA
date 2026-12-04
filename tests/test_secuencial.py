@@ -39,3 +39,46 @@ def test_cargar_jsonl_parcial(tmp_path: Path) -> None:
     assert datos["contabilidad"] == "entorno"
     assert datos["pasos_entorno"] == 550
     assert len(datos["por_episodio"]) == 2
+
+
+def _eval(semilla: int, logros: list, pasos: int = 100_000) -> dict:
+    return {"semilla_base": semilla, "contabilidad": "entorno", "pasos_entorno": pasos, "tasas_logros": {"a": 0.0},
+            "por_episodio": [{"logros": lg} for lg in logros]}
+
+
+def _pares(semillas: tuple = (31, 32, 41, 42), pasos: int = 100_000) -> list:
+    ref = [["a"], [], ["a"], [], ["a"], [], ["a"], []] * 5
+    return [(_eval(s, ref), _eval(s, ref, pasos)) for s in semillas]
+
+
+def test_ampliacion_d17_decide_con_cuatro_semillas_y_la_z_de_la_ultima_mirada() -> None:
+    from herramientas.resumen_evaluacion import evaluar_ampliacion_d17, generar_tabla_secuencial
+
+    res = evaluar_ampliacion_d17(_pares(), n_boot=100)
+    assert res["mirada"] == 1.0 and res["z"] == 2.02 and res["presupuesto"] == 400_000
+    assert res["delta"] == 0.0 and res["veredicto"] == "CUMPLE"
+    assert "ampliación con cuatro semillas" in generar_tabla_secuencial([("r", "n")] * 4, res)
+
+
+def test_ampliacion_d17_exige_cuatro_semillas_distintas_y_el_presupuesto_completo() -> None:
+    import pytest
+
+    from herramientas.resumen_evaluacion import evaluar_ampliacion_d17
+
+    with pytest.raises(ValueError):
+        evaluar_ampliacion_d17(_pares((31, 32)), n_boot=10)
+    with pytest.raises(ValueError):
+        evaluar_ampliacion_d17(_pares((31, 31, 41, 42)), n_boot=10)
+    assert evaluar_ampliacion_d17(_pares(pasos=60_000), n_boot=10)["veredicto"] == "AÚN NO"
+
+
+def test_ampliacion_d17_no_cumple_si_el_limite_inferior_cruza_el_margen() -> None:
+    from herramientas.resumen_evaluacion import evaluar_ampliacion_d17
+
+    pares = _pares()
+    for _, nueva in pares:          # la nueva pierde el logro en la mitad de los episodios que lo tenían
+        for i, ep in enumerate(nueva["por_episodio"]):
+            if ep["logros"] and i % 4 == 0:
+                ep["logros"] = []
+    res = evaluar_ampliacion_d17(pares, n_boot=200)
+    assert res["delta"] < -0.3 and res["veredicto"] == "NO CUMPLE"
