@@ -15,6 +15,9 @@ ejecuta dos veces los primeros N pasos y falla si las decisiones difieren.
 operaciones (llamadas a ``Onda.control_vital``) a razón de OPS operaciones por milisegundo de plazo, y la misma semilla
 da la misma vida aunque la máquina esté cargada. Sin la opción, la guillotina sigue cortando por reloj.
 
+Semillas: las de validación ya gastadas (41 y 42; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con
+``--semilla-gastada``.
+
 El JSON guarda por episodio (``por_episodio``) los pasos, los latidos, la causa de muerte y los logros, para la
 comparación pareada de ``resumen_evaluacion.py --pareada``.
 
@@ -80,6 +83,8 @@ PERFILES = {
 }
 
 CONTABILIDADES = ("entorno", "latidos")   # qué cuenta el presupuesto: pasos del entorno (P0) o latidos (datos hasta v5)
+# Semillas de validación que ya decidieron (PUERTAS_CONDUCTA.md, apartado 5): no vuelven a decidir.
+GASTADAS = (41, 42)
 
 
 def es_de_paquete(objeto: Any, paquete: str) -> bool:
@@ -527,7 +532,7 @@ def verificar_determinismo(args: argparse.Namespace) -> int:
     return 1
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pasos", type=int, default=10000,
                         help="Presupuesto total: pasos del entorno (o latidos con --contar latidos)")
@@ -556,7 +561,13 @@ def main() -> int:
                         help="No calcula las constantes por sistema (O22); para medir su coste")
     parser.add_argument("--verificar-determinismo", type=int, default=None, metavar="N",
                         help="Ejecuta dos veces los primeros N pasos con la misma configuración y falla si las decisiones difieren")
-    args = parser.parse_args()
+    parser.add_argument("--semilla-gastada", action="store_true",
+                        help="Admite una semilla de validación ya gastada (41 y 42), que no vuelve a decidir: "
+                             "ver docs/PUERTAS_CONDUCTA.md, apartado 5")
+    args = parser.parse_args(argv)
+    if args.semilla in GASTADAS and not args.semilla_gastada:
+        parser.error(f"la semilla {args.semilla} es de validación y ya está gastada (no vuelve a decidir; "
+                     "docs/PUERTAS_CONDUCTA.md, apartado 5). Para usarla sin que decida: --semilla-gastada")
     if args.verificar_determinismo is not None:
         return verificar_determinismo(args)
 

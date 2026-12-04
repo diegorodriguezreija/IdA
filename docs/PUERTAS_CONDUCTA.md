@@ -1,0 +1,79 @@
+# Puertas de los pasos de conducta
+
+> Pausa de consolidación (4/12/2026), antes de M6. Redacción del arquitecto principal, con la revisión doble del segundo arquitecto. **Aprobado por el autor (4/12/2026).** Vive en `docs/PUERTAS_CONDUCTA.md`; `PROTOCOLO_MINIGRID.md`, `AGENTS.md`, `DISENO_COMPONENTES.md` (D17) y `HOJA_DE_RUTA.md` enlazan aquí. Manda sobre ellos **solo en los pasos de conducta**; los pasos de limpieza siguen con las reglas de siempre.
+
+## 1. Por qué
+
+En los pasos 4, 4b y 4c, mejoras claras quedaron atascadas por puertas sin potencia para un cambio de conducta: con 400 pares y un 25–30 % de discordantes, el IC de MiniGrid mide ±5 pp con Δ = 0; en Crafter, con unos 670 pares y una desviación típica por episodio de unos 16,5 pp, D17 de limpieza mide ±1,3 pp con Δ = 0. Las puertas estaban pensadas para cambios casi equivalentes (limpieza), en los que los episodios apenas cambian. Un paso de conducta cambia muchos episodios en las dos direcciones, y eso exige más muestra o un margen coherente con ella. Este documento fija ambos **antes** de medir M6.
+
+## 2. Qué es un paso de conducta
+
+El que cambia, a propósito, lo que el organismo hace (hoy: 3, 4, 4b, 4c, M6). Lo declara el encargo antes de medir. Un paso de limpieza (equivalencia OK esperada) sigue con D17 de limpieza tal cual.
+
+## 3. MiniGrid: dos fases fijadas de antemano
+
+La puerta exige que **todas** las tareas pasen. Con unas cinco tareas variables y un 80 % de potencia en cada una, una rama idéntica a `main` pasaría solo un 0,8⁵ ≈ 33 % de las veces. Por eso la potencia se fija por tarea en un 96 % (≈ 0,96⁵ ≈ 82 % conjunta), y solo se paga donde hace falta:
+
+1. **Fase 1:** todas las tareas de desarrollo de los niveles 1 y 2, 200 episodios por semilla de validación (400 pares), en las dos versiones.
+2. **Fase 2, automática, solo para las tareas NO CONCLUYENTE de la fase 1:** se amplían, en las dos versiones y con las mismas semillas, hasta los pares que dan un 96 % de potencia para el margen de 5 pp con la proporción de discordantes `d` observada en la fase 1 (mínimo 0,05): `n = (1,96 + 1,75)² · d / 0,05²`, redondeado hacia arriba a un múltiplo de 100 por semilla, con un máximo de 1000 por semilla (2000 pares). Con `d` = 0,30, unos 1650 pares.
+3. Los veredictos se dan con los pares finales. `resumen_minigrid.py` calcula el `n` de la fase 2 (orden nueva `muestra`) y lo escribe antes de medirla.
+
+**Veredictos**, sin cambios: MEJORA (McNemar), NO INFERIOR (límite inferior ≥ −5 pp, Newcombe 1998b), INFERIOR, NO CONCLUYENTE; la regla de **coste tolerado** sigue vigente. En los pasos de conducta, estas dos fases sustituyen a la ampliación única.
+
+## 4. Crafter: un filtro por paso y un control por fase
+
+| | D17 de limpieza (sin cambios) | D17 de conducta, por paso (nuevo) | Control de fase (nuevo) |
+|---|---|---|---|
+| Para qué | Refactorizaciones | Cada paso de conducta, como filtro | Lo acumulado en la fase, para que pérdidas pequeñas no se sumen sin verse |
+| Compara | Rama frente a `main` | Rama frente a `main` | `main` al cerrar la fase frente a `main` al empezarla |
+| Margen | −1,0 pp | **−1,5 pp** | **−1,0 pp** |
+| Media mínima | Δ ≥ −0,3 pp | Δ ≥ −0,3 pp | Δ ≥ −0,3 pp |
+| Semillas | 31 y 32, secuencial | **31, 32 y 33**, 100 000 pasos, sin parada temprana | El bloque de la fase (apartado 5), **7 semillas**, sin parada temprana |
+| Pares | ~670 | ~1000 | ~2350 |
+| IC | Secuencial (O'Brien-Fleming) | Pareado 95 %, bootstrap estratificado por semilla | Igual |
+| Potencia con Δ real 0 | ~30 % | ~80 % | ~80 % |
+| Coste | ~1 h | ~2,5 h (las dos versiones) | Una noche de máquina |
+
+Desviación típica de la diferencia por episodio: ≈ 16,5 pp (ampliación del paso 4c). **Referencia:** `main` medido con las mismas semillas.
+
+**Logros:** informan, no deciden. Se informan los 22 con su IC pareado y su p corregida por Holm; **un logro solo se cita como cambio (en un informe, el registro o la hoja de ruta) si su p de Holm es < 0,05**. Un logro que baja con p de Holm < 0,05 obliga a escribir su diagnóstico en el informe, sin bloquear.
+
+**Constantes O22:** se informan, no deciden.
+
+**Referencia del control de la fase actual:** `main` en **`ef9a235`**, el último commit antes del primer paso de conducta de la fase (paso 3), medido en las mismas 7 semillas (61–67). El control mide así todo lo que la fase cambió en Crafter: pasos 3, 4c y M6. Coste: 7 semillas en las dos versiones, unas 6 horas. Cada fase siguiente fija su commit de referencia al empezar, en `HOJA_DE_RUTA.md`.
+
+**Si el control de fase falla,** la fase no se cierra: se diagnostica con las semillas de desarrollo qué paso aportó la pérdida, antes de la evaluación reservada.
+
+## 5. Semillas, reservadas por bloques
+
+Cada bloque decide una sola vez. Una semilla de validación que ya decidió no vuelve a decidir. **Crafter 2000–2009 y MiniGrid 3000–3009 siguen reservadas para G5 (paso 7), fuera de todos los bloques.**
+
+| Mundo | Uso | Semillas | Estado |
+|---|---|---|---|
+| MiniGrid | Desarrollo | 31, 32 | En uso |
+| MiniGrid | Validación, gastadas | 41–42 (pasos 2, 3, 4 y 4b), 51–52 (paso 4c) | No vuelven a decidir |
+| MiniGrid | Validación por paso de conducta | **43–44** (M6), **45–46**, **47–48**, **53–54**, **55–56**, **57–58** | Una pareja por paso, en este orden |
+| MiniGrid | Validación de fin de fase | **81–84** | Fin de la fase actual; la fase siguiente, 85–88 |
+| MiniGrid | Reservadas | 3000–3009 | G5 |
+| Crafter | Desarrollo y D17 de limpieza | 31, 32 | En uso |
+| Crafter | D17 de conducta, por paso | 31, 32, 33 | Filtro de regresión: se repiten en cada paso (no seleccionan nada) |
+| Crafter | Validación, gastadas | 41, 42 (paso 1 y ampliación del 4c) | No vuelven a decidir |
+| Crafter | Control de fin de fase | **61–67** | Fin de la fase actual (tras M6); la fase siguiente, 71–77 |
+| Crafter | Reservadas | 2000–2009 | Evaluación publicable (paso 7) |
+| Crafter | Gastadas | 1000–1009 | M7 |
+
+## 6. Puerta de M6 (conjunta con la exploración del 4c)
+
+M6 se construye sobre la rama `conducta/explorar-c`. Su puerta compara **exploración + M6** frente a `main`:
+
+1. **Atribución en desarrollo** (31 y 32; Crafter 31): `main`, 4c y 4c + M6, con las tasas por tarea y los logros de Crafter. Solo informa.
+2. **MiniGrid en validación** (43 y 44, dos fases del apartado 3), con y sin manual: ninguna tarea INFERIOR; NO CONCLUYENTE según el coste tolerado; y el criterio propio de M6: éxito sin manual **por encima del azar** en al menos una tarea del nivel 2 (`--m6`).
+3. **Crafter, D17 de conducta por paso** (apartado 4).
+4. **Mundos vivos:** el barrido de hambre de siempre (archivos y mínimo, semillas 1–50; 4 o más muertes por hambre que `main`, no se fusiona).
+5. Sin segundo intento con las mismas semillas. Si falla, el resultado es negativo y se decide con el autor.
+
+Después de M6 viene el cierre de la fase: control de fase en Crafter (61–67), validación de fin de fase en MiniGrid (81–84) y, si pasan, la evaluación reservada de Crafter.
+
+## 7. Reglas que siguen igual
+
+Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta; mientras viva la rama de M6, ningún cambio de conducta en `main`.

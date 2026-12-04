@@ -19,7 +19,8 @@ semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida
 ``evaluar_crafter.py``.
 
 Semillas (``docs/PROTOCOLO_MINIGRID.md``, apartado 3): 31 y 32 de desarrollo, 41 y 42 de validación (43 y 44 cuando se
-gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza. Las tareas reservadas del apartado 4
+gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza. Las de validación ya gastadas (41, 42, 51 y
+52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con ``--semilla-gastada``. Las tareas reservadas del apartado 4
 (``TAREAS_RESERVADAS``) solo se ejecutan con ``--reservada``, que solo se usa en G5.
 
 Uso:
@@ -61,6 +62,8 @@ HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar"
          "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")
 EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
 RESERVADAS = range(3000, 3010)   # semillas reservadas de MiniGrid (G5, PROTOCOLO_MINIGRID.md)
+# Semillas de validación que ya decidieron (PUERTAS_CONDUCTA.md, apartado 5): no vuelven a decidir.
+GASTADAS = (41, 42, 51, 52)
 LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
 
 
@@ -213,9 +216,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--reservada", action="store_true",
                         help="Admite las tareas reservadas (solo G5, PROTOCOLO_MINIGRID.md)")
+    parser.add_argument("--semilla-gastada", action="store_true",
+                        help="Admite una semilla de validación ya gastada (41, 42, 51 y 52), que no vuelve a decidir: "
+                             "ver docs/PUERTAS_CONDUCTA.md, apartado 5")
     args = parser.parse_args(argv)
     if args.semilla in RESERVADAS:
         parser.error("las semillas 3000 a 3009 están reservadas (G5, PROTOCOLO_MINIGRID.md)")
+    if args.semilla in GASTADAS and not args.semilla_gastada:
+        parser.error(f"la semilla {args.semilla} es de validación y ya está gastada (no vuelve a decidir; "
+                     "docs/PUERTAS_CONDUCTA.md, apartado 5). Para usarla sin que decida: --semilla-gastada")
     reservadas = [e for e in (args.entorno or []) if e in TAREAS_RESERVADAS]
     if reservadas and not args.reservada:
         parser.error(f"tareas reservadas (solo G5, PROTOCOLO_MINIGRID.md, apartado 4): {', '.join(reservadas)}")
