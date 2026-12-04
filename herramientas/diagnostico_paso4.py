@@ -9,7 +9,9 @@ cambia la conducta. Por episodio:
 - ``paso_mapa``: primer paso en que la meta está en el mapa local del cuerpo (sección «cuadricula» de la Memoria);
 - ``donde_meta``: si la memoria de lugares llegó a saber dónde está la meta (``Memoria.donde_esta``, la que lee
   ``RecordarComida``);
-- ``latidos_perdida``: latidos con la meta en el mapa y fuera de la vista; ``ganadores_perdida``: quién ganó el Tribunal en
+- ``paso_donde``: primer paso en que la memoria de lugares sabe dónde está la meta; ``recordando``: latidos en que gana
+  una acción cuyo motivo es recordar o volver a lo recordado (``RecordarComida`` o ``acercarse_a_clase`` de S3);
+- ``latidos_perdida``:latidos con la meta en el mapa y fuera de la vista; ``ganadores_perdida``: quién ganó el Tribunal en
   ellos;
 - ganadores por tramo del episodio: hambre absoluta 0 (< 30 % del plazo), de 30 % a 54,5 % y desde 54,5 % (hambre ≥ 0,35);
 - ``recordar_posible``: latidos en que ``RecordarComida`` tendría ruta si no hubiera umbral de hambre (dónde está la meta
@@ -62,7 +64,7 @@ def ejecutar(args: argparse.Namespace) -> int:
                             con_experiencia=True)
             org.ops_por_ms = args.plazo_logico
             maximo = int(m.diagnostico()["max_pasos"])
-            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "latidos_perdida": 0,
+            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "paso_donde": None, "recordando": 0, "latidos_perdida": 0,
                                  "ganadores_perdida": Counter(), "ganadores_tramo": {n: Counter() for _, _, n in TRAMOS},
                                  "recordar_posible": 0, "hambre_al_perder": None, "impulso_tramo": {n: [] for _, _, n in TRAMOS}}
 
@@ -78,8 +80,13 @@ def ejecutar(args: argparse.Namespace) -> int:
                     e["paso_mapa"] = paso
                 donde = o.memoria.donde_esta("meta")
                 e["donde_meta"] = e["donde_meta"] or donde is not None
+                if donde is not None and e["paso_donde"] is None:
+                    e["paso_donde"] = paso
                 accion = onda.ef("Accion").get("Accion")
                 origen = ev._origen(onda, accion) if accion is not None else "sin acción"
+                motivo = str(accion.carga.get("motivo", "")) if accion is not None else ""
+                if "recordar" in motivo or "recordado" in motivo:
+                    e["recordando"] += 1
                 e["ganadores_tramo"][_tramo(frac)][origen] += 1
                 imp = onda.ef("Impulso").get("hambre")
                 if imp is not None:
@@ -100,7 +107,7 @@ def ejecutar(args: argparse.Namespace) -> int:
             filas.append({"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]),
                           "causa_fin": diag["causa_fin"] or "latidos agotados", "pasos": diag["pasos"], "max_pasos": maximo,
                           "latidos_cortados": int(org.contadores["guillotinas"]),
-                          "paso_vista": e["paso_vista"], "paso_mapa": e["paso_mapa"], "donde_meta": e["donde_meta"],
+                          "paso_vista": e["paso_vista"], "paso_mapa": e["paso_mapa"], "donde_meta": e["donde_meta"], "paso_donde": e["paso_donde"], "recordando": e["recordando"],
                           "latidos_perdida": e["latidos_perdida"], "hambre_al_perder": e["hambre_al_perder"],
                           "ganadores_perdida": dict(e["ganadores_perdida"].most_common(6)),
                           "ganadores_tramo": {n: dict(c.most_common(6)) for n, c in e["ganadores_tramo"].items()},
