@@ -27,6 +27,12 @@ class Seccion:
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
         return None
 
+    def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
+        """Paso 4b (volver a lo visto): ubicaciones contiguas a ``ubicacion`` por las que la sección sabe que se puede
+        pasar aunque no se hayan recorrido (p. ej. lo visto del mapa de un cuerpo), y ``destino`` si es contiguo. La ruta
+        de la memoria de lugares las suma a sus transiciones. Por defecto, ninguna."""
+        return []
+
 
 def admitir(autor: str, admitidos: frozenset, que: str) -> None:
     """Escrituras delegadas (D7): el autor de cada una debe estar entre los que admite su dueño."""

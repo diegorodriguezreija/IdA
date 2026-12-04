@@ -7,7 +7,7 @@ propio cuerpo. Escriben en ella ``ModeloDirecto`` y ``MapaLocal``; leerla es lib
 from typing import Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.memoria import Seccion
-from ida.cuerpos.cuadricula.geometria import DIRECCIONES, Pos
+from ida.cuerpos.cuadricula.geometria import DIRECCIONES, Pos, pos_de
 from ida.nucleo.vocabulario import Verbo
 
 
@@ -23,6 +23,22 @@ class MapaCuadricula(Seccion):
         self.cierres: Set[Pos] = set()              # casillas cerradas por el propio individuo
         self.yo_previo: Optional[Tuple[Pos, Optional[Pos]]] = None   # posición y orientación del latido anterior
         self.pisadas: Set[str] = set()              # paso 4b: clases de casilla sobre las que ha estado el propio cuerpo
+
+    def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
+        """Paso 4b (volver a lo visto): las ubicaciones ``<nombre>_x_y`` contiguas a ``ubicacion`` cuya casilla se ha visto
+        y es de una clase transitable, y ``destino`` si es contiguo (el último paso es entrar en él, aunque su clase no se
+        haya probado). Así la ruta de la memoria de lugares llega a lo visto de lejos, no solo a lo pisado."""
+        aqui = pos_de(ubicacion)
+        if aqui is None:
+            return []
+        nombre = str(ubicacion).rsplit("_", 2)[0]
+        fin = pos_de(destino)
+        vecinos = []
+        for dx, dy in DIRECCIONES:
+            v = (aqui[0] + dx, aqui[1] + dy)
+            if v == fin or self.transitable(self.casillas.get(v)) is True:
+                vecinos.append(f"{nombre}_{v[0]}_{v[1]}")
+        return vecinos
 
     def no_probada(self, clase: Optional[str]) -> bool:
         """Paso 4b: una clase de casilla vista que el cuerpo nunca ha pisado y que, a su lado, no se ha visto cerrada al
