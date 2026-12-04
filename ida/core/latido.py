@@ -241,9 +241,24 @@ class Organismo:
             if self._ubicacion_previa and self._ubicacion_previa != ubicacion:
                 self.memoria.registrar_transicion(self._ubicacion_previa, ubicacion, ctx.latido)
             self._ubicacion_previa = ubicacion
+            # Memoria de lo visto (paso 4, B1; memoria de la posición de los objetos): lo que está al alcance, aquí; lo
+            # que se ve lejos, donde el cuerpo sabe que está (``Cuerpo.ubicacion_de``), la instancia más próxima de cada
+            # clase. Lo que está al alcance manda sobre lo lejano de su clase. Sin cuerpo que lo sepa, como antes.
+            cerca: Set[str] = set()
+            lejos: Dict[str, Tuple[float, str]] = {}
             for e in ctx.onda.ev("Exterocepcion").values():
-                if e.rasgo("lugar") < 0.5 and e.rasgo("proximidad") >= 0.9:
+                if e.rasgo("lugar") >= 0.5:
+                    continue
+                if e.rasgo("proximidad") >= 0.9:
                     self.memoria.registrar_donde(e.clase, ubicacion, ctx.latido)
+                    cerca.add(e.clase)
+                    continue
+                donde = ctx.espacio.ubicacion_de(e, ubicacion)
+                if donde and e.rasgo("proximidad") > lejos.get(e.clase, (-1.0, ""))[0]:
+                    lejos[e.clase] = (e.rasgo("proximidad"), donde)
+            for clase, (_, donde) in lejos.items():
+                if clase not in cerca:
+                    self.memoria.registrar_donde(clase, donde, ctx.latido)
         previa = ctx.onda.ei("Accion").get("Accion")
         if self.con_experiencia and self.memoria.activa:
             for comp in self._aprenden("cuerpo"):   # D6, fase «cuerpo» (D10; cuadrícula: ModeloDirecto, MapaLocal)

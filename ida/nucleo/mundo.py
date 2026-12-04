@@ -76,6 +76,12 @@ class Cuerpo:
     def percibidas(self, postura: Optional[Dict[str, Any]]) -> Optional[Set[Any]]:
         return None
 
+    def ubicacion_de(self, entidad: Any, ubicacion: str) -> Optional[str]:
+        """Paso 4 (B1, memoria de lo visto): la ubicación, en los identificadores de ubicación del mundo, donde está una
+        entidad percibida (una pieza ``Exterocepcion``), sabiendo la propia (``ubicacion``); None si el cuerpo no lo sabe.
+        Por defecto None: sin espacio, solo se anota dónde está lo que está al alcance."""
+        return None
+
     def componentes(self) -> Dict[str, List["Componente"]]:
         return {}
 

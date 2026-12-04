@@ -97,6 +97,16 @@ class Cuadricula(Cuerpo):
             return {(int(k[0]), int(k[1])) for k in crudas}
         return None
 
+    @staticmethod
+    def ubicacion_de(entidad: Any, ubicacion: str) -> Optional[str]:
+        """Paso 4 (B1): ``<nombre>_x_y`` de la casilla de la entidad (``datos["pos"]``, en el marco de la odometría), con el
+        nombre de la ubicación propia; None si la ubicación propia o la entidad no llevan posición."""
+        aqui = pos_de(ubicacion)
+        pos = (getattr(entidad, "carga", None) or {}).get("datos", {}).get("pos")
+        if aqui is None or not isinstance(pos, (list, tuple)) or len(pos) != 2:
+            return None
+        return f"{str(ubicacion).rsplit('_', 2)[0]}_{int(pos[0])}_{int(pos[1])}"
+
     def motor(self) -> Optional[Motor]:
         return self._motor
 
