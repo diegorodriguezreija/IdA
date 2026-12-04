@@ -64,7 +64,7 @@ def ejecutar(args: argparse.Namespace) -> int:
                             con_experiencia=True)
             org.ops_por_ms = args.plazo_logico
             maximo = int(m.diagnostico()["max_pasos"])
-            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "paso_donde": None, "recordando": 0, "latidos_perdida": 0,
+            e: Dict[str, Any] = {"paso_vista": None, "paso_mapa": None, "donde_meta": False, "paso_donde": None, "recordando": 0, "junto_meta": 0, "latidos_perdida": 0,
                                  "ganadores_perdida": Counter(), "ganadores_tramo": {n: Counter() for _, _, n in TRAMOS},
                                  "recordar_posible": 0, "hambre_al_perder": None, "impulso_tramo": {n: [] for _, _, n in TRAMOS}}
 
@@ -72,6 +72,8 @@ def ejecutar(args: argparse.Namespace) -> int:
                 paso = int(m._base.step_count)
                 frac = paso / maximo
                 vista = any(p.carga.get("clase") == "meta" for p in onda.ev("Exterocepcion").values())
+                if any(p.carga.get("clase") == "meta" and p.rasgo("proximidad") >= 0.9 for p in onda.ev("Exterocepcion").values()):
+                    e["junto_meta"] += 1
                 mapa = o.memoria.seccion("cuadricula") if o.memoria.tiene_seccion("cuadricula") else None
                 en_mapa = mapa is not None and "meta" in set(mapa.casillas.values())
                 if vista and e["paso_vista"] is None:
@@ -108,7 +110,7 @@ def ejecutar(args: argparse.Namespace) -> int:
                           "causa_fin": diag["causa_fin"] or "latidos agotados", "pasos": diag["pasos"], "max_pasos": maximo,
                           "latidos_cortados": int(org.contadores["guillotinas"]),
                           "paso_vista": e["paso_vista"], "paso_mapa": e["paso_mapa"], "donde_meta": e["donde_meta"],
-                          "paso_donde": e["paso_donde"], "recordando": e["recordando"],
+                          "paso_donde": e["paso_donde"], "recordando": e["recordando"], "junto_meta": e["junto_meta"],
                           "latidos_perdida": e["latidos_perdida"], "hambre_al_perder": e["hambre_al_perder"],
                           "ganadores_perdida": dict(e["ganadores_perdida"].most_common(6)),
                           "ganadores_tramo": {n: dict(c.most_common(6)) for n, c in e["ganadores_tramo"].items()},
@@ -144,7 +146,8 @@ def resumir(rutas: List[str]) -> int:
                   f" la pierden de vista con ella en el mapa {sum(1 for f in grupo if f['latidos_perdida'] > 0)};"
                   f" memoria de lugares sabe dónde está {sum(1 for f in grupo if f['donde_meta'])};"
                   f" RecordarComida tendría ruta (sin umbral) en {sum(1 for f in grupo if f['recordar_posible'] > 0)};"
-                  f" casillas visitadas media {sum(f['casillas_visitadas'] for f in grupo) / n:.1f}")
+                  f" casillas visitadas media {sum(f['casillas_visitadas'] for f in grupo) / n:.1f};"
+                  f" con la meta al lado alguna vez {sum(1 for f in grupo if f.get('junto_meta', 0) > 0)}")
         perdida: Counter = Counter()
         for f in fallos:
             perdida.update(f["ganadores_perdida"])
