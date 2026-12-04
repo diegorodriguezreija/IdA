@@ -24,9 +24,10 @@ class Estrategia(Componente):
       o al agotarse (agotada; no se vuelve a elegir durante ``Perfil.enfriamiento_estrategia``). Se agota con el
       agotamiento lleno y pasada la gracia.
     - Frustración (paso 3; Amsel, 1958): el agotamiento con que se cerró una estrategia es un estado del organismo respecto
-      a esa conducta y ese impulso. Si vuelve a activarse sin que la necesidad haya bajado desde entonces, vuelve con ese
-      agotamiento, no con 0: reiniciarla no borra la frustración ni devuelve el plus de continuidad del Tribunal. Si la
-      necesidad bajó (o se completó), se olvida.
+      a esa conducta y ese impulso. Si vuelve a activarse dentro de ``Perfil.enfriamiento_estrategia`` latidos desde ese
+      abandono y sin que la necesidad haya bajado, vuelve con ese agotamiento, no con 0: reiniciarla no borra la
+      frustración ni devuelve el plus de continuidad del Tribunal. Si la necesidad bajó (o se completó), o pasó ese tiempo,
+      se olvida y vuelve con 0 (inspirado en la recuperación espontánea, Pavlov, 1927). Empieza vacía en cada vida.
     - Agotar una estrategia de Seguridad cambia de estrategia, no abandona el impulso; si todas
       las elegibles están agotadas, último recurso innato (quedarse quieto o huir).
     - Si nada es elegible para un impulso en un mundo que no deja esperar, último recurso genérico
@@ -50,7 +51,8 @@ class Estrategia(Componente):
         self.impulso_critico = impulso_critico
         self.valor: Dict[Tuple[str, str], float] = {}
         self.enfriando: Dict[Tuple[str, str], int] = {}
-        self.frustracion: Dict[Tuple[str, str], Tuple[float, float]] = {}   # (impulso, nombre) -> (agotamiento, intensidad) al agotarse
+        # (impulso, nombre) -> (agotamiento, intensidad, latido) al agotarse: vacía en cada vida (un Componente por vida)
+        self.frustracion: Dict[Tuple[str, str], Tuple[float, float, int]] = {}
 
     def reactiva(self, ctx: Contexto) -> None:
         onda, perfil = ctx.onda, ctx.perfil
@@ -86,12 +88,12 @@ class Estrategia(Componente):
             elif plan is not None and plan["fallido"]:
                 self._cerrar(ctx, p, est.AGOTADA)       # el plan falló tras rehacerse
                 self.enfriando[(c["impulso"], c["nombre"])] = ctx.latido + perfil.enfriamiento_estrategia
-                self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad)
+                self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad, ctx.latido)
                 notas["abandonos"].append(c["nombre"])
             elif c["agotamiento"] >= 1.0 and ctx.latido - c["inicio"] >= perfil.gracia_estrategia and (definicion is None or definicion.agotable):
                 self._cerrar(ctx, p, est.AGOTADA)
                 self.enfriando[(c["impulso"], c["nombre"])] = ctx.latido + perfil.enfriamiento_estrategia
-                self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad)
+                self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad, ctx.latido)
                 notas["abandonos"].append(c["nombre"])
             elif definicion is None or not definicion.elegible(ctx, c["impulso"], intensidad):
                 self._cerrar(ctx, p, est.SIN_OBJETO)
@@ -166,21 +168,22 @@ class Estrategia(Componente):
 
     def _activar(self, ctx: Contexto, definicion: Definicion, impulso: str, intensidad: float, objetivo: float,
                  ctx_paso: bool = False) -> Pieza:
-        agotamiento = self._frustracion(impulso, definicion.nombre, intensidad)
+        agotamiento = self._frustracion(impulso, definicion.nombre, intensidad, ctx.latido, ctx.perfil.enfriamiento_estrategia)
         p = est.nueva(self.sistema, definicion, impulso, intensidad, objetivo, ctx.latido, agotamiento=agotamiento)
         if ctx_paso:      # fase inicial de su máquina de estados
             p = est.nueva(self.sistema, definicion, impulso, intensidad, objetivo, ctx.latido, paso=definicion.paso(ctx, p),
                           agotamiento=agotamiento)
         return ctx.onda.activar(p, self)
 
-    def _frustracion(self, impulso: str, nombre: str, intensidad: float) -> float:
-        """Agotamiento con que vuelve una conducta: el de su último abandono si la necesidad no ha bajado desde entonces
-        (no hubo progreso); si bajó, la frustración se olvida y vuelve con 0."""
+    def _frustracion(self, impulso: str, nombre: str, intensidad: float, latido: int, enfriamiento: int) -> float:
+        """Agotamiento con que vuelve una conducta: el de su último abandono si vuelve dentro del enfriamiento
+        (``latido`` − abandono ≤ ``enfriamiento``) y la necesidad no ha bajado desde entonces (no hubo progreso). Si bajó o
+        pasó ese tiempo, la frustración se olvida y vuelve con 0 (inspirado en la recuperación espontánea, Pavlov, 1927)."""
         previa = self.frustracion.get((impulso, nombre))
         if previa is None:
             return 0.0
-        agotamiento, intensidad_al_cerrar = previa
-        if intensidad < intensidad_al_cerrar - 1e-9:
+        agotamiento, intensidad_al_cerrar, abandono = previa
+        if intensidad < intensidad_al_cerrar - 1e-9 or latido - abandono > enfriamiento:
             del self.frustracion[(impulso, nombre)]
             return 0.0
         return agotamiento
