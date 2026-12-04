@@ -12,7 +12,9 @@ la caída (31 − validación) con su IC 95 % de Newcombe (1998a, método 10) y 
 ``pareada`` (apartado 6): JSON de la referencia y de la versión nueva (cada una, sus JSON de validación). Empareja los
 episodios por su semilla de episodio (``semilla`` de cada fila) dentro de cada tarea y configuración. Por tarea:
 discordantes, prueba exacta de McNemar, diferencia (nueva − referencia) con su IC 95 % de Newcombe (1998b, método 10) y
-el veredicto: MEJORA (más éxitos y p < 0,05 bilateral), NO INFERIOR (límite inferior > −5 puntos) o INFERIOR.
+el veredicto: MEJORA (más éxitos y p < 0,05 bilateral), NO INFERIOR (límite inferior > −5 puntos), INFERIOR (límite
+superior < 0, o p < 0,05 con menos éxitos) o NO CONCLUYENTE (el IC cruza el margen sin ser INFERIOR; ampliación del
+4/12/2026, apartado 6).
 ``--objetivo TAREA`` fija la tarea en la que se pide mejora; el resto debe ser no inferior. ``--m6`` añade el criterio
 de M6 sobre los JSON de la versión nueva: el límite inferior de Wilson de la tasa sin manual por encima del límite
 superior del azar, en la misma tarea y semillas.
@@ -340,6 +342,19 @@ def sobreajuste(desarrollo: Sequence[Dict[str, Any]], validacion: Sequence[Dict[
                                       "faltan": faltan}
 
 
+def veredicto_pareado(mejora: bool, no_inferior: bool, b: int, c: int, p: float, hi: float) -> str:
+    """Apartado 6 (con la ampliación del 4/12/2026). MEJORA y NO INFERIOR como antes. Si no es ninguna de las dos:
+    INFERIOR si el límite superior del IC es < 0 o si McNemar da p < 0,05 con menos éxitos en la nueva (c > b); si no,
+    NO CONCLUYENTE (el IC cruza el margen de −5 puntos sin ser inferior), que da derecho a la ampliación única."""
+    if mejora:
+        return "MEJORA"
+    if no_inferior:
+        return "NO INFERIOR"
+    if hi < 0 or (p < ALFA and c > b):
+        return "INFERIOR"
+    return "NO CONCLUYENTE"
+
+
 def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]], objetivo: Optional[str] = None,
             m6: bool = False) -> Tuple[str, Dict[str, Any]]:
     """Apartado 6. Devuelve (Markdown, resultado)."""
@@ -354,7 +369,9 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
     lineas.append(f"Semillas: {', '.join(map(str, sorted({d['semilla'] for d in nueva})))}. Episodios emparejados por "
                   "su semilla de episodio. Diferencia = nueva − referencia.")
     lineas.append(f"MEJORA: más éxitos y McNemar exacto p < {str(ALFA).replace('.', ',')} bilateral. "
-                  f"NO INFERIOR: límite inferior del IC 95 % de Newcombe (1998b) > {pct(MARGEN_NO_INFERIORIDAD)} pp.")
+                  f"NO INFERIOR: límite inferior del IC 95 % de Newcombe (1998b) > {pct(MARGEN_NO_INFERIORIDAD)} pp. "
+                  "INFERIOR: límite superior del IC < 0, o McNemar p < 0,05 con menos éxitos. NO CONCLUYENTE: el IC "
+                  "cruza el margen sin ser INFERIOR (se amplía una sola vez, apartado 6).")
     lineas.append("")
     comunes = sorted(set(g_ref) & set(g_nue), key=lambda k: (CONFIGURACIONES.index(k[0]), _pos(k[1])))
     solo = sorted((set(g_ref) ^ set(g_nue)))
@@ -382,7 +399,7 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
         dif, lo, hi = newcombe_pareadas(a, b, c, d)
         mejora = (a + b) > (a + c) and p < ALFA
         no_inferior = lo > MARGEN_NO_INFERIORIDAD
-        veredicto = "MEJORA" if mejora else ("NO INFERIOR" if no_inferior else "INFERIOR")
+        veredicto = veredicto_pareado(mejora, no_inferior, b, c, p, hi)
         lineas.append(f"| {t} | {celda_tasa(a + c, n)} | {celda_tasa(a + b, n)} | {b} | {c} | {f"{p:.4f}".replace(".", ",")} | {pct(dif)} | "
                       f"{ic((lo, hi))} | {veredicto} |")
         filas_res.append({"configuracion": conf, "entorno": t, "tabla": (a, b, c, d), "p": p, "dif": dif,
@@ -397,16 +414,17 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
         lineas.append(f"**INCOMPLETA:** faltan con manual en las dos versiones: {', '.join(faltan)}.")
     else:
         inferiores = [t for t, r in manual.items() if t != objetivo and not r["no_inferior"]]
+        resto = ("no inferior en todas" if not inferiores else
+                 "; ".join(f"{manual[t]['veredicto'].lower()} en {t}" for t in inferiores))
         if objetivo is None:
             global_ = "CUMPLE" if not inferiores else "NO CUMPLE"
             lineas.append(f"Sin tarea objetivo: no inferioridad en todas las tareas. **{global_}**"
-                          + (f" (inferiores: {', '.join(inferiores)})." if inferiores else "."))
+                          + (f" ({resto})." if inferiores else "."))
         else:
             ok_obj = manual[objetivo]["mejora"]
             global_ = "CUMPLE" if ok_obj and not inferiores else "NO CUMPLE"
             lineas.append(f"Tarea objetivo {objetivo}: {'MEJORA' if ok_obj else 'sin mejora significativa'}. "
-                          f"Resto: {'no inferior en todas' if not inferiores else 'inferior en ' + ', '.join(inferiores)}."
-                          f" **{global_}**")
+                          f"Resto: {resto}. **{global_}**")
     if solo:
         lineas += ["", "Tareas solo en una de las dos versiones (no se comparan): "
                    + ", ".join(f"{t} ({c})" for c, t in solo)]

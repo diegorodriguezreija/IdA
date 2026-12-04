@@ -225,6 +225,29 @@ def test_pareada_veredictos() -> None:
     assert res["veredicto"] == "CUMPLE" and all(r["veredicto"] == "NO INFERIOR" for r in res["tareas"])
 
 
+@pytest.mark.parametrize("mejora,no_inferior,b,c,p,hi,esperado", [
+    (True, True, 30, 5, 0.0001, 0.1, "MEJORA"),
+    (False, True, 5, 5, 1.0, 0.03, "NO INFERIOR"),
+    (False, False, 5, 30, 0.0001, -0.02, "INFERIOR"),        # límite superior < 0
+    (False, False, 40, 60, 0.04, 0.004, "INFERIOR"),         # p < 0,05 con menos éxitos, aunque el IC toque el 0
+    (False, False, 60, 40, 0.04, 0.09, "NO CONCLUYENTE"),    # p < 0,05 pero con más éxitos: no es inferior
+    (False, False, 38, 42, 0.74, 0.034, "NO CONCLUYENTE"),   # el IC cruza el margen de −5 sin ser inferior
+])
+def test_veredicto_pareado(mejora: bool, no_inferior: bool, b: int, c: int, p: float, hi: float, esperado: str) -> None:
+    assert rm.veredicto_pareado(mejora, no_inferior, b, c, p, hi) == esperado
+
+
+def test_pareada_no_concluyente_cuenta_como_no_cumple() -> None:
+    """Pocos pares con discordantes equilibrados: el IC cruza −5 puntos sin ser inferior. La puerta no se cumple (hasta la
+    ampliación), pero el veredicto de la tarea es NO CONCLUYENTE, no INFERIOR."""
+    ref = [_todas("manual", s, 10, 5) for s in (41, 42)]
+    nueva = [_todas("manual", s, 10, 5, {TAREAS[0]: 4}) for s in (41, 42)]
+    texto, res = rm.pareada(ref, nueva)
+    por = {r["entorno"]: r for r in res["tareas"]}
+    assert por[TAREAS[0]]["veredicto"] == "NO CONCLUYENTE"
+    assert res["veredicto"] == "NO CUMPLE" and "no concluyente en" in texto
+
+
 def test_pareada_rechaza_semillas_distintas() -> None:
     ref = [_todas("manual", 41, 10, 5)]
     with pytest.raises(rm.ErrorProtocolo):
