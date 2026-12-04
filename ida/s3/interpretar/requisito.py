@@ -247,6 +247,10 @@ class Requisitos(Seccion):
             return 0.0 if probados is None or contexto in probados else 1.0
         return 1.0
 
+    def conocidos(self) -> int:
+        """M6-2: los requisitos conocidos y, de cada par probado sin efecto, los contextos en que se probó."""
+        return len(self.requisitos) + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
+
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
         return {k for k in self.estorbos.get((verbo, objetivo), set()) if inventario.get(k, 0.0) >= 1}

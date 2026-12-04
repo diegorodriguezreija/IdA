@@ -82,6 +82,7 @@ class Organismo:
         self._ali_ep = self.soma.alimentacion
         self.contadores: Dict[str, int] = {"miedo": 0, "calma": 0, "hambre": 0, "guillotinas": 0, "dormido": 0, "plus_decide": 0}
         self._ubicacion_previa: Optional[str] = None
+        self._saber_previo: Optional[int] = None     # M6-2: lo que sabía la memoria en el latido anterior
         self.al_dormir: Optional[Callable[["Organismo"], Any]] = None   # callback opcional (persistencia)
         self._corto_plazo: deque[Any] = deque(maxlen=max(0, self.perfil.corto_plazo))
 
@@ -140,6 +141,7 @@ class Organismo:
             if self.con_experiencia and self.perfil.mecanismos.expectativa:
                 self._contrastar(ctx)
             self._plasticidad(ctx)
+            self._curiosidad(ctx)
 
         # 5. Cognición (o sueño)
         if soma.dormido:
@@ -227,6 +229,16 @@ class Organismo:
         de ``montados``. Las fases «cuerpo» y «efecto» corren antes, dentro de ``_aprender``."""
         for c in self._aprenden("general"):
             c.aprender(ctx)
+
+    def _curiosidad(self, ctx: Contexto) -> None:
+        """M6-2: el saber nuevo de este latido (lo que sube ``Memoria.saber_conocido``, más las sorpresas) mueve la
+        curiosidad del soma (``Soma.aprender_curiosidad``). Sin experiencia o sin memoria, no se aprende: no cambia."""
+        if not self.con_experiencia or not self.memoria.activa:
+            return
+        saber = self.memoria.saber_conocido()
+        nuevo = max(0, saber - self._saber_previo) if self._saber_previo is not None else 0
+        self._saber_previo = saber
+        ctx.soma.aprender_curiosidad(float(nuevo + len(ctx.onda.ev("Sorpresa"))))
 
     def _ver_clases(self, ctx: Contexto) -> None:
         """Plasticidad del Core (D7): familiaridad por clase de cada entidad percibida (una pieza ``Exterocepcion`` por

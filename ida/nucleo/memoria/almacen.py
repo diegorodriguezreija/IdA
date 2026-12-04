@@ -127,6 +127,11 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             valor = max(valor, self.REAPERTURA)
         return max(0.0, min(1.0, valor))
 
+    def saber_conocido(self) -> int:
+        """M6-2: cuántos pares conoce la memoria: los recuerdos agregados por (verbo, clase) y lo que saben las secciones
+        (``Seccion.conocidos``). Lo que sube de un latido a otro es saber nuevo; repetir lo sabido no lo sube."""
+        return len(self.registros) + sum(s.conocidos() for _, s in self._secciones.values())
+
     def reabrir(self, verbo: Verbo, clase: str) -> None:
         """M6-1: una sorpresa sobre (verbo, clase) lo reabre (``REAPERTURA``)."""
         if self.activa and clase:

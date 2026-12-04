@@ -41,6 +41,11 @@ class Seccion:
         (``Memoria.incertidumbre``). Por defecto, None."""
         return None
 
+    def conocidos(self) -> int:
+        """M6-2: cuántos pares (verbo, clase, contexto) sabe la sección por lo vivido o por el manual. Lo que sube de un
+        latido a otro es saber nuevo (``Memoria.saber_conocido``). Por defecto, 0."""
+        return 0
+
 
 def admitir(autor: str, admitidos: frozenset, que: str) -> None:
     """Escrituras delegadas (D7): el autor de cada una debe estar entre los que admite su dueño."""

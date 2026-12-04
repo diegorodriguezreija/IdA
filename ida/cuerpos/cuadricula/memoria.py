@@ -70,6 +70,10 @@ class MapaCuadricula(Seccion):
             return None
         return 1.0 if self.no_probada(clase) else 0.0
 
+    def conocidos(self) -> int:
+        """M6-2: las clases de casilla cuyo paso se sabe por lo vivido (pisadas o vistas cerradas al paso)."""
+        return len(self.pisadas | {c for c, n in self.paso_bloqueado.items() if n > 0})
+
     def transitable(self, clase: Optional[str]) -> Optional[bool]:
         """Si se puede pasar por una casilla de ``clase``: sí si alguna vez fue un lugar (casilla a la que ir); no si,
         vacía, nunca lo fue; None si no hay pruebas."""
