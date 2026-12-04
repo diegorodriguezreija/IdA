@@ -2,7 +2,8 @@
 
 - **Crafter (pruebas del cuerpo).** Una «prueba» es un latido en que la Acción ejecutada la propone ``explorar``, es un
   MOVER y su objetivo es el primer paso del cuerpo hacia una casilla de una clase no probada (la misma definición que
-  ``diagnostico_paso4c.py``, con su copia de la búsqueda; desde M6-3, con ``mapa.mejor_destino``, que da la clase). Por cada vida y clase: latidos de prueba, tramos (latidos de
+  ``diagnostico_paso4c.py``, con su copia de la búsqueda; desde M6-3, con ``mapa.mejor_destino``, que da la clase).
+  Por cada vida y clase: latidos de prueba, tramos (latidos de
   prueba seguidos de la misma clase; un tramo nuevo empieza si el latido anterior no fue una prueba de esa clase), si la
   clase quedó pisada al final de la vida, y en qué parte de la vida caen las pruebas.
 - **MiniGrid (balbuceo de S3).** Cada propuesta del balbuceo de ``PerseguirMetas`` («metas: probar a …»): su par
