@@ -16,7 +16,7 @@ from ida.s3.comun import (
     inventario,
     ir_por_el_mapa,
 )
-from ida.s3.interpretar.requisito import Requisitos
+from ida.s3.interpretar.requisito import Requisitos, cargando
 from ida.sistemas.piezas import al_alcance, lugares, mejor
 
 
@@ -501,13 +501,14 @@ class PerseguirMetas(ConPropuestas):
         el cuerpo sepa hacer sobre una cosa (``Motor.actua_sobre_cosa``) sobre lo que hay delante y, con ``alrededor``, sobre
         las cosas al alcance, cuyo uso no se conoce en esta vida: (verbo, clase) sin requisito (nunca ha tenido efecto ni lo
         declara el manual) y sin intentos fallidos. Lo que aprende la sección «requisitos» del resultado es el freno: con
-        efecto o sin él, (verbo, clase) ya no se prueba."""
+        efecto o sin él, (verbo, clase) ya no se prueba.
+
+        **M6-1b.** Lo que no se sabe lo dice la memoria (``Memoria.incertidumbre``, con lo que se lleva): un intento fallido
+        con las manos vacías no impide probar llevando otra cosa, y una sorpresa reabre lo que se sabía."""
         cosas = _cosas(ctx)
         if any(p.rasgo("peligro") > 0.0 for p in cosas):
             return None
-        req = self._requisitos(ctx)
-        reqs = req.requisitos if req is not None else {}
-        intentos = req.intentos if req is not None else {}
+        contexto = cargando(ctx)
         motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
         verbos = [v for v in self.VERBOS_PROBAR if v in ctx.verbos and (motor is None or motor.actua_sobre_cosa(v))]
         d = delante(ctx)
@@ -516,9 +517,9 @@ class PerseguirMetas(ConPropuestas):
             candidatas = [(p.id, p.clase) for p in sorted(cosas, key=lambda q: (q.id != frente, q.id)) if al_alcance(p) or p.id == frente]
         else:             # lo que hay delante, sea lo que sea (como el balbuceo de 5.2 c)
             candidatas = [(str(d["id"]), str(d["clase"]))] if d is not None else []
-        for pieza_id, clase in candidatas:
+        for pieza_id, clase in candidatas:     # M6-1b: lo que no se sabe, según la memoria (con lo que se lleva)
             for verbo in verbos:
-                if (verbo, clase) not in reqs and (verbo, clase) not in intentos:
+                if ctx.memoria.incertidumbre(verbo, clase, contexto) > 0.0:
                     return verbo, pieza_id, clase
         return None
 

@@ -90,3 +90,36 @@ def test_la_sorpresa_de_la_expectativa_reabre() -> None:
 def test_memoria_apagada() -> None:
     mem = Memoria("apagada")
     assert mem.incertidumbre(Verbo.MOVER, "arena") == 1.0
+
+
+# --- M6-1b: contexto de los intentos fallidos ---------------------------------------------------------------------------
+def test_un_intento_fallido_vale_para_lo_que_se_llevaba() -> None:
+    mem = _memoria()
+    req = mem.seccion("requisitos")
+    assert isinstance(req, Requisitos)
+    req.aprender_requisito(Verbo.USAR, "puerta_con_llave", {}, {}, set(), exito=False)       # con las manos vacías
+    assert mem.incertidumbre(Verbo.USAR, "puerta_con_llave") == 0.0
+    assert mem.incertidumbre(Verbo.USAR, "puerta_con_llave", "llave") == 1.0                 # con la llave, otra vez
+    req.aprender_requisito(Verbo.USAR, "puerta_con_llave", {}, {}, set(), exito=False, contexto="llave")
+    assert mem.incertidumbre(Verbo.USAR, "puerta_con_llave", "llave") == 0.0
+    assert mem.incertidumbre(Verbo.USAR, "puerta_con_llave", "bola") == 1.0
+    req.aprender_requisito(Verbo.USAR, "puerta_con_llave", {}, {}, set(), exito=True, cambio=True, contexto="llave")
+    assert mem.incertidumbre(Verbo.USAR, "puerta_con_llave", "bola") == 0.0                  # con efecto: se sabe
+    assert (Verbo.USAR, "puerta_con_llave") not in req.contextos
+
+
+def test_el_balbuceo_vuelve_a_probar_con_otra_cosa_en_la_mano() -> None:
+    from test_planificador import _con_hambre
+
+    from ida.nucleo.pieza import Pieza
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+
+    ctx = _con_hambre()
+    plan = PerseguirMetas()
+    hambre = Pieza(id="S3:perseguir_metas:hambre", tipo="Estrategia", carga={"impulso": "hambre"})
+    req = ctx.memoria.seccion("requisitos")
+    for verbo, clase in ((Verbo.COGER, "pared"), (Verbo.USAR, "pared"), (Verbo.COGER, "puerta"), (Verbo.USAR, "puerta")):
+        req.aprender_requisito(verbo, clase, {}, {}, set(), False)                            # todo probado, sin nada
+    assert plan.actuar(ctx, hambre) == []
+    ctx.onda.canales["Propiocepcion"]["yo"].carga["cargando"] = "llave"
+    assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.COGER, "pared_0_-1")]
