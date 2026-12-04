@@ -151,6 +151,43 @@ class RegistroBalbuceo(Vidas):
         return {"vidas": self.vida, "duraciones": self.duraciones, "propuestas": self.propuestas}
 
 
+class RegistroCuriosidad(Vidas):
+    """M6-2: la curiosidad del soma (``Soma.curiosidad``) y la intensidad del impulso de exploración, cada ``cada``
+    latidos de cada vida."""
+
+    def __init__(self, cada: int) -> None:
+        super().__init__()
+        self.cada = cada
+        self.muestras: List[Tuple[int, int, float, float]] = []    # (vida, latido en la vida, curiosidad, intensidad)
+
+    def instalar(self) -> None:
+        from ida.core.latido import Organismo
+
+        reg = self
+        vivir = Organismo.vivir
+
+        def vivir_con_gancho(org: Any, n: int, al_latir: Any = None) -> int:
+            reg.vida += 1
+            reg.latido = 0
+
+            def gancho(o: Any, onda: Any) -> None:
+                if al_latir is not None:
+                    al_latir(o, onda)
+                reg.latido += 1
+                if reg.latido == 1 or reg.latido % reg.cada == 0:
+                    imp = onda.ef("Impulso").get("exploracion")
+                    reg.muestras.append((reg.vida, reg.latido, round(float(getattr(o.soma, "curiosidad", 1.0)), 4),
+                                         round(float(imp.carga["intensidad"]), 4) if imp is not None else 0.0))
+            vividos = cast(int, vivir(org, n, al_latir=gancho))
+            reg.duraciones.append(reg.latido)
+            return vividos
+
+        Organismo.vivir = vivir_con_gancho   # type: ignore[method-assign]
+
+    def datos(self) -> Dict[str, Any]:
+        return {"vidas": self.vida, "duraciones": self.duraciones, "cada": self.cada, "muestras": self.muestras}
+
+
 def guardar(ruta: str, datos: Dict[str, Any]) -> None:
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False)
@@ -160,11 +197,12 @@ def guardar(ruta: str, datos: Dict[str, Any]) -> None:
 def crafter(args: argparse.Namespace) -> int:
     import evaluar_crafter as ec
 
-    reg = RegistroCrafter()
+    reg: Any = RegistroCuriosidad(args.cada) if args.curiosidad else RegistroCrafter()
     reg.instalar()
     res = ec.evaluar(args.pasos, args.semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0,
                      constantes=False)
-    guardar(args.salida, {"mundo": "crafter", "semilla": args.semilla, "pasos": args.pasos,
+    guardar(args.salida, {"mundo": "crafter", "modo": "curiosidad" if args.curiosidad else "pruebas", "semilla": args.semilla,
+                          "pasos": args.pasos,
                           "latidos_cortados": res.get("latidos_cortados"), **reg.datos()})
     return 0
 
@@ -172,11 +210,12 @@ def crafter(args: argparse.Namespace) -> int:
 def minigrid(args: argparse.Namespace) -> int:
     import evaluar_minigrid as ev
 
-    reg = RegistroBalbuceo()
+    reg: Any = RegistroCuriosidad(args.cada) if args.curiosidad else RegistroBalbuceo()
     reg.instalar()
     res = ev.evaluar_entorno(args.entorno, args.episodios, args.semilla, sin_manual=args.sin_manual, plazo_logico=40.0,
                              constantes=False, quiet=True)
-    guardar(args.salida, {"mundo": "minigrid", "entorno": args.entorno, "semilla": args.semilla, "episodios": args.episodios,
+    guardar(args.salida, {"mundo": "minigrid", "modo": "curiosidad" if args.curiosidad else "balbuceo", "entorno": args.entorno,
+                          "semilla": args.semilla, "episodios": args.episodios,
                           "sin_manual": args.sin_manual, "exitos": res["exitos"], "latidos_cortados": res["latidos_cortados"],
                           **reg.datos()})
     return 0
@@ -246,11 +285,34 @@ def _resumir_balbuceo(d: Dict[str, Any]) -> None:
               f"{sum(1 for p in ej if p.get('en_intentos'))} | {sum(1 for p in ej if p.get('en_requisitos'))} |")
 
 
+def _resumir_curiosidad(d: Dict[str, Any]) -> None:
+    donde = d.get("entorno", d["mundo"])
+    etiqueta = " sin manual" if d.get("sin_manual") else ""
+    muestras = d["muestras"]
+    print(f"\n## Curiosidad · {donde}{etiqueta} · semilla {d['semilla']}: {d['vidas']} vidas, {sum(d['duraciones'])} latidos")
+    # media de la curiosidad por tramo de la vida (latido en la vida), y por décimo de la medición (vidas en orden)
+    tramos = [(1, 1), (2, 100), (101, 300), (301, 1000), (1001, 3000), (3001, 10 ** 9)]
+    fila = []
+    for a, b in tramos:
+        xs = [c for _, lat, c, _ in muestras if a <= lat <= b]
+        if xs:
+            fila.append(f"latidos {a}–{b if b < 10 ** 9 else '∞'}: {sum(xs) / len(xs):.3f} (n = {len(xs)})")
+    print("- media por latido de la vida: " + "; ".join(fila))
+    n = len(muestras)
+    if n >= 10:
+        por = [muestras[k * n // 10:(k + 1) * n // 10] for k in range(10)]
+        print("- media por décimo de la medición: " + ", ".join(f"{sum(m[2] for m in xs) / len(xs):.3f}" for xs in por if xs))
+    xs = [c for _, _, c, _ in muestras]
+    print(f"- mínimo {min(xs):.3f}, máximo {max(xs):.3f}, media {sum(xs) / len(xs):.3f}")
+
+
 def resumir(rutas: Iterable[str]) -> int:
     for ruta in rutas:
         with open(ruta, encoding="utf-8") as f:
             d = json.load(f)
-        if d["mundo"] == "crafter":
+        if d.get("modo") == "curiosidad":
+            _resumir_curiosidad(d)
+        elif d["mundo"] == "crafter":
             _resumir_crafter(d)
         else:
             _resumir_balbuceo(d)
@@ -267,6 +329,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--sin-manual", action="store_true")
     p.add_argument("--salida", default=None)
     p.add_argument("--resumir", nargs="+", default=None)
+    p.add_argument("--curiosidad", action="store_true", help="M6-2: la curiosidad del soma a lo largo de la vida")
+    p.add_argument("--cada", type=int, default=20, help="Con --curiosidad: una muestra cada estos latidos")
     args = p.parse_args(argv)
     if args.resumir:
         return resumir(args.resumir)
