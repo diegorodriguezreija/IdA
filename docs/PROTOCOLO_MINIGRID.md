@@ -31,7 +31,7 @@ Las semillas 1000–1009 son las de M7 de Crafter y las 2000–2009 las reservad
 
 **3.1. Un fallo en validación se diagnostica en desarrollo.** Si una puerta falla en validación, el diagnóstico se hace con las semillas 31 y 32. Mirar episodios de 41 o 42 las convierte en semillas de desarrollo: se anota en `HOJA_DE_RUTA.md` y se abre el par siguiente.
 
-**3.2. Renovación.** El par 41–42 se usa en las puertas de los pasos 2 a 5 de la hoja de ruta. A partir del paso 6 se usa el par 43–44. Así ninguna semilla de validación decide más de cuatro pasos seguidos.
+**3.2. Renovación.** El par 41–42 se usa en las puertas de los pasos 2 a 4 de la hoja de ruta. A partir del paso 5 (M6) se usa el par 43–44. Así ninguna semilla de validación decide más de cuatro pasos seguidos.
 
 **3.3. Dos intentos por puerta.** Un paso que falla su puerta de validación puede corregirse (diagnosticando en desarrollo) y volver a medirse una vez. Si falla la segunda, se cierra como resultado negativo y se documenta.
 
