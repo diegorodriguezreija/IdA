@@ -671,3 +671,74 @@ def test_el_progreso_alivia_la_frustracion_tambien_en_la_gracia():
     assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
     c.update(est.avanzar(c, 0.4, True, latido=2, gracia=3, ritmo_esperado=0.02))     # sin progreso y en la gracia: igual
     assert c["agotamiento"] == pytest.approx(1.0 - est.BAJADA_AGOTAMIENTO)
+
+
+def _estrategia_s1():
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    return _comp(lambda: Estrategia(est.Catalogo([_def("a", 10)])))
+
+
+def test_la_frustracion_dura_lo_que_el_enfriamiento():
+    """Inspirado en la recuperación espontánea (Pavlov, 1927): dentro del enfriamiento (latido − abandono ≤ 10) y sin
+    bajada de la necesidad, vuelve con el agotamiento de su abandono; pasado ese tiempo, con 0."""
+    comp = _estrategia_s1()
+    comp.frustracion[("seguridad", "a")] = (0.7, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.9, 20, 10) == pytest.approx(0.7)
+    assert comp._frustracion("seguridad", "a", 0.9, 30, 10) == pytest.approx(0.7)     # justo al acabar el enfriamiento
+    assert comp._frustracion("seguridad", "a", 0.95, 30, 10) == pytest.approx(0.7)    # la necesidad subió: sigue
+    assert comp._frustracion("seguridad", "a", 0.9, 31, 10) == 0.0                    # fuera de la ventana: se olvida
+    assert ("seguridad", "a") not in comp.frustracion
+    assert comp._frustracion("seguridad", "a", 0.9, 25, 10) == 0.0                    # y no vuelve
+
+
+def test_la_frustracion_se_olvida_si_la_necesidad_baja_dentro_de_la_ventana():
+    comp = _estrategia_s1()
+    comp.frustracion[("seguridad", "a")] = (1.0, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.8, 25, 10) == 0.0
+    assert ("seguridad", "a") not in comp.frustracion
+    comp.frustracion[("seguridad", "a")] = (1.0, 0.9, 20)
+    assert comp._frustracion("seguridad", "a", 0.8, 40, 10) == 0.0                    # fuera y con bajada: 0
+
+
+def test_el_abandono_anota_el_latido_y_la_frustracion_caduca_en_la_vida():
+    """Al agotarse, «a» anota el latido de su abandono; con el último recurso ocupando el impulso, vuelve al acabar el
+    enfriamiento (10 latidos después, dentro de la ventana) y vuelve frustrada."""
+    from ida.s1.reaccionar.estrategia import Estrategia
+
+    comp = _comp(lambda: Estrategia(est.Catalogo([_def("a", 10), _def("ultimo", 0, ultimo=True)]), impulso_critico="seguridad"))
+    activas: dict = {}
+    abandono = vuelta = None
+    for n in range(1, 60):
+        _s1_latido(n, activas, None, comp, 0.9, Perfil(gracia_estrategia=3, enfriamiento_estrategia=10), ejecutada=next(iter(activas), None))
+        if abandono is None and ("seguridad", "a") in comp.frustracion:
+            abandono = n
+            assert comp.frustracion[("seguridad", "a")][2] == n
+        p = activas.get("S1:a:seguridad")
+        if abandono is not None and p is not None and p.carga["inicio"] > abandono:
+            vuelta = p
+            break
+    assert abandono is not None and vuelta is not None
+    assert vuelta.carga["inicio"] - abandono == 10 and vuelta.carga["agotamiento"] == pytest.approx(1.0)
+
+
+def test_la_frustracion_empieza_vacia_en_cada_vida():
+    from ida.core.latido import Organismo
+    from ida.mundos.minimo import MundoMinimo
+    from ida.sistemas import crear_sistemas
+    from ida.sistemas.estrategia import Estrategia
+
+    def estrategias(org):
+        return [c for s in org.sistemas for m in s.modulos for c in m.componentes if isinstance(c, Estrategia)]
+
+    mundo = MundoMinimo()
+    mundo.reiniciar(3)
+    azar = Azar(3)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert estrategias(org) and all(c.frustracion == {} for c in estrategias(org))
+    org.vivir(50)
+    for c in estrategias(org):
+        c.frustracion[("x", "y")] = (1.0, 1.0, 1)        # lo que dejó la vida anterior
+    mundo.reiniciar(4)
+    otro = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    assert all(c.frustracion == {} for c in estrategias(otro))
