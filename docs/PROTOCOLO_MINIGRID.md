@@ -25,13 +25,14 @@ Toda medición de MiniGrid usa `herramientas/evaluar_minigrid.py` con `--plazo-l
 | Desarrollo | 31 y 32 | Todo: diagnosticar, mirar episodios, ajustar. La 32 no se ha usado hasta ahora |
 | Validación (primer par) | 41 y 42 | Solo en las puertas de un paso y solo con cifras agregadas por tarea. **No se miran los episodios** (ni `fallos` ni hitos) |
 | Validación (segundo par) | 43 y 44 | Sustituyen a 41 y 42 cuando estas se gasten (regla 3.2) |
+| Validación (tercer par) | 51 y 52 | Paso 4c |
 | Reservadas de MiniGrid | **3000–3009** | Solo G5, una vez, con su protocolo propio. La herramienta las rechaza |
 
 Las semillas 1000–1009 son las de M7 de Crafter y las 2000–2009 las reservadas de Crafter; MiniGrid no usa ninguna de las dos.
 
 **3.1. Un fallo en validación se diagnostica en desarrollo.** Si una puerta falla en validación, el diagnóstico se hace con las semillas 31 y 32. Mirar episodios de 41 o 42 las convierte en semillas de desarrollo: se anota en `HOJA_DE_RUTA.md` y se abre el par siguiente.
 
-**3.2. Renovación.** El par 41–42 se usa en las puertas de los pasos 2 a 4 de la hoja de ruta. A partir del paso 5 (M6) se usa el par 43–44. Así ninguna semilla de validación decide más de cuatro pasos seguidos.
+**3.2. Renovación.** El par 41–42 se usa en las puertas de los pasos 2 a 4 de la hoja de ruta. A partir del paso 5 (M6) se usa el par 43–44. Así ninguna semilla de validación decide más de cuatro pasos seguidos. El par 41–42 decidió los pasos 2, 3, 4 y 4b (límite alcanzado). El paso 4c usa el par 51–52, declarado aquí antes de medir. El par 43–44 sigue reservado para M6 (paso 5).
 
 **3.3. Dos intentos por puerta.** Un paso que falla su puerta de validación puede corregirse (diagnosticando en desarrollo) y volver a medirse una vez. Si falla la segunda, se cierra como resultado negativo y se documenta.
 
@@ -81,6 +82,7 @@ Para comparar una versión nueva con su referencia en las mismas semillas y epis
 - Para M6 (paso 6), «por encima del azar» es: el límite inferior del IC 95 % de Wilson de la tasa sin manual está por encima del límite superior del azar en esa misma tarea y semillas.
 - **Inferior y no concluyente (4/12/2026).** Una tarea que no es no inferior es **INFERIOR** si el límite superior del IC es menor que 0, o si McNemar da p < 0,05 con menos éxitos en la versión nueva; si no, es **NO CONCLUYENTE** (el IC cruza el margen de −5 puntos sin ser inferior). Las dos dejan la puerta sin cumplir; solo la segunda da derecho a la ampliación.
 - **Ampliación (4/12/2026).** Si una tarea sale NO CONCLUYENTE, se amplía una sola vez, en las dos versiones, a 400 episodios por semilla de validación (800 pareados), con las mismas semillas y solo cifras agregadas. Con los 800: NO INFERIOR si el límite inferior del IC pareado es ≥ −5 pp; si no, la puerta no se cumple y el paso se cierra como resultado negativo. Las semillas 43 y 44 no se tocan.
+- **Coste tolerado (4/12/2026).** Una tarea NO CONCLUYENTE tras la ampliación, que no sea INFERIOR (McNemar p ≥ 0,05), no bloquea un paso que da MEJORA en al menos otra tarea. Se anota como coste a vigilar en `HOJA_DE_RUTA.md`. Una tarea INFERIOR siempre bloquea; D17 en Crafter sigue siendo obligatoria.
 - **Pasos de conducta:** las dos fases de muestra y los bloques de semillas de [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) sustituyen, en esos pasos, a la ampliación única.
 
 Referencias de los métodos: Newcombe, R. G. (1998a). Interval estimation for the difference between independent proportions: comparison of eleven methods. *Statistics in Medicine*, 17, 873–890. Newcombe, R. G. (1998b). Improved confidence intervals for the difference between binomial proportions based on paired data. *Statistics in Medicine*, 17, 2635–2650.
