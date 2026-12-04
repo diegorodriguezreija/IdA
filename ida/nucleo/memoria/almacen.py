@@ -129,7 +129,9 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
 
     def saber_conocido(self) -> int:
         """M6-2: cuántos pares conoce la memoria: los recuerdos agregados por (verbo, clase) y lo que saben las secciones
-        (``Seccion.conocidos``). Lo que sube de un latido a otro es saber nuevo; repetir lo sabido no lo sube."""
+        (``Seccion.conocidos``). Lo que sube de un latido a otro es saber nuevo; repetir lo sabido no lo sube. M6-2b, sin
+        «televisor ruidoso»: se cuentan pares conocidos, no efectos vistos, así que un cambio que devuelve una cosa a su
+        estado anterior (abrir y cerrar) no es saber nuevo."""
         return len(self.registros) + sum(s.conocidos() for _, s in self._secciones.values())
 
     def reabrir(self, verbo: Verbo, clase: str) -> None:

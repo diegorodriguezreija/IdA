@@ -75,3 +75,29 @@ def test_en_una_vida_la_curiosidad_baja_y_modula_la_exploracion() -> None:
     assert curva and max(curva) <= 1.0 and min(curva) >= 0.0
     assert curva[-1] < curva[0]                        # el mundo mínimo deja de enseñar
     assert all(i <= c + 1e-4 for i, c in impulsos)     # intensidad = apertura × novedad × curiosidad ≤ curiosidad
+
+
+# --- M6-2b: sin «televisor ruidoso» -------------------------------------------------------------------------------------
+def test_abrir_y_cerrar_no_es_saber_nuevo() -> None:
+    """Un cambio que devuelve una cosa a su estado anterior no cuenta como saber nuevo: el saber se cuenta por pares
+    conocidos, no por efectos vistos. Abrir una puerta enseña una vez; cerrarla y volver a abrirla, nada."""
+    mem = Memoria()
+    mapa = MapaCuadricula()
+    mem.registrar_seccion("cuadricula", "cuadricula", mapa)
+    mem.registrar_seccion("requisitos", "Requisito", Requisitos())
+    req = mem.seccion("requisitos")
+    assert isinstance(req, Requisitos)
+    def cerrar_y_abrir() -> None:
+        req.aprender_requisito(Verbo.USAR, "puerta", {}, {}, set(), exito=True, cambio=True)
+        mapa.ver_casillas((0, 0), {(1, 0): "puerta"}, set(), set(), set())                     # cerrada: no deja pasar
+        req.aprender_requisito(Verbo.USAR, "puerta", {}, {}, set(), exito=True, cambio=True)
+        mapa.ver_casillas((0, 0), {(1, 0): "puerta_abierta"}, {(1, 0)}, set(), set())          # abierta: deja pasar
+        mapa.pisadas.add("puerta_abierta")
+
+    antes = mem.saber_conocido()
+    cerrar_y_abrir()                       # la primera vez enseña: lo que hace USAR y que cerrada no deja pasar
+    primera = mem.saber_conocido()
+    assert primera > antes
+    for _ in range(10):                    # cerrar y abrir, una y otra vez: nada nuevo
+        cerrar_y_abrir()
+    assert mem.saber_conocido() == primera
