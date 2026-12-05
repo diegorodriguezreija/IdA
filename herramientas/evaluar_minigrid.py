@@ -28,6 +28,7 @@ Uso:
     python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --sin-manual --salida datos/evaluacion/minigrid/g1_sin_manual_31.json
     python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --azar
     python herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --plazo-logico 40
+    python herramientas/evaluar_minigrid.py --entorno MiniGrid-KeyCorridorS3R2-v0 --desde 191 --episodios 810 --semilla 81
 """
 
 import argparse
@@ -105,7 +106,9 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
 
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
                     plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False,
-                    latidos_por_paso: int = LATIDOS_POR_PASO) -> Dict[str, Any]:
+                    latidos_por_paso: int = LATIDOS_POR_PASO, desde: int = 1) -> Dict[str, Any]:
+    """``desde``: número (base 1) del primer episodio; los episodios son independientes (``Azar(semilla).derivar(k)``),
+    así que ``desde`` K con N episodios da los episodios K a K + N − 1 de una medición desde el 1."""
     from ida.mundos.minigrid import MundoMiniGrid
 
     m = MundoMiniGrid(entorno=entorno)
@@ -113,7 +116,7 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
     filas: List[Dict[str, Any]] = []
     latidos_total, t0 = 0, time.perf_counter()
     try:
-        for k in range(episodios):
+        for k in range(desde - 1, desde - 1 + episodios):
             azar_k = base.derivar(k + 1)
             t_ep = time.perf_counter()
             if azar:
@@ -206,6 +209,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="Banco de tareas: 1 (G1, navegación) o 2 (G3, objetos)")
     parser.add_argument("--episodios", type=int, default=50)
     parser.add_argument("--semilla", type=int, default=31)
+    parser.add_argument("--desde", type=int, default=1,
+                        help="Número del primer episodio (base 1): mide solo los episodios que faltan de una medición")
     parser.add_argument("--sin-manual", action="store_true", help="Sin el manual del mundo: solo la experiencia")
     parser.add_argument("--azar", action="store_true", help="Referencia: política aleatoria uniforme, sin organismo")
     parser.add_argument("--plazo-logico", type=float, default=None, help="Guillotina lógica: operaciones por ms de plazo")
@@ -228,13 +233,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     reservadas = [e for e in (args.entorno or []) if e in TAREAS_RESERVADAS]
     if reservadas and not args.reservada:
         parser.error(f"tareas reservadas (solo G5, PROTOCOLO_MINIGRID.md, apartado 4): {', '.join(reservadas)}")
+    if args.desde < 1:
+        parser.error("--desde empieza en 1")
     if args.azar and args.sin_manual:
         parser.error("--azar no usa el organismo: --sin-manual no tiene sentido con él")
     entornos = args.entorno or list(NIVELES[args.nivel])
     resultados = []
     for entorno in entornos:
         res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
-                              not args.sin_constantes, args.quiet, args.latidos_por_paso)
+                              not args.sin_constantes, args.quiet, args.latidos_por_paso, args.desde)
         imprimir(res)
         resultados.append(res)
     if args.salida:
@@ -245,6 +252,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             **metadatos_ejecucion(RAIZ, ("numpy", "minigrid", "gymnasium")),
             "semilla": args.semilla,
             "episodios": args.episodios,
+            "desde": args.desde,
             "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
             "plazo_logico": args.plazo_logico,
             "herencia": False,
