@@ -4,7 +4,7 @@ Rama `medicion/cierre-fase`, desde `main` (f4e3318), 5/12/2026. Encargo del auto
 
 ## B4 · Misiones de las tareas no vistas frente a las plantillas del manual (escrito antes de medir)
 
-Comprobado leyendo el código de `minigrid` 3.0.0 (`minigrid/envs/*.py`, la misión que fija `_gen_grid`) y los hechos de tipo «mision» de `ida/mundos/minigrid/minigrid_manual.json`. El adaptador y el manual de MiniGrid son idénticos en `ef9a235` y `f4e3318` (`git diff --stat ef9a235 f4e3318 -- ida/mundos/minigrid/` vacío). La plantilla debe casar entera (`adaptador.plantillas`, `^…$`).
+Comprobado leyendo el código de `minigrid` 3.3.0 (`minigrid/envs/*.py`, la misión que fija `_gen_grid`) y los hechos de tipo «mision» de `ida/mundos/minigrid/minigrid_manual.json`. El adaptador y el manual de MiniGrid son idénticos en `ef9a235` y `f4e3318` (`git diff --stat ef9a235 f4e3318 -- ida/mundos/minigrid/` vacío). La plantilla debe casar entera (`adaptador.plantillas`, `^…$`).
 
 | Tarea | Misión | Plantilla |
 |---|---|---|
