@@ -73,6 +73,7 @@ MARGEN_MUESTRA = 0.05        # margen de 5 pp
 D_MINIMO_MUESTRA = 0.05      # proporción de discordantes mínima
 MULTIPLO_POR_SEMILLA = 100
 MAXIMO_POR_SEMILLA = 1000
+MAXIMO_PARES = 2000          # tope total de pares (apartado 3: «1000 por semilla (2000 pares)», con dos semillas)
 
 
 class ErrorProtocolo(Exception):
@@ -504,11 +505,13 @@ def pareada(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
 def pares_fase2(d: float, semillas: int) -> Tuple[int, int]:
     """PUERTAS_CONDUCTA.md, apartado 3. Pares que dan un 96 % de potencia para el margen de 5 pp con la proporción de
     discordantes ``d`` (mínimo 0,05): n = (1,96 + 1,75)² · d / 0,05², hacia arriba. Devuelve (n, episodios por
-    semilla): n repartido entre las ``semillas``, redondeado hacia arriba a un múltiplo de 100 y con un máximo de 1000."""
+    semilla): n repartido entre las ``semillas``, redondeado hacia arriba a un múltiplo de 100, con un máximo de 1000 por
+    semilla y de 2000 pares en total (con cuatro semillas, 500 por semilla; cierre de la fase, 5/12/2026)."""
     d = max(d, D_MINIMO_MUESTRA)
     n = math.ceil((Z + Z_POTENCIA) ** 2 * d / MARGEN_MUESTRA ** 2 - 1e-9)
     por_semilla = math.ceil(n / semillas / MULTIPLO_POR_SEMILLA - 1e-9) * MULTIPLO_POR_SEMILLA
-    return n, min(MAXIMO_POR_SEMILLA, por_semilla)
+    tope = min(MAXIMO_POR_SEMILLA, MAXIMO_PARES // semillas // MULTIPLO_POR_SEMILLA * MULTIPLO_POR_SEMILLA)
+    return n, min(tope, por_semilla)
 
 
 def muestra(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]]) -> Tuple[str, Dict[str, Any]]:
@@ -521,7 +524,8 @@ def muestra(referencia: Sequence[Dict[str, Any]], nueva: Sequence[Dict[str, Any]
     lineas.append(f"Semillas: {', '.join(map(str, semillas))}. Fase 2 solo para las tareas NO CONCLUYENTE de la fase 1: "
                   f"n = (1,96 + 1,75)² · d / 0,05², con d la proporción de discordantes (mínimo "
                   f"{pct(D_MINIMO_MUESTRA)} %), repartido entre las {len(semillas)} semillas y redondeado hacia arriba a "
-                  f"un múltiplo de {MULTIPLO_POR_SEMILLA} por semilla, con un máximo de {MAXIMO_POR_SEMILLA} por semilla.")
+                  f"un múltiplo de {MULTIPLO_POR_SEMILLA} por semilla, con un máximo de {MAXIMO_POR_SEMILLA} por semilla y de "
+                  f"{MAXIMO_PARES} pares en total.")
     lineas += ["", "| Configuración | Tarea | Pares (fase 1) | b + c | d | Veredicto (fase 1) | n (fórmula) | "
                "Episodios por semilla (fase 2) | Pares (fase 2) |", "|---|---|---|---|---|---|---|---|---|"]
     filas: List[Dict[str, Any]] = []

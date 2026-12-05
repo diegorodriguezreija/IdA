@@ -321,6 +321,15 @@ def test_pares_fase2_minimo_y_maximo() -> None:
     assert rm.pares_fase2(0.95, 2) == (5231, 1000)
 
 
+def test_pares_fase2_cuatro_semillas_con_el_tope_de_2000_pares() -> None:
+    # Cierre de la fase (81–84): d = 0,30 → 1652 pares → 413 por semilla → 500 (2000 pares, justo el tope)
+    assert rm.pares_fase2(0.30, 4) == (1652, 500)
+    # d = 0,20: 13,7641 · 0,20 / 0,0025 = 1101,13 → 1102 → 275,5 por semilla → 300 (1200 pares)
+    assert rm.pares_fase2(0.20, 4) == (1102, 300)
+    # d = 0,95: 5231 pares → 1308 por semilla → 1400, con el tope de 2000 pares en total → 500 por semilla
+    assert rm.pares_fase2(0.95, 4) == (5231, 500)
+
+
 def _tabla_por_semilla(a: int, b: int, c: int, d: int) -> tuple:
     """Éxitos (referencia, nueva) de una semilla con la tabla pareada (a, b, c, d) dada (b: solo la nueva)."""
     ref = [True] * a + [True] * c + [False] * b + [False] * d
