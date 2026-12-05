@@ -77,3 +77,5 @@ Después de M6 viene el cierre de la fase: control de fase en Crafter (61–67),
 ## 7. Reglas que siguen igual
 
 Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta; mientras viva la rama de M6, ningún cambio de conducta en `main`.
+
+**Excepciones del autor (5/12/2026):** como mucho una por fase, escrita en el registro con magnitud, IC, McNemar, historial por semillas y razón, y declarando que no redefine la regla. Una segunda excepción en la misma fase detiene los pasos de conducta y obliga a revisar las puertas antes de seguir.
