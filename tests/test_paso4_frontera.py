@@ -38,6 +38,7 @@ def _lugar(x: int, y: int, novedad: float = 0.0) -> Pieza:
 class _Onda:
     def __init__(self, piezas: List[Pieza]) -> None:
         self._piezas = {p.id: p for p in piezas}
+        self.estrategias: Dict[str, Pieza] = {}
 
     def ev(self, tipo: str) -> Dict[str, Pieza]:
         return dict(self._piezas) if tipo == "Exterocepcion" else {}
@@ -139,3 +140,41 @@ def test_explorar_sin_frontera_elige_como_antes() -> None:
     piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
     assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, espacio=SIN_ESPACIO)).id == "celda_0_0"
     assert Explorar._nuevo(_ctx(_pasillo(abierta=False), (1, 0), piezas)).id == "celda_0_0"
+
+
+def test_5b_la_frontera_cede_ante_un_plan_con_camino_conocido() -> None:
+    """Paso 5b: con una estrategia activa en la fase ``CAMINO_CONOCIDO`` (un plan de S3 hacia algo localizado), Explorar no
+    pide la frontera y elige el vecino más nuevo, como antes del paso 4; en otra fase, va a la frontera como en el paso 4."""
+    from ida.sistemas.motivacion import CAMINO_CONOCIDO
+
+    piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
+    ctx = _ctx(_pasillo(), (1, 0), piezas)
+    plan = Pieza("S3:perseguir_metas:progresar", "Estrategia", carga={"impulso": "progresar", "paso": CAMINO_CONOCIDO})
+    ctx.onda.estrategias[plan.id] = plan
+    assert Explorar._nuevo(ctx).id == "celda_0_0"
+    plan.carga["paso"] = 0                                 # sin plan (o sin camino conocido): se explora como ahora
+    assert Explorar._nuevo(ctx).id == "celda_2_0"
+
+
+def test_5b_el_planificador_marca_el_camino_conocido_solo_con_plan() -> None:
+    """Paso 5b: ``PerseguirMetas.paso`` da ``CAMINO_CONOCIDO`` si «progresar» tiene un primer paso (COGER c, a la vista) y 0
+    sin él (la meta pide algo que nada da); para «saber», siempre 0."""
+    from test_planificador import MANUAL, _ctx as _ctx_plan, _entidad
+
+    from _secciones import memoria_con_secciones
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+    from ida.sistemas.motivacion import CAMINO_CONOCIDO
+
+    def contexto(manual: dict) -> Any:
+        m = memoria_con_secciones()
+        m.aplicar_manual(manual)
+        return _ctx_plan(m, [_entidad("c_1", "c", 1.0)], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
+
+    progresar = Pieza("S3:perseguir_metas:progresar", "Estrategia", carga={"impulso": "progresar"})
+    saber = Pieza("S3:perseguir_metas:saber", "Estrategia", carga={"impulso": "saber"})
+    assert PerseguirMetas().paso(contexto(MANUAL), progresar) == CAMINO_CONOCIDO
+    assert PerseguirMetas().paso(contexto(MANUAL), saber) == 0
+    sin_plan = {"hechos": [{"tipo": "meta", "verbo": "USAR", "objetivo": "imposible"},
+                           {"tipo": "requisito", "verbo": "USAR", "objetivo": "imposible", "requiere_inventario": {"llave": 1}}],
+                "inventario": ["llave"]}
+    assert PerseguirMetas().paso(contexto(sin_plan), progresar) == 0

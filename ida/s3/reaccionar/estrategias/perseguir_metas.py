@@ -18,7 +18,7 @@ from ida.s3.comun import (
 )
 from ida.s3.comun import SABER
 from ida.s3.interpretar.requisito import Requisitos, cargando, por_probar
-from ida.sistemas.motivacion import calma
+from ida.sistemas.motivacion import CAMINO_CONOCIDO, calma
 from ida.sistemas.piezas import al_alcance, lugares, mejor
 
 
@@ -159,6 +159,21 @@ class PerseguirMetas(ConPropuestas):
         """G3-b: sin plan para la necesidad pero con metas que la sacian, toca probar algo (``_explorar_efectos``)."""
         return (not ctx.latido % self.CADA_EXPLORACION and bool(self._metas_necesidad(ctx, impulso))
                 and self._probar(ctx, alrededor=True) is not None)
+
+    def paso(self, ctx: Contexto, estrategia: Pieza) -> Any:
+        """Paso 5b, la frontera cede ante un plan: la fase ``CAMINO_CONOCIDO`` mientras la necesidad o intención a la que
+        sirve (no «saber») tiene un primer paso de plan; si no, 0, como antes. Por construcción de ``_resolver``, solo hay
+        primer paso si lo siguiente está localizado: a la vista o al alcance, en la memoria topológica o en el mapa del
+        cuerpo (``acercarse_a_clase`` e ``ir_por_el_mapa``; en el plan parcial de G3-b, lo que se lleva). La lee
+        ``motivacion.camino_conocido``: con camino conocido, la exploración espacial no pide la frontera."""
+        impulso = str(estrategia.carga.get("impulso", ""))
+        if not ctx.con_experiencia or impulso == SABER:
+            return 0
+        if impulso in self.impulsos:
+            hay = self._plan_progresar(ctx)
+        else:
+            hay = not self._directo(ctx, impulso) and self._plan_necesidad(ctx, impulso) is not None
+        return CAMINO_CONOCIDO if hay else 0
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         if impulso == SABER:                  # M6b: el balbuceo de curiosidad, en calma y si hay algo que no se sabe usar

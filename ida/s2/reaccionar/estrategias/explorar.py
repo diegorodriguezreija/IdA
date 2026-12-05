@@ -7,7 +7,7 @@ from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
 from ida.s2.comun import EXPLORACION
-from ida.sistemas.motivacion import calma, cautela
+from ida.sistemas.motivacion import calma, camino_conocido, cautela
 from ida.sistemas.piezas import al_alcance, lugares, mejor, objetos
 
 
@@ -21,7 +21,10 @@ class Explorar(Definicion):
     lo no visto; si no la ofrece, o ya se está en ella, el más nuevo de los vecinos, como antes. Búsqueda de información
     con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar. **Paso
     4b:** el destino del cuerpo puede ser también una casilla de una clase vista que nunca ha pisado y que no sabe
-    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``)."""
+    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``). **Paso 5b, la frontera cede ante un plan:** no se pide la
+    frontera (ni lo no probado) mientras una estrategia activa tenga un plan de S3 hacia algo localizado
+    (``motivacion.camino_conocido``); entonces, el vecino más nuevo, como antes del paso 4. Explotar con camino conocido y
+    explorar sin él (inspirado en Daw y colaboradores, 2006)."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)
@@ -41,8 +44,9 @@ class Explorar(Definicion):
 
         evitar = cautela(ctx)[1]
         permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
-        # Paso 4 (B2): hacia la frontera de lo visto, si el cuerpo la ofrece; si no, el lugar vecino más nuevo.
-        frontera = ctx.espacio.ir_a_la_frontera(ctx) if ctx.con_experiencia else None
+        # Paso 4 (B2): hacia la frontera de lo visto, si el cuerpo la ofrece; si no, el lugar vecino más nuevo. Paso 5b: no
+        # con un plan de S3 hacia algo localizado.
+        frontera = ctx.espacio.ir_a_la_frontera(ctx) if ctx.con_experiencia and not camino_conocido(ctx) else None
         paso = next((lugar for lugar in permitidos if lugar.id == frontera and lugar.rasgo("peligro") < 0.5), None)
         if paso is not None:
             return paso
