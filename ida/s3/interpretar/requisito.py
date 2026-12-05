@@ -18,6 +18,7 @@ from ida.nucleo.mundo import SIN_ESPACIO, Cuerpo, Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
+from ida.s3.comun import _cosas, delante
 
 # D7: los tipos de la sección «requisitos», de su dueño (antes en ``ida/nucleo/memoria.py``)
 @dataclass
@@ -422,6 +423,25 @@ def cargando(ctx: Contexto) -> Optional[str]:
     yo = ctx.onda.ev("Propiocepcion").get("yo")
     llevado = yo.carga.get("cargando") if yo is not None else None
     return str(llevado) if llevado else None
+
+
+def a_la_vista(ctx: Contexto) -> List[Tuple[Verbo, str]]:
+    """M6b: los pares (verbo, clase) que se podrían probar sobre las cosas a la vista: lo de delante primero y después
+    por cercanía, con los verbos cuyo efecto aprende la sección (``Requisitos.VERBOS_INCERTIDUMBRE``) que el mundo admite y
+    el cuerpo sabe hacer sobre una cosa (``Motor.actua_sobre_cosa``)."""
+    cuerpo = getattr(ctx, "cuerpo", None)
+    motor = cuerpo.motor() if cuerpo is not None else None
+    verbos = [v for v in Requisitos.VERBOS_INCERTIDUMBRE if v in ctx.verbos and (motor is None or motor.actua_sobre_cosa(v))]
+    d = delante(ctx)
+    clases = [str(d["clase"])] if d is not None else []
+    clases += [p.clase for p in sorted(_cosas(ctx), key=lambda q: (-q.rasgo("proximidad"), q.id))]
+    return [(v, c) for c in dict.fromkeys(clases) for v in verbos]
+
+
+def por_probar(ctx: Contexto) -> List[Tuple[Verbo, str]]:
+    """M6b: los pares de ``a_la_vista`` cuyo efecto, con lo que se lleva, la memoria no sabe (``Memoria.incertidumbre``)."""
+    contexto = cargando(ctx)
+    return [(v, c) for v, c in a_la_vista(ctx) if ctx.memoria.incertidumbre(v, c, contexto) > 0.0]
 
 
 def firmas(ctx: Contexto) -> Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]:

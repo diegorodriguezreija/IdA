@@ -148,8 +148,8 @@ def test_la_calma_de_la_exploracion() -> None:
 
 
 def test_el_balbuceo_por_curiosidad_solo_en_calma() -> None:
-    """M6b: el balbuceo de curiosidad sirve al impulso de exploración, sin metas (un mundo sin manual), solo en calma, y
-    su fuerza es 0,3 × la curiosidad del soma. Sin el impulso de exploración, sin metas, no se balbucea."""
+    """M6b: el balbuceo de curiosidad sirve a la intención «saber», sin metas (un mundo sin manual), solo en calma, y
+    su fuerza es 0,3 × la curiosidad del soma. Sin esa intención, sin metas, no se balbucea."""
     from test_planificador import _ctx
 
     from ida.nucleo.memoria import Memoria as _Memoria
@@ -159,10 +159,10 @@ def test_el_balbuceo_por_curiosidad_solo_en_calma() -> None:
 
     m: _Memoria = memoria_con_secciones()
     m.aplicar_manual({})                                  # sin manual: ninguna meta
-    explorar = Pieza(id="S3:perseguir_metas:exploracion", tipo="Estrategia", carga={"impulso": "exploracion"})
+    explorar = Pieza(id="S3:perseguir_metas:saber", tipo="Estrategia", carga={"impulso": "saber"})
     ctx = _ctx(m, [], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
     plan = PerseguirMetas()
-    assert plan.sirve("exploracion", None) and plan.elegible(ctx, "exploracion", 0.4)
+    assert plan.sirve("saber", None) and plan.elegible(ctx, "saber", 0.4)
     assert not plan.elegible(ctx, "progresar", 0.5)
     assert plan.actuar(ctx, None) == []                   # sin metas, «progresar» no balbucea
     propuestas = plan.actuar(ctx, explorar)
@@ -171,4 +171,34 @@ def test_el_balbuceo_por_curiosidad_solo_en_calma() -> None:
     ctx.soma.curiosidad = 0.5                             # la curiosidad escala la fuerza de la prueba
     assert abs(plan.actuar(ctx, explorar)[0].arousal - 0.15) < 1e-9
     ctx.soma = Soma(alimentacion=20.0)                    # con hambre: no se balbucea por curiosidad
-    assert not plan.elegible(ctx, "exploracion", 0.4) and plan.actuar(ctx, explorar) == []
+    assert not plan.elegible(ctx, "saber", 0.4) and plan.actuar(ctx, explorar) == []
+
+
+def test_m6b_saber_cuenta_lo_que_no_se_sabe_usar() -> None:
+    """M6b: la intención «saber» es también la fracción de lo que se podría hacer con las cosas a la vista (COGER y USAR,
+    con lo que se lleva) cuyo efecto la memoria no sabe. Lo probado deja de contar; con otra cosa en la mano, vuelve."""
+    from test_planificador import _ctx
+
+    from ida.s3.reaccionar.intencion import Intencion
+    from _secciones import memoria_con_secciones
+
+    m = memoria_con_secciones()
+    m.aplicar_manual({})
+    ctx = _ctx(m, [], {}, delante={"id": "llave_0_1", "clase": "llave"})
+
+    def saber() -> float:
+        registradas = []
+        comp = Intencion()
+        comp.registrar = lambda c, p: registradas.append(p)       # type: ignore[method-assign]
+        comp.pieza = lambda c, nombre, arousal, carga: (nombre, carga)   # type: ignore[method-assign]
+        comp.reactiva(ctx)
+        return float(dict(registradas)["saber"]["intensidad"])
+
+    assert saber() == 1.0
+    req = m.seccion("requisitos")
+    req.aprender_requisito(Verbo.COGER, "llave", {}, {}, set(), exito=False)
+    assert saber() == 0.5
+    req.aprender_requisito(Verbo.USAR, "llave", {}, {}, set(), exito=False)
+    assert saber() == 0.0
+    ctx.onda.canales["Propiocepcion"]["yo"].carga["cargando"] = "bola"     # con otra cosa en la mano, no se sabe
+    assert saber() == 1.0
