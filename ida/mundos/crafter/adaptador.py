@@ -225,11 +225,6 @@ class MundoCrafter(Mundo):
                                  Necesidad("cansancio", ("energia",), 60.0), Necesidad("salud", ("vitalidad",), 100.0),
                                  Necesidad("cobijo", ("cobijo",), 100.0)),
                     intenciones=("progresar",),
-                    # Valor heredado provisional (D21): mundo abierto con recursos a la vista y predadores; compensa
-                    # aprovechar lo cercano antes que buscar lo no visto (teoría del forrajeo). Elegido de antemano como
-                    # extremo, sin probar valores intermedios. Con 0, Crafter deja de vigilar la exploración espacial del
-                    # 4c; esa capacidad queda vigilada solo por MiniGrid.
-                    curiosidad_espacial=0.0,
                     rasgos_declarados=(),
                     # Escala de Crafter (D15): la salud son 9 puntos (vitalidad 0-100)
                     escala=Escala(dano_previo=100.0 * 2.0 / 9.0,      # un golpe desconocido quita 2 de 9

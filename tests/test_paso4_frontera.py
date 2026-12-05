@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
-from ida.nucleo.mundo import SIN_ESPACIO, Perfil
+from ida.nucleo.mundo import SIN_ESPACIO
 from ida.nucleo.pieza import Pieza
 from ida.s2.reaccionar.estrategias.explorar import Explorar
 
@@ -47,13 +47,12 @@ class _Onda:
 
 
 def _ctx(mapa: Optional[MapaCuadricula], aqui: Tuple[int, int], piezas: List[Pieza], espacio: Any = None,
-         peligrosas: Tuple[str, ...] = (), curiosidad_espacial: float = 1.0) -> Any:
+         peligrosas: Tuple[str, ...] = ()) -> Any:
     memoria = SimpleNamespace(tiene_seccion=lambda n: mapa is not None and n == "cuadricula", seccion=lambda n: mapa,
                               activa=True, valor_lugar=lambda lugar: 0.0, peligrosa=lambda clase: clase in peligrosas)
     return SimpleNamespace(memoria=memoria, con_experiencia=True, ubicacion=lambda: f"celda_{aqui[0]}_{aqui[1]}",
                            onda=_Onda(piezas), espacio=espacio if espacio is not None else Cuadricula(),
-                           soma=SimpleNamespace(hambre=lambda: 0.0, cargando=None),
-                           perfil=Perfil(curiosidad_espacial=curiosidad_espacial))
+                           soma=SimpleNamespace(hambre=lambda: 0.0, cargando=None))
 
 
 def test_la_frontera_es_la_casilla_conocida_mas_cercana_que_linda_con_lo_no_visto() -> None:
@@ -140,27 +139,3 @@ def test_explorar_sin_frontera_elige_como_antes() -> None:
     piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
     assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, espacio=SIN_ESPACIO)).id == "celda_0_0"
     assert Explorar._nuevo(_ctx(_pasillo(abierta=False), (1, 0), piezas)).id == "celda_0_0"
-
-
-def test_m6c_curiosidad_espacial_por_mundo() -> None:
-    """M6c (D21, paso 2): ``Perfil.curiosidad_espacial`` pesa la frontera frente al vecino más nuevo. Con 1 (por
-    defecto), la exploración del paso 4c; con 0, la de antes (el vecino más nuevo) y la frontera ni se calcula."""
-    piezas = [_lugar(0, 0, novedad=0.8), _lugar(2, 0, novedad=0.0)]
-    assert Perfil().curiosidad_espacial == 1.0
-    assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, curiosidad_espacial=1.0)).id == "celda_2_0"
-    assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, curiosidad_espacial=0.0)).id == "celda_0_0"
-
-    class SinFrontera(Cuadricula):
-        def ir_a_la_frontera(self, ctx: Any) -> Optional[str]:
-            raise AssertionError("con curiosidad espacial 0 no se busca la frontera")
-
-    assert Explorar._nuevo(_ctx(_pasillo(), (1, 0), piezas, espacio=SinFrontera(), curiosidad_espacial=0.0)).id == "celda_0_0"
-
-
-def test_m6c_crafter_declara_curiosidad_espacial_0_y_minigrid_el_defecto() -> None:
-    """D21: Crafter declara 0 como valor heredado provisional; MiniGrid usa el defecto (1)."""
-    from ida.mundos.crafter.adaptador import MundoCrafter
-    from ida.mundos.minigrid.adaptador import MundoMiniGrid
-
-    assert MundoCrafter.perfil.curiosidad_espacial == 0.0
-    assert MundoMiniGrid.perfil.curiosidad_espacial == 1.0
