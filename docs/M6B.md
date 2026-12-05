@@ -114,3 +114,55 @@ el `ida/` de 5bc2a75. Sin mirar episodios de 45 ni 46.
    --d17-conducta --alcance paso` frente a `p3b_31`, `main_7e52808_32` y `main_881a677_33`. Las mediciones de 31 y 32 de
    la parte C son del mismo código y se reutilizan.
 3. Sin segundo intento con estas semillas.
+
+## Parte D: resultados (5/12/2026)
+
+**Resultado negativo: fallan D1 (KeyCorridorS3R2 con manual, INFERIOR) y D2 (D17 de conducta, NO CUMPLE). Sin segundo
+intento; no se fusiona.** Código medido: `ida/` de 5bc2a75 (worktree limpio); referencias de `main` con el `ida/` de
+881a677. 0 latidos cortados en todas las mediciones. No se miró ningún episodio de 45 ni 46.
+
+### D1, MiniGrid (45 y 46)
+
+Fase 1, 200 episodios por semilla (400 pares), `datos/evaluacion/minigrid/ref6_*` y `p6_*`; tablas en
+`datos/evaluacion/minigrid/p6_pareada_fase1.md`.
+
+- **MEJORA** (McNemar p < 0,05): FourRooms con manual, 54,0 → 77,8 % (+23,7 pp [17,9; 29,4]); sin manual, Empty-16x16
+  79,5 → 100 % (+20,5 [16,7; 24,7]), FourRooms 18,0 → 52,0 % (+34,0 [28,4; 39,3]), DoorKey-5x5 0 → 67,0 %,
+  DoorKey-6x6 0 → 84,8 %, DoorKey-8x8 0 → 89,8 % y Unlock 0 → 45,8 %.
+- **NO INFERIOR**: el resto, salvo KeyCorridorS3R2 con manual.
+- **NO CONCLUYENTE** en la fase 1: KeyCorridorS3R2 con manual, 37,8 → 32,8 % (−5,0 pp [−10,1; 0,2]); d = 28,0 %; fase 2
+  de 800 episodios por semilla (`p6_muestra_fase2.md`, escrita antes de medirla).
+- **Fase 2** (1600 pares, `p6_pareada_fase2.md`): KeyCorridorS3R2 con manual, 37,9 → 32,5 % (−5,4 pp [−8,2; −2,6]),
+  McNemar p = 0,0002: **INFERIOR**. Una tarea INFERIOR siempre bloquea (no hay coste tolerado).
+- **Criterio de M6** (sin manual por encima del azar en el nivel 2): **cumple** en DoorKey-5x5 (67,0 % [62,2; 71,4]
+  frente a 7,5 % [5,3; 10,5]), DoorKey-6x6 (84,8 % frente a 4,2 %), DoorKey-8x8 (89,8 % frente a 2,0 %) y Unlock
+  (45,8 % frente a 3,8 %); no en UnlockPickup, KeyCorridorS3R1 ni KeyCorridorS3R2 (0/400).
+
+Diagnóstico de KeyCorridorS3R2 con manual (no verificado con datos de desarrollo de esta tarea): con manual hay metas, y
+el balbuceo de curiosidad compite con ellas en el Tribunal cuando hay algo que no se sabe usar a la vista (en S3R2, muchas
+paredes y puertas); el tope de pasos de la tarea castiga cada latido gastado. En desarrollo, con manual, S3R2 dio 21 y 18
+(M6) frente a 22 y 20 (4c) de 50.
+
+### D2, Crafter (D17 de conducta por paso)
+
+`resumen_evaluacion.py --d17-conducta --alcance paso`: `m6b_crafter_it2_31`, `m6b_crafter_it2_32` y `m6b_crafter_33`
+frente a `p3b_31`, `main_7e52808_32` y `main_881a677_33` (cf67421); 1035 pares.
+
+| Medida | Valor |
+|---|---|
+| Score | 20,97 % (rama) frente a 21,53 % (`main`) |
+| Δ | −0,57 pp |
+| IC 95 % pareado | [−1,65; 0,56] |
+| Regla | Δ ≥ −0,3 y límite inferior ≥ −1,5 |
+| **Veredicto** | **NO CUMPLE** |
+
+Logros que bajan con p de Holm < 0,05: `make_wood_sword` −6,18 pp [−9,66; −2,80] (p de Holm 0,011) y `place_plant`
+−5,60 pp [−9,08; −2,22] (0,045). O22 con IC que excluye el 0: `core.amplitud_agotada` +1,26 % [0,36; 2,08] y
+`core.uso_plazo` +0,004 % [0,002; 0,006].
+
+Diagnóstico de los dos logros. En Crafter el balbuceo de curiosidad casi no actúa: en una sonda de 20 000 pasos (semilla
+31) gana 33 latidos de 19 392 (0,5 por vida, dos tercios en los 100 primeros), y la intención «saber» la ocupa
+`estudiar` en el 96 % de los latidos. La bajada no viene de las pruebas. Atribución en desarrollo (31 y 32, pareada):
+4c − `main`, `make_wood_sword` −3,1 pp y `place_plant` −2,7; M6b − 4c, −3,4 y −2,7; M6b − M6 (31–33), −0,6 y +1,1
+(Score +0,29 [−0,62; 1,23]). La mitad de la bajada es del 4c (parte A: el cambio de la exploración en los primeros 100
+latidos y la divergencia de la vida) y la otra mitad aparece ya con M6, sin que esté aislado qué pieza la causa.
