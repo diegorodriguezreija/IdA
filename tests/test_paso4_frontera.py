@@ -49,10 +49,7 @@ class _Onda:
 def _ctx(mapa: Optional[MapaCuadricula], aqui: Tuple[int, int], piezas: List[Pieza], espacio: Any = None,
          peligrosas: Tuple[str, ...] = ()) -> Any:
     memoria = SimpleNamespace(tiene_seccion=lambda n: mapa is not None and n == "cuadricula", seccion=lambda n: mapa,
-                              activa=True, valor_lugar=lambda lugar: 0.0, peligrosa=lambda clase: clase in peligrosas,
-                              # M6-1: la vista única del saber; de MOVER responde el mapa, como en ``Memoria.incertidumbre``
-                              incertidumbre=lambda verbo, clase, contexto=None: (
-                                  mapa.incertidumbre(verbo, clase, contexto) if mapa is not None else None) or 0.0)
+                              activa=True, valor_lugar=lambda lugar: 0.0, peligrosa=lambda clase: clase in peligrosas)
     return SimpleNamespace(memoria=memoria, con_experiencia=True, ubicacion=lambda: f"celda_{aqui[0]}_{aqui[1]}",
                            onda=_Onda(piezas), espacio=espacio if espacio is not None else Cuadricula(),
                            soma=SimpleNamespace(hambre=lambda: 0.0, cargando=None))
