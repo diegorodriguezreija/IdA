@@ -1,0 +1,2 @@
+MiniGrid-KeyCorridorS3R2-v0: éxito 43.8 % (219/500, IC 95 % [39.5, 48.2]), recompensa media 0.181, pasos medios 228.94 (en éxitos 176.256), latidos medios 113.258, causas {'objetivo': 219, 'tiempo': 281}, latidos cortados 0, 2.894 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/p5b_desarrollo/b1_rama_kc_31.json

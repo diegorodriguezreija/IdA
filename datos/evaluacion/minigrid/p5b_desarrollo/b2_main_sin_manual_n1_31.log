@@ -1,0 +1,5 @@
+MiniGrid-Empty-5x5-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.901, pasos medios 11.0 (en éxitos 11.0), latidos medios 6.0, causas {'meta': 50}, latidos cortados 0, 4.565 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-8x8-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.94, pasos medios 17.0 (en éxitos 17.0), latidos medios 12.0, causas {'meta': 50}, latidos cortados 0, 3.78 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-16x16-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.928, pasos medios 82.08 (en éxitos 82.08), latidos medios 52.52, causas {'meta': 50}, latidos cortados 0, 3.4 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-FourRooms-v0: éxito 46.0 % (23/50, IC 95 % [33.0, 59.6]), recompensa media 0.365, pasos medios 64.6 (en éxitos 23.043), latidos medios 41.46, causas {'meta': 23, 'tiempo': 27}, latidos cortados 0, 3.047 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/p5b_desarrollo/b2_main_sin_manual_n1_31.json
