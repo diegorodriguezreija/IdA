@@ -1,0 +1,128 @@
+{
+ "herramienta": "python -m ida --mundo snake --generaciones 10 --latidos 3000 --semilla 31 --plazo-logico 40 --datos <scratchpad> --tabula-rasa --cada 1000",
+ "fecha": "2026-12-06",
+ "commit": "7c3a533eb6eaee2d42be09d6d3d57e6235250903",
+ "nota": "Linaje de 10 vidas sucesivas con herencia (no episodios independientes); playsnake.org real, Chromium sin interfaz (ventana=False), tiempo real: sin semilla del entorno, no repetible.",
+ "errores": 0,
+ "vidas": 10,
+ "longitud_media": 6.8,
+ "puntos_medios": 100,
+ "latidos_medios": 223,
+ "causas_muerte": {
+  "pared": 9,
+  "cuerpo": 1
+ },
+ "guillotinas": 0,
+ "por_vida": [
+  {
+   "vida": "Snake_G1",
+   "latidos": 380,
+   "estado": "muere",
+   "puntos": 205,
+   "longitud": 11,
+   "causa_muerte": "pared",
+   "aciertos": 5,
+   "sorpresas": 14,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G2",
+   "latidos": 47,
+   "estado": "muere",
+   "puntos": 0,
+   "longitud": 3,
+   "causa_muerte": "pared",
+   "aciertos": 0,
+   "sorpresas": 0,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G3",
+   "latidos": 164,
+   "estado": "muere",
+   "puntos": 225,
+   "longitud": 8,
+   "causa_muerte": "pared",
+   "aciertos": 5,
+   "sorpresas": 8,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G4",
+   "latidos": 298,
+   "estado": "muere",
+   "puntos": 155,
+   "longitud": 8,
+   "causa_muerte": "pared",
+   "aciertos": 4,
+   "sorpresas": 29,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G5",
+   "latidos": 258,
+   "estado": "muere",
+   "puntos": 105,
+   "longitud": 6,
+   "causa_muerte": "pared",
+   "aciertos": 3,
+   "sorpresas": 15,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G6",
+   "latidos": 435,
+   "estado": "muere",
+   "puntos": 165,
+   "longitud": 11,
+   "causa_muerte": "cuerpo",
+   "aciertos": 7,
+   "sorpresas": 43,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G7",
+   "latidos": 74,
+   "estado": "muere",
+   "puntos": 5,
+   "longitud": 4,
+   "causa_muerte": "pared",
+   "aciertos": 1,
+   "sorpresas": 9,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G8",
+   "latidos": 163,
+   "estado": "muere",
+   "puntos": 45,
+   "longitud": 5,
+   "causa_muerte": "pared",
+   "aciertos": 2,
+   "sorpresas": 3,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G9",
+   "latidos": 114,
+   "estado": "muere",
+   "puntos": 55,
+   "longitud": 5,
+   "causa_muerte": "pared",
+   "aciertos": 1,
+   "sorpresas": 2,
+   "guillotinas": 0
+  },
+  {
+   "vida": "Snake_G10",
+   "latidos": 297,
+   "estado": "muere",
+   "puntos": 40,
+   "longitud": 7,
+   "causa_muerte": "pared",
+   "aciertos": 4,
+   "sorpresas": 22,
+   "guillotinas": 0
+  }
+ ]
+}

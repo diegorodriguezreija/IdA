@@ -44,6 +44,17 @@ Tras el 5b: cierre de la fase: control de Crafter frente a ef9a235 (61–67), va
 
 Si B1 y B2 cumplen: «Siguiente: evaluación reservada de Crafter (2000–2009); encargo propio tras la revisión». Si alguna no cumple: «Cierre no superado: <cuál>; lo decide el autor». Mediciones en paralelo solo con plazo lógico y 0 latidos cortados; pytest nunca en paralelo con mediciones.
 
+**Resultados (5–6/12/2026; detalle en [`CIERRE_FASE.md`](CIERRE_FASE.md)).** 0 latidos cortados en todas las mediciones.
+
+- **B1 · Crafter, control de fase:** NO CUMPLE. Δ (main − ef9a235) −0,79 pp, IC 95 % [−1,45; −0,15] (2388 pares, 61–67). Bajan con p de Holm < 0,05 collect_wood, place_table, make_wood_pickaxe y make_wood_sword; place_plant y collect_sapling, sin cambio significativo.
+- **B2 · MiniGrid, niveles 1 y 2:** CUMPLE. Ninguna tarea INFERIOR; sin fase 2 (ninguna NO CONCLUYENTE); MEJORA en 9: FourRooms y KeyCorridorS3R2 con manual; Empty-16x16, FourRooms, DoorKey 5x5/6x6/8x8 y Unlock sin manual.
+- **B3 · KeyCorridorS3R2 con manual, main frente a 7e52808:** 39,1 % frente a 41,5 % (2000 pares), Δ −2,4 pp [−5,1; 0,2], McNemar p 0,072. Informa.
+- **B4 · Transferencia:** en LavaGapS7, DistShift1 y DistShift2, 0–5,1 % en las dos versiones (azar 2,5–2,8 %), muerte en la lava; Dynamic-Obstacles-8x8, main 23,5 % con manual y 28,9 % sin manual (ef9a235 21,2 % y 4,8 %; azar 0 %); MemoryS7, 0 % y misión no reconocida.
+- **B5 · Sensibilidad al arquetipo:** no baja. Crafter 31: 1,8–4,4 % de latidos con otra acción en ef9a235 y 2,0–4,2 % en main; FourRooms 31–32: sube (0–2,2 % → 0–5,5 %); el Reactivo no cambia ninguna decisión en FourRooms.
+- **B6 · Snake:** funciona sin interfaz; 10 vidas, 0 errores, longitud media 6,8. T0 sigue abierto (modo con reloj lógico).
+
+**Cierre no superado: B1 (Crafter, control de fase frente a ef9a235); lo decide el autor.**
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
