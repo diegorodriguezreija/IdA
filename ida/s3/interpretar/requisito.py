@@ -18,6 +18,7 @@ from ida.nucleo.mundo import SIN_ESPACIO, Cuerpo, Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
+from ida.s3.comun import _cosas, delante
 
 # D7: los tipos de la sección «requisitos», de su dueño (antes en ``ida/nucleo/memoria.py``)
 @dataclass
@@ -128,6 +129,7 @@ class Requisitos(Seccion):
         self._tenidos_iniciado = False
         self.estorbos: Dict[Tuple[Verbo, str], Set[str]] = {}   # G3-a: objetos cuya presencia impide (verbo, objetivo)
         self.llevado_en_exito: Dict[Verbo, Set[str]] = {}       # G3-a: objetos llevados en algún éxito de cada verbo
+        self.contextos: Dict[Tuple[Verbo, str], Set[Optional[str]]] = {}   # M6-1b: lo que se llevaba en los intentos fallidos
 
     # --- sección de la Memoria (D7) ---------------------------------------------
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
@@ -227,6 +229,29 @@ class Requisitos(Seccion):
         total = exitos + fallos + w
         return (exitos + w) / total if total > 0 else 1.0
 
+    VERBOS_INCERTIDUMBRE = (Verbo.COGER, Verbo.USAR)   # M6-1: los verbos cuyo efecto aprende la sección
+
+    def incertidumbre(self, verbo: Any, clase: str, contexto: Optional[str] = None) -> Optional[float]:
+        """M6-1: de COGER y USAR, 0 si se conoce un requisito (del manual, previo D19; heredado; o de un efecto visto) o
+        hay intentos fallidos (lo que estorba, G3-a, se aprende de ellos); 1 si no se ha probado. De los demás, None.
+
+        **M6-1b, contexto de los intentos fallidos.** Un intento sin efecto se recuerda con lo que se llevaba
+        (``contexto``, la clase de lo que se carga). Con otra cosa en la mano, el par vuelve a tener incertidumbre 1: lo
+        que no funcionó con las manos vacías puede funcionar llevando algo (aprendizaje dependiente del contexto)."""
+        if verbo not in self.VERBOS_INCERTIDUMBRE or not clase:
+            return None
+        clave = (verbo, clase)
+        if clave in self.requisitos:
+            return 0.0
+        if clave in self.intentos:     # M6-1b: probado sin efecto, pero quizá con otra cosa en la mano
+            probados = self.contextos.get(clave)
+            return 0.0 if probados is None or contexto in probados else 1.0
+        return 1.0
+
+    def conocidos(self) -> int:
+        """M6-2: los requisitos conocidos y, de cada par probado sin efecto, los contextos en que se probó."""
+        return len(self.requisitos) + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
+
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
         return {k for k in self.estorbos.get((verbo, objetivo), set()) if inventario.get(k, 0.0) >= 1}
@@ -258,6 +283,7 @@ class Requisitos(Seccion):
         distancias: Optional[Dict[str, Hashable]] = None,
         espacio: Cuerpo = SIN_ESPACIO,
         cambio: bool = False,
+        contexto: Optional[str] = None,
     ) -> None:
         """Tras una acción con objetivo: contrasta el inventario de antes y de después.
 
@@ -280,6 +306,7 @@ class Requisitos(Seccion):
         - Inducción por diferencia: solo cuentan los fallos que no explica ya un requisito conocido (con el
           inventario del fallo por debajo de una cantidad conocida o estimada, el fallo ya tiene causa).
         - ``delante`` solo cuenta para USAR (COGER y COMER se orientan hacia su objetivo antes de actuar).
+        - M6-1b: ``contexto`` (lo que se llevaba) queda con el intento fallido; un éxito lo olvida con los intentos.
         """
         if not self.activa or not objetivo:
             return
@@ -322,6 +349,7 @@ class Requisitos(Seccion):
             if delante:
                 r.requiere_delante.add(delante)
                 r.delante_fallido.discard(delante)
+            self.contextos.pop(clave, None)
             fallidos = [f for f in self.intentos.pop(clave, []) if r.cumple_inventario(f)]   # sin causa conocida
             if fallidos:                          # 5.2 a: inducción por diferencia
                 for k, v in antes.items():
@@ -332,6 +360,7 @@ class Requisitos(Seccion):
             return
         lista = self.intentos.setdefault(clave, [])
         lista.append({k: v for k, v in antes.items() if v})
+        self.contextos.setdefault(clave, set()).add(contexto)
         del lista[: max(0, len(lista) - self.MAX_INTENTOS)]
         self.fallos_seguidos[clave] = self.fallos_seguidos.get(clave, 0) + 1
         self._contrastar(clave, r)
@@ -389,6 +418,32 @@ def situacion_inventario(ctx: Contexto) -> Optional[Situacion]:
             distancias(ctx.espacio, str(yo.carga.get("ubicacion") or ""), piezas))
 
 
+def cargando(ctx: Contexto) -> Optional[str]:
+    """M6-1b: la clase de lo que se lleva (``cargando`` de la ``Propiocepcion`` «yo»), o None."""
+    yo = ctx.onda.ev("Propiocepcion").get("yo")
+    llevado = yo.carga.get("cargando") if yo is not None else None
+    return str(llevado) if llevado else None
+
+
+def a_la_vista(ctx: Contexto) -> List[Tuple[Verbo, str]]:
+    """M6b: los pares (verbo, clase) que se podrían probar sobre las cosas a la vista: lo de delante primero y después
+    por cercanía, con los verbos cuyo efecto aprende la sección (``Requisitos.VERBOS_INCERTIDUMBRE``) que el mundo admite y
+    el cuerpo sabe hacer sobre una cosa (``Motor.actua_sobre_cosa``)."""
+    cuerpo = getattr(ctx, "cuerpo", None)
+    motor = cuerpo.motor() if cuerpo is not None else None
+    verbos = [v for v in Requisitos.VERBOS_INCERTIDUMBRE if v in ctx.verbos and (motor is None or motor.actua_sobre_cosa(v))]
+    d = delante(ctx)
+    clases = [str(d["clase"])] if d is not None else []
+    clases += [p.clase for p in sorted(_cosas(ctx), key=lambda q: (-q.rasgo("proximidad"), q.id))]
+    return [(v, c) for c in dict.fromkeys(clases) for v in verbos]
+
+
+def por_probar(ctx: Contexto) -> List[Tuple[Verbo, str]]:
+    """M6b: los pares de ``a_la_vista`` cuyo efecto, con lo que se lleva, la memoria no sabe (``Memoria.incertidumbre``)."""
+    contexto = cargando(ctx)
+    return [(v, c) for v, c in a_la_vista(ctx) if ctx.memoria.incertidumbre(v, c, contexto) > 0.0]
+
+
 def firmas(ctx: Contexto) -> Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]:
     """G3-b: dónde está cada cosa percibida (su posición, ``datos["pos"]``, o su id si no la tiene) y lo que se percibe en
     cada sitio: (clase, es lugar) de las piezas ``Exterocepcion`` que hay en él. Para ver si una acción cambió la cosa
@@ -437,6 +492,7 @@ class Requisito(Componente):
         super().__init__(nombre)
         self._antes: Optional[Situacion] = None   # inventario, cerca, delante y desplazamientos antes de actuar
         self._firmas: Optional[Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]] = None   # G3-b
+        self._cargando: Optional[str] = None      # M6-1b: lo que se llevaba antes de actuar
 
     def activo(self, onda: Onda) -> bool:
         return False   # sin barridos: no cobra ni cuenta operaciones en el latido
@@ -448,6 +504,7 @@ class Requisito(Componente):
     def marcar_elegibilidad(self, ctx: Contexto) -> None:
         self._antes = situacion_inventario(ctx)   # D6, traza de elegibilidad: lo que había antes de actuar (requisitos)
         self._firmas = firmas(ctx) if self._antes is not None else None   # G3-b: lo que había en el sitio de cada cosa
+        self._cargando = cargando(ctx)            # M6-1b: el contexto del intento
 
     def aprender(self, ctx: Contexto) -> None:
         """Tras una acción, con experiencia (lo llama el Core): contrasta el inventario de antes y de después para sus
@@ -465,7 +522,7 @@ class Requisito(Componente):
         if c["verbo"] in (Verbo.USAR, Verbo.COGER) and antes is not None and ahora_inv is not None:
             req.aprender_requisito(c["verbo"], objetivo, antes[0], ahora_inv[0], antes[1], bool(c.get("exito")),
                                    cerca_despues=ahora_inv[1], delante=antes[2], distancias=antes[3], espacio=ctx.espacio,
-                                   cambio=cambio)
+                                   cambio=cambio, contexto=self._cargando)
         if req.metas:   # paso 5: metas del manual (solo si el mundo las declara)
             req.registrar_meta(c["verbo"], objetivo, bool(c.get("exito")), antes[0] if antes is not None else None,
                                ahora_inv[0] if ahora_inv is not None else None, dict(c.get("delta", {})), cambio=cambio)

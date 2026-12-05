@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.pieza import acotar
-from ida.nucleo.vocabulario import EstadoSaber, Relacion
+from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
 
 class Mecanismos:
@@ -16,6 +16,7 @@ class Mecanismos:
     saber: Dict[Tuple[str, Relacion], Proposicion]
     aciertos: int
     fallos: int
+    reabiertos: Set[Tuple[Verbo, str]]     # M6-1 (``almacen.py``)
     diurno: List[Tuple[float, int, Dict[str, Any]]]
     _orden_diurno: int
     dia: List[Dict[str, Any]]
@@ -158,6 +159,8 @@ class Mecanismos:
             error = round(error, 4)
             if error >= self.UMBRAL_SORPRESA:
                 self.fallos += 1
+                if verbo in Verbo.__members__ and clase:      # M6-1: la sorpresa reabre el par
+                    self.reabiertos.add((Verbo[verbo], clase))
             else:
                 self.aciertos += 1
         clave = (sistema, verbo, clase)

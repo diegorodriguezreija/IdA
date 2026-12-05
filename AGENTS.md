@@ -51,7 +51,7 @@ El orden de trabajo está en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md). Cra
 - **Las constantes de escala** van en el `Perfil` del mundo o en los parámetros de su cuerpo, no en los Componentes generales.
 - **Lo aprendido es de cada mundo:** no pasa de un mundo a otro.
 - **Mecanismos de memoria (bloques E y F, `ida/nucleo/memoria/mecanismos.py`):** siguen apagados por defecto; un mundo los activa en su `Perfil` si un benchmark pareado demuestra su valor ([`docs/historico/VEREDICTO_E_F.md`](docs/historico/VEREDICTO_E_F.md)).
-- Mientras se mide, en la máquina no corre ningún otro proceso de IdA (ni tests ni pruebas rápidas). Cada medición registra sus latidos cortados.
+- Mientras se mide, en la máquina no corre ningún otro proceso de IdA (ni tests ni pruebas rápidas). Cada medición registra sus latidos cortados. **Mediciones en paralelo (5/12/2026):** se admiten solo con plazo lógico y con 0 latidos cortados en todas las mediciones del lote; si alguna tiene latidos cortados, se repite sola. pytest completo nunca se ejecuta en paralelo con mediciones (el test SSE falla con la máquina cargada).
 - Los agentes no instalan paquetes sin permiso del autor.
 
 ## No negociables

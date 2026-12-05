@@ -1,13 +1,26 @@
-"""Señales motivacionales comunes a los sistemas: el apetito (del soma) y la cautela que deja S3."""
+"""Señales motivacionales comunes a los sistemas: el apetito (del soma), la calma y la cautela que deja S3."""
 
 from typing import Tuple
 
 from ida.nucleo.arquitectura import Contexto
+from ida.sistemas.piezas import alarma
+
+# Umbrales de calma de la exploración (antes, solo en ``Explorar`` de S2): sin peligro (alarma < 0,3) ni mucha hambre (< 0,6).
+CALMA_PELIGRO = 0.3
+CALMA_HAMBRE = 0.6
 
 
 def apetito(ctx: Contexto) -> float:
     """Ganas de comer: un apetito basal más el hambre del cuerpo."""
     return 0.25 + 0.75 * ctx.soma.hambre()
+
+
+def calma(ctx: Contexto) -> bool:
+    """Calma para explorar: el peligro de la alarma (``Supervivencia``) por debajo de ``CALMA_PELIGRO`` y el hambre del
+    soma por debajo de ``CALMA_HAMBRE``. M6-2c: solo en calma pesa la curiosidad."""
+    a = alarma(ctx)
+    peligro = float(a.carga["peligro"]) if a else 0.0
+    return peligro < CALMA_PELIGRO and ctx.soma.hambre() < CALMA_HAMBRE
 
 
 def cautela(ctx: Contexto) -> Tuple[set, set]:

@@ -1,0 +1,8156 @@
+{
+ "herramienta": "evaluar_minigrid.py",
+ "fecha": "2026-12-05 00:46",
+ "commit": "728cf7f79d547a9dde4b6d8f9edac1a578d80bfc",
+ "arbol_limpio": false,
+ "versiones": {
+  "python": "3.15.2",
+  "numpy": "2.5.4",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ },
+ "semilla": 32,
+ "episodios": 50,
+ "configuracion": "manual",
+ "plazo_logico": 40.0,
+ "herencia": false,
+ "latidos_por_paso": 20,
+ "entornos": [
+  {
+   "entorno": "MiniGrid-Empty-5x5-v0",
+   "episodios": 50,
+   "exitos": 50,
+   "tasa_exito": 100.0,
+   "ic95_exito": [
+    92.9,
+    100.0
+   ],
+   "recompensa_media": 0.922,
+   "pasos_medios": 8.72,
+   "pasos_medios_exito": 8.72,
+   "latidos_medios": 4.36,
+   "causas_fin": {
+    "meta": 50
+   },
+   "latidos_cortados": 0,
+   "error_posicion_max": 0,
+   "correcciones": 0,
+   "ms_por_latido": 15.863,
+   "t_segundos": 3.5,
+   "misiones_no_reconocidas": 0,
+   "fallos": [],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 32000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 1.509,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 32000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.092,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 32000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 32000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.022,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 32000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.018,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 32000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 32000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.052,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 32000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.018,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 32000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.063,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 32000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 32000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.044,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 32000108,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.056,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 32000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.02,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 32000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.066,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 32000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 32000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.064,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 32000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.019,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 32000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.068,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 32000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.116,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 32000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.041,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 32000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.021,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 32000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.055,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 32000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.02,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 32000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.05,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 32000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.021,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 32000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.069,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 32000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.059,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 32000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.021,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 32000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.052,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 32000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.056,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 5,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 32000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.018,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 32000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.048,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 32000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 32000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.049,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 32000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 32000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.042,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 32000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.059,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 32000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.017,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 32000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.051,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 32000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.019,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 32000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.046,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 32000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.05,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 32000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.018,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 32000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.052,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 32000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.061,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 4,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 32000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.031,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 32000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.027,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 32000144,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.018,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 32000145,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.041,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 32000146,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.928,
+     "pasos": 8,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.019,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 5,
+     "casillas_ultimas_60": 5,
+     "latidos": 4,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Empty-8x8-v0",
+   "episodios": 50,
+   "exitos": 50,
+   "tasa_exito": 100.0,
+   "ic95_exito": [
+    92.9,
+    100.0
+   ],
+   "recompensa_media": 0.902,
+   "pasos_medios": 27.94,
+   "pasos_medios_exito": 27.94,
+   "latidos_medios": 16.28,
+   "causas_fin": {
+    "meta": 50
+   },
+   "latidos_cortados": 0,
+   "error_posicion_max": 0,
+   "correcciones": 0,
+   "ms_por_latido": 8.993,
+   "t_segundos": 7.3,
+   "misiones_no_reconocidas": 0,
+   "fallos": [],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 32000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.079,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 32000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.07,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 32000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.322,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 32000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.076,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 32000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.103,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 32000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.088,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 32000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.104,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 32000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.125,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 32000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.089,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 32000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.13,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 32000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.198,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 32000108,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.251,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 32000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.083,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 32000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.263,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 32000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.072,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 32000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.087,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 32000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.314,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 32000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.326,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 32000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.269,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 32000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.119,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 32000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.085,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 32000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.086,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 32000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.091,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 32000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.236,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 32000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.116,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 32000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.089,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 32000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.103,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 32000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.235,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 32000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.138,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 32000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.086,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 32000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.102,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 32000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.203,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 32000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.088,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 32000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.141,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 32000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.089,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 32000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.222,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 25,
+     "casillas_ultimas_60": 25,
+     "latidos": 28,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 4,
+      "seguir_en_movimiento · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 32000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.106,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 32000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.068,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 32000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.24,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 32000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8383,
+     "pasos": 46,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.308,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 25,
+     "casillas_ultimas_60": 25,
+     "latidos": 28,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 4,
+      "seguir_en_movimiento · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 32000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.124,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 32000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.085,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 32000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.082,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 32000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.273,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 32000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.136,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 32000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8453,
+     "pasos": 44,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.254,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 32000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.087,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 32000144,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.085,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 32000145,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.107,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 32000146,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9262,
+     "pasos": 21,
+     "max_pasos": 256,
+     "pos_final": [
+      6,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.088,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 11,
+     "casillas_ultimas_60": 11,
+     "latidos": 12,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Empty-16x16-v0",
+   "episodios": 50,
+   "exitos": 50,
+   "tasa_exito": 100.0,
+   "ic95_exito": [
+    92.9,
+    100.0
+   ],
+   "recompensa_media": 0.946,
+   "pasos_medios": 61.48,
+   "pasos_medios_exito": 61.48,
+   "latidos_medios": 40.04,
+   "causas_fin": {
+    "meta": 50
+   },
+   "latidos_cortados": 0,
+   "error_posicion_max": 0,
+   "correcciones": 0,
+   "ms_por_latido": 8.626,
+   "t_segundos": 17.3,
+   "misiones_no_reconocidas": 0,
+   "fallos": [],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 32000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.184,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 32000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.25,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 32000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.225,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 32000100,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.221,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 32000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9042,
+     "pasos": 109,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.669,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 70,
+     "casillas_ultimas_60": 43,
+     "latidos": 74,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 35,
+      "seguir_en_movimiento · MOVER": 28,
+      "perseguir_metas · MOVER": 7,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 32000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9007,
+     "pasos": 113,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.714,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 73,
+     "casillas_ultimas_60": 44,
+     "latidos": 76,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 36,
+      "seguir_en_movimiento · MOVER": 26,
+      "perseguir_metas · MOVER": 9,
+      "alimentarse · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 32000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.329,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 32000104,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.308,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 32000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.218,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 32000106,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.21,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 32000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9323,
+     "pasos": 77,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.496,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 44,
+     "casillas_ultimas_60": 35,
+     "latidos": 48,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "seguir_en_movimiento · MOVER": 16,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 32000108,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.214,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 32000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8945,
+     "pasos": 120,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.71,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 76,
+     "casillas_ultimas_60": 43,
+     "latidos": 81,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 36,
+      "seguir_en_movimiento · MOVER": 26,
+      "perseguir_metas · MOVER": 13,
+      "alimentarse · MOVER": 4,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 32000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8989,
+     "pasos": 115,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.621,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 69,
+     "casillas_ultimas_60": 43,
+     "latidos": 76,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 36,
+      "seguir_en_movimiento · MOVER": 26,
+      "perseguir_metas · MOVER": 9,
+      "alimentarse · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 32000111,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.192,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 32000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.208,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 32000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.222,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 32000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.191,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 32000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.209,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 32000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.313,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 32000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8866,
+     "pasos": 129,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.799,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 75,
+     "casillas_ultimas_60": 39,
+     "latidos": 86,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 39,
+      "seguir_en_movimiento · MOVER": 28,
+      "perseguir_metas · MOVER": 14,
+      "alimentarse · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 32000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.142,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 32000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.218,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 32000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.211,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 32000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8225,
+     "pasos": 202,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 1.568,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 111,
+     "casillas_ultimas_60": 45,
+     "latidos": 137,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 60,
+      "explorar · MOVER": 44,
+      "perseguir_metas · MOVER": 23,
+      "alimentarse · MOVER": 8,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 32000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.251,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 32000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.18,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 32000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.274,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 32000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.187,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 32000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.256,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 32000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.199,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 32000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.192,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 32000129,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.247,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 32000130,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.229,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 32000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.241,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 32000132,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8972,
+     "pasos": 117,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.834,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 78,
+     "casillas_ultimas_60": 45,
+     "latidos": 82,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 38,
+      "seguir_en_movimiento · MOVER": 26,
+      "perseguir_metas · MOVER": 14,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 32000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.344,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 32000134,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.253,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 32000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.207,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 32000136,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.8972,
+     "pasos": 117,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.848,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 75,
+     "casillas_ultimas_60": 46,
+     "latidos": 82,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 38,
+      "seguir_en_movimiento · MOVER": 26,
+      "perseguir_metas · MOVER": 14,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 32000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9165,
+     "pasos": 95,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.732,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 51,
+     "casillas_ultimas_60": 35,
+     "latidos": 60,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 27,
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 32000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.249,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 32000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.263,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 32000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.217,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 32000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.217,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 32000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.191,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 32000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.292,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 32000144,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.251,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 32000145,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.231,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "seguir_en_movimiento · MOVER": 1
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 32000146,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.9587,
+     "pasos": 47,
+     "max_pasos": 1024,
+     "pos_final": [
+      14,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.241,
+     "mision": "get to the green goal square",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 30,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-FourRooms-v0",
+   "episodios": 50,
+   "exitos": 40,
+   "tasa_exito": 80.0,
+   "ic95_exito": [
+    67.0,
+    88.8
+   ],
+   "recompensa_media": 0.438,
+   "pasos_medios": 60.18,
+   "pasos_medios_exito": 50.225,
+   "latidos_medios": 37.88,
+   "causas_fin": {
+    "meta": 40,
+    "tiempo": 10
+   },
+   "latidos_cortados": 0,
+   "error_posicion_max": 0,
+   "correcciones": 0,
+   "ms_por_latido": 7.898,
+   "t_segundos": 15.0,
+   "misiones_no_reconocidas": 0,
+   "fallos": [
+    {
+     "episodio": 4,
+     "semilla": 32000100,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 59,
+     "pos_final": [
+      11,
+      2
+     ],
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 31,
+      "explorar · MOVER": 27,
+      "perseguir_metas · COGER": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 50,
+     "casillas_ultimas_60": 33
+    },
+    {
+     "episodio": 8,
+     "semilla": 32000104,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 65,
+     "pos_final": [
+      16,
+      10
+     ],
+     "acciones": {
+      "explorar · MOVER": 35,
+      "seguir_en_movimiento · MOVER": 28,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 57,
+     "casillas_ultimas_60": 35
+    },
+    {
+     "episodio": 10,
+     "semilla": 32000106,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 64,
+     "pos_final": [
+      4,
+      8
+     ],
+     "acciones": {
+      "explorar · MOVER": 33,
+      "seguir_en_movimiento · MOVER": 29,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 59,
+     "casillas_ultimas_60": 35
+    },
+    {
+     "episodio": 12,
+     "semilla": 32000108,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 58,
+     "pos_final": [
+      6,
+      13
+     ],
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 30,
+      "explorar · MOVER": 26,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 47,
+     "casillas_ultimas_60": 30
+    },
+    {
+     "episodio": 15,
+     "semilla": 32000111,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 63,
+     "pos_final": [
+      17,
+      13
+     ],
+     "acciones": {
+      "explorar · MOVER": 34,
+      "seguir_en_movimiento · MOVER": 27,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 34
+    },
+    {
+     "episodio": 33,
+     "semilla": 32000129,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 64,
+     "pos_final": [
+      13,
+      7
+     ],
+     "acciones": {
+      "explorar · MOVER": 32,
+      "seguir_en_movimiento · MOVER": 30,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 58,
+     "casillas_ultimas_60": 35
+    },
+    {
+     "episodio": 34,
+     "semilla": 32000130,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 61,
+     "pos_final": [
+      11,
+      2
+     ],
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 32,
+      "explorar · MOVER": 27,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 34
+    },
+    {
+     "episodio": 36,
+     "semilla": 32000132,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 61,
+     "pos_final": [
+      4,
+      13
+     ],
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 30,
+      "explorar · MOVER": 29,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 35
+    },
+    {
+     "episodio": 38,
+     "semilla": 32000134,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 64,
+     "pos_final": [
+      11,
+      13
+     ],
+     "acciones": {
+      "explorar · MOVER": 38,
+      "seguir_en_movimiento · MOVER": 24,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 58,
+     "casillas_ultimas_60": 35
+    },
+    {
+     "episodio": 40,
+     "semilla": 32000136,
+     "causa_fin": "tiempo",
+     "pasos": 100,
+     "latidos": 66,
+     "pos_final": [
+      15,
+      6
+     ],
+     "acciones": {
+      "explorar · MOVER": 39,
+      "seguir_en_movimiento · MOVER": 25,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     },
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 60,
+     "casillas_ultimas_60": 33
+    }
+   ],
+   "por_episodio": [
+    {
+     "episodio": 1,
+     "semilla": 32000097,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.91,
+     "pasos": 10,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.019,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 6,
+     "casillas_ultimas_60": 6,
+     "latidos": 5,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 2,
+      "alimentarse · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 2,
+     "semilla": 32000098,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.721,
+     "pasos": 31,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      16
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.15,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 21,
+     "casillas_ultimas_60": 21,
+     "latidos": 22,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 16,
+      "alimentarse · MOVER": 5,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 3,
+     "semilla": 32000099,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.901,
+     "pasos": 11,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      1
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.061,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 7,
+     "casillas_ultimas_60": 7,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 3,
+      "explorar · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 4,
+     "semilla": 32000100,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      2
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.312,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 50,
+     "casillas_ultimas_60": 33,
+     "latidos": 59,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 31,
+      "explorar · MOVER": 27,
+      "perseguir_metas · COGER": 1
+     }
+    },
+    {
+     "episodio": 5,
+     "semilla": 32000101,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.91,
+     "pasos": 10,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.06,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 7,
+     "casillas_ultimas_60": 7,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 3,
+      "explorar · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 6,
+     "semilla": 32000102,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.379,
+     "pasos": 69,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.279,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 39,
+     "casillas_ultimas_60": 33,
+     "latidos": 44,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 27,
+      "seguir_en_movimiento · MOVER": 9,
+      "alimentarse · MOVER": 4,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1,
+      "recordar_comida · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 7,
+     "semilla": 32000103,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.334,
+     "pasos": 74,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      10
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.354,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 37,
+     "casillas_ultimas_60": 32,
+     "latidos": 42,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 24,
+      "alimentarse · MOVER": 7,
+      "perseguir_metas · MOVER": 5,
+      "recordar_comida · MOVER": 4,
+      "seguir_en_movimiento · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 8,
+     "semilla": 32000104,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      10
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.394,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 57,
+     "casillas_ultimas_60": 35,
+     "latidos": 65,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 35,
+      "seguir_en_movimiento · MOVER": 28,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 9,
+     "semilla": 32000105,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.28,
+     "pasos": 80,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      15
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.492,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 43,
+     "casillas_ultimas_60": 31,
+     "latidos": 49,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 24,
+      "explorar · MOVER": 11,
+      "recordar_comida · MOVER": 7,
+      "alimentarse · MOVER": 6,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 10,
+     "semilla": 32000106,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      8
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.383,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 59,
+     "casillas_ultimas_60": 35,
+     "latidos": 64,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 33,
+      "seguir_en_movimiento · MOVER": 29,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 11,
+     "semilla": 32000107,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.748,
+     "pasos": 28,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.152,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 16,
+     "casillas_ultimas_60": 16,
+     "latidos": 17,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "perseguir_metas · MOVER": 9,
+      "alimentarse · MOVER": 4,
+      "explorar · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 12,
+     "semilla": 32000108,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      13
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.324,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 47,
+     "casillas_ultimas_60": 30,
+     "latidos": 58,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 30,
+      "explorar · MOVER": 26,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 13,
+     "semilla": 32000109,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.46,
+     "pasos": 60,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.372,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 28,
+     "casillas_ultimas_60": 28,
+     "latidos": 38,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 19,
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 14,
+     "semilla": 32000110,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.433,
+     "pasos": 63,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      4
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.171,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 37,
+     "casillas_ultimas_60": 35,
+     "latidos": 40,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 28,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 3,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · MOVER": 1,
+      "recordar_comida · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 15,
+     "semilla": 32000111,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      13
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.393,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 34,
+     "latidos": 63,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 34,
+      "seguir_en_movimiento · MOVER": 27,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 16,
+     "semilla": 32000112,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.298,
+     "pasos": 78,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      10
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.391,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 44,
+     "casillas_ultimas_60": 33,
+     "latidos": 47,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 22,
+      "alimentarse · MOVER": 10,
+      "seguir_en_movimiento · MOVER": 8,
+      "recordar_comida · MOVER": 6,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 17,
+     "semilla": 32000113,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.667,
+     "pasos": 37,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.148,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 24,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 16,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 18,
+     "semilla": 32000114,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.649,
+     "pasos": 39,
+     "max_pasos": 100,
+     "pos_final": [
+      8,
+      15
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.185,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 25,
+     "casillas_ultimas_60": 25,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 19,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 19,
+     "semilla": 32000115,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.217,
+     "pasos": 87,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.397,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 48,
+     "casillas_ultimas_60": 36,
+     "latidos": 56,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 37,
+      "seguir_en_movimiento · MOVER": 13,
+      "alimentarse · MOVER": 5,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 20,
+     "semilla": 32000116,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.361,
+     "pasos": 71,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      4
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.6,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 42,
+     "casillas_ultimas_60": 37,
+     "latidos": 46,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 23,
+      "explorar · MOVER": 12,
+      "alimentarse · MOVER": 7,
+      "recordar_comida · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 21,
+     "semilla": 32000117,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.154,
+     "pasos": 94,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.573,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 43,
+     "casillas_ultimas_60": 27,
+     "latidos": 56,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 27,
+      "recordar_comida · MOVER": 13,
+      "seguir_en_movimiento · MOVER": 8,
+      "alimentarse · MOVER": 7,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 22,
+     "semilla": 32000118,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.253,
+     "pasos": 83,
+     "max_pasos": 100,
+     "pos_final": [
+      17,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.295,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 52,
+     "casillas_ultimas_60": 40,
+     "latidos": 56,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 33,
+      "seguir_en_movimiento · MOVER": 15,
+      "alimentarse · MOVER": 4,
+      "recordar_comida · MOVER": 2,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 23,
+     "semilla": 32000119,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.586,
+     "pasos": 46,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      17
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.35,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 33,
+     "casillas_ultimas_60": 33,
+     "latidos": 32,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 23,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 24,
+     "semilla": 32000120,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.694,
+     "pasos": 34,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      10
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.121,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 23,
+     "casillas_ultimas_60": 23,
+     "latidos": 24,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 18,
+      "alimentarse · MOVER": 5,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 25,
+     "semilla": 32000121,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.739,
+     "pasos": 29,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      12
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.116,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 16,
+     "casillas_ultimas_60": 16,
+     "latidos": 18,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 26,
+     "semilla": 32000122,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.901,
+     "pasos": 11,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      4
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.058,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 7,
+     "casillas_ultimas_60": 7,
+     "latidos": 6,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 3,
+      "explorar · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 27,
+     "semilla": 32000123,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.604,
+     "pasos": 44,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      17
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.211,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 32,
+     "casillas_ultimas_60": 32,
+     "latidos": 33,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 24,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 2,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 28,
+     "semilla": 32000124,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.64,
+     "pasos": 40,
+     "max_pasos": 100,
+     "pos_final": [
+      3,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.201,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 24,
+     "casillas_ultimas_60": 24,
+     "latidos": 26,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 21,
+      "alimentarse · MOVER": 3,
+      "seguir_en_movimiento · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 29,
+     "semilla": 32000125,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.163,
+     "pasos": 93,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.621,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 46,
+     "casillas_ultimas_60": 33,
+     "latidos": 61,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 25,
+      "recordar_comida · MOVER": 21,
+      "seguir_en_movimiento · MOVER": 7,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 30,
+     "semilla": 32000126,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.451,
+     "pasos": 61,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.312,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 33,
+     "casillas_ultimas_60": 32,
+     "latidos": 34,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 12,
+      "alimentarse · MOVER": 7,
+      "perseguir_metas · MOVER": 7,
+      "seguir_en_movimiento · MOVER": 7,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 31,
+     "semilla": 32000127,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.649,
+     "pasos": 39,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      4
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.167,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 25,
+     "casillas_ultimas_60": 25,
+     "latidos": 24,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 16,
+      "alimentarse · MOVER": 6,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 32,
+     "semilla": 32000128,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.739,
+     "pasos": 29,
+     "max_pasos": 100,
+     "pos_final": [
+      14,
+      5
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.139,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 14,
+     "casillas_ultimas_60": 14,
+     "latidos": 15,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 11,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 33,
+     "semilla": 32000129,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      7
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.445,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 58,
+     "casillas_ultimas_60": 35,
+     "latidos": 64,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 32,
+      "seguir_en_movimiento · MOVER": 30,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 34,
+     "semilla": 32000130,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      2
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.411,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 34,
+     "latidos": 61,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 32,
+      "explorar · MOVER": 27,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 35,
+     "semilla": 32000131,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.784,
+     "pasos": 24,
+     "max_pasos": 100,
+     "pos_final": [
+      6,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.101,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 13,
+     "casillas_ultimas_60": 13,
+     "latidos": 13,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 9,
+      "alimentarse · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 36,
+     "semilla": 32000132,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      13
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.415,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 56,
+     "casillas_ultimas_60": 35,
+     "latidos": 61,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 30,
+      "explorar · MOVER": 29,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 37,
+     "semilla": 32000133,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.802,
+     "pasos": 22,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.135,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 15,
+     "casillas_ultimas_60": 15,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 6,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 1,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 38,
+     "semilla": 32000134,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      13
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.438,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 58,
+     "casillas_ultimas_60": 35,
+     "latidos": 64,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 38,
+      "seguir_en_movimiento · MOVER": 24,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 39,
+     "semilla": 32000135,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.325,
+     "pasos": 75,
+     "max_pasos": 100,
+     "pos_final": [
+      16,
+      14
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.442,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 42,
+     "casillas_ultimas_60": 32,
+     "latidos": 49,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 26,
+      "recordar_comida · MOVER": 10,
+      "seguir_en_movimiento · MOVER": 8,
+      "alimentarse · MOVER": 3,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 40,
+     "semilla": 32000136,
+     "exito": false,
+     "causa_fin": "tiempo",
+     "recompensa": 0.0,
+     "pasos": 100,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      6
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.532,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 60,
+     "casillas_ultimas_60": 33,
+     "latidos": 66,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 39,
+      "seguir_en_movimiento · MOVER": 25,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1
+     }
+    },
+    {
+     "episodio": 41,
+     "semilla": 32000137,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.604,
+     "pasos": 44,
+     "max_pasos": 100,
+     "pos_final": [
+      4,
+      17
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.278,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 27,
+     "casillas_ultimas_60": 27,
+     "latidos": 29,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 14,
+      "perseguir_metas · MOVER": 10,
+      "alimentarse · MOVER": 4,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 42,
+     "semilla": 32000138,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.892,
+     "pasos": 12,
+     "max_pasos": 100,
+     "pos_final": [
+      7,
+      7
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.026,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 8,
+     "casillas_ultimas_60": 8,
+     "latidos": 7,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "alimentarse · MOVER": 3,
+      "seguir_en_movimiento · MOVER": 2,
+      "explorar · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 43,
+     "semilla": 32000139,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.307,
+     "pasos": 77,
+     "max_pasos": 100,
+     "pos_final": [
+      11,
+      10
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.52,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 33,
+     "casillas_ultimas_60": 28,
+     "latidos": 46,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "seguir_en_movimiento · MOVER": 21,
+      "recordar_comida · MOVER": 13,
+      "explorar · MOVER": 6,
+      "alimentarse · MOVER": 3,
+      "perseguir_metas · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 44,
+     "semilla": 32000140,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.289,
+     "pasos": 79,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.508,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 39,
+     "casillas_ultimas_60": 33,
+     "latidos": 54,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 25,
+      "recordar_comida · MOVER": 14,
+      "seguir_en_movimiento · MOVER": 8,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · COGER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 45,
+     "semilla": 32000141,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.658,
+     "pasos": 38,
+     "max_pasos": 100,
+     "pos_final": [
+      2,
+      7
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.176,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 17,
+     "casillas_ultimas_60": 17,
+     "latidos": 19,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "perseguir_metas · MOVER": 8,
+      "alimentarse · MOVER": 7,
+      "explorar · MOVER": 2,
+      "seguir_en_movimiento · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 46,
+     "semilla": 32000142,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.541,
+     "pasos": 51,
+     "max_pasos": 100,
+     "pos_final": [
+      15,
+      11
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.269,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 33,
+     "casillas_ultimas_60": 33,
+     "latidos": 34,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 26,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 47,
+     "semilla": 32000143,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.415,
+     "pasos": 65,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      2
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.612,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 35,
+     "casillas_ultimas_60": 35,
+     "latidos": 43,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 25,
+      "perseguir_metas · MOVER": 6,
+      "alimentarse · MOVER": 5,
+      "seguir_en_movimiento · MOVER": 4,
+      "recordar_comida · MOVER": 2,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 48,
+     "semilla": 32000144,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.298,
+     "pasos": 78,
+     "max_pasos": 100,
+     "pos_final": [
+      13,
+      3
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.352,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 1,
+     "soltar": 0,
+     "activar": 1,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 46,
+     "casillas_ultimas_60": 37,
+     "latidos": 48,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 30,
+      "seguir_en_movimiento · MOVER": 12,
+      "alimentarse · MOVER": 3,
+      "perseguir_metas · COGER": 1,
+      "perseguir_metas · USAR": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 49,
+     "semilla": 32000145,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.775,
+     "pasos": 25,
+     "max_pasos": 100,
+     "pos_final": [
+      5,
+      8
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.097,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 14,
+     "casillas_ultimas_60": 14,
+     "latidos": 14,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 8,
+      "alimentarse · MOVER": 4,
+      "perseguir_metas · MOVER": 1,
+      "alimentarse · COMER": 1
+     }
+    },
+    {
+     "episodio": 50,
+     "semilla": 32000146,
+     "exito": true,
+     "causa_fin": "meta",
+     "recompensa": 0.388,
+     "pasos": 68,
+     "max_pasos": 100,
+     "pos_final": [
+      12,
+      8
+     ],
+     "correcciones": 0,
+     "t_segundos": 0.4,
+     "mision": "reach the goal",
+     "mision_reconocida": true,
+     "objetivo": [
+      "COMER",
+      "meta",
+      null
+     ],
+     "coger": 0,
+     "soltar": 0,
+     "activar": 0,
+     "primera_llave": null,
+     "puerta_abierta": null,
+     "llevado_al_final": null,
+     "casillas_visitadas": 44,
+     "casillas_ultimas_60": 42,
+     "latidos": 46,
+     "latidos_cortados": 0,
+     "error_posicion_max": 0,
+     "acciones": {
+      "explorar · MOVER": 25,
+      "seguir_en_movimiento · MOVER": 6,
+      "recordar_comida · MOVER": 6,
+      "alimentarse · MOVER": 5,
+      "perseguir_metas · MOVER": 3,
+      "alimentarse · COMER": 1
+     }
+    }
+   ]
+  }
+ ]
+}

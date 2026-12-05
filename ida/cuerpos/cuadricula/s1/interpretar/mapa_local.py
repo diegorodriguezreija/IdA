@@ -67,4 +67,7 @@ class MapaLocal(Componente):
                 if e.rasgo("peligro") >= 0.5 and e.rasgo("agente") >= 0.5:
                     peligros.add(p)
         mapa.ver_casillas(s.aqui, s.casillas, libres, ocupadas, peligros)
+        pisada = mapa.casillas.get(s.aqui)
+        if pisada:
+            mapa.pisadas.add(pisada)     # paso 4b: la clase de la casilla en la que está el cuerpo ya está probada
         mapa.yo_previo = (s.aqui, s.cara)

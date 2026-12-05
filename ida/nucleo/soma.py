@@ -122,6 +122,17 @@ class Soma:
     # fásica a su basal (0,15 por latido): la tasa media del entorno, no la del último intento.
     TASA_TONICA = 0.01
 
+    # M6-2: curiosidad = progreso de aprendizaje reciente, la media móvil del saber nuevo por latido (pares que la memoria
+    # aprende más sorpresas), con la misma ventana que la dopamina tónica (``TASA_TONICA``). Arranca en 1: sin progreso
+    # previo no habría exploración inicial; decae si el mundo deja de enseñar y una sorpresa la reaviva (progreso de
+    # aprendizaje como recompensa intrínseca: Oudeyer, Kaplan y Hafner, 2007; búsqueda de información: Gottlieb y
+    # colaboradores, 2013; Kidd y Hayden, 2015). En [0, 1].
+    curiosidad: float = 1.0
+
+    def aprender_curiosidad(self, nuevo: float) -> None:
+        """M6-2: media móvil del saber nuevo de este latido (acotado a [0, 1])."""
+        self.curiosidad += self.TASA_TONICA * (min(1.0, max(0.0, nuevo)) - self.curiosidad)
+
     def aprender_ritmo(self, ritmo: float) -> None:
         """Dopamina tónica: media móvil del progreso por latido de la conducta ejecutada (0 si no progresó ni hubo
         conducta). Es la tasa media de recompensa del entorno (Niv y colaboradores, 2007): el listón del teorema del valor

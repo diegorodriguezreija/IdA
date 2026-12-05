@@ -10,7 +10,8 @@ class Seccion:
 
     - ``legado(ahora)``: su parte del legado (claves propias), que ``Memoria.legado`` junta con lo del Core;
     - ``heredar(legado, tasa)``: toma del legado entero lo suyo y devuelve cuántos hechos cargó;
-    - ``aplicar_manual(manual)``: toma del manual entero lo suyo (la dotación innata).
+    - ``aplicar_manual(manual)``: toma del manual entero lo suyo (la dotación innata);
+    - ``incertidumbre(verbo, clase, contexto)``: M6-1, lo que no sabe del efecto de un verbo, si sabe de él.
 
     La Memoria fija ``activa`` al registrarla (una memoria apagada no aprende ni hereda). ``orden_legado`` da la
     posición de su parte en ``Memoria.legado`` (la forma del legado no cambia con las secciones)."""
@@ -26,6 +27,24 @@ class Seccion:
 
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
         return None
+
+    def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
+        """Paso 4b (volver a lo visto): ubicaciones contiguas a ``ubicacion`` por las que la sección sabe que se puede
+        pasar aunque no se hayan recorrido (p. ej. lo visto del mapa de un cuerpo), y ``destino`` si es contiguo. La ruta
+        de la memoria de lugares las suma a sus transiciones. Por defecto, ninguna."""
+        return []
+
+    def incertidumbre(self, verbo: Any, clase: str, contexto: Optional[str] = None) -> Optional[float]:
+        """M6-1 (``DISENO_M6.md``): cuánto no sabe la sección del efecto de ``verbo`` sobre ``clase`` en ``contexto`` (lo
+        que se lleva), en [0, 1]: 1 si no lo ha probado, 0 si lo sabe (por experiencia o por el manual, que es un previo,
+        D19). None si la sección no sabe de ese verbo: entonces responde otra, o la Memoria con lo suyo
+        (``Memoria.incertidumbre``). Por defecto, None."""
+        return None
+
+    def conocidos(self) -> int:
+        """M6-2: cuántos pares (verbo, clase, contexto) sabe la sección por lo vivido o por el manual. Lo que sube de un
+        latido a otro es saber nuevo (``Memoria.saber_conocido``). Por defecto, 0."""
+        return 0
 
 
 def admitir(autor: str, admitidos: frozenset, que: str) -> None:

@@ -76,6 +76,12 @@ class Cuerpo:
     def percibidas(self, postura: Optional[Dict[str, Any]]) -> Optional[Set[Any]]:
         return None
 
+    def ubicacion_de(self, entidad: Any, ubicacion: str) -> Optional[str]:
+        """Paso 4 (B1, memoria de lo visto): la ubicación, en los identificadores de ubicación del mundo, donde está una
+        entidad percibida (una pieza ``Exterocepcion``), sabiendo la propia (``ubicacion``); None si el cuerpo no lo sabe.
+        Por defecto None: sin espacio, solo se anota dónde está lo que está al alcance."""
+        return None
+
     def componentes(self) -> Dict[str, List["Componente"]]:
         return {}
 
@@ -93,6 +99,11 @@ class Cuerpo:
     ) -> Optional[Any]:
         """Búsqueda de material en el mapa de la memoria si el cuerpo ofrece esa navegación (D16): (posición del lugar
         siguiente, pasos, destino) o None. El destino es un identificador del cuerpo para lo recordado."""
+        return None
+
+    def ir_a_la_frontera(self, ctx: "Contexto") -> Optional[str]:
+        """Paso 4 (B2, exploración hacia la frontera), si el cuerpo la ofrece: el id del lugar a la vista que inicia la ruta
+        hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
         return None
 
 

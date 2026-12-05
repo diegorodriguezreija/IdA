@@ -82,6 +82,7 @@ class Organismo:
         self._ali_ep = self.soma.alimentacion
         self.contadores: Dict[str, int] = {"miedo": 0, "calma": 0, "hambre": 0, "guillotinas": 0, "dormido": 0, "plus_decide": 0}
         self._ubicacion_previa: Optional[str] = None
+        self._saber_previo: Optional[int] = None     # M6-2: lo que sabía la memoria en el latido anterior
         self.al_dormir: Optional[Callable[["Organismo"], Any]] = None   # callback opcional (persistencia)
         self._corto_plazo: deque[Any] = deque(maxlen=max(0, self.perfil.corto_plazo))
 
@@ -140,6 +141,7 @@ class Organismo:
             if self.con_experiencia and self.perfil.mecanismos.expectativa:
                 self._contrastar(ctx)
             self._plasticidad(ctx)
+            self._curiosidad(ctx)
 
         # 5. Cognición (o sueño)
         if soma.dormido:
@@ -228,6 +230,16 @@ class Organismo:
         for c in self._aprenden("general"):
             c.aprender(ctx)
 
+    def _curiosidad(self, ctx: Contexto) -> None:
+        """M6-2: el saber nuevo de este latido (lo que sube ``Memoria.saber_conocido``, más las sorpresas) mueve la
+        curiosidad del soma (``Soma.aprender_curiosidad``). Sin experiencia o sin memoria, no se aprende: no cambia."""
+        if not self.con_experiencia or not self.memoria.activa:
+            return
+        saber = self.memoria.saber_conocido()
+        nuevo = max(0, saber - self._saber_previo) if self._saber_previo is not None else 0
+        self._saber_previo = saber
+        ctx.soma.aprender_curiosidad(float(nuevo + len(ctx.onda.ev("Sorpresa"))))
+
     def _ver_clases(self, ctx: Contexto) -> None:
         """Plasticidad del Core (D7): familiaridad por clase de cada entidad percibida (una pieza ``Exterocepcion`` por
         entidad, del sensor del Core). Antes la escribía el propio sensor; nadie la lee entre el Sentir y este punto."""
@@ -241,9 +253,24 @@ class Organismo:
             if self._ubicacion_previa and self._ubicacion_previa != ubicacion:
                 self.memoria.registrar_transicion(self._ubicacion_previa, ubicacion, ctx.latido)
             self._ubicacion_previa = ubicacion
+            # Memoria de lo visto (paso 4, B1; memoria de la posición de los objetos): lo que está al alcance, aquí; lo
+            # que se ve lejos, donde el cuerpo sabe que está (``Cuerpo.ubicacion_de``), la instancia más próxima de cada
+            # clase. Lo que está al alcance manda sobre lo lejano de su clase. Sin cuerpo que lo sepa, como antes.
+            cerca: Set[str] = set()
+            lejos: Dict[str, Tuple[float, str]] = {}
             for e in ctx.onda.ev("Exterocepcion").values():
-                if e.rasgo("lugar") < 0.5 and e.rasgo("proximidad") >= 0.9:
+                if e.rasgo("lugar") >= 0.5:
+                    continue
+                if e.rasgo("proximidad") >= 0.9:
                     self.memoria.registrar_donde(e.clase, ubicacion, ctx.latido)
+                    cerca.add(e.clase)
+                    continue
+                donde = ctx.espacio.ubicacion_de(e, ubicacion)
+                if donde and e.rasgo("proximidad") > lejos.get(e.clase, (-1.0, ""))[0]:
+                    lejos[e.clase] = (e.rasgo("proximidad"), donde)
+            for clase, (_, donde) in lejos.items():
+                if clase not in cerca:
+                    self.memoria.registrar_donde(clase, donde, ctx.latido)
         previa = ctx.onda.ei("Accion").get("Accion")
         if self.con_experiencia and self.memoria.activa:
             for comp in self._aprenden("cuerpo"):   # D6, fase «cuerpo» (D10; cuadrícula: ModeloDirecto, MapaLocal)

@@ -1,0 +1,3947 @@
+{
+ "herramienta": "cadena_minigrid.py",
+ "raiz": "C:\\Users\\aline\\Documents\\diego\\IdA\\tmp\\w_b1",
+ "semilla": 31,
+ "episodios": 50,
+ "entornos": [
+  {
+   "entorno": "MiniGrid-DoorKey-5x5-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-DoorKey-6x6-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-DoorKey-8x8-v0",
+   "exitos": 1,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR pared": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Unlock-v0",
+   "exitos": 1,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER llave": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 1,
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "USAR vacio": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 1,
+      "USAR vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-UnlockPickup-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "COGER pared": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "USAR vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-KeyCorridorS3R1-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {}
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-KeyCorridorS3R2-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "USAR vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "USAR vacio": 1
+     }
+    }
+   ]
+  }
+ ]
+}

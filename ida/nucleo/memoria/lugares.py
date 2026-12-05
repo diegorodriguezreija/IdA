@@ -3,9 +3,9 @@ al dormir (D7, sección del Core; sin herencia)."""
 
 from collections import deque
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
 
-from ida.nucleo.memoria.secciones import admitir
+from ida.nucleo.memoria.secciones import Seccion, admitir
 from ida.nucleo.pieza import Episodio
 
 
@@ -43,6 +43,7 @@ class Lugares:
     donde: Dict[str, RecuerdoLugar]
     episodios: List[Episodio]
     _ultimo_consolidar_ep: int
+    _secciones: Dict[str, Tuple[str, Seccion]]     # de ``Secciones`` (misma fachada, ``almacen.py``)
 
     if TYPE_CHECKING:
         @property
@@ -128,12 +129,31 @@ class Lugares:
                 pila.append(nodo)
         return pila
 
+    def _con_vecinos_extra(self) -> List[Any]:
+        """Paso 4b (volver a lo visto): las secciones con dueño que dan vecinos de lugar (``Seccion.vecinos_de_lugar``)."""
+        return [s for _, s in self._secciones.values() if type(s).vecinos_de_lugar is not Seccion.vecinos_de_lugar]
+
+    def _vecinos(self, actual: str, destino: str, extra: List[Any]) -> List[str]:
+        """Los vecinos de ``actual`` en el orden de siempre (transiciones recorridas: más valor de replay y más usos) y,
+        detrás, los que dan las secciones (paso 4b: lo visto por donde se puede pasar, y el destino si es contiguo)."""
+        vecinos = [sig for sig, _ in sorted(
+            self.mapa.get(actual, {}).items(),
+            key=lambda kv: (-kv[1].valor_replay if kv[1].valor_replay != 0.0 else 0.0, -kv[1].usos)
+            if self.con_replay else -kv[1].usos,
+        )]
+        for seccion in extra:
+            for sig in seccion.vecinos_de_lugar(actual, destino):
+                if sig not in vecinos:
+                    vecinos.append(sig)
+        return vecinos
+
     def camino(self, origen: str, destino: str, max_profundidad: int = 30) -> Optional[List[str]]:
         """Bloque F, F2: la ruta completa de ``origen`` a ``destino`` (ambos incluidos) por el mapa, con el
         mismo BFS y el mismo orden de vecinos que ``ruta``. Se usa al construir un plan, no en cada latido."""
         if not self.activa or not origen or not destino or origen == destino:
             return None
-        if origen not in self.mapa or destino not in self.mapa:
+        extra = self._con_vecinos_extra()
+        if not extra and (origen not in self.mapa or destino not in self.mapa):
             return None
         padre: Dict[str, str] = {}
         cola: deque[Tuple[str, int]] = deque([(origen, 0)])
@@ -142,12 +162,8 @@ class Lugares:
             actual, prof = cola.popleft()
             if prof >= max_profundidad:
                 continue
-            vecinos = sorted(
-                self.mapa.get(actual, {}).items(),
-                key=lambda kv: (-kv[1].valor_replay if kv[1].valor_replay != 0.0 else 0.0, -kv[1].usos)
-                if self.con_replay else -kv[1].usos,
-            )
-            for sig, _ in vecinos:
+            vecinos = self._vecinos(actual, destino, extra)
+            for sig in vecinos:
                 if sig in visitados:
                     continue
                 visitados.add(sig)
@@ -164,7 +180,8 @@ class Lugares:
         """Devuelve el siguiente salto desde ``origen`` hacia ``destino`` mediante BFS acotado."""
         if not self.activa or not origen or not destino or origen == destino:
             return None
-        if origen not in self.mapa or destino not in self.mapa:
+        extra = self._con_vecinos_extra()
+        if not extra and (origen not in self.mapa or destino not in self.mapa):
             return None
         cola: deque[Tuple[str, Optional[str], int]] = deque([(origen, None, 0)])
         visitados = {origen}
@@ -173,12 +190,8 @@ class Lugares:
             if prof >= max_profundidad:
                 continue
             # Orden determinista respetando inserción y preferencia por mayor valor_replay y luego usos
-            vecinos = sorted(
-                self.mapa.get(actual, {}).items(),
-                key=lambda kv: (-kv[1].valor_replay if kv[1].valor_replay != 0.0 else 0.0, -kv[1].usos)
-                if self.con_replay else -kv[1].usos,
-            )
-            for sig, _ in vecinos:
+            vecinos = self._vecinos(actual, destino, extra)
+            for sig in vecinos:
                 salto = primer_salto if primer_salto is not None else sig
                 if sig == destino:
                     return salto
