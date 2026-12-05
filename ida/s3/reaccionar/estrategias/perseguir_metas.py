@@ -554,8 +554,9 @@ class PerseguirMetas(ConPropuestas):
     def _tarea_en_marcha(self, ctx: Contexto) -> bool:
         """M6c (A1), el juego cede ante la tarea: si alguna necesidad o intención activa (intensidad por encima de su
         objetivo) a la que sirve esta estrategia, salvo «saber», tiene un plan de S3 (un primer paso hacia una meta o una
-        petición pendiente; para una necesidad, ``_plan_necesidad``) o, sin plan, su balbuceo de G3-b es elegible
-        (``_probar_por``). Explotar con camino conocido y explorar sin él (inspirado en Daw y colaboradores, 2006). Sin
+        petición pendiente; para una necesidad, ``_plan_necesidad``) o, sin plan, su balbuceo de G3-b está disponible (metas que
+        la sacian y algo que probar al alcance, ``_probar``; sin el reloj de ``CADA_EXPLORACION``, que solo marca cuándo se
+        prueba). Explotar con camino conocido y explorar sin él (inspirado en Daw y colaboradores, 2006). Sin
         manual no hay metas: nunca hay tarea en marcha. Se calcula una vez por latido."""
         if self._tarea_latido is not None and self._tarea_latido[0] == ctx.latido:
             return self._tarea_latido[1]
@@ -568,8 +569,11 @@ class PerseguirMetas(ConPropuestas):
             if nombre in self.impulsos:
                 hay = self._plan_progresar(ctx)
             else:
+                # G3-b disponible: hay metas que la sacian y algo que probar al alcance; sin el reloj de
+                # ``CADA_EXPLORACION``, que marca cuándo se prueba, no si la necesidad tiene su propia exploración
                 hay = not self._directo(ctx, nombre) and (
-                    self._plan_necesidad(ctx, nombre) is not None or self._probar_por(ctx, nombre))
+                    self._plan_necesidad(ctx, nombre) is not None
+                    or (bool(self._metas_necesidad(ctx, nombre)) and self._probar(ctx, alrededor=True) is not None))
             if hay:
                 break
         self._tarea_latido = (ctx.latido, hay)

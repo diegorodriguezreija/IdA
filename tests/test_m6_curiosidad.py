@@ -238,3 +238,21 @@ def test_m6c_el_juego_cede_ante_la_tarea() -> None:
     ctx = contexto(sin_plan, intencion=True, latido=15)    # «progresar» activa pero sin plan: se balbucea
     assert PerseguirMetas().elegible(ctx, "saber", 0.4)
     assert [p.verbo for p in PerseguirMetas().actuar(ctx, explorar)] == [Verbo.COGER]
+
+
+def test_m6c_el_juego_cede_ante_g3b_tambien_entre_pruebas() -> None:
+    """M6c (A1): con hambre sin plan y algo que probar al alcance (G3-b disponible), el balbuceo de curiosidad cede en todos
+    los latidos, no solo en los que G3-b prueba (``CADA_EXPLORACION``): el reloj marca cuándo se prueba, no si la necesidad
+    tiene su propia exploración. Sin la necesidad activa, vuelve a balbucear."""
+    from test_planificador import _con_hambre
+
+    from ida.nucleo.pieza import Pieza
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+
+    hambre = Pieza(id="hambre", tipo="Impulso", carga={"intensidad": 0.5, "objetivo": 0.0, "rasgo": "nutritivo"})
+    for latido in (5, 6, 7):
+        ctx = _con_hambre(latido=latido)
+        ctx.onda.ef = lambda canal: {"hambre": hambre} if canal == "Impulso" else {}
+        assert not PerseguirMetas().elegible(ctx, "saber", 0.4), latido
+    ctx = _con_hambre(latido=6)
+    assert PerseguirMetas().elegible(ctx, "saber", 0.4)            # sin la necesidad activa, se juega
