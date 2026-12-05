@@ -48,7 +48,10 @@ class PerseguirMetas(ConPropuestas):
       es el freno: cada (verbo, clase, lo que se lleva) se prueba una vez (M6-1b). Su fuerza es la curiosidad del soma
       (``Soma.curiosidad``, M6-2): se prueba con más empuje mientras el mundo enseña. Inspirado en la manipulación
       exploratoria y el juego con objetos: se manipula lo que no se conoce sin que haga falta para nada (Berlyne, 1960;
-      Power, 2000). Antes de M6b, este balbuceo solo ocurría con metas de «progresar» sin plan.
+      Power, 2000). Antes de M6b, este balbuceo solo ocurría con metas de «progresar» sin plan. **M6c, el juego cede
+      ante la tarea** (``_tarea_en_marcha``): no es elegible mientras una necesidad o intención activa tenga un plan de S3
+      o su balbuceo de G3-b sea elegible (explotar con camino conocido, explorar sin él; inspirado en Daw y colaboradores,
+      2006). Sin manual no hay metas y no cambia nada.
     - Al servicio de una necesidad sin plan (G3-b), el balbuceo también es elegible y prueba sobre todas las cosas al
       alcance, la de delante primero: el animal hambriento encerrado manipula lo que le rodea hasta dar con lo que abre
       (Thorndike, 1898); aprender lo que cada cosa permite hacer (Gibson, 1979).
@@ -79,6 +82,7 @@ class PerseguirMetas(ConPropuestas):
         super().__init__()
         self._aparcados: Dict[str, int] = {}          # destino -> latido hasta el que no se elige
         self._prueba: Optional[Tuple[Verbo, str, Optional[str]]] = None   # M6b: la prueba de curiosidad en curso
+        self._tarea_latido: Optional[Tuple[int, bool]] = None              # M6c: (latido, si hay tarea en marcha)
         self._seguimiento: Tuple[str, Optional[int], int] = ("", None, 0)   # destino, mejor distancia, propuestas sin bajar
         self._costes_unidad: Dict[Tuple[int, str], float] = {}           # (latido, objeto) -> pasos para una unidad
         self._lote_en_curso: Optional[Tuple[str, frozenset]] = None       # 14.2: (estación, metas) del lote elegido
@@ -158,7 +162,8 @@ class PerseguirMetas(ConPropuestas):
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         if impulso == SABER:                  # M6b: el balbuceo de curiosidad, en calma y si hay algo que no se sabe usar
-            return bool(ctx.con_experiencia) and calma(ctx) and (self._prueba_vigente(ctx) or bool(self._que_probar(ctx)))
+            return (bool(ctx.con_experiencia) and calma(ctx) and (self._prueba_vigente(ctx) or bool(self._que_probar(ctx)))
+                    and not self._tarea_en_marcha(ctx))
         if impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
             return bool(ctx.con_experiencia) and not self._directo(ctx, impulso) and (
                 self._plan_necesidad(ctx, impulso) is not None or self._probar_por(ctx, impulso))
@@ -185,7 +190,7 @@ class PerseguirMetas(ConPropuestas):
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
         impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
         if impulso == SABER:                   # M6b: el balbuceo de curiosidad, sin metas, con la fuerza de la curiosidad
-            if calma(ctx):
+            if calma(ctx) and not self._tarea_en_marcha(ctx):
                 self._jugar(ctx)
             else:
                 self._prueba = None
@@ -545,6 +550,42 @@ class PerseguirMetas(ConPropuestas):
         """Lo que se podría probar por curiosidad (``requisito.por_probar``: lo de delante primero, después por cercanía);
         nada si hay algo peligroso a la vista."""
         return [] if any(p.rasgo("peligro") > 0.0 for p in _cosas(ctx)) else por_probar(ctx)
+
+    def _tarea_en_marcha(self, ctx: Contexto) -> bool:
+        """M6c (A1), el juego cede ante la tarea: si alguna necesidad o intención activa (intensidad por encima de su
+        objetivo) a la que sirve esta estrategia, salvo «saber», tiene un plan de S3 (un primer paso hacia una meta o una
+        petición pendiente; para una necesidad, ``_plan_necesidad``) o, sin plan, su balbuceo de G3-b es elegible
+        (``_probar_por``). Explotar con camino conocido y explorar sin él (inspirado en Daw y colaboradores, 2006). Sin
+        manual no hay metas: nunca hay tarea en marcha. Se calcula una vez por latido."""
+        if self._tarea_latido is not None and self._tarea_latido[0] == ctx.latido:
+            return self._tarea_latido[1]
+        hay = False
+        for nombre, imp in sorted({**ctx.onda.ef("Impulso"), **ctx.onda.ef("Intencion")}.items()):
+            if nombre == SABER or float(imp.carga["intensidad"]) <= float(imp.carga["objetivo"]):
+                continue
+            if not self.sirve(nombre, imp.carga.get("rasgo")):
+                continue
+            if nombre in self.impulsos:
+                hay = self._plan_progresar(ctx)
+            else:
+                hay = not self._directo(ctx, nombre) and (
+                    self._plan_necesidad(ctx, nombre) is not None or self._probar_por(ctx, nombre))
+            if hay:
+                break
+        self._tarea_latido = (ctx.latido, hay)
+        return hay
+
+    def _plan_progresar(self, ctx: Contexto) -> bool:
+        """Si «progresar» tiene un primer paso: alguna meta pendiente que se resuelve (``_resolver``, en el orden de
+        ``decidir``) o alguna petición pendiente que se sabe conseguir."""
+        req = self._requisitos(ctx)
+        inv = inventario(ctx)
+        for meta in (req.metas.values() if req is not None else ()):
+            if not meta.conseguida and meta.verbo in self.VERBOS_PLAN and \
+                    self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0) is not None:
+                return True
+        return any(self.conseguir(ctx, str(p.carga["objeto"]), {**inv, str(p.carga["objeto"]): 0.0}) is not None
+                   for p in self._peticiones(ctx, inv))
 
     def _prueba_vigente(self, ctx: Contexto) -> bool:
         """Si la prueba en curso sigue teniendo sentido: con lo mismo en la mano y aún sin saber su efecto."""

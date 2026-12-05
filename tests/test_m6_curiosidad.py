@@ -202,3 +202,39 @@ def test_m6b_saber_cuenta_lo_que_no_se_sabe_usar() -> None:
     assert saber() == 0.0
     ctx.onda.canales["Propiocepcion"]["yo"].carga["cargando"] = "bola"     # con otra cosa en la mano, no se sabe
     assert saber() == 1.0
+
+
+def test_m6c_el_juego_cede_ante_la_tarea() -> None:
+    """M6c (A1): el balbuceo de curiosidad («saber») no propone nada mientras «progresar» activa tiene un plan de S3
+    (explotar con camino conocido); sin plan, o sin «progresar» activa, vuelve a balbucear (explorar sin él). Sin manual
+    no hay metas y no cambia nada (``test_el_balbuceo_por_curiosidad_solo_en_calma``)."""
+    from test_planificador import MANUAL, _ctx, _entidad
+
+    from ida.nucleo.pieza import Pieza
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+    from _secciones import memoria_con_secciones
+
+    explorar = Pieza(id="S3:perseguir_metas:saber", tipo="Estrategia", carga={"impulso": "saber"})
+    progresar = Pieza(id="progresar", tipo="Intencion", carga={"intensidad": 0.5, "objetivo": 0.0, "rasgo": None})
+
+    def contexto(manual: dict, intencion: bool, latido: int = 5):
+        m = memoria_con_secciones()
+        m.aplicar_manual(manual)
+        ctx = _ctx(m, [_entidad("c_1", "c", 1.0)], {}, delante={"id": "d_1_2", "clase": "d"}, latido=latido)
+        intenciones = {"progresar": progresar} if intencion else {}
+        ctx.onda.ef = lambda canal: intenciones if canal == "Intencion" else {}
+        return ctx
+
+    ctx = contexto(MANUAL, intencion=True)                 # «progresar» tiene plan: COGER c para tener b
+    plan = PerseguirMetas()
+    assert plan.elegible(ctx, "progresar", 0.5)
+    assert not plan.elegible(ctx, "saber", 0.4) and plan.actuar(ctx, explorar) == []
+    ctx = contexto(MANUAL, intencion=False, latido=10)     # sin «progresar» activa: se balbucea
+    assert PerseguirMetas().elegible(ctx, "saber", 0.4)
+    assert [p.verbo for p in PerseguirMetas().actuar(ctx, explorar)] == [Verbo.COGER]
+    sin_plan = {"hechos": [{"tipo": "meta", "verbo": "USAR", "objetivo": "imposible"},
+                           {"tipo": "requisito", "verbo": "USAR", "objetivo": "imposible", "requiere_inventario": {"llave": 1}}],
+                "inventario": ["llave"]}
+    ctx = contexto(sin_plan, intencion=True, latido=15)    # «progresar» activa pero sin plan: se balbucea
+    assert PerseguirMetas().elegible(ctx, "saber", 0.4)
+    assert [p.verbo for p in PerseguirMetas().actuar(ctx, explorar)] == [Verbo.COGER]
