@@ -1,8 +1,8 @@
 """M6-2 (``docs/DISENO_M6.md``): curiosidad que se apaga si no aprende.
 
 ``Soma.curiosidad`` es la media móvil del saber nuevo por latido (lo que sube ``Memoria.saber_conocido`` más las sorpresas),
-con ``Soma.TASA_TONICA``. Arranca en 1, decae si el mundo deja de enseñar y una sorpresa la reaviva. La intensidad del
-impulso de exploración de S2 se multiplica por ella."""
+con ``Soma.TASA_TONICA``. Arranca en 1, decae si el mundo deja de enseñar y una sorpresa la reaviva. Desde M6b escala solo
+la fuerza del balbuceo de curiosidad de ``PerseguirMetas``; el impulso de exploración de S2 no depende de ella."""
 
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.nucleo.memoria import Memoria
@@ -72,15 +72,33 @@ def _vida_minimo(semilla: int = 3, latidos: int = 400):
     return curva, impulsos
 
 
-def test_en_una_vida_la_curiosidad_baja_y_modula_la_exploracion_en_calma() -> None:
-    curva, impulsos = _vida_minimo()
+def test_en_una_vida_la_curiosidad_baja() -> None:
+    curva, _ = _vida_minimo()
     assert curva and max(curva) <= 1.0 and min(curva) >= 0.0
     assert curva[-1] < curva[0]                        # el mundo mínimo deja de enseñar
-    # M6-2c: en calma (con margen, porque el hambre se mide al final del latido), intensidad = apertura × novedad ×
-    # curiosidad ≤ curiosidad; fuera de ella, la curiosidad no pesa.
-    en_calma = [(i, c) for k, (i, c, peligro, hambre) in enumerate(impulsos)
-                if k and peligro < 0.25 and hambre < 0.55 and impulsos[k - 1][3] < 0.55]   # comer cambia el hambre a mitad
-    assert en_calma and all(i <= c + 1e-4 for i, c in en_calma)
+
+
+def test_m6b_la_curiosidad_no_modula_el_impulso_de_exploracion() -> None:
+    """M6b: el impulso de exploración es apertura × novedad, con la curiosidad que sea (multiplicarlo apagaba la frontera)."""
+    from types import SimpleNamespace
+
+    from ida.nucleo.pieza import Pieza
+    from ida.s2.reaccionar.impulso import Impulso
+
+    def intensidad(curiosidad: float) -> float:
+        lugar = Pieza(id="l", tipo="Exterocepcion", carga={"clase": "suelo", "rasgos": {"lugar": 1.0, "novedad": 0.8}})
+        registradas = []
+        soma = Soma()
+        soma.curiosidad = curiosidad
+        ctx = SimpleNamespace(soma=soma, arquetipo=SimpleNamespace(apertura=0.5), latido=1,
+                              onda=SimpleNamespace(ev=lambda canal: {"l": lugar} if canal == "Exterocepcion" else {}))
+        imp = Impulso()
+        imp.registrar = lambda c, p: registradas.append(p)       # type: ignore[method-assign]
+        imp.pieza = lambda c, nombre, arousal, carga: carga      # type: ignore[method-assign]
+        imp.reactiva(ctx)
+        return float(registradas[0]["intensidad"])
+
+    assert intensidad(1.0) == intensidad(0.05) == 0.4
 
 
 # --- M6-2b: sin «televisor ruidoso» -------------------------------------------------------------------------------------
@@ -130,17 +148,27 @@ def test_la_calma_de_la_exploracion() -> None:
 
 
 def test_el_balbuceo_por_curiosidad_solo_en_calma() -> None:
+    """M6b: el balbuceo de curiosidad sirve al impulso de exploración, sin metas (un mundo sin manual), solo en calma, y
+    su fuerza es 0,3 × la curiosidad del soma. Sin el impulso de exploración, sin metas, no se balbucea."""
     from test_planificador import _ctx
 
     from ida.nucleo.memoria import Memoria as _Memoria
+    from ida.nucleo.pieza import Pieza
     from ida.s3.reaccionar.estrategias import PerseguirMetas
     from _secciones import memoria_con_secciones
 
     m: _Memoria = memoria_con_secciones()
-    m.aplicar_manual({"hechos": [{"tipo": "meta", "verbo": "USAR", "objetivo": "imposible"},
-                                 {"tipo": "requisito", "verbo": "USAR", "objetivo": "imposible", "requiere_inventario": {"llave": 1}}],
-                      "inventario": ["llave"]})
+    m.aplicar_manual({})                                  # sin manual: ninguna meta
+    explorar = Pieza(id="S3:perseguir_metas:exploracion", tipo="Estrategia", carga={"impulso": "exploracion"})
     ctx = _ctx(m, [], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
-    assert [(p.verbo, p.objetivo) for p in PerseguirMetas().actuar(ctx, None)] == [(Verbo.COGER, "d_1_2")]
+    plan = PerseguirMetas()
+    assert plan.sirve("exploracion", None) and plan.elegible(ctx, "exploracion", 0.4)
+    assert not plan.elegible(ctx, "progresar", 0.5)
+    assert plan.actuar(ctx, None) == []                   # sin metas, «progresar» no balbucea
+    propuestas = plan.actuar(ctx, explorar)
+    assert [(p.verbo, p.objetivo) for p in propuestas] == [(Verbo.COGER, "d_1_2")]
+    assert abs(propuestas[0].arousal - 0.3) < 1e-9
+    ctx.soma.curiosidad = 0.5                             # la curiosidad escala la fuerza de la prueba
+    assert abs(plan.actuar(ctx, explorar)[0].arousal - 0.15) < 1e-9
     ctx.soma = Soma(alimentacion=20.0)                    # con hambre: no se balbucea por curiosidad
-    assert PerseguirMetas().actuar(ctx, None) == []
+    assert not plan.elegible(ctx, "exploracion", 0.4) and plan.actuar(ctx, explorar) == []

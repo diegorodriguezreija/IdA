@@ -154,7 +154,10 @@ def test_exploracion_de_efectos_prueba_lo_de_delante():
                                  {"tipo": "requisito", "verbo": "USAR", "objetivo": "imposible", "requiere_inventario": {"llave": 1}}],
                       "inventario": ["llave"]})
     ctx = _ctx(m, [], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
-    propuestas = PerseguirMetas().actuar(ctx, None)
+    # M6b: el balbuceo sin plan es el de curiosidad, al servicio del impulso de exploración (no de «progresar»)
+    assert PerseguirMetas().actuar(ctx, None) == []
+    explorar = Pieza(id="S3:perseguir_metas:exploracion", tipo="Estrategia", carga={"impulso": "exploracion"})
+    propuestas = PerseguirMetas().actuar(ctx, explorar)
     assert [(p.verbo, p.objetivo) for p in propuestas] == [(Verbo.COGER, "d_1_2")]
 
 

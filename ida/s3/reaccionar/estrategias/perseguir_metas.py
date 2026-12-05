@@ -16,6 +16,7 @@ from ida.s3.comun import (
     inventario,
     ir_por_el_mapa,
 )
+from ida.s2.comun import EXPLORACION
 from ida.s3.interpretar.requisito import Requisitos, cargando
 from ida.sistemas.motivacion import calma
 from ida.sistemas.piezas import al_alcance, lugares, mejor
@@ -38,13 +39,18 @@ class PerseguirMetas(ConPropuestas):
       volver.
     - G3-a: si se lleva algo que estorba a la acción (``Requisitos.estorba``) y el cuerpo puede soltar, el primer paso es
       soltarlo, delante si no hay ninguna cosa; si la hay, antes se mueve a un lugar contiguo.
-    - Sin plan, con calma y con poca frecuencia (``CADA_EXPLORACION``), balbuceo motor (5.2 c; G3-b, explorar manipulando):
+    - **M6b, balbuceo de curiosidad.** Sirve también al impulso de exploración: en calma (``motivacion.calma``) y con poca
+      frecuencia (``CADA_EXPLORACION``), balbuceo motor (5.2 c; G3-b, explorar manipulando), sin necesidad de metas:
       prueba sobre lo que tiene delante una acción cuyo efecto no conoce en esta vida, de ``VERBOS_PROBAR`` (COGER y USAR, las
       que aprende la sección «requisitos») y solo si el cuerpo tiene un acto propio para ella sobre una cosa
       (``Motor.actua_sobre_cosa``). Lo que aprende la sección del resultado (un requisito si tuvo efecto, un intento si no)
-      es el freno: cada (verbo, clase) se prueba una vez. Al servicio de una necesidad sin plan (G3-b), también es elegible y
-      prueba sobre todas las cosas al alcance, la de delante primero: el animal hambriento encerrado manipula lo que le
-      rodea hasta dar con lo que abre (Thorndike, 1898); aprender lo que cada cosa permite hacer (Gibson, 1979).
+      es el freno: cada (verbo, clase, lo que se lleva) se prueba una vez (M6-1b). Su fuerza es la curiosidad del soma
+      (``Soma.curiosidad``, M6-2): se prueba con más empuje mientras el mundo enseña. Inspirado en la manipulación
+      exploratoria y el juego con objetos: se manipula lo que no se conoce sin que haga falta para nada (Berlyne, 1960;
+      Power, 2000). Antes de M6b, este balbuceo solo ocurría con metas de «progresar» sin plan.
+    - Al servicio de una necesidad sin plan (G3-b), el balbuceo también es elegible y prueba sobre todas las cosas al
+      alcance, la de delante primero: el animal hambriento encerrado manipula lo que le rodea hasta dar con lo que abre
+      (Thorndike, 1898); aprender lo que cada cosa permite hacer (Gibson, 1979).
 
     **Al servicio de una necesidad de S1 (G3).** Sirve también al impulso de una necesidad con rasgo (el hambre, con
     ``nutritivo``), sin depender de «progresar», pero solo cuando esa necesidad no puede saciarse directamente: es
@@ -106,8 +112,9 @@ class PerseguirMetas(ConPropuestas):
         return None
 
     def sirve(self, impulso: str, rasgo: Optional[str]) -> bool:
-        """«progresar» y, desde G3, el impulso de cualquier necesidad con rasgo (lo filtra ``elegible``)."""
-        return impulso in self.impulsos or rasgo is not None
+        """«progresar»; desde G3, el impulso de cualquier necesidad con rasgo, y desde M6b, el de exploración (lo filtra
+        ``elegible``)."""
+        return impulso in self.impulsos or rasgo is not None or impulso == EXPLORACION
 
     @staticmethod
     def urgencia(ctx: Contexto, impulso: str) -> float:
@@ -148,6 +155,8 @@ class PerseguirMetas(ConPropuestas):
                 and self._probar(ctx, alrededor=True) is not None)
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
+        if impulso == EXPLORACION:            # M6b: el balbuceo de curiosidad, en calma y si hay algo que no se sabe usar
+            return bool(ctx.con_experiencia) and calma(ctx) and self._probar(ctx) is not None
         if impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
             return bool(ctx.con_experiencia) and not self._directo(ctx, impulso) and (
                 self._plan_necesidad(ctx, impulso) is not None or self._probar_por(ctx, impulso))
@@ -173,6 +182,10 @@ class PerseguirMetas(ConPropuestas):
 
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
         impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
+        if impulso == EXPLORACION:             # M6b: el balbuceo de curiosidad, sin metas, con la fuerza de la curiosidad
+            if calma(ctx):
+                self._explorar_efectos(ctx, fuerza=float(ctx.soma.curiosidad))
+            return
         if impulso and impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
             plan = self._plan_necesidad(ctx, impulso)
             if plan is not None:
@@ -216,8 +229,6 @@ class PerseguirMetas(ConPropuestas):
             motivo = "metas: " + meta_mejor + "".join(f" ← {m}" for m in mejor_paso.motivo)
             self.proponer(ctx, mejor_paso.verbo, mejor_paso.objetivo, self.AROUSAL, mejor_paso.confianza, motivo,
                           clase=mejor_paso.clase, **mejor_paso.datos)
-        elif calma(ctx):     # M6-2c: el balbuceo por curiosidad (sin necesidad a la que sirva), solo en calma
-            self._explorar_efectos(ctx)
         self._atender_peticiones(ctx, inv)
 
     def _atender_peticiones(self, ctx: Contexto, inv: Dict[str, float]) -> None:
@@ -524,14 +535,15 @@ class PerseguirMetas(ConPropuestas):
                     return verbo, pieza_id, clase
         return None
 
-    def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False) -> None:
+    def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False, fuerza: float = 1.0) -> None:
         """5.2 c y G3-b: balbuceo motor. Cada ``CADA_EXPLORACION`` latidos, prueba una acción cuyo efecto no conoce
-        (``_probar``). El efecto (o su falta) lo aprende la sección «requisitos». Al servicio de una necesidad sin plan
-        (``alrededor``), sobre las cosas que tiene al alcance; si no, solo sobre lo que tiene delante."""
+        (``_probar``). El efecto (o su falta) lo aprende la sección «requisitos». Con ``alrededor``, sobre las cosas que
+        tiene al alcance; si no, solo sobre lo que tiene delante. ``fuerza`` escala el arousal de la prueba (M6b: la
+        curiosidad, en el balbuceo de curiosidad; 1 al servicio de una necesidad)."""
         if ctx.latido % self.CADA_EXPLORACION:
             return
         prueba = self._probar(ctx, alrededor)
         if prueba is None:
             return
         verbo, pieza_id, clase = prueba
-        self.proponer(ctx, verbo, pieza_id, 0.3, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
+        self.proponer(ctx, verbo, pieza_id, acotar(0.3 * fuerza), 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
