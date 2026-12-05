@@ -1,0 +1,5303 @@
+{
+ "herramienta": "cadena_minigrid.py",
+ "raiz": "C:\\Users\\aline\\Documents\\diego\\IdA\\tmp\\w_r2",
+ "semilla": 32,
+ "episodios": 50,
+ "entornos": [
+  {
+   "entorno": "MiniGrid-DoorKey-5x5-v0",
+   "exitos": 32,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 6,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 6,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 6,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 3,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 6,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-DoorKey-6x6-v0",
+   "exitos": 41,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 5,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER puerta_con_llave": 2,
+      "USAR pared": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER vacio": 1,
+      "COGER llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 3,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 6,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 4,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 4,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 3,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 3,
+      "COGER vacio": 1,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 3,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 3,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 3,
+      "COGER vacio": 2,
+      "USAR pared": 3,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 3,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-DoorKey-8x8-v0",
+   "exitos": 38,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 14,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "COGER meta": 1,
+      "USAR meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 8,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1,
+      "USAR meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 6,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 9,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 8,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 16,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 11,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 8,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 4,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 4,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 7,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 6,
+      "COGER puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 2,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 4,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 9,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 4,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 13,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "COGER pared": 2,
+      "MOVER suelo": 4,
+      "USAR puerta_con_llave": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 9
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 11,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER puerta": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 10,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 12,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 9,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 7,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER meta": 1,
+      "USAR meta": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 12,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 5,
+      "COGER llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-Unlock-v0",
+   "exitos": 26,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 7,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 7,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 3,
+      "MOVER suelo": 8,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 3,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "COGER puerta_con_llave": 3,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 3
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 3,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 4,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 4,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "MOVER suelo": 3,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 6,
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 4,
+      "COGER vacio": 2,
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 3,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 10,
+      "COGER puerta_con_llave": 4,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 7,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 4,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 8,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": true,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 4,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 3,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-UnlockPickup-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 9,
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 6,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 7,
+      "COGER puerta_con_llave": 4,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 3,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 1,
+      "USAR pared": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 8,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 7,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "USAR caja": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 7,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "MOVER suelo": 6,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 3,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 9,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "USAR caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 7,
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 3,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 7,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 1,
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 3,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 7
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "MOVER suelo": 3,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER puerta_con_llave": 4,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER pared": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "COGER llave": 1,
+      "MOVER suelo": 8,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "USAR caja": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 7,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 3,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 2,
+      "USAR pared": 4,
+      "MOVER suelo": 8,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 7,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "COGER puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 4,
+      "USAR caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 3,
+      "USAR pared": 2,
+      "MOVER suelo": 6,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 3,
+      "COGER vacio": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 4,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 12,
+      "USAR puerta_con_llave": 1,
+      "COGER caja": 1,
+      "USAR caja": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER llave": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 11,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 4,
+      "COGER vacio": 2,
+      "COGER llave": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "COGER caja": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 2,
+      "COGER pared": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "USAR pared": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 7,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "COGER caja": 1,
+      "USAR caja": 1,
+      "USAR puerta": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-KeyCorridorS3R1-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 3,
+      "COGER vacio": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 4,
+      "COGER vacio": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 2,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 5,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER bola": 1,
+      "COGER vacio": 1,
+      "USAR bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "MOVER suelo": 4,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "MOVER suelo": 2,
+      "COGER vacio": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "MOVER suelo": 2,
+      "COGER llave": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 4,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "COGER bola": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 4,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "COGER llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER puerta": 2,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 1,
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 2,
+      "USAR puerta_con_llave": 2,
+      "MOVER suelo": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    }
+   ]
+  },
+  {
+   "entorno": "MiniGrid-KeyCorridorS3R2-v0",
+   "exitos": 0,
+   "episodios": 50,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 4,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 4,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "COGER vacio": 1,
+      "USAR pared": 4,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 6,
+      "COGER puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "MOVER suelo": 7,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": true,
+     "meta": false,
+     "usar_puerta_con_llave": 1,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 2,
+      "MOVER suelo": 2,
+      "USAR puerta": 1,
+      "COGER llave": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 4,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER vacio": 1,
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 2,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER vacio": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 3,
+      "COGER puerta": 2,
+      "USAR puerta": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 4,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 6,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 5,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "MOVER suelo": 7,
+      "USAR puerta_con_llave": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 2,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 2,
+      "USAR pared": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "MOVER suelo": 1,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": true,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 2,
+      "COGER llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 3,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 2,
+      "USAR puerta": 1,
+      "COGER vacio": 1,
+      "COGER puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 6,
+      "COGER puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "COGER vacio": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "MOVER suelo": 2,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "MOVER suelo": 2,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1,
+      "COGER vacio": 1,
+      "MOVER suelo": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "MOVER suelo": 5,
+      "USAR puerta": 1,
+      "COGER puerta_con_llave": 1,
+      "USAR puerta_con_llave": 1
+     }
+    },
+    {
+     "llave": false,
+     "puerta_abierta": false,
+     "meta": false,
+     "usar_puerta_con_llave": 0,
+     "pruebas": {
+      "COGER pared": 1,
+      "USAR pared": 1,
+      "COGER puerta": 1,
+      "USAR puerta": 1,
+      "COGER vacio": 1
+     }
+    }
+   ]
+  }
+ ]
+}
