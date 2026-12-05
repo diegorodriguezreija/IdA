@@ -1,0 +1,10 @@
+$ herramientas/evaluar_minigrid.py --entorno MiniGrid-LavaGapS7-v0 --entorno MiniGrid-DistShift1-v0 --entorno MiniGrid-DistShift2-v0 --entorno MiniGrid-Dynamic-Obstacles-8x8-v0 --entorno MiniGrid-MemoryS7-v0 --episodios 200 --semilla 82 --azar --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b4_azar_82.json
+MiniGrid-LavaGapS7-v0: éxito 2.0 % (4/200, IC 95 % [0.8, 5.0]), recompensa media 0.01, pasos medios 72.76 (en éxitos 108.0), latidos medios 72.76, causas {'lava': 181, 'meta': 4, 'tiempo': 15}, latidos cortados 0, 0.229 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 2.5 % (5/200, IC 95 % [1.1, 5.7]), recompensa media 0.007, pasos medios 90.175 (en éxitos 205.8), latidos medios 90.175, causas {'lava': 171, 'meta': 5, 'tiempo': 24}, latidos cortados 0, 0.208 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift2-v0: éxito 2.5 % (5/200, IC 95 % [1.1, 5.7]), recompensa media 0.014, pasos medios 84.66 (en éxitos 118.0), latidos medios 84.66, causas {'lava': 187, 'meta': 5, 'tiempo': 8}, latidos cortados 0, 0.204 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Dynamic-Obstacles-8x8-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media -1.0, pasos medios 18.475 (en éxitos None), latidos medios 18.475, causas {'otra': 200}, latidos cortados 0, 0.312 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-MemoryS7-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.212, pasos medios 163.275 (en éxitos None), latidos medios 163.275, causas {'otra': 101, 'tiempo': 99}, latidos cortados 0, 0.213 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b4_azar_82.json
+
+# 22 s
+FIN 0
