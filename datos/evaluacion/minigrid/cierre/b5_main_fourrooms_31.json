@@ -1,0 +1,394 @@
+{
+ "mundo": "minigrid",
+ "semilla": 31,
+ "plazo_logico": 40.0,
+ "entorno": "MiniGrid-FourRooms-v0",
+ "episodios": 20,
+ "sin_manual": false,
+ "commit": "2dd0219eb7e5e3f229c9a22ad8c78c73f7466315",
+ "arbol_limpio": false,
+ "versiones": {
+  "python": "3.15.2",
+  "crafter": "1.8.3",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.4"
+ },
+ "referencia": "Equilibrado",
+ "arquetipos": {
+  "Equilibrado": {
+   "apertura": 0.5,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.5,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.6
+  },
+  "Osado": {
+   "apertura": 0.85,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.2,
+   "extraversion": 0.8,
+   "umbral_miedo": 0.4
+  },
+  "Prudente": {
+   "apertura": 0.25,
+   "responsabilidad": 0.7,
+   "neuroticismo": 0.75,
+   "extraversion": 0.3,
+   "umbral_miedo": 0.75
+  },
+  "Reactivo": {
+   "apertura": 0.5,
+   "responsabilidad": 0.2,
+   "neuroticismo": 0.8,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.5
+  }
+ },
+ "siempre": {
+  "Osado": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 5,
+   "primera_divergencia_por_episodio": [
+    null,
+    4,
+    21,
+    27,
+    24,
+    null,
+    23,
+    19,
+    24,
+    4,
+    23,
+    null,
+    26,
+    18,
+    23,
+    null,
+    30,
+    26,
+    null,
+    29
+   ],
+   "primera_divergencia_global": [
+    2,
+    4
+   ],
+   "mediana_primera_divergencia": 23,
+   "latidos_por_episodio": [
+    9,
+    8,
+    27,
+    38,
+    32,
+    20,
+    59,
+    45,
+    62,
+    15,
+    40,
+    5,
+    60,
+    22,
+    31,
+    3,
+    63,
+    60,
+    4,
+    36
+   ]
+  },
+  "Prudente": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 16,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    47,
+    null,
+    null,
+    null,
+    null,
+    18,
+    null,
+    2,
+    null,
+    null,
+    3,
+    null
+   ],
+   "primera_divergencia_global": [
+    9,
+    47
+   ],
+   "mediana_primera_divergencia": 10.5,
+   "latidos_por_episodio": [
+    9,
+    10,
+    31,
+    40,
+    34,
+    20,
+    62,
+    27,
+    64,
+    9,
+    49,
+    5,
+    60,
+    22,
+    49,
+    15,
+    61,
+    62,
+    20,
+    32
+   ]
+  },
+  "Reactivo": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 20,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "primera_divergencia_global": null,
+   "mediana_primera_divergencia": null,
+   "latidos_por_episodio": [
+    9,
+    10,
+    31,
+    40,
+    34,
+    20,
+    62,
+    27,
+    67,
+    9,
+    49,
+    5,
+    60,
+    52,
+    49,
+    3,
+    61,
+    62,
+    4,
+    32
+   ]
+  }
+ },
+ "episodios_referencia": [
+  {
+   "episodio": 1,
+   "semilla": 31000094,
+   "exito": true,
+   "pasos": 15,
+   "latidos": 9,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 2,
+   "semilla": 31000095,
+   "exito": true,
+   "pasos": 16,
+   "latidos": 10,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 3,
+   "semilla": 31000096,
+   "exito": true,
+   "pasos": 47,
+   "latidos": 31,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 4,
+   "semilla": 31000097,
+   "exito": true,
+   "pasos": 60,
+   "latidos": 40,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 5,
+   "semilla": 31000098,
+   "exito": true,
+   "pasos": 55,
+   "latidos": 34,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 6,
+   "semilla": 31000099,
+   "exito": true,
+   "pasos": 30,
+   "latidos": 20,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 7,
+   "semilla": 31000100,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 62,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 8,
+   "semilla": 31000101,
+   "exito": true,
+   "pasos": 46,
+   "latidos": 27,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 9,
+   "semilla": 31000102,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 67,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 10,
+   "semilla": 31000103,
+   "exito": true,
+   "pasos": 14,
+   "latidos": 9,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 11,
+   "semilla": 31000104,
+   "exito": true,
+   "pasos": 75,
+   "latidos": 49,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 12,
+   "semilla": 31000105,
+   "exito": true,
+   "pasos": 7,
+   "latidos": 5,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 13,
+   "semilla": 31000106,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 60,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 14,
+   "semilla": 31000107,
+   "exito": true,
+   "pasos": 81,
+   "latidos": 52,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 15,
+   "semilla": 31000108,
+   "exito": true,
+   "pasos": 75,
+   "latidos": 49,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 16,
+   "semilla": 31000109,
+   "exito": true,
+   "pasos": 3,
+   "latidos": 3,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 17,
+   "semilla": 31000110,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 61,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 18,
+   "semilla": 31000111,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 62,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 19,
+   "semilla": 31000112,
+   "exito": true,
+   "pasos": 6,
+   "latidos": 4,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 20,
+   "semilla": 31000113,
+   "exito": true,
+   "pasos": 50,
+   "latidos": 32,
+   "latidos_cortados": 0
+  }
+ ],
+ "latidos_cortados": {
+  "Equilibrado": 0,
+  "Osado": 0,
+  "Prudente": 0,
+  "Reactivo": 0,
+  "Equilibrado con copias": 0
+ },
+ "contrafactual": {
+  "latidos": 686,
+  "comprobacion_b": true,
+  "por_arquetipo": {
+   "Osado": {
+    "distintos": 23,
+    "fraccion": 0.0335
+   },
+   "Prudente": {
+    "distintos": 38,
+    "fraccion": 0.0554
+   },
+   "Reactivo": {
+    "distintos": 0,
+    "fraccion": 0.0
+   }
+  }
+ },
+ "t_segundos": 50.4
+}

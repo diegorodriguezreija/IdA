@@ -1,0 +1,12 @@
+$ herramientas/sensibilidad_arquetipo.py minigrid --entorno MiniGrid-FourRooms-v0 --episodios 20 --semilla 32 --plazo-logico 40 --raiz C:/Users/aline/AppData/Local/Temp/claude/76d5bf518b7539e6/af2729c7-f898-4e93-bbbd-e9d7b071c46f/scratchpad/wt/ef9a --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b5_ef9a_fourrooms_32.json
+(a) Osado: 7 de 20 episodios divergen; primera divergencia global (4, 44); mediana 32
+(a) Prudente: 1 de 20 episodios divergen; primera divergencia global (5, 4); mediana 4
+(a) Reactivo: 0 de 20 episodios divergen; primera divergencia global None; mediana None
+(b) Osado: 5 de 937 latidos distintos (0.0053)
+(b) Prudente: 21 de 937 latidos distintos (0.0224)
+(b) Reactivo: 0 de 937 latidos distintos (0.0)
+(b) comprobación (vida del Equilibrado idéntica con y sin copias): True
+latidos cortados: {'Equilibrado': 0, 'Osado': 0, 'Prudente': 0, 'Reactivo': 0, 'Equilibrado con copias': 0}; 62.4 s
+
+# 63 s
+FIN 0

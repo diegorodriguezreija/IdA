@@ -1,0 +1,394 @@
+{
+ "mundo": "minigrid",
+ "semilla": 32,
+ "plazo_logico": 40.0,
+ "entorno": "MiniGrid-FourRooms-v0",
+ "episodios": 20,
+ "sin_manual": false,
+ "commit": "2dd0219eb7e5e3f229c9a22ad8c78c73f7466315",
+ "arbol_limpio": false,
+ "versiones": {
+  "python": "3.15.2",
+  "crafter": "1.8.3",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.4"
+ },
+ "referencia": "Equilibrado",
+ "arquetipos": {
+  "Equilibrado": {
+   "apertura": 0.5,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.5,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.6
+  },
+  "Osado": {
+   "apertura": 0.85,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.2,
+   "extraversion": 0.8,
+   "umbral_miedo": 0.4
+  },
+  "Prudente": {
+   "apertura": 0.25,
+   "responsabilidad": 0.7,
+   "neuroticismo": 0.75,
+   "extraversion": 0.3,
+   "umbral_miedo": 0.75
+  },
+  "Reactivo": {
+   "apertura": 0.5,
+   "responsabilidad": 0.2,
+   "neuroticismo": 0.8,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.5
+  }
+ },
+ "siempre": {
+  "Osado": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 10,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    24,
+    25,
+    27,
+    15,
+    29,
+    null,
+    29,
+    8,
+    26,
+    null,
+    30,
+    null,
+    null,
+    29,
+    null
+   ],
+   "primera_divergencia_global": [
+    6,
+    24
+   ],
+   "mediana_primera_divergencia": 26.5,
+   "latidos_por_episodio": [
+    7,
+    22,
+    8,
+    63,
+    6,
+    65,
+    34,
+    59,
+    21,
+    66,
+    11,
+    59,
+    22,
+    58,
+    26,
+    64,
+    30,
+    26,
+    59,
+    22
+   ]
+  },
+  "Prudente": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 15,
+   "primera_divergencia_por_episodio": [
+    4,
+    null,
+    4,
+    null,
+    4,
+    29,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    29,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "primera_divergencia_global": [
+    1,
+    4
+   ],
+   "mediana_primera_divergencia": 4,
+   "latidos_por_episodio": [
+    7,
+    22,
+    8,
+    63,
+    12,
+    57,
+    42,
+    57,
+    47,
+    67,
+    11,
+    37,
+    50,
+    62,
+    26,
+    55,
+    30,
+    26,
+    60,
+    22
+   ]
+  },
+  "Reactivo": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 20,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "primera_divergencia_global": null,
+   "mediana_primera_divergencia": null,
+   "latidos_por_episodio": [
+    7,
+    22,
+    8,
+    63,
+    6,
+    63,
+    42,
+    57,
+    47,
+    67,
+    11,
+    37,
+    50,
+    50,
+    26,
+    55,
+    30,
+    26,
+    60,
+    22
+   ]
+  }
+ },
+ "episodios_referencia": [
+  {
+   "episodio": 1,
+   "semilla": 32000097,
+   "exito": true,
+   "pasos": 13,
+   "latidos": 7,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 2,
+   "semilla": 32000098,
+   "exito": true,
+   "pasos": 31,
+   "latidos": 22,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 3,
+   "semilla": 32000099,
+   "exito": true,
+   "pasos": 15,
+   "latidos": 8,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 4,
+   "semilla": 32000100,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 63,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 5,
+   "semilla": 32000101,
+   "exito": true,
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 6,
+   "semilla": 32000102,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 63,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 7,
+   "semilla": 32000103,
+   "exito": true,
+   "pasos": 63,
+   "latidos": 42,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 8,
+   "semilla": 32000104,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 57,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 9,
+   "semilla": 32000105,
+   "exito": true,
+   "pasos": 78,
+   "latidos": 47,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 10,
+   "semilla": 32000106,
+   "exito": true,
+   "pasos": 100,
+   "latidos": 67,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 11,
+   "semilla": 32000107,
+   "exito": true,
+   "pasos": 16,
+   "latidos": 11,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 12,
+   "semilla": 32000108,
+   "exito": true,
+   "pasos": 59,
+   "latidos": 37,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 13,
+   "semilla": 32000109,
+   "exito": true,
+   "pasos": 94,
+   "latidos": 50,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 14,
+   "semilla": 32000110,
+   "exito": true,
+   "pasos": 79,
+   "latidos": 50,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 15,
+   "semilla": 32000111,
+   "exito": true,
+   "pasos": 37,
+   "latidos": 26,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 16,
+   "semilla": 32000112,
+   "exito": true,
+   "pasos": 84,
+   "latidos": 55,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 17,
+   "semilla": 32000113,
+   "exito": true,
+   "pasos": 41,
+   "latidos": 30,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 18,
+   "semilla": 32000114,
+   "exito": true,
+   "pasos": 37,
+   "latidos": 26,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 19,
+   "semilla": 32000115,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 60,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 20,
+   "semilla": 32000116,
+   "exito": true,
+   "pasos": 33,
+   "latidos": 22,
+   "latidos_cortados": 0
+  }
+ ],
+ "latidos_cortados": {
+  "Equilibrado": 0,
+  "Osado": 0,
+  "Prudente": 0,
+  "Reactivo": 0,
+  "Equilibrado con copias": 0
+ },
+ "contrafactual": {
+  "latidos": 749,
+  "comprobacion_b": true,
+  "por_arquetipo": {
+   "Osado": {
+    "distintos": 17,
+    "fraccion": 0.0227
+   },
+   "Prudente": {
+    "distintos": 34,
+    "fraccion": 0.0454
+   },
+   "Reactivo": {
+    "distintos": 0,
+    "fraccion": 0.0
+   }
+  }
+ },
+ "t_segundos": 55.2
+}

@@ -1,0 +1,6 @@
+$ herramientas/evaluar_minigrid.py --entorno MiniGrid-KeyCorridorS3R2-v0 --episodios 1000 --semilla 81 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b3_p3_manual_81.json
+MiniGrid-KeyCorridorS3R2-v0: éxito 40.9 % (409/1000, IC 95 % [37.9, 44.0]), recompensa media 0.185, pasos medios 226.688 (en éxitos 164.103), latidos medios 120.658, causas {'objetivo': 409, 'tiempo': 591}, latidos cortados 0, 2.63 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b3_p3_manual_81.json
+
+# 320 s
+FIN 0
