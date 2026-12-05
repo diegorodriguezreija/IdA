@@ -21,11 +21,19 @@ class Explorar(Definicion):
     lo no visto; si no la ofrece, o ya se está en ella, el más nuevo de los vecinos, como antes. Búsqueda de información
     con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar. **Paso
     4b:** el destino del cuerpo puede ser también una casilla de una clase vista que nunca ha pisado y que no sabe
-    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``)."""
+    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``).
+
+    **M6c (D21, paso 2), curiosidad espacial por mundo.** ``Perfil.curiosidad_espacial`` (en [0, 1], dueño: Explorar) pesa la
+    búsqueda de lo no visto frente a lo nuevo cercano: el lugar hacia la frontera suma ``PESO_FRONTERA`` × ese peso a su
+    puntuación frente al vecino más nuevo. Con 1, la exploración del paso 4c (la frontera siempre gana); con 0, la de antes
+    (el vecino más nuevo; la frontera ni se calcula). Biología: la curiosidad y la exploración varían entre especies y
+    poblaciones según su entorno (teoría del forrajeo: aprovechar lo cercano o buscar lo no visto; Stephens y Krebs,
+    1986)."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)
     prioridad = 10
+    PESO_FRONTERA = 3.0     # M6c: mayor que todo el recorrido de la puntuación de un lugar (≤ 2,7): con peso 1 gana la frontera
 
     @staticmethod
     def _calma(ctx: Contexto) -> bool:
@@ -41,11 +49,17 @@ class Explorar(Definicion):
 
         evitar = cautela(ctx)[1]
         permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
-        # Paso 4 (B2): hacia la frontera de lo visto, si el cuerpo la ofrece; si no, el lugar vecino más nuevo.
-        frontera = ctx.espacio.ir_a_la_frontera(ctx) if ctx.con_experiencia else None
+        # Paso 4 (B2): hacia la frontera de lo visto, si el cuerpo la ofrece; si no, el lugar vecino más nuevo. M6c (D21):
+        # con el peso de ``Perfil.curiosidad_espacial`` (0: no se busca la frontera).
+        peso = ctx.perfil.curiosidad_espacial
+        frontera = ctx.espacio.ir_a_la_frontera(ctx) if ctx.con_experiencia and peso > 0.0 else None
         paso = next((lugar for lugar in permitidos if lugar.id == frontera and lugar.rasgo("peligro") < 0.5), None)
         if paso is not None:
-            return paso
+            if peso >= 1.0:
+                return paso
+            rival = mejor([lugar for lugar in permitidos if lugar.id != paso.id], puntuar)
+            if rival is None or puntuar(paso) + Explorar.PESO_FRONTERA * peso > puntuar(rival):
+                return paso
         nuevo = mejor(permitidos, puntuar)
         return nuevo if nuevo is not None and nuevo.rasgo("novedad") > 0.0 and nuevo.rasgo("peligro") < 0.5 else None
 

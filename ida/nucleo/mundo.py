@@ -283,6 +283,10 @@ class Perfil:
     gracia_estrategia: int = 10               # latidos antes de que una estrategia pueda agotarse
     ritmo_esperado_estrategia: float = 0.02   # progreso por latido esperado al nacer; después lo aprende la dopamina tónica
     enfriamiento_estrategia: int = 10         # latidos sin volver a elegir una estrategia agotada
+    # D21, paso 2 (M6c): peso de la búsqueda de lo no visto en la exploración espacial (dueño: ``Explorar``). Con 1, la del
+    # paso 4c (frontera y probar lo no probado); con 0, la de antes (el vecino más nuevo). Un mundo que declara otro valor
+    # lo registra como valor heredado provisional, con su razón ecológica (D21).
+    curiosidad_espacial: float = 1.0
     # Rasgos valorados ("peligro", "nutritivo", "recurso", "novedad") entregados hechos por el mundo (D4)
     rasgos_declarados: Tuple[str, ...] = ()
     escala: Escala = Escala()   # la escala declarada del mundo (D15)
