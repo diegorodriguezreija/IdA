@@ -1,0 +1,259 @@
+{
+ "herramienta": "barrido_hambre.py",
+ "mundo": "archivos",
+ "raiz": "C:\\Users\\aline\\Documents\\diego\\IdA\\tmp\\w_4c",
+ "latidos": 300,
+ "plazo_logico": 40.0,
+ "filas": [
+  {
+   "semilla": 1,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 2,
+   "causa": "hambre",
+   "latidos": 240
+  },
+  {
+   "semilla": 3,
+   "causa": "hambre",
+   "latidos": 218
+  },
+  {
+   "semilla": 4,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 5,
+   "causa": "hambre",
+   "latidos": 184
+  },
+  {
+   "semilla": 6,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 7,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 8,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 9,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 10,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 11,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 12,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 13,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 14,
+   "causa": "hambre",
+   "latidos": 203
+  },
+  {
+   "semilla": 15,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 16,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 17,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 18,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 19,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 20,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 21,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 22,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 23,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 24,
+   "causa": "hambre",
+   "latidos": 225
+  },
+  {
+   "semilla": 25,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 26,
+   "causa": "hambre",
+   "latidos": 220
+  },
+  {
+   "semilla": 27,
+   "causa": "hambre",
+   "latidos": 291
+  },
+  {
+   "semilla": 28,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 29,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 30,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 31,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 32,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 33,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 34,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 35,
+   "causa": "hambre",
+   "latidos": 216
+  },
+  {
+   "semilla": 36,
+   "causa": "hambre",
+   "latidos": 239
+  },
+  {
+   "semilla": 37,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 38,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 39,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 40,
+   "causa": "hambre",
+   "latidos": 299
+  },
+  {
+   "semilla": 41,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 42,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 43,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 44,
+   "causa": "hambre",
+   "latidos": 218
+  },
+  {
+   "semilla": 45,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 46,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 47,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 48,
+   "causa": "hambre",
+   "latidos": 228
+  },
+  {
+   "semilla": 49,
+   "causa": "vive",
+   "latidos": 300
+  },
+  {
+   "semilla": 50,
+   "causa": "vive",
+   "latidos": 300
+  }
+ ]
+}
