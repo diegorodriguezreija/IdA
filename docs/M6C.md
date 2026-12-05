@@ -4,6 +4,9 @@ Encargo del 5/12/2026. Decisión del autor: M6b es resultado negativo por su pue
 manual demostrada en validación (45 y 46). M6c corrige sus dos causas (KeyCorridorS3R2 con manual y Crafter) sobre
 `conducta/m6b`, con el criterio de D21 (decisión nueva, `docs/DISENO_COMPONENTES.md`).
 
+**Estado final (segunda ronda, abajo):** A3 se quitó (e6dfd32); la rama es M6b + A1 corregido. Resultado negativo por la
+puerta de MiniGrid (KeyCorridorS3R2 con manual, INFERIOR por 0,015 pp en el límite superior del IC); Crafter cumple D17.
+
 ## Parte A: cambios
 
 | Paso | Commit | Qué cambia |
@@ -162,13 +165,97 @@ con IC que excluye el 0 pero sin Holm < 0,05: `make_stone_sword` −3,24, `make_
 aparece entre A1 y la rama, que solo añade A3 (`curiosidad_espacial` = 0 en Crafter) y la corrección de A1. Separarlas
 exigiría medir Crafter con `curiosidad_espacial` = 1, y el encargo prohíbe probar otros valores. Queda para el autor.
 
+## Segunda ronda (decisión del arquitecto principal, aprobada por el autor, 5/12/2026)
+
+Hipótesis del arquitecto: la caída de `place_furnace` la causa A3; con `curiosidad_espacial` = 0, Crafter pierde la frontera,
+que en el paso 4 subía `collect_stone`, `place_stone` y `place_table`, y el horno necesita piedra y mesa. La premisa
+ecológica de A3 era errónea: el árbol tecnológico de Crafter exige ir lejos.
+
+### A: comprobación (Crafter 31 y 32, desarrollo)
+
+La rama de 91810f9 con `curiosidad_espacial` = 1 en Crafter (equivale a M6b + A1 corregido), 100 000 pasos, sin herencia,
+plazo lógico 40, 0 latidos cortados (`datos/evaluacion/m6c_a_31.json` y `_32`), frente a `p3b_31` y `main_7e52808_32`
+(667 pares). Δ e IC: `resumen_evaluacion.py --pareada-conjunta`; p: McNemar exacta, Holm sobre los 22 logros.
+
+| Logro | Δ (pp) | IC 95 % pareado | Solo rama | Solo `main` | p | p de Holm |
+|---|---|---|---|---|---|---|
+| `place_furnace` | −1,95 | [−6,60; 2,40] | 106 | 119 | 0,424 | 1,00 |
+| `collect_stone` | +0,90 | [−3,75; 5,25] | 116 | 110 | 0,740 | 1,00 |
+| `place_stone` | +1,05 | [−3,45; 5,40] | 117 | 110 | 0,691 | 1,00 |
+| `place_table` | −0,45 | [−3,60; 2,55] | 52 | 55 | 0,847 | 1,00 |
+| `collect_sapling` | −3,30 | [−7,35; 0,90] | 85 | 107 | 0,129 | 1,00 |
+| `place_plant` | −3,15 | [−7,20; 1,05] | 87 | 108 | 0,152 | 1,00 |
+| `make_wood_pickaxe` | −1,95 | [−5,70; 1,35] | 65 | 78 | 0,316 | 1,00 |
+| `make_wood_sword` | −3,15 | [−6,90; 0,60] | 70 | 91 | 0,115 | 1,00 |
+
+Score (solo como dato; con 2 semillas no decide): +0,97 pp [−0,55; 2,45]. Ningún logro de los 22 con p de Holm < 0,05.
+
+### B: regla aplicada
+
+Ningún logro baja con p de Holm < 0,05: **se quita A3 entero** (e6dfd32, revierte 8e6c747: el parámetro, su uso en
+`Explorar`, su test y el valor de Crafter; un parámetro sin uso no se queda, D18). D21 se queda como criterio. La rama
+final (e6dfd32) difiere de `conducta/m6b` en `ida/` solo en `ida/s3/reaccionar/estrategias/perseguir_metas.py` (A1 y su
+corrección).
+
+### C: puerta (`docs/PUERTAS_CONDUCTA.md`, apartado 6, semillas 47 y 48)
+
+**C0, reutilización.** `herramientas/comparar_episodios.py` no existe en el repositorio. Por eso no se reutilizó: se
+midieron de nuevo 31, 32 y 33 con el commit final (`m6c_fin_*`). Los JSON de 31 y 32 son idénticos a `m6c_a_31` y
+`m6c_a_32` en todos los episodios (comparación directa de las listas `por_episodio`, `mecanismos`,
+`latidos_cortados_por_episodio` y `score_ci_95`): quitar A3 con valor 1 no cambia la conducta. Se guardan `m6c_a_*` y
+`m6c_fin_33`.
+
+**C1, comprobación previa con el commit final: pasa.**
+
+| Condición | Resultado |
+|---|---|
+| KeyCorridorS3R2 con manual, 31 y 32, 400 episodios | 163/400 (40,8 %) frente a 162/400 de `main` |
+| Éxitos sin manual en el nivel 2 (50 episodios por semilla) | DoorKey-5x5 34 y 32, 6x6 44 y 41, 8x8 41 y 38, Unlock 23 y 26 |
+| Crafter 31 y 32: ningún logro con p de Holm < 0,05 | Ninguno (el menor, `defeat_skeleton`, sube; p de Holm 1,00) |
+| Crafter 31 y 32: límite superior del IC de la Score ≥ −0,3 pp | +0,97 pp [−0,55; 2,45] |
+| Barrido de hambre | mínimo 4 → 6 (p = 0,625); archivos 12 → 12 |
+
+**C2, MiniGrid (47 y 48): no cumple.** Referencias de `main` (`ida/` de 881a677; `ref7_*`) y rama (e6dfd32; `p7_*`), 200
+episodios por semilla, con manual, sin manual y azar, plazo lógico 40, 0 latidos cortados. No se miró ningún episodio de
+47 ni 48. Tablas en `datos/evaluacion/minigrid/p7_pareada_fase1.md`, `p7_muestra_fase2.md` (escrita y subida antes de
+medir la fase 2, 05f826b) y `p7_pareada_fase2.md`.
+
+- **MEJORA:** FourRooms con manual 48,2 → 79,2 % (+31,0 pp [25,1; 36,5]); sin manual, Empty-16x16 83,5 → 100 %, FourRooms
+  17,2 → 58,0 %, DoorKey-5x5 0 → 69,8 %, DoorKey-6x6 0 → 85,8 %, DoorKey-8x8 0 → 90,2 % y Unlock 0 → 42,2 %.
+- **NO INFERIOR:** el resto, salvo KeyCorridorS3R2 con manual.
+- **KeyCorridorS3R2 con manual:** fase 1, 43,8 → 40,0 % (−3,7 pp [−9,7; 2,2]), NO CONCLUYENTE, d = 37,2 %; fase 2, 1000
+  episodios por semilla (2000 pares): 40,2 → 37,6 % (−2,6 pp [−5,1; −0,015]), McNemar p = 0,053: **INFERIOR** (límite
+  superior del IC < 0). Una tarea INFERIOR siempre bloquea.
+- **Criterio de M6:** cumple en DoorKey-5x5 (69,8 % [65,1; 74,0] frente a 8,0 % [5,7; 11,1] del azar), DoorKey-6x6, DoorKey-8x8
+  y Unlock; no en UnlockPickup, KeyCorridorS3R1 ni KeyCorridorS3R2 (0/400).
+
+En desarrollo (31 y 32, 400 episodios) la misma tarea daba 163 frente a 162 de `main`; en validación, la diferencia queda
+justo por debajo del 0 en el límite superior. En desarrollo, la corrección de A1 quitó la caída que venía del reloj (M6b
+140/400, rama 163/400); lo que queda en validación no está diagnosticado (no se miraron episodios de 47 ni 48).
+
+**C3, Crafter (D17 de conducta por paso): cumple.** `resumen_evaluacion.py --d17-conducta --alcance paso`: `m6c_fin_31`,
+`_32` y `_33` frente a `p3b_31`, `main_7e52808_32` y `main_881a677_33` (1014 pares). Score 21,85 % frente a 21,63 %;
+Δ +0,23 pp, IC 95 % pareado [−1,05; 1,52] (regla: Δ ≥ −0,3 y límite inferior ≥ −1,5). Ningún logro con p de Holm < 0,05;
+los más bajos, `place_plant` −5,03 pp (p de Holm 0,066), `collect_sapling` −4,83 (0,086), `make_wood_sword` −4,44
+(0,119) y `make_wood_pickaxe` −3,94 (0,160). O22 con IC que excluye el 0: `core.amplitud_agotada` +1,01 %
+[0,18; 1,83] y `core.uso_plazo` +0,005 % [0,003; 0,007].
+
+**C4.** C3 cumple, así que no aplica el intercambio. La puerta falla por C2. Sin más intentos con estas semillas: lo decide
+el autor.
+
+**C5, equivalencia** (`herramientas/equivalencia.py` en e6dfd32): ajedrez OK; cambian Crafter y mínimo (conducta), y también
+archivos (semilla 1, latido 20: ESPERAR → COGER). El cambio de archivos ya está en `conducta/m6b` (47c93d2), con las mismas
+primeras divergencias: no lo introduce M6c.
+
 ## Comprobaciones y auditoría de generalidad (D20)
 
-- bc3901f: `pytest` 1701 pasados, 1 omitido; `ruff` y `mypy` limpios.
-- Base frente a `conducta/m6b`: 3 ficheros, +70 / −7 líneas (`ida/nucleo/mundo.py`: el parámetro;
-  `ida/s2/reaccionar/estrategias/explorar.py`: su uso; `ida/s3/reaccionar/estrategias/perseguir_metas.py`: A1). Frente a
-  `main`: 14 ficheros, +388 / −47. Ningún cambio nombra un mundo; el valor de Crafter está en su `Perfil`.
-- Fenómenos: el juego cede ante la tarea (explotación y exploración; Daw y colaboradores, 2006) y la curiosidad espacial
-  como rasgo de la especie según su entorno (forrajeo; Stephens y Krebs, 1986; D21, paso 2).
-- Efecto en los demás mundos: barrido de hambre en mínimo y archivos (B3). No se ha corrido la equivalencia de mínimo,
-  archivos y ajedrez.
+- e6dfd32: `pytest` 1698 pasados, 1 omitido y 1 fallo de tiempo bajo carga (`test_api_v1.py::test_lanzar_minimo_y_recibir_registros_por_sse`,
+  con cuatro mediciones en marcha; solo pasa); `ruff` y `mypy` limpios.
+- Base frente a `conducta/m6b`: 1 fichero, +48 / −3 líneas (`perseguir_metas.py`: A1 y su corrección). Frente a `main`: 14
+  ficheros, +370 / −47. Ningún cambio nombra un mundo.
+- Fenómeno: el juego cede ante la tarea (explotación con camino conocido, exploración sin él; Daw y colaboradores, 2006).
+- D18: ningún Componente, estrategia ni parámetro nuevos frente a M6b (A3 se quitó); piezas propias de Crafter y MiniGrid
+  sin cambios.
+- Efecto en los demás mundos: barrido de hambre (C1) y equivalencia (C5).
+- A3 se decidió con las semillas 31 y 32, las mismas del filtro D17: sesgo optimista pequeño, cubierto por el control de
+  fase con semillas nuevas.
