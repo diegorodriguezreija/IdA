@@ -53,7 +53,7 @@ Cada bloque decide una sola vez. Una semilla de validación que ya decidió no v
 | MiniGrid | Desarrollo | 31, 32 | En uso |
 | MiniGrid | Validación, gastadas | 41–42 (pasos 2, 3, 4 y 4b), 51–52 (paso 4c) | No vuelven a decidir |
 | MiniGrid | Validación por paso de conducta | **43–44** (M6), **45–46**, **47–48**, **53–54**, **55–56**, **57–58** | Una pareja por paso, en este orden |
-| MiniGrid | Validación de fin de fase | **81–84** | Fin de la fase actual; la fase siguiente, 85–88 |
+| MiniGrid | Validación de fin de fase | **81–84** | Fin de la fase actual; la fase siguiente, 85–88; también para la transferencia a las tareas de G4 en el cierre de la fase (tareas distintas; solo informa) |
 | MiniGrid | Reservadas | 3000–3009 | G5 |
 | Crafter | Desarrollo y D17 de limpieza | 31, 32 | En uso |
 | Crafter | D17 de conducta, por paso | 31, 32, 33 | Filtro de regresión: se repiten en cada paso (no seleccionan nada) |
@@ -76,6 +76,6 @@ Después de M6 viene el cierre de la fase: control de fase en Crafter (61–67),
 
 ## 7. Reglas que siguen igual
 
-Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta; mientras viva la rama de M6, ningún cambio de conducta en `main`.
+Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta.
 
 **Excepciones del autor (5/12/2026):** como mucho una por fase, escrita en el registro con magnitud, IC, McNemar, historial por semillas y razón, y declarando que no redefine la regla. Una segunda excepción en la misma fase detiene los pasos de conducta y obliga a revisar las puertas antes de seguir.
