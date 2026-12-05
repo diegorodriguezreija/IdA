@@ -1,0 +1,12 @@
+$ herramientas/evaluar_minigrid.py --nivel 2 --episodios 200 --semilla 84 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_main_manual_n2_84.json
+MiniGrid-DoorKey-5x5-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.932, pasos medios 18.955 (en éxitos 18.955), latidos medios 10.355, causas {'meta': 200}, latidos cortados 0, 3.292 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-6x6-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.937, pasos medios 25.285 (en éxitos 25.285), latidos medios 14.39, causas {'meta': 200}, latidos cortados 0, 3.179 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-8x8-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.954, pasos medios 32.58 (en éxitos 32.58), latidos medios 20.175, causas {'meta': 200}, latidos cortados 0, 3.595 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.962, pasos medios 12.1 (en éxitos 12.1), latidos medios 7.43, causas {'objetivo': 200}, latidos cortados 0, 3.288 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-UnlockPickup-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.912, pasos medios 28.0 (en éxitos 28.0), latidos medios 18.44, causas {'objetivo': 200}, latidos cortados 0, 3.371 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R1-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.85, pasos medios 44.95 (en éxitos 44.95), latidos medios 35.625, causas {'objetivo': 200}, latidos cortados 0, 2.573 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R2-v0: éxito 41.5 % (83/200, IC 95 % [34.9, 48.4]), recompensa media 0.172, pasos medios 230.755 (en éxitos 175.434), latidos medios 114.0, causas {'objetivo': 83, 'tiempo': 117}, latidos cortados 0, 2.875 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_main_manual_n2_84.json
+
+# 133 s
+FIN 0

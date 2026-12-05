@@ -1,0 +1,12 @@
+$ herramientas/evaluar_minigrid.py --nivel 2 --episodios 200 --semilla 82 --azar --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_azar_n2_82.json
+MiniGrid-DoorKey-5x5-v0: éxito 12.0 % (24/200, IC 95 % [8.2, 17.2]), recompensa media 0.041, pasos medios 241.88 (en éxitos 182.333), latidos medios 241.88, causas {'meta': 24, 'tiempo': 176}, latidos cortados 0, 0.173 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-6x6-v0: éxito 3.5 % (7/200, IC 95 % [1.7, 7.0]), recompensa media 0.01, pasos medios 357.445 (en éxitos 287.0), latidos medios 357.445, causas {'meta': 7, 'tiempo': 193}, latidos cortados 0, 0.169 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-8x8-v0: éxito 4.0 % (8/200, IC 95 % [2.0, 7.7]), recompensa media 0.015, pasos medios 632.335 (en éxitos 448.375), latidos medios 632.335, causas {'meta': 8, 'tiempo': 192}, latidos cortados 0, 0.191 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 4.0 % (8/200, IC 95 % [2.0, 7.7]), recompensa media 0.013, pasos medios 285.085 (en éxitos 215.125), latidos medios 285.085, causas {'objetivo': 8, 'tiempo': 192}, latidos cortados 0, 0.174 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-UnlockPickup-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 288.0 (en éxitos None), latidos medios 288.0, causas {'tiempo': 200}, latidos cortados 0, 0.178 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R1-v0: éxito 6.0 % (12/200, IC 95 % [3.5, 10.2]), recompensa media 0.022, pasos medios 265.22 (en éxitos 190.333), latidos medios 265.22, causas {'objetivo': 12, 'tiempo': 188}, latidos cortados 0, 0.163 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R2-v0: éxito 1.0 % (2/200, IC 95 % [0.3, 3.6]), recompensa media 0.002, pasos medios 269.81 (en éxitos 251.0), latidos medios 269.81, causas {'objetivo': 2, 'tiempo': 198}, latidos cortados 0, 0.167 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_azar_n2_82.json
+
+# 84 s
+FIN 0

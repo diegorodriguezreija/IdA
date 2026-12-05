@@ -1,0 +1,9 @@
+$ herramientas/evaluar_minigrid.py --nivel 1 --episodios 200 --semilla 84 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_manual_n1_84.json
+MiniGrid-Empty-5x5-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.912, pasos medios 9.825 (en éxitos 9.825), latidos medios 4.92, causas {'meta': 200}, latidos cortados 0, 4.511 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-8x8-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.901, pasos medios 28.165 (en éxitos 28.165), latidos medios 15.985, causas {'meta': 200}, latidos cortados 0, 3.566 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-16x16-v0: éxito 99.5 % (199/200, IC 95 % [97.2, 99.9]), recompensa media 0.82, pasos medios 203.905 (en éxitos 199.784), latidos medios 120.2, causas {'meta': 199, 'tiempo': 1}, latidos cortados 0, 2.949 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-FourRooms-v0: éxito 48.0 % (96/200, IC 95 % [41.2, 54.9]), recompensa media 0.296, pasos medios 72.425 (en éxitos 42.552), latidos medios 41.525, causas {'meta': 96, 'tiempo': 104}, latidos cortados 0, 2.766 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_manual_n1_84.json
+
+# 111 s
+FIN 0

@@ -1,0 +1,12 @@
+$ herramientas/evaluar_minigrid.py --nivel 2 --episodios 200 --semilla 82 --sin-manual --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_sin_manual_n2_82.json
+MiniGrid-DoorKey-5x5-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 250.0 (en éxitos None), latidos medios 137.435, causas {'tiempo': 200}, latidos cortados 0, 2.317 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-6x6-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 360.0 (en éxitos None), latidos medios 197.45, causas {'tiempo': 200}, latidos cortados 0, 2.487 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-8x8-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 640.0 (en éxitos None), latidos medios 397.445, causas {'tiempo': 200}, latidos cortados 0, 2.552 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 288.0 (en éxitos None), latidos medios 177.03, causas {'tiempo': 200}, latidos cortados 0, 2.561 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-UnlockPickup-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 288.0 (en éxitos None), latidos medios 176.885, causas {'tiempo': 200}, latidos cortados 0, 2.569 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R1-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 270.0 (en éxitos None), latidos medios 269.0, causas {'tiempo': 200}, latidos cortados 0, 1.827 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R2-v0: éxito 0.0 % (0/200, IC 95 % [0.0, 1.9]), recompensa media 0.0, pasos medios 270.0 (en éxitos None), latidos medios 135.375, causas {'tiempo': 200}, latidos cortados 0, 2.396 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/IdA/datos/evaluacion/minigrid/cierre/b2_ef9a_sin_manual_n2_82.json
+
+# 711 s
+FIN 0
