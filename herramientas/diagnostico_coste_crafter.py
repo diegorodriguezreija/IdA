@@ -43,10 +43,11 @@ import argparse
 import json
 import math
 import os
+import random
 import re
 import sys
 from collections import Counter, defaultdict
-from typing import Any, Dict, List, Optional, Sequence, cast
+from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LOGROS = ("collect_wood", "place_table", "make_wood_pickaxe", "make_wood_sword", "collect_sapling")
@@ -437,6 +438,8 @@ def cantidades(d: Dict[str, Any], madera_mesa: int) -> Dict[str, Any]:
                     c["cand_hierba_mejor"] += 1
                 else:
                     gana_hierba_pierde[o] += 1
+                    tipo_e = _tipo_explorar(v, t) if o == "explorar · MOVER" else ""
+                    c[f"pierde_hierba · {est}" + (f": {tipo_e}" if tipo_e else "")] += 1
             if v["util"][i]:
                 c["util"] += 1
                 gana_util[est] += 1
@@ -499,6 +502,24 @@ def _por_mil(a: float, b: float) -> str:
 def _top(cnt: Dict[Any, int], k: int = 4) -> str:
     tot = sum(cnt.values())
     return "; ".join(f"{key} {_pct(n, tot)} %" for key, n in Counter(cnt).most_common(k)) if tot else "—"
+
+
+def _tasa_vidas(vidas: List[Dict[str, Any]], clave: str, base: str, mm: int) -> float:
+    """``clave`` por mil latidos (``base`` = «latidos») o el % de vidas con el logro ``clave`` (``base`` = «vidas»)."""
+    if base == "vidas":
+        return 100 * sum(1 for v in vidas if clave in v["logros"]) / max(1, len(vidas))
+    q = cantidades({"version": "", "semilla": 0, "vidas": vidas}, mm)
+    return 1000 * q["c"].get(clave, 0) / max(1, q["latidos"])
+
+
+def diferencia_bootstrap(ref: Dict[str, Any], nueva: Dict[str, Any], clave: str, base: str, mm: int,
+                         replicas: int = 1000) -> Tuple[float, float, float]:
+    """Diferencia (nueva − ref) de ``_tasa_vidas`` y su IC 95 % por percentiles, remuestreando vidas en cada versión."""
+    rng = random.Random(0)
+    dif = _tasa_vidas(nueva["vidas"], clave, base, mm) - _tasa_vidas(ref["vidas"], clave, base, mm)
+    ds = sorted(_tasa_vidas([rng.choice(nueva["vidas"]) for _ in nueva["vidas"]], clave, base, mm)
+                - _tasa_vidas([rng.choice(ref["vidas"]) for _ in ref["vidas"]], clave, base, mm) for _ in range(replicas))
+    return dif, ds[int(0.025 * replicas)], ds[min(replicas - 1, int(0.975 * replicas))]
 
 
 def reparacion(rutas: List[str]) -> int:
@@ -578,6 +599,26 @@ def reparacion(rutas: List[str]) -> int:
         pares_txt = "; ".join(f"{a} → {b} ({n})" for (a, b), n in e["divergencias"].most_common(3))
         print(f"| {d['semilla']} | {r['version']} → {d['version']} | {len(e['lat_div'])} / {e['vidas']} | {qd} | "
               f"{_top(e['diverg_nueva'], 4)} | {pares_txt} |")
+    print("\n### Quién gana al candidato de coger hierba (‰ de todos los latidos; explorar · MOVER por tipo)\n")
+    claves = sorted({k for q in qs for k in q["c"] if k.startswith("pierde_hierba · ")},
+                    key=lambda k: -sum(q["c"].get(k, 0) for q in qs))
+    print("| Versión | Semilla | " + " | ".join(k.split(" · ", 1)[1] for k in claves) + " | total |")
+    print("|---|---|" + "---|" * (len(claves) + 1))
+    for q in qs:
+        tot = sum(q["c"].get(k, 0) for k in claves)
+        print(f"| {q['version']} | {q['semilla']} | " + " | ".join(_por_mil(q["c"].get(k, 0), q["latidos"]) for k in claves)
+              + f" | {_por_mil(tot, q['latidos'])} |")
+    print("\n### Diferencia por semilla (versión − referencia) con IC 95 % bootstrap por vidas (1000 réplicas, semilla 0)\n")
+    print("| Semilla | Referencia → versión | Intentos sobre hierba (‰ latidos) | Candidato a coger hierba es el mejor "
+          "(‰ latidos) | Retoños recogidos (‰ latidos) | collect_sapling (% vidas) |")
+    print("|---|---|---|---|---|---|")
+    for r, d, _ in emp:
+        celdas = []
+        for clave, base in (("intentos_hierba", "latidos"), ("cand_hierba_mejor", "latidos"), ("retonos", "latidos"),
+                            ("collect_sapling", "vidas")):
+            dif, lo, hi = diferencia_bootstrap(r, d, clave, base, mm)
+            celdas.append(f"{dif:+.2f} [{lo:+.2f}; {hi:+.2f}]")
+        print(f"| {d['semilla']} | {r['version']} → {d['version']} | " + " | ".join(celdas) + " |")
     return 0
 
 
