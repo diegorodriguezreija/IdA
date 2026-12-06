@@ -86,13 +86,15 @@ class RequisitoAccion:
 @dataclass
 class Meta:
     """Paso 5 (5.0): una meta declarada por el manual del mundo: hacer ``verbo`` sobre ``objetivo`` con efecto.
-    ``necesidad`` (G3): la necesidad de S1 que el manual dice que sacia conseguirla, si la declara."""
+    ``necesidad`` (G3): la necesidad de S1 que el manual dice que sacia conseguirla, si la declara.
+    ``emparejar`` (G4b): tarea de igualación demorada a la muestra (memoria de trabajo)."""
 
     verbo: Verbo
     objetivo: str
     id: str = ""
     conseguida: bool = False
     necesidad: Optional[str] = None
+    emparejar: bool = False
 
 
 Situacion = Tuple[Dict[str, float], Set[str], Optional[str], Dict[str, Hashable]]
@@ -144,7 +146,9 @@ class Requisitos(Seccion):
             if tipo == "meta":
                 clave_m = (Verbo[h["verbo"]], str(h.get("objetivo", "")))
                 necesidad = str(h["necesidad"]) if h.get("necesidad") else None
-                self.metas.setdefault(clave_m, Meta(clave_m[0], clave_m[1], str(h.get("id", "")), necesidad=necesidad))
+                emparejar = bool(h.get("emparejar", False))
+                self.metas.setdefault(clave_m, Meta(clave_m[0], clave_m[1], str(h.get("id", "")),
+                                                    necesidad=necesidad, emparejar=emparejar))
             elif tipo == "requisito":
                 clave = (Verbo[h["verbo"]], str(h["objetivo"]))
                 inv = {str(k): (None if v is None else int(v)) for k, v in (h.get("requiere_inventario") or {}).items()}

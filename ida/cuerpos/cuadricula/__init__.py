@@ -14,7 +14,7 @@ El espacio (D10, C1): ``Cuadricula`` implementa la interfaz espacial de ``Cuerpo
 vista). ``radio_prueba``: hasta qué desplazamiento se prueba una acción con requisito de cercanía antes de caminar.
 """
 
-from typing import Any, Dict, Hashable, List, Optional, Set, Tuple
+from typing import Any, Dict, Hashable, List, Optional, Set, Tuple, cast
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.mundo import Cuerpo, Motor, Perfil
@@ -119,19 +119,20 @@ class Cuadricula(Cuerpo):
         return {"CORE.Actuar": [ModeloDirecto()], "S1.Interpretar": [MapaLocal()]}
 
     def ir_por_el_mapa(
-        self, ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset()
+        self, ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset(),
+        evitar: frozenset = frozenset(),
     ) -> Optional[Tuple[Tuple[int, int], int, str]]:
         """(casilla siguiente, pasos, destino ``<clase>@x_y``) hacia la casilla recordada de ``clase``, o None."""
-        ruta = ir_por_el_mapa(ctx, clase, confianza, excluir)
+        ruta = ir_por_el_mapa(ctx, clase, confianza, excluir, evitar=evitar)
         if ruta is None:
             return None
         primero, d, (x, y) = ruta
         return primero, d, f"{clase}@{x}_{y}"
 
-    def ir_a_la_frontera(self, ctx: Contexto) -> Optional[str]:
+    def ir_a_la_frontera(self, ctx: Contexto, evitar: frozenset = frozenset()) -> Optional[str]:
         """Paso 4 (B2): el id del lugar a la vista (pieza ``Exterocepcion`` con rasgo ``lugar``) que inicia la ruta hacia la
         frontera de lo visto (``mapa.ir_a_la_frontera``), o None."""
-        ruta = ir_a_la_frontera(ctx)
+        ruta = ir_a_la_frontera(ctx, evitar=evitar)
         if ruta is None:
             return None
         primero = ruta[0]
@@ -140,3 +141,10 @@ class Cuadricula(Cuerpo):
             if p.rasgo("lugar") >= 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == primero:
                 return p.id
         return None
+
+    def recordados(self, ctx: Contexto, clases: Set[str]) -> List[Tuple[Any, str]]:
+        """G4b: posiciones y clases recordadas en la sección «cuadricula» cuya clase está en ``clases``."""
+        if not clases or not ctx.memoria.tiene_seccion("cuadricula"):
+            return []
+        mem = cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
+        return [(p, c) for p, c in sorted(mem.casillas.items()) if c in clases]

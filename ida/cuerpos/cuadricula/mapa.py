@@ -1,6 +1,6 @@
 """Navegación y búsqueda de materiales por el mapa local de cuadrícula (D16)."""
 
-from typing import Dict, Optional, Tuple, cast
+from typing import Dict, FrozenSet, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Contexto
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
@@ -18,7 +18,8 @@ def _pos_propia(ctx: Contexto) -> Optional[Tuple[int, int]]:
 
 
 def ir_por_el_mapa(
-    ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset()
+    ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset(),
+    evitar: FrozenSet[Tuple[int, int]] = frozenset(),
 ) -> Optional[Tuple[Tuple[int, int], int, Tuple[int, int]]]:
     """La casilla siguiente hacia la recordada de ``clase`` más cercana por el mapa local de la memoria (paso 3),
     con el coste en pasos de la ruta hasta quedar al lado y la casilla objetivo ``(x, y)``. La ruta solo pasa por
@@ -45,7 +46,8 @@ def ir_por_el_mapa(
             for dx, dy in VECINAS:
                 v = (x + dx, y + dy)
                 clase_v = mem.casillas.get(v)
-                if v in previo or v == aqui or mem.transitable(clase_v) is not True or ctx.memoria.peligrosa(str(clase_v)):
+                if (v in previo or v == aqui or v in evitar
+                        or mem.transitable(clase_v) is not True or ctx.memoria.peligrosa(str(clase_v))):
                     continue
                 previo[v] = (x, y)
                 if v in junto:
@@ -64,7 +66,9 @@ def ir_por_el_mapa(
     return (primero, d, (x, y))
 
 
-def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
+def ir_a_la_frontera(
+    ctx: Contexto, evitar: FrozenSet[Tuple[int, int]] = frozenset()
+) -> Optional[Tuple[Tuple[int, int], int]]:
     """Paso 4 (B2, exploración hacia la frontera): la casilla siguiente hacia la casilla conocida más cercana por el mapa
     local que linda con lo no visto (una vecina que nunca se ha visto), y los pasos hasta ella. La ruta solo pasa por
     casillas de clases que se sabe transitables, como ``ir_por_el_mapa``, y con el mismo tope (``MAX_RUTA_MAPA``). None
@@ -91,7 +95,8 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
         clase = mem.casillas.get(p)
         return mem.no_probada(clase) and not ctx.memoria.peligrosa(str(clase))
 
-    al_lado = next(((aqui[0] + dx, aqui[1] + dy) for dx, dy in VECINAS if probar((aqui[0] + dx, aqui[1] + dy))), None)
+    al_lado = next(((aqui[0] + dx, aqui[1] + dy) for dx, dy in VECINAS
+                    if (aqui[0] + dx, aqui[1] + dy) not in evitar and probar((aqui[0] + dx, aqui[1] + dy))), None)
     if al_lado is not None:
         return al_lado, 1
     if frontera(aqui):
@@ -104,7 +109,7 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
         for x, y in frontera_bfs:
             for dx, dy in VECINAS:
                 v = (x + dx, y + dy)
-                if v in previo or v == aqui:
+                if v in previo or v == aqui or v in evitar:
                     continue
                 if probar(v):
                     previo[v] = (x, y)

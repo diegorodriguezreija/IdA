@@ -143,25 +143,90 @@ class PerseguirMetas(ConPropuestas):
         if req is None:
             return []
         return [clave for clave, m in req.metas.items()
-                if not m.conseguida and m.necesidad == impulso and m.verbo in self.VERBOS_PLAN]
+                if not m.conseguida and m.necesidad == impulso and (m.verbo in self.VERBOS_PLAN or m.emparejar)]
 
     def _plan_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[Paso, str]]:
         """El primer paso más barato de las metas que sacian ``impulso`` (y su meta), o None."""
+        req = self._requisitos(ctx)
         inv = inventario(ctx)
         mejor_paso: Optional[Tuple[Paso, str]] = None
         for clave in self._metas_necesidad(ctx, impulso):
-            paso = self._resolver(ctx, clave, inv, frozenset(), 0)
+            meta = req.metas.get(clave) if req is not None else None
+            paso = self._resolver_emparejar(ctx) if (meta is not None and meta.emparejar) else self._resolver(ctx, clave, inv, frozenset(), 0)
             if paso is not None and (mejor_paso is None or paso.coste < mejor_paso[0].coste):
                 mejor_paso = (paso, clave[1])
         return mejor_paso
+
+    def _resolver_emparejar(self, ctx: Contexto) -> Optional[Paso]:
+        """G4b (igualación demorada a la muestra, memoria de trabajo prefrontal): recuerda los objetos vistos en el mapa
+        del cuerpo, inhibe acercarse a un par de elección (dos objetos de clases distintas próximos) mientras no se haya
+        observado una coincidencia (dos instancias de la misma clase) y, en cuanto la hay, navega hacia la instancia de
+        elección evitando el distractor."""
+        req = self._requisitos(ctx)
+        cuerpo = getattr(ctx, "cuerpo", None)
+        if req is None or cuerpo is None or not req.claves_inventario:
+            return None
+        espacio = ctx.espacio
+        vistos = espacio.recordados(ctx, set(req.claves_inventario))
+        # Pares de elección: dos objetos de clases distintas próximos entre sí (distancia <= 4)
+        eleccion = set()
+        for i, (p1, c1) in enumerate(vistos):
+            for p2, c2 in vistos[i + 1:]:
+                if c1 != c2:
+                    d = espacio.distancia(p1, p2)
+                    if d is not None and d <= 4:
+                        eleccion.add(p1)
+                        eleccion.add(p2)
+        por_clase: Dict[str, List[Any]] = {}
+        for p, c in vistos:
+            por_clase.setdefault(c, []).append(p)
+        emparejada = next(((c, ps) for c, ps in sorted(por_clase.items()) if len(ps) >= 2), None)
+        lugs = lugares(ctx)
+        if emparejada is not None:
+            clase_m, ps = emparejada
+            p_meta = next((p for p in ps if p in eleccion), ps[-1])
+            evitar = frozenset(v for p, c in vistos if p in eleccion and c != clase_m for v in espacio.contiguos(p))
+            excluir = frozenset(f"{clase_m}@{p[0]}_{p[1]}" for p in ps if p != p_meta)
+            ruta = cuerpo.ir_por_el_mapa(ctx, clase_m, 0.8, excluir, evitar=evitar)
+            if ruta is not None:
+                primero, d, destino = ruta
+                puerta = next((l for l in lugs if tuple(l.carga.get("datos", {}).get("pos") or ()) == primero
+                               and l.rasgo("peligro") < 0.5), None)
+                if puerta is not None:
+                    return Paso(Verbo.MOVER, puerta.id, puerta.clase, float(d), 0.8,
+                                [f"emparejar {clase_m} (mapa, {d} pasos)"], destino=destino, distancia=d)
+        # Sin coincidencia aún: inhibir acercarse al par de elección y explorar la frontera
+        evitar = frozenset(v for p in eleccion for v in espacio.contiguos(p))
+        frontera_id = espacio.ir_a_la_frontera(ctx, evitar=evitar)
+        if frontera_id is not None:
+            puerta = next((l for l in lugs if l.id == frontera_id and l.rasgo("peligro") < 0.5), None)
+            if puerta is not None:
+                return Paso(Verbo.MOVER, puerta.id, puerta.clase, 1.0, 0.7, ["emparejar: buscar muestra en frontera"],
+                            destino=puerta.id)
+        # Ya en la frontera (p. ej. al nacer de espaldas a la muestra): mirar lo por_ver o el vecino más nuevo seguro
+        seguros = [l for l in lugs if l.rasgo("peligro") < 0.5
+                   and tuple(l.carga.get("datos", {}).get("pos") or ()) not in evitar]
+        if not seguros:
+            return None
+        por_ver = [l for l in seguros if (l.carga.get("datos") or {}).get("por_ver")]
+        elegido = mejor(por_ver, lambda l: l.rasgo("novedad")) if por_ver else mejor(seguros, lambda l: l.rasgo("novedad"))
+        if elegido is None:
+            return None
+        return Paso(Verbo.MOVER, elegido.id, elegido.clase, 1.0, 0.6, ["emparejar: buscar muestra"], destino=elegido.id)
 
     def _probar_por(self, ctx: Contexto, impulso: str) -> bool:
         """G3-b: sin plan para la necesidad pero con metas que la sacian, toca probar algo (``_explorar_efectos``)."""
         return (not ctx.latido % self.CADA_EXPLORACION and bool(self._metas_necesidad(ctx, impulso))
                 and self._probar(ctx, alrededor=True) is not None)
 
+    def _tiene_emparejar(self, ctx: Contexto) -> bool:
+        req = self._requisitos(ctx)
+        return req is not None and any(not m.conseguida and m.emparejar for m in req.metas.values())
+
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         if impulso == SABER:                  # M6b: el balbuceo de curiosidad, en calma y si hay algo que no se sabe usar
+            if bool(ctx.con_experiencia) and self._tiene_emparejar(ctx) and self._resolver_emparejar(ctx) is not None:
+                return True
             return (bool(ctx.con_experiencia) and calma(ctx) and (self._prueba_vigente(ctx) or bool(self._que_probar(ctx)))
                     and not self._tarea_en_marcha(ctx))
         if impulso not in self.impulsos:      # G3: al servicio de una necesidad de S1
@@ -169,8 +234,9 @@ class PerseguirMetas(ConPropuestas):
                 self._plan_necesidad(ctx, impulso) is not None or self._probar_por(ctx, impulso))
         req = self._requisitos(ctx)
         metas = req.metas if req is not None else {}
-        return bool(ctx.con_experiencia) and (any(not m.conseguida and m.verbo in self.VERBOS_PLAN for m in metas.values())
-                                              or bool(self._peticiones(ctx, inventario(ctx))))
+        return bool(ctx.con_experiencia) and (
+            any(not m.conseguida and (m.verbo in self.VERBOS_PLAN or m.emparejar) for m in metas.values())
+            or bool(self._peticiones(ctx, inventario(ctx))))
 
     @staticmethod
     def _peticiones(ctx: Contexto, inv: Dict[str, float]) -> List[Pieza]:
@@ -190,6 +256,14 @@ class PerseguirMetas(ConPropuestas):
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
         impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
         if impulso == SABER:                   # M6b: el balbuceo de curiosidad, sin metas, con la fuerza de la curiosidad
+            if self._tiene_emparejar(ctx):
+                paso_m = self._resolver_emparejar(ctx)
+                if paso_m is not None:
+                    self._vigilar(ctx, paso_m)
+                    motivo = "metas (saber): " + " ← ".join(paso_m.motivo)
+                    self.proponer(ctx, paso_m.verbo, paso_m.objetivo, self.AROUSAL, paso_m.confianza, motivo,
+                                  clase=paso_m.clase, **paso_m.datos)
+                    return
             if calma(ctx) and not self._tarea_en_marcha(ctx):
                 self._jugar(ctx)
             else:
@@ -213,9 +287,9 @@ class PerseguirMetas(ConPropuestas):
         req = self._requisitos(ctx)
         metas = req.metas if req is not None else {}
         for meta in metas.values():
-            if meta.conseguida or meta.verbo not in self.VERBOS_PLAN:
+            if meta.conseguida or (meta.verbo not in self.VERBOS_PLAN and not meta.emparejar):
                 continue
-            paso = self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0)
+            paso = self._resolver_emparejar(ctx) if meta.emparejar else self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0)
             if paso is None:
                 continue
             resueltas.append((meta.verbo, meta.objetivo))
@@ -585,9 +659,10 @@ class PerseguirMetas(ConPropuestas):
         req = self._requisitos(ctx)
         inv = inventario(ctx)
         for meta in (req.metas.values() if req is not None else ()):
-            if not meta.conseguida and meta.verbo in self.VERBOS_PLAN and \
-                    self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0) is not None:
-                return True
+            if not meta.conseguida and (meta.verbo in self.VERBOS_PLAN or meta.emparejar):
+                paso = self._resolver_emparejar(ctx) if meta.emparejar else self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0)
+                if paso is not None:
+                    return True
         return any(self.conseguir(ctx, str(p.carga["objeto"]), {**inv, str(p.carga["objeto"]): 0.0}) is not None
                    for p in self._peticiones(ctx, inv))
 

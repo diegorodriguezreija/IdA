@@ -372,8 +372,11 @@ class MundoMiniGrid(Mundo):
             verbo, clase, _ = self.objetivo
             metas = [(str(v), str(o)) for v, o in hecho.get("pasos", [])] + [(verbo, clase)]
             for i, (v, o) in enumerate(metas):
-                manual["hechos"].append({"id": f"{self.plantilla}@episodio.{i + 1}", "tipo": "meta", "verbo": v, "objetivo": o,
-                                         "necesidad": NECESIDAD, "cita": self.hitos.get("mision", "")})
+                entrada = {"id": f"{self.plantilla}@episodio.{i + 1}", "tipo": "meta", "verbo": v, "objetivo": o,
+                           "necesidad": NECESIDAD, "cita": self.hitos.get("mision", "")}
+                if i == len(metas) - 1 and hecho.get("emparejar"):
+                    entrada["emparejar"] = True
+                manual["hechos"].append(entrada)
         return manual
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
@@ -417,7 +420,7 @@ class MundoMiniGrid(Mundo):
                 tipo = delante.type if delante is not None else None
                 if tipo == "lava":
                     self.causa_fin = "lava"
-                elif self._cumple_objetivo(primitiva, delante, clase_delante):
+                elif self._cumple_objetivo(primitiva, delante, clase_delante, despues):
                     self.causa_fin = "meta" if tipo == "goal" else "objetivo"
                 else:
                     self.causa_fin = "otra"
@@ -439,13 +442,19 @@ class MundoMiniGrid(Mundo):
         return self.fin
 
     # --- G3: el objetivo del episodio (la misión como señal) -------------------
-    def _cumple_objetivo(self, primitiva: str, delante: Any, clase_delante: Optional[str]) -> bool:
+    def _cumple_objetivo(self, primitiva: str, delante: Any, clase_delante: Optional[str],
+                         pos: Optional[Pos] = None) -> bool:
         """Si lo que acaba de terminar el episodio cumple el objetivo de la misión, con el estado del mundo (no con la
         recompensa): llegar a la meta (avanzar sobre ella), abrir la puerta (activar la que se veía de esa clase y que
-        quede abierta) o coger el objeto de esa clase y ese color. Sin misión reconocida, nada lo cumple."""
-        if self.objetivo is None or delante is None:
+        quede abierta), coger el objeto de esa clase y ese color, o llegar a la casilla objetivo de memoria (G4b). Sin
+        misión reconocida, nada lo cumple."""
+        if self.objetivo is None:
             return False
         verbo, clase, color = self.objetivo
+        if verbo == Verbo.MOVER.name:
+            return primitiva == "forward" and pos is not None and pos == getattr(self._base, "success_pos", None)
+        if delante is None:
+            return False
         if verbo == Verbo.COMER.name:
             return primitiva == "forward" and clase_delante == clase
         if verbo == Verbo.USAR.name:

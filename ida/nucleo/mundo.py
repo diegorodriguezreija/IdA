@@ -95,16 +95,21 @@ class Cuerpo:
         return None
 
     def ir_por_el_mapa(
-        self, ctx: "Contexto", clase: str, confianza: float = 0.5, excluir: frozenset = frozenset()
+        self, ctx: "Contexto", clase: str, confianza: float = 0.5, excluir: frozenset = frozenset(),
+        evitar: frozenset = frozenset(),
     ) -> Optional[Any]:
         """Búsqueda de material en el mapa de la memoria si el cuerpo ofrece esa navegación (D16): (posición del lugar
         siguiente, pasos, destino) o None. El destino es un identificador del cuerpo para lo recordado."""
         return None
 
-    def ir_a_la_frontera(self, ctx: "Contexto") -> Optional[str]:
+    def ir_a_la_frontera(self, ctx: "Contexto", evitar: frozenset = frozenset()) -> Optional[str]:
         """Paso 4 (B2, exploración hacia la frontera), si el cuerpo la ofrece: el id del lugar a la vista que inicia la ruta
         hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
         return None
+
+    def recordados(self, ctx: "Contexto", clases: Set[str]) -> List[Tuple[Any, str]]:
+        """G4b: posiciones y clases recordadas en el mapa del cuerpo cuya clase está en ``clases``, o []."""
+        return []
 
 
 SIN_ESPACIO = Cuerpo()   # el espacio de un mundo sin cuerpo registrado (``Contexto.espacio``)
