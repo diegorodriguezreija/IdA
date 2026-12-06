@@ -15,7 +15,7 @@ la herramienta de siempre) y, con ganchos que solo leen, guarda por episodio:
 
 Categorías de la conducta (``categoria``): ``perseguir_metas`` se separa en «juego M6» (prueba de curiosidad, impulso
 «saber», motivo «probar a …»), «balbuceo G3-b» (prueba al servicio de una necesidad) y «meta» (un paso del plan de S3,
-motivo «metas: …»: con manual, la meta de la misión); ``explorar`` · MOVER, por tipo de paso; el resto, por estrategia.
+motivo «metas: …» o «metas (<impulso>): …»: con manual, la meta de la misión); ``explorar`` · MOVER, por tipo de paso; el resto, por estrategia.
 
     python herramientas/diagnostico_lava.py ejecutar --raiz <código> --version main --entorno MiniGrid-LavaGapS7-v0 \\
         --semilla 31 --episodios 50 [--sin-manual] --salida diag_atrib_lava_main_lavagap_manual_31.json
@@ -43,7 +43,7 @@ def categoria(origen: str, motivo: str, impulso: str, tipo_explorar: Optional[st
     if estrategia == "perseguir_metas":
         if "probar a" in motivo:
             return "perseguir_metas: juego M6" if impulso == "saber" else "perseguir_metas: balbuceo G3-b"
-        if motivo.startswith("metas:"):
+        if motivo.startswith("metas:") or motivo.startswith("metas ("):     # «metas (hambre): …», con impulso
             return "perseguir_metas: meta"
         return "perseguir_metas: otro"
     if origen == "explorar · MOVER" and tipo_explorar is not None:
@@ -198,7 +198,9 @@ def ejecutar(raiz: str, version: str, entorno: str, semilla: int, episodios: int
 
 def resumen(d: Dict[str, Any]) -> Dict[str, Any]:
     """Agregados de un fichero de ``ejecutar``."""
-    muertes = [f["muerte"] for f in d["por_episodio"] if f["muerte"] is not None]
+    muertes = [dict(f["muerte"], categoria=categoria(f["muerte"]["origen"], f["muerte"]["motivo"], f["muerte"]["impulso"],
+                                                     f["muerte"]["tipo_explorar"]))
+               for f in d["por_episodio"] if f["muerte"] is not None]       # la categoría se recalcula al resumir
     return {"causas": Counter(str(f["causa_fin"]) for f in d["por_episodio"]),
             "muertes": len(muertes),
             "por_categoria": Counter(m["categoria"] for m in muertes),

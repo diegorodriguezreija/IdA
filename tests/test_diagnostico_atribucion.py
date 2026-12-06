@@ -47,6 +47,8 @@ def test_categoria_de_la_conducta():
     assert dl.categoria("perseguir_metas · MOVER", "metas: probar a coger llave", "hambre", None) == \
         "perseguir_metas: balbuceo G3-b"
     assert dl.categoria("perseguir_metas · MOVER", "metas: COMER meta ← x", "hambre", None) == "perseguir_metas: meta"
+    assert dl.categoria("perseguir_metas · MOVER", "metas (hambre): meta ← COMER meta ← volver a meta (mapa, 4 pasos)",
+                        "hambre", None) == "perseguir_metas: meta"
     assert dl.categoria("explorar · MOVER", "", "", "prueba") == "explorar: prueba"
     assert dl.categoria("explorar · MOVER", "", "", None) == "explorar"
     assert dl.categoria("huir · MOVER", "", "", None) == "huir"
