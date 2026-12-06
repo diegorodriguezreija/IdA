@@ -12,6 +12,17 @@
     "un": "a wall"
    }
   },
+  "igual": {
+   "es": {
+    "el": "el objeto coincidente",
+    "un": "un objeto coincidente",
+    "g": "m"
+   },
+   "en": {
+    "el": "the matching object",
+    "un": "a matching object"
+   }
+  },
   "baldosa": {
    "es": {
     "el": "la baldosa",
