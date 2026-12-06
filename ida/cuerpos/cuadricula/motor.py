@@ -145,14 +145,12 @@ class MotorCuadricula(Motor):
         if giros is None:
             return []
         if self.observar_al_girar and verbo == Verbo.MOVER and giros:
-            e = ctx.onda.ev("Exterocepcion").get(objetivo)
-            por_ver = bool((e.carga.get("datos") or {}).get("por_ver")) if e is not None else False
             dinamico = (
                 bool(getattr(ctx.memoria.seccion("cuadricula"), "dinamico", False))
                 if getattr(ctx, "memoria", None) is not None and ctx.memoria.tiene_seccion("cuadricula")
                 else False
             )
-            secuencia = giros if (por_ver or dinamico) else giros + [final]
+            secuencia = giros if dinamico else giros + [final]
         else:
             secuencia = giros + [final]
         return secuencia if all(p in disponibles for p in secuencia) else []

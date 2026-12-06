@@ -106,26 +106,24 @@ def test_mapa_cognitivo_rodea_casillas_peligrosas() -> None:
     assert frontera[0] == (0, 1)
 
 
-def test_motor_observar_al_girar_en_por_ver_y_dinamico() -> None:
+def test_motor_observar_al_girar_en_entorno_dinamico() -> None:
     motor = MotorCuadricula(3, "giro", GIRO, observar_al_girar=True)
     mapa = MapaCuadricula()
 
-    def _ctx(por_ver: bool, dinamico: bool) -> Any:
+    def _ctx(dinamico: bool) -> Any:
         mapa.dinamico = dinamico
         onda = Onda(1, 50, 100.0)
         _poner(onda, "yo", "Propiocepcion", {"ubicacion": "celda_2_2", "cuerpo": {"orientacion": (1, 0)}})
         _poner(onda, "celda_2_3", "Exterocepcion", {
-            "clase": "suelo", "rasgos": {"lugar": 1.0}, "datos": {"pos": (2, 3), "por_ver": por_ver},
+            "clase": "suelo", "rasgos": {"lugar": 1.0}, "datos": {"pos": (2, 3)},
         })
         return SimpleNamespace(onda=onda, memoria=_mem_con_mapa(mapa))
 
     mover = SimpleNamespace(carga={"verbo": Verbo.MOVER, "objetivo": "celda_2_3"})
-    # Estático y ya visto: sinergia normal
-    assert motor.primitivas(mover, _ctx(por_ver=False, dinamico=False), TODAS) == ["right", "forward"]
-    # Casilla no vista (por_ver): solo gira para mirar
-    assert motor.primitivas(mover, _ctx(por_ver=True, dinamico=False), TODAS) == ["right"]
+    # Entorno estático: sinergia normal
+    assert motor.primitivas(mover, _ctx(dinamico=False), TODAS) == ["right", "forward"]
     # Entorno dinámico: solo gira para observar antes de avanzar
-    assert motor.primitivas(mover, _ctx(por_ver=False, dinamico=True), TODAS) == ["right"]
+    assert motor.primitivas(mover, _ctx(dinamico=True), TODAS) == ["right"]
     # Juzgar: un giro puro de orientación cuenta como éxito cuando observar_al_girar=True
     assert motor.juzgar(mover, ["right"], Efecto(medidas={"avance": None}))
     assert not motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": False}))
