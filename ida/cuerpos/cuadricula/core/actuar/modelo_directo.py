@@ -37,7 +37,8 @@ class ModeloDirecto(Componente):
         p0, destino, direccion = v
         verbo = c["verbo"]
         if verbo == Verbo.MOVER:
-            motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
+            cuerpo = getattr(ctx, "cuerpo", None)
+            motor = cuerpo.motor() if cuerpo is not None else None
             nombres = getattr(motor, "nombres", {})
             if getattr(motor, "observar_al_girar", False) and nombres.get("avanzar") not in (c.get("primitivas") or ()):
                 return
