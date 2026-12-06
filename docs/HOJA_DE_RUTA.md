@@ -31,6 +31,13 @@
 
 Tras el 5b: cierre de la fase: control de Crafter frente a ef9a235 (61–67), validación de MiniGrid (81–84), transferencia a las tareas de G4 (81–84, solo en agregado), chequeo T0 de Snake y sensibilidad al arquetipo; después, evaluación reservada de Crafter.
 
+## Reparación del 4c (encargo del 6/12/2026, rama `conducta/reparacion-4c`)
+
+Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_ATRIBUCION.md`, rama `diag/atribucion-fase`): el coste de B1 está en el tramo de la exploración del 4c (`7e52808` → `b209a47`), con la misma firma que en la puerta del propio 4c (plántulas y plantas). Escrito antes de medir.
+
+- **Reparación del 4c. Puerta tras el diagnóstico:** se sigue solo si el mecanismo es claro, es decir: (1) la diferencia entre 7e52808 y b209a47 va en el mismo sentido en las semillas 31, 32 y 33; (2) está en una cantidad que lleva a las plántulas o las plantas (intentos de recoger sobre hierba, o conducta ganadora en el Tribunal cuando hay algo útil al alcance); (3) admite una corrección general que no apaga la frontera. Veredicto en Crafter 71–77 con la regla de B1 (Δ frente a ef9a235 ≥ −0,3 pp y límite inferior ≥ −1,0 pp) y en MiniGrid 53–54 (ninguna tarea INFERIOR frente a main, niveles 1 y 2, con y sin manual). Un solo intento en validación.
+- El control de la próxima fase en Crafter usará las semillas 91–97, y las puertas de Crafter por paso, semillas sin usar en el desarrollo.
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
