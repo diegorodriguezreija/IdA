@@ -55,6 +55,11 @@ Si B1 y B2 cumplen: «Siguiente: evaluación reservada de Crafter (2000–2009);
 
 **Cierre no superado: B1 (Crafter, control de fase frente a ef9a235); lo decide el autor.**
 
+**Anotaciones del 6/12/2026 (encargo nocturno, rama `diag/atribucion-fase`), escritas antes de medir.**
+
+- **(a) Atribución de B1 en tres tramos:** frustración (`ef9a235` → `7e52808`), exploración del 4c (`7e52808` → `b209a47`, último commit de `conducta/explorar-c`) y M6 (`b209a47` → `main`). Un tramo recibe la reparación solo si la parte 1 (Δ por tramo; el más negativo, o cualquiera con Δ ≤ −0,4 pp) y la parte 2 (mecanismo: primera madera, mesa y pico, y conducta ganadora en los latidos 1–100) señalan al mismo tramo. Si no coinciden, no se repara y lo decide el autor. Sin veredicto: estas semillas no vuelven a decidir. El veredicto de la reparación se tomará en Crafter 71–77.
+- **(b)** Desde el 6/12/2026, LavaGapS7, DistShift1 y DistShift2 son tareas de desarrollo de G4 y dejan de contar como transferencia. La transferencia de G4 se juzga en LavaCrossingS9N1 (reservada) y en tareas no vistas.
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
