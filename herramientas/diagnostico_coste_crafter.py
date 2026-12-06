@@ -18,32 +18,31 @@ Tablas (``resumir``; la primera versión es la de referencia):
   (hasta su ``make_wood_pickaxe``), qué estrategias ganan en la otra versión en el mismo latido de la vida (las 5 primeras).
 - **A4.** Latidos de ``explorar`` · MOVER por tipo (prueba, frontera, vecino) y por tramo de la vida.
 
-M6c (A2), atribución por mecanismo (``divergencia``; la primera versión es la referencia, ``main``)::
+**Mecanismo de la madera** (``mecanismo``, encargo del 6/12/2026, atribución de B1). Por fichero (versión y semilla), sobre
+todos los episodios: cuartiles del latido de la primera madera (``collect_wood``), la primera mesa (``place_table``) y el
+primer pico (``make_wood_pickaxe``), con los episodios que no lo consiguen contados como «nunca» (∞; un cuartil que cae
+en ellos sale «—»), y la fracción que lo consigue; la estrategia ganadora en los latidos 1–100 (fracción de esos
+latidos, sumados todos los episodios) y las muertes por causa (``causa_muerte`` de ``evaluar_crafter.py``). Solo
+agregados.
 
-    python herramientas/diagnostico_coste_crafter.py divergencia coste_main_31.json coste_m6c_31.json
-
-Por vida (la vida ``g`` es el mismo mundo en las dos versiones, sin herencia), el primer latido en que la Acción ejecutada
-(verbo y objetivo) difiere y quién la propuso en la otra versión (estrategia, impulso, verbo; tipo de paso de ``explorar``;
-balbuceo, motivo «metas: probar a …»), clasificado por pieza: el balbuceo de curiosidad o la Estrategia ``estudiar`` al
-servicio de la intención «saber» (M6b; las piezas M6-1, M6-1b, M6-2 y M6-2b solo actúan a través de ella en Crafter), la
-exploración espacial del 4c (frontera o prueba) u otra. Se anota también qué cambió antes que la Acción: la intensidad de
-«saber», el conjunto de estrategias activas o el estado del azar del organismo. Tabla por pieza: vidas cuya primera
-divergencia gana, y Score y logros vigilados de esas vidas en las dos versiones.
+    python herramientas/diagnostico_coste_crafter.py mecanismo diag_atrib_mec_ef9a_31.json diag_atrib_mec_p3_31.json ...
 """
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
 from collections import Counter, defaultdict
-from typing import Any, Dict, List, Optional, cast
+from typing import Any, Dict, List, Optional, Sequence, cast
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LOGROS = ("collect_wood", "place_table", "make_wood_pickaxe", "make_wood_sword", "collect_sapling")
 MADERA = re.compile(r"arbol|wood|place_table|lote mesa")
 TRAMOS = ((1, 100), (101, 500), (501, 2000), (2001, 10 ** 9))
-VIGILADOS = ("collect_sapling", "place_plant", "make_wood_pickaxe", "make_wood_sword")
+LOGROS_MADERA = ("collect_wood", "place_table", "make_wood_pickaxe")
+TEMPRANO = 100            # latidos 1–100 de cada vida: la conducta ganadora al principio
 
 
 def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> None:
@@ -56,10 +55,11 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
 
     sys.path.append(AQUI)
     estado: Dict[str, Any] = {"ultimo": None}
-    if hasattr(Cuadricula, "ir_a_la_frontera"):       # desde el paso 4 (B2); main no lo tiene
+    original_frontera = getattr(Cuadricula, "ir_a_la_frontera", None)
+    if original_frontera is not None:       # desde el paso 4 (B2); ef9a235 y 7e52808 no lo tienen
         from diagnostico_paso4c import _frontera_o_prueba
 
-        original = Cuadricula.ir_a_la_frontera
+        original = original_frontera
 
         def ir_a_la_frontera(cuerpo: Any, ctx: Any) -> Optional[str]:
             lugar = original(cuerpo, ctx)
@@ -74,8 +74,7 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
     vivir = Organismo.vivir
 
     def vivir_con_gancho(org: Any, n: int, al_latir: Any = None) -> int:
-        vida: Dict[str, Any] = {"origen": [], "madera": [], "explorar": {}, "logros": {},
-                                "acc": [], "gana": [], "est": [], "saber": [], "azar": []}
+        vida: Dict[str, Any] = {"origen": [], "madera": [], "explorar": {}, "logros": {}}
         vidas.append(vida)
 
         def gancho(o: Any, onda: Any) -> None:
@@ -95,37 +94,30 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
                     tipo = "vecino"
                 vida["explorar"][t] = tipo
             estado["ultimo"] = None
-            # M6c (A2): canales para la divergencia frente a la referencia
-            if a is not None:
-                c = a.carga
-                verbo = getattr(c.get("verbo"), "value", c.get("verbo"))
-                vida["acc"].append(codigos.setdefault(f"acc:{verbo} {c.get('objetivo')}", len(codigos)))
-                est_id = (c.get("origen") or {}).get("estrategia", "")
-                est = onda.estrategias.get(est_id) if est_id else None
-                quien = (f"{est.carga.get('nombre')}:{est.carga.get('impulso')}" if est is not None
-                         else (str(est_id).split(":")[0] if est_id else str(c.get("motivo", "?"))[:30]))
-                if str(c.get("motivo", "")).startswith("metas: probar a "):
-                    quien += " (probar)"
-                vida["gana"].append(codigos.setdefault(f"gana:{quien} · {verbo}", len(codigos)))
-            else:
-                vida["acc"].append(codigos.setdefault("acc:—", len(codigos)))
-                vida["gana"].append(codigos.setdefault("gana:sin acción", len(codigos)))
-            activas = sorted(f"{p.sistema}:{p.carga.get('impulso')}:{p.carga.get('nombre')}" for p in onda.estrategias.values())
-            vida["est"].append(codigos.setdefault("est:" + "|".join(activas), len(codigos)))
-            sab = onda.ef("Intencion").get("saber")
-            vida["saber"].append(round(float(sab.carga["intensidad"]), 4) if sab is not None else -1.0)
-            vida["azar"].append(hash(o.azar._rng.getstate()) % (2 ** 31))
             for logro in o.mundo.logros():
                 vida["logros"].setdefault(logro, t)
         return cast(int, vivir(org, n, al_latir=gancho))
 
     Organismo.vivir = vivir_con_gancho   # type: ignore[method-assign]
-    res = ec.evaluar(pasos, semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0, constantes=False)
+    try:
+        res = ec.evaluar(pasos, semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0,
+                         constantes=False)
+    finally:                             # los ganchos no se quedan puestos (p. ej., en los tests)
+        Organismo.vivir = vivir          # type: ignore[method-assign]
+        if original_frontera is not None:
+            Cuadricula.ir_a_la_frontera = original_frontera   # type: ignore[method-assign]
+    episodios = res.get("por_episodio", [])
+    if len(episodios) != len(vidas):
+        raise RuntimeError(f"{len(vidas)} vidas con gancho y {len(episodios)} episodios en evaluar_crafter")
+    for vida, ep in zip(vidas, episodios, strict=True):
+        vida["causa_muerte"] = ep.get("causa_muerte") if ep.get("causa_muerte") is not None else (
+            "cortado por presupuesto" if ep.get("vivo") else "desconocida")
     with open(salida, "w", encoding="utf-8") as f:
         json.dump({"herramienta": "diagnostico_coste_crafter.py", "version": version, "raiz": raiz, "semilla": semilla,
                    "pasos": pasos, "score": res.get("score"), "latidos_cortados": res.get("latidos_cortados"),
-                   "tasas_logros": res.get("tasas_logros"), "codigos": {v: k for k, v in codigos.items()},
-                   "vidas": vidas}, f, ensure_ascii=False)
+                   "commit": res.get("commit"), "arbol_limpio": res.get("arbol_limpio"),
+                   "tasas_logros": res.get("tasas_logros"), "causas_muerte": res.get("causas_muerte"),
+                   "codigos": {v: k for k, v in codigos.items()}, "vidas": vidas}, f, ensure_ascii=False)
     print(f"{version}: {len(vidas)} vidas, Score {res.get('score')}, guardado en {salida}")
 
 
@@ -135,9 +127,6 @@ def _cargar(ruta: str) -> Dict[str, Any]:
     cod = {int(k): v for k, v in d["codigos"].items()}
     for v in d["vidas"]:
         v["origen"] = [cod[c] for c in v["origen"]]
-        for canal in ("acc", "gana", "est"):
-            if canal in v:
-                v[canal] = [cod[c] for c in v[canal]]
         v["explorar"] = {int(k): t for k, t in v["explorar"].items()}
     return cast(Dict[str, Any], d)
 
@@ -228,78 +217,83 @@ def resumir(rutas: List[str]) -> int:
     return 0
 
 
-def _primera(a: List[Any], b: List[Any]) -> Optional[int]:
-    """Índice (desde 0) del primer elemento distinto, o el final de la más corta si una acaba antes; None si son iguales."""
-    for i, (x, y) in enumerate(zip(a, b, strict=False)):
-        if x != y:
-            return i
-    return None if len(a) == len(b) else min(len(a), len(b))
+def cuartiles(valores: Sequence[float]) -> List[float]:
+    """Cuartiles 1, 2 y 3 por rango (el menor valor con al menos q · n valores ≤ él; tipo 1 de Hyndman y Fan, 1996).
+    Admite ``math.inf`` (episodios que no lo consiguen): un cuartil que cae en ellos es inf. Sin valores, [inf] × 3."""
+    xs = sorted(valores)
+    n = len(xs)
+    if n == 0:
+        return [float("inf")] * 3
+    return [xs[min(n - 1, _rango(q, n) - 1)] for q in (0.25, 0.5, 0.75)]
 
 
-def _pieza(gana: str, tipo: Optional[str]) -> str:
-    """La pieza a la que se atribuye la Acción que gana en la otra versión en el latido de la divergencia."""
-    gana = gana.removeprefix("gana:")
-    if ":saber" in gana and "perseguir_metas" in gana:
-        return "«saber»: balbuceo de curiosidad (M6b)"
-    if ":saber" in gana:
-        return "«saber»: " + gana.split(":")[0]
-    if gana.startswith("explorar") and tipo in ("frontera", "prueba"):
-        return f"exploración espacial del 4c ({tipo})"
-    if "(probar)" in gana:
-        return "balbuceo de G3-b"
-    return "otra"
+def _rango(q: float, n: int) -> int:
+    """Rango (base 1) del cuantil q en n valores: el menor k ≥ 1 con k ≥ q · n."""
+    return max(1, math.ceil(q * n))
 
 
-def _score_vidas(vidas: List[Dict[str, Any]], logros: List[str]) -> float:
-    from resumen_evaluacion import _score
+def mecanismo_de(d: Dict[str, Any]) -> Dict[str, Any]:
+    """Agregados del mecanismo de la madera de un fichero de ``ejecutar`` (ver el docstring del módulo)."""
+    vidas = d["vidas"]
+    n = len(vidas)
+    res: Dict[str, Any] = {"version": d["version"], "semilla": d["semilla"], "episodios": n, "score": d.get("score"),
+                           "latidos_cortados": d.get("latidos_cortados"), "logros": {}}
+    for logro in LOGROS_MADERA:
+        ts = [float(v["logros"][logro]) if logro in v["logros"] else float("inf") for v in vidas]
+        res["logros"][logro] = {"cuartiles": cuartiles(ts), "consiguen": sum(1 for t in ts if t != float("inf"))}
+    temprano: Counter = Counter()
+    for v in vidas:
+        for o in v["origen"][:TEMPRANO]:
+            temprano[_conducta(o)] += 1
+    res["temprano"] = dict(temprano)
+    res["causas"] = dict(Counter(str(v.get("causa_muerte", "desconocida")) for v in vidas))
+    return res
 
-    return _score([100.0 * sum(1 for v in vidas if lg in v["logros"]) / len(vidas) for lg in logros]) if vidas else 0.0
+
+def _conducta(origen: str) -> str:
+    """La estrategia de «estrategia · verbo» (o «sin candidatos», «sin acción»)."""
+    return origen.split(" · ")[0]
 
 
-def divergencia(rutas: List[str]) -> int:
-    sys.path.append(AQUI)
-    ref, otra = _cargar(rutas[0]), _cargar(rutas[1])
-    logros = sorted(set(ref.get("tasas_logros") or {}) | set(otra.get("tasas_logros") or {}))
-    n = min(len(ref["vidas"]), len(otra["vidas"]))
-    print(f"## M6c (A2) · primera divergencia por vida · {otra['version']} frente a {ref['version']}, semilla {ref['semilla']}, "
-          f"{n} vidas comunes\n")
-    grupos: Dict[str, List[int]] = defaultdict(list)
-    antes: Counter = Counter()
-    latidos: Dict[str, List[int]] = defaultdict(list)
-    for g in range(n):
-        a, b = ref["vidas"][g], otra["vidas"][g]
-        t = _primera(a["acc"], b["acc"])
-        if t is None:
-            grupos["sin divergencia"].append(g)
-            continue
-        if t >= len(b["gana"]):
-            pieza = "la vida acaba antes en " + otra["version"]
-        else:
-            pieza = _pieza(b["gana"][t], b["explorar"].get(t + 1))
-            if pieza == "otra":
-                pieza = "otra: " + b["gana"][t].removeprefix("gana:").replace("explorar:exploracion", "explorar (vecino)")
-        grupos[pieza].append(g)
-        latidos[pieza].append(t + 1)
-        previos = [nombre for nombre, canal in (("«saber»", "saber"), ("estrategias", "est"), ("azar", "azar"))
-                   if (u := _primera(a[canal], b[canal])) is not None and u < t]
-        antes[" + ".join(previos) or "nada"] += 1
-    print(f"| Pieza que gana el primer latido distinto en {otra['version']} | Vidas | Latido (mediana) | "
-          f"Score {ref['version']} | Score {otra['version']} | " + " | ".join(VIGILADOS) + " |")
-    print("|---|---|---|---|---|" + "---|" * len(VIGILADOS))
-    for pieza, gs in sorted(grupos.items(), key=lambda kv: -len(kv[1])):
-        va, vb = [ref["vidas"][g] for g in gs], [otra["vidas"][g] for g in gs]
-        ts = sorted(latidos[pieza])
-        med = str(ts[len(ts) // 2]) if ts else "—"
-        celdas = [f"{100 * sum(lg in v['logros'] for v in va) / len(va):.0f} → {100 * sum(lg in v['logros'] for v in vb) / len(vb):.0f}"
-                  for lg in VIGILADOS]
-        print(f"| {pieza} | {len(gs)} | {med} | {_score_vidas(va, logros):.2f} | {_score_vidas(vb, logros):.2f} | "
+def _q(x: float) -> str:
+    return "—" if x == float("inf") else f"{x:.0f}"
+
+
+def mecanismo(rutas: List[str], n_conductas: int = 10) -> int:
+    ms = [mecanismo_de(_cargar(r)) for r in rutas]
+    print("## Mecanismo de la madera: primer latido (cuartiles 1 · 2 · 3 sobre todos los episodios; «—», cuartil en "
+          "los que no lo consiguen) y fracción que lo consigue\n")
+    print("| Versión | Semilla | Episodios | Score | Cortados | " + " | ".join(LOGROS_MADERA) + " |")
+    print("|---|---|---|---|---|" + "---|" * len(LOGROS_MADERA))
+    for m in ms:
+        celdas = []
+        for logro in LOGROS_MADERA:
+            c = m["logros"][logro]
+            celdas.append(" · ".join(_q(x) for x in c["cuartiles"]) + f" ({100 * c['consiguen'] / max(1, m['episodios']):.1f} %)")
+        print(f"| {m['version']} | {m['semilla']} | {m['episodios']} | {m['score']} | {m['latidos_cortados']} | "
               + " | ".join(celdas) + " |")
-    print(f"\nScore de las {n} vidas comunes: {ref['version']} {_score_vidas(ref['vidas'][:n], logros):.2f}, "
-          f"{otra['version']} {_score_vidas(otra['vidas'][:n], logros):.2f} (logros: % de vidas, {ref['version']} → "
-          f"{otra['version']})\n")
-    print("| Qué cambió antes que la Acción (vidas con divergencia) | Vidas |\n|---|---|")
-    for k, c in antes.most_common():
-        print(f"| {k} | {c} |")
+    total: Counter = Counter()
+    for m in ms:
+        total.update(m["temprano"])
+    orden = [k for k, _ in total.most_common(n_conductas)]
+    print(f"\n## Conducta ganadora en los latidos 1–{TEMPRANO} (% de esos latidos, todos los episodios)\n")
+    print("| Versión | Semilla | Latidos | " + " | ".join(orden) + " | resto |")
+    print("|---|---|---|" + "---|" * (len(orden) + 1))
+    for m in ms:
+        tot = sum(m["temprano"].values())
+        resto = tot - sum(m["temprano"].get(k, 0) for k in orden)
+        print(f"| {m['version']} | {m['semilla']} | {tot} | " + " | ".join(
+            f"{100 * m['temprano'].get(k, 0) / max(1, tot):.1f}" for k in orden) + f" | {100 * resto / max(1, tot):.1f} |")
+    causas: Counter = Counter()
+    for m in ms:
+        causas.update(m["causas"])
+    corden = [k for k, _ in causas.most_common()]
+    print("\n## Muertes por causa (episodios; % del total)\n")
+    print("| Versión | Semilla | " + " | ".join(corden) + " |")
+    print("|---|---|" + "---|" * len(corden))
+    for m in ms:
+        print(f"| {m['version']} | {m['semilla']} | " + " | ".join(
+            f"{m['causas'].get(k, 0)} ({100 * m['causas'].get(k, 0) / max(1, m['episodios']):.1f})" for k in corden) + " |")
     return 0
 
 
@@ -314,16 +308,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--salida", required=True)
     r = sub.add_parser("resumir")
     r.add_argument("rutas", nargs="+")
-    dv = sub.add_parser("divergencia")
-    dv.add_argument("rutas", nargs=2)
+    mec = sub.add_parser("mecanismo")
+    mec.add_argument("rutas", nargs="+")
     args = p.parse_args(argv)
     if args.orden == "ejecutar":
         if args.semilla not in (31, 32):
             p.error("el diagnóstico solo usa las semillas de desarrollo 31 y 32")
         ejecutar(args.raiz, args.version, args.semilla, args.pasos, args.salida)
         return 0
-    if args.orden == "divergencia":
-        return divergencia(args.rutas)
+    if args.orden == "mecanismo":
+        return mecanismo(args.rutas)
     return resumir(args.rutas)
 
 
