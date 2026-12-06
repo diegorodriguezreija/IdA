@@ -15,12 +15,12 @@ Tres mecanismos generales en el código existente:
 
 1. **Valoración preatentiva de lugares peligrosos (`ida/s1/sentir/valoracion.py`):** en `Valoracion._lugares`, si `"peligro"` no está declarado por el mundo, todo `LUGAR` en la posición de una entidad cuya clase la memoria sabe peligrosa recibe `peligro = max(peligro, PELIGRO_LUGAR)` (`0,8`, mismo nivel calibrado que `PELIGRO_PREVIO` de `Amenaza`). Las casillas seguras contiguas mantienen `peligro = 0,0`, permitiendo cruzar pasos estrechos (como el hueco de `LavaGapS7`) sin falsa alarma.
 2. **Mapa cognitivo aversivo (`ida/cuerpos/cuadricula/mapa.py`, `memoria.py`, `ida/nucleo/memoria/lugares.py`, `secciones.py`):** `ir_por_el_mapa`, `ir_a_la_frontera` y `vecinos_de_lugar` no expanden como paso intermedio casillas cuya clase la memoria sabe peligrosa (hipocampo + etiquetado aversivo).
-3. **Control sensoriomotor de lazo cerrado en entornos dinámicos (`ida/cuerpos/cuadricula/motor.py`, `__init__.py`, `mapa_local.py`, `modelo_directo.py`, `ida/mundos/minigrid/adaptador.py`):** `MapaLocal` anota `MapaCuadricula.dinamico = True` si alguna casilla vista cambia de clase sin acción propia de interacción sobre ella (contraste entre exaferencia y reaferencia por copia eferente, von Holst y Mittelstaedt). Con `observar_al_girar=True` en `Cuadricula` (activado en `MundoMiniGrid`), `MotorCuadricula._por_giro` pasa de control balístico (*open-loop*) a control de lazo cerrado (*closed-loop*): en `MOVER` ejecuta solo los giros cuando `mapa.dinamico` es cierto, observando el entorno antes de avanzar (`forward`), y `ModeloDirecto` no anota `avanza = False` en un giro puro de orientación.
+3. **Control sensoriomotor de lazo cerrado en entornos dinámicos (`ida/cuerpos/cuadricula/motor.py`, `__init__.py`, `mapa_local.py`, `modelo_directo.py`, `ida/mundos/minigrid/adaptador.py`):** `MapaLocal` anota `MapaCuadricula.dinamico = True` si alguna casilla vista cambia de clase sin acción propia de interacción sobre ella (contraste entre exaferencia y reaferencia por copia eferente, von Holst y Mittelstaedt). Con locomoción por giro, el cuerpo `Cuadricula` observa al girar (`MotorCuadricula.observar_al_girar`, deducido de la locomoción desde la limpieza, §7): `MotorCuadricula._por_giro` pasa de control balístico (*open-loop*) a control de lazo cerrado (*closed-loop*): en `MOVER` ejecuta solo los giros cuando `mapa.dinamico` es cierto, observando el entorno antes de avanzar (`forward`), y `ModeloDirecto` no anota `avanza = False` en un giro puro de orientación.
 
 ### Límites honestos del diseño actual
 
 - `MapaCuadricula.dinamico` es un conmutador binario de vida entera (sin decaimiento temporal): si el entorno cambia una sola vez por sí solo, el cuerpo mantiene la cautela de lazo cerrado el resto del episodio aunque el entorno volviera a quedarse quieto.
-- `observar_al_girar` es un parámetro booleano de `Cuadricula` (`False` por defecto para conservar los tests unitarios existentes de sinergias en `MotorCuadricula`), activado en `MundoMiniGrid`.
+- `observar_al_girar` era un parámetro booleano de `Cuadricula` activado en `MundoMiniGrid`; desde la limpieza (§7) el cuerpo lo deduce de su locomoción por giro (con locomoción directa no aplica) y el mundo no declara nada.
 
 ### Sobriedad (D18)
 
@@ -28,7 +28,8 @@ Tres mecanismos generales en el código existente:
 |---|---|---|---|
 | Componentes | 22 generales + 4 opcionales | 22 generales + 4 opcionales | **0** |
 | Piezas propias de MiniGrid | 0 | 0 | **0** |
-| Parámetros nuevos | — | 1 booleano de cuerpo (`observar_al_girar`, defecto `False`) | +1 booleano, **0** umbrales numéricos |
+| Constantes nuevas | — | 1: `Valoracion.PELIGRO_LUGAR` = 0,8 (dueño `Valoracion`; razón en `componentes.toml`: igual a `PELIGRO_PREVIO` de `Amenaza`) | **+1** |
+| Parámetros por mundo | — | 0 (`observar_al_girar` lo deduce el cuerpo de su locomoción, §7) | **0** |
 
 **Las tres preguntas de D18:**
 1. *¿Sirve al objetivo de un sistema?* Sí: S1 (supervivencia/seguridad: evitar daños letales en terreno peligroso y colisiones con obstáculos móviles) y S3/cuerpo (planificación espacial segura).
@@ -84,3 +85,10 @@ Comando: `evaluar_crafter.py --pasos 100000 --vista oficial --sin-herencia --man
 ## 6. Veredicto global de G4a
 
 **CUMPLE todas las puertas** (MiniGrid niveles 1, 2 y 3 en `53–54`, Crafter D17 en `101–103`, `EQUIVALENCIA: OK`, pureza, criterios, `ruff`, `mypy` y `pytest`). Listo para revisión del autor antes de fusionar a `main` y abordar G4b (`MemoryS7`).
+
+## 7. Limpieza sin cambio de conducta (6/12/2026)
+
+- `observar_al_girar` deja de ser una opción que declara el mundo: `MotorCuadricula` la deduce de la locomoción (`locomocion == "giro"`; con locomoción directa no aplica) y `MundoMiniGrid.registro` ya no la pasa. El único test que dependía del valor por defecto (`test_motor_giro_juzga_el_avance`: un giro puro sin avance) ahora espera éxito, como en MiniGrid.
+- `Lugares._vecinos` (`ida/nucleo/memoria/lugares.py`) llama a `self.peligrosa` directamente (declarada con su tipo para `mypy`, de `Proposiciones`, la misma fachada `Memoria`) en lugar de `getattr(self, "peligrosa", None)`.
+- `PELIGRO_LUGAR` (0,8) consta con su dueño y su razón en la entrada de `Valoracion` de `doc-repositorio/componentes.toml`, junto a los demás valores de `Valoracion` (D18.3).
+- Comprobación: `EQUIVALENCIA: OK` y MiniGrid (semillas 31 y 32, niveles 1, 2 y 3, 50 episodios, con y sin manual) con firmas idénticas a `9353c91` (`comparar_episodios.py`).

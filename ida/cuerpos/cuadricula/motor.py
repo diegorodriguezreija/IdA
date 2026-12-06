@@ -62,14 +62,16 @@ def a_la_izquierda(cara: Pos) -> Pos:
 
 
 class MotorCuadricula(Motor):
-    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None,
-                 observar_al_girar: bool = False) -> None:
+    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None) -> None:
         super().__init__()
         if locomocion not in LOCOMOCIONES:
             raise ValueError(f"Locomoción desconocida: {locomocion!r} (se admite {', '.join(LOCOMOCIONES)})")
         self.max_sinergia = int(max_sinergia)
         self.locomocion = locomocion
-        self.observar_al_girar = observar_al_girar
+        # G4a: con locomoción por giro, en un entorno dinámico ``MOVER`` con giro ejecuta solo el giro y observa antes de
+        # avanzar (lazo cerrado); un giro puro cuenta como éxito. Lo deduce el cuerpo de su locomoción; con locomoción
+        # directa no aplica (no hay giro).
+        self.observar_al_girar = locomocion == "giro"
         self.nombres = {str(k): str(v) for k, v in (primitivas or {}).items()}
         if locomocion == "giro":
             faltan = [k for k in (IZQUIERDA, DERECHA, AVANZAR) if k not in self.nombres]

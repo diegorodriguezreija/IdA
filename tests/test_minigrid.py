@@ -242,7 +242,8 @@ def test_motor_giro_juzga_el_avance() -> None:
     mover = _intencion(Verbo.MOVER, "celda_3_2")
     assert motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": True}))
     assert not motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": False}))
-    assert not motor.juzgar(mover, ["right", "right"], Efecto(medidas={"avance": None}))
+    assert motor.juzgar(mover, ["right", "right"], Efecto(medidas={"avance": None}))   # G4a: un giro puro observa
+    assert motor.observar_al_girar and not MotorCuadricula().observar_al_girar          # lo deduce de la locomoción
     directo = MotorCuadricula()                                                         # Crafter: como antes
     assert directo.juzgar(mover, ["move_right"], Efecto())
 

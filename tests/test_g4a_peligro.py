@@ -1,7 +1,7 @@
 """Tests de G4a (peligro estático y obstáculos dinámicos):
 - Valoracion._lugares marca peligro en lugares ocupados por una clase peligrosa y 0 en los seguros contiguos;
 - ir_por_el_mapa, ir_a_la_frontera y MapaCuadricula.vecinos_de_lugar rodean las casillas peligrosas;
-- MotorCuadricula con observar_al_girar=True solo gira ante casillas por_ver o en entornos dinámicos;
+- MotorCuadricula con locomoción por giro (observa al girar) solo gira, sin avanzar, en entornos dinámicos;
 - MapaLocal detecta dinamismo espontáneo sin confundirlo con las propias acciones de interacción.
 """
 
@@ -107,7 +107,7 @@ def test_mapa_cognitivo_rodea_casillas_peligrosas() -> None:
 
 
 def test_motor_observar_al_girar_en_entorno_dinamico() -> None:
-    motor = MotorCuadricula(3, "giro", GIRO, observar_al_girar=True)
+    motor = MotorCuadricula(3, "giro", GIRO)   # con giro, observa al girar (lo deduce el cuerpo)
     mapa = MapaCuadricula()
 
     def _ctx(dinamico: bool) -> Any:
@@ -124,7 +124,7 @@ def test_motor_observar_al_girar_en_entorno_dinamico() -> None:
     assert motor.primitivas(mover, _ctx(dinamico=False), TODAS) == ["right", "forward"]
     # Entorno dinámico: solo gira para observar antes de avanzar
     assert motor.primitivas(mover, _ctx(dinamico=True), TODAS) == ["right"]
-    # Juzgar: un giro puro de orientación cuenta como éxito cuando observar_al_girar=True
+    # Juzgar: con locomoción por giro, un giro puro de orientación cuenta como éxito
     assert motor.juzgar(mover, ["right"], Efecto(medidas={"avance": None}))
     assert not motor.juzgar(mover, ["forward"], Efecto(medidas={"avance": False}))
 

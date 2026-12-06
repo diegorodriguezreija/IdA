@@ -380,8 +380,7 @@ class MundoMiniGrid(Mundo):
     def registro(self) -> Registro:
         """El cuerpo cuadrícula con locomoción por giro (G1) y los nombres de las primitivas de MiniGrid. Sin
         Componentes ni estrategias propios y sin generales opcionales."""
-        return Registro(cuerpo=Cuadricula(max_sinergia=MAX_SINERGIA, locomocion="giro", primitivas=dict(PRIMITIVAS_CUERPO),
-                                          observar_al_girar=True))
+        return Registro(cuerpo=Cuadricula(max_sinergia=MAX_SINERGIA, locomocion="giro", primitivas=dict(PRIMITIVAS_CUERPO)))
 
     # --- acción --------------------------------------------------------------
     def verbos(self) -> Set[Verbo]:
