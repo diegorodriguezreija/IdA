@@ -27,6 +27,8 @@ sys.path.insert(0, RAIZ)
 
 from ida.telemetria.constantes import CLAVES as CLAVES_CONSTANTES  # noqa: E402
 from ida.telemetria.constantes import resumir as resumir_constantes  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json  # noqa: E402
 
 
 def _score(tasas: Sequence[float]) -> float:
@@ -205,8 +207,7 @@ def main() -> int:
 
     datos: List[Dict[str, Any]] = []
     for ruta in args.ficheros:
-        with open(ruta, encoding="utf-8") as f:
-            datos.append(json.load(f))
+        datos.append(leer_json(ruta))
 
     res = resumir_m7(datos, n_boot=args.boot, semilla_boot=args.semilla_boot)
     imprimir_resumen_m7(res)

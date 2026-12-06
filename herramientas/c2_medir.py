@@ -21,6 +21,8 @@ import subprocess
 import sys
 import time
 from typing import Any, Dict, List
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json  # noqa: E402
 
 CLAVES_TIEMPO = {"tiempo_segundos", "ms_por_paso", "plazo_logico"}
 ARGS_FIJOS = ["--vista", "oficial", "--sin-herencia", "--manual", "estricto", "--plazo-logico", "40", "--quiet"]
@@ -93,18 +95,15 @@ def main() -> None:
             for v in orden:
                 fichero = os.path.join(a.salida, f"{v}_{s}_r{rep}.json")
                 pared = _ejecutar(arboles[v], s, a.pasos, fichero)
-                with open(fichero, encoding="utf-8") as f:
-                    ms = float(json.load(f)["ms_por_paso"])
+                ms = float(leer_json(fichero)["ms_por_paso"])
                 filas.append({"version": v, "semilla": s, "rep": rep, "ms_por_paso": ms, "pared_s": round(pared, 2)})
                 print(f"rep {rep} semilla {s} {v:5s}: {ms:.2f} ms/paso ({pared:.1f} s de pared)", flush=True)
 
     # 1. Conducta idéntica
     conducta_ok = True
     for s in a.semillas:
-        with open(os.path.join(a.salida, f"base_{s}_r0.json"), encoding="utf-8") as f:
-            b = _sin_tiempo(json.load(f))
-        with open(os.path.join(a.salida, f"nueva_{s}_r0.json"), encoding="utf-8") as f:
-            n = _sin_tiempo(json.load(f))
+        b = _sin_tiempo(leer_json(os.path.join(a.salida, f"base_{s}_r0.json")))
+        n = _sin_tiempo(leer_json(os.path.join(a.salida, f"nueva_{s}_r0.json")))
         igual = b == n
         conducta_ok &= igual
         print(f"Conducta semilla {s}: {'IDÉNTICA' if igual else 'DISTINTA'}")

@@ -10,12 +10,13 @@ McNemar exacta sobre las discordantes. La puerta: 4 o más muertes por hambre qu
 """
 
 import argparse
-import json
 import math
 import os
 import sys
 import tempfile
 from typing import Any, Dict, List, Optional
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 SEMILLAS = range(1, 51)
 LATIDOS = 300            # el valor por defecto del ejecutor (``ida/__main__.py``, ``--latidos``)
@@ -61,9 +62,8 @@ def ejecutar(raiz: str, mundo: str, salida: str, latidos: int = LATIDOS) -> None
         r = resumenes[0]
         filas.append({"semilla": semilla, "causa": _causa(r, final), "latidos": r.get("latidos")})
         print(f"{mundo} semilla {semilla}: {filas[-1]['causa']} ({filas[-1]['latidos']} latidos)", flush=True)
-    with open(salida, "w", encoding="utf-8") as f:
-        json.dump({"herramienta": "barrido_hambre.py", "mundo": mundo, "raiz": os.path.abspath(raiz), "latidos": latidos,
-                   "plazo_logico": PLAZO_LOGICO, "filas": filas}, f, ensure_ascii=False, indent=1)
+    escribir_episodios(salida, {"herramienta": "barrido_hambre.py", "mundo": mundo, "raiz": os.path.abspath(raiz),
+                                "latidos": latidos, "plazo_logico": PLAZO_LOGICO, "filas": filas}, ensure_ascii=False, indent=1)
 
 
 def _mcnemar_exacta(b: int, c: int) -> float:
@@ -76,10 +76,8 @@ def _mcnemar_exacta(b: int, c: int) -> float:
 
 
 def comparar(ruta_base: str, ruta_nueva: str) -> int:
-    with open(ruta_base, encoding="utf-8") as f:
-        base = {r["semilla"]: r for r in json.load(f)["filas"]}
-    with open(ruta_nueva, encoding="utf-8") as f:
-        d = json.load(f)
+    base = {r["semilla"]: r for r in leer_json(ruta_base)["filas"]}
+    d = leer_json(ruta_nueva)
     nueva = {r["semilla"]: r for r in d["filas"]}
     comunes = sorted(set(base) & set(nueva))
     hb = sum(1 for s in comunes if base[s]["causa"] == "hambre")

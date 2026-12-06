@@ -18,7 +18,6 @@ No cambia la conducta: las envolturas llaman a los métodos originales y devuelv
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
@@ -27,6 +26,8 @@ from typing import Any, Dict, List
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 CAUSAS = ("dormido", "guillotina", "estrategia no activa", "sin plan (con metas pendientes)", "sin plan (sin metas pendientes)",
           "solo peticiones", "rechazada por amplitud", "propone meta")
@@ -118,10 +119,8 @@ def ejecutar(args: argparse.Namespace) -> int:
     datos = {"semilla": args.semilla, "pasos": args.pasos, "score": res["score"], "episodios": res["episodios"],
              "mecanismos": sorted(args.mecanismos or []),
              "latidos_cortados": res["latidos_cortados"], "filas": filas}
-    os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
-    with open(args.salida, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False)
-    print(f"semilla {args.semilla}: {res['episodios']} episodios, score {res['score']}, {len(filas)} latidos tras la mesa → {args.salida}")
+    real = escribir_episodios(args.salida, datos, ensure_ascii=False)
+    print(f"semilla {args.semilla}: {res['episodios']} episodios, score {res['score']}, {len(filas)} latidos tras la mesa → {real}")
     return 0
 
 
@@ -130,7 +129,7 @@ def _pct(a: int, b: int) -> str:
 
 
 def resumir(rutas: List[str]) -> int:
-    corridas = [json.load(open(r, encoding="utf-8")) for r in rutas]
+    corridas = [leer_json(r) for r in rutas]
     print(f"Semillas {', '.join(str(c['semilla']) for c in corridas)} · {', '.join(str(c['pasos']) for c in corridas)} pasos · "
           f"episodios {', '.join(str(c['episodios']) for c in corridas)} · score {', '.join(str(c['score']) for c in corridas)} · "
           f"latidos cortados {sum(c['latidos_cortados'] for c in corridas)} · "

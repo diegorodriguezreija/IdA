@@ -14,7 +14,6 @@ Es un diagnóstico de pocas vidas, no una medición.
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
@@ -23,6 +22,8 @@ from typing import Any, Dict, List, Optional, Tuple
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios  # noqa: E402
 
 TRANSITABLES_ZOMBI = {"grass", "sand", "path"}
 OSCURO = 0.3
@@ -140,9 +141,9 @@ def main() -> int:
         for _, n, luz, motivo, total, gana_x in tramo[::paso][:args.propuestas]:
             print(f"  latido {n:4d} · luz {luz:.2f} · total {total:.3f}{' (gana)' if gana_x else ''} · {motivo}")
     if args.salida:
-        with open(args.salida, "w", encoding="utf-8") as f:
-            json.dump({"score": res["score"], "episodios": [{k: (dict(v) if isinstance(v, Counter) else v) for k, v in e.items()
-                                                             if not k.startswith("_")} for e in eps]}, f, ensure_ascii=False)
+        escribir_episodios(args.salida, {"score": res["score"], "episodios": [
+            {k: (dict(v) if isinstance(v, Counter) else v) for k, v in e.items() if not k.startswith("_")} for e in eps]},
+            ensure_ascii=False)
     return 0
 
 

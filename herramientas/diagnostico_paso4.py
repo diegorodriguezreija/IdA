@@ -24,7 +24,6 @@ Las semillas, una tras otra (la guillotina depende de la carga de la máquina si
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
@@ -33,6 +32,8 @@ from typing import Any, Dict, List, Optional
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 TRAMOS = ((0.0, 0.30, "hambre 0 (<30 %)"), (0.30, 0.545, "30-54,5 %"), (0.545, 1.01, ">=54,5 %"))
 
@@ -123,17 +124,15 @@ def ejecutar(args: argparse.Namespace) -> int:
                       f" perdida {f['latidos_perdida']} donde {f['donde_meta']}")
     finally:
         m.cerrar()
-    with open(args.salida, "w", encoding="utf-8") as fh:
-        json.dump({"entorno": args.entorno, "semilla": args.semilla, "manual": not args.sin_manual,
-                   "plazo_logico": args.plazo_logico, "episodios": filas}, fh, ensure_ascii=False, indent=1)
-    print(f"Guardado en {args.salida}")
+    real = escribir_episodios(args.salida, {"entorno": args.entorno, "semilla": args.semilla, "manual": not args.sin_manual,
+                                            "plazo_logico": args.plazo_logico, "episodios": filas}, ensure_ascii=False, indent=1)
+    print(f"Guardado en {real}")
     return 0
 
 
 def resumir(rutas: List[str]) -> int:
     for ruta in rutas:
-        with open(ruta, encoding="utf-8") as fh:
-            d = json.load(fh)
+        d = leer_json(ruta)
         eps = d["episodios"]
         fallos = [f for f in eps if not f["exito"]]
         print(f"\n## {d['entorno']} · semilla {d['semilla']} · manual {d['manual']}: {len(eps) - len(fallos)}/{len(eps)} éxitos,"

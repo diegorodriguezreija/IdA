@@ -10,10 +10,13 @@ Uso:
 """
 
 import argparse
-import json
 import math
+import os
 import random
+import sys
 from typing import Any, Dict, List
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json  # noqa: E402
 
 LOGROS = [
     "collect_coal", "collect_diamond", "collect_drink", "collect_iron", "collect_sapling", "collect_stone",
@@ -39,8 +42,7 @@ def _score(episodios: List[List[str]]) -> float:
 def _cargar(rutas: List[str]) -> List[List[List[str]]]:
     grupos = []
     for r in rutas:
-        with open(r, encoding="utf-8") as f:
-            d: Dict[str, Any] = json.load(f)
+        d: Dict[str, Any] = leer_json(r)
         if d.get("contabilidad", "latidos") != "entorno":
             raise SystemExit(f"PARA: {r} no usa la contabilidad por pasos del entorno")
         grupos.append([list(e.get("logros", [])) for e in d["por_episodio"]])

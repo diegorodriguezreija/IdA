@@ -24,6 +24,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from herramientas.resumen_m7 import resumir_m7  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json  # noqa: E402
 
 LOGROS_OFICIALES: Tuple[str, ...] = (
     "collect_coal",
@@ -202,8 +204,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     datos: List[Dict[str, Any]] = []
     for ruta in rutas:
-        with open(ruta, encoding="utf-8") as f:
-            datos.append(json.load(f))
+        datos.append(leer_json(ruta))
     datos.sort(key=lambda d: int(d["semilla_base"]))
 
     runs = convertir_a_crafter_runs(datos, metodo=args.metodo)

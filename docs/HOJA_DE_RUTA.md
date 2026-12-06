@@ -89,3 +89,4 @@ BabyAI (lenguaje), formas de pensar (arbitraje entre sistemas por fiabilidad de 
 - **Validaciones de verdad:** semillas que no se han mirado, revisiones ciegas y la comprobación del autor. La coincidencia entre agentes de la misma familia da confianza en el razonamiento, pero no es una validación independiente.
 - **Puertas de los pasos de conducta:** [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) (aprobado el 4/12/2026). Control de la fase actual frente a `ef9a235`, con las semillas 61–67 de Crafter y 81–84 de MiniGrid, tras M6.
 - **Atribuir con datos:** cuando una diferencia admite dos explicaciones, se mide la que las separa antes de escribirla como causa.
+- **Política de datos (6/12/2026):** episodios en .json.gz; resúmenes sin comprimir.

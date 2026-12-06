@@ -25,11 +25,12 @@ Solo semillas de desarrollo (31 y 32) y ninguna tarea reservada (``evaluar_minig
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, cast
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 Pos = Tuple[int, int]
@@ -191,8 +192,7 @@ def ejecutar(raiz: str, version: str, entorno: str, semilla: int, episodios: int
              "manual": not sin_manual, "plazo_logico": 40.0, "tasa_exito": res["tasa_exito"],
              "causas_fin": res["causas_fin"], "latidos_cortados": res["latidos_cortados"], "por_episodio": filas}
     if salida:
-        with open(salida, "w", encoding="utf-8") as f:
-            json.dump(datos, f, ensure_ascii=False, indent=1)
+        escribir_episodios(salida, datos, ensure_ascii=False, indent=1)
     return datos
 
 
@@ -218,8 +218,7 @@ def _nombre(d: Dict[str, Any]) -> str:
 def resumir(rutas: List[str]) -> int:
     ds = []
     for r in rutas:
-        with open(r, encoding="utf-8") as f:
-            ds.append(json.load(f))
+        ds.append(leer_json(r))
     rs = [resumen(d) for d in ds]
     causas = sorted({c for r in rs for c in r["causas"]})
     print("## Causa de fin de episodio\n")

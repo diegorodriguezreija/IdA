@@ -45,6 +45,8 @@ from ida.telemetria.constantes import CLAVES as CLAVES_CONSTANTES  # noqa: E402
 from ida.telemetria.constantes import UNIDADES as UNIDADES_CONSTANTES  # noqa: E402
 from herramientas.resumen_minigrid import mcnemar_exacto  # noqa: E402
 from ida.telemetria.constantes import valor_numerico  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json, lineas, nombre_base  # noqa: E402
 DATOS_DIR = os.path.join(RAIZ, "datos", "evaluacion")
 
 
@@ -262,13 +264,12 @@ PRESUPUESTO_DESARROLLO = 200_000
 
 def cargar_evaluacion(ruta: str) -> Dict[str, Any]:
     """Carga un JSON completo de ``evaluar_crafter.py`` o un JSONL parcial (``--parcial``)."""
-    if ruta.endswith(".jsonl"):
+    if ruta.endswith((".jsonl", ".jsonl.gz")):
         eps: List[Dict[str, Any]] = []
-        with open(ruta, encoding="utf-8") as fh:
-            for linea in fh:
-                texto = linea.strip()
-                if texto:
-                    eps.append(json.loads(texto))
+        for linea in lineas(ruta):
+            texto = linea.strip()
+            if texto:
+                eps.append(json.loads(texto))
         if not eps:
             raise ValueError(f"archivo jsonl vacío: {ruta}")
         return {
@@ -278,8 +279,7 @@ def cargar_evaluacion(ruta: str) -> Dict[str, Any]:
             "tasas_logros": {},
             "por_episodio": eps,
         }
-    with open(ruta, encoding="utf-8") as fh:
-        return dict(json.load(fh))
+    return dict(leer_json(ruta))
 
 
 def veredicto_secuencial(tipo: str, mirada: float | None, delta: float, ic: Tuple[float, float] | None) -> str:
@@ -671,8 +671,7 @@ def cargar_datos_paso6() -> Dict[str, Dict[str, Any]]:
     datos = {}
     for c in CONDICIONES_PASO6:
         ruta = os.path.join(DATOS_DIR, c["archivo"])
-        with open(ruta, "r", encoding="utf-8") as f:
-            datos[c["id"]] = json.load(f)
+        datos[c["id"]] = leer_json(ruta)
     return datos
 
 
@@ -982,8 +981,7 @@ def cargar_datos_cierre_paso3() -> Dict[str, Dict[str, Any]]:
     datos = {}
     for c in CONDICIONES_CIERRE_PASO3:
         ruta = os.path.join(DATOS_DIR, c["archivo"])
-        with open(ruta, "r", encoding="utf-8") as f:
-            datos[c["id"]] = json.load(f)
+        datos[c["id"]] = leer_json(ruta)
     return datos
 
 
@@ -1265,8 +1263,7 @@ def cargar_datos_paso3() -> Dict[str, Dict[str, Any]]:
     datos = {}
     for c in CONDICIONES_PASO3:
         ruta = os.path.join(DATOS_DIR, c["archivo"])
-        with open(ruta, "r", encoding="utf-8") as f:
-            datos[c["id"]] = json.load(f)
+        datos[c["id"]] = leer_json(ruta)
     return datos
 
 
@@ -1517,8 +1514,7 @@ def cargar_datos_cierre_paso0() -> Dict[str, Dict[str, Any]]:
     datos = {}
     for c in CONDICIONES_CIERRE_PASO0:
         ruta = os.path.join(DATOS_DIR, c["archivo"])
-        with open(ruta, "r", encoding="utf-8") as f:
-            datos[c["id"]] = json.load(f)
+        datos[c["id"]] = leer_json(ruta)
     return datos
 
 
@@ -1751,8 +1747,7 @@ def cargar_datos_paso5_paso0() -> Dict[str, Dict[str, Any]]:
     datos = {}
     for c in CONDICIONES_PASO5_PASO0:
         ruta = os.path.join(DATOS_DIR, c["archivo"])
-        with open(ruta, "r", encoding="utf-8") as f:
-            datos[c["id"]] = json.load(f)
+        datos[c["id"]] = leer_json(ruta)
     return datos
 
 
@@ -2047,9 +2042,9 @@ def generar_markdown_oficial() -> str:
         "sin_herencia": os.path.join(DATOS_DIR, "main_sin_herencia.json"),
         "techo_c3d": os.path.join(DATOS_DIR, "techo_c3d.json"),
     }
-    datos_crafter = {k: json.load(open(v, encoding="utf-8")) for k, v in archivos.items()}
-    f_minimo = json.load(open(os.path.join(DATOS_DIR, "ref_generalizacion_minimo.json"), encoding="utf-8"))
-    f_archivos = json.load(open(os.path.join(DATOS_DIR, "ref_generalizacion_archivos.json"), encoding="utf-8"))
+    datos_crafter = {k: leer_json(v) for k, v in archivos.items()}
+    f_minimo = leer_json(os.path.join(DATOS_DIR, "ref_generalizacion_minimo.json"))
+    f_archivos = leer_json(os.path.join(DATOS_DIR, "ref_generalizacion_archivos.json"))
 
     s3 = generar_seccion_3_oficial(datos_crafter)
     s4 = generar_seccion_4_oficial(datos_crafter)
@@ -2161,7 +2156,7 @@ def main() -> int:
         except ValueError as exc:
             print(f"No se puede evaluar: {exc}")
             return 1
-        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.d17_conducta]
+        nombres = [nombre_base(r) for r in args.d17_conducta]
         salida = generar_tabla_d17_conducta([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
         salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
     elif args.secuencial or args.ampliacion_d17:
@@ -2176,7 +2171,7 @@ def main() -> int:
         except ValueError as exc:
             print(f"No se puede evaluar: {exc}")
             return 1
-        nombres = [os.path.splitext(os.path.basename(r))[0] for r in rutas]
+        nombres = [nombre_base(r) for r in rutas]
         salida = generar_tabla_secuencial([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
         salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
     elif args.pareada_conjunta:
@@ -2185,27 +2180,25 @@ def main() -> int:
             return 1
         datos = []
         for ruta in args.pareada_conjunta:
-            with open(ruta, encoding="utf-8") as fh:
-                datos.append(json.load(fh))
+            datos.append(leer_json(ruta))
         try:
             res = comparar_pareado_conjunto([(datos[i], datos[i + 1]) for i in range(0, len(datos), 2)])
         except ValueError as exc:
             print(f"No se puede comparar: {exc}")
             return 1
-        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.pareada_conjunta]
+        nombres = [nombre_base(r) for r in args.pareada_conjunta]
         salida = generar_tabla_pareada_conjunta([(nombres[i], nombres[i + 1]) for i in range(0, len(nombres), 2)], res)
         salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
     elif args.pareada:
         datos = []
         for ruta in args.pareada:
-            with open(ruta, encoding="utf-8") as fh:
-                datos.append(json.load(fh))
+            datos.append(leer_json(ruta))
         try:
             res = comparar_pareado(datos[0], datos[1])
         except ValueError as exc:
             print(f"No se puede comparar: {exc}")
             return 1
-        nombres = [os.path.splitext(os.path.basename(r))[0] for r in args.pareada]
+        nombres = [nombre_base(r) for r in args.pareada]
         salida = generar_tabla_pareada(nombres[0], nombres[1], res)
         salida = "\n".join([*res["avisos"], salida]) if res["avisos"] else salida
     elif args.oficial:

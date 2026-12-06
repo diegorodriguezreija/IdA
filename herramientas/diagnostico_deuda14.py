@@ -24,7 +24,6 @@ La mesa y su distancia son las del mundo (``_mat_map``), no lo que cree IdA. Las
 """
 
 import argparse
-import json
 import os
 import statistics
 import sys
@@ -35,6 +34,8 @@ from typing import Any, Dict, List, Optional, Tuple
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 HERRAMIENTAS = (("make_wood_pickaxe", "pico"), ("make_wood_sword", "espada"))
 VENTANA = 50
@@ -151,10 +152,8 @@ def ejecutar(args: argparse.Namespace) -> int:
              "plazo_logico": args.plazo_logico, "tiempo_segundos": round(time.perf_counter() - t0, 1),
              "tasas_logros": res["tasas_logros"], "causas_muerte": res["causas_muerte"], "campos": CAMPOS,
              "episodios": [e.resumen() for e in eps]}
-    os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
-    with open(args.salida, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False)
-    print(f"semilla {args.semilla}: {len(eps)} episodios, score {res['score']}, {datos['tiempo_segundos']} s → {args.salida}")
+    real = escribir_episodios(args.salida, datos, ensure_ascii=False)
+    print(f"semilla {args.semilla}: {len(eps)} episodios, score {res['score']}, {datos['tiempo_segundos']} s → {real}")
     return 0
 
 
@@ -179,7 +178,7 @@ def _filas(e: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def resumir(rutas: List[str]) -> int:
-    corridas = [json.load(open(r, encoding="utf-8")) for r in rutas]
+    corridas = [leer_json(r) for r in rutas]
     eps = [e for c in corridas for e in c["episodios"]]
     print(f"Semillas {', '.join(str(c['semilla']) for c in corridas)} · {', '.join(str(c['pasos']) for c in corridas)} pasos · "
           f"mecanismos: {', '.join(corridas[0].get('mecanismos') or []) or 'ninguno'} · {len(eps)} episodios · "
