@@ -82,6 +82,15 @@ Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_A
 
 **Resultado (6/12/2026; detalle en [`PASO_G4A.md`](PASO_G4A.md), código `610c053`):** **CUMPLE.** Primer intento (`3abd9a2`, con `por_ver` en `observar_al_girar`) dio `INFERIOR` en `DoorKey-6x6` sin manual (−7,5 pp); corregido restringiendo `observar_al_girar` a `mapa.dinamico` (`610c053`). En validación MiniGrid (`53–54`, 400 pares/tarea, 0 latidos cortados): nivel 3 `MEJORA` en las 5 combinaciones objetivo (`LavaGapS7`, `DistShift1`, `DistShift2` al **100,0 %** con manual; `Dynamic-Obstacles-8x8` al **96,5 %** con manual y **96,2 %** sin manual; azar 0–1,5 %); niveles 1 y 2 idénticos a `main` (`b = 0, c = 0`, 22/22 `NO INFERIOR`). En Crafter (`101–103`, 1033 pares, 0 latidos cortados): Δ **0,00 pp** `[0,00; 0,00]` (por semilla: +0,00 pp, IC *t* `[0,00; 0,00]`), **CUMPLE**. Siguiente bloque sin usar en Crafter: `104–106`.
 
+## G4b · Memoria de trabajo (encargo del 6/12/2026, rama `mundo/g4b-memoria`)
+
+**Criterio, fijado antes de medir en validación (6/12/2026).** Compara `mundo/g4b-memoria` (`85f1e50`) frente a `mundo/g4a-peligro` (`9353c91`, worktree). Mecanismos (0 Componentes nuevos, 0 piezas propias de mundo nuevas, 0 parámetros nuevos): (1) plantilla de misión `M10` (`emparejar: true`, clase `tarea`, D19, cita literal de `minigrid/envs/memory.py`) y reconocimiento de éxito de `MemoryEnv` en `MundoMiniGrid._cumple_objetivo`; (2) `Meta.emparejar` en `Requisitos`; (3) igualación demorada a la muestra (DMTS) en `PerseguirMetas` (`_resolver_emparejar`) sobre `Cuerpo.recordados`, `ir_por_el_mapa(..., evitar=...)` e `ir_a_la_frontera(..., evitar=...)`, sirviendo a `saber` y a `hambre` con inhibición de elección prematura antes de hallar coincidencia.
+
+- **MiniGrid, validación (par nuevo 55 y 56, 200 episodios por semilla = 400 pares por tarea, plazo lógico 40):**
+  - **Nivel 4 (memoria):** `MiniGrid-MemoryS7-v0`, con manual, sin manual y azar. **Cumple** si hay MEJORA (`resumen_minigrid.py pareada`, McNemar p < 0,05) con manual frente a `mundo/g4a-peligro` (`0 %`) y ninguna tarea INFERIOR.
+  - **Niveles 1, 2 y 3 (regresión):** las 15 tareas de desarrollo, con y sin manual. **Cumple** si ninguna tarea sale INFERIOR (`resumen_minigrid.py pareada`).
+- **Crafter, D17 de conducta (bloque nuevo 104–106, `PUERTAS_CONDUCTA.md` §7.1–7.2):** 100 000 pasos del entorno por semilla, opciones de B1 (`--vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40`), 0 latidos cortados. `resumen_evaluacion.py --d17-conducta --alcance paso` (Δ ≥ −0,3 pp y límite inferior IC 95 % pareado ≥ −1,5 pp) más media de diferencias por semilla con IC *t* (§7.2).
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
