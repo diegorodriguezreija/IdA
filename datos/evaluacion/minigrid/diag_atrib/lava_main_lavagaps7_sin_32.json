@@ -1,0 +1,1604 @@
+{
+ "herramienta": "diagnostico_lava.py",
+ "version": "main",
+ "raiz": "C:\\Users\\aline\\AppData\\Local\\Temp\\claude\\76d5bf518b7539e6\\899e22d6-af9c-4880-8e0b-340fac6f4046\\scratchpad\\wt\\main",
+ "commit": "f4e3318d38582e4ca2f78adb0280ca79b768b78b",
+ "arbol_limpio": true,
+ "entorno": "MiniGrid-LavaGapS7-v0",
+ "semilla": 32,
+ "episodios": 50,
+ "manual": false,
+ "plazo_logico": 40.0,
+ "tasa_exito": 0.0,
+ "causas_fin": {
+  "lava": 50
+ },
+ "latidos_cortados": 0,
+ "por_episodio": [
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 1,
+   "semilla": 32000097,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 3,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 2,
+   "semilla": 32000098,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 3,
+   "semilla": 32000099,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 4,
+   "semilla": 32000100,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 5,
+   "semilla": 32000101,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 6,
+   "semilla": 32000102,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 7,
+   "semilla": 32000103,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 3,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 8,
+   "semilla": 32000104,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 9,
+   "semilla": 32000105,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 3,
+   "conductas": {
+    "explorar: prueba": 2,
+    "explorar: vecino": 1
+   },
+   "muerte": {
+    "latido": 3,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 10,
+   "semilla": 32000106,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 5,
+   "latidos": 3,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 11,
+   "semilla": 32000107,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 12,
+   "semilla": 32000108,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 13,
+   "semilla": 32000109,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 14,
+   "semilla": 32000110,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 7,
+   "conductas": {
+    "explorar: prueba": 5,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 7,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     3
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 15,
+   "semilla": 32000111,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 12,
+   "latidos": 7,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 16,
+   "semilla": 32000112,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 3,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 7,
+   "conductas": {
+    "explorar: prueba": 5,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 7,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     3
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 17,
+   "semilla": 32000113,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 12,
+   "latidos": 7,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 18,
+   "semilla": 32000114,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 19,
+   "semilla": 32000115,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 20,
+   "semilla": 32000116,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 21,
+   "semilla": 32000117,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 22,
+   "semilla": 32000118,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 23,
+   "semilla": 32000119,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 3,
+   "conductas": {
+    "explorar: prueba": 2,
+    "explorar: vecino": 1
+   },
+   "muerte": {
+    "latido": 3,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 24,
+   "semilla": 32000120,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 5,
+   "latidos": 3,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 25,
+   "semilla": 32000121,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 26,
+   "semilla": 32000122,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 27,
+   "semilla": 32000123,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 28,
+   "semilla": 32000124,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 29,
+   "semilla": 32000125,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 30,
+   "semilla": 32000126,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 31,
+   "semilla": 32000127,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 32,
+   "semilla": 32000128,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 33,
+   "semilla": 32000129,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 3,
+   "conductas": {
+    "explorar: prueba": 2,
+    "explorar: vecino": 1
+   },
+   "muerte": {
+    "latido": 3,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 34,
+   "semilla": 32000130,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 5,
+   "latidos": 3,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 35,
+   "semilla": 32000131,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 7,
+   "conductas": {
+    "explorar: prueba": 5,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 7,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     3
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 36,
+   "semilla": 32000132,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 12,
+   "latidos": 7,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 37,
+   "semilla": 32000133,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 38,
+   "semilla": 32000134,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     3,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 39,
+   "semilla": 32000135,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 2,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 40,
+   "semilla": 32000136,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 41,
+   "semilla": 32000137,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 42,
+   "semilla": 32000138,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 43,
+   "semilla": 32000139,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 44,
+   "semilla": 32000140,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 3,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 45,
+   "semilla": 32000141,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 46,
+   "semilla": 32000142,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 1,
+   "conductas": {
+    "explorar: prueba": 1
+   },
+   "muerte": {
+    "latido": 1,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     1
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 47,
+   "semilla": 32000143,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 1,
+   "latidos": 1,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 48,
+   "semilla": 32000144,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 6,
+   "conductas": {
+    "explorar: prueba": 4,
+    "explorar: vecino": 1,
+    "explorar: frontera": 1
+   },
+   "muerte": {
+    "latido": 6,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     4,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": true,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": true,
+   "episodio": 49,
+   "semilla": 32000145,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 10,
+   "latidos": 6,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  },
+  {
+   "latidos_gancho": 2,
+   "conductas": {
+    "explorar: prueba": 2
+   },
+   "muerte": {
+    "latido": 2,
+    "origen": "explorar · MOVER",
+    "impulso": "exploracion",
+    "motivo": "curiosidad: explorar",
+    "tipo_explorar": "prueba",
+    "categoria": "explorar: prueba",
+    "casilla": [
+     2,
+     2
+    ],
+    "lava_vista_antes": true,
+    "meta_vista_antes": false,
+    "lava_peligrosa": false
+   },
+   "lava_vista": true,
+   "meta_vista": false,
+   "episodio": 50,
+   "semilla": 32000146,
+   "exito": false,
+   "causa_fin": "lava",
+   "pasos": 3,
+   "latidos": 2,
+   "latidos_cortados": 0,
+   "mision_reconocida": true
+  }
+ ]
+}
