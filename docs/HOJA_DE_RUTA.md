@@ -71,6 +71,15 @@ Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_A
 
 **Resultado (6/12/2026; detalle en [`PASO_R4C.md`](PASO_R4C.md)).** Reparación del 4c: diagnóstico sin mecanismo claro (punto 1: los intentos de recoger sobre hierba bajan en 31, 32 y 33, pero los retoños recogidos y `collect_sapling` suben en la 31; punto 2: la conducta que gana a coger hierba no cambia de forma consistente, la frontera y la prueba ocupan el sitio del vecino más nuevo; punto 3: sin una conducta concreta, no hay corrección general que proponer); lo decide el autor (propuesta del revisor: segunda excepción con la revisión de puertas, y pasar a G4). La medición de `ef9a235` en 71–77 se canceló; 71–77 siguen sin usar para decidir.
 
+## G4a · Peligro en el espacio (encargo del 6/12/2026, rama `mundo/g4a-peligro`)
+
+**Criterio, fijado antes de medir en validación (6/12/2026).** Compara `mundo/g4a-peligro` (`3abd9a2`) frente a `main` (`62e0ab5`, worktree). Mecanismos (0 Componentes nuevos, 0 piezas propias de mundo nuevas, 1 parámetro booleano de cuerpo `observar_al_girar`): (1) valoración preatentiva de lugares ocupados por una clase peligrosa (`Valoracion._lugares`); (2) mapa cognitivo aversivo (`ir_por_el_mapa`, `ir_a_la_frontera`, `vecinos_de_lugar`); (3) control sensoriomotor de lazo cerrado al girar hacia casillas no vistas (`por_ver`) o al detectar dinamismo espontáneo (`MapaCuadricula.dinamico`), activado con `observar_al_girar=True` en `MundoMiniGrid`.
+
+- **MiniGrid, validación (par nuevo 53 y 54, 200 episodios por semilla = 400 pares por tarea, plazo lógico 40):**
+  - **Nivel 3 (peligro):** `LavaGapS7`, `DistShift1`, `DistShift2` y `Dynamic-Obstacles-8x8`, con manual, sin manual y azar. **Cumple** si hay MEJORA (`resumen_minigrid.py pareada`, McNemar p < 0,05) en `LavaGapS7`, `DistShift1` y `DistShift2` con manual y en `Dynamic-Obstacles-8x8` con y sin manual, y ninguna tarea INFERIOR.
+  - **Niveles 1 y 2 (regresión):** las 11 tareas de desarrollo, con y sin manual. **Cumple** si ninguna tarea sale INFERIOR (`resumen_minigrid.py pareada`; si alguna sale NO CONCLUYENTE, ampliación según `PUERTAS_CONDUCTA.md`).
+- **Crafter, D17 de conducta (bloque nuevo 101–103, `PUERTAS_CONDUCTA.md` §7.1–7.2):** 100 000 pasos del entorno por semilla, opciones de B1 (`--vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40`), 0 latidos cortados. `resumen_evaluacion.py --d17-conducta --alcance paso` (Δ ≥ −0,3 pp y límite inferior IC 95 % pareado ≥ −1,5 pp) más media de diferencias por semilla con IC *t* (§7.2). Equivalencia previa en `3abd9a2`: `EQUIVALENCIA: OK` (Crafter, mínimo, archivos y ajedrez idénticos).
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
