@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+### Cierre de la fase B (6/12/2026)
+- **MiniGrid (niveles 1 y 2, semillas 81–84):** CUMPLE (ninguna tarea INFERIOR frente a `ef9a235`, 9 MEJORA: FourRooms y KeyCorridorS3R2 con manual; Empty-16x16, FourRooms, DoorKey 5x5/6x6/8x8 y Unlock sin manual tras M6 y frustración con la dopamina).
+- **Crafter, control de fase (semillas 61–67):** NO CUMPLE frente a `ef9a235` (Δ −0,79 pp, IC 95 % [−1,45; −0,15]), atribuido al tramo de la exploración del 4c (`docs/DIAG_ATRIBUCION.md`, `docs/PASO_R4C.md`). Aceptado como segunda excepción del autor con la revisión de puertas del apartado 7 de [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md).
+- **Evaluación reservada de Crafter (semillas 2000–2009, 1 M de pasos del entorno, 3445 episodios, 0 latidos cortados):** Score **20,80 % ± 0,60 %** (IC 95 % bootstrap estratificado `[20,31; 21,26] %`), Reward **8,18 ± 0,19** ([`docs/CIERRE_FASE.md`](docs/CIERRE_FASE.md)).
+
 ### crafter-general-v5.2 (27/11/2026) — observabilidad y experiencia de usuario
 - **Conducta idéntica a crafter-general-v5** (`EQUIVALENCIA: OK` en cada paso; invariancia con el observador encendido).
 - **Registro del latido v1** ([`docs/DISENO_OBSERVABILIDAD.md`](docs/DISENO_OBSERVABILIDAD.md), O1–O21): un observador que solo lee el organismo, tres niveles de detalle, hechos estructurados en lugar de frases, grabación `.jsonl.gz` y vidas reproducibles con plazo lógico.
