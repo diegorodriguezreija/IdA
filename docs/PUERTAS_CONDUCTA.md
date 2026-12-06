@@ -79,3 +79,19 @@ Después de M6 viene el cierre de la fase: control de fase en Crafter (61–67),
 Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta.
 
 **Excepciones del autor (5/12/2026):** como mucho una por fase, escrita en el registro con magnitud, IC, McNemar, historial por semillas y razón, y declarando que no redefine la regla. Una segunda excepción en la misma fase detiene los pasos de conducta y obliga a revisar las puertas antes de seguir.
+
+## 7. Revisión tras el cierre de la fase B (6/12/2026)
+
+**Motivo.** El control de la fase B en Crafter no se cumplió: Δ −0,79 pp, IC 95 % [−1,45; −0,15], en las semillas 61–67 frente a `ef9a235`. La atribución sitúa el coste en el tramo de la exploración del 4c (−0,77 pp [−1,43; −0,11]), con la misma firma de logros que ya había hecho fallar la puerta del propio 4c (plántulas y plantas). Ese tramo entró en `main` dentro de M6c, cuya puerta en Crafter salió +0,23 pp. Las puertas de los pasos sumaban +1,0 pp; el control, en semillas nuevas, dio −0,8 pp. El diagnóstico en desarrollo (`docs/PASO_R4C.md`) no encontró un mecanismo claro: con tres semillas, la dispersión es mayor que el efecto. El autor acepta el coste como segunda excepción de la fase B, con esta revisión.
+
+**7.1 Semillas nuevas en cada puerta de Crafter.** Las semillas 31–33 quedan solo para iterar en desarrollo. Cada puerta de conducta de Crafter se mide en un bloque de tres semillas que nadie haya usado antes, asignado en orden: 101–103 para el primer paso que llegue a la puerta, 104–106 para el segundo, y así sucesivamente. El bloque se anota en la HOJA antes de medir. La ampliación con semillas, cuando proceda, usa el bloque siguiente sin usar.
+
+**7.2 Resultado por semilla.** Toda puerta o control de Crafter informa, junto al IC del bootstrap, la media de las diferencias por semilla con su IC t. Solo informa: el veredicto sigue siendo el de cada regla.
+
+**7.3 Lo que falló su puerta no entra de paquete.** Si una parte de un paso ya falló su propia puerta de Crafter y luego viaja dentro de otro paso, esa parte se mide sola (con y sin ella, en un bloque nuevo de 7.1) antes de la fusión. Si no la cumple, no se fusiona sin una excepción explícita del autor para esa parte.
+
+**7.4 Excepciones.** La fase B usó dos: M6c (KeyCorridorS3R2) y el cierre (Crafter, −0,79 pp). Desde la fase siguiente vuelve el máximo de una por fase.
+
+**7.5 Cancelar mediciones.** Para cancelar una medición en paralelo, primero se detiene el lanzador (`xargs` o equivalente) y después los procesos hijos; antes de seguir, se comprueba que no queda ninguno en marcha. Los ficheros de una medición cancelada no se abren ni se suben, y sus semillas no cuentan como usadas.
+
+**7.6 Semillas reservadas.** El control de la próxima fase en Crafter usará 91–97. Las 71–77 siguen sin usarse para decidir (la medición cancelada de `ef9a235`, con la 71 y la 72 terminadas, no se abrió). La evaluación reservada de Crafter de este cierre gasta 2000–2009; la evaluación final de G5 en Crafter queda reservada en 4000–4009.

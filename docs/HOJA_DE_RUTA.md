@@ -55,6 +55,8 @@ Si B1 y B2 cumplen: «Siguiente: evaluación reservada de Crafter (2000–2009);
 
 **Cierre no superado: B1 (Crafter, control de fase frente a ef9a235); lo decide el autor.**
 
+Decisión del autor (6/12/2026): segunda excepción de la fase B. Se acepta el coste de Crafter del control de fase (Δ −0,79 pp [−1,45; −0,15], tramo de la exploración del 4c, sin mecanismo encontrado en desarrollo) con la revisión de puertas del apartado 7 de PUERTAS_CONDUCTA.md. Fase B cerrada. Siguiente: evaluación reservada de Crafter (2000–2009) y G4.
+
 **Anotaciones del 6/12/2026 (encargo nocturno, rama `diag/atribucion-fase`), escritas antes de medir.**
 
 - **(a) Atribución de B1 en tres tramos:** frustración (`ef9a235` → `7e52808`), exploración del 4c (`7e52808` → `b209a47`, último commit de `conducta/explorar-c`) y M6 (`b209a47` → `main`). Un tramo recibe la reparación solo si la parte 1 (Δ por tramo; el más negativo, o cualquiera con Δ ≤ −0,4 pp) y la parte 2 (mecanismo: primera madera, mesa y pico, y conducta ganadora en los latidos 1–100) señalan al mismo tramo. Si no coinciden, no se repara y lo decide el autor. Sin veredicto: estas semillas no vuelven a decidir. El veredicto de la reparación se tomará en Crafter 71–77.
