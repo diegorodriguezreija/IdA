@@ -37,6 +37,10 @@ class ModeloDirecto(Componente):
         p0, destino, direccion = v
         verbo = c["verbo"]
         if verbo == Verbo.MOVER:
+            motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
+            nombres = getattr(motor, "nombres", {})
+            if getattr(motor, "observar_al_girar", False) and nombres.get("avanzar") not in (c.get("primitivas") or ()):
+                return
             libre = mapa.transitable(mapa.casillas.get(destino))
             if libre is not None:
                 mapa.aprender_cuerpo("mover", libre, s.aqui == destino, s.cara == direccion)

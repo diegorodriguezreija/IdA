@@ -54,7 +54,9 @@ from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
                "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
-NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3}
+ENTORNOS_G4A = ("MiniGrid-LavaGapS7-v0", "MiniGrid-DistShift1-v0", "MiniGrid-DistShift2-v0",
+                "MiniGrid-Dynamic-Obstacles-8x8-v0")
+NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3, 3: ENTORNOS_G4A}
 # Tareas reservadas (PROTOCOLO_MINIGRID.md, apartado 4): no están en NIVELES y solo se ejecutan con --reservada (G5).
 TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
                      "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
@@ -206,7 +208,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluación de IdA en MiniGrid (G1 y G3)")
     parser.add_argument("--entorno", action="append", help="Entorno de MiniGrid (se puede repetir); por defecto, los del nivel")
     parser.add_argument("--nivel", type=int, choices=sorted(NIVELES), default=1,
-                        help="Banco de tareas: 1 (G1, navegación) o 2 (G3, objetos)")
+                        help="Banco de tareas: 1 (G1, navegación), 2 (G3, objetos) o 3 (G4a, peligro)")
     parser.add_argument("--episodios", type=int, default=50)
     parser.add_argument("--semilla", type=int, default=31)
     parser.add_argument("--desde", type=int, default=1,

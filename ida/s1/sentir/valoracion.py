@@ -45,6 +45,7 @@ DESEABLE = 0.1   # lo nutritivo que orienta el gradiente
 def _ordenados(rasgos: Dict[str, float], nuevos: Dict[str, float], orden: Tuple[str, ...]) -> Dict[str, float]:
     """Los rasgos con los nuevos, en ``orden`` y después los demás (p. ej. ``peligro``) en el orden en que estaban."""
     salida = {k: nuevos[k] if k in nuevos else rasgos[k] for k in orden if k in nuevos or k in rasgos}
+    salida.update({k: v for k, v in nuevos.items() if k not in salida})
     salida.update({k: v for k, v in rasgos.items() if k not in salida})
     return salida
 
@@ -60,6 +61,7 @@ class Valoracion(Componente):
 
     VALOR_NUTRITIVO = 0.6
     VALOR_RECURSO = 0.6
+    PELIGRO_LUGAR = 0.8
     OLVIDO_NOVEDAD = 50.0
 
     def __init__(self) -> None:
@@ -115,10 +117,15 @@ class Valoracion(Componente):
             self.visitas[aqui] = t
         if aqui is None or not lugares:
             return
-        gradiente, novedad = "nutritivo" not in declarados, "novedad" not in declarados
-        if not (gradiente or novedad):
+        gradiente, novedad, peligro = "nutritivo" not in declarados, "novedad" not in declarados, "peligro" not in declarados
+        if not (gradiente or novedad or peligro):
             return
         deseables: Optional[List[Tuple[Any, float]]] = None
+        peligrosas = (
+            {q for o in piezas if o.rasgo("lugar") < 0.5 and (q := _pos(o)) is not None
+             and ctx.memoria.peligrosa(str(o.carga.get("clase", "")))}
+            if peligro else set()
+        )
         alcance = ctx.perfil.escala.alcance_gradiente
         for p in lugares:
             c = _pos(p)
@@ -139,4 +146,6 @@ class Valoracion(Componente):
             if novedad:
                 ultima = self.visitas.get(c)
                 nuevos["novedad"] = 1.0 if ultima is None else min(1.0, (t - ultima) / self.OLVIDO_NOVEDAD)
+            if c in peligrosas:
+                nuevos["peligro"] = max(p.rasgo("peligro"), self.PELIGRO_LUGAR)
             self.modificar(ctx, p, carga={"rasgos": _ordenados(p.carga.get("rasgos", {}), nuevos, ORDEN_LUGAR)})

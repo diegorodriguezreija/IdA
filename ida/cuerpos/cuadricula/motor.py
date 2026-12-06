@@ -62,12 +62,14 @@ def a_la_izquierda(cara: Pos) -> Pos:
 
 
 class MotorCuadricula(Motor):
-    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None) -> None:
+    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None,
+                 observar_al_girar: bool = False) -> None:
         super().__init__()
         if locomocion not in LOCOMOCIONES:
             raise ValueError(f"Locomoción desconocida: {locomocion!r} (se admite {', '.join(LOCOMOCIONES)})")
         self.max_sinergia = int(max_sinergia)
         self.locomocion = locomocion
+        self.observar_al_girar = observar_al_girar
         self.nombres = {str(k): str(v) for k, v in (primitivas or {}).items()}
         if locomocion == "giro":
             faltan = [k for k in (IZQUIERDA, DERECHA, AVANZAR) if k not in self.nombres]
@@ -142,7 +144,17 @@ class MotorCuadricula(Motor):
         giros = self.giros(cara, (destino[0] - aqui[0], destino[1] - aqui[1]))
         if giros is None:
             return []
-        secuencia = giros + [final]
+        if self.observar_al_girar and verbo == Verbo.MOVER and giros:
+            e = ctx.onda.ev("Exterocepcion").get(objetivo)
+            por_ver = bool((e.carga.get("datos") or {}).get("por_ver")) if e is not None else False
+            dinamico = (
+                bool(getattr(ctx.memoria.seccion("cuadricula"), "dinamico", False))
+                if getattr(ctx, "memoria", None) is not None and ctx.memoria.tiene_seccion("cuadricula")
+                else False
+            )
+            secuencia = giros if (por_ver or dinamico) else giros + [final]
+        else:
+            secuencia = giros + [final]
         return secuencia if all(p in disponibles for p in secuencia) else []
 
     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
@@ -162,6 +174,9 @@ class MotorCuadricula(Motor):
         despues = efecto.medidas.get("inventario_despues") or {}
         if verbo == Verbo.COGER and not any(despues.get(k, 0) > antes.get(k, 0) for k in efecto.medidas.get("objetos") or ()):
             return False
-        if self.locomocion == "giro" and verbo == Verbo.MOVER and not efecto.medidas.get("avance"):
-            return False
+        if self.locomocion == "giro" and verbo == Verbo.MOVER:
+            if self.observar_al_girar and self.nombres[AVANZAR] not in primitivas:
+                return True
+            if not efecto.medidas.get("avance"):
+                return False
         return True

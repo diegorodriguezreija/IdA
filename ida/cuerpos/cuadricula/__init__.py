@@ -62,11 +62,12 @@ class Cuadricula(Cuerpo):
     con_espacio = True
 
     def __init__(self, max_sinergia: int = 2, radio_prueba: int = RADIO_PRUEBA, locomocion: str = "directa",
-                 primitivas: Optional[Dict[str, str]] = None) -> None:
+                 primitivas: Optional[Dict[str, str]] = None, observar_al_girar: bool = False) -> None:
         """``locomocion`` (G1): ``directa`` (moverse en las cuatro direcciones, Crafter) o ``giro`` (girar y avanzar
         hacia donde se mira, MiniGrid); con giro, ``primitivas`` da los nombres de las primitivas del mundo (ver
-        ``motor.py``)."""
-        self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas)
+        ``motor.py``). ``observar_al_girar`` (G4a): en ``MOVER`` con giro, ejecuta solo el giro y observa antes de
+        avanzar (control sensoriomotor de lazo cerrado)."""
+        self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas, observar_al_girar=observar_al_girar)
         self.radio_prueba = int(radio_prueba)
         self.locomocion = locomocion
 

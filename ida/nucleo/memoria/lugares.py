@@ -141,8 +141,9 @@ class Lugares:
             key=lambda kv: (-kv[1].valor_replay if kv[1].valor_replay != 0.0 else 0.0, -kv[1].usos)
             if self.con_replay else -kv[1].usos,
         )]
+        peligrosa = getattr(self, "peligrosa", None)
         for seccion in extra:
-            for sig in seccion.vecinos_de_lugar(actual, destino):
+            for sig in seccion.vecinos_de_lugar(actual, destino, peligrosa=peligrosa):
                 if sig not in vecinos:
                     vecinos.append(sig)
         return vecinos
