@@ -1,6 +1,6 @@
 """Comprueba que un cambio no altera la conducta de IdA con semilla.
 
-Ejecuta minimo, archivos, crafter y ajedrez con las semillas 1 a 3 y 400 latidos (una vida por
+Ejecuta minimo, archivos, crafter, ajedrez y snake (simulado) con las semillas 1 a 3 y 400 latidos (una vida por
 semilla, directorio de datos limpio) y registra en cada latido la decisión (verbo y objetivo), las
 constantes vitales y la amplitud consumida, y al final la puntuación.
 
@@ -39,7 +39,8 @@ from ida.ejecutor import ejecutar  # noqa: E402
 from ida.telemetria.constantes import Constantes  # noqa: E402
 from ida.telemetria.esquema import NIVELES, validar  # noqa: E402
 
-MUNDOS = ("minimo", "archivos", "crafter", "ajedrez")
+MUNDOS = ("minimo", "archivos", "crafter", "ajedrez", "snake")
+OPCIONES_MUNDO: Dict[str, Dict[str, Any]] = {"snake": {"simulado": True}}
 SEMILLAS = (1, 2, 3)
 LATIDOS = 400
 REFERENCIA = os.path.join(RAIZ, "datos", "invariancia", "referencia.json")
@@ -91,7 +92,8 @@ def vida(mundo: str, semilla: int, observador: Optional[str] = None, invalidos: 
 
     with tempfile.TemporaryDirectory(prefix=f"ida_inv_{mundo}_{semilla}_") as datos:
         resumenes = ejecutar(mundo, latidos=LATIDOS, semilla=semilla, generaciones=1, tabula_rasa=True,
-                             consola=False, datos=datos, al_latir=al_latir, nivel=observador)
+                             consola=False, datos=datos, al_latir=al_latir, nivel=observador,
+                             opciones_mundo=OPCIONES_MUNDO.get(mundo))
     puntuacion = resumenes[0]["puntuacion"] if resumenes else None
     if constantes is not None and acumulador:
         constantes[f"{mundo}:{semilla}"] = acumulador["constantes"].cerrar(acumulador["org"])
@@ -129,8 +131,13 @@ def main() -> int:
     actual = {f"{m}:{s}": vida(m, s, args.observador, invalidos, constantes) for m in args.mundos for s in SEMILLAS}
     if args.referencia:
         os.makedirs(os.path.dirname(REFERENCIA), exist_ok=True)
+        datos_ref: Dict[str, Any] = {}
+        if set(args.mundos) != set(MUNDOS) and os.path.exists(REFERENCIA):
+            with open(REFERENCIA, encoding="utf-8") as f:
+                datos_ref = json.load(f)
+        datos_ref.update(actual)
         with open(REFERENCIA, "w", encoding="utf-8") as f:
-            json.dump(actual, f)
+            json.dump(datos_ref, f)
         for clave, v in actual.items():
             print(f"{clave}: referencia guardada ({len(v['latidos'])} latidos, puntuación {v['puntuacion']})")
         return 0

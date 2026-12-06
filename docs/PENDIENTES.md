@@ -46,7 +46,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 
 | Qué | Detalle |
 |---|---|
-| **Snake** | Juega en la web real `playsnake.org`, en tiempo real: no es repetible ni entre dos ejecuciones de `main`, así que la comparación latido a latido no dice nada (`COMPARACION_MUNDOS.md`, sección 1). Si se quiere compararlo, debe ser estadístico: N partidas de cada versión, con `main` frente a `main` como control del ruido |
+| **Snake** | En la web real `playsnake.org`, en tiempo real, no es repetible entre ejecuciones (`COMPARACION_MUNDOS.md`, sección 1): si se compara en la web real, debe ser estadístico (N partidas por versión). Para regresión determinista e invariancia (T0, 6/12/2026), el adaptador admite `--opcion simulado=1` (tablero local determinista con reloj lógico, incluido en `herramientas/invariancia.py` y `herramientas/equivalencia.py`) |
 | V2 | Batería de perturbaciones (receta cambiada, día más corto o más largo, mapas de 48 y 96, agua escasa, vista de radio 3) |
 | V3 | Un segundo mundo de cuadrícula (por ejemplo, MiniGrid) con la auditoría de generalidad de D20: la prueba de que la separación es real. En curso (MiniGrid) |
 | V4 | **Carácter de la antesala antigua en Crafter.** `CONFIG_OPTIMA` (0.55/0.70/0.45/0.30/0.65) se presentaba como «óptimo» sin medir. Medirlo frente al perfil Equilibrado con el criterio D17 (semillas 31 y 32, 100 000 pasos); si gana, pasa a ser el «Recomendado» de Crafter | O8 |

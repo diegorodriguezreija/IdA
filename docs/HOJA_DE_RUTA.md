@@ -75,7 +75,7 @@ Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_A
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
 - **Sensibilidad al arquetipo:** constante tipo O22, solo de observación: con la misma semilla, qué fracción de decisiones cambia entre arquetipos. Se vigila que no caiga hacia 0 de una versión a otra.
-- **T0 · Chequeo de Snake:** ¿sigue funcionando tras B5–G3? Modo simulado con reloj lógico para meterlo en la equivalencia. Después, T1 (revisión en tiempo real) y T2 (MiniGrid en tiempo real), según PENDIENTES.
+- **T0 · Chequeo de Snake:** **hecho** (6/12/2026): modo simulado con reloj lógico (`--opcion simulado=1`, sin Playwright ni red, `tiempo_real=False`) incorporado a `herramientas/invariancia.py` y `herramientas/equivalencia.py`. Quedan T1 (revisión en tiempo real) y T2 (MiniGrid en tiempo real), según PENDIENTES.
 - **JSON de MiniGrid del otro PC:** subir desde `F:\code\IdA` los de G1, G2 y B14.
 
 ## Horizonte (sin fecha)
