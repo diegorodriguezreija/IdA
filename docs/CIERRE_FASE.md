@@ -152,3 +152,71 @@ Son 10 vidas sucesivas de un linaje (con herencia), no episodios independientes;
 | G10 | 297 | 40 | 7 | pared |
 
 Errores: 0 (sin «Traceback» ni «Error» en la salida). Guillotinas: 0. Longitud media 6,8, puntos medios 100, latidos medios 223. Causas: pared 9, cuerpo 1. Sin comparación con el azar: la CLI no tiene política al azar para Snake. T0 sigue abierto en lo que falta (modo simulado con reloj lógico para la equivalencia; PENDIENTES).
+
+## Evaluación reservada
+
+`main` (`f4e3318`), semillas reservadas 2000 a 2009, 100 000 pasos del entorno por semilla (1 000 000 pasos en total; 3445 episodios, longitud media 290,28 pasos/ep, 980 754 latidos), 6/12/2026. Comando: `evaluar_crafter.py --pasos 100000 --vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40`. Latidos cortados: 0 en los 10 ficheros. Datos: `datos/evaluacion/reservada_2000_{2000..2009}.json`. Resumen: `herramientas/resumen_m7.py` (bootstrap estratificado por semilla, 2000 réplicas).
+
+| Medida | Valor |
+|---|---|
+| Score (todos los episodios) | **20,80 % ± 0,60 %** (std semillas) |
+| IC 95 % (bootstrap estratificado) | **[20,31; 21,26] %** |
+| Reward por episodio | 8,1822 ± 0,1916 (std semillas) |
+| Episodios | 3445 |
+| Latidos cortados | 0 |
+
+Referencia descriptiva (cifra publicada actual en `README.md`, M7, semillas 1000–1009, 3523 episodios): Score 17,53 % ± 0,79 (IC 95 %: 17,13–17,93 %), Reward 7,49 ± 0,18.
+
+### Score por semilla
+
+| Semilla | Score (%) | Reward | Episodios | Cortados |
+|---|---|---|---|---|
+| 2000 | 21,53 | 8,5394 | 348 | 0 |
+| 2001 | 20,83 | 8,2501 | 339 | 0 |
+| 2002 | 20,46 | 8,0854 | 342 | 0 |
+| 2003 | 20,21 | 8,1141 | 354 | 0 |
+| 2004 | 21,31 | 8,2770 | 343 | 0 |
+| 2005 | 19,82 | 7,8585 | 340 | 0 |
+| 2006 | 21,59 | 8,3830 | 336 | 0 |
+| 2007 | 20,37 | 8,1536 | 351 | 0 |
+| 2008 | 20,33 | 8,0142 | 351 | 0 |
+| 2009 | 20,92 | 8,1496 | 341 | 0 |
+
+### Logros (22 oficiales, todos los episodios)
+
+| Logro | Tasa (%) |
+|---|---|
+| `collect_wood` | 90,71 |
+| `place_table` | 81,89 |
+| `collect_drink` | 80,23 |
+| `make_wood_pickaxe` | 73,90 |
+| `eat_cow` | 67,87 |
+| `collect_sapling` | 65,92 |
+| `place_plant` | 65,14 |
+| `make_wood_sword` | 61,86 |
+| `collect_stone` | 60,41 |
+| `place_stone` | 57,27 |
+| `defeat_zombie` | 45,34 |
+| `place_furnace` | 36,98 |
+| `make_stone_pickaxe` | 29,32 |
+| `wake_up` | 28,51 |
+| `make_stone_sword` | 24,59 |
+| `collect_coal` | 23,48 |
+| `defeat_skeleton` | 10,30 |
+| `collect_iron` | 3,57 |
+| `eat_plant` | 0,44 |
+| `make_iron_pickaxe` | 0,20 |
+| `collect_diamond` | 0,00 |
+| `make_iron_sword` | 0,00 |
+
+### Causas de muerte / finalización
+
+| Causa | Episodios | % |
+|---|---|---|
+| zombi | 2412 | 70,0 |
+| sed | 387 | 11,2 |
+| hambre | 366 | 10,6 |
+| flecha | 254 | 7,4 |
+| cortado por presupuesto | 16 | 0,5 |
+| esqueleto | 6 | 0,2 |
+| lava | 4 | 0,1 |
