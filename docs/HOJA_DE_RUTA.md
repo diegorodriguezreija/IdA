@@ -60,6 +60,15 @@ Si B1 y B2 cumplen: «Siguiente: evaluación reservada de Crafter (2000–2009);
 - **(a) Atribución de B1 en tres tramos:** frustración (`ef9a235` → `7e52808`), exploración del 4c (`7e52808` → `b209a47`, último commit de `conducta/explorar-c`) y M6 (`b209a47` → `main`). Un tramo recibe la reparación solo si la parte 1 (Δ por tramo; el más negativo, o cualquiera con Δ ≤ −0,4 pp) y la parte 2 (mecanismo: primera madera, mesa y pico, y conducta ganadora en los latidos 1–100) señalan al mismo tramo. Si no coinciden, no se repara y lo decide el autor. Sin veredicto: estas semillas no vuelven a decidir. El veredicto de la reparación se tomará en Crafter 71–77.
 - **(b)** Desde el 6/12/2026, LavaGapS7, DistShift1 y DistShift2 son tareas de desarrollo de G4 y dejan de contar como transferencia. La transferencia de G4 se juzga en LavaCrossingS9N1 (reservada) y en tareas no vistas.
 
+## Reparación del 4c (encargo del 6/12/2026, rama `conducta/reparacion-4c`)
+
+Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_ATRIBUCION.md`, rama `diag/atribucion-fase`): el coste de B1 está en el tramo de la exploración del 4c (`7e52808` → `b209a47`), con la misma firma que en la puerta del propio 4c (plántulas y plantas). Escrito antes de medir.
+
+- **Reparación del 4c. Puerta tras el diagnóstico:** se sigue solo si el mecanismo es claro, es decir: (1) la diferencia entre 7e52808 y b209a47 va en el mismo sentido en las semillas 31, 32 y 33; (2) está en una cantidad que lleva a las plántulas o las plantas (intentos de recoger sobre hierba, o conducta ganadora en el Tribunal cuando hay algo útil al alcance); (3) admite una corrección general que no apaga la frontera. Veredicto en Crafter 71–77 con la regla de B1 (Δ frente a ef9a235 ≥ −0,3 pp y límite inferior ≥ −1,0 pp) y en MiniGrid 53–54 (ninguna tarea INFERIOR frente a main, niveles 1 y 2, con y sin manual). Un solo intento en validación.
+- El control de la próxima fase en Crafter usará las semillas 91–97, y las puertas de Crafter por paso, semillas sin usar en el desarrollo.
+
+**Resultado (6/12/2026; detalle en [`PASO_R4C.md`](PASO_R4C.md)).** Reparación del 4c: diagnóstico sin mecanismo claro (punto 1: los intentos de recoger sobre hierba bajan en 31, 32 y 33, pero los retoños recogidos y `collect_sapling` suben en la 31; punto 2: la conducta que gana a coger hierba no cambia de forma consistente, la frontera y la prueba ocupan el sitio del vecino más nuevo; punto 3: sin una conducta concreta, no hay corrección general que proponer); lo decide el autor (propuesta del revisor: segunda excepción con la revisión de puertas, y pasar a G4). La medición de `ef9a235` en 71–77 se canceló; 71–77 siguen sin usar para decidir.
+
 ## En paralelo (baratos, sin bloquear)
 
 - **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
