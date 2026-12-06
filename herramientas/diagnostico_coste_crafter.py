@@ -18,32 +18,43 @@ Tablas (``resumir``; la primera versión es la de referencia):
   (hasta su ``make_wood_pickaxe``), qué estrategias ganan en la otra versión en el mismo latido de la vida (las 5 primeras).
 - **A4.** Latidos de ``explorar`` · MOVER por tipo (prueba, frontera, vecino) y por tramo de la vida.
 
-M6c (A2), atribución por mecanismo (``divergencia``; la primera versión es la referencia, ``main``)::
+**Mecanismo de la madera** (``mecanismo``, encargo del 6/12/2026, atribución de B1). Por fichero (versión y semilla), sobre
+todos los episodios: cuartiles del latido de la primera madera (``collect_wood``), la primera mesa (``place_table``) y el
+primer pico (``make_wood_pickaxe``), con los episodios que no lo consiguen contados como «nunca» (∞; un cuartil que cae
+en ellos sale «—»), y la fracción que lo consigue; la estrategia ganadora en los latidos 1–100 (fracción de esos
+latidos, sumados todos los episodios) y las muertes por causa (``causa_muerte`` de ``evaluar_crafter.py``). Solo
+agregados.
 
-    python herramientas/diagnostico_coste_crafter.py divergencia coste_main_31.json coste_m6c_31.json
+    python herramientas/diagnostico_coste_crafter.py mecanismo diag_atrib_mec_ef9a_31.json diag_atrib_mec_p3_31.json ...
 
-Por vida (la vida ``g`` es el mismo mundo en las dos versiones, sin herencia), el primer latido en que la Acción ejecutada
-(verbo y objetivo) difiere y quién la propuso en la otra versión (estrategia, impulso, verbo; tipo de paso de ``explorar``;
-balbuceo, motivo «metas: probar a …»), clasificado por pieza: el balbuceo de curiosidad o la Estrategia ``estudiar`` al
-servicio de la intención «saber» (M6b; las piezas M6-1, M6-1b, M6-2 y M6-2b solo actúan a través de ella en Crafter), la
-exploración espacial del 4c (frontera o prueba) u otra. Se anota también qué cambió antes que la Acción: la intensidad de
-«saber», el conjunto de estrategias activas o el estado del azar del organismo. Tabla por pieza: vidas cuya primera
-divergencia gana, y Score y logros vigilados de esas vidas en las dos versiones.
+**Reparación del 4c, A** (``reparacion``, encargo del 6/12/2026). ``ejecutar`` guarda también, por latido, lo que el
+organismo percibía al decidir (lo de delante, retoños y madera del inventario, lo útil al alcance con el criterio de
+``Explorar._util``), el motivo de la Acción y, de los candidatos del Tribunal (``onda.notas["evaluados"]``), si había
+uno a coger hierba (el intento de recoger un retoño), a poner la mesa o a «coger lo útil» de ``explorar``, y si era el
+mejor puntuado. ``reparacion`` da, por versión y semilla: intentos de recoger sobre hierba, retoños y plantas; la
+conducta ganadora cuando hay algo útil al alcance o un candidato a coger hierba; el tiempo en la frontera frente al
+tiempo cerca de lo útil; lo mismo para la mesa; y, emparejando cada versión con la primera de su semilla, qué gana en
+los latidos en que la referencia recoge un retoño y la primera divergencia de cada vida.
+
+    python herramientas/diagnostico_coste_crafter.py reparacion r4c_diag_p3_31.json r4c_diag_4c_31.json ...
 """
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
 from collections import Counter, defaultdict
-from typing import Any, Dict, List, Optional, cast
+from typing import Any, Dict, List, Optional, Sequence, cast
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LOGROS = ("collect_wood", "place_table", "make_wood_pickaxe", "make_wood_sword", "collect_sapling")
 MADERA = re.compile(r"arbol|wood|place_table|lote mesa")
 TRAMOS = ((1, 100), (101, 500), (501, 2000), (2001, 10 ** 9))
-VIGILADOS = ("collect_sapling", "place_plant", "make_wood_pickaxe", "make_wood_sword")
+LOGROS_MADERA = ("collect_wood", "place_table", "make_wood_pickaxe")
+SEMILLAS_DESARROLLO = (31, 32, 33)
+TEMPRANO = 100            # latidos 1–100 de cada vida: la conducta ganadora al principio
 
 
 def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> None:
@@ -56,10 +67,11 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
 
     sys.path.append(AQUI)
     estado: Dict[str, Any] = {"ultimo": None}
-    if hasattr(Cuadricula, "ir_a_la_frontera"):       # desde el paso 4 (B2); main no lo tiene
+    original_frontera = getattr(Cuadricula, "ir_a_la_frontera", None)
+    if original_frontera is not None:       # desde el paso 4 (B2); ef9a235 y 7e52808 no lo tienen
         from diagnostico_paso4c import _frontera_o_prueba
 
-        original = Cuadricula.ir_a_la_frontera
+        original = original_frontera
 
         def ir_a_la_frontera(cuerpo: Any, ctx: Any) -> Optional[str]:
             lugar = original(cuerpo, ctx)
@@ -74,8 +86,8 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
     vivir = Organismo.vivir
 
     def vivir_con_gancho(org: Any, n: int, al_latir: Any = None) -> int:
-        vida: Dict[str, Any] = {"origen": [], "madera": [], "explorar": {}, "logros": {},
-                                "acc": [], "gana": [], "est": [], "saber": [], "azar": []}
+        vida: Dict[str, Any] = {"origen": [], "madera": [], "explorar": {}, "logros": {}, "motivo": [], "delante": [],
+                                "retono": [], "madera_inv": [], "tribunal": [], "util": []}
         vidas.append(vida)
 
         def gancho(o: Any, onda: Any) -> None:
@@ -85,6 +97,16 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
             a = onda.ef("Accion").get("Accion")
             origen = _origen(onda, a) if a is not None else "sin acción"
             vida["origen"].append(codigos.setdefault(origen, len(codigos)))
+            # Reparación del 4c (A): lo que el organismo percibía al decidir (la Propiocepción «yo» de este latido),
+            # el motivo de la Acción, lo útil al alcance y qué candidatos tuvo el Tribunal.
+            p = percepcion(onda)
+            motivo = _sin_cifras(str(a.carga.get("motivo", ""))) if a is not None else ""
+            vida["motivo"].append(codigos.setdefault(motivo, len(codigos)))
+            vida["delante"].append(codigos.setdefault(p["delante"], len(codigos)))
+            vida["retono"].append(p["retono"])
+            vida["madera_inv"].append(p["madera"])
+            vida["util"].append(codigos.setdefault(p["util"], len(codigos)))
+            vida["tribunal"].append(tribunal(onda.notas.get("evaluados") or []))
             if a is not None and MADERA.search(str(a.carga.get("motivo", ""))):
                 vida["madera"].append(t)
             if origen == "explorar · MOVER":
@@ -95,38 +117,92 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
                     tipo = "vecino"
                 vida["explorar"][t] = tipo
             estado["ultimo"] = None
-            # M6c (A2): canales para la divergencia frente a la referencia
-            if a is not None:
-                c = a.carga
-                verbo = getattr(c.get("verbo"), "value", c.get("verbo"))
-                vida["acc"].append(codigos.setdefault(f"acc:{verbo} {c.get('objetivo')}", len(codigos)))
-                est_id = (c.get("origen") or {}).get("estrategia", "")
-                est = onda.estrategias.get(est_id) if est_id else None
-                quien = (f"{est.carga.get('nombre')}:{est.carga.get('impulso')}" if est is not None
-                         else (str(est_id).split(":")[0] if est_id else str(c.get("motivo", "?"))[:30]))
-                if str(c.get("motivo", "")).startswith("metas: probar a "):
-                    quien += " (probar)"
-                vida["gana"].append(codigos.setdefault(f"gana:{quien} · {verbo}", len(codigos)))
-            else:
-                vida["acc"].append(codigos.setdefault("acc:—", len(codigos)))
-                vida["gana"].append(codigos.setdefault("gana:sin acción", len(codigos)))
-            activas = sorted(f"{p.sistema}:{p.carga.get('impulso')}:{p.carga.get('nombre')}" for p in onda.estrategias.values())
-            vida["est"].append(codigos.setdefault("est:" + "|".join(activas), len(codigos)))
-            sab = onda.ef("Intencion").get("saber")
-            vida["saber"].append(round(float(sab.carga["intensidad"]), 4) if sab is not None else -1.0)
-            vida["azar"].append(hash(o.azar._rng.getstate()) % (2 ** 31))
             for logro in o.mundo.logros():
                 vida["logros"].setdefault(logro, t)
         return cast(int, vivir(org, n, al_latir=gancho))
 
     Organismo.vivir = vivir_con_gancho   # type: ignore[method-assign]
-    res = ec.evaluar(pasos, semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0, constantes=False)
+    try:
+        res = ec.evaluar(pasos, semilla, sin_herencia=True, manual="estricto", quiet=True, plazo_logico=40.0,
+                         constantes=False)
+    finally:                             # los ganchos no se quedan puestos (p. ej., en los tests)
+        Organismo.vivir = vivir          # type: ignore[method-assign]
+        if original_frontera is not None:
+            Cuadricula.ir_a_la_frontera = original_frontera   # type: ignore[method-assign]
+    episodios = res.get("por_episodio", [])
+    if len(episodios) != len(vidas):
+        raise RuntimeError(f"{len(vidas)} vidas con gancho y {len(episodios)} episodios en evaluar_crafter")
+    for vida, ep in zip(vidas, episodios, strict=True):
+        vida["causa_muerte"] = ep.get("causa_muerte") if ep.get("causa_muerte") is not None else (
+            "cortado por presupuesto" if ep.get("vivo") else "desconocida")
     with open(salida, "w", encoding="utf-8") as f:
         json.dump({"herramienta": "diagnostico_coste_crafter.py", "version": version, "raiz": raiz, "semilla": semilla,
                    "pasos": pasos, "score": res.get("score"), "latidos_cortados": res.get("latidos_cortados"),
-                   "tasas_logros": res.get("tasas_logros"), "codigos": {v: k for k, v in codigos.items()},
-                   "vidas": vidas}, f, ensure_ascii=False)
+                   "commit": res.get("commit"), "arbol_limpio": res.get("arbol_limpio"),
+                   "tasas_logros": res.get("tasas_logros"), "causas_muerte": res.get("causas_muerte"),
+                   "codigos": {v: k for k, v in codigos.items()}, "vidas": vidas}, f, ensure_ascii=False)
     print(f"{version}: {len(vidas)} vidas, Score {res.get('score')}, guardado en {salida}")
+
+
+CIFRAS = re.compile(r"-?\d+(?:[.,]\d+)?")
+CLASES_TRIBUNAL = ("hierba", "mesa", "util")   # candidatos que se siguen en el Tribunal (reparación del 4c, A)
+MESA = re.compile(r"place_table|mesa")
+
+
+def _sin_cifras(texto: str) -> str:
+    """El motivo sin cifras (ids con posición, pasos de ruta), para agruparlo."""
+    return CIFRAS.sub("#", texto)[:120]
+
+
+def percepcion(onda: Any) -> Dict[str, Any]:
+    """Lo que el organismo percibía al decidir en este latido: lo de delante, retoños y madera del inventario (la
+    Propiocepción «yo», con las claves del juego: ``sapling`` y ``wood``) y lo útil al alcance con el mismo criterio
+    que ``Explorar._util`` (un Objeto al alcance con recurso ≥ 0,4 y peligro < 0,3; el de más recurso + novedad), o «»
+    si no hay."""
+    yo = onda.ev("Propiocepcion").get("yo")
+    carga = dict(yo.carga) if yo is not None else {}
+    inv = carga.get("inventario") or {}
+    delante = (carga.get("cuerpo") or {}).get("delante")
+    util = [o for o in onda.ev("Objeto").values()
+            if o.rasgo("proximidad") >= 0.9 and o.rasgo("recurso") >= 0.4 and o.rasgo("peligro") < 0.3]
+    mejor = max(util, key=lambda o: o.rasgo("recurso") + o.rasgo("novedad")) if util else None
+    return {"delante": str(delante.get("clase")) if isinstance(delante, dict) and delante.get("clase") else "",
+            "retono": int(float(inv.get("sapling", inv.get("retoño", 0)) or 0)),
+            "madera": int(float(inv.get("wood", inv.get("madera", 0)) or 0)),
+            "util": mejor.clase if mejor is not None else ""}
+
+
+def clase_candidato(e: Dict[str, Any]) -> Optional[str]:
+    """La clase de un candidato del Tribunal (``onda.notas["evaluados"]``) que sigue el diagnóstico, o None:
+    «hierba» (COGER sobre hierba: el intento de recoger un retoño), «mesa» (USAR para poner la mesa) y «util» (la
+    propuesta «coger lo útil al alcance» de ``explorar``)."""
+    verbo, objetivo, motivo = str(e.get("verbo", "")), str(e.get("objetivo", "")), str(e.get("motivo", ""))
+    if verbo == "COGER" and objetivo.startswith("hierba"):
+        return "hierba"
+    if verbo == "USAR" and MESA.search(objetivo + " " + motivo):
+        return "mesa"
+    if motivo.startswith("curiosidad: coger"):
+        return "util"
+    return None
+
+
+def tribunal(evaluados: Sequence[Dict[str, Any]]) -> int:
+    """Codifica, para cada clase de ``CLASES_TRIBUNAL``, si había un candidato de esa clase (1) y si era el mejor
+    puntuado (2), o 0, en base 3 (``estado(codigo, clase)`` lo lee). El mejor puntuado es ``evaluados[0]`` (el Tribunal
+    los ordena por puntuación; un casi empate lo decide el azar y el acecho puede aplazarlo: no se distingue)."""
+    estados = [0] * len(CLASES_TRIBUNAL)
+    for i, e in enumerate(evaluados):
+        c = clase_candidato(e)
+        if c is None:
+            continue
+        k = CLASES_TRIBUNAL.index(c)
+        estados[k] = max(estados[k], 2 if i == 0 else 1)
+    return sum(s * 3 ** k for k, s in enumerate(estados))
+
+
+def estado(codigo: int, clase: str) -> int:
+    """0: sin candidato de ``clase``; 1: lo había y no era el mejor; 2: era el mejor (ver ``tribunal``)."""
+    return (codigo // 3 ** CLASES_TRIBUNAL.index(clase)) % 3
 
 
 def _cargar(ruta: str) -> Dict[str, Any]:
@@ -135,9 +211,9 @@ def _cargar(ruta: str) -> Dict[str, Any]:
     cod = {int(k): v for k, v in d["codigos"].items()}
     for v in d["vidas"]:
         v["origen"] = [cod[c] for c in v["origen"]]
-        for canal in ("acc", "gana", "est"):
-            if canal in v:
-                v[canal] = [cod[c] for c in v[canal]]
+        for campo in ("motivo", "delante", "util"):
+            if campo in v:
+                v[campo] = [cod[c] for c in v[campo]]
         v["explorar"] = {int(k): t for k, t in v["explorar"].items()}
     return cast(Dict[str, Any], d)
 
@@ -228,78 +304,280 @@ def resumir(rutas: List[str]) -> int:
     return 0
 
 
-def _primera(a: List[Any], b: List[Any]) -> Optional[int]:
-    """Índice (desde 0) del primer elemento distinto, o el final de la más corta si una acaba antes; None si son iguales."""
-    for i, (x, y) in enumerate(zip(a, b, strict=False)):
-        if x != y:
-            return i
-    return None if len(a) == len(b) else min(len(a), len(b))
+def cuartiles(valores: Sequence[float]) -> List[float]:
+    """Cuartiles 1, 2 y 3 por rango (el menor valor con al menos q · n valores ≤ él; tipo 1 de Hyndman y Fan, 1996).
+    Admite ``math.inf`` (episodios que no lo consiguen): un cuartil que cae en ellos es inf. Sin valores, [inf] × 3."""
+    xs = sorted(valores)
+    n = len(xs)
+    if n == 0:
+        return [float("inf")] * 3
+    return [xs[min(n - 1, _rango(q, n) - 1)] for q in (0.25, 0.5, 0.75)]
 
 
-def _pieza(gana: str, tipo: Optional[str]) -> str:
-    """La pieza a la que se atribuye la Acción que gana en la otra versión en el latido de la divergencia."""
-    gana = gana.removeprefix("gana:")
-    if ":saber" in gana and "perseguir_metas" in gana:
-        return "«saber»: balbuceo de curiosidad (M6b)"
-    if ":saber" in gana:
-        return "«saber»: " + gana.split(":")[0]
-    if gana.startswith("explorar") and tipo in ("frontera", "prueba"):
-        return f"exploración espacial del 4c ({tipo})"
-    if "(probar)" in gana:
-        return "balbuceo de G3-b"
-    return "otra"
+def _rango(q: float, n: int) -> int:
+    """Rango (base 1) del cuantil q en n valores: el menor k ≥ 1 con k ≥ q · n."""
+    return max(1, math.ceil(q * n))
 
 
-def _score_vidas(vidas: List[Dict[str, Any]], logros: List[str]) -> float:
-    from resumen_evaluacion import _score
+def mecanismo_de(d: Dict[str, Any]) -> Dict[str, Any]:
+    """Agregados del mecanismo de la madera de un fichero de ``ejecutar`` (ver el docstring del módulo)."""
+    vidas = d["vidas"]
+    n = len(vidas)
+    res: Dict[str, Any] = {"version": d["version"], "semilla": d["semilla"], "episodios": n, "score": d.get("score"),
+                           "latidos_cortados": d.get("latidos_cortados"), "logros": {}}
+    for logro in LOGROS_MADERA:
+        ts = [float(v["logros"][logro]) if logro in v["logros"] else float("inf") for v in vidas]
+        res["logros"][logro] = {"cuartiles": cuartiles(ts), "consiguen": sum(1 for t in ts if t != float("inf"))}
+    temprano: Counter = Counter()
+    for v in vidas:
+        for o in v["origen"][:TEMPRANO]:
+            temprano[_conducta(o)] += 1
+    res["temprano"] = dict(temprano)
+    res["causas"] = dict(Counter(str(v.get("causa_muerte", "desconocida")) for v in vidas))
+    return res
 
-    return _score([100.0 * sum(1 for v in vidas if lg in v["logros"]) / len(vidas) for lg in logros]) if vidas else 0.0
+
+def _conducta(origen: str) -> str:
+    """La estrategia de «estrategia · verbo» (o «sin candidatos», «sin acción»)."""
+    return origen.split(" · ")[0]
 
 
-def divergencia(rutas: List[str]) -> int:
-    sys.path.append(AQUI)
-    ref, otra = _cargar(rutas[0]), _cargar(rutas[1])
-    logros = sorted(set(ref.get("tasas_logros") or {}) | set(otra.get("tasas_logros") or {}))
-    n = min(len(ref["vidas"]), len(otra["vidas"]))
-    print(f"## M6c (A2) · primera divergencia por vida · {otra['version']} frente a {ref['version']}, semilla {ref['semilla']}, "
-          f"{n} vidas comunes\n")
-    grupos: Dict[str, List[int]] = defaultdict(list)
-    antes: Counter = Counter()
-    latidos: Dict[str, List[int]] = defaultdict(list)
-    for g in range(n):
-        a, b = ref["vidas"][g], otra["vidas"][g]
-        t = _primera(a["acc"], b["acc"])
-        if t is None:
-            grupos["sin divergencia"].append(g)
-            continue
-        if t >= len(b["gana"]):
-            pieza = "la vida acaba antes en " + otra["version"]
-        else:
-            pieza = _pieza(b["gana"][t], b["explorar"].get(t + 1))
-            if pieza == "otra":
-                pieza = "otra: " + b["gana"][t].removeprefix("gana:").replace("explorar:exploracion", "explorar (vecino)")
-        grupos[pieza].append(g)
-        latidos[pieza].append(t + 1)
-        previos = [nombre for nombre, canal in (("«saber»", "saber"), ("estrategias", "est"), ("azar", "azar"))
-                   if (u := _primera(a[canal], b[canal])) is not None and u < t]
-        antes[" + ".join(previos) or "nada"] += 1
-    print(f"| Pieza que gana el primer latido distinto en {otra['version']} | Vidas | Latido (mediana) | "
-          f"Score {ref['version']} | Score {otra['version']} | " + " | ".join(VIGILADOS) + " |")
-    print("|---|---|---|---|---|" + "---|" * len(VIGILADOS))
-    for pieza, gs in sorted(grupos.items(), key=lambda kv: -len(kv[1])):
-        va, vb = [ref["vidas"][g] for g in gs], [otra["vidas"][g] for g in gs]
-        ts = sorted(latidos[pieza])
-        med = str(ts[len(ts) // 2]) if ts else "—"
-        celdas = [f"{100 * sum(lg in v['logros'] for v in va) / len(va):.0f} → {100 * sum(lg in v['logros'] for v in vb) / len(vb):.0f}"
-                  for lg in VIGILADOS]
-        print(f"| {pieza} | {len(gs)} | {med} | {_score_vidas(va, logros):.2f} | {_score_vidas(vb, logros):.2f} | "
+def _q(x: float) -> str:
+    return "—" if x == float("inf") else f"{x:.0f}"
+
+
+def mecanismo(rutas: List[str], n_conductas: int = 10) -> int:
+    ms = [mecanismo_de(_cargar(r)) for r in rutas]
+    print("## Mecanismo de la madera: primer latido (cuartiles 1 · 2 · 3 sobre todos los episodios; «—», cuartil en "
+          "los que no lo consiguen) y fracción que lo consigue\n")
+    print("| Versión | Semilla | Episodios | Score | Cortados | " + " | ".join(LOGROS_MADERA) + " |")
+    print("|---|---|---|---|---|" + "---|" * len(LOGROS_MADERA))
+    for m in ms:
+        celdas = []
+        for logro in LOGROS_MADERA:
+            c = m["logros"][logro]
+            celdas.append(" · ".join(_q(x) for x in c["cuartiles"]) + f" ({100 * c['consiguen'] / max(1, m['episodios']):.1f} %)")
+        print(f"| {m['version']} | {m['semilla']} | {m['episodios']} | {m['score']} | {m['latidos_cortados']} | "
               + " | ".join(celdas) + " |")
-    print(f"\nScore de las {n} vidas comunes: {ref['version']} {_score_vidas(ref['vidas'][:n], logros):.2f}, "
-          f"{otra['version']} {_score_vidas(otra['vidas'][:n], logros):.2f} (logros: % de vidas, {ref['version']} → "
-          f"{otra['version']})\n")
-    print("| Qué cambió antes que la Acción (vidas con divergencia) | Vidas |\n|---|---|")
-    for k, c in antes.most_common():
-        print(f"| {k} | {c} |")
+    total: Counter = Counter()
+    for m in ms:
+        total.update(m["temprano"])
+    orden = [k for k, _ in total.most_common(n_conductas)]
+    print(f"\n## Conducta ganadora en los latidos 1–{TEMPRANO} (% de esos latidos, todos los episodios)\n")
+    print("| Versión | Semilla | Latidos | " + " | ".join(orden) + " | resto |")
+    print("|---|---|---|" + "---|" * (len(orden) + 1))
+    for m in ms:
+        tot = sum(m["temprano"].values())
+        resto = tot - sum(m["temprano"].get(k, 0) for k in orden)
+        print(f"| {m['version']} | {m['semilla']} | {tot} | " + " | ".join(
+            f"{100 * m['temprano'].get(k, 0) / max(1, tot):.1f}" for k in orden) + f" | {100 * resto / max(1, tot):.1f} |")
+    causas: Counter = Counter()
+    for m in ms:
+        causas.update(m["causas"])
+    corden = [k for k, _ in causas.most_common()]
+    print("\n## Muertes por causa (episodios; % del total)\n")
+    print("| Versión | Semilla | " + " | ".join(corden) + " |")
+    print("|---|---|" + "---|" * len(corden))
+    for m in ms:
+        print(f"| {m['version']} | {m['semilla']} | " + " | ".join(
+            f"{m['causas'].get(k, 0)} ({100 * m['causas'].get(k, 0) / max(1, m['episodios']):.1f})" for k in corden) + " |")
+    return 0
+
+
+MADERA_MESA = 1   # madera para la mesa; ``ejecutar`` no la usa. Se lee de crafter (``_madera_mesa``) al resumir.
+
+
+def _madera_mesa() -> int:
+    try:
+        import crafter
+        return int(crafter.constants.place["table"]["uses"]["wood"])
+    except Exception:          # sin crafter instalado (tests): el valor por defecto
+        return MADERA_MESA
+
+
+def _tipo_explorar(v: Dict[str, Any], t: int) -> str:
+    return str(v["explorar"].get(t, ""))
+
+
+def cantidades(d: Dict[str, Any], madera_mesa: int) -> Dict[str, Any]:
+    """Cantidades del diagnóstico de la reparación del 4c (A) para un fichero de ``ejecutar`` (versión y semilla).
+    Latidos ``t`` = 1…n de cada vida; lo percibido es el del latido (antes de actuar). Un retoño recogido en ``t`` es
+    una subida del inventario de ``t`` a ``t + 1``; una planta puesta, una bajada con la acción USAR."""
+    r: Dict[str, Any] = {"version": d["version"], "semilla": d["semilla"], "episodios": len(d["vidas"]),
+                         "score": d.get("score"), "latidos_cortados": d.get("latidos_cortados")}
+    lat = 0
+    c: Counter = Counter()
+    gana_hierba_pierde: Counter = Counter()   # quién gana cuando había candidato a coger hierba y no fue el mejor
+    gana_util: Counter = Counter()            # quién gana cuando hay algo útil al alcance (percepción)
+    gana_mesa_pierde: Counter = Counter()
+    gana_mesa_posible: Counter = Counter()
+    for v in d["vidas"]:
+        n = len(v["origen"])
+        lat += n
+        mesa_hecha = v["logros"].get("place_table", 10 ** 9)
+        for i in range(n):
+            t = i + 1
+            o = v["origen"][i]
+            verbo = o.split(" · ")[-1]
+            est = _conducta(o)
+            delante = v["delante"][i]
+            if verbo == "COGER" and delante == "hierba":
+                c["intentos_hierba"] += 1
+                c[f"intentos_hierba · {est}"] += 1
+            if i + 1 < n:
+                if v["retono"][i + 1] > v["retono"][i]:
+                    c["retonos"] += 1
+                elif v["retono"][i + 1] < v["retono"][i] and verbo == "USAR":
+                    c["plantas"] += 1
+            tr = v["tribunal"][i]
+            h = estado(tr, "hierba")
+            if h:
+                c["cand_hierba"] += 1
+                if h == 2:
+                    c["cand_hierba_mejor"] += 1
+                else:
+                    gana_hierba_pierde[o] += 1
+            if v["util"][i]:
+                c["util"] += 1
+                gana_util[est] += 1
+            tipo = _tipo_explorar(v, t)
+            if tipo:
+                c[f"explorar_{tipo}"] += 1
+            if t <= mesa_hecha and v["madera_inv"][i] >= madera_mesa:   # el latido en que la pone, incluido
+                c["mesa_posible"] += 1
+                gana_mesa_posible[est] += 1
+                m = estado(tr, "mesa")
+                if m:
+                    c["cand_mesa"] += 1
+                    if m == 2:
+                        c["cand_mesa_mejor"] += 1
+                    else:
+                        gana_mesa_pierde[o] += 1
+    r.update({"latidos": lat, "c": dict(c), "gana_hierba_pierde": dict(gana_hierba_pierde),
+              "gana_util": dict(gana_util), "gana_mesa_pierde": dict(gana_mesa_pierde),
+              "gana_mesa_posible": dict(gana_mesa_posible)})
+    n = max(1, len(d["vidas"]))
+    r["frac_logro"] = {lg: 100 * sum(1 for v in d["vidas"] if lg in v["logros"]) / n
+                       for lg in ("collect_sapling", "place_plant", "place_table", "collect_wood")}
+    return r
+
+
+def emparejados(ref: Dict[str, Any], nueva: Dict[str, Any]) -> Dict[str, Any]:
+    """Hipótesis de A: en los latidos en que ``ref`` recoge un retoño, qué gana en ``nueva`` en el mismo latido de la
+    misma vida (el mundo de la vida ``g`` es el mismo en las dos: sin herencia), y la primera divergencia de cada vida
+    (primer latido con otra estrategia, verbo o motivo): qué ganaba en cada versión."""
+    gana: Counter = Counter()
+    sin_latido = 0
+    diverg: Counter = Counter()
+    diverg_nueva: Counter = Counter()
+    lat_div: List[int] = []
+    for vr, vn in zip(ref["vidas"], nueva["vidas"], strict=False):   # vidas comunes
+        for i in range(len(vr["origen"]) - 1):
+            if vr["retono"][i + 1] > vr["retono"][i]:
+                if i < len(vn["origen"]):
+                    gana[vn["origen"][i]] += 1
+                else:
+                    sin_latido += 1
+        m = min(len(vr["origen"]), len(vn["origen"]))
+        k = next((i for i in range(m) if (vr["origen"][i], vr["motivo"][i]) != (vn["origen"][i], vn["motivo"][i])), None)
+        if k is not None:
+            lat_div.append(k + 1)
+            diverg[(vr["origen"][k], vn["origen"][k])] += 1
+            diverg_nueva[_conducta(vn["origen"][k])] += 1
+    return {"gana": dict(gana), "sin_latido": sin_latido, "divergencias": diverg, "diverg_nueva": diverg_nueva,
+            "lat_div": sorted(lat_div), "vidas": min(len(ref["vidas"]), len(nueva["vidas"]))}
+
+
+def _pct(a: float, b: float) -> str:
+    return f"{100 * a / b:.1f}" if b else "—"
+
+
+def _por_mil(a: float, b: float) -> str:
+    return f"{1000 * a / b:.2f}" if b else "—"
+
+
+def _top(cnt: Dict[Any, int], k: int = 4) -> str:
+    tot = sum(cnt.values())
+    return "; ".join(f"{key} {_pct(n, tot)} %" for key, n in Counter(cnt).most_common(k)) if tot else "—"
+
+
+def reparacion(rutas: List[str]) -> int:
+    """Tablas del diagnóstico de la reparación del 4c (A). ``rutas``: ficheros de ``ejecutar``; se emparejan por semilla
+    la primera versión (referencia) con cada una de las demás."""
+    mm = _madera_mesa()
+    ds = [_cargar(r) for r in rutas]
+    qs = [cantidades(d, mm) for d in ds]
+    print(f"## Reparación del 4c · A: cantidades por versión y semilla (latidos de todas las vidas; madera para la mesa: {mm})\n")
+    print("| Versión | Semilla | Vidas | Latidos | Score | Cortados | collect_sapling (% vidas) | place_plant (% vidas) | "
+          "place_table (% vidas) | Intentos de recoger sobre hierba (‰ latidos) | Retoños recogidos (‰) | Plantas puestas (‰) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for q in qs:
+        c, lat = q["c"], q["latidos"]
+        f = q["frac_logro"]
+        print(f"| {q['version']} | {q['semilla']} | {q['episodios']} | {lat} | {q['score']} | {q['latidos_cortados']} | "
+              f"{f['collect_sapling']:.1f} | {f['place_plant']:.1f} | {f['place_table']:.1f} | "
+              f"{_por_mil(c.get('intentos_hierba', 0), lat)} | {_por_mil(c.get('retonos', 0), lat)} | "
+              f"{_por_mil(c.get('plantas', 0), lat)} |")
+    print("\n### Intentos de recoger sobre hierba por estrategia (‰ latidos)\n")
+    ests = sorted({k.split(" · ", 1)[1] for q in qs for k in q["c"] if k.startswith("intentos_hierba · ")})
+    print("| Versión | Semilla | " + " | ".join(ests) + " |")
+    print("|---|---|" + "---|" * len(ests))
+    for q in qs:
+        print(f"| {q['version']} | {q['semilla']} | " + " | ".join(
+            _por_mil(q["c"].get(f"intentos_hierba · {e}", 0), q["latidos"]) for e in ests) + " |")
+    print("\n### Tribunal: candidato a coger hierba (lo útil al alcance para el retoño)\n")
+    print("| Versión | Semilla | Latidos con candidato (% latidos) | Es el mejor puntuado (% de esos) | "
+          "Cuando no lo es, gana (% de esos latidos) |")
+    print("|---|---|---|---|---|")
+    for q in qs:
+        c, lat = q["c"], q["latidos"]
+        print(f"| {q['version']} | {q['semilla']} | {_pct(c.get('cand_hierba', 0), lat)} | "
+              f"{_pct(c.get('cand_hierba_mejor', 0), c.get('cand_hierba', 0))} | {_top(q['gana_hierba_pierde'])} |")
+    print("\n### Conducta ganadora cuando hay algo útil al alcance (Objeto al alcance con recurso ≥ 0,4 y peligro < 0,3)\n")
+    print("| Versión | Semilla | Latidos con algo útil al alcance (% latidos) | Gana (% de esos latidos) |")
+    print("|---|---|---|---|")
+    for q in qs:
+        print(f"| {q['version']} | {q['semilla']} | {_pct(q['c'].get('util', 0), q['latidos'])} | {_top(q['gana_util'], 5)} |")
+    print("\n### Tiempo en la frontera frente a tiempo cerca de lo útil (% latidos)\n")
+    print("| Versión | Semilla | explorar · MOVER: frontera | prueba | vecino | Algo útil al alcance | "
+          "Candidato a coger hierba |")
+    print("|---|---|---|---|---|---|---|")
+    for q in qs:
+        c, lat = q["c"], q["latidos"]
+        print(f"| {q['version']} | {q['semilla']} | {_pct(c.get('explorar_frontera', 0), lat)} | "
+              f"{_pct(c.get('explorar_prueba', 0), lat)} | {_pct(c.get('explorar_vecino', 0), lat)} | "
+              f"{_pct(c.get('util', 0), lat)} | {_pct(c.get('cand_hierba', 0), lat)} |")
+    print(f"\n### La mesa: latidos con madera ≥ {mm} y aún sin mesa en la vida\n")
+    print("| Versión | Semilla | Latidos así (por vida) | Con candidato a poner la mesa (% de esos) | Es el mejor (% con "
+          "candidato) | Gana en esos latidos (%) | Cuando el candidato no es el mejor, gana (%) |")
+    print("|---|---|---|---|---|---|---|")
+    for q in qs:
+        c = q["c"]
+        print(f"| {q['version']} | {q['semilla']} | {c.get('mesa_posible', 0) / max(1, q['episodios']):.1f} | "
+              f"{_pct(c.get('cand_mesa', 0), c.get('mesa_posible', 0))} | "
+              f"{_pct(c.get('cand_mesa_mejor', 0), c.get('cand_mesa', 0))} | {_top(q['gana_mesa_posible'])} | "
+              f"{_top(q['gana_mesa_pierde'])} |")
+    ref_por_semilla: Dict[Any, Dict[str, Any]] = {}
+    for d in ds:
+        ref_por_semilla.setdefault(d["semilla"], d)
+    print("\n### Hipótesis: en los latidos en que la referencia recoge un retoño, qué gana en la otra versión (mismo "
+          "latido de la misma vida)\n")
+    print("| Semilla | Referencia → versión | Latidos | Gana en la versión (%) | Vida ya acabada |")
+    print("|---|---|---|---|---|")
+    pares = [(ref_por_semilla[d["semilla"]], d) for d in ds if d is not ref_por_semilla[d["semilla"]]]
+    emp = [(r, d, emparejados(r, d)) for r, d in pares]
+    for r, d, e in emp:
+        print(f"| {d['semilla']} | {r['version']} → {d['version']} | {sum(e['gana'].values())} | {_top(e['gana'], 5)} | "
+              f"{e['sin_latido']} |")
+    print("\n### Primera divergencia de cada vida (primer latido con otra estrategia, verbo o motivo)\n")
+    print("| Semilla | Referencia → versión | Vidas que divergen / comunes | Latido (cuartiles) | Gana en la versión (%) | "
+          "Pares más frecuentes (referencia → versión) |")
+    print("|---|---|---|---|---|---|")
+    for r, d, e in emp:
+        qd = " · ".join(_q(x) for x in cuartiles([float(x) for x in e["lat_div"]]))
+        pares_txt = "; ".join(f"{a} → {b} ({n})" for (a, b), n in e["divergencias"].most_common(3))
+        print(f"| {d['semilla']} | {r['version']} → {d['version']} | {len(e['lat_div'])} / {e['vidas']} | {qd} | "
+              f"{_top(e['diverg_nueva'], 4)} | {pares_txt} |")
     return 0
 
 
@@ -314,16 +592,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--salida", required=True)
     r = sub.add_parser("resumir")
     r.add_argument("rutas", nargs="+")
-    dv = sub.add_parser("divergencia")
-    dv.add_argument("rutas", nargs=2)
+    mec = sub.add_parser("mecanismo")
+    mec.add_argument("rutas", nargs="+")
+    rep = sub.add_parser("reparacion")
+    rep.add_argument("rutas", nargs="+")
     args = p.parse_args(argv)
     if args.orden == "ejecutar":
-        if args.semilla not in (31, 32):
-            p.error("el diagnóstico solo usa las semillas de desarrollo 31 y 32")
+        if args.semilla not in SEMILLAS_DESARROLLO:
+            p.error("el diagnóstico solo usa las semillas de desarrollo 31, 32 y 33")
         ejecutar(args.raiz, args.version, args.semilla, args.pasos, args.salida)
         return 0
-    if args.orden == "divergencia":
-        return divergencia(args.rutas)
+    if args.orden == "mecanismo":
+        return mecanismo(args.rutas)
+    if args.orden == "reparacion":
+        return reparacion(args.rutas)
     return resumir(args.rutas)
 
 
