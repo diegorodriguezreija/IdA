@@ -69,6 +69,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         self._diferido: List[Tuple[str, Dict[str, Any], float]] = []   # ("manual" | "legado", datos, tasa)
         self.heredados = 0                                             # hechos heredados, con los de las secciones
         self.reabiertos: Set[Tuple[Verbo, str]] = set()                # M6-1: pares que una sorpresa ha reabierto
+        self.tocadas: Set[str] = set()                                 # L2: clases sobre las que se actuó en esta vida
 
     @property
     def activa(self) -> bool:
@@ -187,10 +188,12 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
     # Paso del linaje (L2). Dueño: la Memoria. Lo no demostrado pasa al linaje como previo (``Proposicion.c_her``,
     # ``w_her``), una fuente más de la confianza, como la autoridad del manual:
     # - PESO_HERENCIA: cada experiencia de un antepasado pesa esto frente a 1 de una propia (lo heredado pesa menos que lo
-    #   vivido) y, en cada generación en que no se confirma, el previo se multiplica por él (se atenúa). Valor por defecto
-    #   0,5: la mitad, el más simple por debajo de 1; no se ajusta midiendo.
-    # - PESO_MINIMO_HERENCIA: por debajo de este peso el previo no pasa (lo nunca confirmado desaparece). 0,25 =
-    #   PESO_HERENCIA²: una sola experiencia sobrevive dos generaciones sin confirmarse.
+    #   vivido) y, en cada generación en que se toca la clase sin confirmarlo, el previo se multiplica por él (se
+    #   atenúa; iteración 2: sin exposición no hay extinción). Valor por defecto 0,5: la mitad, el más simple por debajo
+    #   de 1; no se ajusta midiendo.
+    # - PESO_MINIMO_HERENCIA: por debajo de este peso el previo no pasa (lo que se toca y nunca se confirma desaparece).
+    #   0,25 = PESO_HERENCIA²: una sola experiencia sobrevive dos generaciones que la tocan sin confirmarla.
+    # Lo demostrado se hereda como hoy y lleva además su peso de linaje («peso»), que solo usa el legado siguiente.
     # Biología: el efecto Baldwin (lo aprendido de una vez por muchos guía a los siguientes) y la herencia del miedo a un
     # olor en dos generaciones (Dias y Ressler, 2014), que se apaga si no se vuelve a vivir.
     PESO_HERENCIA = 0.5
@@ -203,7 +206,8 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         peso llega a ``PESO_MINIMO_HERENCIA``."""
         legado: Dict[str, Any] = {
             "proposiciones": [
-                {"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(p.confianza, 3)}
+                {"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(p.confianza, 3),
+                 "peso": round(max(self.PESO_MINIMO_HERENCIA, p.evidencia_linaje(self.PESO_HERENCIA, p.sujeto in self.tocadas)[1]), 3)}
                 for p in self.saber.values()
                 if p.estado(ahora) == EstadoSaber.DEMOSTRADA
             ],
@@ -217,7 +221,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         for p in self.saber.values():
             if p.estado(ahora) == EstadoSaber.DEMOSTRADA:
                 continue
-            c, w = p.evidencia_linaje(self.PESO_HERENCIA)
+            c, w = p.evidencia_linaje(self.PESO_HERENCIA, p.sujeto in self.tocadas)
             if w >= self.PESO_MINIMO_HERENCIA:
                 previos.append({"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(c, 3), "peso": round(w, 3)})
         if previos:
@@ -249,7 +253,9 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             p = Proposicion(d["sujeto"], Relacion[d["relacion"]], confianza=float(d["confianza"]) * 0.8)
             p.confirmaciones = Proposicion.CONFIRMACIONES_MINIMAS - 1
             p.heredada = True
-            p.previas, p.c_previas = p.confirmaciones, p.c_exp   # L2: con qué llegó, para el legado siguiente
+            p.previas = p.confirmaciones   # L2: con qué llegó, para el legado siguiente (no cambia la confianza)
+            p.c_previas = float(d["confianza"])
+            p.w_previas = float(d.get("peso", self.PESO_HERENCIA * p.previas))
             if existente is not None and existente.c_aut is not None:   # lo del manual se conserva como autoridad
                 p.c_aut, p.w_aut = existente.c_aut, existente.w_aut
             self.saber[clave] = p

@@ -158,17 +158,29 @@ def test_lo_no_demostrado_pasa_como_previo_con_menos_peso() -> None:
     assert p.estado(100) == EstadoSaber.HIPOTESIS
 
 
-def test_el_previo_se_atenua_sin_confirmacion_hasta_desaparecer() -> None:
-    mem = Memoria()
-    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
-    legado, pesos = mem.legado(100), []
-    for _ in range(3):                                                           # generaciones sin confirmarlo
+def _generaciones(legado: Dict[str, Any], n: int, tocar: bool) -> list:
+    pesos = []
+    for _ in range(n):
         hija = Memoria()
         hija.heredar(legado)
+        if tocar:                                                                # la toca sin que baje la necesidad
+            hija.aprender(Verbo.MOVER, "suelo", {"alimentacion": -1.0}, None, None, True, 1, sobre="meta")
         legado = hija.legado(100)
         d = _previo(legado, "meta", "NUTRITIVO")
         pesos.append(d["peso"] if d else None)
-    assert pesos == [0.25, None, None]                                           # 0,5 → 0,25 → 0,125: desaparece
+    return pesos
+
+
+def test_el_previo_tocado_sin_confirmacion_se_atenua_hasta_desaparecer() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+    assert _generaciones(mem.legado(100), 3, tocar=True) == [0.25, None, None]   # 0,5 → 0,25 → 0,125: desaparece
+
+
+def test_sin_exposicion_el_previo_no_se_extingue() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+    assert _generaciones(mem.legado(100), 3, tocar=False) == [0.5, 0.5, 0.5]
 
 
 def test_lo_que_solo_dice_el_manual_no_pasa() -> None:
@@ -181,15 +193,18 @@ def test_lo_demostrado_se_hereda_como_antes() -> None:
     mem = Memoria()
     mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
     legado = mem.legado(100)
-    assert legado["proposiciones"] == [{"sujeto": "lava", "relacion": "PELIGROSO", "confianza": 0.7}]
+    assert legado["proposiciones"] == [{"sujeto": "lava", "relacion": "PELIGROSO", "confianza": 0.7, "peso": 1.5}]
     assert "previos" not in legado
     hija = Memoria()
     hija.heredar(legado)
     p = hija.saber[("lava", Relacion.PELIGROSO)]
-    assert p.confianza == pytest.approx(0.56) and p.confirmaciones == 2 and p.w_her == 0.0
-    nieta_legado = hija.legado(100)                                              # no se confirmó: pasa como previo
+    assert p.confianza == pytest.approx(0.56) and p.confirmaciones == 2 and p.w_her == 0.0   # como antes
+    nieta_legado = hija.legado(100)              # la evitó sin tocarla: pasa como previo, con su peso de linaje
     d = _previo(nieta_legado, "lava", "PELIGROSO")
-    assert d is not None and d["confianza"] == pytest.approx(0.56) and d["peso"] == pytest.approx(0.5)
+    assert d is not None and d["confianza"] == pytest.approx(0.7) and d["peso"] == pytest.approx(1.5)
+    nieta = Memoria()
+    nieta.heredar(nieta_legado)
+    assert nieta.peligrosa("lava")                                               # (0,3 + 1,5 · 0,7) / 2,5 = 0,54
 
 
 def test_el_linaje_refuta_un_hecho_falso_del_manual() -> None:
@@ -202,7 +217,8 @@ def test_el_linaje_refuta_un_hecho_falso_del_manual() -> None:
             mem.heredar(legado)
         mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
         legado = mem.legado(100)
-    assert {"sujeto": "lava", "relacion": "PELIGROSO", "confianza": pytest.approx(0.7, abs=1e-3)} in legado["proposiciones"]
+    d = next(d for d in legado["proposiciones"] if d["sujeto"] == "lava")
+    assert d["relacion"] == "PELIGROSO" and d["confianza"] == pytest.approx(0.7, abs=1e-3) and d["peso"] > 1.5
 
 
 def test_sin_previo_la_confianza_no_cambia() -> None:

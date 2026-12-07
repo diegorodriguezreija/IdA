@@ -52,6 +52,7 @@ class Proposicion:
         self.w_her = 0.0
         self.previas = 0
         self.c_previas = 0.0
+        self.w_previas = 0.0
 
     @property
     def confianza(self) -> float:
@@ -95,18 +96,20 @@ class Proposicion:
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
         self.c_exp = acotar((minimo * (w_exp + w_otras) - s_otras) / w_exp + 1e-9)
 
-    def evidencia_linaje(self, peso: float) -> Tuple[float, float]:
-        """Paso del linaje (L2): lo que esta proposición no demostrada deja al linaje, como (confianza, peso). Es la
-        evidencia de la experiencia, sin la autoridad del manual (que cada generación vuelve a leer):
-        - lo que trajo de los antepasados (el previo ``w_her``, y las confirmaciones con que llegó si se heredó
-          demostrada, con ``peso`` cada una), atenuado por ``peso`` si en esta vida no se confirmó;
-        - más lo de esta vida (confirmaciones y refutaciones propias), con ``peso`` cada una: lo heredado pesa menos que lo
-          vivido.
-        Lo que nunca se confirma se atenúa en cada generación hasta desaparecer (lo decide ``Memoria.legado``)."""
-        w_ant = self.w_her + peso * self.previas
-        c_ant = ((self.w_her * (self.c_her or 0.0) + peso * self.previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
+    def evidencia_linaje(self, peso: float, tocada: bool) -> Tuple[float, float]:
+        """Paso del linaje (L2): lo que esta proposición deja al linaje, como (confianza, peso). Es la evidencia de la
+        experiencia, sin la autoridad del manual (que cada generación vuelve a leer):
+        - lo que trajo de los antepasados: el previo (``c_her``, ``w_her``) y, si se heredó demostrada, la confianza y el
+          peso de linaje con que llegó (``c_previas``, ``w_previas``);
+        - más lo de esta vida (confirmaciones y refutaciones propias, sin las ``previas`` de la herencia), con ``peso``
+          cada una: lo heredado pesa menos que lo vivido.
+        Lo heredado se atenúa (×``peso``) en la generación que ``tocada`` (actuó sobre la clase) y no la confirmó: la
+        extinción necesita exposición; lo que se evita sin tocarlo no se extingue (Mowrer, 1947; Solomon y Wynne, 1954).
+        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``)."""
+        w_ant = self.w_her + self.w_previas
+        c_ant = ((self.w_her * (self.c_her or 0.0) + self.w_previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
         confirmadas = max(0, self.confirmaciones - self.previas)
-        if confirmadas == 0:
+        if confirmadas == 0 and tocada:
             w_ant *= peso
         propias = peso * (confirmadas + self.refutaciones)
         w = w_ant + propias
@@ -225,6 +228,7 @@ class Proposiciones:
     aciertos: int
     fallos: int
     reabiertos: Set[Tuple[Verbo, str]]     # M6-1 (``almacen.py``)
+    tocadas: Set[str]                      # paso del linaje, L2 (``almacen.py``)
 
     if TYPE_CHECKING:
         @property
@@ -299,6 +303,9 @@ class Proposiciones:
         if causa and causa != clase:
             d_vit = max(0.0, d_vit)       # el daño lo causó otra cosa: no se atribuye a esta acción
         balance = d_vit + 0.5 * delta.get("alimentacion", 0.0) + 0.25 * delta.get("energia", 0.0)
+
+        if verbo is not None:   # L2: las clases sobre las que se ha actuado en esta vida (la exposición)
+            self.tocadas.update(c for c in (clase, sobre) if c)
 
         # Dimensión activa: recuerdo agregado de (verbo, clase)
         if verbo is not None and clase:
