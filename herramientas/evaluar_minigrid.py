@@ -39,6 +39,9 @@ G5 (``docs/PROTOCOLO_G5.md``):
   generaciones. La generación g juega un episodio con la semilla ``Azar(semilla).derivar(g)`` (la misma que el episodio g
   sin herencia), con el arquetipo Equilibrado sin mutar, el manual (si lo hay) y, después, el legado de la generación
   anterior (``Memoria.heredar`` con la ``tasa_herencia`` del Perfil). Al terminar, el legado de la vida pasa al linaje.
+- ``--herencia-control --generaciones G``: el control del linaje. Las mismas G generaciones, con las mismas semillas
+  (``Azar(semilla).derivar(g)``), el mismo arquetipo y el mismo manual, pero ninguna generación recibe legado: cada una
+  nace sin herencia. La cabecera del JSON lleva ``herencia: false`` y ``herencia_control: true``.
   Cada episodio guarda su generación, cuántos hechos heredó, el saber de su memoria al morir (estado y confianza de cada
   proposición) y las proposiciones de su legado; la tarea guarda el legado final del linaje (``legado_final``).
 
@@ -192,16 +195,19 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
                     plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False,
                     latidos_por_paso: int = LATIDOS_POR_PASO, desde: int = 1, manual: Optional[Dict[str, Any]] = None,
-                    herencia: bool = False) -> Dict[str, Any]:
+                    herencia: bool = False, control: bool = False) -> Dict[str, Any]:
     """``desde``: número (base 1) del primer episodio; los episodios son independientes (``Azar(semilla).derivar(k)``),
     así que ``desde`` K con N episodios da los episodios K a K + N − 1 de una medición desde el 1.
 
     ``manual``: el manual que sustituye al del mundo (G5, ``manual_ablacion``). ``herencia``: los ``episodios`` son las
-    generaciones de un linaje (G5, bloque C); exige ``desde`` 1."""
+    generaciones de un linaje (G5, bloque C); exige ``desde`` 1. ``control`` (con ``herencia``): el linaje de control,
+    con las mismas generaciones y semillas, sin que ninguna reciba el legado de la anterior."""
     from ida.mundos.minigrid import MundoMiniGrid
 
     if herencia and (azar or desde != 1):
         raise ValueError("la herencia necesita el organismo y un linaje entero (desde el episodio 1)")
+    if control and not herencia:
+        raise ValueError("el control es de un linaje: necesita herencia")
     m = MundoMiniGrid(entorno=entorno)
     if manual is not None:
         # G5 (curva de ablación): el manual del mundo, sustituido antes del primer episodio. El adaptador lo lee para
@@ -224,7 +230,7 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 memoria = Memoria(m.perfil.memoria)
                 if not sin_manual:
                     memoria.aplicar_manual(m.manual())
-                if linaje is not None and linaje.legado():     # G5, bloque C: el manual primero y después el legado
+                if linaje is not None and not control and linaje.legado():   # G5, bloque C: el manual y después el legado
                     memoria.heredar(linaje.legado(), m.perfil.mecanismos.tasa_herencia)
                 arquetipo = Arquetipo(linaje="MiniGrid", **EQUILIBRADO)
                 org = Organismo(m, crear_sistemas(), arquetipo, memoria, azar_k, con_experiencia=True)
@@ -300,6 +306,7 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
         res["constantes"] = resumir([f["constantes"] for f in filas if "constantes" in f])
     if linaje is not None:
         res["generaciones"] = len(filas)
+        res["herencia_control"] = control
         res["legado_final"] = linaje.legado()
     return res
 
@@ -341,8 +348,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="G5, curva de ablación (PROTOCOLO_G5.md, 3.1): 50 (corte semántico) o falso (P02 invertido)")
     parser.add_argument("--herencia", action="store_true",
                         help="G5, bloque C: un linaje por tarea; cada generación hereda el legado de la anterior")
+    parser.add_argument("--herencia-control", action="store_true",
+                        help="Control del linaje: las mismas generaciones y semillas que --herencia, sin legado")
     parser.add_argument("--generaciones", type=int, default=None,
-                        help="Con --herencia: generaciones del linaje (sustituye a --episodios)")
+                        help="Con --herencia o --herencia-control: generaciones del linaje (sustituye a --episodios)")
     args = parser.parse_args(argv)
     for bloque_gastado in BLOQUES_RESERVADOS_GASTADOS:
         r_gastado = BLOQUES_RESERVADOS[bloque_gastado]
@@ -363,16 +372,19 @@ def main(argv: Optional[List[str]] = None) -> int:
                      f"{r_bloque.start} a {r_bloque.stop - 1} (no con {args.semilla})")
     if args.manual_ablacion is not None and (args.sin_manual or args.azar):
         parser.error("--manual-ablacion cambia el manual: no tiene sentido con --sin-manual ni con --azar")
-    if args.herencia:
+    if args.herencia and args.herencia_control:
+        parser.error("--herencia y --herencia-control son excluyentes: el control es otra medición")
+    if args.herencia or args.herencia_control:
+        bandera = "--herencia" if args.herencia else "--herencia-control"
         if args.generaciones is None or args.generaciones < 1:
-            parser.error("--herencia necesita --generaciones G (G ≥ 1)")
+            parser.error(f"{bandera} necesita --generaciones G (G ≥ 1)")
         if args.azar:
-            parser.error("--herencia necesita el organismo: no tiene sentido con --azar")
+            parser.error(f"{bandera} necesita el organismo: no tiene sentido con --azar")
         if args.desde != 1:
-            parser.error("--herencia mide el linaje entero: --desde no vale")
+            parser.error(f"{bandera} mide el linaje entero: --desde no vale")
         args.episodios = args.generaciones
     elif args.generaciones is not None:
-        parser.error("--generaciones solo vale con --herencia")
+        parser.error("--generaciones solo vale con --herencia o --herencia-control")
     if args.semilla in GASTADAS and not args.semilla_gastada:
         parser.error(f"la semilla {args.semilla} es de validación y ya está gastada (no vuelve a decidir; "
                      "docs/PUERTAS_CONDUCTA.md, apartado 5). Para usarla sin que decida: --semilla-gastada")
@@ -395,7 +407,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     for entorno in entornos:
         res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
                               not args.sin_constantes, args.quiet, args.latidos_por_paso, args.desde, manual=manual,
-                              herencia=args.herencia)
+                              herencia=args.herencia or args.herencia_control, control=args.herencia_control)
         imprimir(res)
         resultados.append(res)
     configuracion = ("azar" if args.azar else "sin_manual" if args.sin_manual
@@ -412,6 +424,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "configuracion": configuracion,
             "plazo_logico": args.plazo_logico,
             "herencia": bool(args.herencia),
+            "herencia_control": bool(args.herencia_control),
             "latidos_por_paso": args.latidos_por_paso,
             "entornos": resultados,
         }
@@ -419,7 +432,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             salida["semilla_reservada"] = args.semilla_reservada   # rastro del bloque reservado desbloqueado
         if cabecera_ablacion is not None:
             salida["manual_ablacion"] = cabecera_ablacion
-        if args.herencia:
+        if args.herencia or args.herencia_control:
             salida["generaciones"] = args.generaciones
         real = escribir_episodios(args.salida, salida, ensure_ascii=False, indent=1, default=str)
         print(f"Guardado en {real}")

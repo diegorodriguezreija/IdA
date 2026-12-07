@@ -172,3 +172,41 @@ def test_herencia_cabecera(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> No
     d = leer_json(str(salida if salida.exists() else tmp_path / "h.json.gz"))
     assert d["herencia"] is True and d["generaciones"] == 7 and d["configuracion"] == "sin_manual"
     assert llamadas[0]["episodios"] == 7 and llamadas[0]["herencia"] is True
+
+
+# --- linaje de control (evaluación reservada del linaje) -------------------------------------------------------------
+
+def test_control_del_linaje_mismas_semillas_sin_legado() -> None:
+    con = em.evaluar_entorno("MiniGrid-Empty-5x5-v0", 3, 31, sin_manual=True, plazo_logico=40.0, constantes=False,
+                             quiet=True, herencia=True)
+    ctl = em.evaluar_entorno("MiniGrid-Empty-5x5-v0", 3, 31, sin_manual=True, plazo_logico=40.0, constantes=False,
+                             quiet=True, herencia=True, control=True)
+    f_con, f_ctl = con["por_episodio"], ctl["por_episodio"]
+    assert [f["generacion"] for f in f_ctl] == [1, 2, 3]
+    assert [f["semilla"] for f in f_ctl] == [f["semilla"] for f in f_con]   # las mismas semillas por generación
+    assert all(f["heredados"] == 0 for f in f_ctl)                         # ninguna generación recibe legado
+    assert ctl["herencia_control"] is True and con["herencia_control"] is False
+    # la primera generación es la misma vida en los dos linajes
+    assert tuple(f_ctl[0][c] for c in CAMPOS) == tuple(f_con[0][c] for c in CAMPOS)
+
+
+def test_control_necesita_herencia() -> None:
+    with pytest.raises(ValueError):
+        em.evaluar_entorno("MiniGrid-Empty-5x5-v0", 1, 31, sin_manual=True, constantes=False, quiet=True, control=True)
+
+
+def test_control_cabecera_y_banderas(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+    llamadas: List[Dict[str, Any]] = []
+    monkeypatch.setattr(em, "evaluar_entorno", _doble(llamadas))
+    salida = tmp_path / "c.json"
+    em.main(["--semilla", "31", "--entorno", "MiniGrid-FourRooms-v0", "--sin-manual", "--herencia-control",
+             "--generaciones", "7", "--salida", str(salida)])
+    from herramientas.datos_json import leer_json
+    d = leer_json(str(salida if salida.exists() else tmp_path / "c.json.gz"))
+    assert d["herencia"] is False and d["herencia_control"] is True and d["generaciones"] == 7
+    assert llamadas[0]["episodios"] == 7 and llamadas[0]["herencia"] is True and llamadas[0]["control"] is True
+    with pytest.raises(SystemExit):
+        em.main(["--semilla", "31", "--entorno", "MiniGrid-Empty-5x5-v0", "--herencia", "--herencia-control",
+                 "--generaciones", "3"])
+    with pytest.raises(SystemExit):
+        em.main(["--semilla", "31", "--entorno", "MiniGrid-Empty-5x5-v0", "--herencia-control"])
