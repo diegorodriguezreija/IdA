@@ -192,3 +192,4 @@ Score global, con IC 95 % (bootstrap estratificado por semilla) y la media entre
 - Revisión del arquitecto principal: hecha (6/12/2026)
 - Revisión doble del segundo arquitecto: hecha (6/12/2026), con los añadidos 4.2b, 5.1b y el coste total
 - Aprobación del autor: 6/12/2026
+- Regla de la verificación de la reservada de Crafter (fijada antes de medir, 7/12/2026): si las firmas de 2000 y 2001 repetidas con f4e3318 limpio no salen idénticas a las publicadas, la comparación con M7 (+3,3 pp) no se publica hasta aclarar la diferencia.
