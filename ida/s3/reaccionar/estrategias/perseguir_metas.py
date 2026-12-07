@@ -50,8 +50,8 @@ class PerseguirMetas(ConPropuestas):
       exploratoria y el juego con objetos: se manipula lo que no se conoce sin que haga falta para nada (Berlyne, 1960;
       Power, 2000). Antes de M6b, este balbuceo solo ocurría con metas de «progresar» sin plan. **M6c, el juego cede
       ante la tarea** (``_tarea_en_marcha``): no es elegible mientras una necesidad o intención activa tenga un plan de S3
-      o su balbuceo de G3-b sea elegible (explotar con camino conocido, explorar sin él; inspirado en Daw y colaboradores,
-      2006). Sin manual no hay metas y no cambia nada.
+      no frustrado (explotar con camino conocido, explorar sin él; inspirado en Daw y colaboradores, 2006). **Paso M:** una
+      meta sin plan (G3-b disponible) y un plan frustrado (paso 3) no la apagan. Sin manual no hay metas y no cambia nada.
     - Al servicio de una necesidad sin plan (G3-b), el balbuceo también es elegible y prueba sobre todas las cosas al
       alcance, la de delante primero: el animal hambriento encerrado manipula lo que le rodea hasta dar con lo que abre
       (Thorndike, 1898); aprender lo que cada cosa permite hacer (Gibson, 1979).
@@ -554,10 +554,11 @@ class PerseguirMetas(ConPropuestas):
     def _tarea_en_marcha(self, ctx: Contexto) -> bool:
         """M6c (A1), el juego cede ante la tarea: si alguna necesidad o intención activa (intensidad por encima de su
         objetivo) a la que sirve esta estrategia, salvo «saber», tiene un plan de S3 (un primer paso hacia una meta o una
-        petición pendiente; para una necesidad, ``_plan_necesidad``) o, sin plan, su balbuceo de G3-b está disponible (metas que
-        la sacian y algo que probar al alcance, ``_probar``; sin el reloj de ``CADA_EXPLORACION``, que solo marca cuándo se
-        prueba). Explotar con camino conocido y explorar sin él (inspirado en Daw y colaboradores, 2006). Sin
-        manual no hay metas: nunca hay tarea en marcha. Se calcula una vez por latido."""
+        petición pendiente; para una necesidad, ``_plan_necesidad``). Explotar con camino conocido y explorar sin él
+        (inspirado en Daw y colaboradores, 2006). **Paso M:** una meta sin plan no apaga la exploración de los medios (el
+        balbuceo de G3-b disponible ya no cuenta como tarea: las dos exploraciones compiten en el Tribunal), y un plan
+        frustrado (``_frustrada``) tampoco cuenta. Sin manual no hay metas: nunca hay tarea en marcha. Se calcula una vez
+        por latido."""
         if self._tarea_latido is not None and self._tarea_latido[0] == ctx.latido:
             return self._tarea_latido[1]
         hay = False
@@ -566,18 +567,24 @@ class PerseguirMetas(ConPropuestas):
                 continue
             if not self.sirve(nombre, imp.carga.get("rasgo")):
                 continue
+            if self._frustrada(ctx, nombre):
+                continue                       # paso M: un plan frustrado no es tarea en marcha
             if nombre in self.impulsos:
                 hay = self._plan_progresar(ctx)
             else:
-                # G3-b disponible: hay metas que la sacian y algo que probar al alcance; sin el reloj de
-                # ``CADA_EXPLORACION``, que marca cuándo se prueba, no si la necesidad tiene su propia exploración
-                hay = not self._directo(ctx, nombre) and (
-                    self._plan_necesidad(ctx, nombre) is not None
-                    or (bool(self._metas_necesidad(ctx, nombre)) and self._probar(ctx, alrededor=True) is not None))
+                # Paso M: solo un plan cuenta; una meta sin plan (el balbuceo de G3-b disponible) no apaga el juego
+                hay = not self._directo(ctx, nombre) and self._plan_necesidad(ctx, nombre) is not None
             if hay:
                 break
         self._tarea_latido = (ctx.latido, hay)
         return hay
+
+    def _frustrada(self, ctx: Contexto, impulso: str) -> bool:
+        """Paso M: la estrategia de esta conducta para ``impulso`` está frustrada (paso 3): su agotamiento está lleno (≥ 1, el
+        criterio con que ``Estrategia`` agota una estrategia agotable). Esta no es agotable, así que el plan sigue
+        proponiendo su paso, pero deja de cortar el juego: la frustración abre la exploración de los medios (Amsel, 1958)."""
+        return any(p.carga.get("nombre") == self.nombre and p.carga.get("impulso") == impulso
+                   and float(p.carga.get("agotamiento", 0.0)) >= 1.0 for p in ctx.onda.estrategias.values())
 
     def _plan_progresar(self, ctx: Contexto) -> bool:
         """Si «progresar» tiene un primer paso: alguna meta pendiente que se resuelve (``_resolver``, en el orden de

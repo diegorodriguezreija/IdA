@@ -240,10 +240,10 @@ def test_m6c_el_juego_cede_ante_la_tarea() -> None:
     assert [p.verbo for p in PerseguirMetas().actuar(ctx, explorar)] == [Verbo.COGER]
 
 
-def test_m6c_el_juego_cede_ante_g3b_tambien_entre_pruebas() -> None:
-    """M6c (A1): con hambre sin plan y algo que probar al alcance (G3-b disponible), el balbuceo de curiosidad cede en todos
-    los latidos, no solo en los que G3-b prueba (``CADA_EXPLORACION``): el reloj marca cuándo se prueba, no si la necesidad
-    tiene su propia exploración. Sin la necesidad activa, vuelve a balbucear."""
+def test_m_una_meta_sin_plan_no_apaga_el_juego() -> None:
+    """Paso M (sustituye a la regla de M6c que hacía ceder el juego ante el balbuceo de G3-b): con hambre sin plan y algo
+    que probar al alcance (G3-b disponible), el balbuceo de curiosidad sigue siendo elegible en todos los latidos: una meta
+    sin plan no apaga la exploración de los medios; las dos exploraciones compiten en el Tribunal."""
     from test_planificador import _con_hambre
 
     from ida.nucleo.pieza import Pieza
@@ -253,6 +253,25 @@ def test_m6c_el_juego_cede_ante_g3b_tambien_entre_pruebas() -> None:
     for latido in (5, 6, 7):
         ctx = _con_hambre(latido=latido)
         ctx.onda.ef = lambda canal: {"hambre": hambre} if canal == "Impulso" else {}
-        assert not PerseguirMetas().elegible(ctx, "saber", 0.4), latido
-    ctx = _con_hambre(latido=6)
-    assert PerseguirMetas().elegible(ctx, "saber", 0.4)            # sin la necesidad activa, se juega
+        assert PerseguirMetas().elegible(ctx, "saber", 0.4), latido
+
+
+def test_m_un_plan_frustrado_abre_el_juego() -> None:
+    """Paso M: un plan de «progresar» corta el juego (M6c) mientras su estrategia no está frustrada; con el agotamiento
+    lleno (paso 3), el juego vuelve a ser elegible."""
+    from test_planificador import MANUAL, _ctx, _entidad
+
+    from ida.nucleo.pieza import Pieza
+    from ida.s3.reaccionar.estrategias import PerseguirMetas
+    from _secciones import memoria_con_secciones
+
+    progresar = Pieza(id="progresar", tipo="Intencion", carga={"intensidad": 0.5, "objetivo": 0.0, "rasgo": None})
+    for agotamiento, juega in ((0.5, False), (1.0, True)):
+        m = memoria_con_secciones()
+        m.aplicar_manual(MANUAL)
+        ctx = _ctx(m, [_entidad("c_1", "c", 1.0)], {}, delante={"id": "d_1_2", "clase": "d"}, latido=5)
+        ctx.onda.ef = lambda canal: {"progresar": progresar} if canal == "Intencion" else {}
+        ctx.onda.estrategias = {"S3:perseguir_metas:progresar": Pieza(
+            id="S3:perseguir_metas:progresar", tipo="Estrategia",
+            carga={"nombre": "perseguir_metas", "impulso": "progresar", "agotamiento": agotamiento})}
+        assert PerseguirMetas().elegible(ctx, "saber", 0.4) == juega, agotamiento
