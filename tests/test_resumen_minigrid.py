@@ -371,7 +371,7 @@ def test_muestra_sin_fase_2_y_main(tmp_path: Any, capsys: Any) -> None:
 
 
 def test_semillas_de_los_bloques_de_conducta_son_de_validacion() -> None:
-    for s in (43, 44, 45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 81, 82, 83, 84):
+    for s in (43, 44, 45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 59, 60, 81, 82, 83, 84):
         assert s in rm.SEMILLAS_VALIDACION
     assert not set(rm.SEMILLAS_VALIDACION) & {31, 32, 33}
 

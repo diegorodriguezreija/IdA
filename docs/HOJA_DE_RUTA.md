@@ -122,6 +122,31 @@ Diagnóstico de partida: [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md
   - Cambian 31h y 31h legado.
   - 31, 32 y la invariancia siguen iguales.
 
+## Testimonio y meta (encargo del 7/12/2026, rama `conducta/testimonio-meta`)
+
+Dos pasos de conducta por partes: **T** (la experiencia corrige el testimonio) y **M** (la meta sin plan abre la exploración de los medios). Diseño, diagnósticos y tablas: `docs/PASO_TESTIMONIO_META.md`. Puertas copiadas literalmente del encargo, antes de medir:
+
+**Puerta de T (punto 3):**
+- Funcional, linajes G = 20 en las semillas 31 y 32: LavaGapS7 con P02 invertido, menos muertes por lava en las generaciones 11–20 que en las 1–10 en los dos linajes, y lava PELIGROSO en el legado. Los otros tres linajes de la puerta del linaje (FourRooms y DoorKey-8x8 sin manual, LavaGapS7 sin manual), en 31 y 32, deben seguir cumpliendo.
+- MiniGrid sin herencia, niveles 1–3, semillas 31 y 32, 50 episodios, con y sin manual: firmas idénticas a main (comparar_episodios.py). Si alguna difiere, explica por qué antes de seguir.
+- Crafter sin herencia, 31–33: si las firmas son idénticas a main, no se mide D17; si no, D17 de conducta en 113–115 (Δ ≥ −0,3 pp y límite inferior ≥ −1,5 pp).
+Si T no cumple, PARA: no empieces M.
+
+**Validación de M (punto 6; semillas 59 y 60, 200 episodios por semilla, M frente a T):**
+ (a) manual al 50 % en DoorKey-5x5, 6x6, 8x8 y Unlock: MEJORA en al menos tres de las cuatro;
+ (b) manual completo y sin manual, niveles 1–3 (15 tareas): ninguna INFERIOR, KeyCorridorS3R2 con manual incluida (fases 1 y 2 de PUERTAS_CONDUCTA.md).
+ Un solo intento en validación.
+
+**Crafter de M (punto 7):** D17 de conducta en 116–118, M frente a T (Δ ≥ −0,3 pp y límite inferior ≥ −1,5 pp; media por semilla con IC t, descriptiva).
+ Si T cumple y M no, T se puede fusionar sola: dilo en el informe.
+
+**Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo) y 59–60 (validación de M). Crafter: 31–33, 113–115 (solo si la puerta de T lo pide) y 116–118.
+
+**Resultado (7/12/2026; detalle en [`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md)):**
+- **T (`889235f`): CUMPLE.** Linajes de LavaGapS7 con P02 invertido: muertes por lava 1 / 0 (31 y 32; `main`, 10 / 10). MiniGrid sin herencia, 60/60 idénticos a `main`. Crafter 31–33 idéntico a `main`: sin D17 (113–115 sin usar).
+- **M (`df8f9fa`): NO CUMPLE.** (a) MEJORA en las 4 tareas con el manual al 50 % (+31 a +89 pp). (b) KeyCorridorS3R2 con manual sale INFERIOR (−5,8 pp [−11,4; −0,1], McNemar p = 0,058); el resto NO INFERIOR. D17 de conducta en Crafter: CUMPLE (Δ −0,16 pp [−0,40; 0,05]). Resultado negativo, un solo intento.
+- T se puede fusionar sola. Pendiente de la decisión del autor.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
