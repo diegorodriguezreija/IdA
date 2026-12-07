@@ -16,7 +16,6 @@
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter, defaultdict
@@ -25,6 +24,8 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple, cast
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 
 def _verbo(accion: Any) -> str:
@@ -192,9 +193,7 @@ class RegistroCuriosidad(Vidas):
 
 
 def guardar(ruta: str, datos: Dict[str, Any]) -> None:
-    with open(ruta, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False)
-    print(f"Guardado en {ruta}")
+    print(f"Guardado en {escribir_episodios(ruta, datos, ensure_ascii=False)}")
 
 
 def crafter(args: argparse.Namespace) -> int:
@@ -312,8 +311,7 @@ def _resumir_curiosidad(d: Dict[str, Any]) -> None:
 
 def resumir(rutas: Iterable[str]) -> int:
     for ruta in rutas:
-        with open(ruta, encoding="utf-8") as f:
-            d = json.load(f)
+        d = leer_json(ruta)
         if d.get("modo") == "curiosidad":
             _resumir_curiosidad(d)
         elif d["mundo"] == "crafter":

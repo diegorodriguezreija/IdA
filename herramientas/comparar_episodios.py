@@ -22,14 +22,15 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from herramientas.resumen_minigrid import wilson  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 CAMPOS_MINIGRID = ("semilla", "exito", "causa_fin", "pasos", "latidos", "pos_final")
 CONFIG_MINIGRID = ("semilla", "configuracion", "plazo_logico", "latidos_por_paso", "herencia")
 
 
 def _leer(ruta):
-    with open(ruta, encoding="utf-8") as f:
-        return json.load(f)
+    return leer_json(ruta)
 
 
 def episodios(ruta):
@@ -114,8 +115,7 @@ def _main_minigrid(ruta_ref, ruta_med, ref, med, salida):
         except ValueError as e:
             print(f"NO SE UNE: {e}")
             sys.exit(1)
-        with open(salida, "w", encoding="utf-8") as f:
-            json.dump(unido, f, ensure_ascii=False, indent=1)
+        salida = escribir_episodios(salida, unido, ensure_ascii=False, indent=1)
         print("unido en " + salida + ": " + "; ".join(f"{e['entorno']} {e['exitos']}/{e['episodios']}" for e in unido["entornos"]))
 
 

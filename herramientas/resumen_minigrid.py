@@ -44,7 +44,6 @@ binomial(b + c, 1/2) sobre los discordantes, p bilateral = min(1, 2 · P(X ≤ m
 """
 
 import argparse
-import json
 import math
 import os
 import sys
@@ -52,6 +51,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json  # noqa: E402
 
 Z = 1.96   # IC 95 %, el mismo valor que usan Newcombe (1998a, 1998b) y evaluar_minigrid.py
 
@@ -150,8 +151,7 @@ def mcnemar_exacto(b: int, c: int) -> float:
 def leer(rutas: Iterable[str]) -> List[Dict[str, Any]]:
     datos = []
     for ruta in rutas:
-        with open(ruta, encoding="utf-8") as f:
-            d = json.load(f)
+        d = leer_json(ruta)
         d["_ruta"] = ruta
         datos.append(d)
     return datos

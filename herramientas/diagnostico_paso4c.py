@@ -15,7 +15,6 @@ clase aparece como valor) y las que no.
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
@@ -24,6 +23,8 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, cast
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 Pos = Tuple[int, int]
 
@@ -149,9 +150,7 @@ class Registro:
 
 
 def guardar(ruta: str, datos: Dict[str, Any]) -> None:
-    with open(ruta, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False, indent=1)
-    print(f"Guardado en {ruta}")
+    print(f"Guardado en {escribir_episodios(ruta, datos, ensure_ascii=False, indent=1)}")
 
 
 def crafter(args: argparse.Namespace) -> int:
@@ -189,8 +188,7 @@ def minigrid(args: argparse.Namespace) -> int:
 
 def resumir(rutas: Iterable[str]) -> int:
     for ruta in rutas:
-        with open(ruta, encoding="utf-8") as f:
-            d = json.load(f)
+        d = leer_json(ruta)
         pruebas: Dict[str, int] = d["pruebas"]
         descritas = set(d["descritas"])
         total = sum(pruebas.values())

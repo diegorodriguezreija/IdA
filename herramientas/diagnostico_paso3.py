@@ -32,7 +32,6 @@ se cortarían, y la vida cambia. El resumen cuenta los latidos cortados.
 """
 
 import argparse
-import json
 import os
 import statistics
 import sys
@@ -44,6 +43,8 @@ sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
 
 from diagnostico_proteger import recinto_real  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 OCASO, OSCURO = 0.5, 0.3
 CONSUMEN_MADERA = ("place_table", "make_wood_pickaxe", "make_wood_sword", "make_stone_pickaxe", "make_stone_sword",
@@ -318,9 +319,8 @@ def ejecutar(args: argparse.Namespace) -> int:
     res = ev.evaluar(args.pasos, args.semilla, vista="oficial", sin_herencia=True, quiet=True, manual=args.manual, contar="latidos",
                      **({"plazo_logico": args.plazo_logico} if args.plazo_logico else {}))
     datos = {"semilla": args.semilla, "pasos": args.pasos, "score": res["score"], "episodios": [e.resumen() for e in eps]}
-    with open(args.salida, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False)
-    print(f"semilla {args.semilla}: {len(eps)} episodios, score {res['score']} → {args.salida}")
+    real = escribir_episodios(args.salida, datos, ensure_ascii=False)
+    print(f"semilla {args.semilla}: {len(eps)} episodios, score {res['score']} → {real}")
     return 0
 
 
@@ -333,7 +333,7 @@ def _med(xs: List[float]) -> str:
 
 
 def resumir(rutas: List[str]) -> int:
-    corridas = [json.load(open(r, encoding="utf-8")) for r in rutas]
+    corridas = [leer_json(r) for r in rutas]
     eps = [e for c in corridas for e in c["episodios"]]
     sem = [c["semilla"] for c in corridas]
     print(f"Semillas {', '.join(map(str, sem))} · {', '.join(str(c['pasos']) for c in corridas)} pasos · "

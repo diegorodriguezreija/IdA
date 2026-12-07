@@ -40,7 +40,6 @@ los latidos en que la referencia recoge un retoño y la primera divergencia de c
 """
 
 import argparse
-import json
 import math
 import os
 import random
@@ -48,6 +47,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LOGROS = ("collect_wood", "place_table", "make_wood_pickaxe", "make_wood_sword", "collect_sapling")
@@ -136,13 +137,13 @@ def ejecutar(raiz: str, version: str, semilla: int, pasos: int, salida: str) -> 
     for vida, ep in zip(vidas, episodios, strict=True):
         vida["causa_muerte"] = ep.get("causa_muerte") if ep.get("causa_muerte") is not None else (
             "cortado por presupuesto" if ep.get("vivo") else "desconocida")
-    with open(salida, "w", encoding="utf-8") as f:
-        json.dump({"herramienta": "diagnostico_coste_crafter.py", "version": version, "raiz": raiz, "semilla": semilla,
-                   "pasos": pasos, "score": res.get("score"), "latidos_cortados": res.get("latidos_cortados"),
-                   "commit": res.get("commit"), "arbol_limpio": res.get("arbol_limpio"),
-                   "tasas_logros": res.get("tasas_logros"), "causas_muerte": res.get("causas_muerte"),
-                   "codigos": {v: k for k, v in codigos.items()}, "vidas": vidas}, f, ensure_ascii=False)
-    print(f"{version}: {len(vidas)} vidas, Score {res.get('score')}, guardado en {salida}")
+    real = escribir_episodios(salida, {
+        "herramienta": "diagnostico_coste_crafter.py", "version": version, "raiz": raiz, "semilla": semilla,
+        "pasos": pasos, "score": res.get("score"), "latidos_cortados": res.get("latidos_cortados"),
+        "commit": res.get("commit"), "arbol_limpio": res.get("arbol_limpio"),
+        "tasas_logros": res.get("tasas_logros"), "causas_muerte": res.get("causas_muerte"),
+        "codigos": {v: k for k, v in codigos.items()}, "vidas": vidas}, ensure_ascii=False)
+    print(f"{version}: {len(vidas)} vidas, Score {res.get('score')}, guardado en {real}")
 
 
 CIFRAS = re.compile(r"-?\d+(?:[.,]\d+)?")
@@ -207,8 +208,7 @@ def estado(codigo: int, clase: str) -> int:
 
 
 def _cargar(ruta: str) -> Dict[str, Any]:
-    with open(ruta, encoding="utf-8") as f:
-        d = json.load(f)
+    d = leer_json(ruta)
     cod = {int(k): v for k, v in d["codigos"].items()}
     for v in d["vidas"]:
         v["origen"] = [cod[c] for c in v["origen"]]

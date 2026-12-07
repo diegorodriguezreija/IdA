@@ -8,6 +8,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERRAMIENTA = os.path.join(RAIZ, "herramientas", "comparar_episodios.py")
+sys.path.insert(0, RAIZ)
+
+from herramientas.datos_json import leer_json  # noqa: E402
 
 
 def _json(ruta, pasos, episodios):
@@ -60,7 +63,8 @@ def test_minigrid_une_si_el_solapamiento_es_identico(tmp_path):
     r = _ejecutar(base, cont, "--unir", str(salida))
     assert r.returncode == 0, r.stdout
     assert "idénticos 1 de 1 episodios comunes (3–3)" in r.stdout
-    unido = json.loads(salida.read_text(encoding="utf-8"))
+    assert not salida.exists() and "unido.json.gz" in r.stdout          # política de datos: episodios en .json.gz
+    unido = leer_json(str(salida) + ".gz")
     e = unido["entornos"][0]
     assert [f["episodio"] for f in e["por_episodio"]] == [1, 2, 3, 4]
     assert (e["exitos"], e["episodios"], unido["episodios"], unido["desde"]) == (3, 4, 4, 1)
@@ -74,4 +78,4 @@ def test_minigrid_no_une_si_difiere_o_hay_hueco(tmp_path):
     for medida, motivo in ((distinta, "el episodio 3 difiere"), (hueco, "no van seguidos"), (otra_semilla, "«semilla»")):
         r = _ejecutar(base, medida, "--unir", str(tmp_path / "x.json"))
         assert r.returncode == 1 and motivo in r.stdout, r.stdout
-    assert not (tmp_path / "x.json").exists()
+    assert not (tmp_path / "x.json").exists() and not (tmp_path / "x.json.gz").exists()

@@ -9,7 +9,6 @@ Uso:
 """
 
 import argparse
-import json
 import os
 import subprocess
 import sys
@@ -18,6 +17,8 @@ from typing import Any, Dict, List, Optional, Set
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import leer_json, ruta_existente  # noqa: E402
 
 SEMILLAS = (31, 32)
 PASOS = 3000
@@ -102,12 +103,12 @@ def generar_base(ref: str, solo_faltan: bool = False) -> int:
         subprocess.run(["git", "worktree", "add", "--detach", wt_dir, ref], capture_output=True, text=True, check=True, cwd=RAIZ)
         for s in SEMILLAS:
             salida = os.path.join(DIR_DATOS, f"base_{s}.json")
-            if not (solo_faltan and os.path.exists(salida)):
+            if not (solo_faltan and os.path.exists(ruta_existente(salida))):
                 ejecutar_evaluacion(wt_dir, s, salida, con_herencia=False)
 
         salida_herencia = os.path.join(DIR_DATOS, "base_herencia_31.json")
         salida_legado = os.path.join(DIR_DATOS, "legado_herencia_31.json")
-        if not (solo_faltan and os.path.exists(salida_herencia) and os.path.exists(salida_legado)):
+        if not (solo_faltan and os.path.exists(ruta_existente(salida_herencia)) and os.path.exists(salida_legado)):
             ejecutar_evaluacion(wt_dir, 31, salida_herencia, con_herencia=True, legado_salida=salida_legado)
 
         if not solo_faltan:
@@ -155,7 +156,7 @@ def comparar_con_base() -> int:
         os.path.join(DIR_DATOS, "legado_herencia_31.json"),
     ]
     for base_path in ficheros_base:
-        if not os.path.exists(base_path):
+        if not os.path.exists(ruta_existente(base_path)):
             print(f"Error: falta el fichero de base {base_path}. Ejecuta primero con --base.", file=sys.stderr)
             print("EQUIVALENCIA: FALLA")
             return 1
@@ -167,9 +168,8 @@ def comparar_con_base() -> int:
             ejecutar_evaluacion(RAIZ, s, salida_actual, con_herencia=False)
 
             base_path = os.path.join(DIR_DATOS, f"base_{s}.json")
-            with open(base_path, encoding="utf-8") as fb, open(salida_actual, encoding="utf-8") as fa:
-                base_json: Dict[str, Any] = json.load(fb)
-                actual_json: Dict[str, Any] = json.load(fa)
+            base_json: Dict[str, Any] = leer_json(base_path)
+            actual_json: Dict[str, Any] = leer_json(salida_actual)
 
             diffs = comparar_estructuras(base_json, actual_json)
             if not diffs:
@@ -185,9 +185,8 @@ def comparar_con_base() -> int:
         ejecutar_evaluacion(RAIZ, 31, salida_actual_h, con_herencia=True, legado_salida=salida_actual_legado)
 
         base_h_path = os.path.join(DIR_DATOS, "base_herencia_31.json")
-        with open(base_h_path, encoding="utf-8") as fb, open(salida_actual_h, encoding="utf-8") as fa:
-            base_h_json: Dict[str, Any] = json.load(fb)
-            actual_h_json: Dict[str, Any] = json.load(fa)
+        base_h_json: Dict[str, Any] = leer_json(base_h_path)
+        actual_h_json: Dict[str, Any] = leer_json(salida_actual_h)
 
         diffs_h = comparar_estructuras(base_h_json, actual_h_json)
         if not diffs_h:
@@ -198,9 +197,8 @@ def comparar_con_base() -> int:
                 print(d)
 
         base_legado_path = os.path.join(DIR_DATOS, "legado_herencia_31.json")
-        with open(base_legado_path, encoding="utf-8") as fb, open(salida_actual_legado, encoding="utf-8") as fa:
-            base_legado_json = json.load(fb)
-            actual_legado_json = json.load(fa)
+        base_legado_json = leer_json(base_legado_path)
+        actual_legado_json = leer_json(salida_actual_legado)
 
         diffs_legado = comparar_estructuras(base_legado_json, actual_legado_json)
         if not diffs_legado:

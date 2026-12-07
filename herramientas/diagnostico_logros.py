@@ -14,11 +14,12 @@ diagnóstico de pocas vidas, no una medición.
 
 import argparse
 import inspect
-import json
 import os
 import sys
 from collections import Counter
 from typing import Any, Dict, List
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -116,8 +117,8 @@ def main() -> int:
         print(f"- {k}: {v}")
     print("- ganadores con esqueleto a ≤ 4, espada y salud ≥ 5:", ganan_cerca_esqueleto.most_common(8))
     if args.salida:
-        with open(args.salida, "w", encoding="utf-8") as f:
-            json.dump({"score": res["score"], "semilla": args.semilla, "pasos": args.pasos, "episodios": eps}, f, ensure_ascii=False)
+        escribir_episodios(args.salida, {"score": res["score"], "semilla": args.semilla, "pasos": args.pasos, "episodios": eps},
+                           ensure_ascii=False)
     return 0
 
 

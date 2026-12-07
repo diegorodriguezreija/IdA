@@ -18,7 +18,6 @@ latido) y el resumen compara las muertes por causa.
 """
 
 import argparse
-import json
 import math
 import os
 import statistics
@@ -26,6 +25,8 @@ import sys
 import tempfile
 from collections import Counter
 from typing import Any, Dict, List, Optional
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 PERFILES = {
     "Equilibrado": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
@@ -190,8 +191,8 @@ def ejecutar(raiz: str, mundo: str, salida: str, amplitud: Optional[int] = None,
             filas.append({"grupo": grupo, "semilla": semilla, "vidas": vidas, "causas": causas,
                           "logros": logros_vidas, "indicadores": ind})
             print(f"{mundo} {grupo} semilla {semilla}: {len(vidas)} vidas", flush=True)
-    with open(salida, "w", encoding="utf-8") as f:
-        json.dump({"mundo": mundo, "plazo_logico": plazo_logico, "filas": filas}, f)
+    real = escribir_episodios(salida, {"mundo": mundo, "plazo_logico": plazo_logico, "filas": filas})
+    print(f"Guardado en {real}")
 
 
 def _ic(xs: List[float]) -> str:
@@ -201,10 +202,8 @@ def _ic(xs: List[float]) -> str:
 
 
 def comparar(base: str, nueva: str) -> None:
-    with open(base, encoding="utf-8") as f:
-        a = json.load(f)
-    with open(nueva, encoding="utf-8") as f:
-        b = json.load(f)
+    a = leer_json(base)
+    b = leer_json(nueva)
     plazo_a = a.get("plazo_logico")
     plazo_b = b.get("plazo_logico")
     if plazo_a != plazo_b:

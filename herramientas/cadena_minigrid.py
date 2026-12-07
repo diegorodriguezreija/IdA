@@ -11,11 +11,12 @@ Solo con las semillas de desarrollo 31 y 32.
 """
 
 import argparse
-import json
 import os
 import sys
 from collections import Counter
 from typing import Any, Dict, List, Optional, cast
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios, leer_json  # noqa: E402
 
 
 
@@ -61,16 +62,14 @@ def ejecutar(raiz: str, semilla: int, episodios: int, salida: str, entornos: Opt
                                 "meta": bool(f["exito"]), "usar_puerta_con_llave": v["usar_puerta_con_llave"],
                                 "pruebas": dict(v["pruebas"])} for f, v in zip(res["por_episodio"], vidas, strict=True)]})
         print(f"{entorno}: {res['exitos']}/{res['episodios']} éxitos", flush=True)
-    with open(salida, "w", encoding="utf-8") as fh:
-        json.dump({"herramienta": "cadena_minigrid.py", "raiz": raiz, "semilla": semilla, "episodios": episodios,
-                   "entornos": resultados}, fh, ensure_ascii=False, indent=1)
+    escribir_episodios(salida, {"herramienta": "cadena_minigrid.py", "raiz": raiz, "semilla": semilla, "episodios": episodios,
+                                "entornos": resultados}, ensure_ascii=False, indent=1)
 
 
 def resumir(rutas: List[str]) -> int:
     ds = []
     for r in rutas:
-        with open(r, encoding="utf-8") as fh:
-            ds.append(json.load(fh))
+        ds.append(leer_json(r))
     print("| Tarea | Semilla | Coge la llave | USAR puerta con la llave | Puerta abierta | Meta | Pruebas del balbuceo "
           "(por episodio) | Las 3 más frecuentes |")
     print("|---|---|---|---|---|---|---|---|")

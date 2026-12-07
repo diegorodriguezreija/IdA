@@ -74,6 +74,8 @@ from ida.nucleo.persistencia import Persistencia  # noqa: E402
 from ida.mundos import cargar  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios  # noqa: E402
 
 PERFILES = {
     "Equilibrado": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
@@ -591,11 +593,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     imprimir_informe(res)
     if args.salida:
-        import json
 
-        os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
-        with open(args.salida, "w", encoding="utf-8") as f:
-            json.dump(res, f, indent=2)
+        real = escribir_episodios(args.salida, res, indent=2)
+        print(f"Guardado en {real}")
     return 0
 
 

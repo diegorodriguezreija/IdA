@@ -32,7 +32,6 @@ Uso:
 """
 
 import argparse
-import json
 import math
 import os
 import random
@@ -50,6 +49,8 @@ from ida.nucleo.linaje import Arquetipo  # noqa: E402
 from ida.nucleo.memoria import Memoria  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
+from datos_json import escribir_episodios  # noqa: E402
 
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
@@ -261,9 +262,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "latidos_por_paso": args.latidos_por_paso,
             "entornos": resultados,
         }
-        with open(args.salida, "w", encoding="utf-8") as f:
-            json.dump(salida, f, ensure_ascii=False, indent=1, default=str)
-        print(f"Guardado en {args.salida}")
+        real = escribir_episodios(args.salida, salida, ensure_ascii=False, indent=1, default=str)
+        print(f"Guardado en {real}")
     return 0
 
 
