@@ -973,13 +973,15 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.803,
-        "peso": 2.75
+        "peso": 2.75,
+        "demostrada": true
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
         "confianza": 0.912,
-        "peso": 8.0
+        "peso": 8.0,
+        "demostrada": true
       },
       {
         "sujeto": "place_table",
@@ -1384,13 +1386,15 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.803,
-        "peso": 2.75
+        "peso": 2.75,
+        "demostrada": true
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
         "confianza": 0.882,
-        "peso": 8.5
+        "peso": 8.5,
+        "demostrada": true
       },
       {
         "sujeto": "place_table",
@@ -1782,7 +1786,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.803,
-        "peso": 2.75
+        "peso": 2.75,
+        "demostrada": true
       },
       {
         "sujeto": "place_table",
@@ -2222,7 +2227,8 @@
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
         "confianza": 0.882,
-        "peso": 3.75
+        "peso": 3.75,
+        "demostrada": true
       },
       {
         "sujeto": "vaca",
@@ -2234,7 +2240,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.803,
-        "peso": 2.75
+        "peso": 2.75,
+        "demostrada": true
       },
       {
         "sujeto": "place_table",
@@ -2701,7 +2708,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 4.25
+        "peso": 4.25,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -3181,7 +3189,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 4.25
+        "peso": 4.25,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -3627,7 +3636,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 4.25
+        "peso": 4.25,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -4115,7 +4125,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 2.125
+        "peso": 2.125,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -4627,7 +4638,8 @@
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 2.125
+        "peso": 2.125,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -4639,7 +4651,8 @@
         "sujeto": "place_table",
         "relacion": "UTIL",
         "confianza": 0.876,
-        "peso": 22.5
+        "peso": 22.5,
+        "demostrada": true
       },
       {
         "sujeto": "place_furnace",
@@ -5054,7 +5067,8 @@
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
         "confianza": 0.918,
-        "peso": 14.125
+        "peso": 14.125,
+        "demostrada": true
       },
       {
         "sujeto": "vaca",
@@ -5066,13 +5080,15 @@
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
         "confianza": 0.765,
-        "peso": 25.0
+        "peso": 25.0,
+        "demostrada": true
       },
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
         "confianza": 0.721,
-        "peso": 2.125
+        "peso": 2.125,
+        "demostrada": true
       },
       {
         "sujeto": "carbon",
@@ -5084,13 +5100,15 @@
         "sujeto": "madera",
         "relacion": "UTIL",
         "confianza": 0.744,
-        "peso": 26.0
+        "peso": 26.0,
+        "demostrada": true
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
         "confianza": 0.876,
-        "peso": 22.5
+        "peso": 22.5,
+        "demostrada": true
       },
       {
         "sujeto": "place_furnace",
