@@ -1,0 +1,20 @@
+diagb/m2_S3R2_con_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-KeyCorridorS3R2-v0 --semilla 31 --episodios 200 --salida diagb/m2_S3R2_con_31.json.gz
+diagb/m2_DoorKey-5x5_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-5x5-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-5x5_50_31.json.gz
+diagb/m2_DoorKey-6x6_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-6x6-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-6x6_50_31.json.gz
+diagb/m2_DoorKey-8x8_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-8x8-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-8x8_50_31.json.gz
+diagb/m2_Unlock_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-Unlock-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/m2_Unlock_50_31.json.gz
+diagb/m2_S3R2_con_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-KeyCorridorS3R2-v0 --semilla 32 --episodios 200 --salida diagb/m2_S3R2_con_32.json.gz
+diagb/m2_DoorKey-5x5_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-5x5-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-5x5_50_32.json.gz
+diagb/m2_DoorKey-6x6_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-6x6-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-6x6_50_32.json.gz
+diagb/m2_DoorKey-8x8_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-DoorKey-8x8-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/m2_DoorKey-8x8_50_32.json.gz
+diagb/m2_Unlock_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_m2 --entorno MiniGrid-Unlock-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/m2_Unlock_50_32.json.gz
+diagb/main_S3R2_con_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-KeyCorridorS3R2-v0 --semilla 31 --episodios 200 --salida diagb/main_S3R2_con_31.json.gz
+diagb/main_DoorKey-5x5_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-5x5-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-5x5_50_31.json.gz
+diagb/main_DoorKey-6x6_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-6x6-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-6x6_50_31.json.gz
+diagb/main_DoorKey-8x8_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-8x8-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-8x8_50_31.json.gz
+diagb/main_Unlock_50_31.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-Unlock-v0 --semilla 31 --episodios 200 --ablacion 50 --salida diagb/main_Unlock_50_31.json.gz
+diagb/main_S3R2_con_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-KeyCorridorS3R2-v0 --semilla 32 --episodios 200 --salida diagb/main_S3R2_con_32.json.gz
+diagb/main_DoorKey-5x5_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-5x5-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-5x5_50_32.json.gz
+diagb/main_DoorKey-6x6_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-6x6-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-6x6_50_32.json.gz
+diagb/main_DoorKey-8x8_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-DoorKey-8x8-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/main_DoorKey-8x8_50_32.json.gz
+diagb/main_Unlock_50_32.log	.venv/Scripts/python.exe diag_m2b.py --raiz ../arbol_main --entorno MiniGrid-Unlock-v0 --semilla 32 --episodios 200 --ablacion 50 --salida diagb/main_Unlock_50_32.json.gz

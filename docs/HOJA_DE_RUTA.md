@@ -161,6 +161,8 @@ La frustración de un plan abre la búsqueda si el objeto del siguiente paso no 
 
 **Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo) y 61–62 (validación). Crafter: 31–33 y 119–121 (solo si la puerta lo pide).
 
+**Resultado (8/12/2026; detalle en [`PASO_M2.md`](PASO_M2.md)): parado en el punto 1.** Sin plan frustrado en KeyCorridorS3R2 ni en DoorKey (solo en Unlock). M pierde en S3R2 con la llave sin localizar, pero gana en DoorKey también con la meta sin localizar, así que la hipótesis principal no se confirma. La frontera alcanzable separa las tareas, pero dentro de S3R2 no cumple los criterios (1) ni (2) cuando se controla la duración. Sin mecanismo, sin firmas y sin puerta; 61–62 y 119–121 sin usar. Decide el autor.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
