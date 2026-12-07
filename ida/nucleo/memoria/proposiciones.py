@@ -235,8 +235,16 @@ class Proposiciones:
         exito: bool,
         ahora: int,
         mortal: bool = False,
+        sacia: bool = False,
+        sobre: Optional[str] = None,
     ) -> Aprendizaje:
-        """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``)."""
+        """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
+
+        Paso del linaje (L3): ``sacia`` dice si con esta acción bajó una necesidad que sacia lo nutritivo (la decide el
+        Organismo con las necesidades del Perfil); ``sobre`` es la clase de la cosa sobre la que se actuó
+        (``actuador.sobre_que``). Con cualquier verbo que no sea COMER, si la necesidad bajó, se confirma ``sobre``
+        NUTRITIVO, con la misma confirmación que COMER: la bajada de la necesidad es la prueba, como el progreso de la
+        frustración (paso 3). COMER sigue como antes."""
         ap = Aprendizaje()
         if not self.activa:
             return ap
@@ -280,6 +288,8 @@ class Proposiciones:
                 confirmar(clase, Relacion.PELIGROSO)
                 if d_vit <= -5.0:   # aversión gustativa: un envenenamiento grave se aprende casi de una vez
                     confirmar(clase, Relacion.PELIGROSO)
+        if sacia and verbo is not None and verbo != Verbo.COMER and sobre:
+            confirmar(sobre, Relacion.NUTRITIVO)
         if causa:
             confirmar(causa, Relacion.PELIGROSO)
             if mortal:   # trauma: lo que mató queda demostrado de una vez (y puede pasar al linaje)

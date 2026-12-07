@@ -285,7 +285,8 @@ class Organismo:
         verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa(c, ctx.onda, "atribucion")
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
-        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido)
+        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
+                                   sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -334,8 +335,27 @@ class Organismo:
             return
         c = ej.carga
         ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa(c, onda, "sospecha"), c.get("obtenido"),
-                                   bool(c.get("exito")), self.ciclo, mortal=True)
+                                   bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
+
+    def _aprender_del_final(self, onda: Onda) -> None:
+        """Paso del linaje (L3): la vida termina con el mundo (``terminado()``: la meta, el objetivo o el tiempo) y ese último
+        latido tampoco tiene sucesor. Su acción se aprende como las demás (``memoria.aprender``, sin ``mortal``), con el
+        efecto que tuvo; del fin en sí (p. ej. el tiempo agotado) no se aprende nada. Como en la muerte, solo la memoria: los
+        Componentes de la fase «efecto» aprenden en el latido siguiente, que no llega."""
+        ej = onda.reactiva.ef.get("Accion", {}).get("Accion")
+        if ej is None or not self.con_experiencia:
+            return
+        c = ej.carga
+        verbo = c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None
+        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), self._causa(c, onda, "sospecha"), c.get("obtenido"),
+                                   bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
+        cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
+
+    def _sacia(self, delta: Dict[str, float]) -> bool:
+        """Paso del linaje (L3): si el efecto subió alguna constante de una necesidad que sacia lo nutritivo (las del Perfil
+        con ``rasgo`` «nutritivo»), es decir, si esa necesidad bajó."""
+        return any(float(delta.get(k, 0.0)) > 0.0 for n in self.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes)
 
     def _dormir(self, ctx: Contexto) -> None:
         """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar."""
@@ -451,6 +471,7 @@ class Organismo:
                 self._aprender_de_la_muerte(onda)
                 break
             if self.mundo.terminado():
+                self._aprender_del_final(onda)
                 break
             # Cautela 1: si hay una lectura completando y espera respuesta en modo no-tiempo-real,
             # la espera bloqueante ocurre aquí, entre un latido y otro, fuera de la guillotina.

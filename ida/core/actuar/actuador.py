@@ -48,6 +48,29 @@ class Actuador(Componente):
         aplicar_efecto(ctx, verbo, d, efecto, primitivas)
 
 
+def sobre_que(ctx: Contexto, objetivo: str) -> Optional[str]:
+    """Paso del linaje: la clase de la cosa sobre la que se actúa, con lo que se percibía al decidir. Si el objetivo es una
+    cosa (una pieza ``Exterocepcion`` que no es un lugar), su clase. Si es un lugar (``lugar`` ≥ 0,5), la clase de la cosa
+    percibida en ese mismo sitio (``Cuerpo.ubicacion_de``), p. ej. lo que hay en la casilla a la que se entra; un lugar sin
+    nada encima no es una cosa (None). Nunca el sitio donde ya se estaba (None). Sin pieza, None. Coste lineal en lo
+    percibido, solo cuando el objetivo es un lugar."""
+    pieza = ctx.onda.ev("Exterocepcion").get(objetivo)
+    if pieza is None:
+        return None
+    ubicacion = ctx.ubicacion()
+    donde = ctx.espacio.ubicacion_de(pieza, ubicacion) if ubicacion else None
+    if donde is not None and donde == ubicacion:
+        return None
+    if pieza.rasgo("lugar") < 0.5:
+        return pieza.clase or None
+    if donde is None:
+        return None
+    for e in ctx.onda.ev("Exterocepcion").values():
+        if e.rasgo("lugar") < 0.5 and e.clase and ctx.espacio.ubicacion_de(e, ubicacion) == donde:
+            return e.clase
+    return None
+
+
 def aplicar_efecto(ctx: Contexto, verbo: Verbo, decision: Pieza, efecto: Efecto, primitivas: Optional[List[str]] = None) -> None:
     """Aplica el efecto al soma y registra la pieza ``Accion`` ejecutada (con sus primitivas, si las hubo: D9)."""
     soma = ctx.soma
@@ -78,6 +101,7 @@ def aplicar_efecto(ctx: Contexto, verbo: Verbo, decision: Pieza, efecto: Efecto,
             "delta": dict(efecto.delta),
             "causa": efecto.causa,
             "obtenido": efecto.obtenido,
+            "sobre": sobre_que(ctx, str(decision.carga.get("objetivo", ""))),
             "mensaje": efecto.mensaje,
             **({"primitivas": list(primitivas)} if primitivas is not None else {}),
         },
