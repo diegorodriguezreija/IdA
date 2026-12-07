@@ -65,6 +65,43 @@ def test_minigrid_reservadas_siguen_rechazadas_con_la_opcion(minigrid_sin_medir:
     assert minigrid_sin_medir == []
 
 
+@pytest.mark.parametrize("semilla", [3000, 3005, 3009])
+@pytest.mark.parametrize("extra", [[], ["--semilla-gastada"], ["--semilla-reservada", "g5"], ["--semilla-reservada", "linaje"]])
+def test_minigrid_g5_gastadas_rechazadas_con_cualquier_bandera(
+    semilla: int, extra: List[str], minigrid_sin_medir: List[int]
+) -> None:
+    with pytest.raises(SystemExit) as e:
+        evm.main(["--semilla", str(semilla), "--episodios", "1", "--quiet", "--entorno", "MiniGrid-Empty-5x5-v0", *extra])
+    assert e.value.code == 2
+    assert minigrid_sin_medir == []
+
+
+@pytest.mark.parametrize("semilla", [3100, 3105, 3109])
+@pytest.mark.parametrize("extra", [[], ["--semilla-gastada"], ["--semilla-reservada", "g5"]])
+def test_minigrid_linaje_rechazada_sin_bandera_o_con_g5(
+    semilla: int, extra: List[str], minigrid_sin_medir: List[int]
+) -> None:
+    with pytest.raises(SystemExit) as e:
+        evm.main(["--semilla", str(semilla), "--episodios", "1", "--quiet", "--entorno", "MiniGrid-Empty-5x5-v0", *extra])
+    assert e.value.code == 2
+    assert minigrid_sin_medir == []
+
+
+@pytest.mark.parametrize("semilla", [3100, 3109])
+def test_minigrid_linaje_admitida_con_su_bandera(semilla: int, minigrid_sin_medir: List[int]) -> None:
+    assert evm.main(["--semilla", str(semilla), "--episodios", "1", "--quiet", "--entorno", "MiniGrid-Empty-5x5-v0",
+                     "--semilla-reservada", "linaje"]) == 0
+    assert minigrid_sin_medir == [semilla]
+
+
+def test_minigrid_lavacrossings9n2_rechazada_como_reservada(minigrid_sin_medir: List[int], capsys: Any) -> None:
+    with pytest.raises(SystemExit) as e:
+        evm.main(["--semilla", "31", "--episodios", "1", "--quiet", "--entorno", "MiniGrid-LavaCrossingS9N2-v0"])
+    assert e.value.code == 2
+    assert "reservadas" in capsys.readouterr().err
+    assert minigrid_sin_medir == []
+
+
 def test_minigrid_ayuda_remite_a_las_puertas(capsys: Any) -> None:
     with pytest.raises(SystemExit):
         evm.main(["--help"])

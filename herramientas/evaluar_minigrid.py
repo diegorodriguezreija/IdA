@@ -19,10 +19,12 @@ semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida
 ``evaluar_crafter.py``.
 
 Semillas (``docs/PROTOCOLO_MINIGRID.md``, apartado 3): 31 y 32 de desarrollo, 41 y 42 de validación (43 y 44 cuando se
-gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza salvo con ``--semilla-reservada``, que solo
-se usa en G5 (``docs/PROTOCOLO_G5.md``) y queda escrita en el JSON (``semilla_reservada: true``). Las de validación ya
-gastadas (41, 42, 51 y 52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con ``--semilla-gastada``. Las
-tareas reservadas del apartado 4 (``TAREAS_RESERVADAS``) solo se ejecutan con ``--reservada``, que solo se usa en G5.
+gasten; 51–52 gastadas; 59–60 disponibles). Las 3000 a 3009 (bloque ``g5``) ya están gastadas (G5 bloques A y B) y se
+rechazan siempre, incluso con ``--semilla-reservada g5``. Las 3100 a 3109 (bloque ``linaje``) están reservadas y solo
+se ejecutan con ``--semilla-reservada linaje``, que queda escrita en el JSON (``semilla_reservada: "linaje"``). Las de
+validación ya gastadas (41, 42, 51 y 52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con
+``--semilla-gastada``. Las tareas reservadas del apartado 4 (``TAREAS_RESERVADAS``) solo se ejecutan con
+``--reservada``.
 
 G5 (``docs/PROTOCOLO_G5.md``):
 
@@ -85,11 +87,16 @@ NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3, 3: ENTORNOS_G4A}
 TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
                      "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
                      "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0",
-                     "MiniGrid-LavaCrossingS9N2-v0")   # reservada para el futuro bloque C (herencia sin manual sobre lava; paso del linaje)
+                     "MiniGrid-LavaCrossingS9N2-v0")   # reservada para la evaluación reservada del linaje (3100–3109, tras T y M)
 HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar", "primera_llave", "puerta_abierta",
          "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")
 EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
-RESERVADAS = range(3000, 3010)   # semillas reservadas de MiniGrid (G5, PROTOCOLO_MINIGRID.md)
+BLOQUES_RESERVADOS = {
+    "g5": range(3000, 3010),
+    "linaje": range(3100, 3110),
+}
+BLOQUES_RESERVADOS_GASTADOS = ("g5",)   # A y B ya medidos (docs/PUERTAS_CONDUCTA.md, apartado 5)
+RESERVADAS = tuple(s for r in BLOQUES_RESERVADOS.values() for s in r)
 # Semillas de validación que ya decidieron (PUERTAS_CONDUCTA.md, apartado 5): no vuelven a decidir.
 GASTADAS = (41, 42, 51, 52)
 LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
@@ -327,8 +334,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--semilla-gastada", action="store_true",
                         help="Admite una semilla de validación ya gastada (41, 42, 51 y 52), que no vuelve a decidir: "
                              "ver docs/PUERTAS_CONDUCTA.md, apartado 5")
-    parser.add_argument("--semilla-reservada", action="store_true",
-                        help="Admite las semillas reservadas 3000 a 3009 (solo G5, docs/PROTOCOLO_G5.md); queda en el JSON")
+    parser.add_argument("--semilla-reservada", choices=tuple(BLOQUES_RESERVADOS.keys()), default=None,
+                        help="Abre un bloque de semillas reservadas: g5 (3000–3009, ya gastado) o linaje (3100–3109); "
+                             "queda en el JSON")
     parser.add_argument("--manual-ablacion", choices=MODOS_ABLACION, default=None,
                         help="G5, curva de ablación (PROTOCOLO_G5.md, 3.1): 50 (corte semántico) o falso (P02 invertido)")
     parser.add_argument("--herencia", action="store_true",
@@ -336,11 +344,23 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--generaciones", type=int, default=None,
                         help="Con --herencia: generaciones del linaje (sustituye a --episodios)")
     args = parser.parse_args(argv)
-    if args.semilla in RESERVADAS and not args.semilla_reservada:
-        parser.error("las semillas 3000 a 3009 están reservadas (G5, PROTOCOLO_MINIGRID.md); "
-                     "solo se ejecutan en G5, con --semilla-reservada")
-    if args.semilla_reservada and args.semilla not in RESERVADAS:
-        parser.error(f"--semilla-reservada solo vale con las semillas 3000 a 3009 (no con {args.semilla})")
+    for bloque_gastado in BLOQUES_RESERVADOS_GASTADOS:
+        r_gastado = BLOQUES_RESERVADOS[bloque_gastado]
+        if args.semilla in r_gastado:
+            parser.error(f"las semillas {r_gastado.start} a {r_gastado.stop - 1} (bloque '{bloque_gastado}') ya están "
+                         "gastadas (docs/PUERTAS_CONDUCTA.md, apartado 5) y quedan bloqueadas incluso con --semilla-reservada")
+    if args.semilla_reservada in BLOQUES_RESERVADOS_GASTADOS:
+        r_gastado = BLOQUES_RESERVADOS[args.semilla_reservada]
+        parser.error(f"el bloque reservado '{args.semilla_reservada}' ({r_gastado.start} a {r_gastado.stop - 1}) "
+                     "ya está gastado (docs/PUERTAS_CONDUCTA.md, apartado 5)")
+    for bloque, rango in BLOQUES_RESERVADOS.items():
+        if args.semilla in rango and args.semilla_reservada != bloque:
+            parser.error(f"las semillas {rango.start} a {rango.stop - 1} están reservadas para el bloque '{bloque}' "
+                         f"(docs/PUERTAS_CONDUCTA.md, apartado 5); solo se ejecutan con --semilla-reservada {bloque}")
+    if args.semilla_reservada is not None and args.semilla not in BLOQUES_RESERVADOS[args.semilla_reservada]:
+        r_bloque = BLOQUES_RESERVADOS[args.semilla_reservada]
+        parser.error(f"--semilla-reservada {args.semilla_reservada} solo vale con las semillas "
+                     f"{r_bloque.start} a {r_bloque.stop - 1} (no con {args.semilla})")
     if args.manual_ablacion is not None and (args.sin_manual or args.azar):
         parser.error("--manual-ablacion cambia el manual: no tiene sentido con --sin-manual ni con --azar")
     if args.herencia:
@@ -396,7 +416,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "entornos": resultados,
         }
         if args.semilla_reservada:
-            salida["semilla_reservada"] = True        # rastro de G5 (PROTOCOLO_G5.md): semilla 3000–3009 desbloqueada
+            salida["semilla_reservada"] = args.semilla_reservada   # rastro del bloque reservado desbloqueado
         if cabecera_ablacion is not None:
             salida["manual_ablacion"] = cabecera_ablacion
         if args.herencia:

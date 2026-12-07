@@ -34,25 +34,25 @@ def _doble(llamadas: List[Dict[str, Any]]) -> Any:
 
 def test_semilla_reservada_bloqueada_sin_la_bandera() -> None:
     with pytest.raises(SystemExit):
-        em.main(["--semilla", "3000", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1"])
+        em.main(["--semilla", "3100", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1"])
 
 
 def test_la_bandera_solo_vale_con_las_reservadas() -> None:
     with pytest.raises(SystemExit):
-        em.main(["--semilla", "31", "--semilla-reservada", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1"])
+        em.main(["--semilla", "31", "--semilla-reservada", "linaje", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1"])
 
 
 def test_la_bandera_deja_rastro_en_el_json(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
     llamadas: List[Dict[str, Any]] = []
     monkeypatch.setattr(em, "evaluar_entorno", _doble(llamadas))
     salida = tmp_path / "r.json"
-    assert em.main(["--semilla", "3004", "--semilla-reservada", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1",
+    assert em.main(["--semilla", "3104", "--semilla-reservada", "linaje", "--entorno", "MiniGrid-Empty-5x5-v0", "--episodios", "1",
                     "--salida", str(salida)]) == 0
     real = salida if salida.exists() else tmp_path / "r.json.gz"
     from herramientas.datos_json import leer_json
     d = leer_json(str(real))
-    assert d["semilla"] == 3004 and d["semilla_reservada"] is True
-    assert llamadas[0]["semilla"] == 3004
+    assert d["semilla"] == 3104 and d["semilla_reservada"] == "linaje"
+    assert llamadas[0]["semilla"] == 3104
 
 
 def test_sin_la_bandera_no_hay_rastro(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:

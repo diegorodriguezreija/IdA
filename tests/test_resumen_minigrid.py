@@ -401,4 +401,4 @@ def test_tareas_reservadas_del_protocolo() -> None:
         "MiniGrid-LavaCrossingS9N2-v0"}
     en_niveles = {t for tareas in ev.NIVELES.values() for t in tareas}
     assert not en_niveles & set(ev.TAREAS_RESERVADAS)
-    assert list(ev.RESERVADAS) == list(range(3000, 3010))
+    assert list(ev.RESERVADAS) == list(range(3000, 3010)) + list(range(3100, 3110))
