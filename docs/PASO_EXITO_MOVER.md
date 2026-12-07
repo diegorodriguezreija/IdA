@@ -37,6 +37,11 @@ Comando: `evaluar_minigrid.py --entorno MiniGrid-MemoryS7-v0 --episodios 200 --s
 
 IC de Wilson por semilla: con manual [40,2; 53,9] y [48,6; 62,2]; sin manual [18,2; 29,8] y [21,8; 34,1]; azar [15,0; 26,1] y [20,4; 32,5]. Pasos medios por episodio: con manual 23,3 y 22,6; sin manual 9,9 y 10,1; azar 171,6 y 161,7. Solo semillas de desarrollo: no es una cifra validada.
 
+### 3.1. Efecto de M10 en la conducta con manual y referencia del paso de memoria
+
+- **M10 cambia la conducta con manual en MemoryS7.** Con manual, la meta del episodio `MOVER igual` deja sin plan a `PerseguirMetas` y activa el balbuceo de G3-b: 112 COGER y 30 USAR de `perseguir_metas` en 400 episodios (semillas 31 y 32), frente a 40 COGER y 0 USAR sin manual (tabla del apartado 1).
+- **Referencia del futuro paso de memoria:** esta versión, con M10: **51,2 % [46,4; 56,1]** con manual y sin memoria (400 episodios, semillas 31 y 32), que es el nivel de elegir al azar entre las dos ramas del final del pasillo. El listón del paso de memoria es superar claramente el 50 %.
+
 ## 4. Sobriedad (D18)
 
 | Elemento | Antes | Después | Cambio |
