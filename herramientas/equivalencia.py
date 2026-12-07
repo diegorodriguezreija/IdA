@@ -32,6 +32,7 @@ CLAVES_IGNORADAS: Set[str] = {
     "plazo_logico",
     "commit",
     "arbol_limpio",
+    "ficheros_sin_confirmar",
     "versiones",
 }
 # P0: claves que evaluar_crafter.py añadió al contar pasos del entorno. Las bases guardadas no las tienen (no se
