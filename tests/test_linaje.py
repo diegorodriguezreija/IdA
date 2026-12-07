@@ -1,6 +1,8 @@
 """Tests del paso del linaje (``docs/PASO_LINAJE.md``):
 - L3: la clase sobre la que se actúa (``sobre_que``), NUTRITIVO con cualquier verbo cuando baja la necesidad que sacia, y
-  la última acción de una vida que termina con el mundo se aprende.
+  la última acción de una vida que termina con el mundo se aprende;
+- L1: el daño sin causa se atribuye por contigüidad a la cosa sobre la que se actuó (con bloqueo por Amenaza,
+  interocepción e inhibición latente), y el trauma lo deja demostrado aunque el manual diga lo contrario.
 """
 
 from types import SimpleNamespace
@@ -9,11 +11,12 @@ from typing import Any, Dict
 import pytest
 
 from ida.core.actuar.actuador import sobre_que
+from ida.core.latido import Organismo
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.nucleo.memoria import Memoria
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza
-from ida.nucleo.vocabulario import Relacion, Verbo
+from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
 
 def _poner(onda: Onda, pid: str, tipo: str, carga: Dict[str, Any]) -> None:
@@ -84,3 +87,46 @@ def test_la_ultima_accion_de_una_vida_que_llega_a_la_meta_se_aprende() -> None:
     p = memoria.proposicion("meta", Relacion.NUTRITIVO)
     assert p is not None and p.confirmaciones >= 1
     m.cerrar()
+
+
+# --- L1 ---------------------------------------------------------------------------------------------------------------
+
+def _contiguidad(c: Dict[str, Any], notas: Dict[str, Any], memoria: Memoria, agotada: str = "desgaste") -> Any:
+    yo = SimpleNamespace(memoria=memoria, _necesidad_agotada=lambda onda: agotada)
+    return Organismo._contiguidad(yo, c, SimpleNamespace(notas=notas), "sospecha")   # type: ignore[arg-type]
+
+
+def test_el_dano_sin_causa_se_atribuye_a_la_cosa_sobre_la_que_se_actuo() -> None:
+    c = {"verbo": Verbo.MOVER, "clase": "suelo", "delta": {"vitalidad": -100.0}, "sobre": "lava"}
+    assert _contiguidad(c, {}, Memoria()) == "lava"
+    assert _contiguidad({**c, "delta": {"vitalidad": 0.0}}, {}, Memoria()) is None       # sin daño
+    assert _contiguidad({**c, "sobre": None}, {}, Memoria()) is None                     # un lugar sin cosa, o donde ya estaba
+
+
+def test_la_contiguidad_cede_ante_amenaza_la_interocepcion_y_lo_familiar() -> None:
+    c = {"verbo": Verbo.COGER, "clase": "arbol", "delta": {"vitalidad": -2.0}, "sobre": "arbol"}
+    assert _contiguidad(c, {"sospecha": {"zombi": 1.0}}, Memoria()) is None              # Amenaza lo explica: bloqueo
+    assert _contiguidad(c, {}, Memoria(), agotada="hambre") is None                      # una necesidad agotada lo explica
+    mem = Memoria()
+    mem.aprender(Verbo.COGER, "arbol", {}, None, None, True, 1)                          # ya se cogió sin daño
+    assert _contiguidad(c, {}, mem) is None                                              # inhibición latente
+    assert _contiguidad(c, {}, Memoria()) == "arbol"
+
+
+def test_el_trauma_de_la_contiguidad_demuestra_la_causa_y_no_culpa_al_suelo() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
+    assert mem.demostrada("lava", Relacion.PELIGROSO, 100)
+    assert mem.recordar(Verbo.MOVER, "suelo") == (0.0, 1)                                 # el daño no va al suelo
+
+
+def test_el_trauma_queda_demostrado_aunque_el_manual_lo_niegue() -> None:
+    mem = Memoria()
+    mem.aplicar_manual({"hechos": [{"tipo": "proposicion", "sujeto": "lava", "relacion": "PELIGROSO", "veredicto": "niega"}]})
+    assert mem.saber[("lava", Relacion.PELIGROSO)].confianza == pytest.approx(0.25)
+    mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
+    p = mem.saber[("lava", Relacion.PELIGROSO)]
+    assert p.estado(100) == EstadoSaber.DEMOSTRADA and p.confianza >= 0.7
+    sin = Memoria()
+    sin.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
+    assert sin.saber[("lava", Relacion.PELIGROSO)].confianza == pytest.approx(0.7)      # sin manual, como antes

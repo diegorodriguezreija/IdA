@@ -69,6 +69,15 @@ class Proposicion:
             return EstadoSaber.DEMOSTRADA
         return EstadoSaber.HIPOTESIS
 
+    def asegurar_confianza(self, minimo: float) -> None:
+        """Paso del linaje (L1): sube ``c_exp`` lo justo para que la confianza combinada llegue a ``minimo`` (acotada a 1),
+        aunque otra fuente (la autoridad del manual) la baje. Lo usa el atajo del trauma: lo que mató queda demostrado de
+        una vez también cuando el manual dice lo contrario. Sin otras fuentes no cambia nada (``c_exp`` ya es la confianza)."""
+        if self.confianza >= minimo or self.c_aut is None or self.w_aut <= 0.0:
+            return
+        w_exp = float(1 + self.confirmaciones + self.refutaciones)
+        self.c_exp = acotar((minimo * (w_exp + self.w_aut) - self.w_aut * self.c_aut) / w_exp + 1e-9)
+
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio."""
         self.confirmaciones += 1
@@ -296,6 +305,7 @@ class Proposiciones:
                 p = cast(Proposicion, self.proposicion(causa, Relacion.PELIGROSO, crear=True))
                 p.confirmaciones = max(p.confirmaciones, Proposicion.CONFIRMACIONES_MINIMAS)
                 p.confianza = max(p.confianza, Proposicion.CONFIANZA_DEMOSTRADA)
+                p.asegurar_confianza(Proposicion.CONFIANZA_DEMOSTRADA)
         if verbo in (Verbo.COGER, Verbo.USAR) and exito and (obtenido or clase):
             confirmar(obtenido or clase, Relacion.UTIL)
 
