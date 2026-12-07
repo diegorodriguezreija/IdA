@@ -1,0 +1,64 @@
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · SIN herencia
+Mecanismos:    ninguno
+Presupuesto:   100000 pasos del entorno en 348 episodios (semilla base 33); 97157 latidos, 1.0293 primitivas por latido
+Rendimiento:   2002.4 s total (20.02 ms por paso del entorno, 20.61 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score sin herencia      : 20.80 %  (IC 95 %: [19.14, 22.40] %)
+Reward por episodio     : 7.9675 ± 4.4578
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            91.95 %  ██████████████████
+  place_table             80.17 %  ████████████████
+  collect_drink           77.87 %  ███████████████
+  make_wood_pickaxe       68.68 %  █████████████
+  collect_sapling         64.66 %  ████████████
+  place_plant             63.51 %  ████████████
+  eat_cow                 61.21 %  ████████████
+  make_wood_sword         58.91 %  ███████████
+  collect_stone           57.76 %  ███████████
+  place_stone             56.61 %  ███████████
+  defeat_zombie           46.26 %  █████████
+  place_furnace           35.34 %  ███████
+  make_stone_pickaxe      30.17 %  ██████
+  make_stone_sword        27.01 %  █████
+  wake_up                 27.01 %  █████
+  collect_coal            23.85 %  ████
+  defeat_skeleton         10.92 %  ██
+  collect_iron             3.74 %  
+  collect_diamond          0.29 %  
+  eat_plant                0.29 %  
+  make_iron_pickaxe        0.29 %  
+  make_iron_sword          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                   226 episodios ( 64.9 %)
+  sed                      54 episodios ( 15.5 %)
+  hambre                   41 episodios ( 11.8 %)
+  flecha                   25 episodios (  7.2 %)
+  esqueleto                 1 episodios (  0.3 %)
+  cortado por presupuesto    1 episodios (  0.3 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 348)
+  core.amplitud_agotada           37.502  [36.168, 38.837]  % latidos despiertos (n = 348)
+  core.uso_plazo                   0.463  [0.461, 0.466]  % del plazo (n = 348)
+  s1.confort                       0.198  [0.125, 0.270]  % latidos (n = 348)
+  s1.deficit_max                  50.541  [49.138, 51.943]  % (n = 348)
+  s1.dano_100                     49.541  [47.751, 51.331]  vitalidad / 100 latidos (n = 348)
+  s1.muerte_necesidad             37.069  [31.987, 42.151]  % vidas (n = 348)
+  s2.rpe_medio                     2.481  [2.167, 2.794]  balance (n = 331)
+  s2.rpe_tendencia                 1.487  [1.034, 1.941]  balance (n = 278)
+  s2.signo_primera                57.550  [54.467, 60.633]  % clases (n = 334)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           82.984  [81.741, 84.228]  % (n = 333)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 106)
+  s3.demostradas                   1.954  [1.827, 2.082]  proposiciones (n = 348)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 348)
+=================================================================
+
+Guardado en C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/salidas/crafter/linaje_l1_33.json.gz
