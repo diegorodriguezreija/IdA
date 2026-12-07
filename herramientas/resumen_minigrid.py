@@ -61,7 +61,7 @@ CONFIG_FIJA = {"plazo_logico": 40.0, "latidos_por_paso": 20, "herencia": False}
 SEMILLAS_DESARROLLO = (31, 32)
 SEMILLAS_VALIDACION = (41, 42, 43, 44, 51, 52,   # 51 y 52: tercer par (paso 4c, regla 3.2)
                        # bloques de PUERTAS_CONDUCTA.md, apartado 5: por paso de conducta y de fin de fase
-                       45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 81, 82, 83, 84, 85, 86, 87, 88)
+                       45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 59, 60, 81, 82, 83, 84, 85, 86, 87, 88)
 SEMILLAS_RESERVADAS = range(3000, 3010)
 EPISODIOS_PROTOCOLO = {31: 50, 32: 200, 41: 200, 42: 200, 43: 200, 44: 200, 51: 200, 52: 200}
 UMBRAL_CAIDA = 0.10          # apartado 5: caída de 10 puntos o más
