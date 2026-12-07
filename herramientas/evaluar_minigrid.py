@@ -19,9 +19,26 @@ semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida
 ``evaluar_crafter.py``.
 
 Semillas (``docs/PROTOCOLO_MINIGRID.md``, apartado 3): 31 y 32 de desarrollo, 41 y 42 de validación (43 y 44 cuando se
-gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza. Las de validación ya gastadas (41, 42, 51 y
-52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con ``--semilla-gastada``. Las tareas reservadas del apartado 4
-(``TAREAS_RESERVADAS``) solo se ejecutan con ``--reservada``, que solo se usa en G5.
+gasten). Las 3000 a 3009 están reservadas (G5) y la herramienta las rechaza salvo con ``--semilla-reservada``, que solo
+se usa en G5 (``docs/PROTOCOLO_G5.md``) y queda escrita en el JSON (``semilla_reservada: true``). Las de validación ya
+gastadas (41, 42, 51 y 52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con ``--semilla-gastada``. Las
+tareas reservadas del apartado 4 (``TAREAS_RESERVADAS``) solo se ejecutan con ``--reservada``, que solo se usa en G5.
+
+G5 (``docs/PROTOCOLO_G5.md``):
+
+- ``--manual-ablacion 50``: el manual con el corte semántico del apartado 3.1: ``P01``, ``P02`` y las misiones ``M01`` a
+  ``M09`` sin el campo ``pasos``; se retiran los requisitos ``R01`` a ``R04`` (y cualquier otro hecho que no esté en
+  esa lista: ``M10``, de la tarea de memoria, que está fuera de G5). Las notas no se cargan nunca y se conservan.
+  ``--manual-ablacion falso``: el manual entero con un único hecho invertido, ``P02`` con ``veredicto: niega`` (la lava
+  no es peligrosa). El JSON lleva en su cabecera (``manual_ablacion``) el modo, el hash SHA-256 del manual aplicado y
+  los IDs de los hechos que quedan, de los retirados y de los cambiados. El manual se sustituye en el mundo antes del
+  primer episodio, así que la plantilla de misión y las metas del episodio salen del manual cortado.
+- ``--herencia --generaciones G``: un linaje por tarea (un ``Linaje`` en un directorio temporal limpio), de G
+  generaciones. La generación g juega un episodio con la semilla ``Azar(semilla).derivar(g)`` (la misma que el episodio g
+  sin herencia), con el arquetipo Equilibrado sin mutar, el manual (si lo hay) y, después, el legado de la generación
+  anterior (``Memoria.heredar`` con la ``tasa_herencia`` del Perfil). Al terminar, el legado de la vida pasa al linaje.
+  Cada episodio guarda su generación, cuántos hechos heredó, el saber de su memoria al morir (estado y confianza de cada
+  proposición) y las proposiciones de su legado; la tarea guarda el legado final del linaje (``legado_final``).
 
 Uso:
     python herramientas/evaluar_minigrid.py --entorno MiniGrid-Empty-5x5-v0 --episodios 50 --semilla 31
@@ -29,15 +46,21 @@ Uso:
     python herramientas/evaluar_minigrid.py --episodios 50 --semilla 31 --azar
     python herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --plazo-logico 40
     python herramientas/evaluar_minigrid.py --entorno MiniGrid-KeyCorridorS3R2-v0 --desde 191 --episodios 810 --semilla 81
+    python herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 31 --manual-ablacion falso --plazo-logico 40
+    python herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --sin-manual --herencia --generaciones 20 --semilla 31 --plazo-logico 40
 """
 
 import argparse
+import copy
+import hashlib
+import json
 import math
 import os
 import random
 import sys
+import tempfile
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
@@ -45,7 +68,7 @@ sys.path.insert(0, RAIZ)
 from herramientas.metadatos_ejecucion import metadatos_ejecucion  # noqa: E402
 from ida.core.latido import Organismo  # noqa: E402
 from ida.nucleo.azar import Azar  # noqa: E402
-from ida.nucleo.linaje import Arquetipo  # noqa: E402
+from ida.nucleo.linaje import Arquetipo, Linaje  # noqa: E402
 from ida.nucleo.memoria import Memoria  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
@@ -69,6 +92,57 @@ RESERVADAS = range(3000, 3010)   # semillas reservadas de MiniGrid (G5, PROTOCOL
 # Semillas de validación que ya decidieron (PUERTAS_CONDUCTA.md, apartado 5): no vuelven a decidir.
 GASTADAS = (41, 42, 51, 52)
 LATIDOS_POR_PASO = 20     # tope de latidos de un episodio: 20 por cada paso permitido (hay latidos sin paso del entorno)
+# G5, curva de ablación (PROTOCOLO_G5.md, apartado 3.1): lo que queda del manual en el corte semántico del 50 %.
+ABLACION_50_QUEDAN = ("P01", "P02", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09")
+ABLACION_FALSO = "P02"    # el único hecho que se invierte en la condición del hecho falso
+MODOS_ABLACION = ("50", "falso")
+
+
+def manual_ablacion(manual: Dict[str, Any], modo: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """G5 (apartado 3.1): el manual de la condición ``modo`` y su descripción para la cabecera del JSON (modo, hash
+    SHA-256 del manual aplicado e IDs de los hechos que quedan, de los retirados y de los cambiados). No toca ``manual``.
+
+    - ``50``: quedan ``P01``, ``P02`` y ``M01``–``M09`` sin el campo ``pasos`` (y sin su cita); se retira todo hecho
+      cargable más (``R01``–``R04`` y ``M10``). Las notas se conservan (no se cargan).
+    - ``falso``: el manual entero con ``P02`` invertido (``veredicto: niega``)."""
+    if modo not in MODOS_ABLACION:
+        raise ValueError(f"modo de ablación desconocido: {modo}")
+    salida = copy.deepcopy(manual)
+    hechos: List[Dict[str, Any]] = []
+    retirados: List[str] = []
+    cambiados: List[str] = []
+    for h in salida.get("hechos", []):
+        hid = str(h.get("id", ""))
+        if modo == "50" and h.get("tipo") != "nota":
+            if hid not in ABLACION_50_QUEDAN:
+                retirados.append(hid)
+                continue
+            if any(k in h for k in ("pasos", "cita_pasos", "lugar_pasos")):
+                for k in ("pasos", "cita_pasos", "lugar_pasos"):
+                    h.pop(k, None)
+                cambiados.append(hid)
+        if modo == "falso" and hid == ABLACION_FALSO:
+            if h.get("veredicto", "afirma") != "afirma":
+                raise ValueError(f"{ABLACION_FALSO} ya no afirma: no se puede invertir")
+            h["veredicto"] = "niega"
+            cambiados.append(hid)
+        hechos.append(h)
+    salida["hechos"] = hechos
+    faltan = [i for i in (ABLACION_50_QUEDAN if modo == "50" else (ABLACION_FALSO,))
+              if i not in {str(h.get("id")) for h in hechos}]
+    if faltan:
+        raise ValueError(f"el manual no tiene los hechos {faltan} de la condición {modo}")
+    texto = json.dumps(salida, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    cabecera = {"modo": modo, "hash_sha256": hashlib.sha256(texto.encode("utf-8")).hexdigest(),
+                "hechos": [str(h.get("id")) for h in hechos if h.get("tipo") != "nota"],
+                "retirados": retirados, "cambiados": cambiados}
+    return salida, cabecera
+
+
+def _saber(memoria: Any, ahora: int) -> Dict[str, List[Any]]:
+    """Diagnóstico de la herencia: estado y confianza de cada proposición de la memoria («sujeto RELACION»)."""
+    return {f"{p.sujeto} {p.relacion.name}": [p.estado(ahora).name, round(float(p.confianza), 3)]
+            for p in sorted(memoria.saber.values(), key=lambda q: (q.sujeto, q.relacion.name))}
 
 
 def wilson(exitos: int, n: int, z: float = 1.96) -> List[float]:
@@ -109,15 +183,27 @@ def episodio_azar(m: Any, semilla: int) -> Dict[str, Any]:
 
 def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool = False, azar: bool = False,
                     plazo_logico: Optional[float] = None, constantes: bool = True, quiet: bool = False,
-                    latidos_por_paso: int = LATIDOS_POR_PASO, desde: int = 1) -> Dict[str, Any]:
+                    latidos_por_paso: int = LATIDOS_POR_PASO, desde: int = 1, manual: Optional[Dict[str, Any]] = None,
+                    herencia: bool = False) -> Dict[str, Any]:
     """``desde``: número (base 1) del primer episodio; los episodios son independientes (``Azar(semilla).derivar(k)``),
-    así que ``desde`` K con N episodios da los episodios K a K + N − 1 de una medición desde el 1."""
+    así que ``desde`` K con N episodios da los episodios K a K + N − 1 de una medición desde el 1.
+
+    ``manual``: el manual que sustituye al del mundo (G5, ``manual_ablacion``). ``herencia``: los ``episodios`` son las
+    generaciones de un linaje (G5, bloque C); exige ``desde`` 1."""
     from ida.mundos.minigrid import MundoMiniGrid
 
+    if herencia and (azar or desde != 1):
+        raise ValueError("la herencia necesita el organismo y un linaje entero (desde el episodio 1)")
     m = MundoMiniGrid(entorno=entorno)
+    if manual is not None:
+        # G5 (curva de ablación): el manual del mundo, sustituido antes del primer episodio. El adaptador lo lee para
+        # reconocer la plantilla de misión y para las metas del episodio (``MundoMiniGrid.manual``); no tiene otra vía.
+        m._manual = copy.deepcopy(manual)
     base = Azar(semilla)
     filas: List[Dict[str, Any]] = []
     latidos_total, t0 = 0, time.perf_counter()
+    dir_linaje = tempfile.mkdtemp(prefix="ida_linaje_minigrid_") if herencia else None
+    linaje = Linaje(os.path.join(dir_linaje, "linaje.json")) if dir_linaje is not None else None
     try:
         for k in range(desde - 1, desde - 1 + episodios):
             azar_k = base.derivar(k + 1)
@@ -130,8 +216,10 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 memoria = Memoria(m.perfil.memoria)
                 if not sin_manual:
                     memoria.aplicar_manual(m.manual())
-                org = Organismo(m, crear_sistemas(), Arquetipo(linaje="MiniGrid", **EQUILIBRADO), memoria, azar_k,
-                                con_experiencia=True)
+                if linaje is not None and linaje.legado():     # G5, bloque C: el manual primero y después el legado
+                    memoria.heredar(linaje.legado(), m.perfil.mecanismos.tasa_herencia)
+                arquetipo = Arquetipo(linaje="MiniGrid", **EQUILIBRADO)
+                org = Organismo(m, crear_sistemas(), arquetipo, memoria, azar_k, con_experiencia=True)
                 org.ops_por_ms = plazo_logico
                 acumulador = Constantes(org) if constantes else None
 
@@ -151,6 +239,13 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                 vida = {"latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]), "error_posicion_max": errores[0],
                         "acciones": dict(sorted(acciones.items(), key=lambda kv: -kv[1])[:8])}
                 const_ep = acumulador.cerrar(org) if acumulador is not None else None
+                if linaje is not None:
+                    legado_ep = memoria.legado(org.ciclo)
+                    linaje.registrar(arquetipo, {"latidos": vividos, "vivo": org.soma.esta_vivo,
+                                                 "causa_fin": m.diagnostico()["causa_fin"]}, legado_ep)
+                    vida.update({"generacion": k + 1, "heredados": int(memoria.heredados),
+                                 "saber_final": _saber(memoria, org.ciclo),
+                                 "legado_proposiciones": legado_ep.get("proposiciones", [])})
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
             fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]), "causa_fin": causa,
@@ -194,6 +289,9 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
     }
     if constantes and not azar:
         res["constantes"] = resumir([f["constantes"] for f in filas if "constantes" in f])
+    if linaje is not None:
+        res["generaciones"] = len(filas)
+        res["legado_final"] = linaje.legado()
     return res
 
 
@@ -227,9 +325,32 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--semilla-gastada", action="store_true",
                         help="Admite una semilla de validación ya gastada (41, 42, 51 y 52), que no vuelve a decidir: "
                              "ver docs/PUERTAS_CONDUCTA.md, apartado 5")
+    parser.add_argument("--semilla-reservada", action="store_true",
+                        help="Admite las semillas reservadas 3000 a 3009 (solo G5, docs/PROTOCOLO_G5.md); queda en el JSON")
+    parser.add_argument("--manual-ablacion", choices=MODOS_ABLACION, default=None,
+                        help="G5, curva de ablación (PROTOCOLO_G5.md, 3.1): 50 (corte semántico) o falso (P02 invertido)")
+    parser.add_argument("--herencia", action="store_true",
+                        help="G5, bloque C: un linaje por tarea; cada generación hereda el legado de la anterior")
+    parser.add_argument("--generaciones", type=int, default=None,
+                        help="Con --herencia: generaciones del linaje (sustituye a --episodios)")
     args = parser.parse_args(argv)
-    if args.semilla in RESERVADAS:
-        parser.error("las semillas 3000 a 3009 están reservadas (G5, PROTOCOLO_MINIGRID.md)")
+    if args.semilla in RESERVADAS and not args.semilla_reservada:
+        parser.error("las semillas 3000 a 3009 están reservadas (G5, PROTOCOLO_MINIGRID.md); "
+                     "solo se ejecutan en G5, con --semilla-reservada")
+    if args.semilla_reservada and args.semilla not in RESERVADAS:
+        parser.error(f"--semilla-reservada solo vale con las semillas 3000 a 3009 (no con {args.semilla})")
+    if args.manual_ablacion is not None and (args.sin_manual or args.azar):
+        parser.error("--manual-ablacion cambia el manual: no tiene sentido con --sin-manual ni con --azar")
+    if args.herencia:
+        if args.generaciones is None or args.generaciones < 1:
+            parser.error("--herencia necesita --generaciones G (G ≥ 1)")
+        if args.azar:
+            parser.error("--herencia necesita el organismo: no tiene sentido con --azar")
+        if args.desde != 1:
+            parser.error("--herencia mide el linaje entero: --desde no vale")
+        args.episodios = args.generaciones
+    elif args.generaciones is not None:
+        parser.error("--generaciones solo vale con --herencia")
     if args.semilla in GASTADAS and not args.semilla_gastada:
         parser.error(f"la semilla {args.semilla} es de validación y ya está gastada (no vuelve a decidir; "
                      "docs/PUERTAS_CONDUCTA.md, apartado 5). Para usarla sin que decida: --semilla-gastada")
@@ -241,12 +362,22 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.azar and args.sin_manual:
         parser.error("--azar no usa el organismo: --sin-manual no tiene sentido con él")
     entornos = args.entorno or list(NIVELES[args.nivel])
+    manual: Optional[Dict[str, Any]] = None
+    cabecera_ablacion: Optional[Dict[str, Any]] = None
+    if args.manual_ablacion is not None:
+        from ida.mundos.minigrid.adaptador import cargar_manual
+        manual, cabecera_ablacion = manual_ablacion(cargar_manual(), args.manual_ablacion)
+        print(f"Manual de la ablación {args.manual_ablacion}: sha256 {cabecera_ablacion['hash_sha256']}, "
+              f"hechos {', '.join(cabecera_ablacion['hechos'])}")
     resultados = []
     for entorno in entornos:
         res = evaluar_entorno(entorno, args.episodios, args.semilla, args.sin_manual, args.azar, args.plazo_logico,
-                              not args.sin_constantes, args.quiet, args.latidos_por_paso, args.desde)
+                              not args.sin_constantes, args.quiet, args.latidos_por_paso, args.desde, manual=manual,
+                              herencia=args.herencia)
         imprimir(res)
         resultados.append(res)
+    configuracion = ("azar" if args.azar else "sin_manual" if args.sin_manual
+                     else f"ablacion_{args.manual_ablacion}" if args.manual_ablacion else "manual")
     if args.salida:
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
         salida = {
@@ -256,12 +387,18 @@ def main(argv: Optional[List[str]] = None) -> int:
             "semilla": args.semilla,
             "episodios": args.episodios,
             "desde": args.desde,
-            "configuracion": "azar" if args.azar else ("sin_manual" if args.sin_manual else "manual"),
+            "configuracion": configuracion,
             "plazo_logico": args.plazo_logico,
-            "herencia": False,
+            "herencia": bool(args.herencia),
             "latidos_por_paso": args.latidos_por_paso,
             "entornos": resultados,
         }
+        if args.semilla_reservada:
+            salida["semilla_reservada"] = True        # rastro de G5 (PROTOCOLO_G5.md): semilla 3000–3009 desbloqueada
+        if cabecera_ablacion is not None:
+            salida["manual_ablacion"] = cabecera_ablacion
+        if args.herencia:
+            salida["generaciones"] = args.generaciones
         real = escribir_episodios(args.salida, salida, ensure_ascii=False, indent=1, default=str)
         print(f"Guardado en {real}")
     return 0
