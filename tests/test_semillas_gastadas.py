@@ -21,7 +21,7 @@ from herramientas import evaluar_minigrid as evm  # noqa: E402
 def minigrid_sin_medir(monkeypatch: pytest.MonkeyPatch) -> List[int]:
     llamadas: List[int] = []
 
-    def falsa(entorno: str, episodios: int, semilla: int, *args: Any) -> Dict[str, Any]:
+    def falsa(entorno: str, episodios: int, semilla: int, *args: Any, **kwargs: Any) -> Dict[str, Any]:
         llamadas.append(semilla)
         return {}
 
