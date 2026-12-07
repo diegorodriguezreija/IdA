@@ -6,6 +6,7 @@ datos/*
 datos/evaluacion/*
 !datos/evaluacion/*.json
 !datos/evaluacion/minigrid/
+!datos/evaluacion/g5_preparacion/
 .env
 bin/
 .mypy_cache/

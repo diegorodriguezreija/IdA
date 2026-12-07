@@ -184,11 +184,21 @@ Score global, con IC 95 % (bootstrap estratificado por semilla) y la media entre
 ## 7. Registro de aprobación (a rellenar antes de medir)
 
 - Commit de `main` que se mide en G5 (G4a limpio, rebase y regla 4.3): *(pendiente)*
-- `G` del bloque C y cálculo del coste: *(pendiente)*
-- Comprobación funcional del bloque C (4.2b) y condiciones que salen, si alguna: *(pendiente)*
-- Comparabilidad de Crafter (5.1): *(pendiente)*
-- ¿Se mide el bloque D? (5.1b): *(pendiente)*
-- Coste total estimado y reparto en noches: *(pendiente)*
+- `G` del bloque C y cálculo del coste: `G = 20`. Linajes de desarrollo (semilla 31, commit 6213953, 0 latidos cortados, `datos/evaluacion/minigrid/g5_preparacion/`): `FourRooms` 2,8 s y `DoorKey-8x8` 19,2 s por linaje de 20 generaciones. Extrapolado a 10 linajes por tarea y condición, el bloque C entero queda por debajo de 0,25 h de máquina, lejos de las 24 h.
+- Comprobación funcional del bloque C (4.2b) y condiciones que salen, si alguna: en los cuatro linajes (`FourRooms`, `DoorKey-8x8` y `LavaGapS7` sin manual; `LavaGapS7` con `P02` invertido) el legado final no tiene ninguna proposición. Falta (a), la lava `PELIGROSO`, en los dos linajes de `LavaGapS7` (20 de 20 muertes por lava en cada uno). Falta (b), la meta `NUTRITIVO`, en los cuatro (8 metas en `FourRooms`, 1 en `DoorKey-8x8`). Falta (c) en el linaje con `P02` invertido: «lava PELIGROSO» sigue en HIPOTESIS 0,25 en las 20 generaciones, sin refutación. **Salen del bloque C la condición 1 (sin manual + herencia) y la condición 2 (hecho falso + herencia)**: el bloque C no se mide en G5 y pasa a un paso de conducta propio. `LavaCrossingS9N1` se mide solo en el bloque A.
+- Comparabilidad de Crafter (5.1): las cabeceras de `m7_1000`–`m7_1009` y de `reservada_2000_2000`–`2009` coinciden en vista `oficial`, `sin_herencia`, manual `estricto`, perfil `Equilibrado`, `plazo_logico` 40, contabilidad `entorno` y 100 000 pasos pedidos. La única diferencia es que `m7_1004` registra 100 001 pasos, por la segunda primitiva de una sinergia (P0). Las cabeceras de M7 no llevan el campo `commit`. Verificación de la reservada (regla de este apartado): las vidas de 2000 y 2001 repetidas con f4e3318 en un árbol limpio dan episodios idénticos a los publicados (348 de 348 y 339 de 339 con `comparar_episodios.py`, 0 latidos cortados). La regla no se activa. Los JSON publicados registran el commit 2c0313a, pero `git diff f4e3318 2c0313a -- ida/ herramientas/evaluar_crafter.py` sale vacío.
+- ¿Se mide el bloque D? (5.1b): **no**. Entre `main` 42ef0e5 y f4e3318 (árbol limpio, 100 000 pasos, opciones de 5.2) los episodios son idénticos en 31, 32 y 33 (347 de 347, 329 de 329 y 348 de 348; 0 latidos cortados; `datos/evaluacion/g5_preparacion/`). La cifra vigente sigue siendo la de `reservada_2000`, y `4000–4009` se conservan.
+- Coste total estimado y reparto en noches: el tiempo por episodio sale de la validación G4a (53–54), medida con 4 en paralelo; Crafter (8 vidas de 7/12/2026, 4 en paralelo) dio unos 1830 s por vida y 3684 s de reloj. Estimaciones:
+  - Bloque A de desarrollo: 15 tareas × 1000 episodios × (1,40 + 3,24 + 0,62 s sumados por tarea) ≈ 5300 s.
+  - Bloque A reservado: 7 tareas × 1000 × (0,367 + 0,523 + 0,143 s, el máximo por tarea de desarrollo) × 4 de margen por las rejillas mayores ≈ 28 900 s. Es una cota, no una medición.
+  - Bloque B: 2 × 1000 × 1,40 s ≈ 2800 s.
+  - Bloque C: 0, porque sale entero (4.2b).
+  - Bloque D: 0, porque no se mide.
+  - Total: unas 10,3 h de máquina, unas 2,6 h de reloj con 4 en paralelo (plazo lógico, 0 latidos cortados).
+
+  Reparto: noche 1, el bloque A (desarrollo y reservadas). Noche 2, el bloque B, tras revisar los JSON del A, que reutiliza.
 - Revisión del arquitecto principal: hecha (6/12/2026)
 - Revisión doble del segundo arquitecto: hecha (6/12/2026), con los añadidos 4.2b, 5.1b y el coste total
 - Aprobación del autor: 6/12/2026
+- Cambio para una tarea no trabajada (regla 4.3, 7/12/2026, commit 6213953): las plantillas de misión del adaptador de MiniGrid generalizan los marcadores `{...}` (`obj_type` → tipos de misión; `color` y `*_color` → colores; un marcador repetido debe coincidir), para que `M09` reconozca la misión de `LockedRoom`. Se prueba con la cadena de misión del código de minigrid (`tests/test_mision_m09.py`), sin ejecutar `LockedRoom` ni ninguna tarea reservada. Equivalencia OK; firmas de MiniGrid de los niveles 1–3 (semilla 31, 50 episodios, con y sin manual) idénticas a `main` 42ef0e5 en 30 de 30 tareas y configuraciones.
+- Regla de la verificación de la reservada de Crafter (fijada antes de medir, 7/12/2026): si las firmas de 2000 y 2001 repetidas con f4e3318 limpio no salen idénticas a las publicadas, la comparación con M7 (+3,3 pp) no se publica hasta aclarar la diferencia.
