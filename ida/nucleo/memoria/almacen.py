@@ -184,9 +184,23 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         return n
 
     # --- herencia dentro del linaje (barrera de Weismann) ----------------------
+    # Paso del linaje (L2). Dueño: la Memoria. Lo no demostrado pasa al linaje como previo (``Proposicion.c_her``,
+    # ``w_her``), una fuente más de la confianza, como la autoridad del manual:
+    # - PESO_HERENCIA: cada experiencia de un antepasado pesa esto frente a 1 de una propia (lo heredado pesa menos que lo
+    #   vivido) y, en cada generación en que no se confirma, el previo se multiplica por él (se atenúa). Valor por defecto
+    #   0,5: la mitad, el más simple por debajo de 1; no se ajusta midiendo.
+    # - PESO_MINIMO_HERENCIA: por debajo de este peso el previo no pasa (lo nunca confirmado desaparece). 0,25 =
+    #   PESO_HERENCIA²: una sola experiencia sobrevive dos generaciones sin confirmarse.
+    # Biología: el efecto Baldwin (lo aprendido de una vez por muchos guía a los siguientes) y la herencia del miedo a un
+    # olor en dos generaciones (Dias y Ressler, 2014), que se apaga si no se vuelve a vivir.
+    PESO_HERENCIA = 0.5
+    PESO_MINIMO_HERENCIA = 0.25
+
     def legado(self, ahora: int) -> Dict[str, Any]:
         """Lo que pasa al linaje: lo demostrado, la memoria colectiva de S1 (recuerdos agregados) y los
-        requisitos que la experiencia ha visto cumplirse al menos una vez."""
+        requisitos que la experiencia ha visto cumplirse al menos una vez. Paso del linaje (L2): lo no demostrado con
+        evidencia de la experiencia va en «previos», con su confianza y su peso (``Proposicion.evidencia_linaje``), si el
+        peso llega a ``PESO_MINIMO_HERENCIA``."""
         legado: Dict[str, Any] = {
             "proposiciones": [
                 {"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(p.confianza, 3)}
@@ -199,6 +213,15 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
                 if r.n >= 2
             ],
         }
+        previos = []
+        for p in self.saber.values():
+            if p.estado(ahora) == EstadoSaber.DEMOSTRADA:
+                continue
+            c, w = p.evidencia_linaje(self.PESO_HERENCIA)
+            if w >= self.PESO_MINIMO_HERENCIA:
+                previos.append({"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(c, 3), "peso": round(w, 3)})
+        if previos:
+            legado["previos"] = previos
         for _, seccion in sorted(self._secciones.values(), key=lambda d: d[1].orden_legado):   # D7: cada sección, su parte
             legado.update(seccion.legado(ahora))
         return legado
@@ -211,12 +234,14 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             return 0
         proposiciones = list(legado.get("proposiciones", []))
         registros = list(legado.get("registros", []))
+        previos = list(legado.get("previos", []))
         if tasa < 1.0:
             def parte(xs: List[Dict[str, Any]], clave: str) -> List[Dict[str, Any]]:
                 k = math.ceil(max(0.0, tasa) * len(xs))
                 return sorted(xs, key=lambda d: -float(d[clave]))[:k]
             proposiciones = parte(proposiciones, "confianza")
             registros = parte(registros, "n")
+            previos = parte(previos, "peso")
         n = 0
         for d in proposiciones:
             clave = (d["sujeto"], Relacion[d["relacion"]])
@@ -224,9 +249,15 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             p = Proposicion(d["sujeto"], Relacion[d["relacion"]], confianza=float(d["confianza"]) * 0.8)
             p.confirmaciones = Proposicion.CONFIRMACIONES_MINIMAS - 1
             p.heredada = True
+            p.previas, p.c_previas = p.confirmaciones, p.c_exp   # L2: con qué llegó, para el legado siguiente
             if existente is not None and existente.c_aut is not None:   # lo del manual se conserva como autoridad
                 p.c_aut, p.w_aut = existente.c_aut, existente.w_aut
             self.saber[clave] = p
+            n += 1
+        for d in previos:   # L2: lo no demostrado, como previo; lo del manual se conserva
+            q = cast(Proposicion, self.proposicion(str(d["sujeto"]), Relacion[d["relacion"]], crear=True))
+            q.c_her, q.w_her = float(d["confianza"]), float(d["peso"])
+            q.heredada = True
             n += 1
         for d in registros:
             r = Registro(n=max(1, int(d["n"]) // 2))

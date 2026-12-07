@@ -46,9 +46,21 @@ class Proposicion:
         self.c_aut = c_aut
         self.w_aut = w_aut
         self.decay = self.DECAY   # metadato decay (decisión 7): lo usa la reducción nocturna (E4)
+        # Paso del linaje (L2): el previo heredado de lo no demostrado (confianza y peso), como la autoridad del manual,
+        # y, si se heredó demostrada, cuántas confirmaciones y qué confianza trajo (solo para el legado siguiente).
+        self.c_her: Optional[float] = None
+        self.w_her = 0.0
+        self.previas = 0
+        self.c_previas = 0.0
 
     @property
     def confianza(self) -> float:
+        if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
+            w_exp = float(1 + self.confirmaciones + self.refutaciones)
+            num, den = w_exp * self.c_exp + self.w_her * self.c_her, w_exp + self.w_her
+            if self.c_aut is not None and self.w_aut > 0.0:
+                num, den = num + self.w_aut * self.c_aut, den + self.w_aut
+            return num / den
         if self.c_aut is None or self.w_aut <= 0.0:
             return self.c_exp
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
@@ -73,10 +85,34 @@ class Proposicion:
         """Paso del linaje (L1): sube ``c_exp`` lo justo para que la confianza combinada llegue a ``minimo`` (acotada a 1),
         aunque otra fuente (la autoridad del manual) la baje. Lo usa el atajo del trauma: lo que mató queda demostrado de
         una vez también cuando el manual dice lo contrario. Sin otras fuentes no cambia nada (``c_exp`` ya es la confianza)."""
-        if self.confianza >= minimo or self.c_aut is None or self.w_aut <= 0.0:
+        w_otras, s_otras = 0.0, 0.0
+        if self.c_aut is not None and self.w_aut > 0.0:
+            w_otras, s_otras = self.w_aut, self.w_aut * self.c_aut
+        if self.c_her is not None and self.w_her > 0.0:
+            w_otras, s_otras = w_otras + self.w_her, s_otras + self.w_her * self.c_her
+        if self.confianza >= minimo or w_otras <= 0.0:
             return
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
-        self.c_exp = acotar((minimo * (w_exp + self.w_aut) - self.w_aut * self.c_aut) / w_exp + 1e-9)
+        self.c_exp = acotar((minimo * (w_exp + w_otras) - s_otras) / w_exp + 1e-9)
+
+    def evidencia_linaje(self, peso: float) -> Tuple[float, float]:
+        """Paso del linaje (L2): lo que esta proposición no demostrada deja al linaje, como (confianza, peso). Es la
+        evidencia de la experiencia, sin la autoridad del manual (que cada generación vuelve a leer):
+        - lo que trajo de los antepasados (el previo ``w_her``, y las confirmaciones con que llegó si se heredó
+          demostrada, con ``peso`` cada una), atenuado por ``peso`` si en esta vida no se confirmó;
+        - más lo de esta vida (confirmaciones y refutaciones propias), con ``peso`` cada una: lo heredado pesa menos que lo
+          vivido.
+        Lo que nunca se confirma se atenúa en cada generación hasta desaparecer (lo decide ``Memoria.legado``)."""
+        w_ant = self.w_her + peso * self.previas
+        c_ant = ((self.w_her * (self.c_her or 0.0) + peso * self.previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
+        confirmadas = max(0, self.confirmaciones - self.previas)
+        if confirmadas == 0:
+            w_ant *= peso
+        propias = peso * (confirmadas + self.refutaciones)
+        w = w_ant + propias
+        if w <= 0.0:
+            return 0.0, 0.0
+        return (w_ant * c_ant + propias * self.c_exp) / w, w
 
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio."""
@@ -121,6 +157,8 @@ class Proposicion:
             partes_origen.append("heredada")
         if self.c_aut is not None and self.w_aut > 0.0:
             partes_origen.append("autoridad")
+        if self.c_her is not None and self.w_her > 0.0:
+            partes_origen.append("previo")
         origen = f", {', '.join(partes_origen)}" if partes_origen else ""
         return f"«{self.sujeto} {self.relacion.value}» ({self.estado(ahora).value}{origen}, {self.confianza:.2f})"
 

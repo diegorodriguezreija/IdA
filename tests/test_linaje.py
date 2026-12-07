@@ -2,7 +2,9 @@
 - L3: la clase sobre la que se actúa (``sobre_que``), NUTRITIVO con cualquier verbo cuando baja la necesidad que sacia, y
   la última acción de una vida que termina con el mundo se aprende;
 - L1: el daño sin causa se atribuye por contigüidad a la cosa sobre la que se actuó (con bloqueo por Amenaza,
-  interocepción e inhibición latente), y el trauma lo deja demostrado aunque el manual diga lo contrario.
+  interocepción e inhibición latente), y el trauma lo deja demostrado aunque el manual diga lo contrario;
+- L2: lo no demostrado pasa al linaje como previo, pesa menos que lo vivido, se atenúa si no se confirma hasta
+  desaparecer, y permite refutar en el linaje un hecho falso del manual.
 """
 
 from types import SimpleNamespace
@@ -130,3 +132,81 @@ def test_el_trauma_queda_demostrado_aunque_el_manual_lo_niegue() -> None:
     sin = Memoria()
     sin.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
     assert sin.saber[("lava", Relacion.PELIGROSO)].confianza == pytest.approx(0.7)      # sin manual, como antes
+
+
+# --- L2 ---------------------------------------------------------------------------------------------------------------
+
+NIEGA_LAVA = {"hechos": [{"tipo": "proposicion", "sujeto": "lava", "relacion": "PELIGROSO", "veredicto": "niega"}]}
+
+
+def _previo(legado: Dict[str, Any], sujeto: str, relacion: str) -> Any:
+    return next((d for d in legado.get("previos", []) if d["sujeto"] == sujeto and d["relacion"] == relacion), None)
+
+
+def test_lo_no_demostrado_pasa_como_previo_con_menos_peso() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+    legado = mem.legado(100)
+    assert legado["proposiciones"] == []
+    d = _previo(legado, "meta", "NUTRITIVO")
+    assert d == {"sujeto": "meta", "relacion": "NUTRITIVO", "confianza": 0.405, "peso": Memoria.PESO_HERENCIA}
+    hija = Memoria()
+    hija.heredar(legado)
+    p = hija.saber[("meta", Relacion.NUTRITIVO)]
+    assert p.c_her == pytest.approx(0.405) and p.w_her == pytest.approx(0.5)
+    assert p.confianza == pytest.approx((1 * 0.3 + 0.5 * 0.405) / 1.5)          # el previo, una fuente más
+    assert p.estado(100) == EstadoSaber.HIPOTESIS
+
+
+def test_el_previo_se_atenua_sin_confirmacion_hasta_desaparecer() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+    legado, pesos = mem.legado(100), []
+    for _ in range(3):                                                           # generaciones sin confirmarlo
+        hija = Memoria()
+        hija.heredar(legado)
+        legado = hija.legado(100)
+        d = _previo(legado, "meta", "NUTRITIVO")
+        pesos.append(d["peso"] if d else None)
+    assert pesos == [0.25, None, None]                                           # 0,5 → 0,25 → 0,125: desaparece
+
+
+def test_lo_que_solo_dice_el_manual_no_pasa() -> None:
+    mem = Memoria()
+    mem.aplicar_manual(NIEGA_LAVA)
+    assert "previos" not in mem.legado(100)
+
+
+def test_lo_demostrado_se_hereda_como_antes() -> None:
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
+    legado = mem.legado(100)
+    assert legado["proposiciones"] == [{"sujeto": "lava", "relacion": "PELIGROSO", "confianza": 0.7}]
+    assert "previos" not in legado
+    hija = Memoria()
+    hija.heredar(legado)
+    p = hija.saber[("lava", Relacion.PELIGROSO)]
+    assert p.confianza == pytest.approx(0.56) and p.confirmaciones == 2 and p.w_her == 0.0
+    nieta_legado = hija.legado(100)                                              # no se confirmó: pasa como previo
+    d = _previo(nieta_legado, "lava", "PELIGROSO")
+    assert d is not None and d["confianza"] == pytest.approx(0.56) and d["peso"] == pytest.approx(0.5)
+
+
+def test_el_linaje_refuta_un_hecho_falso_del_manual() -> None:
+    """El manual niega que la lava sea peligrosa; cada generación muere en ella. El linaje lo lleva en el legado."""
+    legado: Dict[str, Any] = {}
+    for _ in range(3):
+        mem = Memoria()
+        mem.aplicar_manual(NIEGA_LAVA)
+        if legado:
+            mem.heredar(legado)
+        mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
+        legado = mem.legado(100)
+    assert {"sujeto": "lava", "relacion": "PELIGROSO", "confianza": pytest.approx(0.7, abs=1e-3)} in legado["proposiciones"]
+
+
+def test_sin_previo_la_confianza_no_cambia() -> None:
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    p = Proposicion("x", Relacion.UTIL)
+    p.aplicar_autoridad("afirma", 0.8, 1.0, 0)
+    assert p.confianza == (1 * 0.3 + 1.0 * 0.8) / 2

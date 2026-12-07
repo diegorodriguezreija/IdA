@@ -246,7 +246,8 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                                                  "causa_fin": m.diagnostico()["causa_fin"]}, legado_ep)
                     vida.update({"generacion": k + 1, "heredados": int(memoria.heredados),
                                  "saber_final": _saber(memoria, org.ciclo),
-                                 "legado_proposiciones": legado_ep.get("proposiciones", [])})
+                                 "legado_proposiciones": legado_ep.get("proposiciones", []),
+                                 "legado_previos": legado_ep.get("previos", [])})
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
             fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]), "causa_fin": causa,
