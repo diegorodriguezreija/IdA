@@ -29,6 +29,7 @@ MANUAL = {
 class _Onda:
     def __init__(self, canales: Dict[str, Dict[str, Pieza]]):
         self.canales = canales
+        self.estrategias: Dict[str, Pieza] = {}          # estrategias activas (paso M: su frustración)
 
     def ev(self, canal: str) -> Dict[str, Pieza]:
         return self.canales.get(canal, {})
