@@ -185,6 +185,7 @@ Score global, con IC 95 % (bootstrap estratificado por semilla) y la media entre
 
 - Commit de `main` que se mide: `6914c29` (fijado por el autor el 7/12/2026)
 - Bloque C fuera de G5 por 4.2b (legado vacío en los cuatro linajes de prueba); la causa (herramienta o IdA) se diagnostica aparte.
+- Bloque C: pasa a la evaluación reservada del linaje (3100–3109, LavaCrossingS9N2), con protocolo propio tras los pasos T y M.
 - Bloque D no se mide por 5.1b.
 - Referencia de la caída de generalización (regla 2.4), fijada antes de medir: niveles 1 y 2 frente al cierre de la fase B, B2 (semillas 81–84; G4a dejó esos niveles idénticos); nivel 3 frente a la validación de G4a (semillas 53–54).
 - `G` del bloque C y cálculo del coste: `G = 20`. Linajes de desarrollo (semilla 31, commit 6213953, 0 latidos cortados, `datos/evaluacion/minigrid/g5_preparacion/`): `FourRooms` 2,8 s y `DoorKey-8x8` 19,2 s por linaje de 20 generaciones. Extrapolado a 10 linajes por tarea y condición, el bloque C entero queda por debajo de 0,25 h de máquina, lejos de las 24 h.
