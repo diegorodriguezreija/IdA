@@ -146,6 +146,21 @@ Si T no cumple, PARA: no empieces M.
 - **T (`889235f`): hecho y fusionado (7/12/2026):** con P02 invertido, muertes por lava en las generaciones 1–10 / 11–20 de 1 / 0 (`main`: 10 / 10) en las semillas 31 y 32. MiniGrid sin herencia, 60/60 idénticos a `main`. Crafter 31–33 idéntico a `main`: sin D17 (113–115 sin usar).
 - **M (`df8f9fa`): resultado negativo (7/12/2026):** KeyCorridorS3R2 con manual INFERIOR frente a T (−5,8 pp [−11,4; −0,1], McNemar p = 0,058); (a) MEJORA en las 4 tareas con el manual al 50 % (+31 a +89 pp); D17 de conducta en Crafter CUMPLE (Δ −0,16 pp [−0,40; 0,05]). Rama `conducta/testimonio-meta` conservada; sigue en M2.
 
+## M2 · La frustración abre la búsqueda o la manipulación (encargo del 7/12/2026, rama `conducta/meta-m2`)
+
+La frustración de un plan abre la búsqueda si el objeto del siguiente paso no está localizado, y la manipulación si está localizado pero no se alcanza el efecto. Parte de M (`df8f9fa`, aplicado con cherry-pick). Modelo ligero de puertas (decisión del 7/12/2026). Diseño, diagnóstico y tablas: `docs/PASO_M2.md`. Puerta copiada literalmente del encargo, antes de medir:
+
+**Puerta (punto 4):**
+4. Puerta (semillas 61 y 62; fijada antes de medir; un solo intento):
+ (a) Manual al 50 % en DoorKey-5x5, 6x6, 8x8 y Unlock, 200 episodios por semilla, M2 frente a main: MEJORA en al menos tres de las cuatro.
+ (b) KeyCorridorS3R2 con manual, siempre con 1000 episodios por semilla (2000 pares), M2 frente a main: Δ ≥ −1,5 pp y límite superior del IC 95 % pareado ≥ 0. Informa además del veredicto completo (MEJORA, NO INFERIOR o INFERIOR) y anota en el documento si se cumplió la predicción de mejora; la mejora es información, no requisito.
+ (c) Resto de tareas y configuraciones cuyas firmas cambiaron en el punto 3: 200 episodios por semilla, ninguna INFERIOR (fases 1 y 2 de PUERTAS_CONDUCTA.md). Las que no cambiaron no se miden.
+ (d) Crafter: si sus firmas cambiaron en el punto 3, D17 de conducta en 119–121 (Δ ≥ −0,3 pp y límite inferior ≥ −1,5 pp); si no, no se mide.
+
+**Definición (para todo el encargo):** un objeto está «localizado» si la clase que pide el siguiente paso del plan tiene al menos una instancia en el mapa de lugares, vista en esta vida.
+
+**Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo) y 61–62 (validación). Crafter: 31–33 y 119–121 (solo si la puerta lo pide).
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
