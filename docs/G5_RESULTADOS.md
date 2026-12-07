@@ -104,8 +104,8 @@ Regla 2.4: «por encima del azar» si el límite inferior del IC 95 % de Wilson 
 | Reservada | `DoorKey-16x16` | 0,4 % [0,2; 1,0] | 99,1 % [98,3; 99,5] | sí | 93,8 % [92,1; 95,1] | sí | Transfiere (manual) |
 | Reservada | `KeyCorridorS3R3` | 0,0 % [0,0; 0,4] | 25,8 % [23,2; 28,6] | sí | 0,0 % [0,0; 0,4] | no | Transfiere (manual) |
 | Reservada | `LavaCrossingS9N1` | 0,9 % [0,5; 1,7] | 99,8 % [99,3; 99,9] | sí | 0,0 % [0,0; 0,4] | no | Transfiere (manual) |
-| Reservada | `ObstructedMaze-1Dl` | 0,4 % [0,2; 1,0] | 100,0 % [99,6; 100,0] | sí | 0,0 % [0,0; 0,4] | no | Nivel 5 (regla 4.2: misión no reconocida) |
-| Reservada | `BlockedUnlockPickup` | 0,1 % [0,0; 0,6] | 0,0 % [0,0; 0,4] | no | 0,0 % [0,0; 0,4] | no | Nivel 5 (regla 4.2: misión no reconocida) |
+| Reservada | `ObstructedMaze-1Dl` | 0,4 % [0,2; 1,0] | 100,0 % [99,6; 100,0] | sí | 0,0 % [0,0; 0,4] | no | Nivel 5 (regla 4.2: misión reconocida (0 misiones no reconocidas con manual)) |
+| Reservada | `BlockedUnlockPickup` | 0,1 % [0,0; 0,6] | 0,0 % [0,0; 0,4] | no | 0,0 % [0,0; 0,4] | no | Nivel 5 (regla 4.2: misión reconocida (0 misiones no reconocidas con manual), fallo por tiempo) |
 | Reservada | `LockedRoom` | 0,0 % [0,0; 0,4] | 0,0 % [0,0; 0,4] | no | 0,0 % [0,0; 0,4] | no | Nivel 5, M09 (regla 4.3) |
 
 ### 3. Regla 2.4 · Comparación frente a la referencia de desarrollo (Newcombe no pareada)
