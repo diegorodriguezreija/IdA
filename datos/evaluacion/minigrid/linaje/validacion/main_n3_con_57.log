@@ -1,0 +1,5 @@
+MiniGrid-LavaGapS7-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.889, pasos medios 24.22 (en éxitos 24.22), latidos medios 14.445, causas {'meta': 200}, latidos cortados 0, 3.872 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.908, pasos medios 25.81 (en éxitos 25.81), latidos medios 14.19, causas {'meta': 200}, latidos cortados 0, 5.104 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift2-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.922, pasos medios 21.76 (en éxitos 21.76), latidos medios 12.75, causas {'meta': 200}, latidos cortados 0, 4.645 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Dynamic-Obstacles-8x8-v0: éxito 93.5 % (187/200, IC 95 % [89.2, 96.2]), recompensa media 0.777, pasos medios 26.605 (en éxitos 28.283), latidos medios 25.585, causas {'meta': 187, 'otra': 13}, latidos cortados 0, 4.407 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/salidas/minigrid/main_n3_con_57.json.gz

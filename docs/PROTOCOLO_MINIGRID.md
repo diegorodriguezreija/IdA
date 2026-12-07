@@ -44,6 +44,7 @@ Las semillas 1000–1009 son las de M7 de Crafter y las 2000–2009 las reservad
 | 2 · Objetos | DoorKey-5x5, 6x6 y 8x8, Unlock, UnlockPickup, KeyCorridorS3R1 y S3R2 | `MiniGrid-DoorKey-16x16-v0` | **Escala:** la misma tarea, más grande |
 | 2 · Objetos | | `MiniGrid-KeyCorridorS3R3-v0` | Tarea más profunda: más habitaciones que S3R2, mismo tamaño de habitación |
 | 3 · Peligro | Las que fije el diseño de G4 (LavaGap, DistShift, Dynamic-Obstacles) | `MiniGrid-LavaCrossingS9N1-v0` | Tarea distinta (cruzar ríos de lava) |
+| 3 · Peligro | | `MiniGrid-LavaCrossingS9N2-v0` | Reservada nueva (7/12/2026, paso del linaje) para el futuro bloque C: herencia sin manual sobre lava. Nunca se ha ejecutado |
 | 4 · Memoria | La que fije el diseño de G4 (Memory) | `MiniGrid-MemoryS13Random-v0` | Escala y posición inicial al azar |
 | 5 · Difícil | Ninguna: todo el nivel es reservado | `MiniGrid-ObstructedMaze-1Dl-v0`, `MiniGrid-BlockedUnlockPickup-v0`, `MiniGrid-LockedRoom-v0` | Generalización a planes largos con obstáculos |
 

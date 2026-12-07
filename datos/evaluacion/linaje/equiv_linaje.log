@@ -1,0 +1,48 @@
+31: IDÉNTICO
+32: IDÉNTICO
+atribucion.credito_medio.flecha: 0.5 → <no presente en actual>
+atribucion.pares.flecha->flecha: 1 → <no presente en actual>
+atribucion.pares.flecha->ninguna: 1 → <no presente en actual>
+atribucion.pares.ninguna->ninguna: 1 → 14
+atribucion.pares.zombi->zombi: 54 → 44
+causas_creidas.cansancio: 1 → <no presente en actual>
+causas_creidas.desgaste: 3 → 1
+causas_creidas.hambre: <no presente en base> → 4
+causas_creidas.zombi: 9 → 6
+causas_muerte.hambre: <no presente en base> → 2
+causas_muerte.zombi: 13 → 9
+constantes.core.amplitud_agotada.ic_95[0]: 25.8628 → 26.1275
+constantes.core.amplitud_agotada.ic_95[1]: 42.1827 → 41.3509
+constantes.core.amplitud_agotada.media: 34.0228 → 33.7392
+constantes.core.amplitud_agotada.n: 14 → 12
+constantes.core.cortados.n: 14 → 12
+constantes.core.uso_plazo.ic_95[0]: 0.436 → 0.424
+constantes.core.uso_plazo.ic_95[1]: 0.4634 → 0.46
+constantes.core.uso_plazo.media: 0.4497 → 0.442
+constantes.core.uso_plazo.n: 14 → 12
+: longitud 14 → 12
+[0].previos: <no presente en base> → [{'sujeto': 'agua', 'relacion': 'NUTRITIVO', 'confianza': 0.494, 'peso': 1.0}, {'sujeto': 'vaca', 'relacion': 'NUTRITIVO', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_table', 'relacion': 'UTIL', 'confianza': 0.635, 'peso': 2.0}, {'sujeto': 'pico_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'espada_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'retoño', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_plant', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_furnace', 'relacion': 'UTIL', 'confianza': 0.635, 'peso': 2.0}, {'sujeto': 'place_stone', 'relacion': 'UTIL', 'confianza': 0.494, 'peso': 1.0}]
+[0].proposiciones[0].peso: <no presente en base> → 2.5
+[0].proposiciones[1].peso: <no presente en base> → 3.5
+[0].proposiciones[2].peso: <no presente en base> → 3.5
+[1].previos: <no presente en base> → [{'sujeto': 'agua', 'relacion': 'NUTRITIVO', 'confianza': 0.494, 'peso': 2.0}, {'sujeto': 'vaca', 'relacion': 'NUTRITIVO', 'confianza': 0.405, 'peso': 1.0}, {'sujeto': 'place_table', 'relacion': 'UTIL', 'confianza': 0.607, 'peso': 3.5}, {'sujeto': 'pico_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 1.0}, {'sujeto': 'espada_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'retoño', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_plant', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_furnace', 'relacion': 'UTIL', 'confianza': 0.635, 'peso': 2.0}, {'sujeto': 'place_stone', 'relacion': 'UTIL', 'confianza': 0.54, 'peso': 2.5}]
+[1].proposiciones[0].peso: <no presente en base> → 5.5
+[1].proposiciones[1].peso: <no presente en base> → 5.5
+[1].proposiciones[2].peso: <no presente en base> → 8.0
+[2].peligros.emision: longitud 7 → 6
+[2].peligros.emision[0].esperado: 0.8174 → 0.8968
+[2].peligros.emision[0].n: 12 → 13
+[2].peligros.emision[4].esperado: 0.7791 → 0.6991
+[2].peligros.emision[5].esperado: 0.3194 → 0.3987
+[2].peligros.emision[5].n: 2 → 3
+[2].peligros.tasa.esqueleto.expuestos: 27 → 28
+[2].peligros.tasa.zombi.expuestos: 26 → 31
+[2].previos: <no presente en base> → [{'sujeto': 'agua', 'relacion': 'NUTRITIVO', 'confianza': 0.494, 'peso': 2.0}, {'sujeto': 'vaca', 'relacion': 'NUTRITIVO', 'confianza': 0.405, 'peso': 1.0}, {'sujeto': 'piedra', 'relacion': 'UTIL', 'confianza': 0.803, 'peso': 2.75}, {'sujeto': 'madera', 'relacion': 'UTIL', 'confianza': 0.912, 'peso': 8.0}, {'sujeto': 'place_table', 'relacion': 'UTIL', 'confianza': 0.607, 'peso': 3.5}, {'sujeto': 'pico_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 1.0}, {'sujeto': 'espada_madera', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'retoño', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_plant', 'relacion': 'UTIL', 'confianza': 0.405, 'peso': 0.5}, {'sujeto': 'place_furnace', 'relacion': 'UTIL', 'confianza': 0.635, 'peso': 2.0}, {'sujeto': 'place_stone', 'relacion': 'UTIL', 'confianza': 0.54, 'peso': 2.5}]
+[2].proposiciones[0].peso: <no presente en base> → 8.0
+[2].registros[0].media: -0.23 → -0.235
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA

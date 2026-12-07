@@ -1,0 +1,5 @@
+MiniGrid-Empty-5x5-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.93, pasos medios 7.825 (en éxitos 7.825), latidos medios 4.55, causas {'meta': 200}, latidos cortados 0, 5.97 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-8x8-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.929, pasos medios 20.18 (en éxitos 20.18), latidos medios 13.06, causas {'meta': 200}, latidos cortados 0, 4.421 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-16x16-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.962, pasos medios 43.0 (en éxitos 43.0), latidos medios 30.0, causas {'meta': 200}, latidos cortados 0, 3.646 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-FourRooms-v0: éxito 81.0 % (162/200, IC 95 % [75.0, 85.8]), recompensa media 0.484, pasos medios 55.19 (en éxitos 44.679), latidos medios 34.995, causas {'meta': 162, 'tiempo': 38}, latidos cortados 0, 3.947 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/salidas/minigrid/main_n1_con_57.json.gz

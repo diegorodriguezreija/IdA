@@ -46,9 +46,22 @@ class Proposicion:
         self.c_aut = c_aut
         self.w_aut = w_aut
         self.decay = self.DECAY   # metadato decay (decisión 7): lo usa la reducción nocturna (E4)
+        # Paso del linaje (L2): el previo heredado de lo no demostrado (confianza y peso), como la autoridad del manual,
+        # y, si se heredó demostrada, cuántas confirmaciones y qué confianza trajo (solo para el legado siguiente).
+        self.c_her: Optional[float] = None
+        self.w_her = 0.0
+        self.previas = 0
+        self.c_previas = 0.0
+        self.w_previas = 0.0
 
     @property
     def confianza(self) -> float:
+        if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
+            w_exp = float(1 + self.confirmaciones + self.refutaciones)
+            num, den = w_exp * self.c_exp + self.w_her * self.c_her, w_exp + self.w_her
+            if self.c_aut is not None and self.w_aut > 0.0:
+                num, den = num + self.w_aut * self.c_aut, den + self.w_aut
+            return num / den
         if self.c_aut is None or self.w_aut <= 0.0:
             return self.c_exp
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
@@ -68,6 +81,41 @@ class Proposicion:
         ):
             return EstadoSaber.DEMOSTRADA
         return EstadoSaber.HIPOTESIS
+
+    def asegurar_confianza(self, minimo: float) -> None:
+        """Paso del linaje (L1): sube ``c_exp`` lo justo para que la confianza combinada llegue a ``minimo`` (acotada a 1),
+        aunque otra fuente (la autoridad del manual) la baje. Lo usa el atajo del trauma: lo que mató queda demostrado de
+        una vez también cuando el manual dice lo contrario. Sin otras fuentes no cambia nada (``c_exp`` ya es la confianza)."""
+        w_otras, s_otras = 0.0, 0.0
+        if self.c_aut is not None and self.w_aut > 0.0:
+            w_otras, s_otras = self.w_aut, self.w_aut * self.c_aut
+        if self.c_her is not None and self.w_her > 0.0:
+            w_otras, s_otras = w_otras + self.w_her, s_otras + self.w_her * self.c_her
+        if self.confianza >= minimo or w_otras <= 0.0:
+            return
+        w_exp = float(1 + self.confirmaciones + self.refutaciones)
+        self.c_exp = acotar((minimo * (w_exp + w_otras) - s_otras) / w_exp + 1e-9)
+
+    def evidencia_linaje(self, peso: float, tocada: bool) -> Tuple[float, float]:
+        """Paso del linaje (L2): lo que esta proposición deja al linaje, como (confianza, peso). Es la evidencia de la
+        experiencia, sin la autoridad del manual (que cada generación vuelve a leer):
+        - lo que trajo de los antepasados: el previo (``c_her``, ``w_her``) y, si se heredó demostrada, la confianza y el
+          peso de linaje con que llegó (``c_previas``, ``w_previas``);
+        - más lo de esta vida (confirmaciones y refutaciones propias, sin las ``previas`` de la herencia), con ``peso``
+          cada una: lo heredado pesa menos que lo vivido.
+        Lo heredado se atenúa (×``peso``) en la generación que ``tocada`` (actuó sobre la clase) y no la confirmó: la
+        extinción necesita exposición; lo que se evita sin tocarlo no se extingue (Mowrer, 1947; Solomon y Wynne, 1954).
+        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``)."""
+        w_ant = self.w_her + self.w_previas
+        c_ant = ((self.w_her * (self.c_her or 0.0) + self.w_previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
+        confirmadas = max(0, self.confirmaciones - self.previas)
+        if confirmadas == 0 and tocada:
+            w_ant *= peso
+        propias = peso * (confirmadas + self.refutaciones)
+        w = w_ant + propias
+        if w <= 0.0:
+            return 0.0, 0.0
+        return (w_ant * c_ant + propias * self.c_exp) / w, w
 
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio."""
@@ -112,6 +160,8 @@ class Proposicion:
             partes_origen.append("heredada")
         if self.c_aut is not None and self.w_aut > 0.0:
             partes_origen.append("autoridad")
+        if self.c_her is not None and self.w_her > 0.0:
+            partes_origen.append("previo")
         origen = f", {', '.join(partes_origen)}" if partes_origen else ""
         return f"«{self.sujeto} {self.relacion.value}» ({self.estado(ahora).value}{origen}, {self.confianza:.2f})"
 
@@ -178,6 +228,7 @@ class Proposiciones:
     aciertos: int
     fallos: int
     reabiertos: Set[Tuple[Verbo, str]]     # M6-1 (``almacen.py``)
+    tocadas: Set[str]                      # paso del linaje, L2 (``almacen.py``)
 
     if TYPE_CHECKING:
         @property
@@ -235,8 +286,16 @@ class Proposiciones:
         exito: bool,
         ahora: int,
         mortal: bool = False,
+        sacia: bool = False,
+        sobre: Optional[str] = None,
     ) -> Aprendizaje:
-        """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``)."""
+        """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
+
+        Paso del linaje (L3): ``sacia`` dice si con esta acción bajó una necesidad que sacia lo nutritivo (la decide el
+        Organismo con las necesidades del Perfil); ``sobre`` es la clase de la cosa sobre la que se actuó
+        (``actuador.sobre_que``). Con cualquier verbo que no sea COMER, si la necesidad bajó, se confirma ``sobre``
+        NUTRITIVO, con la misma confirmación que COMER: la bajada de la necesidad es la prueba, como el progreso de la
+        frustración (paso 3). COMER sigue como antes."""
         ap = Aprendizaje()
         if not self.activa:
             return ap
@@ -244,6 +303,9 @@ class Proposiciones:
         if causa and causa != clase:
             d_vit = max(0.0, d_vit)       # el daño lo causó otra cosa: no se atribuye a esta acción
         balance = d_vit + 0.5 * delta.get("alimentacion", 0.0) + 0.25 * delta.get("energia", 0.0)
+
+        if verbo is not None:   # L2: las clases sobre las que se ha actuado en esta vida (la exposición)
+            self.tocadas.update(c for c in (clase, sobre) if c)
 
         # Dimensión activa: recuerdo agregado de (verbo, clase)
         if verbo is not None and clase:
@@ -280,12 +342,15 @@ class Proposiciones:
                 confirmar(clase, Relacion.PELIGROSO)
                 if d_vit <= -5.0:   # aversión gustativa: un envenenamiento grave se aprende casi de una vez
                     confirmar(clase, Relacion.PELIGROSO)
+        if sacia and verbo is not None and verbo != Verbo.COMER and sobre:
+            confirmar(sobre, Relacion.NUTRITIVO)
         if causa:
             confirmar(causa, Relacion.PELIGROSO)
             if mortal:   # trauma: lo que mató queda demostrado de una vez (y puede pasar al linaje)
                 p = cast(Proposicion, self.proposicion(causa, Relacion.PELIGROSO, crear=True))
                 p.confirmaciones = max(p.confirmaciones, Proposicion.CONFIRMACIONES_MINIMAS)
                 p.confianza = max(p.confianza, Proposicion.CONFIANZA_DEMOSTRADA)
+                p.asegurar_confianza(Proposicion.CONFIANZA_DEMOSTRADA)
         if verbo in (Verbo.COGER, Verbo.USAR) and exito and (obtenido or clase):
             confirmar(obtenido or clase, Relacion.UTIL)
 

@@ -84,7 +84,8 @@ NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3, 3: ENTORNOS_G4A}
 # Tareas reservadas (PROTOCOLO_MINIGRID.md, apartado 4): no están en NIVELES y solo se ejecutan con --reservada (G5).
 TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
                      "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
-                     "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0")
+                     "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0",
+                     "MiniGrid-LavaCrossingS9N2-v0")   # reservada para el futuro bloque C (herencia sin manual sobre lava; paso del linaje)
 HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar", "primera_llave", "puerta_abierta",
          "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")
 EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60}
@@ -245,7 +246,8 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                                                  "causa_fin": m.diagnostico()["causa_fin"]}, legado_ep)
                     vida.update({"generacion": k + 1, "heredados": int(memoria.heredados),
                                  "saber_final": _saber(memoria, org.ciclo),
-                                 "legado_proposiciones": legado_ep.get("proposiciones", [])})
+                                 "legado_proposiciones": legado_ep.get("proposiciones", []),
+                                 "legado_previos": legado_ep.get("previos", [])})
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
             fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]), "causa_fin": causa,

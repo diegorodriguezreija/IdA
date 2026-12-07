@@ -282,10 +282,11 @@ class Organismo:
             clase_obj = c.get("obtenido") or c.get("clase") or ""
             if clase_obj:
                 self.memoria.registrar_donde(clase_obj, ubicacion, ctx.latido)
-        verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa(c, ctx.onda, "atribucion")
+        verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa_creida(c, ctx.onda, "atribucion")
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
-        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido)
+        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
+                                   sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -333,9 +334,28 @@ class Organismo:
         if ej is None or not self.con_experiencia:
             return
         c = ej.carga
-        ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa(c, onda, "sospecha"), c.get("obtenido"),
-                                   bool(c.get("exito")), self.ciclo, mortal=True)
+        ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
+                                   bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
+
+    def _aprender_del_final(self, onda: Onda) -> None:
+        """Paso del linaje (L3): la vida termina con el mundo (``terminado()``: la meta, el objetivo o el tiempo) y ese último
+        latido tampoco tiene sucesor. Su acción se aprende como las demás (``memoria.aprender``, sin ``mortal``), con el
+        efecto que tuvo; del fin en sí (p. ej. el tiempo agotado) no se aprende nada. Como en la muerte, solo la memoria: los
+        Componentes de la fase «efecto» aprenden en el latido siguiente, que no llega."""
+        ej = onda.reactiva.ef.get("Accion", {}).get("Accion")
+        if ej is None or not self.con_experiencia:
+            return
+        c = ej.carga
+        verbo = c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None
+        ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
+                                   bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
+        cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
+
+    def _sacia(self, delta: Dict[str, float]) -> bool:
+        """Paso del linaje (L3): si el efecto subió alguna constante de una necesidad que sacia lo nutritivo (las del Perfil
+        con ``rasgo`` «nutritivo»), es decir, si esa necesidad bajó."""
+        return any(float(delta.get(k, 0.0)) > 0.0 for n in self.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes)
 
     def _dormir(self, ctx: Contexto) -> None:
         """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar."""
@@ -451,6 +471,7 @@ class Organismo:
                 self._aprender_de_la_muerte(onda)
                 break
             if self.mundo.terminado():
+                self._aprender_del_final(onda)
                 break
             # Cautela 1: si hay una lectura completando y espera respuesta en modo no-tiempo-real,
             # la espera bloqueante ocurre aquí, entre un latido y otro, fuera de la guillotina.
@@ -479,6 +500,33 @@ class Organismo:
         if float(c.get("delta", {}).get("vitalidad", 0.0)) >= 0.0 or not isinstance(reparto, dict) or not reparto:
             return None
         return str(max(sorted(reparto.items()), key=lambda kv: kv[1])[0])
+
+    def _causa_creida(self, c: Dict[str, Any], onda: Onda, nota: str) -> Optional[str]:
+        """La causa de un daño para aprender: la de ``_causa`` (el mundo o el reparto de Amenaza) y, si no hay ninguna, la
+        de la contigüidad (``_contiguidad``)."""
+        causa = self._causa(c, onda, nota)
+        return causa if causa is not None else self._contiguidad(c, onda, nota)
+
+    def _contiguidad(self, c: Dict[str, Any], onda: Onda, nota: str) -> Optional[str]:
+        """Paso del linaje (L1): el daño que llega en el latido inmediato a una acción y que nadie ha atribuido (el mundo no
+        da causa y Amenaza no ha dejado reparto en ``onda.notas[nota]``) se atribuye a la cosa sobre la que se actuó
+        (``sobre``: la de la casilla de destino de MOVER o el objeto; nunca el sitio donde ya se estaba). Es el aprendizaje
+        por contigüidad, de un solo ensayo ante lo grave (aversión condicionada; Garcia y Koelling, 1966). No actúa:
+        - si Amenaza explica el daño (su reparto lo bloquea, como en el bloqueo de Kamin, 1969);
+        - si una necesidad agotada lo explica desde dentro (``_necesidad_agotada``: interocepción);
+        - si esa clase ya se trató antes con ese verbo sin daño (inhibición latente; Lubow y Moore, 1959): lo familiar e
+          inocuo no se condiciona de una vez.
+        Si el daño es mortal, ``Memoria.aprender`` aplica el atajo del trauma a esta causa."""
+        if float(c.get("delta", {}).get("vitalidad", 0.0)) >= 0.0:
+            return None
+        reparto = onda.notas.get(nota)
+        sobre = c.get("sobre")
+        if (isinstance(reparto, dict) and reparto) or not sobre or self._necesidad_agotada(onda) != "desgaste":
+            return None
+        media, n = self.memoria.recordar(c["verbo"], str(sobre))
+        if n > 0 and media >= 0.0:
+            return None
+        return str(sobre)
 
     def _necesidad_agotada(self, onda: Onda) -> str:
         """La necesidad declarada más agotada (déficit 1), sin contar la propia salud (p. ej. «hambre»); si no, «desgaste»."""
