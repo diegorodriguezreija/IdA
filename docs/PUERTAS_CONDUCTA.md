@@ -52,13 +52,14 @@ Cada bloque decide una sola vez. Una semilla de validación que ya decidió no v
 |---|---|---|---|
 | MiniGrid | Desarrollo | 31, 32 | En uso |
 | MiniGrid | Validación, gastadas | 41–42 (pasos 2, 3, 4 y 4b), 51–52 (paso 4c) | No vuelven a decidir |
-| MiniGrid | Validación por paso de conducta | **43–44** (M6), **45–46**, **47–48**, **53–54**, **55–56**, **57–58**, **59–60** | Una pareja por paso, en este orden |
+| MiniGrid | Validación por paso de conducta | **43–44** (M6), **45–46**, **47–48**, **53–54**, **55–56**, **57–58**, **59–60**, **61–62** | Una pareja por paso, en este orden |
 | MiniGrid | Validación de fin de fase | **81–84** | Fin de la fase actual; la fase siguiente, 85–88; también para la transferencia a las tareas de G4 en el cierre de la fase (tareas distintas; solo informa) |
 | MiniGrid | Reservadas, gastadas | 3000–3009 | G5, bloques A y B |
 | MiniGrid | Evaluación reservada del linaje | 3100–3109 y la tarea LavaCrossingS9N2 | tras los pasos T y M |
 | Crafter | Desarrollo y D17 de limpieza | 31, 32 | En uso |
 | Crafter | D17 de conducta, por paso | 31, 32, 33 | Filtro de regresión: se repiten en cada paso (no seleccionan nada) |
 | Crafter | Validación, gastadas | 41, 42 (paso 1 y ampliación del 4c) | No vuelven a decidir |
+| Crafter | D17 de conducta, validación por paso | 113–115 (T), 116–118 (M), **119–121** (M2) | Un bloque por paso; solo si la puerta del paso lo pide |
 | Crafter | Control de fin de fase | **61–67** | Fin de la fase actual (tras M6); la fase siguiente, 71–77 |
 | Crafter | Reservadas | 2000–2009 | Evaluación publicable (paso 7) |
 | Crafter | Gastadas | 1000–1009 | M7 |
