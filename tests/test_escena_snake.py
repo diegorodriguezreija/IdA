@@ -48,7 +48,8 @@ def test_defectos_declarados_y_constructor():
     assert d["dificultad"] == c["dificultad"].default == 0
     assert d["ventana"] == c["ventana"].default is False
     assert d["ritmo"] == c["ritmo"].default == 60
-    assert set(d) == {"dificultad", "ventana", "ritmo"}
+    assert d["simulado"] == c["simulado"].default is False
+    assert set(d) == {"dificultad", "ventana", "ritmo", "simulado"}
 
 
 def test_opciones_snake_fuera_de_rango():

@@ -20,6 +20,7 @@ Opciones: ``--opcion dificultad=0|1|2`` (babosa, gusano, pitón), ``--opcion ven
 from collections import deque
 import copy
 from dataclasses import replace
+import random
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.mundo import Efecto, Entidad, Mundo, Observacion, Perfil
@@ -29,6 +30,7 @@ from ida.mundos.opciones import opcion
 URL = "https://playsnake.org/"
 ANCHO, ALTO = 21, 15
 DIRECCIONES = {"N": (0, -1, "ArrowUp"), "S": (0, 1, "ArrowDown"), "E": (1, 0, "ArrowRight"), "O": (-1, 0, "ArrowLeft")}
+OPUESTAS = {"N": "S", "S": "N", "E": "O", "O": "E"}
 DIFICULTADES = {"0": 0, "babosa": 0, "slug": 0, "1": 1, "gusano": 1, "worm": 1, "2": 2, "piton": 2, "pitón": 2, "python": 2}
 ORIENTACIONES_MAP = {"N": "norte", "S": "sur", "E": "este", "O": "oeste"}
 
@@ -66,6 +68,10 @@ OPCIONES = [
            _t("Periodo del latido en milisegundos (60 por defecto).",
               "Beat period in milliseconds (60 by default)."),
            min=20, max=200),
+    opcion("simulado", "booleano", False,
+           _t("Modo simulado (reloj lógico)", "Simulated mode (logical clock)"),
+           _t("Juega en un tablero local determinista por turnos, sin navegador ni conexión a internet.",
+              "Plays on a local deterministic turn-based board, without browser or internet.")),
 ]
 
 
@@ -97,14 +103,20 @@ class MundoSnake(Mundo):
         rasgos_declarados=("peligro", "nutritivo"),
     )
 
-    def __init__(self, dificultad: Any = 0, ventana: Any = False, ritmo: Any = 60, **kwargs):
+    def __init__(self, dificultad: Any = 0, ventana: Any = False, ritmo: Any = 60, simulado: Any = False, **kwargs):
         ritmo_val = kwargs.get("velocidad", ritmo)
         self.dificultad = DIFICULTADES.get(str(dificultad).lower(), 0) if not isinstance(dificultad, int) else dificultad
-        self.perfil = replace(MundoSnake.perfil, frecuencia_ms=float(ritmo_val))
-        self.ventana = bool(ventana) if isinstance(ventana, bool) else str(ventana) in ("1", "si", "sí", "true")
+        self.simulado = bool(simulado) if isinstance(simulado, bool) else str(simulado).lower() in ("1", "si", "sí", "true")
+        self.perfil = replace(
+            MundoSnake.perfil,
+            frecuencia_ms=float(ritmo_val),
+            tiempo_real=False if self.simulado else MundoSnake.perfil.tiempo_real,
+        )
+        self.ventana = bool(ventana) if isinstance(ventana, bool) else str(ventana).lower() in ("1", "si", "sí", "true")
         self._pw: Any = None
         self._navegador: Any = None
         self._pagina: Any = None
+        self._rng = random.Random(0)
         self._reset_estado()
 
     @classmethod
@@ -132,8 +144,18 @@ class MundoSnake(Mundo):
                                                    args=["--disable-background-timer-throttling", "--disable-renderer-backgrounding"])
         self._pagina = self._navegador.new_page()
 
+    def _colocar_comida(self) -> None:
+        ocupadas = set(self.cuerpo)
+        libres = [(x, y) for y in range(ALTO) for x in range(ANCHO) if (x, y) not in ocupadas]
+        self.comida = self._rng.choice(libres) if libres else None
+
     def reiniciar(self, semilla: Optional[int]) -> None:
-        """La web no admite semilla: cada partida es distinta."""
+        """En modo simulado, tablero determinista con semilla; en la web real no admite semilla."""
+        if self.simulado:
+            self._rng = random.Random(semilla if semilla is not None else 0)
+            self._reset_estado()
+            self._colocar_comida()
+            return
         self._conectar()
         p = self._pagina
         p.goto(URL, timeout=20000)
@@ -161,6 +183,8 @@ class MundoSnake(Mundo):
 
     # --- percepción ----------------------------------------------------------
     def _leer(self) -> None:
+        if self.simulado:
+            return
         d = self._pagina.evaluate(JS_ESTADO)
         cuerpo = [tuple(c) for c in d["cuerpo"]]
         reinicio = (self.puntos > 0 and d["puntos"] == 0) or (len(self.cuerpo) > 5 and len(cuerpo) <= 3)
@@ -231,6 +255,35 @@ class MundoSnake(Mundo):
     def verbos(self) -> Set[Verbo]:
         return {Verbo.MOVER, Verbo.COMER, Verbo.ESPERAR}
 
+    def _ejecutar_simulado(self, verbo: Verbo, direccion: Optional[str]) -> Efecto:
+        if direccion in DIRECCIONES and direccion != OPUESTAS.get(self.direccion):
+            self.direccion = direccion
+        dx, dy, _ = DIRECCIONES[self.direccion]
+        nueva = (self.cabeza[0] + dx, self.cabeza[1] + dy)
+        if not (0 <= nueva[0] < ANCHO and 0 <= nueva[1] < ALTO):
+            self.muerta = True
+            self.causa_muerte = "pared"
+            self.muerte_notificada = True
+            return Efecto(exito=False, delta={"vitalidad": -100.0}, causa="pared", muerte=True, mensaje="muerte: pared")
+        come = self.comida is not None and nueva == self.comida
+        cuerpo_colision = set(self.cuerpo) if come else set(self.cuerpo[:-1])
+        if nueva in cuerpo_colision:
+            self.muerta = True
+            self.causa_muerte = "cuerpo"
+            self.muerte_notificada = True
+            return Efecto(exito=False, delta={"vitalidad": -100.0}, causa="cuerpo", muerte=True, mensaje="muerte: cuerpo")
+        self.cabeza = nueva
+        if come:
+            self.cuerpo = [nueva] + self.cuerpo
+            self.puntos += 1
+            self.max_puntos = max(self.max_puntos, self.puntos)
+            self._colocar_comida()
+            return Efecto(True, {"alimentacion": 25.0}, obtenido="comida")
+        self.cuerpo = [nueva] + self.cuerpo[:-1]
+        if verbo == Verbo.COMER:
+            return Efecto(False, mensaje="no alcanzó la comida")
+        return Efecto(True)
+
     def ejecutar(self, verbo: Verbo, objetivo: str, datos: Dict[str, Any]) -> Efecto:
         if self.muerta:
             self.muerte_notificada = True
@@ -241,6 +294,8 @@ class MundoSnake(Mundo):
         elif verbo == Verbo.COMER and self.comida:
             dx, dy = self.comida[0] - self.cabeza[0], self.comida[1] - self.cabeza[1]
             direccion = next((k for k, (a, b, _) in DIRECCIONES.items() if (a, b) == (dx, dy)), None)
+        if self.simulado:
+            return self._ejecutar_simulado(verbo, direccion)
         antes, cabeza_antes, comida_antes = self.puntos, self.cabeza, self.comida
         if direccion:
             self._pagina.keyboard.press(DIRECCIONES[direccion][2])
