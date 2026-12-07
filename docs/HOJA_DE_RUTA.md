@@ -9,7 +9,7 @@
 - **Crafter:** cerrado y publicado. M7: 17,49 % ± 0,79 (10 semillas reservadas, 1000–1009), revisión independiente R1, etiqueta `crafter-publicacion-v1`, PR #39 a `danijar/crafter` (2/12/2026). Queda como banco de regresión.
 - **Mejora posterior de Crafter (G3, presupuesto de amplitud por etapa):** +2,86 puntos en desarrollo (semilla 32, frente a `g2_32`) y +2,28 y +4,05 en validación (semillas 41 y 42, frente a `f1`). Score por semilla de la referencia actual: entre 19,43 % y 21,25 %. Solo desarrollo y validación: pendiente de una evaluación reservada nueva (paso 8).
 - **MiniGrid (fase B):** G1, G2, G3, G3-c, G3-a y G3-b cerrados. **Cifras oficiales (validación, semillas 41 y 42, 400 episodios por tarea; paso 2):** con manual, Empty ×3, DoorKey ×3, Unlock, UnlockPickup y KeyCorridorS3R1 al 100 %, FourRooms al 50,0 % y KeyCorridorS3R2 al 6,0 %; sin manual, Empty-16x16 al 82,2 %, FourRooms al 21,2 % y 0 % en todo el nivel 2. Sin sobreajuste a la semilla 31 en ninguna tarea (`datos/evaluacion/minigrid/p2_sobreajuste.md`). Tras el paso 3: KeyCorridorS3R2 con manual al 42,2 % y FourRooms al 52,2 % (validación). Tras M6 (validación 47 y 48): primera capacidad sin manual en el nivel 2.
-- **Referencia de D17 en Crafter:** `g3b_31` (`e7a3df6`), `g3_32` (`01e6463`), `g3b_41` (`e7a3df6`) y `g3_42` (`01e6463`). Las de 32 y 42 son de un commit anterior a G3-b, que cambia Crafter en pocos episodios; se sustituyen por `g3b_32` y `g3b_42` cuando se midan (ver «En paralelo»).
+- **Referencia de D17 en Crafter:** `g3b_31` (`e7a3df6`), `g3b_32` (`62e0ab5`, 22,48 % `[20,76; 23,96]`, 329 ep, 0 cortados), `g3b_41` (`e7a3df6`) y `g3b_42` (`62e0ab5`, 21,97 % `[20,28; 23,42]`, 340 ep, 0 cortados). Para pasos nuevos de conducta tras la fase B se usan bloques nuevos (`PUERTAS_CONDUCTA.md` §7.1).
 - **Paso 1 (3/12/2026):** `main` cumple D17 en desarrollo y validación. La semilla 41 sale idéntica en 351 de 351 episodios; la 31, en 346 de 350 (Score +0,02 puntos). Las 4 diferencias de la 31 las introduce **G3-b**: medidos hasta el paso 32 000, `01e6463` (antes de G3-a) y `78a2ad6` (G3-a, sin G3-b) salen idénticos a la referencia antigua en 113 de 113 episodios, y difieren de `main` en el episodio 103. El ajuste `0b68606` no cambia Crafter. La equivalencia, que cubre 3000 latidos, no podía verlo: G3-b cambia Crafter en vidas largas, de forma poco frecuente y sin efecto en la Score.
 
 ## Pasos
@@ -73,7 +73,7 @@ Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_A
 
 ## En paralelo (baratos, sin bloquear)
 
-- **Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main` (unos 50 minutos) cuando la máquina esté libre.
+- ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
 - **Sensibilidad al arquetipo:** constante tipo O22, solo de observación: con la misma semilla, qué fracción de decisiones cambia entre arquetipos. Se vigila que no caiga hacia 0 de una versión a otra.
 - **T0 · Chequeo de Snake:** ¿sigue funcionando tras B5–G3? Modo simulado con reloj lógico para meterlo en la equivalencia. Después, T1 (revisión en tiempo real) y T2 (MiniGrid en tiempo real), según PENDIENTES.
 - **JSON de MiniGrid del otro PC:** subir desde `F:\code\IdA` los de G1, G2 y B14.
