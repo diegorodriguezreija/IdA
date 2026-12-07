@@ -1,0 +1,5 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 3108 --semilla-reservada linaje --reservada --herencia --generaciones 20 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/linaje/c2_her_3108.json --manual-ablacion falso --entorno MiniGrid-LavaCrossingS9N2-v0 --entorno MiniGrid-LavaGapS7-v0
+Manual de la ablación falso: sha256 8a0167161a8bdeca59389299feac3d1b0f60e8f58ea2c3e1b7f7c47adca6d1db, hechos P01, P02, R01, R02, R03, R04, M01, M02, M03, M04, M05, M06, M07, M08, M09, M10
+MiniGrid-LavaCrossingS9N2-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.876, pasos medios 26.65 (en éxitos 27.895), latidos medios 17.6, causas {'lava': 1, 'meta': 19}, latidos cortados 0, 4.285 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-LavaGapS7-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.833, pasos medios 26.05 (en éxitos 26.842), latidos medios 15.55, causas {'lava': 1, 'meta': 19}, latidos cortados 0, 3.777 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/linaje/c2_her_3108.json.gz
