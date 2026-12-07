@@ -107,6 +107,21 @@ Diagnóstico de partida: [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md
 
 **Higiene.** Los JSON se escriben fuera del repositorio (carpeta temporal) durante la medición y se copian después, para que las cabeceras digan `arbol_limpio: true`.
 
+**Resultado (7/12/2026; todas las mediciones con 0 latidos cortados; pendiente de revisión y de la autorización de la fusión).**
+
+- **Puerta funcional:** CUMPLE con la versión final (`c3dd894`).
+  - FourRooms y DoorKey-8x8 sin manual: `meta NUTRITIVO` en el legado.
+  - LavaGapS7 sin manual: `lava PELIGROSO` en el legado, con 1 muerte por lava en las generaciones 1–10 y 0 en las 11–20.
+  - LavaGapS7 con P02 invertido: `lava PELIGROSO` demostrada en el legado, aunque el linaje sigue muriendo en las 20 generaciones (`PASO_LINAJE.md` §3).
+- **Crafter:**
+  - L3 frente a `main` (107–109): CUMPLE, con Δ 0,00 pp e IC [0,00, 0,00].
+  - L3 + L1 frente a L3 (110–112): CUMPLE, con Δ 0,00 pp e IC [0,00, 0,00].
+  - L2: sin medir, porque sus firmas son idénticas a las de L3 + L1 en 31–33.
+- **MiniGrid (57–58):** ninguna tarea INFERIOR. Las 30 comparaciones (15 tareas, con y sin manual) dan b = c = 0.
+- **Equivalencia:**
+  - Cambian 31h y 31h legado.
+  - 31, 32 y la invariancia siguen iguales.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
