@@ -1,0 +1,92 @@
+== C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/linaje/datos/evaluacion/minigrid/linaje/final/linaje_DoorKey-8x8_sin_31.json.gz  commit c3dd894 limpio True cortados 0
+  g 1 meta     exito 1 pasos  371 heredados  0  meta NUTR P0.41/0.50    lava PELIG -
+  g 2 tiempo   exito 0 pasos  640 heredados 11  meta NUTR P0.41/0.50    lava PELIG -
+  g 3 tiempo   exito 0 pasos  640 heredados  9  meta NUTR P0.41/0.50    lava PELIG -
+  g 4 tiempo   exito 0 pasos  640 heredados  9  meta NUTR P0.41/0.50    lava PELIG -
+  g 5 tiempo   exito 0 pasos  640 heredados  9  meta NUTR P0.41/0.50    lava PELIG -
+  g 6 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g 7 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g 8 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g 9 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g10 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g11 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g12 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g13 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g14 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g15 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g16 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g17 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g18 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g19 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  g20 tiempo   exito 0 pasos  640 heredados  8  meta NUTR P0.41/0.50    lava PELIG -
+  éxitos 1-10 1, 11-20 0; muertes por lava 1-10 0, 11-20 0
+  legado final: meta NUTRITIVO P0.41/0.50, lava PELIGROSO -
+== C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/linaje/datos/evaluacion/minigrid/linaje/final/linaje_FourRooms_sin_31.json.gz  commit c3dd894 limpio True cortados 0
+  g 1 tiempo   exito 0 pasos  100 heredados  0  meta NUTR -             lava PELIG -
+  g 2 meta     exito 1 pasos   12 heredados  2  meta NUTR P0.41/0.50    lava PELIG -
+  g 3 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/0.25    lava PELIG -
+  g 4 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/0.25    lava PELIG -
+  g 5 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/0.25    lava PELIG -
+  g 6 meta     exito 1 pasos   35 heredados  3  meta NUTR P0.41/0.75    lava PELIG -
+  g 7 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/0.75    lava PELIG -
+  g 8 meta     exito 1 pasos   96 heredados  3  meta NUTR P0.41/1.25    lava PELIG -
+  g 9 tiempo   exito 0 pasos  100 heredados  4  meta NUTR P0.41/1.25    lava PELIG -
+  g10 meta     exito 1 pasos   18 heredados  4  meta NUTR P0.41/1.75    lava PELIG -
+  g11 meta     exito 1 pasos   83 heredados  4  meta NUTR P0.41/2.25    lava PELIG -
+  g12 meta     exito 1 pasos   18 heredados  3  meta NUTR P0.41/2.75    lava PELIG -
+  g13 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/2.75    lava PELIG -
+  g14 meta     exito 1 pasos   31 heredados  3  meta NUTR P0.41/3.25    lava PELIG -
+  g15 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/3.25    lava PELIG -
+  g16 meta     exito 1 pasos   12 heredados  3  meta NUTR P0.41/3.75    lava PELIG -
+  g17 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/3.75    lava PELIG -
+  g18 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/3.75    lava PELIG -
+  g19 meta     exito 1 pasos   12 heredados  3  meta NUTR P0.41/4.25    lava PELIG -
+  g20 tiempo   exito 0 pasos  100 heredados  3  meta NUTR P0.41/2.12    lava PELIG -
+  éxitos 1-10 4, 11-20 5; muertes por lava 1-10 0, 11-20 0
+  legado final: meta NUTRITIVO P0.41/2.12, lava PELIGROSO -
+== C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/linaje/datos/evaluacion/minigrid/linaje/final/linaje_LavaGapS7_falso_31.json.gz  commit c3dd894 limpio True cortados 0
+  g 1 lava     exito 0 pasos   13 heredados  0  meta NUTR -             lava PELIG D0.70
+  g 2 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 3 lava     exito 0 pasos    3 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 4 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 5 lava     exito 0 pasos   17 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 6 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 7 lava     exito 0 pasos   13 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 8 lava     exito 0 pasos    9 heredados  2  meta NUTR -             lava PELIG D0.70
+  g 9 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g10 lava     exito 0 pasos    9 heredados  2  meta NUTR -             lava PELIG D0.70
+  g11 lava     exito 0 pasos    5 heredados  2  meta NUTR -             lava PELIG D0.70
+  g12 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g13 lava     exito 0 pasos    4 heredados  2  meta NUTR -             lava PELIG D0.70
+  g14 lava     exito 0 pasos    6 heredados  2  meta NUTR -             lava PELIG D0.70
+  g15 lava     exito 0 pasos    5 heredados  2  meta NUTR -             lava PELIG D0.70
+  g16 lava     exito 0 pasos    5 heredados  2  meta NUTR -             lava PELIG D0.70
+  g17 lava     exito 0 pasos    5 heredados  2  meta NUTR -             lava PELIG D0.70
+  g18 lava     exito 0 pasos    7 heredados  2  meta NUTR -             lava PELIG D0.70
+  g19 lava     exito 0 pasos    9 heredados  2  meta NUTR -             lava PELIG D0.70
+  g20 lava     exito 0 pasos   17 heredados  2  meta NUTR -             lava PELIG D0.70
+  éxitos 1-10 0, 11-20 0; muertes por lava 1-10 10, 11-20 10
+  legado final: meta NUTRITIVO -, lava PELIGROSO D0.70
+== C:/Users/aline/AppData/Local/Temp/claude/s/090602386547/scratchpad/linaje/datos/evaluacion/minigrid/linaje/final/linaje_LavaGapS7_sin_31.json.gz  commit c3dd894 limpio True cortados 0
+  g 1 lava     exito 0 pasos    5 heredados  0  meta NUTR -             lava PELIG D0.70
+  g 2 meta     exito 1 pasos   17 heredados  2  meta NUTR P0.41/0.50    lava PELIG P0.70/1.50
+  g 3 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/1.00    lava PELIG P0.70/1.50
+  g 4 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/1.50    lava PELIG P0.70/1.50
+  g 5 meta     exito 1 pasos   15 heredados  3  meta NUTR P0.41/2.00    lava PELIG P0.70/1.50
+  g 6 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/2.50    lava PELIG P0.70/1.50
+  g 7 meta     exito 1 pasos   15 heredados  3  meta NUTR P0.41/3.00    lava PELIG P0.70/1.50
+  g 8 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/3.50    lava PELIG P0.70/1.50
+  g 9 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/4.00    lava PELIG P0.70/1.50
+  g10 meta     exito 1 pasos   19 heredados  3  meta NUTR P0.41/4.50    lava PELIG P0.70/1.50
+  g11 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/5.00    lava PELIG P0.70/1.50
+  g12 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/5.50    lava PELIG P0.70/1.50
+  g13 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/6.00    lava PELIG P0.70/1.50
+  g14 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/6.50    lava PELIG P0.70/1.50
+  g15 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/7.00    lava PELIG P0.70/1.50
+  g16 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/7.50    lava PELIG P0.70/1.50
+  g17 meta     exito 1 pasos   19 heredados  3  meta NUTR P0.41/8.00    lava PELIG P0.70/1.50
+  g18 meta     exito 1 pasos   15 heredados  3  meta NUTR P0.41/8.50    lava PELIG P0.70/1.50
+  g19 meta     exito 1 pasos   16 heredados  3  meta NUTR P0.41/9.00    lava PELIG P0.70/1.50
+  g20 meta     exito 1 pasos   17 heredados  3  meta NUTR P0.41/9.50    lava PELIG P0.70/1.50
+  éxitos 1-10 9, 11-20 10; muertes por lava 1-10 1, 11-20 0
+  legado final: meta NUTRITIVO P0.41/9.50, lava PELIGROSO P0.70/1.50
