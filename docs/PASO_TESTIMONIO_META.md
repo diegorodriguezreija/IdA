@@ -101,7 +101,7 @@ verdadero).
 ## 3. Puerta de T
 
 Mediciones del 7/12/2026 con T (`889235f`, árbol aparte) y `main` (`ed2fc2e`, árbol aparte), 4 en paralelo, plazo lógico
-40, **0 latidos cortados** en todas y `arbol_limpio: true`. Datos: `datos/evaluacion/minigrid/testimonio_meta/puerta_T/`.
+40, **0 latidos cortados** en todas y `arbol_limpio: true`. Datos: `datos/evaluacion/minigrid/testimonio_meta/puerta_T/` (Crafter: `datos/evaluacion/linaje/testimonio_meta/`).
 
 **Funcional (linajes G = 20, `evaluar_minigrid.py --herencia --generaciones 20 --semilla S --plazo-logico 40`):**
 
@@ -217,3 +217,159 @@ colaboradores (2006): se explota con un plan que avanza y se explora cuando no l
 - **Mundos sin manual:** no hay metas ni plan; M6c ya no actuaba. Sin cambio.
 - **Crafter:** con manual completo hay metas y planes; el cambio solo actúa cuando no hay plan o el plan está frustrado.
   Lo decide D17 de conducta en 116–118.
+
+### 5.2 Desarrollo (iteración 1, `df8f9fa`; semillas 31 y 32, 50 episodios)
+
+Una sola iteración. Mismo script de diagnóstico, M frente a T, manual al 50 %. 0 latidos cortados.
+Datos: `datos/evaluacion/minigrid/testimonio_meta/dev_M1/`.
+
+| Tarea | Sem. | Éxitos T → M | Llave T → M | Puerta abierta T → M | Juego bloqueado por M6c T → M | Pasos medios T → M |
+|---|---|---|---|---|---|---|
+| DoorKey-5x5 | 31 | 26 → **45** | 49 → 50 | 27 → 45 | 87 % → 2 % | 217 → 158 |
+| | 32 | 31 → **42** | 49 → 50 | 34 → 46 | 88 % → 2 % | 213 → 161 |
+| DoorKey-6x6 | 31 | 30 → **46** | 49 → 48 | 31 → 46 | 70 % → 2 % | 287 → 175 |
+| | 32 | 27 → **40** | 49 → 47 | 27 → 40 | 64 % → 2 % | 310 → 202 |
+| DoorKey-8x8 | 31 | 21 → **37** | 50 → 50 | 21 → 37 | 39 % → 1 % | 556 → 334 |
+| | 32 | 20 → **44** | 50 → 50 | 20 → 44 | 39 % → 1 % | 566 → 268 |
+| Unlock | 31 | 2 → **44** | 2 → 44 | 2 → 44 | 99 % → 34 % | 285 → 164 |
+| | 32 | 2 → **44** | 2 → 44 | 2 → 44 | 99 % → 37 % | 281 → 147 |
+
+En Unlock, el bloqueo que queda (34–37 %) corresponde al plan de usar la puerta mientras aún no está frustrado. Cuando se
+frustra, el juego coge la llave y la puerta se abre.
+
+**Regresión en desarrollo** (niveles 1–3, 50 episodios, `evaluar_minigrid.py`, M frente a T, por episodio):
+- **Sin manual:** idéntico en las 30 comparaciones. Sin metas, M6c no actúa.
+- **Con manual:** cambian algunos episodios, con este efecto en los éxitos:
+
+| Tarea con manual | Semilla 31 (T → M) | Semilla 32 (T → M) |
+|---|---|---|
+| FourRooms | 37 → 41 | 40 → 41 |
+| KeyCorridorS3R2 | 19 → 18 | 15 → 16 |
+| DoorKey-5x5, 6x6, 8x8 y Dynamic-Obstacles-8x8 | 50 / 50 / 50 / 47, con 1–4 episodios distintos en pasos | 50 / 50 / 50 / 45 |
+| Resto | idéntico | idéntico |
+
+Sin señal de pérdida: no hace falta la segunda iteración.
+
+### 5.3 Validación de M (punto 6; semillas 59 y 60, 200 episodios por semilla, M frente a T)
+
+Mediciones del 7/12/2026 con M (`df8f9fa`) y T (`889235f`), cada una en su árbol aparte, 4 en paralelo, plazo lógico 40,
+**0 latidos cortados** en las 46 mediciones del lote (MiniGrid y Crafter). Un solo intento.
+`resumen_minigrid.py pareada` (Newcombe 1998b y McNemar exacto, 400 pares por tarea). Para poder usarla, 59 y 60 se
+añadieron a sus semillas de validación (`b830ef2`), como ya fija `PUERTAS_CONDUCTA.md`, apartado 5.
+Datos: `datos/evaluacion/minigrid/testimonio_meta/valid_M/`.
+
+**(a) Manual al 50 %** (`--manual-ablacion 50`). `resumen_minigrid.py` no conoce la configuración `ablacion_50`; se
+aplicó la misma comparación pareada a copias de esos JSON con la etiqueta `manual`. Los datos no cambian: solo la
+etiqueta.
+
+| Tarea | T | M | b (solo M) | c (solo T) | McNemar p | Diferencia (pp) | IC 95 % | Veredicto |
+|---|---|---|---|---|---|---|---|---|
+| DoorKey-5x5 | 213/400 · 53,2 % | 359/400 · 89,8 % | 161 | 15 | < 0,0001 | +36,5 | [30,9; 41,8] | MEJORA |
+| DoorKey-6x6 | 220/400 · 55,0 % | 344/400 · 86,0 % | 146 | 22 | < 0,0001 | +31,0 | [25,3; 36,5] | MEJORA |
+| DoorKey-8x8 | 184/400 · 46,0 % | 365/400 · 91,2 % | 191 | 10 | < 0,0001 | +45,2 | [39,7; 50,4] | MEJORA |
+| Unlock | 12/400 · 3,0 % | 367/400 · 91,8 % | 356 | 1 | < 0,0001 | +88,8 | [85,0; 91,4] | MEJORA |
+
+MEJORA en las 4: **(a) cumple.**
+
+**(b) Manual completo y sin manual, niveles 1–3 (15 tareas).**
+- **Sin manual:** las 15 tareas son idénticas en éxitos (b = c = 0 en todas). NO INFERIOR.
+- **Con manual:** 14 tareas NO INFERIOR (13 con b = c = 0; FourRooms con 306 y 306, b = c = 15), y una INFERIOR:
+
+| Tarea con manual | T | M | b (solo M) | c (solo T) | McNemar p | Diferencia (pp) | IC 95 % | Veredicto |
+|---|---|---|---|---|---|---|---|---|
+| KeyCorridorS3R2 | 167/400 · 41,8 % | 144/400 · 36,0 % | 56 | 79 | 0,0579 | −5,8 | [−11,4; −0,1] | **INFERIOR** |
+
+El límite superior del IC es menor que 0, así que la tarea es INFERIOR: no es NO CONCLUYENTE y no lleva fase 2. Una tarea
+INFERIOR siempre bloquea (`PROTOCOLO_MINIGRID.md`, coste tolerado). **(b) no cumple.**
+
+**Diagnóstico descriptivo de S3R2** (sin iteración nueva: la validación tiene un solo intento):
+- En los episodios en que solo acierta una versión, la versión que falla **no coge la llave** en ninguno (0 de 34 y 0 de
+  45 en las semillas 59 y 60 cuando falla M; 0 de 29 y 1 de 27 cuando falla T).
+- Las dos versiones fallan con la misma mezcla de acciones: 67 % `seguir_en_movimiento`, 27 % `explorar` y 3 COGER por
+  episodio. Agotan los 270 pasos.
+- Cuando acierta, M llega antes (122 frente a 180 pasos medios).
+- El modo de fallo ya existía en T. M no lo crea: cambia qué episodios caen en él, con un saldo de 56 ganados y 79
+  perdidos.
+- La revisión de diseño del apartado 5.1 señalaba esta tarea como el riesgo: una ruta larga con un plan que avanza
+  despacio.
+
+## 6. Crafter de M (punto 7; D17 de conducta por paso, 116–118, M frente a T)
+
+`evaluar_crafter.py`, 100 000 pasos por semilla, opciones de B1, 0 latidos cortados.
+`resumen_evaluacion.py --d17-conducta T116 M116 T117 M117 T118 M118 --alcance paso` (1008 episodios pareados, bootstrap
+estratificado por semilla, 2000 réplicas). Datos: `datos/evaluacion/linaje/testimonio_meta/`.
+
+| Medida | Valor |
+|---|---|
+| Score pareado (M frente a T) | 20,98 % frente a 21,14 % |
+| Δ (M − T) | −0,16 pp |
+| IC 95 % pareado | [−0,40; 0,05] pp |
+| Regla | Δ ≥ −0,3 pp y límite inferior ≥ −1,5 pp |
+| **Veredicto** | **CUMPLE** |
+
+Por semilla (`--pareada`, descriptivo):
+
+| Semilla | Δ | IC 95 % |
+|---|---|---|
+| 116 | −0,25 pp | [−0,85; 0,22] |
+| 117 | −0,10 pp | [−0,43; 0,22] |
+| 118 | −0,14 pp | [−0,42; 0,11] |
+| Media de las 3, IC t (2 g. l.) | −0,16 pp | [−0,36; 0,03] |
+
+- **Logros:** ninguno con p de Holm < 0,05.
+- **Constantes (O22, informativo):** solo `s3.acierto_requisitos` excluye el 0: −0,12 puntos, IC [−0,24; −0,003].
+  `core.cortados` = 0 en las dos.
+
+## 7. Equivalencia (31, 32, 31h y legado; no se regenera)
+
+`herramientas/equivalencia.py` en cada versión, el 7/12/2026:
+
+| Caso | T (`889235f`) | M (rama, `b830ef2`) |
+|---|---|---|
+| 31, 32 (Crafter, 3000 pasos) | IDÉNTICO | cambia (constantes, atribución, causas creídas) |
+| 31h | IDÉNTICO | cambia |
+| Legado de 31h | cambia: solo la clave nueva `"demostrada": true` en los previos demostrados | cambia (conducta y clave) |
+| Invariancia (mínimo, archivos, crafter, ajedrez, snake) | OK | OK |
+
+- **T:** la conducta de 31h es idéntica, así que el legado solo puede diferir en la clave nueva. Las 20 diferencias que
+  muestra la herramienta son esa clave.
+- **M:** cambia la conducta de Crafter en vidas cortas. A 100 000 pasos, D17 la da no inferior (apartado 6).
+- Si se fusiona solo T, el rebase de la equivalencia (no negociable 14) se limita a regenerar el legado de 31h.
+
+## 8. Auditoría de generalidad (D20) y sobriedad (D18.4)
+
+1. **Cuánto** (`git diff --shortstat main` en la base): 3 ficheros, +64 / −19.
+   - T: `proposiciones.py` y `almacen.py`, +46 / −8.
+   - M: `perseguir_metas.py`, +18 / −11.
+2. **Fenómeno general:**
+   - **T:** la experiencia demostrada corrige el testimonio (aprendizaje social frente a individual, apartado 2).
+     Actúa sobre cualquier proposición del manual, sin nombrar clases ni mundos.
+   - **M:** la frustración y la falta de plan abren la exploración de los medios (Amsel; Neuringer y otros, 2001;
+     apartado 5.1). Actúa sobre cualquier necesidad o intención con plan.
+   - En los dos, `test_pureza` pasa y no hay constantes afinadas para un mundo.
+3. **Efecto en otros mundos:**
+   - T: Crafter idéntico (31–33 a 100 000 pasos y equivalencia de conducta).
+   - M: D17 de conducta CUMPLE en Crafter.
+   - Mínimo, archivos y ajedrez: OK en la invariancia, en las dos versiones.
+4. **Piezas propias:** Crafter 2 → 2; MiniGrid 0 → 0. Componentes y estrategias: sin cambio. Parámetros nuevos del
+   `Perfil` o de un cuerpo: ninguno.
+   - T añade la constante `Proposicion.UMBRAL_CREENCIA = 0,5`: es el umbral que ya existía, ahora con nombre.
+   - M no añade constantes: usa el agotamiento lleno (≥ 1) que ya existe.
+   - Tests: `test_trinquete_mundos`, `test_mapa_componentes` y `test_pureza`, 251 pasan.
+
+## 9. Veredicto y decisión pendiente del autor
+
+- **T CUMPLE su puerta** (apartado 3). Se puede fusionar sola: `d64ceba`, `d10d3b2`, `889235f` y, como herramienta
+  independiente, `b830ef2`.
+- **M NO CUMPLE.**
+  - Su validación da MEJORA en las 4 tareas del manual al 50 % (+31 a +89 pp) y D17 CUMPLE en Crafter.
+  - KeyCorridorS3R2 con manual completo sale INFERIOR (−5,8 pp, IC [−11,4; −0,1]), y el punto 6 da un solo intento.
+  - Queda como resultado negativo en `df8f9fa`.
+  - AGENTS.md prevé dejar el cambio tras un parámetro del cuerpo o del `Perfil` con el valor anterior. No se ha hecho:
+    sería un parámetro nuevo (D18) y el encargo no lo pide. Lo decide el autor.
+
+**Pruebas del cierre** (7/12/2026, sin ninguna medición en marcha):
+- `pytest -q`: 2033 pasan y 1 se omite.
+- `ruff check ida tests`: sin errores. En `herramientas/` queda un aviso C420 previo, en `comparar_grupos.py`, fichero
+  que esta rama no toca.
+- `mypy ida`: sin errores en 188 ficheros.

@@ -142,6 +142,11 @@ Si T no cumple, PARA: no empieces M.
 
 **Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo) y 59–60 (validación de M). Crafter: 31–33, 113–115 (solo si la puerta de T lo pide) y 116–118.
 
+**Resultado (7/12/2026; detalle en [`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md)):**
+- **T (`889235f`): CUMPLE.** Linajes de LavaGapS7 con P02 invertido: muertes por lava 1 / 0 (31 y 32; `main`, 10 / 10). MiniGrid sin herencia, 60/60 idénticos a `main`. Crafter 31–33 idéntico a `main`: sin D17 (113–115 sin usar).
+- **M (`df8f9fa`): NO CUMPLE.** (a) MEJORA en las 4 tareas con el manual al 50 % (+31 a +89 pp). (b) KeyCorridorS3R2 con manual sale INFERIOR (−5,8 pp [−11,4; −0,1], McNemar p = 0,058); el resto NO INFERIOR. D17 de conducta en Crafter: CUMPLE (Δ −0,16 pp [−0,40; 0,05]). Resultado negativo, un solo intento.
+- T se puede fusionar sola. Pendiente de la decisión del autor.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
