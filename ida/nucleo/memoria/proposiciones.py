@@ -53,19 +53,46 @@ class Proposicion:
         self.previas = 0
         self.c_previas = 0.0
         self.w_previas = 0.0
+        # Paso T: la evidencia (propia o del linaje) ha quedado demostrada alguna vez: en esta vida (confirmaciones o
+        # trauma) o en un antepasado (llegó en el legado como demostrada, o como previo que lo estuvo).
+        self.evidencia_demostrada = False
+
+    # Paso T (la experiencia corrige el testimonio). Dueño: ``Proposicion``. Umbral de creencia: una proposición se cree
+    # con confianza ≥ 0,5; es el mismo umbral de ``Memoria.peligrosa`` y de ``Valoracion.cree`` (no es nuevo ni se ajustó
+    # midiendo). La evidencia y el manual se contradicen cuando quedan a lados distintos de él.
+    UMBRAL_CREENCIA = 0.5
+
+    def _confianza_evidencia(self) -> float:
+        """La confianza de la evidencia sola: la experiencia de esta vida y el previo del linaje, sin el manual."""
+        if self.w_her > 0.0 and self.c_her is not None:
+            w_exp = float(1 + self.confirmaciones + self.refutaciones)
+            return (w_exp * self.c_exp + self.w_her * self.c_her) / (w_exp + self.w_her)
+        return self.c_exp
+
+    def evidencia_manda(self) -> bool:
+        """Paso T: la evidencia demostrada (``evidencia_demostrada``) sostiene la proposición (confianza de la evidencia
+        ≥ ``UMBRAL_CREENCIA``) y el manual la niega (``c_aut`` por debajo). Entonces el manual no cuenta: es un previo
+        (D19), no una verdad. Mientras la evidencia no esté demostrada, o si deja de sostener la proposición, el manual
+        cuenta como siempre. Biología: el aprendizaje social se usa con incertidumbre y se abandona ante la experiencia
+        propia contraria (Laland, 2004; Galef, 1995)."""
+        return (self.evidencia_demostrada and self.c_aut is not None and self.w_aut > 0.0
+                and self.c_aut < self.UMBRAL_CREENCIA <= self._confianza_evidencia())
+
+    def _con_autoridad(self) -> bool:
+        return self.c_aut is not None and self.w_aut > 0.0 and not self.evidencia_manda()
 
     @property
     def confianza(self) -> float:
         if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
             w_exp = float(1 + self.confirmaciones + self.refutaciones)
             num, den = w_exp * self.c_exp + self.w_her * self.c_her, w_exp + self.w_her
-            if self.c_aut is not None and self.w_aut > 0.0:
-                num, den = num + self.w_aut * self.c_aut, den + self.w_aut
+            if self._con_autoridad():
+                num, den = num + self.w_aut * cast(float, self.c_aut), den + self.w_aut
             return num / den
-        if self.c_aut is None or self.w_aut <= 0.0:
+        if not self._con_autoridad():
             return self.c_exp
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
-        return (w_exp * self.c_exp + self.w_aut * self.c_aut) / (w_exp + self.w_aut)
+        return (w_exp * self.c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
 
     @confianza.setter
     def confianza(self, valor: float) -> None:
@@ -87,8 +114,8 @@ class Proposicion:
         aunque otra fuente (la autoridad del manual) la baje. Lo usa el atajo del trauma: lo que mató queda demostrado de
         una vez también cuando el manual dice lo contrario. Sin otras fuentes no cambia nada (``c_exp`` ya es la confianza)."""
         w_otras, s_otras = 0.0, 0.0
-        if self.c_aut is not None and self.w_aut > 0.0:
-            w_otras, s_otras = self.w_aut, self.w_aut * self.c_aut
+        if self._con_autoridad():   # paso T: si la evidencia manda, el manual ya no cuenta
+            w_otras, s_otras = self.w_aut, self.w_aut * cast(float, self.c_aut)
         if self.c_her is not None and self.w_her > 0.0:
             w_otras, s_otras = w_otras + self.w_her, s_otras + self.w_her * self.c_her
         if self.confianza >= minimo or w_otras <= 0.0:
@@ -118,10 +145,15 @@ class Proposicion:
         return (w_ant * c_ant + propias * self.c_exp) / w, w
 
     def confirmar(self, ahora: int) -> None:
-        """La confianza sube despacio."""
+        """La confianza sube despacio. Paso T: si la evidencia sola cumple ya el criterio de lo demostrado (sin el
+        manual), queda anotado (``evidencia_demostrada``)."""
         self.confirmaciones += 1
         self.c_exp = acotar(self.c_exp + 0.15 * (1.0 - self.c_exp))
         self.actualizada = ahora
+        if (self.confirmaciones >= self.CONFIRMACIONES_MINIMAS
+                and self._confianza_evidencia() >= self.CONFIANZA_DEMOSTRADA
+                and ahora - self.ultima_refutacion > self.LATIDOS_SIN_REFUTAR):
+            self.evidencia_demostrada = True
 
     def marcar_dano(self, perdida_vitalidad: float) -> None:
         """Un recuerdo de daño caduca menos cuanto mayor fue el daño: decay = DECAY × (1 − arousal de daño),
@@ -350,6 +382,7 @@ class Proposiciones:
                 p = cast(Proposicion, self.proposicion(causa, Relacion.PELIGROSO, crear=True))
                 p.confirmaciones = max(p.confirmaciones, Proposicion.CONFIRMACIONES_MINIMAS)
                 p.confianza = max(p.confianza, Proposicion.CONFIANZA_DEMOSTRADA)
+                p.evidencia_demostrada = True   # paso T: el trauma es una demostración de una vez
                 p.asegurar_confianza(Proposicion.CONFIANZA_DEMOSTRADA)
         if verbo in (Verbo.COGER, Verbo.USAR) and exito and (obtenido or clase):
             confirmar(obtenido or clase, Relacion.UTIL)

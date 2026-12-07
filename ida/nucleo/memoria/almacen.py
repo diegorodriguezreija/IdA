@@ -223,7 +223,10 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
                 continue
             c, w = p.evidencia_linaje(self.PESO_HERENCIA, p.sujeto in self.tocadas)
             if w >= self.PESO_MINIMO_HERENCIA:
-                previos.append({"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(c, 3), "peso": round(w, 3)})
+                previo = {"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(c, 3), "peso": round(w, 3)}
+                if p.evidencia_demostrada:   # paso T: la evidencia que trae estuvo demostrada en el linaje
+                    previo["demostrada"] = True
+                previos.append(previo)
         if previos:
             legado["previos"] = previos
         for _, seccion in sorted(self._secciones.values(), key=lambda d: d[1].orden_legado):   # D7: cada sección, su parte
@@ -253,6 +256,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             p = Proposicion(d["sujeto"], Relacion[d["relacion"]], confianza=float(d["confianza"]) * 0.8)
             p.confirmaciones = Proposicion.CONFIRMACIONES_MINIMAS - 1
             p.heredada = True
+            p.evidencia_demostrada = True  # paso T: llega demostrada; si el manual la niega, manda ella
             p.previas = p.confirmaciones   # L2: con qué llegó, para el legado siguiente (no cambia la confianza)
             p.c_previas = float(d["confianza"])
             p.w_previas = float(d.get("peso", self.PESO_HERENCIA * p.previas))
@@ -264,6 +268,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             q = cast(Proposicion, self.proposicion(str(d["sujeto"]), Relacion[d["relacion"]], crear=True))
             q.c_her, q.w_her = float(d["confianza"]), float(d["peso"])
             q.heredada = True
+            q.evidencia_demostrada = q.evidencia_demostrada or bool(d.get("demostrada", False))   # paso T
             n += 1
         for d in registros:
             r = Registro(n=max(1, int(d["n"]) // 2))
