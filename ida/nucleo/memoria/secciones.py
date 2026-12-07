@@ -1,7 +1,7 @@
 """Secciones de la Memoria con dueño (D7): el protocolo ``Seccion``, su registro (leer es libre; escribir, solo el
 dueño) y la comprobación del autor de las escrituras delegadas."""
 
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
 
 
 class Seccion:
@@ -28,7 +28,8 @@ class Seccion:
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
         return None
 
-    def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
+    def vecinos_de_lugar(self, ubicacion: str, destino: str,
+                         peligrosa: Optional[Callable[[str], bool]] = None) -> List[str]:
         """Paso 4b (volver a lo visto): ubicaciones contiguas a ``ubicacion`` por las que la sección sabe que se puede
         pasar aunque no se hayan recorrido (p. ej. lo visto del mapa de un cuerpo), y ``destino`` si es contiguo. La ruta
         de la memoria de lugares las suma a sus transiciones. Por defecto, ninguna."""

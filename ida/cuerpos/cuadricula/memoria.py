@@ -4,7 +4,7 @@ qué hace cada acción con la casilla sobre la que actúa (las transformaciones 
 propio cuerpo. Escriben en ella ``ModeloDirecto`` y ``MapaLocal``; leerla es libre (``memoria.seccion("cuadricula")``).
 """
 
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.memoria import Seccion
 from ida.cuerpos.cuadricula.geometria import DIRECCIONES, Pos, pos_de
@@ -24,6 +24,7 @@ class MapaCuadricula(Seccion):
         self.yo_previo: Optional[Tuple[Pos, Optional[Pos]]] = None   # posición y orientación del latido anterior
         self.pisadas: Set[str] = set()              # paso 4b: clases de casilla sobre las que ha estado el propio cuerpo
         self.descritas: Set[str] = set()            # paso 4c: lo que nombra algún hecho del manual (D19: no se tantea)
+        self.dinamico: bool = False                 # G4a: si alguna casilla vista cambió sola sin acción propia sobre ella
 
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
         """Paso 4c (D19): las cadenas que nombra algún hecho del manual. El conocimiento de partida es un previo: una clase
@@ -40,10 +41,11 @@ class MapaCuadricula(Seccion):
 
         recorrer((manual or {}).get("hechos", []))
 
-    def vecinos_de_lugar(self, ubicacion: str, destino: str) -> List[str]:
+    def vecinos_de_lugar(self, ubicacion: str, destino: str,
+                         peligrosa: Optional[Callable[[str], bool]] = None) -> List[str]:
         """Paso 4b (volver a lo visto): las ubicaciones ``<nombre>_x_y`` contiguas a ``ubicacion`` cuya casilla se ha visto
-        y es de una clase transitable, y ``destino`` si es contiguo (el último paso es entrar en él, aunque su clase no se
-        haya probado). Así la ruta de la memoria de lugares llega a lo visto de lejos, no solo a lo pisado."""
+        y es de una clase transitable y no peligrosa (G4a), y ``destino`` si es contiguo (el último paso es entrar en él,
+        aunque su clase no se haya probado). Así la ruta de la memoria de lugares llega a lo visto de lejos, no solo a lo pisado."""
         aqui = pos_de(ubicacion)
         if aqui is None:
             return []
@@ -52,7 +54,8 @@ class MapaCuadricula(Seccion):
         vecinos = []
         for dx, dy in DIRECCIONES:
             v = (aqui[0] + dx, aqui[1] + dy)
-            if v == fin or self.transitable(self.casillas.get(v)) is True:
+            clase = self.casillas.get(v)
+            if v == fin or (self.transitable(clase) is True and not (peligrosa is not None and peligrosa(str(clase)))):
                 vecinos.append(f"{nombre}_{v[0]}_{v[1]}")
         return vecinos
 

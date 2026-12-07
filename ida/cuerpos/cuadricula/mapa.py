@@ -44,7 +44,8 @@ def ir_por_el_mapa(
         for x, y in frontera:
             for dx, dy in VECINAS:
                 v = (x + dx, y + dy)
-                if v in previo or v == aqui or mem.transitable(mem.casillas.get(v)) is not True:
+                clase_v = mem.casillas.get(v)
+                if v in previo or v == aqui or mem.transitable(clase_v) is not True or ctx.memoria.peligrosa(str(clase_v)):
                     continue
                 previo[v] = (x, y)
                 if v in junto:
@@ -109,7 +110,8 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
                     previo[v] = (x, y)
                     llegada = v
                     break
-                if mem.transitable(mem.casillas.get(v)) is not True:
+                clase_v = mem.casillas.get(v)
+                if mem.transitable(clase_v) is not True or ctx.memoria.peligrosa(str(clase_v)):
                     continue
                 previo[v] = (x, y)
                 if frontera(v):

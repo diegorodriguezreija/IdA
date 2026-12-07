@@ -203,6 +203,16 @@
       "lugar": "https://minigrid.farama.org/environments/minigrid/LockedRoomEnv/ (Mission Space); minigrid/envs/lockedroom.py"
     },
     {
+      "id": "M10",
+      "tipo": "mision",
+      "clase": "tarea",
+      "plantilla": "go to the matching object at the end of the hallway",
+      "verbo": "MOVER",
+      "objetivo": "igual",
+      "cita": "\"go to the matching object at the end of the hallway\"",
+      "lugar": "https://minigrid.farama.org/environments/minigrid/MemoryEnv/ (Mission Space); minigrid/envs/memory.py"
+    },
+    {
       "id": "N01",
       "tipo": "nota",
       "texto": "Decisión 3 del autor (1/12/2026, docs/DISENO_MINIGRID.md): la meta es comida. La necesidad «hambre» la declara el mundo (baja con cada paso y llega a cero al agotarse max_steps); la cita de P01 sobre la recompensa solo dice que llegar a la meta es el éxito. La recompensa numérica no entra en el organismo."

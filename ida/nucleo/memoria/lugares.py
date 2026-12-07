@@ -49,6 +49,8 @@ class Lugares:
         @property
         def activa(self) -> bool: ...
 
+        def peligrosa(self, clase: str) -> bool: ...   # de ``Proposiciones`` (misma fachada)
+
     def recordar_lugar(self, lugar: str, bienestar: float, autor: str = "CORE") -> None:
         admitir(autor, self.AUTORES_LUGARES, "lugares")
         previo = self.lugares.get(lugar, 0.0)
@@ -142,7 +144,7 @@ class Lugares:
             if self.con_replay else -kv[1].usos,
         )]
         for seccion in extra:
-            for sig in seccion.vecinos_de_lugar(actual, destino):
+            for sig in seccion.vecinos_de_lugar(actual, destino, peligrosa=self.peligrosa):
                 if sig not in vecinos:
                     vecinos.append(sig)
         return vecinos

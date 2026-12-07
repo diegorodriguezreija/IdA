@@ -66,6 +66,18 @@ class MapaLocal(Componente):
                 ocupadas.add(p)          # algo encima de la casilla (no es la propia casilla)
                 if e.rasgo("peligro") >= 0.5 and e.rasgo("agente") >= 0.5:
                     peligros.add(p)
+        actuadas: Set[Pos] = set()
+        if c is not None and c.get("verbo") in (Verbo.COGER, Verbo.USAR, Verbo.SOLTAR, Verbo.ATACAR):
+            if v is not None:
+                actuadas.add(v[1])
+            if s.cara is not None:
+                actuadas.add((s.aqui[0] + s.cara[0], s.aqui[1] + s.cara[1]))
+        if not mapa.dinamico:
+            for p, clase in s.casillas.items():
+                prev = mapa.casillas.get(p)
+                if prev is not None and prev != clase and p not in actuadas:
+                    mapa.dinamico = True
+                    break
         mapa.ver_casillas(s.aqui, s.casillas, libres, ocupadas, peligros)
         pisada = mapa.casillas.get(s.aqui)
         if pisada:
