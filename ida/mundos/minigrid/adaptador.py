@@ -139,18 +139,39 @@ def cargar_manual() -> Dict[str, Any]:
 # Palabras de las plantillas de misión (las de la documentación) -> palabras de la percepción.
 TIPOS_MISION = {"box": "caja", "ball": "bola", "key": "llave"}
 Objetivo = Tuple[str, str, Optional[str]]     # (verbo, clase, color o None): lo que pide la misión del episodio
+MARCADOR = re.compile(r"\{(\w+)\}")
+
+
+def palabras_de_marcador(marcador: str) -> Dict[str, str]:
+    """Las palabras que admite un marcador ``{...}`` de una plantilla de misión, las que la documentación dice que pueden
+    ir ahí: ``{obj_type}``, los tipos de objeto; ``{color}`` y todo marcador de color (``{<algo>_color}``: G5, regla 4.3,
+    ``{lockedroom_color}``, ``{keyroom_color}`` y ``{door_color}`` de LockedRoom, M09), los colores. Otro marcador no
+    tiene palabras declaradas: ValueError (no se interpreta lenguaje libre)."""
+    if marcador == "obj_type":
+        return TIPOS_MISION
+    if marcador == "color" or marcador.endswith("_color"):
+        return COLORES
+    raise ValueError(f"marcador de plantilla sin palabras declaradas: {{{marcador}}}")
 
 
 def plantillas(manual: Dict[str, Any]) -> List[Tuple["re.Pattern[str]", Dict[str, Any]]]:
-    """Las plantillas de misión del manual (hechos de tipo «mision»), como expresiones regulares exactas: ``{color}`` y
-    ``{obj_type}`` solo admiten las palabras que la documentación dice que pueden ir ahí."""
+    """Las plantillas de misión del manual (hechos de tipo «mision»), como expresiones regulares exactas: cada marcador
+    ``{...}`` solo admite las palabras que la documentación dice que pueden ir ahí (``palabras_de_marcador``); un
+    marcador repetido en la misma plantilla pide la misma palabra."""
     salida = []
     for h in manual.get("hechos", []):
         if h.get("tipo") != "mision":
             continue
-        patron = re.escape(str(h["plantilla"]))
-        patron = patron.replace(re.escape("{color}"), "(?P<color>" + "|".join(COLORES) + ")")
-        patron = patron.replace(re.escape("{obj_type}"), "(?P<obj_type>" + "|".join(TIPOS_MISION) + ")")
+        partes = MARCADOR.split(str(h["plantilla"]))    # texto, marcador, texto, marcador, ..., texto
+        patron, vistos = "", set()
+        for i, parte in enumerate(partes):
+            if i % 2 == 0:
+                patron += re.escape(parte)
+            elif parte in vistos:
+                patron += f"(?P={parte})"
+            else:
+                patron += f"(?P<{parte}>" + "|".join(palabras_de_marcador(parte)) + ")"
+                vistos.add(parte)
         salida.append((re.compile("^" + patron + "$"), h))
     return salida
 
