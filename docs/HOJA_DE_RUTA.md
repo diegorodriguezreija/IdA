@@ -82,6 +82,31 @@ Autorizada por el autor (6/12/2026) tras la atribución del cierre (`docs/DIAG_A
 
 **Resultado (6/12/2026; detalle en [`PASO_G4A.md`](PASO_G4A.md), código `610c053`):** **CUMPLE.** Primer intento (`3abd9a2`, con `por_ver` en `observar_al_girar`) dio `INFERIOR` en `DoorKey-6x6` sin manual (−7,5 pp); corregido restringiendo `observar_al_girar` a `mapa.dinamico` (`610c053`). En validación MiniGrid (`53–54`, 400 pares/tarea, 0 latidos cortados): nivel 3 `MEJORA` en las 5 combinaciones objetivo (`LavaGapS7`, `DistShift1`, `DistShift2` al **100,0 %** con manual; `Dynamic-Obstacles-8x8` al **96,5 %** con manual y **96,2 %** sin manual; azar 0–1,5 %); niveles 1 y 2 idénticos a `main` (`b = 0, c = 0`, 22/22 `NO INFERIOR`). En Crafter (`101–103`, 1033 pares, 0 latidos cortados): Δ **0,00 pp** `[0,00; 0,00]` (por semilla: +0,00 pp, IC *t* `[0,00; 0,00]`), **CUMPLE**. Siguiente bloque sin usar en Crafter: `104–106`.
 
+## Linaje (encargo del 7/12/2026, rama `conducta/linaje`)
+
+Diagnóstico de partida: [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md) (`60c803d`). Tres partes, un commit cada una, en este orden: **L3** (la meta se aprende), **L1** (el daño se atribuye por contigüidad) y **L2** (herencia de lo no demostrado). Diseño y tablas: `docs/PASO_LINAJE.md`. Como mucho dos iteraciones por parte, juzgadas en desarrollo.
+
+**Criterio, fijado antes de medir (7/12/2026).**
+
+- **Puerta funcional (desarrollo, semilla 31, versión final).** Linajes de G = 20 con `evaluar_minigrid.py --herencia --generaciones 20 --semilla 31 --plazo-logico 40`:
+  - FourRooms y DoorKey-8x8 sin manual: `meta NUTRITIVO` en el legado final.
+  - LavaGapS7 sin manual: `lava PELIGROSO` en el legado final, y menos muertes por lava en las generaciones 11–20 que en las 1–10.
+  - LavaGapS7 con P02 invertido (`--manual-ablacion falso`): `lava PELIGROSO` en el legado final pese al manual (el hecho falso, refutado en el linaje).
+  - Se informa, por linaje y por generación, de los éxitos y las muertes por lava. Se mide tras cada parte (informa) y decide la versión final. 0 latidos cortados.
+- **Crafter, D17 de conducta por parte (`PUERTAS_CONDUCTA.md` §7.1–7.2),** cada parte frente a la anterior: 100 000 pasos del entorno por semilla, opciones de B1 (`--vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40`), 0 latidos cortados; `resumen_evaluacion.py --d17-conducta --alcance paso`. **Cumple** si Δ ≥ −0,3 pp **y** el límite inferior del IC 95 % pareado ≥ −1,5 pp; se informa además la media de las diferencias por semilla con su IC *t*.
+  - **L3** frente a `main` (`87fa485`): bloque **107–109**.
+  - **L3 + L1** frente a L3: bloque **110–112**.
+  - **L2:** si las firmas de Crafter sin herencia de L3 + L1 + L2 son idénticas a las de L3 + L1 en las semillas de desarrollo 31–33 (D17 es sin herencia), no se mide; si no, bloque **113–115** frente a L3 + L1.
+  - Una parte que no cumpla se para, no se fusiona con las demás y se dice (§7.3).
+- **MiniGrid, validación (versión final frente a `main`):** semillas **57–58**, 200 episodios por semilla, niveles 1–3, con y sin manual, `--plazo-logico 40`; fases 1 y 2 de `PUERTAS_CONDUCTA.md` §3 con `resumen_minigrid.py pareada`. **Cumple** si ninguna tarea sale INFERIOR. Dos intentos como máximo (§3.3 de `PROTOCOLO_MINIGRID.md`).
+- **Equivalencia:** cambiará (al menos «31h legado»; Crafter si L3 o L1 lo cambian). No se regenera la referencia: se informa de qué cambia y por qué. El rebase, tras la fusión y con autorización del autor.
+
+**Bloques de semillas de este paso.** Crafter: 31–33 (desarrollo), 107–109 (L3), 110–112 (L1) y 113–115 (L2, solo si hace falta). MiniGrid: 31–32 (desarrollo) y 57–58 (validación final). Ninguna otra de validación ni reservada.
+
+**Reservada nueva para el futuro bloque C (herencia sin manual sobre lava): `MiniGrid-LavaCrossingS9N2-v0`; nunca se ha ejecutado.** Añadida a `TAREAS_RESERVADAS` (`herramientas/evaluar_minigrid.py`) y a la tabla del apartado 4 de `PROTOCOLO_MINIGRID.md`. No se ejecuta en este paso.
+
+**Higiene.** Los JSON se escriben fuera del repositorio (carpeta temporal) durante la medición y se copian después, para que las cabeceras digan `arbol_limpio: true`.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).

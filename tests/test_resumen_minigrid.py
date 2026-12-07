@@ -397,7 +397,8 @@ def test_tareas_reservadas_del_protocolo() -> None:
     assert set(ev.TAREAS_RESERVADAS) == {
         "MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
         "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
-        "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0"}
+        "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0",
+        "MiniGrid-LavaCrossingS9N2-v0"}
     en_niveles = {t for tareas in ev.NIVELES.values() for t in tareas}
     assert not en_niveles & set(ev.TAREAS_RESERVADAS)
     assert list(ev.RESERVADAS) == list(range(3000, 3010))
