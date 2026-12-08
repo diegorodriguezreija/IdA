@@ -163,6 +163,26 @@ Origen: en la evaluación reservada del linaje ([`LINAJE_RESULTADOS.md`](LINAJE_
 
 **Resultado (8/12/2026; detalle en [PASO_L2B.md](PASO_L2B.md)): detenido por la regla del punto 3.** Ablación sin L2 (efeafe3) frente al control de main, linajes 201–210: mediana de E −17 en DoorKey-8x8 y −8 en Unlock (0 éxitos en g2–20 frente a 169 y 85). Con L2 (main), E es idéntica linaje a linaje. Diagnóstico: los requisitos heredados ponen a 0 la incertidumbre de COGER llave y el balbuceo de curiosidad deja de probarla (0 de 190 vidas cogen la llave, frente a 190 y 186 en el control). Quitarlos del legado en la semilla 31 lo recupera en DoorKey (14/19 éxitos). L2b no se implementa; queda la propuesta para la revisión.
 
+## Linaje L2c · lo heredado guía, pero se vive (encargo del 8/12/2026, rama `conducta/linaje-l2c`)
+
+Dos partes con su commit y su puerta: A (un requisito heredado no vivido no anula la curiosidad) y B (USAR sin efecto no es éxito). Detalle: [`PASO_L2C.md`](PASO_L2C.md). Estadístico de linaje: el de L2b (arriba). Puertas copiadas literalmente del encargo, antes de medir:
+
+**Puerta de A (punto 2):**
+ 2. Puerta de A (desarrollo, linajes 201–210, G = 20; fijada antes de medir):
+ (a) DoorKey-8x8 y Unlock sin manual, A con herencia frente al control: mediana de E ≥ 0, y scipy.stats.wilcoxon(E, zero_method="wilcox", alternative="less") con p ≥ 0,05, en las dos.  y además, en cada una de las dos tareas, la suma de E en los 10 linajes ≥ −10 (unos −5 pp sobre las 190 vidas emparejadas).
+ (b) La lava no pierde nada: LavaGapS7 y DistShift1 sin manual, y LavaGapS7 con P02 invertido; las sumas de E y de L con A no pueden ser menores que con main en esos mismos linajes.
+ (c) FourRooms sin manual: solo se informa E.
+ (d) Firmas sin herencia (MiniGrid 31–32, 50 episodios, niveles 1–3, con y sin manual; Crafter 31–33): deben ser idénticas a main, porque A solo actúa sobre lo heredado. Si alguna difiere, explícalo.
+ Si A no cumple, PARA: no hagas B.
+
+**Puerta de B (punto 4):**
+ 4. Puerta de B:
+ (a) Repite 2(a) y 2(b) con B: deben seguir cumpliéndose.
+ (b) Firmas sin herencia, B frente a A, como en 2(d). Las tareas de MiniGrid que cambien: validación pareada en 61–62, 200 episodios por semilla, ninguna INFERIOR (fases 1 y 2 de PUERTAS_CONDUCTA.md). Si Crafter cambia, D17 de conducta en 119–121 (Δ ≥ −0,3 pp y límite inferior ≥ −1,5 pp). Lo que no cambie no se mide.
+ Si B no cumple, A se puede fusionar sola: dilo.
+
+**Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo), linajes de desarrollo 201–210, y 61–62 solo si el punto 4 lo pide. Crafter: 31–33, y 119–121 solo si el punto 4 lo pide.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).
