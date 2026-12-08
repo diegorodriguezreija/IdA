@@ -1,6 +1,6 @@
 # T5b · Lista de comprobación del Laboratorio (comprensión)
 
-Para revisar a mano la rama `vista/t5b-comprension` (sección 15 de [DISENO_OBSERVABILIDAD.md](DISENO_OBSERVABILIDAD.md)).
+Para revisar a mano la rama `vista/t5b-comprension` (sección 15 de [DISENO_OBSERVABILIDAD.md](../DISENO_OBSERVABILIDAD.md)).
 Arranca con datos de prueba para no tocar `datos/`:
 
 ```bash

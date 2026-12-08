@@ -18,12 +18,12 @@
 
 ### 1.1. Objeto
 
-Paso 7 de [`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md). Cierra la línea de MiniGrid con cuatro bloques medidos en condiciones prefijadas:
+Paso 7 de [`HOJA_DE_RUTA.md`](../HOJA_DE_RUTA.md). Cierra la línea de MiniGrid con cuatro bloques medidos en condiciones prefijadas:
 
-1. **Bloque A.** Evaluación reservada de MiniGrid (semillas `3000–3009`) en las tareas de desarrollo de los niveles 1–3 y en las tareas reservadas de los niveles 1, 2, 3 y 5 ([`PROTOCOLO_MINIGRID.md`](PROTOCOLO_MINIGRID.md), apartado 4).
+1. **Bloque A.** Evaluación reservada de MiniGrid (semillas `3000–3009`) en las tareas de desarrollo de los niveles 1–3 y en las tareas reservadas de los niveles 1, 2, 3 y 5 ([`PROTOCOLO_MINIGRID.md`](../PROTOCOLO_MINIGRID.md), apartado 4).
 2. **Bloque B.** Curva de ablación del manual de MiniGrid (D19, no negociable 15): 100 %, 50 %, 0 % y un hecho falso.
 3. **Bloque C.** Medición con herencia en MiniGrid: aprendizaje del linaje sin manual (la meta, los objetos y, en especial, la lava por trauma heredado).
-4. **Bloque D.** Evaluación final reservada de Crafter (semillas `4000–4009`, [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) §7.6).
+4. **Bloque D.** Evaluación final reservada de Crafter (semillas `4000–4009`, [`PUERTAS_CONDUCTA.md`](../PUERTAS_CONDUCTA.md) §7.6).
 
 ### 1.2. Precondiciones obligatorias antes de medir
 
@@ -173,7 +173,7 @@ Score global, con IC 95 % (bootstrap estratificado por semilla) y la media entre
 
 ## 6. Roles, informes y trazabilidad
 
-- Flash ejecuta las mediciones y guarda los JSON; los resúmenes salen de `resumen_minigrid.py` y `resumen_evaluacion.py`. El arquitecto principal redacta `docs/CIERRE_G5.md`; el segundo arquitecto hace la revisión doble.
+- Flash ejecuta las mediciones y guarda los JSON; los resúmenes salen de `resumen_minigrid.py` y `resumen_evaluacion.py`. El arquitecto principal redacta `docs/historico/CIERRE_G5.md`; el segundo arquitecto hace la revisión doble.
 - **Publicación íntegra** (no negociable 7): todos los JSON, también los negativos, con comando, fecha, commit y latidos cortados.
 - **Sin cambios a posteriori:** si una tarea reservada falla, no se ajusta ni se vuelve a medir en `3000–3009`. Toda mejora posterior se mide en una fase nueva con semillas nuevas.
 - **Coste total antes de empezar:** con las mediciones de 4.2 y el tiempo por episodio de las validaciones recientes, se estima el coste de A, B, C y D (este último solo si 5.1b obliga) y se reparte en noches, anotándolo en el apartado 7.

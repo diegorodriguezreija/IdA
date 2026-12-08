@@ -1,6 +1,6 @@
 # Resultados de evaluación M7 (Crafter)
 
-Protocolo: [`docs/M7_PROTOCOLO.md`](M7_PROTOCOLO.md) (aprobado por el autor, 1/12/2026).
+Protocolo: [`docs/historico/M7_PROTOCOLO.md`](M7_PROTOCOLO.md) (aprobado por el autor, 1/12/2026).
 
 ## 1. Registro de ejecución
 

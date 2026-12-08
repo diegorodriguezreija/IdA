@@ -1,9 +1,9 @@
 # Resultados de G5 (MiniGrid, bloques A y B)
 
-- Commit medido en `main`: `6914c29` (cabecera JSON `87fa485`, con `docs/PROTOCOLO_G5.md` apartado 7 actualizado; `git diff 6914c29 87fa485 -- ida/ herramientas/` vacío).
+- Commit medido en `main`: `6914c29` (cabecera JSON `87fa485`, con `docs/historico/PROTOCOLO_G5.md` apartado 7 actualizado; `git diff 6914c29 87fa485 -- ida/ herramientas/` vacío).
 - Semillas: `3000–3009` (`--semilla-reservada`), 100 episodios por semilla (1000 por tarea y configuración), `--plazo-logico 40`, `--latidos-por-paso 20`, arquetipo `Equilibrado`, sin herencia.
 - Integridad: 0 latidos cortados en los 120 ficheros del bloque A y los 60 ficheros del bloque B.
-- Exclusiones fijadas en `docs/PROTOCOLO_G5.md` apartado 7: `MemoryS7` y `MemoryS13Random` (nivel 4), bloque C (4.2b) y bloque D (5.1b).
+- Exclusiones fijadas en `docs/historico/PROTOCOLO_G5.md` apartado 7: `MemoryS7` y `MemoryS13Random` (nivel 4), bloque C (4.2b) y bloque D (5.1b).
 - Cálculo: tasas, Wilson, McNemar exacto y Newcombe 1998a/1998b con `herramientas/resumen_minigrid.py`; ajuste de Holm-Bonferroni sobre 15 tareas y agregación por semilla con Python del entorno virtual.
 
 ## Bloque A · Evaluación reservada (`3000–3009`)

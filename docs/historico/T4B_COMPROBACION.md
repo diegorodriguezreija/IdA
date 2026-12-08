@@ -1,7 +1,7 @@
 # T4b · Lista de comprobación del compañero, la colección y la estirpe
 
 Para revisar a mano la rama `vista/t4b-estirpe` (O9, O10, sección 13 de
-[DISENO_OBSERVABILIDAD.md](DISENO_OBSERVABILIDAD.md)). Arranca con datos de prueba para no tocar `datos/`:
+[DISENO_OBSERVABILIDAD.md](../DISENO_OBSERVABILIDAD.md)). Arranca con datos de prueba para no tocar `datos/`:
 
 ```bash
 .venv\Scripts\python.exe -m ida --datos F:\tmp\t4b\datos
@@ -99,10 +99,10 @@ adoptar la estirpe archivada, empezar de cero, importar una ficha antigua, borra
 
 Hechas el 26/11/2026 con Chromium de Playwright a 1280 px, servidor con datos en `F:\tmp\t4b\capturas`:
 
-- [Vivero de Crafter con la Estirpe tras tres generaciones](img/t4b_vivero_crafter.png) y [su «Ver más»](img/t4b_estirpe_ver_mas.png)
-- [Carácter con la mutación de la estirpe](img/t4b_caracter_estirpe.png)
-- [Colección con fichas y estirpes de varios mundos](img/t4b_coleccion.png), [el primer paso de «Borrar»](img/t4b_coleccion_borrar.png)
-  y [en inglés y oscuro](img/t4b_coleccion_en_oscuro.png)
-- [Antesala con «Continuar con tu compañero»](img/t4b_antesala_continuar.png)
-- [Cuerpo de ajedrez con sus etiquetas](img/t4b_cuerpo_ajedrez.png)
-- [Diario con lo aprendido al morir](img/t4b_diario_al_morir.png)
+- [Vivero de Crafter con la Estirpe tras tres generaciones](../img/t4b_vivero_crafter.png) y [su «Ver más»](../img/t4b_estirpe_ver_mas.png)
+- [Carácter con la mutación de la estirpe](../img/t4b_caracter_estirpe.png)
+- [Colección con fichas y estirpes de varios mundos](../img/t4b_coleccion.png), [el primer paso de «Borrar»](../img/t4b_coleccion_borrar.png)
+  y [en inglés y oscuro](../img/t4b_coleccion_en_oscuro.png)
+- [Antesala con «Continuar con tu compañero»](../img/t4b_antesala_continuar.png)
+- [Cuerpo de ajedrez con sus etiquetas](../img/t4b_cuerpo_ajedrez.png)
+- [Diario con lo aprendido al morir](../img/t4b_diario_al_morir.png)

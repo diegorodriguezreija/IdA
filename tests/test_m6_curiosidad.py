@@ -1,4 +1,4 @@
-"""M6-2 (``docs/DISENO_M6.md``): curiosidad que se apaga si no aprende.
+"""M6-2 (``docs/historico/DISENO_M6.md``): curiosidad que se apaga si no aprende.
 
 ``Soma.curiosidad`` es la media móvil del saber nuevo por latido (lo que sube ``Memoria.saber_conocido`` más las sorpresas),
 con ``Soma.TASA_TONICA``. Arranca en 1, decae si el mundo deja de enseñar y una sorpresa la reaviva. Desde M6b escala solo

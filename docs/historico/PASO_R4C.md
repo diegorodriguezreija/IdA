@@ -1,6 +1,6 @@
 # Reparación del 4c en Crafter: diagnóstico (A) y puerta
 
-Encargo del 6/12/2026, rama `conducta/reparacion-4c` (sale de `main`, `f4e3318`). Autorizado por el autor tras la atribución del cierre (`docs/DIAG_ATRIBUCION.md`, rama `diag/atribucion-fase`): el coste de B1 está en el tramo de la exploración del 4c (`7e52808` → `b209a47`), con plántulas y plantas a la baja. La puerta tras el diagnóstico se escribió en `docs/HOJA_DE_RUTA.md` antes de medir (commit `bc47931`).
+Encargo del 6/12/2026, rama `conducta/reparacion-4c` (sale de `main`, `f4e3318`). Autorizado por el autor tras la atribución del cierre (`docs/historico/DIAG_ATRIBUCION.md`, rama `diag/atribucion-fase`): el coste de B1 está en el tramo de la exploración del 4c (`7e52808` → `b209a47`), con plántulas y plantas a la baja. La puerta tras el diagnóstico se escribió en `docs/HOJA_DE_RUTA.md` antes de medir (commit `bc47931`).
 
 **Resultado: la puerta no se cumple. El paso se para en A.** `ida/` no cambia (`git diff --stat main -- ida` vacío). No hay parte B ni C. La medición de `ef9a235` en Crafter 71–77 (punto 0) se canceló al cerrar A; terminaron las semillas 71 y 72 y sus ficheros no se han abierto ni se suben: las semillas 71–77 siguen sin usar para decidir.
 

@@ -4,7 +4,7 @@ Rama `mundo/g4a-peligro`, desde `main` (`62e0ab5`), 6/12/2026. Criterio fijado e
 
 ## 1. Diagnóstico (desarrollo, semillas 31 y 32)
 
-- **Peligro estático (`LavaGapS7`, `DistShift1`, `DistShift2`):** el diagnóstico previo (`docs/DIAG_ATRIBUCION.md`, §3) mostró que con manual la lava estaba vista y constaba en memoria (`memoria.peligrosa("lava") == True`) en el 100 % de las muertes, pero:
+- **Peligro estático (`LavaGapS7`, `DistShift1`, `DistShift2`):** el diagnóstico previo (`docs/historico/DIAG_ATRIBUCION.md`, §3) mostró que con manual la lava estaba vista y constaba en memoria (`memoria.peligrosa("lava") == True`) en el 100 % de las muertes, pero:
   1. `Valoracion._lugares` (`ida/s1/sentir/valoracion.py`) no anotaba `peligro` en los `LUGAR` ocupados por una clase peligrosa (y `MundoMiniGrid` no monta `Amenaza`), de modo que `alimentarse`, `explorar` y `seguir_en_movimiento` veían `peligro = 0,0` sobre la lava.
   2. El mapa cognitivo (`ir_por_el_mapa`, `ir_a_la_frontera` en `ida/cuerpos/cuadricula/mapa.py` y `vecinos_de_lugar` en `ida/cuerpos/cuadricula/memoria.py`) solo comprobaba `mem.transitable(clase) is True` sin excluir clases peligrosas (`memoria.peligrosa`), trazando rutas a través de la lava.
 - **Peligro móvil (`Dynamic-Obstacles-8x8`):** en semilla 31 (50 episodios), el 100 % de los choques (`otra`: 43/50 con manual, 40/50 sin manual) ocurrían al ejecutar sinergias de giro + avance (`['right', 'forward']`, `['left', 'forward']`, `['right', 'right', 'forward']`) en un solo latido: al girar, los obstáculos se movían y el organismo ejecutaba `forward` a ciegas sin observar antes.

@@ -22,7 +22,7 @@ Este documento fija cuatro cosas:
 | **Proactiva** (el futuro) | Casi vacía | Planes cortos de requisitos; expectativas que apenas refutan | Predecir el efecto antes de probar (F1); imaginar; **distinguir «no sé cómo» de «no sé dónde»** al planificar; la dopamina que module (B11) |
 | **Identidad** | Débil | Arquetipos; legado por linaje | El arquetipo cambia el 2–5 % de las decisiones; sus rasgos solo llegan a las decisiones a través del peligro, porque ningún otro mecanismo los lee |
 
-**Cifras de referencia vigentes:** Crafter, evaluación reservada 20,80 % [20,31; 21,26] frente a 17,49 % publicado ([`CIERRE_G5.md`](CIERRE_G5.md)); MiniGrid, evaluación reservada de G5 ([`G5_RESULTADOS.md`](G5_RESULTADOS.md)); linaje, evaluación reservada ([`LINAJE_RESULTADOS.md`](LINAJE_RESULTADOS.md)).
+**Cifras de referencia vigentes:** Crafter, evaluación reservada 20,80 % [20,31; 21,26] frente a 17,49 % publicado ([`CIERRE_G5.md`](historico/CIERRE_G5.md)); MiniGrid, evaluación reservada de G5 ([`G5_RESULTADOS.md`](historico/G5_RESULTADOS.md)); linaje, evaluación reservada ([`LINAJE_RESULTADOS.md`](historico/LINAJE_RESULTADOS.md)).
 
 ## 3. El modelo de conocimiento
 
@@ -32,7 +32,7 @@ Cinco resultados recientes, cada uno con un diagnóstico bueno y un arreglo a me
 
 | Paso | Síntoma | Diagnóstico |
 |---|---|---|
-| M ([`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md)) | Con medio manual, IdA rinde peor que sin manual | Saber la meta sin los medios apaga el juego con objetos |
+| M ([`PASO_TESTIMONIO_META.md`](historico/PASO_TESTIMONIO_META.md)) | Con medio manual, IdA rinde peor que sin manual | Saber la meta sin los medios apaga el juego con objetos |
 | M2 (`PASO_M2.md` (rama `conducta/meta-m2`)) | El arreglo de M cuesta en KeyCorridorS3R2 | No es frustración; la llave no está a la vista. Sin atribución clara |
 | L2b (`PASO_L2B.md` (rama `conducta/linaje-l2b`)) | Con herencia, DoorKey y Unlock caen a 0 | Se heredan los medios (requisitos) y la curiosidad deja de probarlos |
 | L2c (`PASO_L2C.md` (rama `conducta/linaje-l2c`)) | Recupera casi todo, pero no todo | Lo heredado vuelve a probarse; la llave llega unos 20 pasos más tarde, sin causa conocida |
@@ -168,4 +168,4 @@ Generalizar T: toda fuente (el manual, otros individuos, el humano y, más adela
 
 ## 10. Material de entrada
 
-[`ARQUITECTURA_ACTUAL.md`](ARQUITECTURA_ACTUAL.md), [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md), [`PASO_LINAJE.md`](PASO_LINAJE.md), [`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md), `PASO_M2.md` (rama `conducta/meta-m2`), `PASO_L2B.md` (rama `conducta/linaje-l2b`), `PASO_L2C.md` (rama `conducta/linaje-l2c`), [`CIERRE_G5.md`](CIERRE_G5.md), [`LINAJE_RESULTADOS.md`](LINAJE_RESULTADOS.md), la entrada B16 de [`PENDIENTES.md`](PENDIENTES.md), y el patrón de KeyCorridorS3R2 con manual, que pagó cada aumento de exploración (pasos 4, 4b, M6c y M).
+[`ARQUITECTURA_ACTUAL.md`](ARQUITECTURA_ACTUAL.md), [`DIAG_HERENCIA_MINIGRID.md`](historico/DIAG_HERENCIA_MINIGRID.md), [`PASO_LINAJE.md`](historico/PASO_LINAJE.md), [`PASO_TESTIMONIO_META.md`](historico/PASO_TESTIMONIO_META.md), `PASO_M2.md` (rama `conducta/meta-m2`), `PASO_L2B.md` (rama `conducta/linaje-l2b`), `PASO_L2C.md` (rama `conducta/linaje-l2c`), [`CIERRE_G5.md`](historico/CIERRE_G5.md), [`LINAJE_RESULTADOS.md`](historico/LINAJE_RESULTADOS.md), la entrada B16 de [`PENDIENTES.md`](PENDIENTES.md), y el patrón de KeyCorridorS3R2 con manual, que pagó cada aumento de exploración (pasos 4, 4b, M6c y M).

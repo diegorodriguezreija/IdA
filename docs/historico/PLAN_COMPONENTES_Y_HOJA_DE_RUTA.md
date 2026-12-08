@@ -3,7 +3,7 @@
 **Estado de partida:** `main` en `eaeadaa` (etiqueta `crafter-general-v4`), 22/11/2026.
 **Para quién es:** cualquier persona o agente que continúe el proyecto. Reúne lo que hay que saber para retomarlo sin el historial de conversaciones.
 
-> **Estado (22/11/2026, tarde).** La sección 0 está resuelta en [`DISENO_COMPONENTES.md`](DISENO_COMPONENTES.md), que también sustituye los pasos R1 a R7 por las fases A y B (sección 5 de ese documento). De este plan siguen vigentes el diagnóstico (secciones 1 a 4), R0, la validación (V1 a V3), las mejoras (M1 a M7, con M1 reformulado) y el método de trabajo (secciones 8 y 9).
+> **Estado (22/11/2026, tarde).** La sección 0 está resuelta en [`DISENO_COMPONENTES.md`](../DISENO_COMPONENTES.md), que también sustituye los pasos R1 a R7 por las fases A y B (sección 5 de ese documento). De este plan siguen vigentes el diagnóstico (secciones 1 a 4), R0, la validación (V1 a V3), las mejoras (M1 a M7, con M1 reformulado) y el método de trabajo (secciones 8 y 9).
 
 ---
 
@@ -124,7 +124,7 @@ Protocolo oficial abreviado: 100 000 pasos, vista local 9×7, sin herencia y man
 | Paso 3: proteger X (refugio general) | 12,82 / 13,58 % | Sobrevive a la noche (`wake_up` ×5) | `docs/MEDICION_CIERRE_PASO3.md` |
 | Paso 6: defensa general | 14,04 / 15,45 % | Aprende que las flechas vienen de los esqueletos | `docs/MEDICION_PASO6.md` |
 | Deuda 14: lote por estación | 14,83 / 15,98 % | Cadena de herramientas | `docs/MEDICION_DEUDA14.md` |
-| 11c: material desde el mapa local | **15,86 / 17,34 %** | Busca lo que recuerda | `docs/MEDICION_MATERIAL_MAPA.md` |
+| 11c: material desde el mapa local | **15,86 / 17,34 %** | Busca lo que recuerda | `docs/historico/MEDICION_MATERIAL_MAPA.md` |
 | *Referencia: línea procedimental* | *19,18 %* | *Conducta escrita para Crafter* | etiqueta `crafter-procedimental-v1` |
 
 **Retirados por resultado nulo o negativo** (documentados): la urgencia local en el Tribunal (0a), la alostasis de hambre y sed (3b), la factibilidad temporal de la deuda 11 (11a, en la rama `feature/deuda11` sin fusionar) y el aprovechamiento de estación (14.3).
@@ -276,7 +276,7 @@ bioinspirado. Parte de main (etiqueta crafter-general-v4). Lee primero, en este 
 1. doc-repositorio/02_ARQUITECTURA_Y_MECANISMO_VITAL.md (el diseño: Core con Sentir y Actuar;
    S1, S2 y S3 con Sentir, Interpretar, Reaccionar y Actuar; Onda y Experiencia; Componentes
    generales en ida/sistemas y propios de cada mundo en ida/mundos/<mundo>).
-2. docs/PLAN_COMPONENTES_Y_HOJA_DE_RUTA.md, secciones 3 y 4 (el problema y la regla:
+2. docs/historico/PLAN_COMPONENTES_Y_HOJA_DE_RUTA.md, secciones 3 y 4 (el problema y la regla:
    cualquier módulo puede tener Componentes generales y de mundo; ninguna estrategia puede
    ser un procedimiento escrito: se activa por lo sentido e interpretado, puede omitirse,
    compite en el Tribunal y sus umbrales son parámetros o aprendidos; lo aprendido y su
@@ -355,7 +355,7 @@ Equivalencia exacta.
 
 - `test_crafter_no_escribe_conducta` se sustituye por tests de los criterios de 4.2 que se puedan comprobar de forma automática. Por ejemplo: que las estrategias de un mundo no lean el número de paso ni el reloj del mundo, solo piezas de la Onda; y que sus constantes estén en el `Perfil`. El resto de criterios se revisa en cada PR.
 - `test_pureza` se amplía: `ida/core` e `ida/sistemas` no importan nada de `ida/mundos`, y ningún Componente general menciona conceptos de un cuerpo concreto. Revisar qué se puede comprobar de forma automática.
-- Actualizar `doc-repositorio/02_ARQUITECTURA_Y_MECANISMO_VITAL.md` (tabla de Componentes, con los nuevos), `docs/FASE_GENERALIZACION_CRAFTER.md` (el pilar 1 reformulado) y `docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md`.
+- Actualizar `doc-repositorio/02_ARQUITECTURA_Y_MECANISMO_VITAL.md` (tabla de Componentes, con los nuevos), `docs/FASE_GENERALIZACION_CRAFTER.md` (el pilar 1 reformulado) y `docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md`.
 
 ### R7. Comprobación final de la reorganización
 
@@ -396,7 +396,7 @@ Por orden de prioridad propuesto. Cada uno con su encargo, sus criterios fijados
 
 ### M1. La amplitud de S3 (economía de la atención)
 
-- **Diagnóstico** (`docs/DIAGNOSTICO_DEUDA14.md` y `docs/MEDICION_MATERIAL_MAPA.md`): en los 50 latidos tras colocar la primera mesa, **el 28-33 % de las propuestas de S3 se rechazan por falta de amplitud**. S3 corre el último, y en esos latidos S1 gasta el doble de lo normal (23 frente a 12 piezas), así que S1 y S2 se comen toda la amplitud (44).
+- **Diagnóstico** (`docs/DIAGNOSTICO_DEUDA14.md` y `docs/historico/MEDICION_MATERIAL_MAPA.md`): en los 50 latidos tras colocar la primera mesa, **el 28-33 % de las propuestas de S3 se rechazan por falta de amplitud**. S3 corre el último, y en esos latidos S1 gasta el doble de lo normal (23 frente a 12 piezas), así que S1 y S2 se comen toda la amplitud (44).
 - **Por qué es importante:** es un límite de la base, no de Crafter. Probablemente afecta a todos los mundos.
 - **Opciones a valorar en el diseño** (no decididas):
   - una reserva mínima de amplitud para cada sistema;
@@ -505,7 +505,7 @@ Cada encargo lleva:
 | `docs/FASE_GENERALIZACION_CRAFTER.md` | El plan de la fase, los pilares y la tabla de resultados |
 | `docs/DEUDA_TECNICA_CRAFTER.md` | Las deudas: estado y decisión de cada una |
 | `docs/METODO_MEDICION.md` | Guillotina lógica, comparación pareada y criterios |
-| `docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md` | Qué sabe de Crafter el adaptador, y de dónde sale |
+| `docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md` | Qué sabe de Crafter el adaptador, y de dónde sale |
 | `docs/ENCARGO_*.md` y `docs/MEDICION_*.md` | El encargo y la medición de cada paso, con su sección «Resultado» |
 | `docs/DIAGNOSTICO_*.md` | Los diagnósticos (por qué falla algo) |
 

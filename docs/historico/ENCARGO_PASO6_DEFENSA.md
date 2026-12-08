@@ -94,7 +94,7 @@ def valorar(self, ctx, amenaza):
 
 - Borrar `DefensaArmada`, `CerrarDistancia`, `PELIGRO_MANUAL`, la propagación del peligro a las casillas y el umbral de 4 en `_efecto`.
 - `estrategias_propias()` de Crafter devuelve `{}`. Test de frontera: ninguna clase de `ida/mundos/crafter.py` hereda de `Definicion`, `Plan` ni `ConPropuestas`.
-- Actualizar `docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md`: debe quedar vacía la columna de «conducta escrita para Crafter».
+- Actualizar `docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md`: debe quedar vacía la columna de «conducta escrita para Crafter».
 
 ## 4. Subpasos y medición
 

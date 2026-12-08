@@ -99,7 +99,7 @@ Es **una estrategia propia del mundo** (`Mundo.estrategias_propias`): una máqui
   - plus de continuidad = `0,1 × (1 − agotamiento) × (1 − progreso)`;
   - si las dos mejores quedan a menos de 0,02, decide el azar.
 - `ida/sistemas/s1.py` (`Huir`, `Alimentarse`), `ida/sistemas/s2.py` (`Explorar`, `Refugiarse`) e `ida/mundos/crafter.py` (`estrategias_propias`, `PlanTecnologico`, `DefensaArmada`, `_terreno`, `_luz`).
-- `docs/REFERENCIA_BASE.md` y `docs/BENCHMARK_PERFILES_MUNDOS.md`.
+- `docs/REFERENCIA_BASE.md` y `docs/historico/BENCHMARK_PERFILES_MUNDOS.md`.
 
 ## 6. Fases y criterios
 

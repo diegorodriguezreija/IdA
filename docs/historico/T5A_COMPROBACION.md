@@ -1,7 +1,7 @@
 # T5a · Lista de comprobación del Laboratorio (base)
 
 Para revisar a mano la rama `vista/t5a-laboratorio` (O1, O7, O13, sección 14 de
-[DISENO_OBSERVABILIDAD.md](DISENO_OBSERVABILIDAD.md)). Arranca con datos de prueba para no tocar `datos/`:
+[DISENO_OBSERVABILIDAD.md](../DISENO_OBSERVABILIDAD.md)). Arranca con datos de prueba para no tocar `datos/`:
 
 ```bash
 .venv\Scripts\python.exe -m ida --datos F:\tmp\t5a\datos

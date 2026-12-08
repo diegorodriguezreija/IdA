@@ -2,7 +2,7 @@
 
 Encargo del 7/12/2026, autorizado por el autor. Rama `conducta/linaje` desde `main` (`87fa485`). Diagnóstico de partida:
 [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md) (`60c803d`). Criterio fijado antes de medir en
-[`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md) (`1e33936`).
+[`HOJA_DE_RUTA.md`](../HOJA_DE_RUTA.md) (`1e33936`).
 
 ## 1. Qué fallaba
 

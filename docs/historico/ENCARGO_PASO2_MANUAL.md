@@ -44,7 +44,7 @@ Antes de escribir nada, hay que listar todo lo que `ida/mundos/crafter.py` sabe 
 
 **Tarea:** recorrer el fichero entero (incluidas las estrategias) y completar esta tabla con cada constante, umbral o regla que codifique un hecho de Crafter: línea, qué sabe y si sale del artículo o el README, del código de Crafter, o de lo que medimos nosotros.
 
-**Entregable:** `docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md`. Sin cambios de código.
+**Entregable:** `docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md`. Sin cambios de código.
 
 ## 2.1 El manual (Flash, con verificación literal)
 
@@ -218,7 +218,7 @@ Protocolo oficial abreviado: 100 000 pasos, semilla base 31, vista 9×7, Equilib
 2. `invariancia.py` da OK en mínimo, archivos y ajedrez.
 3. M4 no es peor de forma significativa que `main` (19,18 %).
 4. Tests nuevos en verde; ruff y mypy en verde.
-5. `docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md` completo: es la lista de lo que falta por trasladar en los pasos siguientes.
+5. `docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md` completo: es la lista de lo que falta por trasladar en los pasos siguientes.
 
 ## 4. Lo que queda fuera (y a qué paso va)
 

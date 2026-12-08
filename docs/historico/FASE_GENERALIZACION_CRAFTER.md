@@ -399,7 +399,7 @@ Actualizado el 21/11/2026.
   - `defeat_zombie` solo llega al 40 %; el criterio era ≥ 50 % (`docs/ENCARGO_PASO6_DEFENSA.md`, «Resultado»).
 
 **Pilar 1 (frontera limpia): cumplido** con el paso 6d (rama `feature/defensa`).
-- `estrategias_propias()` de Crafter devuelve `{}` y ya no queda conducta escrita para Crafter (`docs/INVENTARIO_CONOCIMIENTO_CRAFTER.md`, sección 8).
+- `estrategias_propias()` de Crafter devuelve `{}` y ya no queda conducta escrita para Crafter (`docs/historico/INVENTARIO_CONOCIMIENTO_CRAFTER.md`, sección 8).
 - El test de frontera (`tests/test_defensa.py::test_crafter_no_escribe_conducta`) comprueba que ninguna clase de `ida/mundos/crafter.py` hereda de `Definicion`, `Plan` ni `ConPropuestas`.
 - Desde el 6d la línea general y la línea con estrategias propias son la misma.
 

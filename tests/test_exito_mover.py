@@ -1,4 +1,4 @@
-"""Éxito en MemoryS7 sin mecanismo de memoria (``docs/PASO_EXITO_MOVER.md``):
+"""Éxito en MemoryS7 sin mecanismo de memoria (``docs/historico/PASO_EXITO_MOVER.md``):
 - la plantilla M10 reconoce la misión de MemoryS7 con un objetivo MOVER «igual», sin campo ``emparejar`` (ni en el manual
   ni en la meta del episodio);
 - una misión MOVER se cumple al avanzar a la casilla que el entorno da por buena (``success_pos``); la otra casilla del

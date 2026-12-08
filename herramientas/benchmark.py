@@ -1,4 +1,4 @@
-"""Benchmark por perfiles con el protocolo de ``docs/BENCHMARK_PERFILES_MUNDOS.md``.
+"""Benchmark por perfiles con el protocolo de ``docs/historico/BENCHMARK_PERFILES_MUNDOS.md``.
 
 N = 10 linajes independientes (semillas 1 a 10, directorio limpio por semilla). Mínimo y archivos:
 4 generaciones de 400 latidos; Crafter: 3 generaciones de 600. Se promedia cada linaje y sobre los

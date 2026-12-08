@@ -1,4 +1,4 @@
-"""G5, regla 4.3 (``docs/PROTOCOLO_G5.md``, 1.2): los marcadores ``{...}`` de las plantillas de misión, generalizados para
+"""G5, regla 4.3 (``docs/historico/PROTOCOLO_G5.md``, 1.2): los marcadores ``{...}`` de las plantillas de misión, generalizados para
 ``M09`` (LockedRoom: ``{lockedroom_color}``, ``{keyroom_color}`` y ``{door_color}``). Cambio para una tarea no trabajada:
 se prueba sin ejecutar LockedRoom (ni ``gymnasium.make`` ni ``reset``), con la cadena de misión tomada del código de
 ``minigrid`` (``LockedRoomEnv._gen_mission`` y la cadena que fija ``LockedRoomEnv._gen_grid``)."""
