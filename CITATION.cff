@@ -1,17 +1,27 @@
 cff-version: 1.2.0
 message: "Si usas este software, cítalo con estos metadatos."
 title: "IdA – Identidad Artificial: agentes con cuerpo, carácter y linaje"
+abstract: >-
+  IdA es una arquitectura cognitiva de inspiración biológica. Su objetivo es
+  reunir, como mecanismos generales, los que en la biología hacen florecer la
+  inteligencia de los mamíferos: una Experiencia con tres dimensiones
+  (reactiva, activa y proactiva), el aprendizaje a lo largo de un linaje y una
+  identidad propia. Los mecanismos se comprueban con pruebas de conducta
+  animal y en varios mundos (MiniGrid y Crafter), sin perseguir la puntuación
+  de ninguno.
 type: software
 authors:
   - family-names: "Rodriguez Reija"
     given-names: "Diego"
 version: "1.0.0"
 license: Apache-2.0
+url: "https://github.com/diegorodriguezreija/IdA"
 repository-code: "https://github.com/diegorodriguezreija/IdA"
 keywords:
-  - cognitive architecture
-  - embodied agents
-  - ports and adapters
+  - biologically inspired cognitive architecture
   - artificial life
+  - embodied agents
+  - lineage and inheritance
+  - animal learning
+  - MiniGrid
   - Crafter
-  - OpenTelemetry

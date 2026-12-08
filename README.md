@@ -168,6 +168,7 @@ Este repositorio es el framework: sirve para ejecutar y ver vivir a los individu
 
 | | |
 |---|---|
+| [`docs/GUIA_DE_ENTRADA.md`](docs/GUIA_DE_ENTRADA.md) | **Empieza aquí:** qué es IdA, qué documento manda en cada cosa y cómo se trabaja |
 | [`MANIFIESTO.md`](MANIFIESTO.md) | Por qué existe IdA, en la voz del autor |
 | [`doc-repositorio/`](doc-repositorio/README.md) | Documentación completa: filosofía, arquitectura, mundos, guía técnica, métricas e hitos |
 | [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md) | Especificación viva del diseño por Componentes (decisiones D1–D17 y proceso de cambio) |

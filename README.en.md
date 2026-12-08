@@ -163,6 +163,7 @@ This repository is the framework: it is for running IdA and watching its individ
 
 | | |
 |---|---|
+| [`docs/GUIA_DE_ENTRADA.md`](docs/GUIA_DE_ENTRADA.md) | **Start here:** what IdA is, which document governs what, and how work is done (Spanish) |
 | [`MANIFIESTO.md`](MANIFIESTO.md) | Why IdA exists, in the author's voice (Spanish) |
 | [`doc-repositorio/`](doc-repositorio/README.md) | Complete documentation: philosophy, architecture, worlds, technical guide, metrics and milestones (Spanish) |
 | [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md) | Living Component-based design specification (decisions D1–D17 and change process) |

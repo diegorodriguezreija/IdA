@@ -2,57 +2,36 @@
 
 Gran parte del código de IdA se escribió con agentes de IA bajo la dirección y la revisión del autor. Estas reglas valen para cualquier agente (y persona) que proponga cambios.
 
-## Diseño de la base
+## Lee primero
 
-Antes de cualquier cambio, lee:
+1. [`docs/GUIA_DE_ENTRADA.md`](docs/GUIA_DE_ENTRADA.md): qué es IdA, qué documento manda en cada cosa y cómo se trabaja (10 minutos).
+2. Tu encargo: dice qué puedes tocar, la puerta fijada antes de medir y las semillas que puedes usar. **Implementa solo el paso que te encarguen.**
+3. [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md) (el orden de trabajo, las semillas libres y las ramas aparcadas) y, si el paso cambia la conducta, [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md), apartados 8 y 9.
 
-- [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md): la referencia de diseño (decisiones D1 a D20 y cómo se cambian). Manda sobre cualquier otro documento en el *qué* y el *cómo*.
-- [`docs/MARCO_TEORICO.md`](docs/MARCO_TEORICO.md) y [`docs/VISION.md`](docs/VISION.md): horizonte exploratorio y no vinculante (marcos teóricos, puentes con la neurociencia y visión a largo plazo). Orientan las decisiones, pero no mandan: si chocan con DISENO_COMPONENTES.md, manda DISENO_COMPONENTES.md.
-- [`docs/DISENO_OBSERVABILIDAD.md`](docs/DISENO_OBSERVABILIDAD.md) manda sobre la telemetría, la antesala, el Vivero, el Laboratorio y la grabación (decisiones O1–O18). Nada de esa línea puede cambiar la conducta de IdA.
-- [`doc-repositorio/07_DISENO_VISUAL.md`](doc-repositorio/07_DISENO_VISUAL.md): el latido y los Componentes del núcleo y de cada mundo, en diagramas.
-- [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md): el orden de trabajo vigente y la referencia actual de D17. Manda sobre el orden de cualquier otro documento.
-- [`docs/PENDIENTES.md`](docs/PENDIENTES.md): las tareas abiertas, con su detalle. Lo cerrado está en `docs/historico/PENDIENTES_CERRADOS.md`.
+En el diseño manda [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md); en el orden, la hoja de ruta; en la aceptación de un cambio, PUERTAS_CONDUCTA. [`docs/VISION.md`](docs/VISION.md) y [`docs/MARCO_TEORICO.md`](docs/MARCO_TEORICO.md) orientan pero no mandan: al diagnosticar o diseñar, revisa sus ideas (VISION, sección 8) por si alguna da una solución más biológica. Lo que está en [`docs/historico/`](docs/historico/README.md) es registro: se cita, no se edita.
 
-Al diagnosticar un problema o diseñar una solución, revisa las ideas del diseño original ([`docs/VISION.md`](docs/VISION.md)) por si alguna da una solución más biológica y funcional.
+## Cómo se trabaja
 
-El rediseño anterior ([`docs/historico/REDISENO_BASE.md`](docs/historico/REDISENO_BASE.md), [`docs/historico/PLAN_IMPLEMENTACION.md`](docs/historico/PLAN_IMPLEMENTACION.md), bloques A a F) está terminado y solo sirve de contexto.
-
-## Fase actual: MiniGrid (fase B), con Crafter como banco de regresión
-
-El orden de trabajo está en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md). Crafter está publicado (M7, etiqueta `crafter-publicacion-v1`) y sirve de banco de regresión: todo cambio de la base se comprueba allí con la equivalencia o con D17. MiniGrid es el mundo en el que se desarrolla ahora el núcleo.
-
-- **Reparto de trabajo:** Flash ejecuta y mide, y copia documentos ya aprobados; no redacta diseño ni interpreta resultados (si algo no cuadra, lo dice y para). Opus diseña dentro de lo fijado e implementa. El arquitecto principal redacta los documentos de diseño y los encargos y revisa los informes; un segundo arquitecto hace la revisión doble. El autor aprueba.
+- **Reparto:** Flash ejecuta y mide, y copia documentos ya aprobados; no redacta diseño ni interpreta resultados (si algo no cuadra, lo dice y para). Opus diseña dentro de lo fijado e implementa. El arquitecto director redacta los documentos de diseño y los encargos y revisa los informes; un segundo arquitecto hace la revisión doble. El autor aprueba.
+- **Ramas:** cada paso sale de `main` en su propia rama (`limpieza/`, `conducta/`, `mundo/`, `medicion/` o `docs/`, seguido del paso). Solo se fusiona en `main` cuando cumple su puerta y el autor lo autoriza. No hagas push a `main` salvo que el encargo lo autorice expresamente.
+- **Puertas:** un paso de limpieza se acepta con `.venv\Scripts\python.exe herramientas/equivalencia.py` en `EQUIVALENCIA: OK`; un paso de conducta, con el modelo ligero de [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md) (apartado 8), que manda sobre cualquier otro texto en esto. Lo que falló su puerta no viaja dentro de otro paso.
+- **Antes de escribir algo nuevo** ([`docs/HOJA_MEDIO_PLAZO.md`](docs/HOJA_MEDIO_PLAZO.md), 5.0): pregunta si lo resuelve un mecanismo escrito y apagado (bloques E y F de `ida/nucleo/memoria/mecanismos.py`, juzgados con su prueba animal); si el mecanismo que cambias vive en el Core, muévelo primero a un Componente sin cambiar la conducta (mismo punto del latido y exento de la guillotina); y declara qué rasgo del arquetipo lo modula, o que ninguno.
 - **Auditoría de generalidad (D20):** todo informe de un paso que toque la base la incluye.
+- **El mapa de Componentes es la especificación:** [`doc-repositorio/componentes.toml`](doc-repositorio/componentes.toml) dice dónde debe vivir cada Componente (`destino`) y dónde está hoy (`hoy`); `tests/test_mapa_componentes.py` lo comprueba.
+  - Si mueves, añades o quitas un Componente o una estrategia, actualiza `hoy` (y `hoy_en`, `paso`) en el mismo cambio y regenera los documentos 06 y 07: `.venv\Scripts\python.exe herramientas/mapa_componentes.py --escribir`. Nunca se editan a mano.
+  - **No cambies `destino`, `clase`, `registran` ni `decision`** sin una decisión nueva o modificada en `docs/DISENO_COMPONENTES.md`, aprobada por el autor. Nunca cambies la especificación para que pase un test.
+  - Declarar las `entradas` de un Componente activa su filtro `activo()` y puede cambiar la conducta: se hace con la equivalencia como puerta.
 
-- **Proceso de cambio de diseño:** la especificación vive en [`docs/DISENO_COMPONENTES.md`](docs/DISENO_COMPONENTES.md) y [`doc-repositorio/componentes.toml`](doc-repositorio/componentes.toml). La pureza y los límites biológicos se vigilan con `tests/test_pureza.py` y `tests/test_criterios.py`. Los cambios de limpieza sin cambio de conducta se aceptan con `.venv\Scripts\python.exe herramientas/equivalencia.py` (`EQUIVALENCIA: OK`); los cambios de conducta, con el criterio de no inferioridad **D17**. La lista viva de tareas pendientes está en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
-- **El mapa de Componentes es la especificación:** [`doc-repositorio/componentes.toml`](doc-repositorio/componentes.toml) dice dónde debe vivir cada Componente (`destino`) y dónde está hoy (`hoy`); `tests/test_mapa_componentes.py` comprueba que el código coincide con `hoy` en cada mundo.
-  - Si mueves, añades o quitas un Componente o una estrategia, actualiza `hoy` (y `hoy_en`, `paso`) en el mismo cambio y regenera los documentos 06 (tabla) y 07 (diagramas): `.venv\Scripts\python.exe herramientas/mapa_componentes.py --escribir`. Nunca se editan a mano.
-  - **No cambies `destino`, `clase`, `registran` ni `decision`** sin una decisión nueva o modificada en `docs/DISENO_COMPONENTES.md`, aprobada por el autor. Si el código no puede llegar al destino, para y explica por qué.
-  - Nunca cambies la especificación para que pase un test.
-- **Ramas de trabajo:** cada paso sale de `main` en su propia rama (`limpieza/`, `conducta/`, `mundo/`, `medicion/` o `docs/`, seguido del paso). Solo se fusiona en `main` cuando cumple su criterio (equivalencia para la limpieza, D17 para la conducta) y el autor lo autoriza. No hagas push a `main`: sube solo la rama de tu paso.
-- **Implementa solo el paso que te encarguen** (C1, B1...). Cada encargo dice qué partes de la base puede tocar; ese es el permiso expreso del no negociable 5.
-- **Fase B: cada cambio de conducta, por separado y medido** con el criterio de D17, fijado antes de medir. Las mediciones de conducta siguen el protocolo secuencial de D17 (`herramientas/resumen_evaluacion.py --secuencial`). Comparación pareada frente a la referencia de D17, en desarrollo (semillas 31 y 32) y, cuando el paso lo pida, en validación (41 y 42), a 100 000 pasos (`resumen_evaluacion.py --pareada-conjunta` / `--secuencial`):
-  - La diferencia de Score tiene una estimación ≥ −0,3 puntos **y** el límite inferior de su IC 95 % ≥ −1,0 puntos.
-  - En mínimo y archivos, `benchmark.py` pareado (N = 10) con `--plazo-logico 40`, frente a `datos/benchmark/v5_*_logico40.json`, sin empeoramiento significativo. Mínimo, archivos y ajedrez se quedan siempre en la equivalencia. Su benchmark solo se mide si su equivalencia cambia: si sale idéntica, el benchmark da Δ = 0 por construcción.
-  - Se informa también de cada logro con un cambio significativo, aunque no decida.
-  - Los informes de conducta dan también las constantes del sistema al que sirve el cambio (O22), como información.
-  - **Ampliación de D17 (4/12/2026).** Si D17 de limpieza sale NO CUMPLE solo por el límite inferior (Δ ≥ 0 y el IC cruza el margen), se amplía una única vez con las semillas de validación de Crafter 41 y 42 (100 000 pasos cada una, en las dos versiones) y se decide con las cuatro semillas: IC 95 % pareado con la z de la última mirada del protocolo secuencial; cumple si el límite inferior es ≥ el margen; si no, resultado negativo (`resumen_evaluacion.py --ampliacion-d17`).
-  - **Pasos de conducta:** D17 de conducta por paso (margen −1,5 pp, semillas 31–33) y control por fase (margen −1,0 pp, 7 semillas), según [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md).
-  - Si no se cumple: un diagnóstico y una ronda. Si sigue sin cumplirse, el cambio queda tras un parámetro del cuerpo o del `Perfil` con el valor de la fase A, y se documenta como resultado negativo.
-- **El presupuesto de Crafter se cuenta en pasos del entorno** (`env.step`, P0), no en latidos: `evaluar_crafter.py --pasos N` da N pasos del entorno (N + 1 como mucho, por la segunda primitiva de una sinergia) y la referencia de D17 es la última medición de `main` en Crafter, anotada en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md) con el commit de cada fichero. `--contar latidos` solo sirve para comparar con los datos anteriores (`v5_*.json`, `datos/equivalencia/`).
-- **Comprobar la equivalencia antes de tocar conducta:** en pasos que no cambian conducta, `.venv\Scripts\python.exe herramientas/equivalencia.py` debe terminar en `EQUIVALENCIA: OK`.
-- **Componentes de mundo:**
-  - se declaran en el registro del mundo (`añade` o `sustituye`), nunca por el nombre de un fichero;
-  - pueden emitir y modificar piezas de un tipo de la base si son de ese tipo (propiedad por tipo);
-  - solo los Componentes `Accion` proponen acciones.
+## Reglas técnicas
+
+- **Componentes de mundo:** se declaran en el registro del mundo (`añade` o `sustituye`), nunca por el nombre de un fichero; pueden emitir y modificar piezas de un tipo de la base si son de ese tipo; solo los Componentes `Accion` proponen acciones.
 - **La Observación solo la leen los sensores del Core** y los del mundo en `core/sentir/`. Los datos en bruto no llevan valoración: `nutritivo`, `peligro`, `recurso` y `novedad` los interpreta el organismo. Si un mundo los entrega hechos, lo declara en `Perfil.rasgos_declarados`.
 - **Preatención:** solo modifica las piezas de los sensores, no crea piezas, no propone acciones y su coste es lineal en lo percibido.
-- **Estrategias:** se activan por piezas de la Onda (nunca por el paso, el reloj ni el estado interno del mundo), pueden omitirse, compiten en el Tribunal y sus umbrales son parámetros o se aprenden. Pueden tener fases con esas condiciones.
-- **Las constantes de escala** van en el `Perfil` del mundo o en los parámetros de su cuerpo, no en los Componentes generales.
-- **Lo aprendido es de cada mundo:** no pasa de un mundo a otro.
-- **Mecanismos de memoria (bloques E y F, `ida/nucleo/memoria/mecanismos.py`):** siguen apagados por defecto; un mundo los activa en su `Perfil` si un benchmark pareado demuestra su valor ([`docs/historico/VEREDICTO_E_F.md`](docs/historico/VEREDICTO_E_F.md)).
-- Mientras se mide, en la máquina no corre ningún otro proceso de IdA (ni tests ni pruebas rápidas). Cada medición registra sus latidos cortados. **Mediciones en paralelo (5/12/2026):** se admiten solo con plazo lógico y con 0 latidos cortados en todas las mediciones del lote; si alguna tiene latidos cortados, se repite sola. pytest completo nunca se ejecuta en paralelo con mediciones (el test SSE falla con la máquina cargada).
-- Los agentes no instalan paquetes sin permiso del autor.
+- **Estrategias:** se activan por piezas de la Onda (nunca por el paso, el reloj ni el estado interno del mundo), pueden omitirse, compiten en el Tribunal y sus umbrales son parámetros o se aprenden.
+- **Las constantes de escala** van en el `Perfil` del mundo o en los parámetros de su cuerpo, no en los Componentes generales. **Lo aprendido es de cada mundo:** no pasa de un mundo a otro.
+- **El presupuesto de Crafter se cuenta en pasos del entorno** (`env.step`), no en latidos.
+- **Mediciones:** con plazo lógico; cada una registra sus latidos cortados. En paralelo solo con plazo lógico y 0 latidos cortados en todo el lote. pytest nunca a la vez que las mediciones. Para cancelar mediciones en paralelo, primero el lanzador. Los datos van a una carpeta temporal fuera del repositorio y se copian al final.
+- **Los agentes no instalan paquetes** sin permiso del autor, ni leen o usan credenciales.
 
 ## No negociables
 
