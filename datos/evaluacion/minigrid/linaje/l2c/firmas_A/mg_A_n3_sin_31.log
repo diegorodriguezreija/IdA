@@ -1,0 +1,7 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 31 --plazo-logico 40 --quiet --sin-manual --salida C:/Users/aline/Documents/diego/IdA/tmp/l2c/firmas_A/mg_A_n3_sin_31.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/l2c/wt_A)
+MiniGrid-LavaGapS7-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 4.4 (en éxitos None), latidos medios 2.98, causas {'lava': 50}, latidos cortados 0, 3.53 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 2.0 (en éxitos None), latidos medios 2.0, causas {'lava': 50}, latidos cortados 0, 3.348 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift2-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 2.0 (en éxitos None), latidos medios 2.0, causas {'lava': 50}, latidos cortados 0, 3.279 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Dynamic-Obstacles-8x8-v0: éxito 94.0 % (47/50, IC 95 % [83.8, 97.9]), recompensa media 0.762, pasos medios 33.8 (en éxitos 35.809), latidos medios 31.12, causas {'meta': 47, 'otra': 3}, latidos cortados 0, 3.796 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/l2c/firmas_A/mg_A_n3_sin_31.json.gz

@@ -1,0 +1,5 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 204 --herencia --generaciones 20 --plazo-logico 40 --quiet --manual-ablacion falso --entorno MiniGrid-LavaGapS7-v0 --salida C:/Users/aline/Documents/diego/IdA/tmp/l2c/linajes_A/A_her_falso_204.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/l2c/wt_A)
+Manual de la ablación falso: sha256 8a0167161a8bdeca59389299feac3d1b0f60e8f58ea2c3e1b7f7c47adca6d1db, hechos P01, P02, R01, R02, R03, R04, M01, M02, M03, M04, M05, M06, M07, M08, M09, M10
+MiniGrid-LavaGapS7-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.829, pasos medios 26.45 (en éxitos 27.632), latidos medios 16.0, causas {'lava': 1, 'meta': 19}, latidos cortados 0, 3.93 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/l2c/linajes_A/A_her_falso_204.json.gz

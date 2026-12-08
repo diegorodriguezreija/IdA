@@ -1,0 +1,62 @@
+{
+ "integridad": true,
+ "problemas": [],
+ "tareas": {
+  "MiniGrid-LavaGapS7-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    19,
+    18,
+    17,
+    18,
+    19,
+    17,
+    18,
+    19,
+    18,
+    17
+   ],
+   "L": [
+    19,
+    18,
+    17,
+    18,
+    19,
+    17,
+    18,
+    19,
+    18,
+    17
+   ],
+   "suma_E": 180,
+   "suma_L": 180,
+   "mediana_E": 18.0,
+   "exitos_her": 188,
+   "exitos_ctl": 8,
+   "lava_her": 2,
+   "lava_ctl": 182,
+   "llave_her": 0,
+   "llave_ctl": 0,
+   "g1_igual": true,
+   "commits": [
+    [
+     "cc99b16",
+     "cc99b16"
+    ]
+   ],
+   "p_E_less": 1.0,
+   "p_L_less": 1.0
+  }
+ }
+}

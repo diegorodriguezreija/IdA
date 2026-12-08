@@ -1,0 +1,5 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 210 --herencia --generaciones 20 --plazo-logico 40 --quiet --sin-manual --entorno MiniGrid-LavaGapS7-v0 --entorno MiniGrid-DistShift1-v0 --salida C:/Users/aline/Documents/diego/IdA/tmp/l2c/linajes_main/main_her_sin_210.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/l2c/wt_main)
+MiniGrid-LavaGapS7-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.877, pasos medios 16.3 (en éxitos 16.632), latidos medios 10.0, causas {'lava': 1, 'meta': 19}, latidos cortados 0, 3.763 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.885, pasos medios 18.15 (en éxitos 19.0), latidos medios 11.5, causas {'lava': 1, 'meta': 19}, latidos cortados 0, 4.597 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/l2c/linajes_main/main_her_sin_210.json.gz
