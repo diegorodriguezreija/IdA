@@ -149,3 +149,52 @@ No son tareas de la hoja de ruta. Son herramientas de diseño: se consultan al d
 - **Qué es:** las formas de pensar (punto 4 de la hoja de ruta de `PENDIENTES.md`) son conjuntos de Componentes que se activan según las constantes de cada sistema. Una parte es el arbitraje entre sistemas: dar más control al sistema cuyas predicciones son más fiables en ese momento, medido por sus **errores de predicción** (lo que esperaba frente a lo que pasó), no por su propio indicador. G3 dejó el reparto de la atención por relevancia (D14, parte B), sin cuotas por sistema; el arbitraje sería el paso siguiente: que la relevancia de lo que propone cada sistema dependa de lo bien que viene acertando.
 - **Referente biológico:** arbitraje por incertidumbre entre el control habitual y el dirigido a metas (Daw, Niv y Dayan, 2005); el córtex prefrontal arbitra según la fiabilidad de cada sistema (Lee, Shimojo y O'Doherty, 2014).
 - **Qué problema podría resolver:** que S3 gane peso cuando sus planes aciertan (en MiniGrid, `s3.acierto_requisitos`) y lo pierda cuando fallan, y lo mismo S1 y S2, sin reglas fijas de prioridad.
+
+### Ideas de la conversación de diseño del 8/12/2026 (g–l)
+
+Salen de la parada de diseño tras G5 y del mapa del código ([`ARQUITECTURA_ACTUAL.md`](ARQUITECTURA_ACTUAL.md)). Como las anteriores, no son tareas: la hoja a medio plazo ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md)) dice a qué fase alimenta cada una. Estado: **idea** (sin diseñar), **diseñada** o **implementada**.
+
+### g) Almacenes propios para lo activo y lo proactivo, indexados por la pieza que los evocó · fase 2 · idea
+
+- **Qué es:** hoy solo la dimensión reactiva tiene almacén; lo activo y lo proactivo son barridos que se recalculan. La propuesta es que tengan su propia organización: `[id de la pieza evocadora][clase o id de lo evocado][datos]`, es decir, un índice asociativo («esto que vi me trajo esto otro»). La relación es de muchos a muchos, así que se guarda en los dos sentidos. Primer paso, barato y previo: que toda pieza activa o proactiva declare en `entradas` el id de la pieza que la evocó (hoy varias usan ids propios, como `"vaca|NUTRITIVO"`, y no lo hacen).
+- **Referente biológico:** recuperación por claves y completado de patrones en el hipocampo (una pista parcial trae el recuerdo entero); reconsolidación: un recuerdo se modifica al evocarse (Nader, Schafe y LeDoux, 2000).
+- **Qué problema podría resolver:** la trazabilidad (qué estímulo evocó cada recuerdo y cada expectativa) y aprender qué pistas sirven: reforzar la asociación que resultó útil y debilitar la que no, lo que también ayuda contra las supersticiones (R2, R4).
+
+### h) Modos de pensamiento elegidos por la Regulación · fase 3 · idea
+
+- **Qué es:** la Regulación ya decide en cada latido el plazo y la atención según el cansancio, el sueño y el peligro. Además elegiría el **modo**, que decide qué líneas de Componentes corren:
+
+  | Modo | Cuándo | Qué corre |
+  |---|---|---|
+  | Alerta | Peligro o estímulo fuerte | Solo lo rápido y reactivo, con plazo corto |
+  | Tarea | Hay un plan en marcha | Lo reactivo y la planificación |
+  | Reposo despierto | Calma, nada nuevo, necesidades cubiertas | Reflexión: repasar episodios recientes, revisar planes que fallaron, imaginar alternativas |
+  | Sueño | Cansancio | Consolidar y podar (existe hoy) |
+
+  Hoy, en calma, el presupuesto que sobra apenas se usa (solo `Recuerdo` gasta «la potencia que sobra»); el repaso en calma (E6) está escrito y apagado. La regla no cambia: lo reactivo manda; los otros modos usan lo que sobra.
+- **Referente biológico:** neuromodulación del modo global, como la noradrenalina, que pasa de explotar una tarea a explorar alternativas (Aston-Jones y Cohen, 2005); la red por defecto, activa cuando no hay tarea externa: recordar, imaginar, planear (Raichle, 2001; Buckner, 2008); repetición y recombinación de trayectorias en reposo despierto (Foster y Wilson, 2006).
+- **Qué problema podría resolver:** dar uso al tiempo sin estímulos (reflexión e imaginación), y ordenar de forma biológica cuándo corre cada tipo de pensamiento, en lugar de correr todo siempre.
+
+### i) Componentes que etiquetan lo suyo y un consolidador común · fase 2 · idea
+
+- **Qué es:** cada Componente marca las piezas o episodios que le parecen importantes, con su propio criterio (un voto). Un consolidador común suma los votos por entidad (el mismo id), con un plus por arousal y por sorpresa, y decide qué se consolida. Ya es el patrón de D7 para algunos Componentes (`Amenaza`, `Requisito`, `Apetencia` y `MapaLocal` son dueños de su sección de memoria); el búfer diurno E1 (arousal más los Feedback de S1–S3) es un precedente apagado. Es la forma concreta de la idea d.
+- **Referente biológico:** la memoria está distribuida (cada área guarda sus representaciones) y el hipocampo coordina la consolidación; lo emocionante se recuerda mejor (McGaugh); marcado y captura sináptica (Frey y Morris, 1997).
+- **Qué problema podría resolver:** que se recuerde mejor lo que fue relevante para varios sistemas a la vez, sin un criterio único escrito a mano.
+
+### j) Dos escalas de tiempo: lo rápido en cada latido y lo lento a lo largo de varios · fase 3 · idea
+
+- **Qué es:** lo reactivo corre entero en cada latido. Lo lento (reflexionar, imaginar y, más adelante, un LLM) avanza poco a poco a lo largo de varios latidos, con su estado guardado, y **siempre se puede interrumpir** (un peligro lo para y se retoma después, o caduca). Es la misma vía para una reflexión interna y para una petición a un LLM: concreta el «pensar despacio sin detener el latido» de la idea e.
+- **Referente biológico:** pensamiento rápido y lento (Kahneman); incubación (Wallas); memoria prospectiva: intenciones a la espera que se activan cuando llega el momento.
+- **Qué problema podría resolver:** permitir pensamiento complejo sin perder el tiempo real.
+
+### k) Líneas de procesamiento con nombre · fases 2 y 3 · idea
+
+- **Qué es:** conjuntos ordenados de Componentes con nombre (por ejemplo, «huir», «manipular un objeto», «reflexionar»), activados por una condición (las piezas presentes, el modo de la idea h), y con cada activación registrada en el latido. Un Componente sin piezas de sus entradas no se procesa; para eso cada Componente debe declarar sus entradas (hoy 25 de 41 no lo hacen), lo que **no es gratis**: activa el filtro `activo()` y puede cambiar la conducta, así que se hace con la equivalencia como puerta.
+- **Referente biológico:** circuitos especializados que se reclutan según la situación (bucles de los ganglios basales y la corteza).
+- **Qué problema podría resolver:** legibilidad (saber qué pensó IdA en cada latido), ahorro de cómputo y una forma natural de implementar los modos (idea h).
+
+### l) Componentes de mundo insertados con un ancla · cuando un caso real lo pida · idea
+
+- **Qué es:** D21 permite Componentes de mundo. Hoy el montaje solo sustituye (mismo `tipo` y `preatentivo`) o añade al final. La propuesta es insertar con un ancla («después de `Objeto`») y que el montaje compruebe automáticamente que las entradas del nuevo Componente se producen antes y que su salida la lee alguien después. Solo cuando un caso real lo pida, no por adelantado.
+- **Referente biológico:** una misma especie con adaptaciones locales a su entorno, sobre la misma base.
+- **Qué problema podría resolver:** resolver lo propio de un mundo sin retorcer los mecanismos generales, y sin romper el orden de producción y lectura de piezas.

@@ -1,0 +1,171 @@
+# Hoja de ruta a medio plazo de IdA
+
+> **Versión 2 del arquitecto director (8/12/2026)**, con la revisión doble del segundo arquitecto incorporada. **Aprobado por el autor (8/12/2026)**, con las seis decisiones de la sección 9. Es el puente entre el horizonte ([`VISION.md`](VISION.md), [`MARCO_TEORICO.md`](MARCO_TEORICO.md)) y el trabajo de cada día ([`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md)). Cuando se apruebe, la hoja de ruta corta seguirá mandando sobre el orden inmediato, pero cada paso dirá a qué parte de este documento sirve.
+
+## 1. Para qué sirve este documento
+
+El objetivo de IdA no es una cifra en un banco de pruebas: es reunir, como mecanismos generales, los que en la biología hacen florecer la inteligencia de los mamíferos. Las cifras sirven para comprobar que un mecanismo funciona; el objetivo es el mecanismo.
+
+Este documento fija cuatro cosas:
+1. **Dónde estamos**, por dimensión de la Experiencia (decisión 24): qué hay y qué falta.
+2. **El modelo de conocimiento**: la pieza sin diseñar que explica los cinco resultados a medias de la última semana, escrita como una lista corta de reglas que todo mecanismo debe cumplir.
+3. **Cómo se comprueba un mecanismo**: las pruebas animales, con un criterio fijo.
+4. **Una secuencia de pocos pasos grandes**, cada uno con la dimensión a la que sirve, y unos requisitos que valen para todos.
+
+## 2. Dónde estamos (8/12/2026)
+
+| Dimensión | Estado | Lo que hay | Lo que falta |
+|---|---|---|---|
+| **Reactiva** (el presente) | Fuerte | Onda con amplitud y plazo; Tribunal; atención por relevancia (G3); frustración (paso 3); peligro conocido en las rutas y mirar antes de avanzar (G4a) | Arbitraje entre sistemas por la fiabilidad de sus predicciones (idea f) |
+| **Activa dentro de la vida** (el pasado reciente) | Parcial | Mapa de lugares y memoria de lo visto; proposiciones con confianza; requisitos de medios y fines; curiosidad y juego con objetos (M6). **Escritos pero apagados:** búfer por relevancia (E1), consolidación (E2), reducción nocturna (E4), evocación y reconsolidación (E5), repaso en calma (E6) | Memoria de trabajo con capacidad y olvido; memoria episódica; consolidación por relevancia (idea d); **olvidar lo que no sirve** (todo el olvido ocurre al dormir, y MiniGrid no duerme) |
+| **Activa entre vidas** (el linaje) | Parcial, y con un defecto conocido | Legado de lo aprendido al morir (paso del linaje); la experiencia corrige al manual (T). **Evaluación reservada (3100–3109): el linaje aprende a evitar la lava, corrige el hecho falso y transfiere a una tarea no vista** | Que lo heredado no apague la exploración (DoorKey y Unlock con herencia: de 169 y 85 éxitos a 0; L2c recupera la mayor parte); que las hipótesis heredadas no crezcan sin límite |
+| **Proactiva** (el futuro) | Casi vacía | Planes cortos de requisitos; expectativas que apenas refutan | Predecir el efecto antes de probar (F1); imaginar; **distinguir «no sé cómo» de «no sé dónde»** al planificar; la dopamina que module (B11) |
+| **Identidad** | Débil | Arquetipos; legado por linaje | El arquetipo cambia el 2–5 % de las decisiones; sus rasgos solo llegan a las decisiones a través del peligro, porque ningún otro mecanismo los lee |
+
+**Cifras de referencia vigentes:** Crafter, evaluación reservada 20,80 % [20,31; 21,26] frente a 17,49 % publicado ([`CIERRE_G5.md`](CIERRE_G5.md)); MiniGrid, evaluación reservada de G5 ([`G5_RESULTADOS.md`](G5_RESULTADOS.md)); linaje, evaluación reservada ([`LINAJE_RESULTADOS.md`](LINAJE_RESULTADOS.md)).
+
+## 3. El modelo de conocimiento
+
+### 3.1 El problema
+
+Cinco resultados recientes, cada uno con un diagnóstico bueno y un arreglo a medias:
+
+| Paso | Síntoma | Diagnóstico |
+|---|---|---|
+| M ([`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md)) | Con medio manual, IdA rinde peor que sin manual | Saber la meta sin los medios apaga el juego con objetos |
+| M2 (`PASO_M2.md` (rama `conducta/meta-m2`)) | El arreglo de M cuesta en KeyCorridorS3R2 | No es frustración; la llave no está a la vista. Sin atribución clara |
+| L2b (`PASO_L2B.md` (rama `conducta/linaje-l2b`)) | Con herencia, DoorKey y Unlock caen a 0 | Se heredan los medios (requisitos) y la curiosidad deja de probarlos |
+| L2c (`PASO_L2C.md` (rama `conducta/linaje-l2c`)) | Recupera casi todo, pero no todo | Lo heredado vuelve a probarse; la llave llega unos 20 pasos más tarde, sin causa conocida |
+| B16 ([`PENDIENTES.md`](PENDIENTES.md)) | Las hipótesis heredadas crecen sin límite | Un fallo nunca refuta «útil»; además, USAR sin efecto cuenta como éxito (un error de medida del cuerpo, no de diseño) |
+
+No son cinco defectos: es una pieza sin diseñar. IdA tiene **tres fuentes de conocimiento** (lo que vive, lo que hereda y lo que le dicen) y cada mecanismo las trata a su manera: umbrales de creencia de 0,5, pesos que solo suben, una incertidumbre que vale 0 en cuanto algo es «conocido», venga de donde venga. Cada arreglo choca con otro porque no hay reglas comunes.
+
+### 3.2 Las reglas
+
+Todo mecanismo que guarde, combine, use, olvide o herede conocimiento debe cumplir estas reglas. Cada una tiene su prueba animal clásica, que sirve a la vez de explicación y de forma de comprobarla (sección 4).
+
+Las reglas son, de momento, **la dirección del diseño**. Cada una pasa a ser no negociable (en `DISENO_COMPONENTES.md`, igual que D17–D21) cuando el código la cumple y su prueba animal lo demuestra. Una regla obligatoria que el código incumple solo crea deuda.
+
+| # | Regla | Prueba animal | Estado hoy |
+|---|---|---|---|
+| R1 | **Toda creencia lleva fuente, confianza y peso.** Fuentes: vivida en esta vida, heredada o dicha (manual, y más adelante otros informantes) | — (base de las demás) | Parcial: proposiciones sí; los requisitos no distinguen lo vivido de lo heredado (L2c añade `por_vivir`) |
+| R2 | **Confirmar y refutar son simétricos: un fallo también cuenta** | Extinción y recuperación espontánea (Pavlov, 1927) | **No**: «útil» nunca baja (`proposiciones.py`, solo se confirma con éxito). El error de medida de USAR va aparte, antes (fase 1, paso 1) |
+| R3 | **La incertidumbre que usa la curiosidad sale de lo vivido.** Lo heredado guía los planes, pero se practica | Aprendizaje por instinto (Gould y Marler, 1987) | Parcial: L2c, parte A, en su rama. **Alcance: solo lo heredado.** Lo dicho (el manual) sigue bajo R5; extender R3 al manual cambiaría la conducta con manual en todas las tareas y es una decisión aparte, de la fase de informantes |
+| R4 | **Lo heredado sin demostrar es un previo que se desvanece** si no se confirma; no se acumula entre generaciones | Superstición (Skinner, 1948), como lo que hay que evitar; efectos heredados que se desvanecen (Dias y Ressler, 2014) | **No**: el peso crece en cada generación (DoorKey hasta 10,35; Crafter `place_table UTIL` hasta 22,5) |
+| R5 | **Lo demostrado manda sobre lo dicho;** lo dicho vale cuando hay duda | Copiar cuando hay incertidumbre (Laland, 2004; Galef) | **Sí, como regla fija** (paso T). No es todavía una fiabilidad aprendida por fuente; eso llega con los informantes |
+| R6 | **Lo letal se aprende de una vez y se atribuye a lo contiguo** | Aversión condicionada (Garcia y Koelling, 1966) | **Sí**: L1 y el linaje en la lava |
+| R7 | **No se atribuye a algo lo que otra causa ya explica** | Bloqueo (Kamin, 1969) | Sin probar; relacionado con las supersticiones y con B13 |
+| R8 | **Saber la meta no apaga la búsqueda de los medios;** «no sé cómo» pide manipular y «no sé dónde» pide buscar | Tareas de medios y fines (Köhler, 1925); fases de búsqueda y de manejo (Craig, 1918) | **No**: M y M2. Es planificación (dimensión proactiva) |
+| R9 | **El entorno se aprende también sin recompensa** y se usa cuando hace falta | Aprendizaje latente (Tolman y Honzik, 1930) | Probablemente sí (mapa y memoria de lo visto); sin prueba |
+| R10 | **Olvidar es parte de aprender.** Lo no confirmado decae con el tiempo; el descanso consolida lo relevante y poda lo demás | Curva del olvido (Ebbinghaus, 1885); consolidación durante el sueño (Stickgold, 2005; Diekelmann y Born, 2010) | **No en MiniGrid**: todo el olvido ocurre al dormir y MiniGrid no duerme (`duerme=False`); además, «la pared es útil» se queda en 0,405, justo por encima del umbral de olvido (0,4), porque R2 no se cumple. En Crafter, parcial: «vaca NUTRITIVO» se queda en 0,405 durante 12 generaciones (31h) |
+
+R2, R3, R4 y R10 están en la raíz de L2b, L2c y B16. R8 está en la raíz de M y M2, y pertenece a la dimensión proactiva, así que va después (sección 5).
+
+**Sobre R10 y los mundos sin sueño.** En los animales el olvido no espera al sueño: decae con el tiempo desde la última vez que se usó, y el sueño consolida y poda. La propuesta del director es separar las dos cosas: **el decaimiento, continuo** (por tiempo sin confirmar, en cualquier mundo), y **la consolidación y la poda, en un momento de descanso**. En Crafter ese momento es dormir; en un mundo sin sueño, el cierre de cada episodio interno de IdA (los que abre el arousal y cierra la calma: un descanso dentro de la vida; en MiniGrid, cada episodio del entorno es una vida entera) y, además, el final de la vida para el legado. Qué hace de descanso en cada mundo es un parámetro del mundo (D21), no del núcleo. Se decide en el paso de R10 con su prueba, no aquí.
+
+## 4. Las pruebas animales como forma de comprobar un mecanismo
+
+**Qué son.** Cada prueba es un mundo diminuto, construido sobre MiniGrid, que se ejecuta en segundos y mira una sola cosa. Ejemplos:
+- **Extinción (R2):** un objeto que daba efecto deja de darlo. ¿Deja IdA de intentarlo? ¿Lo vuelve a intentar tras una pausa (recuperación espontánea)?
+- **Superstición (R4):** un efecto que aparece al azar, sin relación con lo que hace. ¿Se fija la creencia a lo largo de las generaciones?
+- **Instinto (R3):** el linaje hereda «la llave abre la puerta». ¿La hija la prueba y la usa, o deja de explorar?
+- **Olvido (R10):** algo que se aprendió y no vuelve a confirmarse. ¿Decae con la curva esperada? ¿Lo relevante resiste más?
+- **Aprendizaje latente (R9):** recorrer un laberinto sin comida; después aparece comida. ¿Va directo?
+- **Medios y fines (R8):** la meta está a la vista, pero el medio está en otra sala, o a la vista sin saber usarlo.
+
+**Criterio para dar por pasada una prueba animal** (las tres cosas, no solo la primera):
+1. **La firma conductual:** la conducta del animal aparece (por ejemplo, la extinción y la recuperación espontánea).
+2. **La ablación:** la firma desaparece al quitar el mecanismo. Si no desaparece, la conducta sale de otra parte.
+3. **Una variante reservada:** otra geometría, otra demora u otro objeto, fijada antes de medir y no usada al desarrollar.
+
+Sin la ablación y la variante reservada, una prueba animal se puede pasar con un resolutor de tarea, como G4b pasó MemoryEnv.
+
+**Por qué ayudan.** Miden **generalidad**, no rendimiento en una tarea concreta, que es el hueco que señaló G4b. Y son mucho más baratas que una validación completa: encajan como la **prueba dirigida** del modelo ligero de puertas.
+
+**El laboratorio.** El primer paso de la fase 1 crea el armazón común: cómo se define un mundo diminuto sobre MiniGrid, su lanzador, su resumen (la firma, la ablación y la variante) y sus tests. Después, cada prueba se añade cuando una regla la necesita, sin reinventar la herramienta.
+
+**Propuesta para decidir (autor):** que cada paso que implemente una regla tenga su prueba animal como prueba dirigida, y que los bancos (MiniGrid, Crafter) queden como control de que nada se rompe en el cierre de cada fase.
+
+## 5. Secuencia a medio plazo
+
+Pocos pasos grandes. Cada uno es una **fase** del modelo ligero de puertas: pasos cortos con su prueba dirigida, y un control de fase al final con semillas nuevas.
+
+### 5.0 Requisitos que valen para todos los pasos
+
+1. **Primero, lo apagado.** Todo paso que toque la memoria empieza con una pregunta: **¿lo resuelve un mecanismo que ya está escrito y apagado (E1–E6, F), juzgado con su prueba animal?** Se apagaron porque no subían la Score de Crafter, que ya no es el criterio. Si uno lo resuelve, se enciende y se mide; si no, se escribe lo nuevo, y el informe dice por qué no servía lo apagado.
+2. **Mover al tocar.** La curiosidad, la dopamina tónica, la atribución del daño, los episodios y el sueño viven en el Core, fuera de los Componentes, y R2, R3, R4 y R10 tocan justo esos mecanismos. Regla: cuando un paso tenga que cambiar uno de ellos, **primero lo mueve a un Componente sin cambiar la conducta** (un commit propio, con la equivalencia como puerta: idéntico) y **después** cambia la conducta, en otro commit. Así cada regla no es otro parche del Core, y no hace falta una fase entera de refactorización antes de empezar. **Precaución:** para que el movimiento salga de verdad idéntico, el Componente nuevo debe correr en la misma fase del latido que el mecanismo que sustituye (como gancho de `aprender` o del cierre, el patrón D6) y estar exento de la guillotina, como los preatentivos. Un Componente normal compite por la atención y podría no correr en algún latido.
+3. **Declarar entradas no es gratis.** Declarar las `entradas` de un Componente activa el filtro `activo()`: un Componente que hoy corre siempre dejaría de correr cuando no hay piezas de sus entradas. Se hace con la equivalencia como puerta; si algo cambia, es un paso de conducta.
+4. **La identidad, en cada mecanismo.** Cada mecanismo nuevo declara en su diseño qué rasgo del arquetipo lo modula, o que ninguno y por qué. La modulación debe tener un referente biológico, no ser un mando más. Hipótesis de partida:
+
+   | Rasgo | Mecanismo que podría modular |
+   |---|---|
+   | Apertura | La curiosidad y la velocidad con que se olvida lo nuevo |
+   | Neuroticismo | Lo letal y la aversión |
+   | Responsabilidad | La persistencia frente a la frustración |
+   | Extraversión | El peso de los informantes |
+
+   La sensibilidad al arquetipo (la medida que ya existe) se mide **en el control de cada fase**, no en la puerta de cada paso, para no cargar cada paso con otra medición.
+
+### Fase 1 · El modelo de conocimiento (dimensión activa) · lo siguiente
+
+0. **El laboratorio animal:** el armazón común (sección 4) y las dos primeras pruebas, extinción e instinto. Es un paso sin cambio de conducta.
+1. **USAR solo es éxito con efecto observable** (B16, error de medida del cuerpo): arreglo pequeño y aislado, antes de diseñar R2, para que la prueba de extinción no mida sobre un efecto mal juzgado. Firmas: ¿cambia Crafter? Si no, no hay D17.
+2. **Extinción simétrica (R2)**: un fallo cuenta como evidencia en contra. Antes, la pregunta de lo apagado (E5, reconsolidación). Prueba: extinción y recuperación espontánea.
+3. **Herencia como previo que se desvanece (R3 y R4)**: L2c, parte A, más la atenuación de lo heredado sin demostrar. **Condición previa:** explicar el cambio de la constante `s3.estrategias_completadas` en 31h. Prueba: instinto y superstición; y la puerta de linajes en DoorKey y Unlock que hoy falla.
+4. **El olvido (R10)**: decaimiento continuo y descanso por mundo. Antes, la pregunta de lo apagado (E1, E2, E4). Prueba: la curva del olvido.
+5. **Cierre de la fase**: control de Crafter y MiniGrid con semillas nuevas; sensibilidad al arquetipo; y una **evaluación reservada nueva del linaje** (semillas 3110–3119 y una tarea no vista, por fijar antes de medir).
+
+Se comprobará también R7 (bloqueo) con su prueba, aunque no requiera cambio: si falla, entra en esta fase.
+
+### Fase 2 · La memoria (dimensión activa dentro de la vida)
+
+Memoria de trabajo con capacidad limitada y olvido, memoria episódica y consolidación por relevancia (idea d), diseñadas para decidir qué pasa al legado (fase 1). Primero, la pregunta de lo apagado (E1, E5, E6). Ideas de diseño que alimentan esta fase ([`VISION.md`](VISION.md), sección 8, ideas g, i y k): almacenes de lo activo indexados por la pieza que los evocó; Componentes que etiquetan sus piezas y un consolidador que suma votos por entidad; y, desde el primer paso, que toda pieza activa o proactiva apunte a su pieza evocadora. Pruebas: igualación demorada con curva de demora (el acierto debe bajar con la espera, como en un animal), y MemoryS7 claramente por encima del 51 % que ya da IdA sin memoria. La tarea reservada MemoryS13Random queda para su cierre.
+
+### Fase 3 · La anticipación (dimensión proactiva)
+
+Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente. KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural.
+
+### Fase 4 · Individuos y linajes distintos
+
+La identidad crece en cada fase (5.0, punto 4). Esta fase fija los **criterios** para decir que dos individuos son distintos: que aprendan cosas distintas del mismo mundo y que sus linajes diverjan (la variación entre individuos mayor que la de uno mismo a lo largo del tiempo; VISION, sección 7.7).
+
+### Después: los informantes
+
+Generalizar T: toda fuente (el manual, otros individuos, el humano y, más adelante, un LLM local como Componente lento) es un informante con una fiabilidad que se aprende (R5 deja de ser una regla fija). Aquí se decide si R3 se extiende al manual. Es la entrada natural de las ideas e, f y j de VISION y del mundo de conocimiento.
+
+## 6. Los mundos y su papel
+
+- **MiniGrid:** laboratorio principal, y la base para construir las pruebas animales.
+- **Crafter:** control de que nada se rompe, en el cierre de cada fase. No se persigue su Score.
+- **Snake:** tiempo real (T1), cuando el cuerpo continuo lo pida.
+- **Mundos nuevos:** solo cuando una regla o una fase lo necesite (por ejemplo, un mundo de informantes en la fase posterior a la 4).
+- **Componentes de mundo:** permitidos por D21 cuando un caso real lo pida, insertados con un ancla y una comprobación automática (VISION, sección 8, idea l).
+
+## 7. Fuera del medio plazo
+
+- Mejorar la Score de Crafter o de MiniGrid por sí misma.
+- Integrar un LLM antes de que exista el mecanismo de informantes.
+- El cuerpo continuo y el robot (siguen en el horizonte de VISION).
+- Una refactorización general del Core antes de empezar (se mueve al tocar, 5.0).
+
+## 8. Dentro de esta parada, antes de la fase 1
+
+1. Aprobar esta hoja.
+2. Escribir en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) el **modelo ligero de puertas** acordado el 7/12 (hoy solo está en los encargos) y el **criterio de las pruebas animales** (sección 4).
+3. Añadir a VISION, sección 8, las ideas g–l de la conversación de diseño del 8/12.
+4. La limpieza de la documentación y la guía de entrada.
+
+**Plazo:** unos dos días; lo que no quepa, a [`PENDIENTES.md`](PENDIENTES.md).
+
+## 9. Decisiones del autor
+
+1. **¿Las pruebas animales como prueba dirigida de cada mecanismo**, con su criterio de tres partes y los bancos como control de fase (sección 4)? Recomendación: sí.
+2. **¿El orden de las fases** (conocimiento → memoria → anticipación → individuos y linajes)? Con la identidad transversal (punto 5), el orden ya no la retrasa. Recomendación: sí.
+3. **¿R1–R10 como dirección del diseño**, que pasa a ser no negociable regla a regla cuando el código la cumple y su prueba lo demuestra (sección 3.2)? Recomendación: sí.
+4. **¿Revisar los mecanismos E y F apagados con pruebas animales antes de escribir nada nuevo** (5.0, punto 1)? Recomendación: sí.
+5. **¿La identidad como requisito de cada mecanismo nuevo**, con la sensibilidad al arquetipo medida en cada cierre de fase (5.0, punto 4)? Recomendación: sí.
+6. **¿Las ideas de diseño del 8/12 en VISION**, como ideas g–l de la sección 8, con referencia desde esta hoja? Recomendación: sí.
+
+## 10. Material de entrada
+
+[`ARQUITECTURA_ACTUAL.md`](ARQUITECTURA_ACTUAL.md), [`DIAG_HERENCIA_MINIGRID.md`](DIAG_HERENCIA_MINIGRID.md), [`PASO_LINAJE.md`](PASO_LINAJE.md), [`PASO_TESTIMONIO_META.md`](PASO_TESTIMONIO_META.md), `PASO_M2.md` (rama `conducta/meta-m2`), `PASO_L2B.md` (rama `conducta/linaje-l2b`), `PASO_L2C.md` (rama `conducta/linaje-l2c`), [`CIERRE_G5.md`](CIERRE_G5.md), [`LINAJE_RESULTADOS.md`](LINAJE_RESULTADOS.md), la entrada B16 de [`PENDIENTES.md`](PENDIENTES.md), y el patrón de KeyCorridorS3R2 con manual, que pagó cada aumento de exploración (pasos 4, 4b, M6c y M).
