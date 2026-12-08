@@ -1,6 +1,6 @@
 # Paso 5 (M6) · Resultados
 
-> Rama `conducta/m6` (sobre `conducta/explorar-c`, con `main` fusionado hasta `881a677`). Diseño: [`DISENO_M6.md`](DISENO_M6.md). Puerta: [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartado 6. Medido el 5/12/2026, cada versión desde un `git worktree` en su commit, con plazo lógico 40 y 0 latidos cortados salvo que se diga. **Pendiente de la revisión del arquitecto principal y de la fusión.**
+> Rama `conducta/m6` (sobre `conducta/explorar-c`, con `main` fusionado hasta `881a677`). Diseño: [`DISENO_M6.md`](DISENO_M6.md). Puerta: [`PUERTAS_CONDUCTA.md`](../PUERTAS_CONDUCTA.md), apartado 6. Medido el 5/12/2026, cada versión desde un `git worktree` en su commit, con plazo lógico 40 y 0 latidos cortados salvo que se diga. **Pendiente de la revisión del arquitecto principal y de la fusión.**
 
 ## 1. M6-0 · Diagnóstico previo (desarrollo)
 

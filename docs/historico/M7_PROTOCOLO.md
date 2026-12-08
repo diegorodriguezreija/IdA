@@ -29,7 +29,7 @@ Evaluación publicable de IdA sobre Crafter (**1 000 000 de pasos del entorno**)
 
 ### Entrada declarada completa (tras R1)
 
-Tras la revisión independiente ([`docs/R1_REVISION.md`](R1_REVISION.md)) y por decisión del autor (2/12/2026), se declara íntegramente todo el conocimiento de Crafter que recibe el organismo en la ejecución de M7:
+Tras la revisión independiente ([`docs/historico/R1_REVISION.md`](R1_REVISION.md)) y por decisión del autor (2/12/2026), se declara íntegramente todo el conocimiento de Crafter que recibe el organismo en la ejecución de M7:
 
 - **Observación simbólica:** escena de la vista local oficial (9×7; de noche, reducida a 5×5), con la clase de cada casilla y criatura, identidad estable de cada criatura entre latidos, luz del día como número exacto (`ambiente["luz"]` y cobijo derivado), inventario y vitales.
 - **Sin posición absoluta:** el organismo no recibe `jugador.pos`; el cuerpo de cuadrícula integra su trayectoria (G2) a partir del rumbo y de `cuerpo["avance"]`.
@@ -145,7 +145,7 @@ A partir de los tiempos reales de la línea base `f1c` en esta misma máquina (1
 
 ## 10. Registro de ejecución
 
-Se rellena en `docs/M7_RESULTADOS.md` tras la ejecución:
+Se rellena en `docs/historico/M7_RESULTADOS.md` tras la ejecución:
 
 - **Commit y etiqueta:** commit de `main` y etiqueta `crafter-m7`.
 - **Sistema operativo:** sistema operativo de la máquina de ejecución.

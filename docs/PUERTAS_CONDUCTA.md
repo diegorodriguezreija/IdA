@@ -75,15 +75,15 @@ M6 se construye sobre la rama `conducta/explorar-c`. Su puerta compara **explora
 
 Después de M6 viene el cierre de la fase: control de fase en Crafter (61–67), validación de fin de fase en MiniGrid (81–84) y, si pasan, la evaluación reservada de Crafter.
 
-## 7. Reglas que siguen igual
+## 7. Reglas que siguen igual, y revisión tras la fase B
 
 Las semillas de validación no se miran episodio a episodio; las reglas se escriben y se suben antes de medir; una regla no se cambia después de ver los datos a los que afecta.
 
 **Excepciones del autor (5/12/2026):** como mucho una por fase, escrita en el registro con magnitud, IC, McNemar, historial por semillas y razón, y declarando que no redefine la regla. Una segunda excepción en la misma fase detiene los pasos de conducta y obliga a revisar las puertas antes de seguir.
 
-## 7. Revisión tras el cierre de la fase B (6/12/2026)
+### Revisión tras el cierre de la fase B (6/12/2026)
 
-**Motivo.** El control de la fase B en Crafter no se cumplió: Δ −0,79 pp, IC 95 % [−1,45; −0,15], en las semillas 61–67 frente a `ef9a235`. La atribución sitúa el coste en el tramo de la exploración del 4c (−0,77 pp [−1,43; −0,11]), con la misma firma de logros que ya había hecho fallar la puerta del propio 4c (plántulas y plantas). Ese tramo entró en `main` dentro de M6c, cuya puerta en Crafter salió +0,23 pp. Las puertas de los pasos sumaban +1,0 pp; el control, en semillas nuevas, dio −0,8 pp. El diagnóstico en desarrollo (`docs/PASO_R4C.md`) no encontró un mecanismo claro: con tres semillas, la dispersión es mayor que el efecto. El autor acepta el coste como segunda excepción de la fase B, con esta revisión.
+**Motivo.** El control de la fase B en Crafter no se cumplió: Δ −0,79 pp, IC 95 % [−1,45; −0,15], en las semillas 61–67 frente a `ef9a235`. La atribución sitúa el coste en el tramo de la exploración del 4c (−0,77 pp [−1,43; −0,11]), con la misma firma de logros que ya había hecho fallar la puerta del propio 4c (plántulas y plantas). Ese tramo entró en `main` dentro de M6c, cuya puerta en Crafter salió +0,23 pp. Las puertas de los pasos sumaban +1,0 pp; el control, en semillas nuevas, dio −0,8 pp. El diagnóstico en desarrollo (`docs/historico/PASO_R4C.md`) no encontró un mecanismo claro: con tres semillas, la dispersión es mayor que el efecto. El autor acepta el coste como segunda excepción de la fase B, con esta revisión.
 
 **7.1 Semillas nuevas en cada puerta de Crafter.** Las semillas 31–33 quedan solo para iterar en desarrollo. Cada puerta de conducta de Crafter se mide en un bloque de tres semillas que nadie haya usado antes, asignado en orden: 101–103 para el primer paso que llegue a la puerta, 104–106 para el segundo, y así sucesivamente. El bloque se anota en la HOJA antes de medir. La ampliación con semillas, cuando proceda, usa el bloque siguiente sin usar.
 

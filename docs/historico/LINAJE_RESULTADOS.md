@@ -1,6 +1,6 @@
 # Resultados de la evaluación reservada del linaje
 
-Aplicación literal de [`PROTOCOLO_LINAJE.md`](PROTOCOLO_LINAJE.md), sin interpretación. Medido el 8/12/2026.
+Aplicación literal de [`PROTOCOLO_LINAJE.md`](../PROTOCOLO_LINAJE.md), sin interpretación. Medido el 8/12/2026.
 
 ## Medición
 

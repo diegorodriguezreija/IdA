@@ -22,7 +22,7 @@ Lo conseguido en cada mundo, con los comandos para repetirlo. Las cifras se publ
 | Telemetría en vivo sin dependencias: presupuesto del latido, reparto por sistema, memoria, carácter y conocimiento | `python -m ida --mundo X --ver` |
 | Observabilidad estándar: cada latido es una traza de OpenTelemetry con sus fases (Jaeger) y hay métricas en Prometheus y Grafana, sin que el núcleo dependa de ello | `docker compose up --build` |
 | Calidad automatizada: ruff, mypy y 85 tests (`python -m pytest -q` en `7e335ae`, 16/11/2026) en GitHub Actions (Python 3.12 y 3.15, con y sin dependencias de mundo) | `.github/workflows/ci.yml` |
-| Reorganización por Componentes (v5): misma Score, conducta idéntica | [`docs/COMPARACION_MUNDOS.md`](../docs/COMPARACION_MUNDOS.md) |
+| Reorganización por Componentes (v5): misma Score, conducta idéntica | [`docs/historico/COMPARACION_MUNDOS.md`](../docs/historico/COMPARACION_MUNDOS.md) |
 
 ---
 
@@ -114,7 +114,7 @@ python herramientas/evaluar_crafter.py --pasos 100000 --semilla 31 --vista ofici
 | Lote por estación de trabajo (deuda 14), semilla 32 | 15,98 % (14,81–16,96) | 22,8 % | `deuda14_K1_32.json` |
 | Material desde el mapa local (11c, sobre 14.2), semilla 31 | 15,86 % (14,58–17,07) | 19,4 % | `mapa_31.json` |
 | Material desde el mapa local (11c, sobre 14.2), semilla 32 | 17,34 % (16,06–18,47) | 25,6 % | `mapa_32.json` |
-| Reorganización por Componentes (v5), semillas 31 y 32 | 15,86 % / 17,34 % (idéntica) | 19,4 % / 25,6 % | [COMPARACION_MUNDOS.md](../docs/COMPARACION_MUNDOS.md) (`reorg_31.json`, `reorg_32.json`) |
+| Reorganización por Componentes (v5), semillas 31 y 32 | 15,86 % / 17,34 % (idéntica) | 19,4 % / 25,6 % | [COMPARACION_MUNDOS.md](../docs/historico/COMPARACION_MUNDOS.md) (`reorg_31.json`, `reorg_32.json`) |
 
 Desde el paso 6, el adaptador de Crafter no tiene estrategias propias (`estrategias_propias()` vacío, test `test_crafter_no_escribe_conducta`): la línea general es la conducta por defecto de `main`.
 
@@ -169,9 +169,9 @@ python -m ida --mundo crafter --latidos 600 --semilla S   # S = 1..10
 | Logro `make_stone_pickaxe` | 0 % (0 / 10 vidas) | **40 %** (4 / 10 vidas) |
 | Máximo vital alcanzado | 286 latidos / 12 logros | **443 latidos / 16 logros** (alcanza horno, espada y pico de piedra) |
 
-Medido el 11 de noviembre de 2026. **Medición retirada como cifra principal:** el comando no lleva `--tabula-rasa` ni fija el carácter, y el directorio `datos/crafter` se reutilizó entre ejecuciones (según [`docs/BENCHMARK_PERFILES_MUNDOS.md`](../docs/BENCHMARK_PERFILES_MUNDOS.md), §1.4). En ese caso cada semilla continúa el linaje de la anterior: muta el arquetipo del último individuo y hereda su legado (`ida/ejecutor.py` en `5c8ae1e`, líneas 52, 71 y 86); solo la primera parte de un arquetipo aleatorio (`Arquetipo.nuevo`). Las 10 vidas no eran independientes. Se conserva la tabla como registro; los porcentajes de mejora que se publicaron con ella (+26,5 % de vida, +19,8 % de logros) no se sostienen con este método.
+Medido el 11 de noviembre de 2026. **Medición retirada como cifra principal:** el comando no lleva `--tabula-rasa` ni fija el carácter, y el directorio `datos/crafter` se reutilizó entre ejecuciones (según [`docs/historico/BENCHMARK_PERFILES_MUNDOS.md`](../docs/historico/BENCHMARK_PERFILES_MUNDOS.md), §1.4). En ese caso cada semilla continúa el linaje de la anterior: muta el arquetipo del último individuo y hereda su legado (`ida/ejecutor.py` en `5c8ae1e`, líneas 52, 71 y 86); solo la primera parte de un arquetipo aleatorio (`Arquetipo.nuevo`). Las 10 vidas no eran independientes. Se conserva la tabla como registro; los porcentajes de mejora que se publicaron con ella (+26,5 % de vida, +19,8 % de logros) no se sostienen con este método.
 
-**Protocolo aislado** (12 de noviembre de 2026, Windows, Python 3.15; detalle en [`docs/BENCHMARK_PERFILES_MUNDOS.md`](../docs/BENCHMARK_PERFILES_MUNDOS.md)): semillas 1 a 10, un directorio de datos limpio por semilla, 3 generaciones por linaje (30 vidas), 600 latidos máximos, carácter inicial fijo. Se promedia cada linaje y sobre los 10 linajes se calcula la media con IC 95 % ($t_{0,975,9} = 2,262$). Se ejecutó con `ida.ejecutor.ejecutar(..., tabula_rasa=True, arquetipo_inicial=...)`; el script de la batería no está en el repositorio.
+**Protocolo aislado** (12 de noviembre de 2026, Windows, Python 3.15; detalle en [`docs/historico/BENCHMARK_PERFILES_MUNDOS.md`](../docs/historico/BENCHMARK_PERFILES_MUNDOS.md)): semillas 1 a 10, un directorio de datos limpio por semilla, 3 generaciones por linaje (30 vidas), 600 latidos máximos, carácter inicial fijo. Se promedia cada linaje y sobre los 10 linajes se calcula la media con IC 95 % ($t_{0,975,9} = 2,262$). Se ejecutó con `ida.ejecutor.ejecutar(..., tabula_rasa=True, arquetipo_inicial=...)`; el script de la batería no está en el repositorio.
 
 | Perfil inicial | Logros `5c8ae1e` | Logros `25e1303` (= árbol de `main` actual) | Δ pareado | Latidos `5c8ae1e` / `25e1303` |
 |---|---|---|---|---|

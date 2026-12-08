@@ -1,4 +1,4 @@
-"""M6-1 (``docs/DISENO_M6.md``): la incertidumbre de (verbo, clase, contexto) en un solo sitio, ``Memoria.incertidumbre``.
+"""M6-1 (``docs/historico/DISENO_M6.md``): la incertidumbre de (verbo, clase, contexto) en un solo sitio, ``Memoria.incertidumbre``.
 
 Lo responde la sección que sabe de ese verbo (``Seccion.incertidumbre``): la del cuerpo de la cuadrícula para MOVER (pisadas,
 descritas por el manual, paso bloqueado) y «requisitos» de S3 para COGER y USAR. El manual es un previo (incertidumbre 0, D19);

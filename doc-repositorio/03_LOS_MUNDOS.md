@@ -135,7 +135,7 @@ Cifras de cada mundo: [`05_METRICAS_E_HITOS.md`](05_METRICAS_E_HITOS.md).
 
 ### Mundo 3: Snake (`ida/mundos/snake.py`)
 * **Propósito:** jugar en la web real [playsnake.org](https://playsnake.org/) controlando Chromium con **Playwright**. Necesita internet.
-* **Tiempo real y no determinismo:** la serpiente avanza en tiempo real en la web externa aunque IdA no haya decidido; el marcapasos ajusta el latido al periodo declarado (**60 ms** por defecto con `--opcion ritmo=MS`). Al depender de red, navegador y tiempo real, **Snake no es determinista**: dos ejecuciones sucesivas de la misma versión no producen la misma trayectoria ni puntuación, por lo que queda excluido de comprobaciones de invariancia latido a latido (ver [`docs/COMPARACION_MUNDOS.md`](../docs/COMPARACION_MUNDOS.md) y [`docs/PENDIENTES.md`](../docs/PENDIENTES.md)).
+* **Tiempo real y no determinismo:** la serpiente avanza en tiempo real en la web externa aunque IdA no haya decidido; el marcapasos ajusta el latido al periodo declarado (**60 ms** por defecto con `--opcion ritmo=MS`). Al depender de red, navegador y tiempo real, **Snake no es determinista**: dos ejecuciones sucesivas de la misma versión no producen la misma trayectoria ni puntuación, por lo que queda excluido de comprobaciones de invariancia latido a latido (ver [`docs/historico/COMPARACION_MUNDOS.md`](../docs/historico/COMPARACION_MUNDOS.md) y [`docs/PENDIENTES.md`](../docs/PENDIENTES.md)).
 * **Sensor de espacio libre:** relleno por inundación acotado desde cada casilla vecina, comparado con la longitud:
 
 $$\text{Peligro} = \max\left(0, \min\left(0{,}9, 1 - \frac{\text{Espacio libre}}{2 \cdot \text{Longitud} + 4}\right)\right)$$
@@ -152,7 +152,7 @@ $$\text{Peligro} = \max\left(0, \min\left(0{,}9, 1 - \frac{\text{Espacio libre}}
 * **Cuerpo y vitales:** salud, comida, bebida y energía las marca el juego (`vitales_propios`), y también el sueño (`Observacion.dormido`). El cuerpo `Cuadricula` gestiona la cinemática (`ModeloDirecto`), mapa (`MapaLocal`) y primitivas (`Motor`).
 * **Sensor y preatención:** estado simbólico en un radio de 4 casillas (2 de noche). Crafter registra `ValoracionCrafter` en la preatención (`CORE.Sentir`), que traduce rasgos brutos (`nutritivo`, `peligro`) sin coste atencional.
 * **Repetibilidad:** las criaturas tienen identificadores estables y el adaptador ordena las criaturas de cada zona por orden de llegada (evitando el orden dependiente de memoria de la librería), por lo que la misma semilla da exactamente la misma vida entre ejecuciones y procesos.
-* **Protocolo oficial:** evaluado con el arnés oficial (vista simbólica 9×7, 100 000 pasos; ver [`docs/MEDICION_OFICIAL.md`](../docs/MEDICION_OFICIAL.md) y [`docs/MEDICION_MATERIAL_MAPA.md`](../docs/MEDICION_MATERIAL_MAPA.md)).
+* **Protocolo oficial:** evaluado con el arnés oficial (vista simbólica 9×7, 100 000 pasos; ver [`docs/MEDICION_OFICIAL.md`](../docs/MEDICION_OFICIAL.md) y [`docs/historico/MEDICION_MATERIAL_MAPA.md`](../docs/historico/MEDICION_MATERIAL_MAPA.md)).
 
 ---
 

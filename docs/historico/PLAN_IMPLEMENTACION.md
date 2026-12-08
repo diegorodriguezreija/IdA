@@ -103,7 +103,7 @@ Se autoriza modificar `ida/core/` e `ida/sistemas/` **solo** para los pasos de e
 
 - **B1 y B2:** `pytest -q -x` y `herramientas/invariancia.py` en cada paso; deben dar OK.
 - **B3 y B4:** `pytest -q -x` en cada paso. La invariancia fallará a propósito: no hace falta ejecutarla.
-- **Al final del bloque, una sola vez:** `ruff` y `mypy`, y el benchmark con el protocolo de `docs/BENCHMARK_PERFILES_MUNDOS.md` (N = 10 linajes, t de Student, pareado) en `minimo`, `archivos` y `crafter`, perfiles Equilibrado, Valiente y Reactivo más el control sin experiencia, frente a `main`.
+- **Al final del bloque, una sola vez:** `ruff` y `mypy`, y el benchmark con el protocolo de `docs/historico/BENCHMARK_PERFILES_MUNDOS.md` (N = 10 linajes, t de Student, pareado) en `minimo`, `archivos` y `crafter`, perfiles Equilibrado, Valiente y Reactivo más el control sin experiencia, frente a `main`.
 - **Criterio de paso:** sin pérdida significativa; en Crafter, no inferioridad con margen de −1 logro. Si empeora, analizar la causa antes de ajustar nada; los únicos ajustes permitidos son los valores por defecto del `Marcapasos`, documentados.
 
 ### Entrega
@@ -309,7 +309,7 @@ Cada mecanismo va detrás de un interruptor del `Perfil` (por ejemplo `memoria.b
 
 ## Bloques B a F
 
-Se detallan como encargo cuando termine el anterior. A partir del bloque B la conducta cambia a propósito, así que cada bloque se mide con el protocolo de `docs/BENCHMARK_PERFILES_MUNDOS.md` (N = 10 linajes, t de Student, comparación pareada) frente al bloque anterior y frente al control sin memoria.
+Se detallan como encargo cuando termine el anterior. A partir del bloque B la conducta cambia a propósito, así que cada bloque se mide con el protocolo de `docs/historico/BENCHMARK_PERFILES_MUNDOS.md` (N = 10 linajes, t de Student, comparación pareada) frente al bloque anterior y frente al control sin memoria.
 
 | Bloque | Contenido | Decisiones | Claridad | Invasivo | Riesgo principal |
 | --- | --- | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-"""Tests del paso del linaje (``docs/PASO_LINAJE.md``):
+"""Tests del paso del linaje (``docs/historico/PASO_LINAJE.md``):
 - L3: la clase sobre la que se actúa (``sobre_que``), NUTRITIVO con cualquier verbo cuando baja la necesidad que sacia, y
   la última acción de una vida que termina con el mundo se aprende;
 - L1: el daño sin causa se atribuye por contigüidad a la cosa sobre la que se actuó (con bloqueo por Amenaza,

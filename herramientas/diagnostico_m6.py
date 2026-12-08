@@ -1,4 +1,4 @@
-"""Diagnóstico de M6 (M6-0, ``docs/DISENO_M6.md``): cómo se reparten las pruebas y el balbuceo. Solo lee; no cambia la conducta.
+"""Diagnóstico de M6 (M6-0, ``docs/historico/DISENO_M6.md``): cómo se reparten las pruebas y el balbuceo. Solo lee; no cambia la conducta.
 
 - **Crafter (pruebas del cuerpo).** Una «prueba» es un latido en que la Acción ejecutada la propone ``explorar``, es un
   MOVER y su objetivo es el primer paso del cuerpo hacia una casilla de una clase no probada (la misma definición que

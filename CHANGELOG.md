@@ -6,8 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Cierre de la fase B (6/12/2026)
 - **MiniGrid (niveles 1 y 2, semillas 81–84):** CUMPLE (ninguna tarea INFERIOR frente a `ef9a235`, 9 MEJORA: FourRooms y KeyCorridorS3R2 con manual; Empty-16x16, FourRooms, DoorKey 5x5/6x6/8x8 y Unlock sin manual tras M6 y frustración con la dopamina).
-- **Crafter, control de fase (semillas 61–67):** NO CUMPLE frente a `ef9a235` (Δ −0,79 pp, IC 95 % [−1,45; −0,15]), atribuido al tramo de la exploración del 4c (`docs/DIAG_ATRIBUCION.md`, `docs/PASO_R4C.md`). Aceptado como segunda excepción del autor con la revisión de puertas del apartado 7 de [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md).
-- **Evaluación reservada de Crafter (semillas 2000–2009, 1 M de pasos del entorno, 3445 episodios, 0 latidos cortados):** Score **20,80 % ± 0,60 %** (IC 95 % bootstrap estratificado `[20,31; 21,26] %`), Reward **8,18 ± 0,19** ([`docs/CIERRE_FASE.md`](docs/CIERRE_FASE.md)).
+- **Crafter, control de fase (semillas 61–67):** NO CUMPLE frente a `ef9a235` (Δ −0,79 pp, IC 95 % [−1,45; −0,15]), atribuido al tramo de la exploración del 4c (`docs/historico/DIAG_ATRIBUCION.md`, `docs/historico/PASO_R4C.md`). Aceptado como segunda excepción del autor con la revisión de puertas del apartado 7 de [`docs/PUERTAS_CONDUCTA.md`](docs/PUERTAS_CONDUCTA.md).
+- **Evaluación reservada de Crafter (semillas 2000–2009, 1 M de pasos del entorno, 3445 episodios, 0 latidos cortados):** Score **20,80 % ± 0,60 %** (IC 95 % bootstrap estratificado `[20,31; 21,26] %`), Reward **8,18 ± 0,19** ([`docs/historico/CIERRE_FASE.md`](docs/historico/CIERRE_FASE.md)).
 
 ### crafter-general-v5.2 (27/11/2026) — observabilidad y experiencia de usuario
 - **Conducta idéntica a crafter-general-v5** (`EQUIVALENCIA: OK` en cada paso; invariancia con el observador encendido).
@@ -29,7 +29,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - **La Observación solo la leen los sensores del Core (D4):** los rasgos valorados de Crafter pasaron a `ValoracionCrafter` en la preatención.
 - **Constantes de escala a `Perfil.escala` (D15):** desacopladas de componentes generales.
 - **Tests de criterios D8 y D5:** verificación estática mediante AST de que ninguna estrategia ni componente fuera de sentir lee la observación, el mundo ni su reloj; validación estática de componentes preatentivos.
-- **Verificación empírica:** conducta idéntica a `crafter-general-v4`. En Crafter, la misma Score a 100 000 pasos en el commit final (15,86 % y 17,34 %, `datos/evaluacion/v5_31.json` y `v5_32.json`, idénticos a `mapa_31/32.json` salvo metadatos y tiempos); en mínimo, archivos y ajedrez, invariancia latido a latido ([`docs/COMPARACION_MUNDOS.md`](docs/COMPARACION_MUNDOS.md)). Snake no es determinista y queda fuera de la comparación.
+- **Verificación empírica:** conducta idéntica a `crafter-general-v4`. En Crafter, la misma Score a 100 000 pasos en el commit final (15,86 % y 17,34 %, `datos/evaluacion/v5_31.json` y `v5_32.json`, idénticos a `mapa_31/32.json` salvo metadatos y tiempos); en mínimo, archivos y ajedrez, invariancia latido a latido ([`docs/historico/COMPARACION_MUNDOS.md`](docs/historico/COMPARACION_MUNDOS.md)). Snake no es determinista y queda fuera de la comparación.
 - **Documentación:** diagramas del latido por mundo generados desde la especificación ([`doc-repositorio/07_DISENO_VISUAL.md`](doc-repositorio/07_DISENO_VISUAL.md)), test de enlaces rotos, documentos de fases anteriores en [`docs/historico/`](docs/historico/README.md) y lista viva de pendientes en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
 
 ### Material desde el mapa local (11c, sobre 14.2)
@@ -75,7 +75,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Corregido: métricas públicas de Crafter
 - **Logros por vida en Crafter: 9,30 ± 1,09, no 10,9.** `README.md`, `README.en.md` y `doc-repositorio/05_METRICAS_E_HITOS.md` publicaban 10,9 logros y 263,8 latidos (medido el 11/11/2026 con `python -m ida --mundo crafter --latidos 600 --semilla S`, S = 1..10). Ese comando no lleva `--tabula-rasa` y el directorio de datos se reutilizó entre semillas, así que cada vida heredaba arquetipo y legado de la anterior: no eran 10 vidas independientes.
-- **Nueva cifra:** protocolo aislado de [`docs/BENCHMARK_PERFILES_MUNDOS.md`](docs/BENCHMARK_PERFILES_MUNDOS.md) (12/11/2026, Python 3.15): semillas 1..10, directorio limpio por semilla, 3 generaciones por linaje (30 vidas), 600 latidos máximos, perfil inicial Equilibrado, IC 95 % con t de Student sobre los 10 linajes. En `5c8ae1e` da 9,30 ± 1,09 logros y 233,7 latidos de media. En `25e1303` (mismo árbol que `main` tras el PR #4) da 9,13 ± 1,42; la diferencia pareada, −0,17 ± 1,42, incluye el 0.
+- **Nueva cifra:** protocolo aislado de [`docs/historico/BENCHMARK_PERFILES_MUNDOS.md`](docs/historico/BENCHMARK_PERFILES_MUNDOS.md) (12/11/2026, Python 3.15): semillas 1..10, directorio limpio por semilla, 3 generaciones por linaje (30 vidas), 600 latidos máximos, perfil inicial Equilibrado, IC 95 % con t de Student sobre los 10 linajes. En `5c8ae1e` da 9,30 ± 1,09 logros y 233,7 latidos de media. En `25e1303` (mismo árbol que `main` tras el PR #4) da 9,13 ± 1,42; la diferencia pareada, −0,17 ± 1,42, incluye el 0.
 - Se retiran los porcentajes de mejora publicados con la cifra antigua (+26,5 % de vida, +19,8 % de logros): la versión base no se ha medido con el protocolo aislado. La tabla del 11/11 se conserva en `05_METRICAS_E_HITOS.md` como registro.
 - Límite: el script de la batería no está en el repositorio; la ejecución usa `ida.ejecutor.ejecutar(..., tabula_rasa=True, arquetipo_inicial=...)`.
 

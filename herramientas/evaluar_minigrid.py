@@ -26,7 +26,7 @@ validación ya gastadas (41, 42, 51 y 52; ``docs/PUERTAS_CONDUCTA.md``, apartado
 ``--semilla-gastada``. Las tareas reservadas del apartado 4 (``TAREAS_RESERVADAS``) solo se ejecutan con
 ``--reservada``.
 
-G5 (``docs/PROTOCOLO_G5.md``):
+G5 (``docs/historico/PROTOCOLO_G5.md``):
 
 - ``--manual-ablacion 50``: el manual con el corte semántico del apartado 3.1: ``P01``, ``P02`` y las misiones ``M01`` a
   ``M09`` sin el campo ``pasos``; se retiran los requisitos ``R01`` a ``R04`` (y cualquier otro hecho que no esté en

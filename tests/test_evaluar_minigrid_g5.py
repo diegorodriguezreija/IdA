@@ -1,4 +1,4 @@
-"""Herramientas de G5 en ``evaluar_minigrid.py`` (``docs/PROTOCOLO_G5.md``): la bandera de las semillas reservadas, la
+"""Herramientas de G5 en ``evaluar_minigrid.py`` (``docs/historico/PROTOCOLO_G5.md``): la bandera de las semillas reservadas, la
 curva de ablación del manual (apartado 3.1) y la herencia (apartado 4.1). Ningún test ejecuta una semilla reservada ni
 una tarea reservada: donde hace falta el camino de las reservadas, ``evaluar_entorno`` se sustituye por un doble."""
 

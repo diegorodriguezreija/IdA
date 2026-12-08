@@ -1,7 +1,7 @@
 # Testimonio y meta: la experiencia corrige el testimonio (T) y la meta sin plan abre la exploración de los medios (M)
 
 Encargo del 7/12/2026, autorizado por el autor. Rama `conducta/testimonio-meta` desde `main` (`ed2fc2e`). Puertas
-fijadas antes de medir en [`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md) (`d10d3b2`). Arreglo previo de las herramientas:
+fijadas antes de medir en [`HOJA_DE_RUTA.md`](../HOJA_DE_RUTA.md) (`d10d3b2`). Arreglo previo de las herramientas:
 `arbol_limpio` ignora `datos/` y la cabecera lista los ficheros sin confirmar de fuera de `datos/` (`d64ceba`).
 
 ## 1. Diagnóstico de T (lectura y desarrollo, semilla 31)
