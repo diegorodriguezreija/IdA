@@ -183,6 +183,8 @@ Dos partes con su commit y su puerta: A (un requisito heredado no vivido no anul
 
 **Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo), linajes de desarrollo 201–210, y 61–62 solo si el punto 4 lo pide. Crafter: 31–33, y 119–121 solo si el punto 4 lo pide.
 
+**Resultado (8/12/2026; detalle en [PASO_L2C.md](PASO_L2C.md)): A no cumple 2(a); B no se hace.** Con A (`2cbd8e2`), linajes 201–210: DoorKey-8x8 E suma −17, mediana −2, p = 0,016; Unlock E suma −39, mediana −3, p = 0,00098 (sin A, en L2b: −169 y −85). 2(b) cumple (lava igual que `main`), 2(c) FourRooms E +6, 2(d) firmas idénticas a `main`. Queda B16 en [`PENDIENTES.md`](PENDIENTES.md).
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).

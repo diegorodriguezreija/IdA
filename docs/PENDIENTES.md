@@ -41,6 +41,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | B11c | **Tasa de aprendizaje del valor que no se apaga con 1/n y se adapta a la volatilidad** (Rescorla y Wagner; Behrens y colaboradores, 2007). Relación con `s2.rpe_tendencia` de O22. Para el laboratorio animal (fase A) (decisión del autor, 01/12/2026) | B11, O22 |
 | B13 | **Atribución por contigüidad: lo que se le escapa.** Flechas atribuidas 272/585 (46,5 %) en B7 → 234/568 (41,2 %) en B5c; muertes por zombi creídas de necesidad 312/1053 → 314/1049. B5 no lo resuelve; causa probable: el daño a distancia no es contiguo. Bajo D18 | B7, B5c |
 | B15 | **Desempates por `id`.** Los desempates por `id` dependen del texto del identificador, que lleva coordenadas (`afrontar.py:91`, `:94`, `:151`; `s1/comun.py:66`; `sistemas/anticipacion.py:34`). Deben desempatar por algo con sentido (orden del cuerpo o azar). Toca la base: D17 | G2 |
+| B16 | **Supersticiones heredadas: el peso de hipótesis no demostradas crece sin límite entre generaciones** (DoorKey: de 0,85 a 10,35; Unlock: hasta 15,5; Crafter 31h: place_table UTIL de 2,0 a 22,5). Hoy no deciden (confianza < 0,5). Revisar en el stop (consolidación y olvido). Además, un COGER o un USAR fallido no refuta UTIL (`proposiciones.py:387-388`): falta la extinción por fallo. Detalle: [`PASO_L2B.md`](PASO_L2B.md) §1 | L2b, L2c |
 
 ## Mediciones y validación
 
