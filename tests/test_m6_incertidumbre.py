@@ -54,6 +54,33 @@ def test_el_manual_es_un_previo() -> None:
     assert mem.incertidumbre(Verbo.USAR, "horno") == 1.0
 
 
+def test_lo_heredado_se_practica() -> None:
+    """L2c-A: un requisito heredado y aún no ejecutado en esta vida guía, pero no cierra la incertidumbre ni cuenta como
+    conocido; la primera ejecución (con efecto o sin él) lo cierra. Lo que declara el manual sigue siendo un previo."""
+    legado = {"requisitos": [
+        {"verbo": "COGER", "objetivo": "llave", "efecto": {"llave": 1}, "fuente": "experiencia", "exitos": 1},
+        {"verbo": "USAR", "objetivo": "puerta", "fuente": "experiencia", "exitos": 2},
+        {"verbo": "USAR", "objetivo": "mesa", "fuente": "manual", "exitos": 1},
+        {"verbo": "USAR", "objetivo": "horno", "fuente": "experiencia", "exitos": 1}]}
+    mem = Memoria()
+    mem.aplicar_manual({"hechos": [{"tipo": "requisito", "verbo": "USAR", "objetivo": "horno"}]})
+    mem.heredar(legado)
+    req = Requisitos()
+    mem.registrar_seccion("requisitos", "Requisito", req)
+    assert (Verbo.COGER, "llave") in req.requisitos                # sigue ahí para los planes
+    assert req.puede_salir(Verbo.COGER, "llave")
+    assert mem.incertidumbre(Verbo.COGER, "llave") == 1.0           # heredado, no vivido
+    assert mem.incertidumbre(Verbo.USAR, "puerta") == 1.0
+    assert mem.incertidumbre(Verbo.USAR, "mesa") == 0.0             # del manual en el linaje: previo D19
+    assert mem.incertidumbre(Verbo.USAR, "horno") == 0.0            # lo declara el manual de esta vida
+    assert req.conocidos() == 2
+    req.aprender_requisito(Verbo.COGER, "llave", {}, {"llave": 1}, set(), exito=True)   # con efecto
+    req.aprender_requisito(Verbo.USAR, "puerta", {}, {}, set(), exito=False)             # sin efecto
+    assert mem.incertidumbre(Verbo.COGER, "llave") == 0.0
+    assert mem.incertidumbre(Verbo.USAR, "puerta") == 0.0
+    assert req.conocidos() == 5                                   # y el contexto del intento fallido
+
+
 def test_sin_seccion_los_recuerdos_agregados() -> None:
     mem = Memoria()
     assert mem.incertidumbre(Verbo.COMER, "fruta") == 1.0
