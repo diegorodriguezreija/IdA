@@ -146,6 +146,21 @@ Si T no cumple, PARA: no empieces M.
 - **T (`889235f`): hecho y fusionado (7/12/2026):** con P02 invertido, muertes por lava en las generaciones 1–10 / 11–20 de 1 / 0 (`main`: 10 / 10) en las semillas 31 y 32. MiniGrid sin herencia, 60/60 idénticos a `main`. Crafter 31–33 idéntico a `main`: sin D17 (113–115 sin usar).
 - **M (`df8f9fa`): resultado negativo (7/12/2026):** KeyCorridorS3R2 con manual INFERIOR frente a T (−5,8 pp [−11,4; −0,1], McNemar p = 0,058); (a) MEJORA en las 4 tareas con el manual al 50 % (+31 a +89 pp); D17 de conducta en Crafter CUMPLE (Δ −0,16 pp [−0,40; 0,05]). Rama `conducta/testimonio-meta` conservada; sigue en M2.
 
+## Linaje L2b · que la herencia no fije supersticiones (encargo del 8/12/2026, rama `conducta/linaje-l2b`)
+
+Origen: en la evaluación reservada del linaje ([`LINAJE_RESULTADOS.md`](LINAJE_RESULTADOS.md)), con herencia DoorKey-8x8 y Unlock dan 0 éxitos de 190 frente a 173 y 86 del control. Diagnóstico de código, ablación y, solo si procede, el cambio. Detalle: [`PASO_L2B.md`](PASO_L2B.md). Estadístico de linaje (el de [`PROTOCOLO_LINAJE.md`](PROTOCOLO_LINAJE.md)): por linaje, en las generaciones 2–20, emparejado generación a generación con su control: E = éxitos con herencia − éxitos del control; L = muertes por lava del control − muertes por lava con herencia. Criterios copiados literalmente del encargo, antes de medir:
+
+**Regla del punto 3 (fijada antes de medir la ablación del punto 2):**
+ - Si en DoorKey-8x8 y Unlock la mediana de E es ≥ 0 con L2 apagado, la caída viene de heredar hipótesis: sigue al punto 4.
+ - Si en alguna de las dos la mediana de E es < 0, parte de la caída es la meta sin los medios y L2b no puede resolverla sola: PARA tras escribir el diagnóstico y la ablación en docs/PASO_L2B.md.
+
+**Puerta del punto 5 (desarrollo, linajes 201–210, G = 20, fijada antes de medir):**
+ (a) DoorKey-8x8 y Unlock sin manual, L2b con herencia frente al control: mediana de E ≥ 0, y Wilcoxon unilateral de E < 0 (scipy.stats.wilcoxon, zero_method="wilcox", alternative="less") con p ≥ 0,05, en las dos.
+ (b) La lava no pierde nada: LavaGapS7 y DistShift1 sin manual, y LavaGapS7 con P02 invertido. Mide también main con herencia en esos mismos linajes; con L2b, las sumas de E y de L no pueden ser menores que las de main.
+ (c) FourRooms sin manual: solo se informa E.
+
+**Bloques de semillas de este paso.** MiniGrid: 31–32 (desarrollo), linajes de desarrollo 201–210, y 61–62 solo si el punto 6 lo pide. Crafter: 31–33, y 119–121 solo si el punto 6 lo pide.
+
 ## En paralelo (baratos, sin bloquear)
 
 - ~~**Referencia completa de D17:** medir `g3b_32` y `g3b_42` con `main`~~ (hecho el 6/12/2026 en `medicion/ref-d17`, commit `62e0ab5`: `g3b_32` 22,48 % y `g3b_42` 21,97 %, 0 latidos cortados).

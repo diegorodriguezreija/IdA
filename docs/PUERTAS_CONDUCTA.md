@@ -56,6 +56,7 @@ Cada bloque decide una sola vez. Una semilla de validación que ya decidió no v
 | MiniGrid | Validación de fin de fase | **81–84** | Fin de la fase actual; la fase siguiente, 85–88; también para la transferencia a las tareas de G4 en el cierre de la fase (tareas distintas; solo informa) |
 | MiniGrid | Reservadas, gastadas | 3000–3009 | G5, bloques A y B |
 | MiniGrid | Evaluación reservada del linaje | 3100–3109 y la tarea LavaCrossingS9N2 | tras los pasos T y M |
+| MiniGrid | Linajes de desarrollo | 201–210 | Desarrollo de los pasos del linaje (L2b, 8/12/2026): diez linajes por tarea, G = 20; no son de validación ni reservadas |
 | Crafter | Desarrollo y D17 de limpieza | 31, 32 | En uso |
 | Crafter | D17 de conducta, por paso | 31, 32, 33 | Filtro de regresión: se repiten en cada paso (no seleccionan nada) |
 | Crafter | Validación, gastadas | 41, 42 (paso 1 y ampliación del 4c) | No vuelven a decidir |
