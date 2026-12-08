@@ -1,5 +1,7 @@
 # Hoja de ruta de IdA
 
+> **Hoja a medio plazo:** desde el 8/12/2026, cada paso de esta hoja dice a qué fase y a qué regla de [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md) sirve. Las puertas de los pasos de conducta siguen el modelo ligero de [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 8 y 9.
+
 > Vigente desde el 3/12/2026. **Este documento manda sobre el orden de trabajo.** Si otro documento (PENDIENTES, VISION, DISENO_MINIGRID, PLAN_COMPONENTES) da otro orden, manda este. El *qué* y el *cómo* de cada decisión siguen en `DISENO_COMPONENTES.md`; las tareas abiertas, con su detalle, en `PENDIENTES.md`.
 >
 > Acordada por el autor con dos revisiones de arquitectura (3/12/2026). Se actualiza al cerrar cada paso. Revisión del 4/12/2026: para llegar antes a las capacidades, el almacén único se une a M6 (que es quien lo necesita) y Frustración pasa a ser el paso 3.

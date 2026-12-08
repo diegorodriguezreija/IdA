@@ -96,3 +96,47 @@ Las semillas de validación no se miran episodio a episodio; las reglas se escri
 **7.5 Cancelar mediciones.** Para cancelar una medición en paralelo, primero se detiene el lanzador (`xargs` o equivalente) y después los procesos hijos; antes de seguir, se comprueba que no queda ninguno en marcha. Los ficheros de una medición cancelada no se abren ni se suben, y sus semillas no cuentan como usadas.
 
 **7.6 Semillas reservadas.** El control de la próxima fase en Crafter usará 91–97. Las 71–77 siguen sin usarse para decidir (la medición cancelada de `ef9a235`, con la 71 y la 72 terminadas, no se abrió). La evaluación reservada de Crafter de este cierre gasta 2000–2009; la evaluación final de G5 en Crafter queda reservada en 4000–4009.
+
+## 8. El modelo ligero de puertas (acordado el 7/12/2026; escrito el 8/12/2026)
+
+> Redacción del arquitecto director, con la revisión doble del segundo arquitecto. **Aprobado por el autor (8/12/2026).** Manda sobre los apartados 3, 4 y 6 en los pasos de conducta que empiecen desde esta fecha. Siguen vigentes el apartado 5 (semillas), las reglas del 7 y la revisión 7.1–7.6.
+
+**Motivo.** Las puertas completas por paso (apartados 3 y 4) son caras y ralentizan descubrir capacidades. El objetivo es el mecanismo, no la cifra ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md)): basta con que cada paso demuestre su mecanismo con una prueba dirigida y que nada se rompa, y con que la fase, al cerrarse, lo compruebe todo junto con semillas nuevas.
+
+### 8.1 Por paso
+
+1. **Desarrollo libre**, con las semillas de desarrollo, como mucho **dos iteraciones** de diseño. Si tras la segunda no funciona, el paso se para y se diagnostica con el autor.
+2. **Prueba dirigida:** la prueba animal del mecanismo (apartado 9) o, si no la hay, una pareja de semillas de validación (apartado 5, en orden) **solo en la tarea objetivo**.
+3. **Las firmas deciden qué más se mide.** El encargo dice antes de medir qué partes de IdA toca el paso. Si la equivalencia en Crafter sale idéntica, no hace falta D17 de conducta; si no sale idéntica, se mide la D17 de conducta con un bloque nuevo (7.1). Lo mismo para las tareas de MiniGrid que el paso no debería tocar: si su equivalencia es idéntica, no se miden.
+4. **Un commit fusionable por paso**, con su informe.
+5. **Lo que falló no viaja dentro de otro paso** (7.3).
+
+### 8.2 Mover un mecanismo del Core a un Componente
+
+Cuando un paso tenga que cambiar un mecanismo que vive en el Core (curiosidad, dopamina tónica, atribución del daño, episodios, sueño), primero lo mueve a un Componente **sin cambiar la conducta**, en un commit propio cuya puerta es la equivalencia: **idéntico** en Crafter y en MiniGrid. Para que lo sea, el Componente nuevo corre en la misma fase del latido que el mecanismo que sustituye (como gancho de `aprender` o del cierre, patrón D6) y está exento de la guillotina, como los preatentivos. Después, en otro commit, el cambio de conducta, con su puerta de 8.1.
+
+Lo mismo para **declarar las entradas** de un Componente: activa el filtro `activo()`, así que se hace con la equivalencia como puerta; si algo cambia, es un paso de conducta.
+
+### 8.3 Por fase
+
+Al cerrar cada fase de la hoja a medio plazo:
+1. **Validación completa de MiniGrid** con las semillas de fin de fase (apartado 5), en las dos fases del apartado 3.
+2. **Control de fase en Crafter** (apartado 4) con el bloque reservado para esa fase (7.6), frente al commit de referencia fijado al empezarla.
+3. **Sensibilidad al arquetipo**, con la medida que ya existe. Solo informa.
+4. Las pruebas animales de la fase, repetidas con el código final (su variante reservada no se repite: ya decidió).
+5. Si algo falla, la fase no se cierra: se diagnostica qué paso aportó la pérdida (apartado 4).
+
+## 9. Las pruebas animales (8/12/2026)
+
+> Redacción del arquitecto director, con la revisión doble del segundo arquitecto. **Aprobado por el autor (8/12/2026).**
+
+Una prueba animal es un mundo diminuto, construido sobre MiniGrid, que mira una sola conducta con un referente en la psicología animal (extinción, instinto, superstición, olvido, aprendizaje latente, medios y fines…). La lista y la regla a la que sirve cada una están en [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), secciones 3 y 4.
+
+**Criterio para darla por pasada** (las tres cosas):
+1. **La firma conductual:** la conducta aparece, medida con la estadística que la prueba fija antes de medir.
+2. **La ablación:** la firma desaparece al quitar el mecanismo. Si no desaparece, la conducta sale de otra parte y el mecanismo no queda demostrado.
+3. **Una variante reservada:** otra geometría, otra demora u otro objeto, escrita y subida antes de medir, y no usada al desarrollar. Decide una sola vez, como una semilla de validación.
+
+**Qué se escribe antes de medir:** el mundo diminuto, la firma esperada y su estadística, la ablación y la variante reservada, en el encargo y en el repositorio.
+
+**Semillas:** el desarrollo de cada prueba usa las semillas que quiera; la variante reservada se mide con un bloque propio de 10 semillas, en orden, desde la 5000 (5000–5009 para la primera prueba que llegue a medirse, 5010–5019 para la segunda…). El bloque se anota en la HOJA antes de medir.
