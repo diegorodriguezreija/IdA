@@ -1,0 +1,5 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 202 --herencia --generaciones 20 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/l2b/ablacion/dk_main_her_202.json --sin-manual --entorno MiniGrid-DoorKey-8x8-v0 --entorno MiniGrid-Unlock-v0
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/l2b/wt_main)
+MiniGrid-DoorKey-8x8-v0: éxito 5.0 % (1/20, IC 95 % [0.9, 23.6]), recompensa media 0.038, pasos medios 616.4 (en éxitos 168.0), latidos medios 389.7, causas {'meta': 1, 'tiempo': 19}, latidos cortados 0, 3.098 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 0.0 % (0/20, IC 95 % [0.0, 16.1]), recompensa media 0.0, pasos medios 288.0 (en éxitos None), latidos medios 178.05, causas {'tiempo': 20}, latidos cortados 0, 3.189 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/l2b/ablacion/dk_main_her_202.json.gz
