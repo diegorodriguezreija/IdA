@@ -206,6 +206,16 @@ def clase_de_objeto(obj: Any) -> Optional[str]:
     return clase_vista(str(obj.type), estado)
 
 
+def cosa_en_bruto(obj: Any) -> Optional[Dict[str, Optional[str]]]:
+    """Fase 1, paso 1: un objeto de la rejilla en bruto, para que el cuerpo juzgue el efecto (``Efecto.medidas``): la
+    clase con que se ve, su color y, en las puertas, su estado (abierta, cerrada o con llave). None si la casilla está
+    vacía. Es una copia: abrir una puerta cambia el objeto, no la copia. No valora nada."""
+    if obj is None:
+        return None
+    estado = ("con_llave" if obj.is_locked else "abierta" if obj.is_open else "cerrada") if obj.type == "door" else None
+    return {"clase": clase_de_objeto(obj), "color": str(obj.color), "estado": estado}
+
+
 def _dist(a: Pos, b: Pos) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
@@ -418,12 +428,15 @@ class MundoMiniGrid(Mundo):
         inventario_antes = self._inventario()
         vitales_antes = self._vitales()
         self._avance = None
+        ejecutadas, delante_antes = 0, None
         for primitiva in primitivas:
             if self.fin:
                 break
             antes = self._posicion_real()
             delante = base.grid.get(*base.front_pos)
             clase_delante = clase_de_objeto(delante)        # como se veía antes de actuar (abrir cambia la puerta)
+            delante_antes = cosa_en_bruto(delante)          # paso 1: lo de delante antes de la última primitiva
+            ejecutadas += 1
             self._obs, recompensa, terminado, truncado, _ = self.env.step(ACCIONES[primitiva])
             self.t += 1
             self.recompensa += float(recompensa)
@@ -453,7 +466,8 @@ class MundoMiniGrid(Mundo):
         return Efecto(True, delta, obtenido=obtenido if self.saciado and delta.get("alimentacion", 0.0) > 0 else None,
                       muerte=self.muerto,
                       medidas={"inventario_antes": inventario_antes, "inventario_despues": self._inventario(),
-                               "objetos": list(INVENTARIO), "avance": self._avance})
+                               "objetos": list(INVENTARIO), "avance": self._avance, "ejecutadas": ejecutadas,
+                               "delante_antes": delante_antes, "delante_despues": cosa_en_bruto(base.grid.get(*base.front_pos))})
 
     def terminado(self) -> bool:
         return self.fin

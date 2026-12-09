@@ -126,6 +126,11 @@ class Motor:
         """Si la intención tuvo éxito, con lo medido en bruto."""
         return bool(primitivas)
 
+    def juicio(self, intencion: "Pieza", primitivas: List[str], efecto: "Efecto") -> Optional[str]:
+        """Fase 1, paso 1: el juicio del efecto de un acto sobre una cosa (uno de ``JUICIOS``), con lo medido en bruto.
+        Por defecto, None: el cuerpo no lo juzga y se aprende con ``exito``, como siempre."""
+        return None
+
     def actua_sobre_cosa(self, verbo: "Verbo") -> bool:
         """G3-b: si el cuerpo tiene un acto propio para hacer ``verbo`` sobre una cosa vecina. Es el repertorio con el que
         se explora manipulando (lo que una cosa permite hacer depende del cuerpo; Gibson, 1979). Por defecto, sí."""

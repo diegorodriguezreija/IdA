@@ -437,6 +437,20 @@ class MundoCrafter(Mundo):
         fx, fy = self._marco((x, y))
         return {"id": f"{nombre}_{fx}_{fy}", "clase": nombre} if nombre else None
 
+    def _cosa_delante(self) -> Optional[Dict[str, Any]]:
+        """Fase 1, paso 1: lo de delante en bruto, para que el cuerpo juzgue el efecto (``Efecto.medidas``): la clase con
+        que se ve (como ``_delante``) y, si es una criatura o una planta ya vista, su id. No asigna ids nuevos (``_id``
+        los asigna al verla), para no cambiar la percepción. No valora nada."""
+        w, p = self.env._world, self.jugador
+        x, y = self._real()[0] + int(p.facing[0]), self._real()[1] + int(p.facing[1])
+        if not (0 <= x < w.area[0] and 0 <= y < w.area[1]):
+            return None
+        mat, obj = w[(x, y)]
+        if obj is not None and type(obj).__name__ in OBJETOS:
+            return {"clase": _clase_vista(obj), "id": self._ids.get(obj)}
+        nombre = MATERIALES.get(str(mat)) or SUELOS.get(str(mat))
+        return {"clase": nombre} if nombre else None
+
     def observar(self) -> Observacion:
         """Todo lo que se ve (B5, D4): sin ordenar por lo que declara el manual ni recortar. El orden es neutro y estable:
         por distancia y, a igual distancia, por posición (el recorrido de ``_cosas``). Elegir a qué atender es del
@@ -550,10 +564,13 @@ class MundoCrafter(Mundo):
         logros_antes = {k for k, v in p.achievements.items() if v} if isinstance(p.achievements, dict) else set(p.achievements)
         self._causa_contacto = None
         self._avance = None
+        delante_antes: Optional[Dict[str, Any]] = None
         for primitiva in primitivas:
+            delante_antes = self._cosa_delante()     # paso 1: lo de delante antes de la última primitiva
             self._paso(primitiva)
         ef = self._efecto(antes, logros_antes)
-        ef.medidas = {"inventario_antes": inventario_antes, "inventario_despues": dict(p.inventory), "objetos": sorted(INVENTARIO)}
+        ef.medidas = {"inventario_antes": inventario_antes, "inventario_despues": dict(p.inventory), "objetos": sorted(INVENTARIO),
+                      "ejecutadas": len(primitivas), "delante_antes": delante_antes, "delante_despues": self._cosa_delante()}
         self._actualizar_ventana()
         return ef
 

@@ -28,6 +28,7 @@ LECTORES_DE_REAL = {
     "_vista_local",         # sensor: el mundo alrededor del cuerpo
     "_cosas",               # sensor
     "_delante",             # sensor
+    "_cosa_delante",        # medida en bruto para el juicio del efecto (fase 1, paso 1): la clase de delante, sin posición
     "observar",             # sensor: el mundo alrededor del cuerpo, pasado a relativo
     "_paso",                # propiocepción: si el paso movió el cuerpo
     "_peligrosos_cerca",    # canal de diagnóstico
