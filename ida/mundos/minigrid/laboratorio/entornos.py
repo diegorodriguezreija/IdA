@@ -163,6 +163,9 @@ class EntornoExtincion(MiniGridEnv):
 class PuertaBola(Door):
     """Variante reservada del instinto: una puerta cerrada con llave que se abre llevando una bola."""
 
+    is_locked: bool   # declarados para mypy sin minigrid instalado (CI, trabajo «ruff + mypy»): Door es Any
+    is_open: bool
+
     def toggle(self, env: Any, pos: Any) -> bool:
         if self.is_locked:
             if isinstance(env.carrying, Ball):
