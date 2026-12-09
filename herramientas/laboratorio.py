@@ -353,6 +353,9 @@ def resumir(prueba: str, carpeta: str) -> Dict[str, Any]:
                               "veredictos": {"adquisicion": firmas["adquisicion"]["veredicto"],
                                              "extincion": firmas["extincion"]["veredicto"],
                                              "recuperacion": firmas["recuperacion"]["veredicto"]}}
+                res[clave]["atribuciones_ajenas"] = {
+                    c: est.atribuciones_ajenas(filas, espec["mundo"]["clase_comedero"]) for c, filas in por.items()
+                    if c in vidas}
                 if sufijo:
                     res[clave]["etiqueta"] = espec["asistida"]["etiqueta"]
             if agente in espec["esperado"] and "sin_asistir" in res:
@@ -554,6 +557,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         for agente, a in res["agentes"].items():
             print(agente, json.dumps({k: v.get("veredictos") if isinstance(v, dict) else v for k, v in a.items()
                                       if k in ("sin_asistir", "asistida", "veredictos", "criterio_instrumento")}, ensure_ascii=False))
+            for modo in ("sin_asistir", "asistida"):
+                vig = (a.get(modo) or {}).get("atribuciones_ajenas")
+                if vig:
+                    print(f"  atribuciones ajenas ({modo}):", json.dumps({c: x["por_clase"] for c, x in vig.items()}, ensure_ascii=False))
         print(f"INSTRUMENTO: {'OK' if res['instrumento_valido'] else 'NO VALE'} · hash {res['hash_especificacion'][:12]} · cortados {res['latidos_cortados']}")
         return 0
     res = diagnostico(args.semilla, args.vidas, args.plazo_logico, args.quiet)
