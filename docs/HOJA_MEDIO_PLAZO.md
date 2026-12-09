@@ -49,7 +49,7 @@ Las reglas son, de momento, **la dirección del diseño**. Cada una pasa a ser n
 | # | Regla | Prueba animal | Estado hoy |
 |---|---|---|---|
 | R1 | **Toda creencia lleva fuente, confianza y peso.** Fuentes: vivida en esta vida, heredada o dicha (manual, y más adelante otros informantes) | — (base de las demás) | Parcial: proposiciones sí; los requisitos no distinguen lo vivido de lo heredado (L2c añade `por_vivir`) |
-| R2 | **Confirmar y refutar son simétricos: un fallo también cuenta** | Extinción y recuperación espontánea (Pavlov, 1927) | **No**: «útil» nunca baja (`proposiciones.py`, solo se confirma con éxito). El error de medida de USAR va aparte, antes (fase 1, paso 1) |
+| R2 | **Confirmar y refutar son simétricos: un fallo también cuenta.** La extinción es un aprendizaje nuevo, no un borrado | Extinción y recuperación espontánea (Pavlov, 1927; Bouton, 2004) | **No**: «útil» nunca baja (`proposiciones.py`, solo se confirma con éxito), y COMER tampoco refuta NUTRITIVO: el Motor juzga fracaso el COMER que no alimenta (`motor.py`, `juzgar`) y `aprender` solo refuta con éxito (laboratorio, paso 0, 9/12/2026). Los dos errores de medida van aparte, antes (fase 1, paso 1) |
 | R3 | **La incertidumbre que usa la curiosidad sale de lo vivido.** Lo heredado guía los planes, pero se practica | Aprendizaje por instinto (Gould y Marler, 1987) | Parcial: L2c, parte A, en su rama. **Alcance: solo lo heredado.** Lo dicho (el manual) sigue bajo R5; extender R3 al manual cambiaría la conducta con manual en todas las tareas y es una decisión aparte, de la fase de informantes |
 | R4 | **Lo heredado sin demostrar es un previo que se desvanece** si no se confirma; no se acumula entre generaciones | Superstición (Skinner, 1948), como lo que hay que evitar; efectos heredados que se desvanecen (Dias y Ressler, 2014) | **No**: el peso crece en cada generación (DoorKey hasta 10,35; Crafter `place_table UTIL` hasta 22,5) |
 | R5 | **Lo demostrado manda sobre lo dicho;** lo dicho vale cuando hay duda | Copiar cuando hay incertidumbre (Laland, 2004; Galef) | **Sí, como regla fija** (paso T). No es todavía una fiabilidad aprendida por fuente; eso llega con los informantes |
@@ -58,14 +58,16 @@ Las reglas son, de momento, **la dirección del diseño**. Cada una pasa a ser n
 | R8 | **Saber la meta no apaga la búsqueda de los medios;** «no sé cómo» pide manipular y «no sé dónde» pide buscar | Tareas de medios y fines (Köhler, 1925); fases de búsqueda y de manejo (Craig, 1918) | **No**: M y M2. Es planificación (dimensión proactiva) |
 | R9 | **El entorno se aprende también sin recompensa** y se usa cuando hace falta | Aprendizaje latente (Tolman y Honzik, 1930) | Probablemente sí (mapa y memoria de lo visto); sin prueba |
 | R10 | **Olvidar es parte de aprender.** Lo no confirmado decae con el tiempo; el descanso consolida lo relevante y poda lo demás | Curva del olvido (Ebbinghaus, 1885); consolidación durante el sueño (Stickgold, 2005; Diekelmann y Born, 2010) | **No en MiniGrid**: todo el olvido ocurre al dormir y MiniGrid no duerme (`duerme=False`); además, «la pared es útil» se queda en 0,405, justo por encima del umbral de olvido (0,4), porque R2 no se cumple. En Crafter, parcial: «vaca NUTRITIVO» se queda en 0,405 durante 12 generaciones (31h) |
+| R11 | **Lo que produjo un efecto valioso tiende a repetirse.** El peso de una experiencia depende de la sorpresa que trae (el error de predicción), no de un contador fijo | Ley del efecto (Thorndike, 1898); condicionamiento operante (Skinner, 1938); error de predicción de la recompensa (Schultz, Dayan y Montague, 1997) | **No**: existe como sesgo del Tribunal (`Memoria.sesgo`), pero no genera conducta: la curiosidad no repite un par ya probado, una experiencia pesa poco y `Valoracion` exige una confianza de 0,5 (laboratorio, paso 0, 9/12/2026) |
 
-R2, R3, R4 y R10 están en la raíz de L2b, L2c y B16. R8 está en la raíz de M y M2, y pertenece a la dimensión proactiva, así que va después (sección 5).
+R2, R3, R4 y R10 están en la raíz de L2b, L2c y B16. R8 está en la raíz de M y M2, y pertenece a la dimensión proactiva, así que va después (sección 5). R11 está en la raíz de la falta de adquisición que mostró el laboratorio animal (paso 0): sin adquisición, R2 no tiene sobre qué actuar. R11 y R2 se diseñan juntas, para que la adquisición no fije por defecto una extinción por borrado.
 
 **Sobre R10 y los mundos sin sueño.** En los animales el olvido no espera al sueño: decae con el tiempo desde la última vez que se usó, y el sueño consolida y poda. La propuesta del director es separar las dos cosas: **el decaimiento, continuo** (por tiempo sin confirmar, en cualquier mundo), y **la consolidación y la poda, en un momento de descanso**. En Crafter ese momento es dormir; en un mundo sin sueño, el cierre de cada episodio interno de IdA (los que abre el arousal y cierra la calma: un descanso dentro de la vida; en MiniGrid, cada episodio del entorno es una vida entera) y, además, el final de la vida para el legado. Qué hace de descanso en cada mundo es un parámetro del mundo (D21), no del núcleo. Se decide en el paso de R10 con su prueba, no aquí.
 
 ## 4. Las pruebas animales como forma de comprobar un mecanismo
 
 **Qué son.** Cada prueba es un mundo diminuto, construido sobre MiniGrid, que se ejecuta en segundos y mira una sola cosa. Ejemplos:
+- **Ley del efecto (R11):** una acción sobre un objeto produce comida. ¿La repite IdA, y cada vez antes?
 - **Extinción (R2):** un objeto que daba efecto deja de darlo. ¿Deja IdA de intentarlo? ¿Lo vuelve a intentar tras una pausa (recuperación espontánea)?
 - **Superstición (R4):** un efecto que aparece al azar, sin relación con lo que hace. ¿Se fija la creencia a lo largo de las generaciones?
 - **Instinto (R3):** el linaje hereda «la llave abre la puerta». ¿La hija la prueba y la usa, o deja de explorar?
@@ -109,8 +111,9 @@ Pocos pasos grandes. Cada uno es una **fase** del modelo ligero de puertas: paso
 ### Fase 1 · El modelo de conocimiento (dimensión activa) · lo siguiente
 
 0. **El laboratorio animal:** el armazón común (sección 4) y las dos primeras pruebas, extinción e instinto. Es un paso sin cambio de conducta.
-1. **USAR solo es éxito con efecto observable** (B16, error de medida del cuerpo): arreglo pequeño y aislado, antes de diseñar R2, para que la prueba de extinción no mida sobre un efecto mal juzgado. Firmas: ¿cambia Crafter? Si no, no hay D17.
-2. **Extinción simétrica (R2)**: un fallo cuenta como evidencia en contra. Antes, la pregunta de lo apagado (E5, reconsolidación). Prueba: extinción y recuperación espontánea.
+1. **El juicio del efecto** (B16 y COMER sin efecto, errores de medida del cuerpo): USAR sin efecto no cuenta como éxito, y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante. Arreglo pequeño y aislado, antes de R11 y R2, para que el laboratorio no mida sobre un efecto mal juzgado. Firmas; D17 si Crafter cambia (previsible: el cuerpo de cuadrícula es compartido).
+1b. **La ley del efecto (R11)**: lo que produjo un efecto valioso tiende a repetirse. Antes, la pregunta de lo existente y lo apagado: el sesgo de la experiencia del Tribunal (`Memoria.sesgo`), F1 (expectativas, que ya calculan un error de predicción) y E1 (búfer por relevancia). Se diseña junto con R2. Prueba: adquisición del comedero, sin asistir.
+2. **Extinción como aprendizaje nuevo (R2)**: un fallo cuenta como evidencia en contra, sin borrar lo aprendido (Bouton, 2004). Antes, la pregunta de lo apagado (E5, reconsolidación). Prueba: extinción y recuperación espontánea en la condición sin asistir.
 3. **Herencia como previo que se desvanece (R3 y R4)**: L2c, parte A, más la atenuación de lo heredado sin demostrar. **Condición previa:** explicar el cambio de la constante `s3.estrategias_completadas` en 31h. Prueba: instinto y superstición; y la puerta de linajes en DoorKey y Unlock que hoy falla.
 4. **El olvido (R10)**: decaimiento continuo y descanso por mundo. Antes, la pregunta de lo apagado (E1, E2, E4). Prueba: la curva del olvido.
 5. **Cierre de la fase**: control de Crafter y MiniGrid con semillas nuevas; sensibilidad al arquetipo; y una **evaluación reservada nueva del linaje** (semillas 3110–3119 y una tarea no vista, por fijar antes de medir).
@@ -123,7 +126,7 @@ Memoria de trabajo con capacidad limitada y olvido, memoria episódica y consoli
 
 ### Fase 3 · La anticipación (dimensión proactiva)
 
-Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente. KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural.
+Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Si el paso 1b (R11) usa el error de predicción, adelanta esa parte de B11 a la fase 1; se decide en el diseño del paso 1b. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente. KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural.
 
 ### Fase 4 · Individuos y linajes distintos
 
@@ -165,6 +168,7 @@ Generalizar T: toda fuente (el manual, otros individuos, el humano y, más adela
 4. **¿Revisar los mecanismos E y F apagados con pruebas animales antes de escribir nada nuevo** (5.0, punto 1)? Recomendación: sí.
 5. **¿La identidad como requisito de cada mecanismo nuevo**, con la sensibilidad al arquetipo medida en cada cierre de fase (5.0, punto 4)? Recomendación: sí.
 6. **¿Las ideas de diseño del 8/12 en VISION**, como ideas g–l de la sección 8, con referencia desde esta hoja? Recomendación: sí.
+7. **R11 (ley del efecto) y el paso 1b, con el nuevo orden de la fase 1** (laboratorio → juicio del efecto → ley del efecto → extinción → herencia → olvido → cierre). **Aprobado por el autor (9/12/2026).**
 
 ## 10. Material de entrada
 
