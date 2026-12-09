@@ -27,7 +27,7 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 | # | Paso | Regla | Prueba dirigida | Estado |
 |---|---|---|---|---|
 | 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | En curso. Primera comprobación: IdA no adquiere la respuesta al comedero |
-| 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | Pendiente |
+| 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | En curso (rama `conducta/juicio-efecto`). Crafter cambia: D17 de conducta con el bloque **119–121**, frente a `origin/main` 5048a0e, con el resultado por semilla (7.2); anotada antes de medir |
 | 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | Pendiente |
 | 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | Pendiente |
 | 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | Pendiente |
@@ -36,7 +36,7 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 
 También se comprueba R7 (bloqueo) con su prueba; si falla, entra en esta fase.
 
-**Referencia del control de la fase 1:** el último commit de `main` antes del paso 1 (el primero que cambia la conducta); se anota aquí al empezarlo.
+**Referencia del control de la fase 1:** el último commit de `main` antes del paso 1 (el primero que cambia la conducta): **5048a0e** (fusión de `mundo/laboratorio-0b`).
 
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
 - Crafter: desarrollo 31–33; puertas por paso, siguiente bloque sin usar **119–121**; control de fase **91–97**.
