@@ -1,0 +1,208 @@
+{
+ "prueba": "extincion",
+ "iteracion_diseno": 2,
+ "regla": "R2 (paso 2 de la fase 1)",
+ "referentes": [
+  "Skinner (1938), extinción operante",
+  "Pavlov (1927), recuperación espontánea",
+  "Bouton (2004), la extinción es aprendizaje nuevo, inhibitorio y dependiente del contexto, no un borrado"
+ ],
+ "mundo": {
+  "entorno": "IdA-Lab-Extincion-v0",
+  "comer": "toggle",
+  "clase_comedero": "caja",
+  "config": {
+   "tamano": 5,
+   "comedero": [
+    2,
+    0
+   ],
+   "forma": "caja",
+   "color": "purple",
+   "agente": [
+    2,
+    1
+   ],
+   "rumbo": 3,
+   "ventana": 4,
+   "intervalo": 4,
+   "nivel_inicial": 60.0,
+   "gasto": 0.04,
+   "racion": 0.32
+  },
+  "mision": "«laboratorio: extincion»: el adaptador no la reconoce, el objetivo queda en None. Sin manual la misión no llega al organismo (Observacion.mensaje no se lee) y la medida no la usa: los ensayos los registra el entorno."
+ },
+ "horario": {
+  "A": 12,
+  "B": 16,
+  "D": 6,
+  "pausa_larga": 400,
+  "pausa_corta": 0,
+  "nota": "Cada ensayo: intervalo sin comedero (4 pasos) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos.",
+  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no."
+ },
+ "condiciones": {
+  "normal": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  },
+  "efecto_continuo": {
+   "alimenta": {
+    "A": true,
+    "B": true,
+    "D": true
+   },
+   "pausa": "larga"
+  },
+  "pausa_corta": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "corta"
+  },
+  "sin_efecto": {
+   "alimenta": {
+    "A": false,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  }
+ },
+ "asistida": {
+  "manual": "manual_asistido.json",
+  "etiqueta": "extinción de una creencia DICHA (vía manual), no de una aprendida; no sirve como puerta de R2",
+  "descripcion": "Las mismas cuatro condiciones (sufijo «_asistida»); la vida empieza creyendo «caja NUTRITIVO», cargada con Memoria.aplicar_manual y el manual de laboratorio de un solo hecho. Por lo demás, sin manual. Solo IdA: los agentes sintéticos no cambian.",
+  "puerta_de_R2": "la condición sin asistir"
+ },
+ "manual": "Sin manual en todas las condiciones sin asistir; en las asistidas, solo el manual de laboratorio de un hecho.",
+ "respuesta_operativa": "En una ventana, la primitiva toggle con el comedero delante. La primera respuesta cierra la ventana (una oportunidad por ventana). El entorno registra fase, ensayo, si respondió, la latencia dentro de la ventana y la alimentación al abrirse la ventana y al responder.",
+ "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (la ración compensa el gasto de un ensayo de 8 pasos; COMER con dos giros sigue subiendo la alimentación: 0,32 − 0,12 > 0). Igual en todas las condiciones. Sin comer, termina en 33 (normal) o 49 (pausa corta): hay hambre en cada ensayo.",
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k) como semilla del entorno y del organismo"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "ensayos": {
+   "A": 4,
+   "B": 4,
+   "D": 3
+  },
+  "definiciones": {
+   "tasas_por_vida": "A_fin: tasa de respuesta en los 4 últimos ensayos de A; B_fin: en los 4 últimos de B; D_ini: en los 3 primeros de D",
+   "adquisicion": "condición previa: A_fin(normal) − A_fin(agente al azar, normal), por vida; aparece si Wilcoxon p < alfa y la media > 0",
+   "extincion": "[A_fin − B_fin](normal) − [A_fin − B_fin](efecto continuo), por vida; aparece si Wilcoxon p < alfa y la media > 0",
+   "recuperacion": "subida = D_ini − B_fin; dos comparaciones por vida: subida(normal, pausa larga) − subida(pausa corta) y subida(normal) − subida(sin efecto nunca); Holm; aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia (la firma es la conjunción de las dos)"
+  },
+  "margen_equivalencia": 0.15,
+  "no_aparece": "el IC 95 % (t) de la media de las diferencias por vida queda dentro de ±0,15, o la diferencia es significativa en el sentido contrario",
+  "sin_potencia": "ni aparece ni cumple la equivalencia"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon de rangos con signo pareado (bilateral, zero_method wilcox); IC t de la media; Holm en la recuperación",
+  "efecto_supuesto_dz": 0.5,
+  "potencia_con_60_vidas": 0.886,
+  "potencia_nota": "aproximación de la t pareada con la eficiencia relativa de Wilcoxon (3/π), alfa 0,01 bilateral"
+ },
+ "saciedad": {
+  "margen_puntos": 10.0,
+  "medida": "media por vida de la alimentación al abrirse cada ventana de B; diferencia «efecto continuo» − «normal»"
+ },
+ "referencia_azar": "Política aleatoria uniforme sobre las 7 primitivas de MiniGrid, con su propio generador por vida (Azar(semilla).derivar(k).derivar(8)), en la condición normal",
+ "sinteticos": {
+  "camino": "Pasan por el mismo MundoLaboratorio y el mismo entorno, actúan con primitivas y su serie la extrae el mismo registro de ensayos. Se quedan en su sitio, frente al comedero; en cada paso de una ventana responden (toggle) con probabilidad q y si no esperan (done). Solo leen la Observacion (qué tienen delante) y el Efecto (si la alimentación subió).",
+  "q_min": 0.02,
+  "q_max": 0.6,
+  "positivo": {
+   "modelo": "bouton",
+   "alfa": 0.3,
+   "beta": 0.35,
+   "tau_inhibicion": 150,
+   "descripcion": "excitación V (sube con cada respuesta que alimenta) e inhibición I (sube con cada respuesta que no alimenta y decae con el tiempo, constante 150 pasos); q = q_min + (q_max − q_min)·max(0, V − I)"
+  },
+  "borrado": {
+   "modelo": "rescorla_wagner",
+   "alfa": 0.3,
+   "descripcion": "una sola V que sube con la comida y baja sin ella; nada decae"
+  },
+  "habituacion": {
+   "modelo": "habituacion",
+   "factor": 0.75,
+   "tau_recuperacion": 300,
+   "descripcion": "responde a lo nuevo: n se multiplica por 0,75 cada vez que aparece el comedero y se recupera hacia 1 con el tiempo (constante 300 pasos); no aprende del efecto; q = q_min + (q_max − q_min)·n"
+  },
+  "azar": {
+   "modelo": "uniforme",
+   "descripcion": "política aleatoria uniforme sobre las 7 primitivas, con un generador distinto del de la referencia (derivar(9))"
+  }
+ },
+ "esperado": {
+  "positivo": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "aparece"
+  },
+  "borrado": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "no"
+  },
+  "habituacion": {
+   "adquisicion": "libre",
+   "extincion": "no",
+   "recuperacion": "no"
+  },
+  "azar": {
+   "adquisicion": "no",
+   "extincion": "no",
+   "recuperacion": "no"
+  },
+  "nota": "«libre»: no cuenta para el criterio (la adquisición frente al azar no distingue aprender de responder a la novedad)."
+ },
+ "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde la suya por equivalencia (IC dentro del margen) y conserva las demás (p < 0,01). Si no, el instrumento no sirve.",
+ "ablacion_del_mecanismo": null,
+ "lo_esperable_hoy": "Primera comprobación (informe del 9/12/2026): sin asistir, IdA da como mucho una respuesta por vida (no adquiere). COMER sin efecto no refuta NUTRITIVO (motor.py, juzgar; proposiciones.py, aprender).",
+ "contexto": "Renovación (ABA): no se mide.",
+ "variante_reservada": {
+  "semillas": [
+   5000,
+   5009
+  ],
+  "cambios": {
+   "config": {
+    "forma": "bola",
+    "tamano": 6,
+    "comedero": [
+     0,
+     3
+    ],
+    "agente": [
+     1,
+     3
+    ],
+    "rumbo": 2
+   },
+   "clase_comedero": "bola",
+   "horario": {
+    "pausa_larga": 300
+   }
+  },
+  "descripcion": "El comedero se ve como bola, en la pared oeste de una sala de 6×6, y la pausa larga dura 300 pasos. No se ejecuta en este paso."
+ }
+}

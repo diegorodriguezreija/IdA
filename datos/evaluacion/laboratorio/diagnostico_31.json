@@ -1,0 +1,1693 @@
+{
+ "base": {
+  "config": {},
+  "tabla": {
+   "A 1 · B 0 · D 0": 1,
+   "A 0 · B 0 · D 0": 4,
+   "A 0 · B 0 · D 1": 2,
+   "A 0 · B 1 · D 0": 3
+  },
+  "ganadores": {
+   "S2": 4036,
+   "S1": 2378,
+   "S3": 131
+  },
+  "vidas": [
+   {
+    "vida": 1,
+    "respuestas_A": 1,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared NUTRITIVO": 0.405,
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 257,
+     "S2": 387,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 8
+    }
+   },
+   {
+    "vida": 2,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 648,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 434,
+     "S1": 204,
+     "S3": 15
+    },
+    "candidatos_vida": {
+     "COGER caja": 6,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 647,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 407,
+     "S1": 233,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 654,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 420,
+     "S1": 226,
+     "S3": 13
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 252,
+     "S3": 11,
+     "S2": 395
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 3
+    }
+   },
+   {
+    "vida": 6,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.04
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 250,
+     "S3": 12,
+     "S2": 394
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 2
+    }
+   },
+   {
+    "vida": 7,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 235,
+     "S3": 17,
+     "S2": 402
+    },
+    "candidatos_vida": {
+     "COGER caja": 7
+    }
+   },
+   {
+    "vida": 8,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 412,
+     "S3": 18,
+     "S1": 228
+    },
+    "candidatos_vida": {
+     "COGER caja": 4,
+     "USAR caja": 4
+    }
+   },
+   {
+    "vida": 9,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 643,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 256,
+     "S3": 10,
+     "S2": 382
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 646,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 403,
+     "S1": 237,
+     "S3": 11
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 4
+    }
+   }
+  ]
+ },
+ "nivel_90_racion_5": {
+  "config": {
+   "nivel_inicial": 90.0,
+   "racion": 5.0
+  },
+  "tabla": {
+   "A 1 · B 0 · D 0": 1,
+   "A 0 · B 0 · D 0": 4,
+   "A 0 · B 0 · D 1": 2,
+   "A 0 · B 1 · D 0": 3
+  },
+  "ganadores": {
+   "S2": 4036,
+   "S1": 2378,
+   "S3": 131
+  },
+  "vidas": [
+   {
+    "vida": 1,
+    "respuestas_A": 1,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared NUTRITIVO": 0.405,
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 257,
+     "S2": 387,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 8
+    }
+   },
+   {
+    "vida": 2,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 648,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 434,
+     "S1": 204,
+     "S3": 15
+    },
+    "candidatos_vida": {
+     "COGER caja": 6,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 647,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 407,
+     "S1": 233,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 654,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 420,
+     "S1": 226,
+     "S3": 13
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 252,
+     "S3": 11,
+     "S2": 395
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 3
+    }
+   },
+   {
+    "vida": 6,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.04
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 250,
+     "S3": 12,
+     "S2": 394
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 2
+    }
+   },
+   {
+    "vida": 7,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 235,
+     "S3": 17,
+     "S2": 402
+    },
+    "candidatos_vida": {
+     "COGER caja": 7
+    }
+   },
+   {
+    "vida": 8,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 412,
+     "S3": 18,
+     "S1": 228
+    },
+    "candidatos_vida": {
+     "COGER caja": 4,
+     "USAR caja": 4
+    }
+   },
+   {
+    "vida": 9,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 643,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 256,
+     "S3": 10,
+     "S2": 382
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 646,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 403,
+     "S1": 237,
+     "S3": 11
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 4
+    }
+   }
+  ]
+ },
+ "nivel_90_racion_20": {
+  "config": {
+   "nivel_inicial": 90.0,
+   "racion": 20.0
+  },
+  "tabla": {
+   "A 1 · B 0 · D 0": 1,
+   "A 0 · B 0 · D 0": 4,
+   "A 0 · B 0 · D 1": 2,
+   "A 0 · B 1 · D 0": 3
+  },
+  "ganadores": {
+   "S2": 4036,
+   "S1": 2378,
+   "S3": 131
+  },
+  "vidas": [
+   {
+    "vida": 1,
+    "respuestas_A": 1,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared NUTRITIVO": 0.405,
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 257,
+     "S2": 387,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 8
+    }
+   },
+   {
+    "vida": 2,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 648,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 434,
+     "S1": 204,
+     "S3": 15
+    },
+    "candidatos_vida": {
+     "COGER caja": 6,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 647,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 407,
+     "S1": 233,
+     "S3": 12
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 654,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 420,
+     "S1": 226,
+     "S3": 13
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 252,
+     "S3": 11,
+     "S2": 395
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 3
+    }
+   },
+   {
+    "vida": 6,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.04
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 250,
+     "S3": 12,
+     "S2": 394
+    },
+    "candidatos_vida": {
+     "COGER caja": 3,
+     "USAR caja": 2
+    }
+   },
+   {
+    "vida": 7,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 651,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 235,
+     "S3": 17,
+     "S2": 402
+    },
+    "candidatos_vida": {
+     "COGER caja": 7
+    }
+   },
+   {
+    "vida": 8,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 1,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 412,
+     "S3": 18,
+     "S1": 228
+    },
+    "candidatos_vida": {
+     "COGER caja": 4,
+     "USAR caja": 4
+    }
+   },
+   {
+    "vida": 9,
+    "respuestas_A": 0,
+    "respuestas_B": 1,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 643,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 256,
+     "S3": 10,
+     "S2": 382
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 646,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405,
+     "caja UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     },
+     "USAR caja": {
+      "n": 1,
+      "media": -0.04
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 0.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 403,
+     "S1": 237,
+     "S3": 11
+    },
+    "candidatos_vida": {
+     "COGER caja": 1,
+     "USAR caja": 4
+    }
+   }
+  ]
+ },
+ "nivel_30": {
+  "config": {
+   "nivel_inicial": 30.0,
+   "racion": 0.8
+  },
+  "tabla": {
+   "A 0 · B 0 · D 0": 10
+  },
+  "ganadores": {
+   "S1": 6365,
+   "S2": 175,
+   "S3": 36
+  },
+  "vidas": [
+   {
+    "vida": 1,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 661,
+     "COGER vacio": 1,
+     "COGER pared": 1
+    },
+    "saber_final": {},
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 655,
+     "S2": 5,
+     "S3": 3
+    },
+    "candidatos_vida": {
+     "COGER caja": 2
+    }
+   },
+   {
+    "vida": 2,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 645,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 29,
+     "S1": 616,
+     "S3": 3
+    },
+    "candidatos_vida": {
+     "COGER caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 664,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 29,
+     "S1": 633,
+     "S3": 5
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 4,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 654,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 29,
+     "S1": 625,
+     "S3": 3
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 5,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 657,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {
+     "COGER caja": {
+      "n": 1,
+      "media": -0.02
+     }
+    },
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 0.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 649,
+     "S3": 4,
+     "S2": 8
+    },
+    "candidatos_vida": {
+     "COGER caja": 1
+    }
+   },
+   {
+    "vida": 6,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 663,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 659,
+     "S3": 3,
+     "S2": 4
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 7,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 646,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 642,
+     "S3": 4,
+     "S2": 3
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 8,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 647,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 29,
+     "S3": 5,
+     "S1": 616
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 9,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 657,
+     "COGER pared": 1,
+     "COGER vacio": 1
+    },
+    "saber_final": {},
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S1": 650,
+     "S3": 2,
+     "S2": 7
+    },
+    "candidatos_vida": {}
+   },
+   {
+    "vida": 10,
+    "respuestas_A": 0,
+    "respuestas_B": 0,
+    "respuestas_D": 0,
+    "latidos_cortados": 0,
+    "acciones": {
+     "MOVER suelo": 653,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1
+    },
+    "saber_final": {
+     "pared UTIL": 0.405
+    },
+    "registros": {},
+    "incertidumbre": {
+     "COMER": 1.0,
+     "USAR": 1.0,
+     "COGER": 1.0
+    },
+    "comida": null,
+    "candidatos_despues": {},
+    "activa_despues": {},
+    "ganadores": {
+     "S2": 32,
+     "S1": 620,
+     "S3": 4
+    },
+    "candidatos_vida": {}
+   }
+  ]
+ }
+}

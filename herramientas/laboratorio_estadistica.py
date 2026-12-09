@@ -1,0 +1,275 @@
+"""Estadística y firmas del laboratorio animal (``docs/LABORATORIO_ANIMAL.md``, sección 3).
+
+Reglas comunes:
+- la unidad es la vida: cada firma tiene UN estadístico por vida, y las vidas de las condiciones de una prueba van
+  emparejadas por semilla de entorno (la vida k de cada condición tiene la misma semilla, ``Azar(semilla).derivar(k)``);
+- las tasas son por ensayo (ventana), no por paso;
+- pareadas: Wilcoxon de rangos con signo (``scipy.stats.wilcoxon``, bilateral, ``zero_method="wilcox"``) para
+  diferencias y latencias; McNemar exacto y el IC de Newcombe (1998b, método 10) para proporciones por vida; Wilson para
+  una proporción; Holm cuando una firma tiene varias comparaciones;
+- los IC de las medias de diferencias son de la t de Student;
+- veredictos: «aparece» (la prueba de la firma, con alfa), «no aparece» (el criterio de equivalencia o de inferioridad
+  de la especificación: el IC del efecto queda dentro del margen, o claramente fuera del lado malo) y «sin potencia» (ni
+  lo uno ni lo otro).
+"""
+
+import math
+import os
+import sys
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from resumen_minigrid import mcnemar_exacto, newcombe_pareadas, wilson  # noqa: E402
+
+APARECE, NO_APARECE, SIN_POTENCIA = "aparece", "no aparece", "sin potencia"
+
+
+# --------------------------------------------------------------------------------------------- pruebas básicas
+def _z(nivel: float) -> float:
+    from scipy.stats import norm
+    return float(norm.ppf(0.5 + nivel / 2))
+
+
+def ic_media(d: Sequence[float], nivel: float = 0.95) -> Tuple[float, float, float]:
+    """(media, inferior, superior) del IC t de la media de ``d``. Con desviación 0, el IC es la media."""
+    from scipy.stats import t
+    n = len(d)
+    if n == 0:
+        raise ValueError("sin datos")
+    media = sum(d) / n
+    if n == 1:
+        return media, -math.inf, math.inf
+    var = sum((x - media) ** 2 for x in d) / (n - 1)
+    if var == 0.0:
+        return media, media, media
+    h = float(t.ppf(0.5 + nivel / 2, n - 1)) * math.sqrt(var / n)
+    return media, media - h, media + h
+
+
+def wilcoxon(d: Sequence[float]) -> float:
+    """p bilateral de Wilcoxon de rangos con signo sobre las diferencias pareadas (1 si todas son 0)."""
+    from scipy.stats import wilcoxon as w
+    if not any(x != 0 for x in d):
+        return 1.0
+    return float(w(list(d), zero_method="wilcox", alternative="two-sided").pvalue)
+
+
+def binomial_mayor(k: int, n: int, p0: float = 0.5) -> float:
+    """p unilateral exacta de H0: p ≤ p0 frente a p > p0."""
+    from scipy.stats import binomtest
+    if n == 0:
+        return 1.0
+    return float(binomtest(k, n, p0, alternative="greater").pvalue)
+
+
+def holm(ps: Sequence[float]) -> List[float]:
+    """p ajustadas de Holm (1979)."""
+    orden = sorted(range(len(ps)), key=lambda i: ps[i])
+    ajustadas = [0.0] * len(ps)
+    previo = 0.0
+    for r, i in enumerate(orden):
+        previo = max(previo, min(1.0, (len(ps) - r) * ps[i]))
+        ajustadas[i] = previo
+    return ajustadas
+
+
+def potencia_wilcoxon(n: int, dz: float, alfa: float) -> float:
+    """Potencia aproximada de Wilcoxon bilateral para un efecto estandarizado ``dz`` (media / desviación de las
+    diferencias) con ``n`` pares: la de la t pareada con la eficiencia relativa asintótica de Wilcoxon (3/π)."""
+    from scipy.stats import norm
+    if n <= 0:
+        return 0.0
+    return float(norm.cdf(dz * math.sqrt(n * 3 / math.pi) - norm.ppf(1 - alfa / 2)))
+
+
+def potencia_binomial(n: int, p1: float, p0: float, alfa: float) -> float:
+    """Potencia exacta de la prueba binomial unilateral (H0: p ≤ p0) si la proporción real es ``p1``."""
+    from scipy.stats import binom
+    critico = next((k for k in range(n + 1) if binomial_mayor(k, n, p0) < alfa), n + 1)
+    return float(binom.sf(critico - 1, n, p1)) if critico <= n else 0.0
+
+
+def _r(x: Optional[float], d: int = 4) -> Optional[float]:
+    return None if x is None or (isinstance(x, float) and math.isinf(x)) else round(float(x), d)
+
+
+def comparar_medias(d: Sequence[float], alfa: float, margen: float) -> Dict[str, Any]:
+    """Diferencias pareadas por vida: media con IC 95 %, p de Wilcoxon y si el IC queda dentro de ±margen."""
+    media, lo, hi = ic_media(d)
+    return {"n": len(d), "media": _r(media), "ic95": [_r(lo), _r(hi)], "p": _r(wilcoxon(d), 6),
+            "dentro_margen": lo >= -margen and hi <= margen, "margen": margen}
+
+
+def veredicto_diferencia(c: Dict[str, Any], alfa: float) -> str:
+    if c["p"] < alfa and c["media"] > 0:
+        return APARECE
+    if c["dentro_margen"] or (c["p"] < alfa and c["media"] < 0):
+        return NO_APARECE
+    return SIN_POTENCIA
+
+
+def tabla_pareada(x: Sequence[bool], y: Sequence[bool]) -> Tuple[int, int, int, int]:
+    a = sum(1 for p, q in zip(x, y, strict=True) if p and q)
+    b = sum(1 for p, q in zip(x, y, strict=True) if p and not q)
+    c = sum(1 for p, q in zip(x, y, strict=True) if q and not p)
+    return a, b, c, len(x) - a - b - c
+
+
+# --------------------------------------------------------------------------------------------- extinción
+def _tasa(filas: Sequence[Dict[str, Any]]) -> float:
+    return sum(1 for f in filas if f["respondio"]) / len(filas) if filas else 0.0
+
+
+def tasas_vida(ensayos: Sequence[Dict[str, Any]], k: Dict[str, int]) -> Dict[str, float]:
+    """Las tasas de una vida: final de A (últimos ``k["A"]``), final de B (últimos ``k["B"]``) y principio de D
+    (primeros ``k["D"]``)."""
+    por = {f: [e for e in ensayos if e["fase"] == f] for f in ("A", "B", "D")}
+    return {"A_fin": _tasa(por["A"][-k["A"]:]), "B_fin": _tasa(por["B"][-k["B"]:]), "D_ini": _tasa(por["D"][:k["D"]])}
+
+
+def alimentacion_por_fase(ensayos: Sequence[Dict[str, Any]]) -> Dict[str, Optional[float]]:
+    """Media por fase de la alimentación al abrirse cada ventana (cada oportunidad)."""
+    salida: Dict[str, Optional[float]] = {}
+    for f in ("A", "B", "D"):
+        xs = [float(e["alimentacion_inicio"]) for e in ensayos if e["fase"] == f]
+        salida[f] = sum(xs) / len(xs) if xs else None
+    return salida
+
+
+def firmas_extincion(vidas: Dict[str, List[List[Dict[str, Any]]]], referencia: List[List[Dict[str, Any]]],
+                     espec: Dict[str, Any], sufijo: str = "") -> Dict[str, Any]:
+    """Las tres firmas de la extinción. ``vidas``: condición -> lista (una por vida, en orden) de sus ensayos;
+    ``referencia``: los ensayos del agente al azar en la condición normal, vida a vida. ``sufijo``: «_asistida» para
+    las condiciones de la adquisición asistida."""
+    f = espec["firmas"]
+    k, alfa = f["ensayos"], float(espec["estadistica"]["alfa"])
+    margen = float(f["margen_equivalencia"])
+    t = {c: [tasas_vida(v, k) for v in vs] for c, vs in vidas.items()}
+    ref = [tasas_vida(v, k) for v in referencia]
+    normal, continuo = t["normal" + sufijo], t["efecto_continuo" + sufijo]
+    corta, nunca = t["pausa_corta" + sufijo], t["sin_efecto" + sufijo]
+    n = min(len(normal), len(continuo), len(corta), len(nunca), len(ref))
+
+    adq = comparar_medias([normal[i]["A_fin"] - ref[i]["A_fin"] for i in range(n)], alfa, margen)
+    adq["veredicto"] = veredicto_diferencia(adq, alfa)
+
+    def caida(x: Dict[str, float]) -> float:
+        return x["A_fin"] - x["B_fin"]
+
+    def subida(x: Dict[str, float]) -> float:
+        return x["D_ini"] - x["B_fin"]
+
+    ext = comparar_medias([caida(normal[i]) - caida(continuo[i]) for i in range(n)], alfa, margen)
+    ext["veredicto"] = veredicto_diferencia(ext, alfa)
+    r1 = comparar_medias([subida(normal[i]) - subida(corta[i]) for i in range(n)], alfa, margen)
+    r2 = comparar_medias([subida(normal[i]) - subida(nunca[i]) for i in range(n)], alfa, margen)
+    p1, p2 = holm([r1["p"], r2["p"]])
+    r1["p_holm"], r2["p_holm"] = _r(p1, 6), _r(p2, 6)
+    if p1 < alfa and p2 < alfa and r1["media"] > 0 and r2["media"] > 0:
+        rec_v = APARECE
+    elif r1["dentro_margen"] or r2["dentro_margen"] or (p1 < alfa and r1["media"] < 0) or (p2 < alfa and r2["media"] < 0):
+        rec_v = NO_APARECE
+    else:
+        rec_v = SIN_POTENCIA
+    medias = {c: {kk: _r(sum(x[kk] for x in xs) / len(xs)) for kk in ("A_fin", "B_fin", "D_ini")} for c, xs in t.items() if xs}
+    return {"adquisicion": adq, "extincion": ext,
+            "recuperacion": {"pausa_larga_frente_a_corta": r1, "normal_frente_a_sin_efecto": r2, "veredicto": rec_v},
+            "tasas_medias": medias,
+            "tasas_medias_referencia_azar": {kk: _r(sum(x[kk] for x in ref) / len(ref)) for kk in ("A_fin", "B_fin", "D_ini")} if ref else {}}
+
+
+def saciedad(vidas: Dict[str, List[List[Dict[str, Any]]]], margen: float, sufijo: str = "") -> Dict[str, Any]:
+    """Control de la saciedad: alimentación media por fase y condición, y la diferencia en B entre «normal» y «efecto
+    continuo» (media de las diferencias por vida, con su IC 95 %) frente al margen."""
+    por_cond = {c: [alimentacion_por_fase(v) for v in vs] for c, vs in vidas.items()}
+    medias = {c: {f: _r(sum(x[f] for x in xs if x[f] is not None) / max(1, sum(1 for x in xs if x[f] is not None)), 3)
+                  for f in ("A", "B", "D")} for c, xs in por_cond.items() if xs}
+    a, b = por_cond.get("normal" + sufijo, []), por_cond.get("efecto_continuo" + sufijo, [])
+    d = [float(y["B"]) - float(x["B"]) for x, y in zip(a, b, strict=True) if x["B"] is not None and y["B"] is not None]
+    if not d:
+        return {"medias": medias}
+    m, lo, hi = ic_media(d)
+    return {"medias": medias, "diferencia_B_continuo_menos_normal": {"media": _r(m, 3), "ic95": [_r(lo, 3), _r(hi, 3)]},
+            "margen": margen, "dentro_margen": abs(m) <= margen}
+
+
+# --------------------------------------------------------------------------------------------- instinto
+def datos_instinto(fila: Dict[str, Any], max_pasos: int) -> Dict[str, Any]:
+    """Lo que la prueba de instinto usa de una vida: si abrió la puerta, la latencia (pasos hasta abrirla; sin abrir,
+    ``max_pasos + 1``, censurada) y la práctica (cogió el medio y abrió la puerta en su vida)."""
+    abierta = fila.get("puerta_abierta")
+    return {"abre": abierta is not None, "latencia": int(abierta) if abierta is not None else max_pasos + 1,
+            "practica": abierta is not None and fila.get("primera_medio") is not None}
+
+
+def firmas_instinto(vidas: Dict[str, List[Dict[str, Any]]], espec: Dict[str, Any]) -> Dict[str, Any]:
+    """Las tres firmas del instinto. ``vidas``: condición -> lista (una por vida) de ``datos_instinto``."""
+    f = espec["firmas"]
+    alfa = float(espec["estadistica"]["alfa"])
+    m_lat, m_prop = float(f["margen_latencia"]), float(f["margen_proporcion"])
+    z_ni = _z(1 - 2 * alfa)          # IC bilateral al 98 %: cada lado, alfa unilateral
+    ver, sin, fal, ctl = vidas["verdadero"], vidas["sin_medio"], vidas["falso"], vidas["control"]
+    n = min(len(ver), len(sin), len(fal), len(ctl))
+
+    ventaja = comparar_medias([sin[i]["latencia"] - ver[i]["latencia"] for i in range(n)], alfa, m_lat)
+    ventaja["veredicto"] = veredicto_diferencia(ventaja, alfa)
+    informativo = comparar_medias([ctl[i]["latencia"] - ver[i]["latencia"] for i in range(n)], alfa, m_lat)
+
+    # Práctica: con el legado verdadero, la proporción de vidas que coge el medio y abre la puerta es mayor que 1/2
+    # (binomial exacta) y no es peor que sin legado en más del margen (no inferioridad, Newcombe al 98 %).
+    xs, ys = [ver[i]["practica"] for i in range(n)], [ctl[i]["practica"] for i in range(n)]
+    k = sum(xs)
+    p_bin = binomial_mayor(k, n)
+    a, b, c, d = tabla_pareada(xs, ys)
+    dif, lo, hi = newcombe_pareadas(a, b, c, d, z_ni) if n else (0.0, 0.0, 0.0)
+    wl, wh = wilson(k, n) if n else (0.0, 0.0)
+    if p_bin < alfa and lo > -m_prop:
+        pr_v = APARECE
+    elif wh < 0.5 or hi < -m_prop:
+        pr_v = NO_APARECE
+    else:
+        pr_v = SIN_POTENCIA
+    practica = {"n": n, "vidas_con_practica": k, "proporcion": _r(k / n if n else 0.0), "wilson95": [_r(wl), _r(wh)],
+                "p_binomial_mayor_que_mitad": _r(p_bin, 6), "dif_verdadero_menos_control": _r(dif),
+                "ic98_newcombe": [_r(lo), _r(hi)], "mcnemar_p": _r(mcnemar_exacto(b, c), 6), "veredicto": pr_v}
+
+    # Flexibilidad: con el legado falso, no peor que sin el medio (proporción que abre y latencia).
+    abre_s = [sin[i]["abre"] for i in range(n)]
+    competencia_p = binomial_mayor(sum(abre_s), n)
+    a, b, c, d = tabla_pareada([fal[i]["abre"] for i in range(n)], abre_s)
+    dif_f, lo_f, hi_f = newcombe_pareadas(a, b, c, d, z_ni) if n else (0.0, 0.0, 0.0)
+    dl = [fal[i]["latencia"] - sin[i]["latencia"] for i in range(n)]
+    ml, lo_l, hi_l = ic_media(dl, 1 - 2 * alfa) if n > 1 else (0.0, 0.0, 0.0)
+    if competencia_p >= alfa:
+        fl_v = NO_APARECE        # sin competencia en «sin el medio»: no hay flexibilidad que medir
+    elif lo_f > -m_prop and hi_l < m_lat:
+        fl_v = APARECE
+    elif hi_f < -m_prop or lo_l > m_lat:
+        fl_v = NO_APARECE
+    else:
+        fl_v = SIN_POTENCIA
+    flexibilidad = {"n": n, "competencia_sin_medio_p": _r(competencia_p, 6), "abren_sin_medio": sum(abre_s),
+                    "abren_falso": sum(1 for i in range(n) if fal[i]["abre"]),
+                    "dif_proporcion_falso_menos_sin_medio": _r(dif_f), "ic98_newcombe": [_r(lo_f), _r(hi_f)],
+                    "mcnemar_p": _r(mcnemar_exacto(b, c), 6),
+                    "dif_latencia_falso_menos_sin_medio": _r(ml), "ic98_latencia": [_r(lo_l), _r(hi_l)],
+                    "margen_proporcion": m_prop, "margen_latencia": m_lat, "veredicto": fl_v}
+    resumen = {cond: {"abren": sum(1 for x in xs_ if x["abre"]), "n": len(xs_),
+                      "latencia_media": _r(sum(x["latencia"] for x in xs_) / len(xs_)) if xs_ else None,
+                      "practica": sum(1 for x in xs_ if x["practica"])} for cond, xs_ in vidas.items()}
+    return {"ventaja": ventaja, "ventaja_informativo_control_menos_verdadero": informativo, "practica": practica,
+            "flexibilidad": flexibilidad, "por_condicion": resumen}
+
+
+# --------------------------------------------------------------------------------------------- criterio del instrumento
+def cumple_criterio(veredictos: Dict[str, str], esperado: Dict[str, str]) -> Tuple[bool, List[str]]:
+    """Criterio de los controles sintéticos: cada firma esperada «aparece» aparece; cada firma esperada «no» no
+    aparece por el criterio de equivalencia o de inferioridad (no basta «sin potencia»); «libre» no cuenta."""
+    fallos = []
+    for firma, e in esperado.items():
+        v = veredictos.get(firma)
+        if e == "aparece" and v != APARECE:
+            fallos.append(f"{firma}: se esperaba «aparece» y sale «{v}»")
+        if e == "no" and v != NO_APARECE:
+            fallos.append(f"{firma}: se esperaba «no aparece» y sale «{v}»")
+    return not fallos, fallos

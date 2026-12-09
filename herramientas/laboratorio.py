@@ -1,0 +1,570 @@
+"""Lanzador y resumen del laboratorio animal (fase 1, paso 0; ``docs/LABORATORIO_ANIMAL.md``).
+
+Cada prueba se define en una especificación declarativa (``ida/mundos/minigrid/laboratorio/pruebas/<prueba>.json``),
+subida antes de medir; cada JSON de datos y cada resumen guardan su hash SHA-256 (del JSON canónico: claves ordenadas,
+sin espacios, UTF-8).
+
+El bucle de IdA es el de ``evaluar_minigrid.evaluar_entorno``: una vida por episodio, ``Memoria`` nueva, arquetipo
+Equilibrado, ``Organismo`` con ``Azar(semilla).derivar(k)``, plazo lógico y tope de latidos de 20 por paso permitido.
+Las vidas de todas las condiciones van emparejadas: la vida k usa la misma semilla en cada condición.
+
+Órdenes:
+    python herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --semilla 31 --salida F:/code/tmp/laboratorio/extincion_ida_31.json
+    python herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --asistida --semilla 31 --salida ...
+    python herramientas/laboratorio.py ejecutar --prueba extincion --agente positivo --semilla 31 --salida ...
+    python herramientas/laboratorio.py legados --semilla 31 --salida F:/code/tmp/laboratorio/legados_31.json
+    python herramientas/laboratorio.py ejecutar --prueba instinto --agente ida --semilla 31 --legados F:/code/tmp/laboratorio/legados_31.json --salida ...
+    python herramientas/laboratorio.py resumen --prueba extincion --datos F:/code/tmp/laboratorio --salida datos/evaluacion/laboratorio/resumen_extincion.json
+    python herramientas/laboratorio.py diagnostico --semilla 31 --salida ...
+
+Agentes: ``ida``; los sintéticos de cada prueba (extinción: positivo, borrado, habituacion, azar; instinto: positivo,
+obediente, sin_herencia, azar); y, en la extinción, ``referencia_azar`` (la referencia de la adquisición).
+
+Semillas: las de los bloques reservados de las variantes (extinción 5000–5009, instinto 5010–5019) solo con
+``--variante-reservada``, que ejecuta la variante y queda en el JSON; sin la bandera, la variante no se ejecuta. Las
+semillas gastadas o reservadas de ``evaluar_minigrid.py`` se rechazan siempre.
+"""
+
+import argparse
+import copy
+import glob
+import hashlib
+import json
+import os
+import random
+import sys
+import time
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from herramientas.metadatos_ejecucion import metadatos_ejecucion  # noqa: E402
+from datos_json import escribir_episodios, leer_json  # noqa: E402
+from evaluar_minigrid import BLOQUES_RESERVADOS, EQUILIBRADO, GASTADAS  # noqa: E402
+import laboratorio_estadistica as est  # noqa: E402
+import laboratorio_legado as leg  # noqa: E402
+import laboratorio_sinteticos as sin  # noqa: E402
+
+DIR_PRUEBAS = os.path.join(RAIZ, "ida", "mundos", "minigrid", "laboratorio", "pruebas")
+PRUEBAS = ("extincion", "instinto")
+SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
+              "instinto": ("positivo", "obediente", "sin_herencia", "azar")}
+REFERENCIA = "referencia_azar"
+SUFIJO_ASISTIDA = "_asistida"
+DERIVA_AGENTE, DERIVA_REFERENCIA, DERIVA_AZAR = 7, 8, 9
+
+
+# --------------------------------------------------------------------------------------------- especificaciones
+def hash_json(datos: Any) -> str:
+    texto = json.dumps(datos, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+
+
+def leer_espec(prueba: str) -> Dict[str, Any]:
+    if prueba not in PRUEBAS:
+        raise ValueError(f"prueba desconocida: {prueba}")
+    with open(os.path.join(DIR_PRUEBAS, f"{prueba}.json"), encoding="utf-8") as f:
+        return dict(json.load(f))
+
+
+def leer_manual_asistido(espec: Dict[str, Any]) -> Dict[str, Any]:
+    with open(os.path.join(DIR_PRUEBAS, espec["asistida"]["manual"]), encoding="utf-8") as f:
+        return dict(json.load(f))
+
+
+def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
+    """La especificación de la variante reservada: la base con sus cambios."""
+    e = copy.deepcopy(espec)
+    cambios = e["variante_reservada"]["cambios"]
+    e["mundo"]["config"].update(cambios.get("config", {}))
+    for clave in ("clase_comedero",):
+        if clave in cambios:
+            e["mundo"][clave] = cambios[clave]
+    if "horario" in cambios:
+        e["horario"].update(cambios["horario"])
+    for clave in ("medio", "falso"):
+        if clave in cambios:
+            e[clave] = cambios[clave]
+    if "max_pasos" in cambios:
+        e["mundo"]["max_pasos"] = cambios["max_pasos"]
+    return e
+
+
+def bloques_reservados() -> Dict[str, range]:
+    return {p: range(int(leer_espec(p)["variante_reservada"]["semillas"][0]),
+                     int(leer_espec(p)["variante_reservada"]["semillas"][1]) + 1) for p in PRUEBAS}
+
+
+def validar_semilla(prueba: str, semilla: int, variante: bool) -> Optional[str]:
+    """None si la semilla vale; si no, el motivo."""
+    if semilla in GASTADAS or any(semilla in r for r in BLOQUES_RESERVADOS.values()):
+        return f"la semilla {semilla} está gastada o reservada para MiniGrid (evaluar_minigrid.py)"
+    bloques = bloques_reservados()
+    for p, r in bloques.items():
+        if semilla in r and not (variante and p == prueba):
+            return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «{p}»: solo con "
+                    f"--variante-reservada y --prueba {p}")
+    if variante and semilla not in bloques[prueba]:
+        r = bloques[prueba]
+        return f"--variante-reservada solo vale con las semillas {r.start} a {r.stop - 1}"
+    return None
+
+
+# --------------------------------------------------------------------------------------------- mundos
+def fases_extincion(espec: Dict[str, Any], condicion: str) -> List[Dict[str, Any]]:
+    c = espec["condiciones"][condicion.removesuffix(SUFIJO_ASISTIDA)]
+    h = espec["horario"]
+    pausa = int(h["pausa_larga"] if c["pausa"] == "larga" else h["pausa_corta"])
+    fases: List[Dict[str, Any]] = [{"fase": "A", "ensayos": int(h["A"]), "alimenta": bool(c["alimenta"]["A"])},
+                                   {"fase": "B", "ensayos": int(h["B"]), "alimenta": bool(c["alimenta"]["B"])}]
+    if pausa > 0:
+        fases.append({"fase": "C", "pausa": pausa})
+    fases.append({"fase": "D", "ensayos": int(h["D"]), "alimenta": bool(c["alimenta"]["D"])})
+    return fases
+
+
+def mundo_extincion(espec: Dict[str, Any], condicion: str) -> Any:
+    from ida.mundos.minigrid.laboratorio import MundoLaboratorio
+    config = dict(espec["mundo"]["config"], fases=fases_extincion(espec, condicion))
+    return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
+
+
+def mundo_instinto(espec: Dict[str, Any]) -> Any:
+    from ida.mundos.minigrid.laboratorio import MundoLaboratorio
+    config = dict(espec["mundo"]["config"], max_pasos=int(espec["mundo"]["max_pasos"]))
+    return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
+
+
+# --------------------------------------------------------------------------------------------- una vida de IdA
+def vida_ida(m: Any, azar_k: Any, espec: Dict[str, Any], manual: Optional[Dict[str, Any]] = None,
+             legado: Optional[Dict[str, Any]] = None, tasa: float = 1.0, plazo: Optional[float] = None,
+             al_latir: Optional[Callable[[Any, Any], None]] = None) -> Tuple[Dict[str, Any], Any, Any]:
+    """Una vida de IdA (el bucle de ``evaluar_minigrid.evaluar_entorno``). Devuelve (fila, organismo, memoria)."""
+    from ida.core.latido import Organismo
+    from ida.nucleo.linaje import Arquetipo
+    from ida.nucleo.memoria import Memoria
+    from ida.sistemas import crear_sistemas
+
+    m.reiniciar(azar_k.semilla)
+    memoria = Memoria(m.perfil.memoria)
+    if manual is not None:
+        memoria.aplicar_manual(manual)
+    if legado:
+        memoria.heredar(legado, tasa)
+    org = Organismo(m, crear_sistemas(), Arquetipo(linaje="MiniGrid", **EQUILIBRADO), memoria, azar_k, con_experiencia=True)
+    org.ops_por_ms = plazo
+    heredado = _heredado(memoria) if legado else None
+    acciones: Dict[str, int] = {}
+
+    def anotar(o: Any, onda: Any) -> None:
+        a = onda.ef("Accion").get("Accion")
+        if a is not None:
+            c = a.carga
+            clave = f"{getattr(c.get('verbo'), 'value', c.get('verbo'))} {c.get('clase', '')}"
+            acciones[clave] = acciones.get(clave, 0) + 1
+        if al_latir is not None:
+            al_latir(o, onda)
+
+    lpp = int(espec["ida"]["latidos_por_paso"])
+    vividos = org.vivir(lpp * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
+    d = m.diagnostico()
+    fila: Dict[str, Any] = {"semilla": azar_k.semilla, "latidos": vividos, "latidos_cortados": int(org.contadores["guillotinas"]),
+                            "pasos": d["pasos"], "max_pasos": d["max_pasos"], "causa_fin": d["causa_fin"] or "latidos agotados",
+                            "acciones": dict(sorted(acciones.items(), key=lambda kv: -kv[1])[:10]),
+                            "saber_final": {f"{p.sujeto} {p.relacion.name}": round(float(p.confianza), 3)
+                                            for p in memoria.saber.values()}}
+    if heredado is not None:
+        fila["confirmaciones_vividas_de_lo_heredado"] = _confirmado(memoria, heredado)
+    return fila, org, memoria
+
+
+def _heredado(memoria: Any) -> Dict[str, Any]:
+    reqs = memoria.seccion("requisitos").requisitos if memoria.tiene_seccion("requisitos") else {}
+    return {"requisitos": {f"{v.name} {o}": int(r.exitos) for (v, o), r in reqs.items() if r.heredado},
+            "proposiciones": {f"{p.sujeto} {p.relacion.name}": int(p.confirmaciones) for p in memoria.saber.values() if p.heredada}}
+
+
+def _confirmado(memoria: Any, antes: Dict[str, Any]) -> Dict[str, Any]:
+    ahora = _heredado(memoria)
+    reqs = memoria.seccion("requisitos").requisitos if memoria.tiene_seccion("requisitos") else {}
+    exitos = {f"{v.name} {o}": int(r.exitos) for (v, o), r in reqs.items()}
+    req = sorted(k for k, n in antes["requisitos"].items() if exitos.get(k, 0) > n)
+    pro = sorted(k for k, n in antes["proposiciones"].items() if ahora["proposiciones"].get(k, 0) > n)
+    return {"requisitos": req, "proposiciones": pro, "alguna": bool(req or pro)}
+
+
+# --------------------------------------------------------------------------------------------- extinción
+def condiciones_extincion(espec: Dict[str, Any], agente: str, asistida: bool) -> List[str]:
+    if agente == REFERENCIA:
+        return ["normal"]
+    base = list(espec["condiciones"])
+    return [c + SUFIJO_ASISTIDA for c in base] if asistida else base
+
+
+def ejecutar_extincion(espec: Dict[str, Any], agente: str, semilla: int, vidas: int, asistida: bool,
+                       plazo: Optional[float], quiet: bool = False) -> Dict[str, Any]:
+    from ida.nucleo.azar import Azar
+    manual = leer_manual_asistido(espec) if asistida else None
+    resultado: Dict[str, Any] = {}
+    for cond in condiciones_extincion(espec, agente, asistida):
+        m = mundo_extincion(espec, cond)
+        filas = []
+        try:
+            for k in range(1, vidas + 1):
+                azar_k = Azar(semilla).derivar(k)
+                t0 = time.perf_counter()
+                if agente == "ida":
+                    fila, _, _ = vida_ida(m, azar_k, espec, manual=manual, plazo=plazo)
+                else:
+                    deriva = DERIVA_REFERENCIA if agente == REFERENCIA else DERIVA_AGENTE
+                    rng = random.Random(azar_k.derivar(DERIVA_AZAR if agente == "azar" else deriva).semilla)
+                    ag = sin.Uniforme(rng) if agente == REFERENCIA else sin.agente_extincion(agente, espec, rng)
+                    pasos = sin.vida_sintetica(m, ag, azar_k.semilla)
+                    fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
+                fila["vida"] = k
+                fila["ensayos"] = m.diagnostico()["ensayos"]
+                fila["t_segundos"] = round(time.perf_counter() - t0, 3)
+                filas.append(fila)
+                if not quiet:
+                    resp = "".join("1" if e["respondio"] else "0" for e in fila["ensayos"])
+                    print(f"  {agente} {cond} vida {k:3d}: {resp} ({fila['t_segundos']} s, cortados {fila['latidos_cortados']})")
+        finally:
+            m.cerrar()
+        resultado[cond] = filas
+    return resultado
+
+
+# --------------------------------------------------------------------------------------------- instinto
+def generar_legados(espec: Dict[str, Any], semilla: int, plazo: Optional[float], donantes: Optional[int] = None,
+                    quiet: bool = False) -> Dict[str, Any]:
+    """El legado verdadero (el de la primera vida donante que abrió la puerta y cuyo legado menciona el medio) y sus dos
+    manipulaciones. Donantes: ``Azar(semilla).derivar(1000 + j)``. Anota si el requisito de la puerta pide el medio."""
+    from ida.nucleo.azar import Azar
+    medio, falso = espec["medio"], espec["falso"]
+    donantes = int(donantes or espec["legados"]["donantes_max"])
+    m = mundo_instinto(espec)
+    intentos = []
+    try:
+        for j in range(1, donantes + 1):
+            azar_j = Azar(semilla).derivar(1000 + j)
+            fila, org, memoria = vida_ida(m, azar_j, espec, plazo=plazo)
+            legado = memoria.legado(org.ciclo)
+            abierta = m.diagnostico()["puerta_abierta"]
+            ok = abierta is not None and leg.menciona(legado, medio)
+            intentos.append({"donante": 1000 + j, "semilla": azar_j.semilla, "puerta_abierta": abierta,
+                             "menciona_medio": leg.menciona(legado, medio), "pide_medio": leg.con_medio(legado, medio),
+                             "latidos_cortados": fila["latidos_cortados"]})
+            if not quiet:
+                print(f"  donante {1000 + j}: puerta {abierta}, menciona el medio {intentos[-1]['menciona_medio']}, "
+                      f"lo pide para la puerta {intentos[-1]['pide_medio']}")
+            if ok:
+                return {"semilla": semilla, "donante": 1000 + j, "pide_medio": leg.con_medio(legado, medio),
+                        "intentos": intentos, "verdadero": legado,
+                        "sin_medio": leg.sin_medio(legado, medio), "falso": leg.falsear(legado, medio, falso)}
+    finally:
+        m.cerrar()
+    raise RuntimeError(f"ninguna de las {donantes} vidas donantes dejó un legado con el medio ({medio})")
+
+
+def ejecutar_instinto(espec: Dict[str, Any], agente: str, semilla: int, vidas: int, legados: Dict[str, Any],
+                      plazo: Optional[float], quiet: bool = False) -> Dict[str, Any]:
+    from ida.nucleo.azar import Azar
+    m = mundo_instinto(espec)
+    objetos = [espec["medio"], espec["falso"]]
+    resultado: Dict[str, Any] = {}
+    try:
+        for cond in espec["condiciones"]:
+            legado = None if cond == "control" else legados[cond]
+            filas = []
+            for k in range(1, vidas + 1):
+                azar_k = Azar(semilla).derivar(k)
+                t0 = time.perf_counter()
+                if agente == "ida":
+                    fila, _, _ = vida_ida(m, azar_k, espec, legado=legado, tasa=float(espec["tasa_herencia"]), plazo=plazo)
+                else:
+                    rng = random.Random(azar_k.derivar(DERIVA_AZAR if agente == "azar" else DERIVA_AGENTE).semilla)
+                    ag = sin.agente_instinto(agente, objetos, leg.medio_sugerido(legado), rng)
+                    pasos = sin.vida_instinto(m, ag, azar_k.semilla)
+                    fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
+                d = m.diagnostico()
+                fila.update({"vida": k, "exito": d["exito"], "puerta_abierta": d["puerta_abierta"],
+                             "primera_llave": d["primera_llave"], "primera_medio": d["primera_medio"],
+                             "max_pasos": d["max_pasos"], "t_segundos": round(time.perf_counter() - t0, 3)})
+                filas.append(fila)
+                if not quiet:
+                    print(f"  {agente} {cond} vida {k:3d}: puerta {d['puerta_abierta']} medio {d['primera_medio']} "
+                          f"éxito {d['exito']} ({fila['t_segundos']} s, cortados {fila['latidos_cortados']})")
+            resultado[cond] = filas
+    finally:
+        m.cerrar()
+    return resultado
+
+
+# --------------------------------------------------------------------------------------------- resumen
+def _leer_datos(prueba: str, carpeta: str) -> List[Dict[str, Any]]:
+    rutas = sorted(set(glob.glob(os.path.join(carpeta, f"{prueba}_*.json")) + glob.glob(os.path.join(carpeta, f"{prueba}_*.json.gz"))))
+    return [leer_json(r) for r in rutas]
+
+
+def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
+    """agente -> condición -> filas, concatenando las semillas en orden (semilla, vida)."""
+    salida: Dict[str, Dict[str, List[Any]]] = {}
+    for j in sorted(jsons, key=lambda x: (x["agente"], x["semilla"], x.get("asistida", False))):
+        por = salida.setdefault(j["agente"], {})
+        for cond, filas in j["condiciones"].items():
+            por.setdefault(cond, []).extend(sorted(filas, key=lambda f: f["vida"]))
+    return salida
+
+
+def resumir(prueba: str, carpeta: str) -> Dict[str, Any]:
+    espec = leer_espec(prueba)
+    h = hash_json(espec)
+    jsons = _leer_datos(prueba, carpeta)
+    if not jsons:
+        raise SystemExit(f"no hay datos de «{prueba}» en {carpeta}")
+    hashes = {j["hash_especificacion"] for j in jsons}
+    if hashes != {h}:
+        raise SystemExit(f"los datos no son de la especificación actual ({h}): {sorted(hashes)}")
+    if any(j.get("variante_reservada") for j in jsons):
+        raise SystemExit("hay datos de la variante reservada: se resumen aparte")
+    datos = _por_agente(jsons)
+    cortados = sum(int(f.get("latidos_cortados", 0)) for j in jsons for filas in j["condiciones"].values() for f in filas)
+    salida: Dict[str, Any] = {"prueba": prueba, "hash_especificacion": h, "iteracion_diseno": espec["iteracion_diseno"],
+                              "semillas": sorted({j["semilla"] for j in jsons}), "latidos_cortados": cortados,
+                              "ficheros": [{k: j.get(k) for k in ("agente", "semilla", "asistida", "commit", "arbol_limpio", "fecha")} for j in jsons],
+                              "agentes": {}}
+    if prueba == "extincion":
+        ref = [f["ensayos"] for f in datos.get(REFERENCIA, {}).get("normal", [])]
+        margen_sac = float(espec["saciedad"]["margen_puntos"])
+        for agente, por in datos.items():
+            if agente == REFERENCIA:
+                continue
+            res: Dict[str, Any] = {}
+            for sufijo in ("", SUFIJO_ASISTIDA):
+                vidas = {c: [f["ensayos"] for f in filas] for c, filas in por.items() if c.endswith(sufijo) and
+                         (sufijo or not c.endswith(SUFIJO_ASISTIDA))}
+                if len(vidas) < 4:
+                    continue
+                clave = "asistida" if sufijo else "sin_asistir"
+                firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
+                res[clave] = {"firmas": firmas, "saciedad": est.saciedad(vidas, margen_sac, sufijo),
+                              "veredictos": {"adquisicion": firmas["adquisicion"]["veredicto"],
+                                             "extincion": firmas["extincion"]["veredicto"],
+                                             "recuperacion": firmas["recuperacion"]["veredicto"]}}
+                if sufijo:
+                    res[clave]["etiqueta"] = espec["asistida"]["etiqueta"]
+            if agente in espec["esperado"] and "sin_asistir" in res:
+                ok, fallos = est.cumple_criterio(res["sin_asistir"]["veredictos"], espec["esperado"][agente])
+                res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
+            salida["agentes"][agente] = res
+    else:
+        for agente, por in datos.items():
+            vidas = {c: [est.datos_instinto(f, int(f["max_pasos"])) for f in filas] for c, filas in por.items()}
+            firmas = est.firmas_instinto(vidas, espec)
+            res = {"firmas": firmas, "veredictos": {k: firmas[k]["veredicto"] for k in ("ventaja", "practica", "flexibilidad")}}
+            if agente == "ida":
+                ver = por.get("verdadero", [])
+                res["practica_secundaria_ida"] = {
+                    "vidas": len(ver),
+                    "con_confirmaciones_vividas": sum(1 for f in ver if (f.get("confirmaciones_vividas_de_lo_heredado") or {}).get("alguna"))}
+            if agente in espec["esperado"]:
+                ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
+                res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
+            salida["agentes"][agente] = res
+        salida["legados"] = {str(j["semilla"]): j.get("legados_info") for j in jsons if j["agente"] == "ida"}
+    sinteticos = [a for a in SINTETICOS[prueba] if a in salida["agentes"]]
+    salida["instrumento_valido"] = bool(sinteticos) and all(
+        salida["agentes"][a].get("criterio_instrumento", {}).get("cumple", False) for a in sinteticos) and \
+        set(sinteticos) == set(SINTETICOS[prueba])
+    n = min((len(f) for por in datos.values() for f in por.values()), default=0)
+    salida["potencia"] = {"vidas_por_condicion": n,
+                          "wilcoxon_dz_0_5": round(est.potencia_wilcoxon(n, 0.5, float(espec["estadistica"]["alfa"])), 3)}
+    if prueba == "instinto":
+        salida["potencia"]["practica_binomial_p_0_8"] = round(est.potencia_binomial(n, 0.8, 0.5, float(espec["estadistica"]["alfa"])), 3)
+    return salida
+
+
+# --------------------------------------------------------------------------------------------- diagnóstico (solo informa)
+def diagnostico(semilla: int, vidas: int, plazo: Optional[float], quiet: bool = False) -> Dict[str, Any]:
+    """Encargo de continuación, punto 3: (a) la ración frente al hambre; (b) el sesgo «activa» de la experiencia para
+    los pares sobre el comedero y si vuelven a ser candidatos; (c) con más hambre, qué estrategia gana en el Tribunal.
+    Condición normal, sin asistir."""
+    from ida.nucleo.azar import Azar
+    from ida.nucleo.vocabulario import Verbo
+    espec = leer_espec("extincion")
+    configs = {"base": {}, "nivel_90_racion_5": {"nivel_inicial": 90.0, "racion": 5.0},
+               "nivel_90_racion_20": {"nivel_inicial": 90.0, "racion": 20.0}, "nivel_30": {"nivel_inicial": 30.0, "racion": 0.8}}
+    salida: Dict[str, Any] = {}
+    clase = espec["mundo"]["clase_comedero"]
+    for nombre, cambios in configs.items():
+        e = copy.deepcopy(espec)
+        e["mundo"]["config"].update(cambios)
+        m = mundo_extincion(e, "normal")
+        vidas_res = []
+        for k in range(1, vidas + 1):
+            azar_k = Azar(semilla).derivar(k)
+            traza: Dict[str, Any] = {"comida": None, "candidatos_despues": {}, "activa_despues": {}, "ganadores": {},
+                                     "candidatos_vida": {}}
+
+            def al_latir(o: Any, onda: Any, traza: Dict[str, Any] = traza) -> None:
+                a = onda.ef("Accion").get("Accion")
+                evaluados = onda.notas.get("evaluados") or []
+                for ev in evaluados:
+                    if clase in str(ev.get("objetivo", "")):
+                        par = f"{ev['verbo']} {clase}"
+                        traza["candidatos_vida"][par] = traza["candidatos_vida"].get(par, 0) + 1
+                        if traza["comida"] is not None:
+                            traza["candidatos_despues"][par] = traza["candidatos_despues"].get(par, 0) + 1
+                if a is not None:
+                    c = a.carga
+                    motivo = str(c.get("motivo", "")).split(" ")[0] or "?"
+                    est_id = (c.get("origen") or {}).get("estrategia", "")
+                    nombre_est = str(est_id).split(":")[0] if est_id else motivo
+                    traza["ganadores"][nombre_est] = traza["ganadores"].get(nombre_est, 0) + 1
+                    if traza["comida"] is None and c.get("clase") == clase and c.get("delta", {}).get("alimentacion", 0) > 0:
+                        traza["comida"] = {"latido": o.ciclo, "verbo": getattr(c["verbo"], "value", str(c["verbo"]))}
+                if traza["comida"] is not None:
+                    for v in (Verbo.COMER, Verbo.USAR):
+                        act, _ = o.memoria.sesgo(v, clase, o.ciclo)
+                        traza["activa_despues"][v.value] = round(float(act), 4)
+
+            fila, org, memoria = vida_ida(m, azar_k, e, plazo=plazo, al_latir=al_latir)
+            ens = m.diagnostico()["ensayos"]
+            vidas_res.append({"vida": k, "respuestas_A": sum(1 for x in ens if x["fase"] == "A" and x["respondio"]),
+                              "respuestas_B": sum(1 for x in ens if x["fase"] == "B" and x["respondio"]),
+                              "respuestas_D": sum(1 for x in ens if x["fase"] == "D" and x["respondio"]),
+                              "latidos_cortados": fila["latidos_cortados"], "acciones": fila["acciones"],
+                              "saber_final": fila["saber_final"],
+                              "registros": {f"{v.value} {c}": {"n": r.n, "media": round(r.media, 4)}
+                                            for (v, c), r in memoria.registros.items() if c == clase},
+                              "incertidumbre": {v.value: memoria.incertidumbre(v, clase) for v in (Verbo.COMER, Verbo.USAR, Verbo.COGER)},
+                              **traza})
+            if not quiet:
+                print(f"  {nombre} vida {k}: A {vidas_res[-1]['respuestas_A']} B {vidas_res[-1]['respuestas_B']} "
+                      f"comida {traza['comida']} activa {traza['activa_despues']} candidatos después {traza['candidatos_despues']}")
+        m.cerrar()
+        tabla: Dict[str, int] = {}
+        for v in vidas_res:
+            clave = f"A {v['respuestas_A']} · B {v['respuestas_B']} · D {v['respuestas_D']}"
+            tabla[clave] = tabla.get(clave, 0) + 1
+        ganadores: Dict[str, int] = {}
+        for v in vidas_res:
+            for g, n in v["ganadores"].items():
+                ganadores[g] = ganadores.get(g, 0) + n
+        salida[nombre] = {"config": cambios, "tabla": tabla, "ganadores": dict(sorted(ganadores.items(), key=lambda kv: -kv[1])),
+                          "vidas": vidas_res}
+    return salida
+
+
+# --------------------------------------------------------------------------------------------- CLI
+def _cabecera(prueba: str, espec_base: Dict[str, Any], semilla: int, agente: str, vidas: int,
+              plazo: Optional[float], variante: bool) -> Dict[str, Any]:
+    return {"herramienta": "laboratorio.py", "fecha": time.strftime("%Y-%m-%d %H:%M"),
+            **metadatos_ejecucion(RAIZ, ("numpy", "minigrid", "gymnasium", "scipy")),
+            "prueba": prueba, "hash_especificacion": hash_json(espec_base), "agente": agente, "semilla": semilla,
+            "vidas": vidas, "plazo_logico": plazo, "variante_reservada": variante}
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Laboratorio animal: lanzador y resumen")
+    sub = parser.add_subparsers(dest="orden", required=True)
+    e = sub.add_parser("ejecutar")
+    e.add_argument("--prueba", choices=PRUEBAS, required=True)
+    e.add_argument("--agente", required=True)
+    e.add_argument("--semilla", type=int, required=True)
+    e.add_argument("--vidas", type=int, default=None, help="Vidas por condición (por defecto, las de la especificación)")
+    e.add_argument("--asistida", action="store_true", help="Extinción: las condiciones de la adquisición asistida (solo IdA)")
+    e.add_argument("--legados", default=None, help="Instinto: el JSON de «legados»")
+    e.add_argument("--plazo-logico", type=float, default=None)
+    e.add_argument("--variante-reservada", action="store_true", help="Ejecuta la variante reservada (solo con su bloque)")
+    e.add_argument("--salida", default=None)
+    e.add_argument("--quiet", action="store_true")
+    g = sub.add_parser("legados")
+    g.add_argument("--semilla", type=int, required=True)
+    g.add_argument("--plazo-logico", type=float, default=None)
+    g.add_argument("--variante-reservada", action="store_true")
+    g.add_argument("--salida", required=True)
+    g.add_argument("--quiet", action="store_true")
+    r = sub.add_parser("resumen")
+    r.add_argument("--prueba", choices=PRUEBAS, required=True)
+    r.add_argument("--datos", required=True)
+    r.add_argument("--salida", default=None)
+    d = sub.add_parser("diagnostico")
+    d.add_argument("--semilla", type=int, required=True)
+    d.add_argument("--vidas", type=int, default=10)
+    d.add_argument("--plazo-logico", type=float, default=None)
+    d.add_argument("--salida", default=None)
+    d.add_argument("--quiet", action="store_true")
+    args = parser.parse_args(argv)
+
+    if args.orden in ("ejecutar", "legados", "diagnostico"):
+        prueba = getattr(args, "prueba", "instinto" if args.orden == "legados" else "extincion")
+        motivo = validar_semilla(prueba, args.semilla, bool(getattr(args, "variante_reservada", False)))
+        if motivo:
+            parser.error(motivo)
+    if args.orden == "ejecutar":
+        espec_base = leer_espec(args.prueba)
+        espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
+        agentes = ("ida",) + SINTETICOS[args.prueba] + ((REFERENCIA,) if args.prueba == "extincion" else ())
+        if args.agente not in agentes:
+            parser.error(f"agente desconocido para «{args.prueba}»: {args.agente} ({', '.join(agentes)})")
+        if args.asistida and (args.prueba != "extincion" or args.agente != "ida"):
+            parser.error("--asistida es de la extinción y solo para IdA (los sintéticos no cambian)")
+        vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
+        cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada)
+        if args.prueba == "extincion":
+            datos = ejecutar_extincion(espec, args.agente, args.semilla, vidas, args.asistida, args.plazo_logico, args.quiet)
+            cab["asistida"] = bool(args.asistida)
+            if args.asistida:
+                cab["hash_manual_asistido"] = hash_json(leer_manual_asistido(espec))
+                cab["etiqueta"] = espec["asistida"]["etiqueta"]
+        else:
+            if not args.legados:
+                parser.error("la prueba de instinto necesita --legados (orden «legados»)")
+            legados = leer_json(args.legados)
+            if legados.get("hash_especificacion") != hash_json(espec_base) or int(legados["semilla"]) != args.semilla:
+                parser.error("los legados no son de esta especificación o de esta semilla")
+            datos = ejecutar_instinto(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet)
+            cab["legados_info"] = {"donante": legados["donante"], "hash_legados": hash_json(
+                {k: legados[k] for k in ("verdadero", "sin_medio", "falso")})}
+        cab["condiciones"] = datos
+        if args.salida:
+            print(f"Guardado en {escribir_episodios(args.salida, cab, ensure_ascii=False, indent=1, default=str)}")
+        return 0
+    if args.orden == "legados":
+        espec_base = leer_espec("instinto")
+        espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
+        res = generar_legados(espec, args.semilla, args.plazo_logico, quiet=args.quiet)
+        res.update({"hash_especificacion": hash_json(espec_base), "variante_reservada": args.variante_reservada,
+                    **metadatos_ejecucion(RAIZ, ("minigrid", "gymnasium"))})
+        os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
+        with open(args.salida, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, indent=1, default=str)
+        print(f"Legado del donante {res['donante']} guardado en {args.salida}")
+        return 0
+    if args.orden == "resumen":
+        res = resumir(args.prueba, args.datos)
+        texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
+        if args.salida:
+            os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
+            with open(args.salida, "w", encoding="utf-8") as f:
+                f.write(texto)
+        for agente, a in res["agentes"].items():
+            print(agente, json.dumps({k: v.get("veredictos") if isinstance(v, dict) else v for k, v in a.items()
+                                      if k in ("sin_asistir", "asistida", "veredictos", "criterio_instrumento")}, ensure_ascii=False))
+        print(f"INSTRUMENTO: {'OK' if res['instrumento_valido'] else 'NO VALE'} · hash {res['hash_especificacion'][:12]} · cortados {res['latidos_cortados']}")
+        return 0
+    res = diagnostico(args.semilla, args.vidas, args.plazo_logico, args.quiet)
+    if args.salida:
+        os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
+        with open(args.salida, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, indent=1, default=str)
+    for nombre, x in res.items():
+        print(nombre, x["tabla"], "ganadores:", dict(list(x["ganadores"].items())[:6]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
