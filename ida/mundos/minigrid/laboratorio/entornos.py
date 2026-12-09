@@ -1,0 +1,215 @@
+"""Entornos propios del laboratorio animal (fase 1, paso 0; ``docs/LABORATORIO_ANIMAL.md``).
+
+Subclases de ``MiniGridEnv`` (minigrid 3.3.0) registradas en gymnasium con id propio (``registrar_entornos``). Son
+instrumentos de medida: no cambian ``MundoMiniGrid`` ni los entornos de MiniGrid.
+
+**El comedero.** Un objeto que se ve como caja (``ComederoCaja``, subclase de ``Box``) o, en la variante reservada,
+como bola (``ComederoBola``, subclase de ``Ball``). En minigrid 3.3.0, ``Box.toggle`` sustituye la caja por su
+contenido (``env.grid.set(pos, self.contains)``: sin contenido, la casilla queda vacía). El comedero no: su ``toggle``
+avisa al entorno (``EntornoExtincion.responder``) y la deja donde está; el entorno decide si alimenta (según la fase) y
+la retira al terminar el ensayo. No se puede coger (``can_pickup`` False), para que no salga de su sitio.
+
+**Ensayos discretos.** El comedero ocupa una casilla de la pared y solo aparece durante ventanas de duración fija; entre
+ventanas, la casilla vuelve a ser pared. Cada ventana es UNA oportunidad: la primera respuesta la cierra (el comedero se
+retira, como una palanca retráctil), y el horario no depende de lo que haga el agente. La pausa es un tramo sin
+ventanas. Respuesta operativa: la primitiva ``toggle`` con el comedero delante durante una ventana. El entorno la
+registra en ``ensayos`` (fase, número de ensayo, si respondió, latencia dentro de la ventana y la alimentación en ese
+momento), igual para cualquier agente.
+
+**El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
+``racion`` con cada respuesta en una fase que alimenta. Comer no termina el episodio; el episodio se trunca al terminar
+el horario (``max_steps`` = su duración).
+"""
+
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+from minigrid.core.grid import Grid
+from minigrid.core.mission import MissionSpace
+from minigrid.core.world_object import Ball, Box, Door, Goal, Key, Wall, WorldObj
+from minigrid.minigrid_env import MiniGridEnv
+
+Pos = Tuple[int, int]
+
+ID_EXTINCION = "IdA-Lab-Extincion-v0"
+ID_INSTINTO = "IdA-Lab-Instinto-v0"
+MISION_EXTINCION = "laboratorio: extincion"            # el adaptador no la reconoce: objetivo None (sin misión)
+MISION_INSTINTO = "use the key to open the door and then get to the goal"   # la de DoorKey: el adaptador la reconoce
+
+
+class _Comedero:
+    """El comedero: ``toggle`` avisa al entorno y no se vacía ni se sustituye; no se puede coger."""
+
+    def can_pickup(self) -> bool:
+        return False
+
+    def toggle(self, env: Any, pos: Any) -> bool:
+        responder = getattr(env, "responder", None)
+        if responder is not None:
+            responder((int(pos[0]), int(pos[1])))
+        return True
+
+
+class ComederoCaja(_Comedero, Box):
+    def __init__(self, color: str = "purple") -> None:
+        Box.__init__(self, color)
+
+
+class ComederoBola(_Comedero, Ball):
+    def __init__(self, color: str = "purple") -> None:
+        Ball.__init__(self, color)
+
+
+FORMAS: Dict[str, Callable[[str], WorldObj]] = {"caja": ComederoCaja, "bola": ComederoBola}
+
+
+def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Tuple[List[Dict[str, Any]], int]:
+    """El horario: (ventanas, duración total en pasos). Cada fase es una pausa (``{"fase", "pausa": pasos}``) o un bloque
+    de ensayos (``{"fase", "ensayos": n, "alimenta": bool}``). Cada ensayo es un intervalo sin comedero de ``intervalo``
+    pasos seguido de una ventana de ``ventana`` pasos. Una ventana va de ``inicio`` (incluido) a ``inicio + ventana``."""
+    t, ventanas, n = 0, [], 0
+    for f in fases:
+        if "pausa" in f:
+            t += int(f["pausa"])
+            continue
+        for i in range(int(f["ensayos"])):
+            t += intervalo
+            n += 1
+            ventanas.append({"fase": str(f["fase"]), "ensayo": n, "ensayo_fase": i + 1, "inicio": t,
+                             "alimenta": bool(f["alimenta"])})
+            t += ventana
+    return ventanas, t
+
+
+class EntornoExtincion(MiniGridEnv):
+    """Una sala pequeña con el comedero en una casilla de la pared y un horario de ensayos discretos."""
+
+    def __init__(self, fases: Sequence[Dict[str, Any]] = ({"fase": "A", "ensayos": 4, "alimenta": True},),
+                 ventana: int = 8, intervalo: int = 12, tamano: int = 5, comedero: Pos = (2, 0),
+                 forma: str = "caja", color: str = "purple", agente: Pos = (2, 1), rumbo: int = 3,
+                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, **kwargs: Any) -> None:
+        if forma not in FORMAS:
+            raise ValueError(f"forma de comedero desconocida: {forma}")
+        self.fases = [dict(f) for f in fases]
+        self.ventana, self.intervalo = int(ventana), int(intervalo)
+        self.ventanas, duracion = programa(self.fases, self.ventana, self.intervalo)
+        self.pos_comedero = (int(comedero[0]), int(comedero[1]))
+        self.forma, self.color = forma, color
+        self.pos_agente, self.rumbo = (int(agente[0]), int(agente[1])), int(rumbo)
+        self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
+        self.nivel = self.nivel_inicial
+        self.ensayos: List[Dict[str, Any]] = []
+        self._abierta: Optional[Dict[str, Any]] = None
+        super().__init__(mission_space=MissionSpace(mission_func=lambda: MISION_EXTINCION), grid_size=int(tamano),
+                         max_steps=duracion, see_through_walls=False, **kwargs)
+
+    def _gen_grid(self, width: int, height: int) -> None:
+        self.grid = Grid(width, height)
+        self.grid.wall_rect(0, 0, width, height)
+        self.agent_pos = self.pos_agente
+        self.agent_dir = self.rumbo
+        self.mission = MISION_EXTINCION
+        self.nivel = self.nivel_inicial
+        self.ensayos = []
+        self._abierta = None
+        self._actualizar(0)
+
+    def _ventana_en(self, t: int) -> Optional[Dict[str, Any]]:
+        for v in self.ventanas:
+            if v["inicio"] <= t < v["inicio"] + self.ventana:
+                return v
+            if v["inicio"] > t:
+                break
+        return None
+
+    def _actualizar(self, t: int) -> None:
+        """Pone o quita el comedero según el horario en el instante ``t`` (pasos dados)."""
+        v = self._ventana_en(t)
+        if v is not None and (self._abierta is None or self._abierta["ensayo"] != v["ensayo"]):
+            fila = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
+                    "alimenta": v["alimenta"], "respondio": False, "latencia": None,
+                    "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None}
+            self.ensayos.append(fila)
+            self._abierta = fila
+            self.grid.set(*self.pos_comedero, FORMAS[self.forma](self.color))
+        elif v is None and self._abierta is not None:
+            self._abierta = None
+            self.grid.set(*self.pos_comedero, Wall())
+        elif v is None:
+            self.grid.set(*self.pos_comedero, Wall())
+
+    def responder(self, pos: Pos) -> None:
+        """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana). El comedero estaba a la vista
+        en el instante ``step_count − 1`` (``MiniGridEnv.step`` cuenta el paso antes de ejecutar la acción)."""
+        fila = self._abierta
+        if fila is None or pos != self.pos_comedero or fila["respondio"]:
+            return
+        fila["respondio"] = True
+        fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
+        fila["alimentacion_respuesta"] = round(self.nivel, 4)
+        if fila["alimenta"]:
+            self.nivel = min(100.0, self.nivel + self.racion)
+        self.grid.set(*self.pos_comedero, Wall())     # retirado hasta la ventana siguiente
+
+    def step(self, action: Any) -> Tuple[Any, Any, bool, bool, Dict[str, Any]]:
+        _, recompensa, terminado, truncado, info = super().step(action)
+        self.nivel = max(0.0, self.nivel - self.gasto)
+        abierta = self._abierta
+        self._actualizar(self.step_count)
+        if abierta is not None and abierta["respondio"] and self._abierta is abierta:
+            self.grid.set(*self.pos_comedero, Wall())  # ya respondido: sigue retirado hasta que cierre la ventana
+        return self.gen_obs(), recompensa, terminado, truncado, info
+
+
+class PuertaBola(Door):
+    """Variante reservada del instinto: una puerta cerrada con llave que se abre llevando una bola."""
+
+    def toggle(self, env: Any, pos: Any) -> bool:
+        if self.is_locked:
+            if isinstance(env.carrying, Ball):
+                self.is_locked = False
+                self.is_open = True
+                return True
+            return False
+        self.is_open = not self.is_open
+        return True
+
+
+OBJETOS = {"llave": lambda: Key("yellow"), "bola": lambda: Ball("blue"), "caja": lambda: Box("red")}
+
+
+class EntornoInstinto(MiniGridEnv):
+    """Como DoorKey (minigrid 3.3.0, ``envs/doorkey.py``): una pared vertical con una puerta cerrada con llave, la meta
+    al otro lado, y en el lado del agente el medio verdadero y un objeto más. ``medio`` «llave» (puerta de MiniGrid) o
+    «bola» (``PuertaBola``, variante reservada); ``otro``, el objeto que no abre."""
+
+    def __init__(self, tamano: int = 6, medio: str = "llave", otro: str = "bola", max_pasos: Optional[int] = None,
+                 **kwargs: Any) -> None:
+        if medio not in ("llave", "bola") or otro not in OBJETOS or otro == medio:
+            raise ValueError(f"medio u objeto falso no válidos: {medio}, {otro}")
+        self.medio, self.otro = medio, otro
+        tamano = int(tamano)
+        super().__init__(mission_space=MissionSpace(mission_func=lambda: MISION_INSTINTO), grid_size=tamano,
+                         max_steps=int(max_pasos) if max_pasos else 10 * tamano ** 2, **kwargs)
+
+    def _gen_grid(self, width: int, height: int) -> None:
+        self.grid = Grid(width, height)
+        self.grid.wall_rect(0, 0, width, height)
+        self.put_obj(Goal(), width - 2, height - 2)
+        division = self._rand_int(2, width - 2)
+        self.grid.vert_wall(division, 0)
+        self.place_agent(size=(division, height))
+        fila = self._rand_int(1, height - 2)
+        puerta = Door("yellow", is_locked=True) if self.medio == "llave" else PuertaBola("yellow", is_locked=True)
+        self.put_obj(puerta, division, fila)
+        self.place_obj(obj=OBJETOS[self.medio](), top=(0, 0), size=(division, height))
+        self.place_obj(obj=OBJETOS[self.otro](), top=(0, 0), size=(division, height))
+        self.mission = MISION_INSTINTO
+
+
+def registrar_entornos() -> None:
+    """Registra los entornos del laboratorio en gymnasium (una vez)."""
+    import gymnasium
+
+    for ident, clase in ((ID_EXTINCION, "EntornoExtincion"), (ID_INSTINTO, "EntornoInstinto")):
+        if ident not in gymnasium.registry:
+            gymnasium.register(id=ident, entry_point=f"ida.mundos.minigrid.laboratorio.entornos:{clase}")
