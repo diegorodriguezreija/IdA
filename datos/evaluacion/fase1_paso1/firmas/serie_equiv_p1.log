@@ -1,0 +1,51 @@
+31: IDÉNTICO
+atribucion.credito_medio.zombi: 0.9744 → 1.0
+atribucion.pares.ninguna->ninguna: 13 → 11
+atribucion.pares.zombi->ninguna: 1 → <no presente en actual>
+atribucion.pares.zombi->zombi: 38 → 42
+causas_creidas.hambre: 2 → 1
+causas_creidas.sed: <no presente en base> → 1
+causas_muerte.hambre: 2 → 1
+causas_muerte.zombi: 9 → 10
+constantes.core.amplitud_agotada.ic_95[0]: 30.9307 → 31.9394
+constantes.core.amplitud_agotada.ic_95[1]: 47.5586 → 48.3878
+constantes.core.amplitud_agotada.media: 39.2447 → 40.1636
+constantes.core.uso_plazo.ic_95[0]: 0.4512 → 0.4472
+constantes.core.uso_plazo.ic_95[1]: 0.4689 → 0.4684
+constantes.core.uso_plazo.media: 0.46 → 0.4578
+constantes.s1.dano_100.ic_95[0]: 34.897 → 41.7238
+constantes.s1.dano_100.ic_95[1]: 58.9516 → 59.2051
+constantes.s1.dano_100.media: 46.9243 → 50.4644
+constantes.s1.deficit_max.ic_95[0]: 37.5882 → 39.3432
+constantes.s1.deficit_max.ic_95[1]: 52.2507 → 52.7878
+constantes.s1.deficit_max.media: 44.9194 → 46.0655
+constantes.s3.demostradas.ic_95[0]: 1.7578 → 1.7262
+constantes.s3.demostradas.ic_95[1]: 3.0755 → 2.9405
+constantes.s3.demostradas.media: 2.4167 → 2.3333
+por_episodio[9].constantes.s3.demostradas: 4 → 3
+[0].previos[2].confianza: 0.635 → 0.494
+[0].previos[2].peso: 2.0 → 1.0
+[0].previos[7].confianza: 0.635 → 0.494
+[0].previos[7].peso: 2.0 → 1.0
+[0].previos[7].sujeto: 'place_furnace' → 'place_stone'
+[0].previos[8].confianza: 0.494 → 0.405
+[0].previos[8].peso: 1.0 → 0.5
+[0].previos[8].sujeto: 'place_stone' → 'place_furnace'
+[1].previos[2].confianza: 0.607 → 0.54
+[1].previos[2].peso: 3.5 → 2.5
+[1].previos[7].confianza: 0.635 → 0.54
+[1].previos[7].peso: 2.0 → 2.5
+[1].previos[7].sujeto: 'place_furnace' → 'place_stone'
+[1].previos[8].confianza: 0.54 → 0.405
+[1].previos[8].peso: 2.5 → 0.5
+[1].previos[8].sujeto: 'place_stone' → 'place_furnace'
+[2].previos[4].confianza: 0.607 → 0.54
+[2].previos[4].peso: 3.5 → 2.5
+[2].previos[9].confianza: 0.635 → 0.54
+[2].previos[9].peso: 2.0 → 2.5
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA

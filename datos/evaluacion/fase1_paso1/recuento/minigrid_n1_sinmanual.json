@@ -1,0 +1,22 @@
+{
+ "mundo": "minigrid",
+ "argumentos": [
+  "--nivel",
+  "1",
+  "--semilla",
+  "31",
+  "--episodios",
+  "50",
+  "--plazo-logico",
+  "40",
+  "--sin-manual",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/paso1/recuento/minigrid_n1_sinmanual_eval.json"
+ ],
+ "cuenta": {
+  "COGER|no_ejecutada|-|*": 77,
+  "COGER|sin_efecto|-|*": 84,
+  "USAR|sin_efecto|-|*": 61
+ }
+}

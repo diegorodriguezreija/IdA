@@ -1,0 +1,24 @@
+hash it3 195e08f010591e321ad5f6bf77f6bd34b90e712fdc9880599f3a4ce979f93da0 3 | rama 195e08f010591e321ad5f6bf77f6bd34b90e712fdc9880599f3a4ce979f93da0 3
+== ida sin_asistir
+  adquisicion: media 0.0208 ic [-0.0007, 0.0424] no aparece  ->  0.0208 ic [-0.0007, 0.0424] no aparece
+  extincion: media 0.0 ic [0.0, 0.0] no aparece  ->  0.0 ic [0.0, 0.0] no aparece
+  recuperacion: no aparece -> no aparece
+  tasas normal {"A_fin": 0.025, "B_fin": 0.0083, "D_ini": 0.0056}  ->  {"A_fin": 0.025, "B_fin": 0.0042, "D_ini": 0.0}
+  tasas efecto_continuo {"A_fin": 0.025, "B_fin": 0.0083, "D_ini": 0.0056}  ->  {"A_fin": 0.025, "B_fin": 0.0042, "D_ini": 0.0}
+  tasas pausa_corta {"A_fin": 0.025, "B_fin": 0.0083, "D_ini": 0.0056}  ->  {"A_fin": 0.025, "B_fin": 0.0042, "D_ini": 0.0}
+  tasas sin_efecto {"A_fin": 0.025, "B_fin": 0.0083, "D_ini": 0.0056}  ->  {"A_fin": 0.025, "B_fin": 0.0042, "D_ini": 0.0}
+  saciedad dif B 0.122 -> 0.122
+== ida asistida
+  adquisicion: media 0.2958 ic [0.2592, 0.3325] aparece  ->  0.275 ic [0.2343, 0.3157] aparece
+  extincion: media 0.0 ic [0.0, 0.0] no aparece  ->  0.25 ic [0.2024, 0.2976] aparece
+  recuperacion: no aparece -> no aparece
+  tasas normal_asistida {"A_fin": 0.3, "B_fin": 0.3333, "D_ini": 0.6222}  ->  {"A_fin": 0.2792, "B_fin": 0.0583, "D_ini": 0.0056}
+  tasas efecto_continuo_asistida {"A_fin": 0.3, "B_fin": 0.3333, "D_ini": 0.6333}  ->  {"A_fin": 0.2792, "B_fin": 0.3083, "D_ini": 0.5722}
+  tasas pausa_corta_asistida {"A_fin": 0.3, "B_fin": 0.3333, "D_ini": 0.3333}  ->  {"A_fin": 0.2792, "B_fin": 0.0583, "D_ini": 0.0222}
+  tasas sin_efecto_asistida {"A_fin": 0.3125, "B_fin": 0.3333, "D_ini": 0.6167}  ->  {"A_fin": 0.0458, "B_fin": 0.0167, "D_ini": 0.0056}
+  saciedad dif B 0.833 -> 0.775
+positivo {'adquisicion': 'aparece', 'extincion': 'aparece', 'recuperacion': 'aparece'} -> {'adquisicion': 'aparece', 'extincion': 'aparece', 'recuperacion': 'aparece'}
+borrado {'adquisicion': 'aparece', 'extincion': 'aparece', 'recuperacion': 'no aparece'} -> {'adquisicion': 'aparece', 'extincion': 'aparece', 'recuperacion': 'no aparece'}
+habituacion {'adquisicion': 'aparece', 'extincion': 'no aparece', 'recuperacion': 'no aparece'} -> {'adquisicion': 'aparece', 'extincion': 'no aparece', 'recuperacion': 'no aparece'}
+azar {'adquisicion': 'no aparece', 'extincion': 'no aparece', 'recuperacion': 'no aparece'} -> {'adquisicion': 'no aparece', 'extincion': 'no aparece', 'recuperacion': 'no aparece'}
+instrumento True -> True cortados 0 0
