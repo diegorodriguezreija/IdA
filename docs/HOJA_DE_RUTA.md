@@ -8,15 +8,15 @@
 
 - **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,80 %; MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
 - **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control.
-- **Ahora:** parada de diseño (8/12/2026, unos dos días). Después, la fase 1 de la hoja a medio plazo.
+- **Ahora:** fase 1, paso 0 (laboratorio animal), en la rama `mundo/laboratorio-animal`. La parada de diseño se cerró el 8/12/2026.
 
 ## Parada de diseño
 
 | # | Qué | Estado |
 |---|---|---|
 | 1 | Hoja a medio plazo, mapa de la arquitectura, ideas g–l de VISION y modelo ligero de puertas | **Hecho** (8/12/2026, `b73e878`) |
-| 2 | Limpieza de la documentación: tres capas (visión, guía viva y registro en `historico/`), una página de resultados vigentes y esta hoja reescrita | En curso |
-| 3 | Guía de entrada para personas y agentes; `AGENTS.md` más corto; `CITATION.cff` al día | Pendiente |
+| 2 | Limpieza de la documentación: tres capas (visión, guía viva y registro en `historico/`), una página de resultados vigentes y esta hoja reescrita | **Hecho** (8/12/2026, `33dff2b`) |
+| 3 | Guía de entrada para personas y agentes; `AGENTS.md` más corto; `CITATION.cff` al día | **Hecho** (8/12/2026, `6aeb7ad`) |
 
 Lo que no quepa en el plazo pasa a [`PENDIENTES.md`](PENDIENTES.md).
 
@@ -26,9 +26,10 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 
 | # | Paso | Regla | Prueba dirigida | Estado |
 |---|---|---|---|---|
-| 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | Pendiente |
-| 1 | **USAR solo es éxito con efecto observable** (B16, error de medida del cuerpo) | — | Firmas; D17 solo si Crafter cambia | Pendiente |
-| 2 | **Extinción simétrica:** un fallo cuenta como evidencia en contra. Antes, E5 | R2 | Extinción y recuperación espontánea | Pendiente |
+| 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | En curso. Primera comprobación: IdA no adquiere la respuesta al comedero |
+| 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | Pendiente |
+| 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | Pendiente |
+| 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | Pendiente |
 | 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | Pendiente |
 | 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | Pendiente |
 | 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Pendiente |
