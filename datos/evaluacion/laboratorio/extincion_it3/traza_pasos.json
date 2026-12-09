@@ -1,0 +1,428 @@
+{
+ "31_1": {
+  "eventos": [
+   {
+    "latido": 62,
+    "verbo": "MOVER",
+    "objetivo": "celda_0_0",
+    "sobre": null,
+    "primitivas": [
+     "forward"
+    ],
+    "delta": {
+     "alimentacion": -0.04
+    },
+    "pasos_hasta_ahora": 67
+   },
+   {
+    "latido": 63,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "pasos_hasta_ahora": 69
+   }
+  ],
+  "pasos_del_latido": [
+   {
+    "step_count": 67,
+    "accion": 1,
+    "pos": [
+     2,
+     1
+    ],
+    "dir": 2,
+    "delante_pos": [
+     1,
+     1
+    ],
+    "delante_antes": "vacio",
+    "nivel_antes": 57.32,
+    "pos_despues": [
+     2,
+     1
+    ],
+    "dir_despues": 3,
+    "delante_pos_despues": [
+     2,
+     0
+    ],
+    "delante_despues": "caja",
+    "comedero_antes_de_accion": null,
+    "nivel_despues": 57.28
+   },
+   {
+    "step_count": 68,
+    "accion": 5,
+    "pos": [
+     2,
+     1
+    ],
+    "dir": 3,
+    "delante_pos": [
+     2,
+     0
+    ],
+    "delante_antes": "caja",
+    "nivel_antes": 57.28,
+    "pos_despues": [
+     2,
+     1
+    ],
+    "dir_despues": 3,
+    "delante_pos_despues": [
+     2,
+     0
+    ],
+    "delante_despues": "pared",
+    "comedero_antes_de_accion": null,
+    "nivel_despues": 57.56
+   }
+  ],
+  "paso_previo": {
+   "step_count": 66,
+   "accion": 2,
+   "pos": [
+    3,
+    1
+   ],
+   "dir": 2,
+   "delante_pos": [
+    2,
+    1
+   ],
+   "delante_antes": "vacio",
+   "nivel_antes": 57.36,
+   "pos_despues": [
+    2,
+    1
+   ],
+   "dir_despues": 2,
+   "delante_pos_despues": [
+    1,
+    1
+   ],
+   "delante_despues": "vacio",
+   "comedero_antes_de_accion": null,
+   "nivel_despues": 57.32
+  },
+  "ensayos_respondidos": [
+   {
+    "fase": "A",
+    "ensayo": 9,
+    "ensayo_fase": 9,
+    "inicio": 68,
+    "alimenta": true,
+    "respondio": true,
+    "latencia": 0,
+    "alimentacion_inicio": 57.28,
+    "alimentacion_respuesta": 57.28
+   }
+  ],
+  "ventanas": [
+   {
+    "fase": "A",
+    "ensayo": 1,
+    "ensayo_fase": 1,
+    "inicio": 4,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 2,
+    "ensayo_fase": 2,
+    "inicio": 12,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 3,
+    "ensayo_fase": 3,
+    "inicio": 20,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 4,
+    "ensayo_fase": 4,
+    "inicio": 28,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 5,
+    "ensayo_fase": 5,
+    "inicio": 36,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 6,
+    "ensayo_fase": 6,
+    "inicio": 44,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 7,
+    "ensayo_fase": 7,
+    "inicio": 52,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 8,
+    "ensayo_fase": 8,
+    "inicio": 60,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 9,
+    "ensayo_fase": 9,
+    "inicio": 68,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 10,
+    "ensayo_fase": 10,
+    "inicio": 76,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 11,
+    "ensayo_fase": 11,
+    "inicio": 84,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 12,
+    "ensayo_fase": 12,
+    "inicio": 92,
+    "alimenta": true
+   }
+  ]
+ },
+ "32_22": {
+  "eventos": [
+   {
+    "latido": 39,
+    "verbo": "MOVER",
+    "objetivo": "celda_0_0",
+    "sobre": null,
+    "primitivas": [
+     "forward"
+    ],
+    "delta": {
+     "alimentacion": -0.04
+    },
+    "pasos_hasta_ahora": 43
+   },
+   {
+    "latido": 40,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "pasos_hasta_ahora": 45
+   }
+  ],
+  "pasos_del_latido": [
+   {
+    "step_count": 43,
+    "accion": 0,
+    "pos": [
+     2,
+     1
+    ],
+    "dir": 0,
+    "delante_pos": [
+     3,
+     1
+    ],
+    "delante_antes": "vacio",
+    "nivel_antes": 58.28,
+    "pos_despues": [
+     2,
+     1
+    ],
+    "dir_despues": 3,
+    "delante_pos_despues": [
+     2,
+     0
+    ],
+    "delante_despues": "caja",
+    "comedero_antes_de_accion": null,
+    "nivel_despues": 58.24
+   },
+   {
+    "step_count": 44,
+    "accion": 5,
+    "pos": [
+     2,
+     1
+    ],
+    "dir": 3,
+    "delante_pos": [
+     2,
+     0
+    ],
+    "delante_antes": "caja",
+    "nivel_antes": 58.24,
+    "pos_despues": [
+     2,
+     1
+    ],
+    "dir_despues": 3,
+    "delante_pos_despues": [
+     2,
+     0
+    ],
+    "delante_despues": "pared",
+    "comedero_antes_de_accion": null,
+    "nivel_despues": 58.52
+   }
+  ],
+  "paso_previo": {
+   "step_count": 42,
+   "accion": 2,
+   "pos": [
+    1,
+    1
+   ],
+   "dir": 0,
+   "delante_pos": [
+    2,
+    1
+   ],
+   "delante_antes": "vacio",
+   "nivel_antes": 58.32,
+   "pos_despues": [
+    2,
+    1
+   ],
+   "dir_despues": 0,
+   "delante_pos_despues": [
+    3,
+    1
+   ],
+   "delante_despues": "vacio",
+   "comedero_antes_de_accion": null,
+   "nivel_despues": 58.28
+  },
+  "ensayos_respondidos": [
+   {
+    "fase": "A",
+    "ensayo": 6,
+    "ensayo_fase": 6,
+    "inicio": 44,
+    "alimenta": true,
+    "respondio": true,
+    "latencia": 0,
+    "alimentacion_inicio": 58.24,
+    "alimentacion_respuesta": 58.24
+   }
+  ],
+  "ventanas": [
+   {
+    "fase": "A",
+    "ensayo": 1,
+    "ensayo_fase": 1,
+    "inicio": 4,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 2,
+    "ensayo_fase": 2,
+    "inicio": 12,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 3,
+    "ensayo_fase": 3,
+    "inicio": 20,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 4,
+    "ensayo_fase": 4,
+    "inicio": 28,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 5,
+    "ensayo_fase": 5,
+    "inicio": 36,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 6,
+    "ensayo_fase": 6,
+    "inicio": 44,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 7,
+    "ensayo_fase": 7,
+    "inicio": 52,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 8,
+    "ensayo_fase": 8,
+    "inicio": 60,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 9,
+    "ensayo_fase": 9,
+    "inicio": 68,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 10,
+    "ensayo_fase": 10,
+    "inicio": 76,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 11,
+    "ensayo_fase": 11,
+    "inicio": 84,
+    "alimenta": true
+   },
+   {
+    "fase": "A",
+    "ensayo": 12,
+    "ensayo_fase": 12,
+    "inicio": 92,
+    "alimenta": true
+   }
+  ]
+ }
+}

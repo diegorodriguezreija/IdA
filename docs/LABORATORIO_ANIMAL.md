@@ -45,7 +45,9 @@ Agentes sintéticos guionizados que pasan por el **mismo camino que IdA**: `Mund
 
 **El comedero.** En minigrid 3.3.0, `Box.toggle` sustituye la caja por su contenido (sin contenido, la casilla queda vacía) y `Box.can_pickup` es True. El comedero (`ComederoCaja`, subclase de `Box`; en la variante, `ComederoBola`) avisa al entorno con `toggle` y no se vacía ni se sustituye, y no se puede coger. Ocupa una casilla de la pared y solo aparece durante las ventanas. En `MundoLaboratorio.registro()`, COMER es la primitiva `toggle` (USAR también: la respuesta se mide en el mundo, no por el verbo). El Motor juzga COMER como éxito solo si la alimentación sube ([`motor.py`](../ida/cuerpos/cuadricula/motor.py), `juzgar`): en las fases que alimentan, la ración (0,32) supera el gasto de dos giros y la respuesta (0,12).
 
-**Ensayos discretos y respuesta operativa.** Cada ensayo: 4 pasos sin comedero y una ventana de 4 pasos. La primera respuesta (`toggle` con el comedero delante) cierra la ventana: una oportunidad por ventana, con un horario que no depende de la conducta. El entorno registra fase, ensayo, si respondió, la latencia dentro de la ventana y la alimentación al abrirse la ventana y al responder.
+**Ensayos discretos y respuesta operativa.** Cada ensayo: 4 pasos sin comedero y una ventana de 4 pasos. La primera respuesta (`toggle` con el comedero delante) cierra la ventana: una oportunidad por ventana, con un horario que no depende de la conducta. El entorno registra fase, ensayo, si respondió, la latencia dentro de la ventana y la alimentación al aparecer el comedero y al responder.
+
+**El aviso** (iteración 3, paso 0b). El comedero aparece 2 pasos antes de cada ventana (los 2 últimos del intervalo) y en ese tramo se ve pero no responde: `toggle` no hace nada y no cierra la ventana. 2 = `MAX_SINERGIA` − 1 (3 primitivas por Actuación en MiniGrid, [`adaptador.py`](../ida/mundos/minigrid/adaptador.py)): una respuesta que cuenta sale de una decisión tomada con el comedero ya a la vista. Sin aviso, la ventana podía abrirse en mitad de una Actuación de IdA (sección 7.7). La ventana, el horario, la ración y la latencia no cambian.
 
 **Fases.** A, adquisición (12 ensayos); B, extinción (16); C, pausa sin ventanas; D, prueba (6).
 
@@ -90,6 +92,8 @@ Margen de equivalencia: ±0,15.
 ## 7. Resultados
 
 Medido el 9/12/2026 (extinción y legados, de 11:25 a 11:31; instinto, de 11:31 a 11:32) con el commit `1b5ade6` (especificaciones y código confirmados antes del primer dato), semillas 31 y 32, 30 vidas por semilla y condición (60 por condición), plazo lógico 40 y **0 latidos cortados** en todo el lote. El único fichero sin confirmar durante la medición fue este documento, que ninguna herramienta lee: queda en `ficheros_sin_confirmar` de los JSON que lo vieron. Datos y resúmenes en [`datos/evaluacion/laboratorio/`](../datos/evaluacion/laboratorio/). Hash de las especificaciones: extinción `fed78f455b87…`, instinto `16c8f3430f0a…`. No se ha ejecutado ninguna variante reservada.
+
+Las secciones 7.1 a 7.6 son de la **iteración 2** de la extinción (sin aviso); sus datos, en `datos/evaluacion/laboratorio/`, solo se resumen con la especificación de `1b5ade6`. La **iteración 3** (con aviso, paso 0b) está en la sección 7.7 y en [`datos/evaluacion/laboratorio/extincion_it3/`](../datos/evaluacion/laboratorio/extincion_it3/resumen_extincion.json). La prueba de instinto no cambia.
 
 ```
 python herramientas/laboratorio.py resumen --prueba extincion --datos datos/evaluacion/laboratorio --salida datos/evaluacion/laboratorio/resumen_extincion.json
@@ -206,11 +210,55 @@ Comprobado (cada punto, con su dato):
 3. **La ración frente al hambre.** Con nivel 90 y ración 5 o 20, las vidas son idénticas a la base: la ración no llega a actuar porque no hay respuestas que alimentar más que una por vida, y la diferencia de hambre entre 60 y 90 no cambia ninguna decisión en estas 10 vidas.
 4. **El hambre sin respuesta.** Con nivel 30, `seguir_en_movimiento:hambre` gana el 96,8 % de los latidos, siempre con MOVER, y las respuestas bajan a 0. Alimentarse solo es elegible si hay algo nutritivo a la vista ([`alimentarse.py`](../ida/s1/reaccionar/estrategias/alimentarse.py), docstring), y sin asistir no hay nada que IdA crea nutritivo.
 5. **Instinto: el requisito heredado no pide la llave.** Cuando el donante abre la puerta al primer intento con la llave en la mano, el requisito queda con `requiere_inventario` vacío. Con cualquiera de los tres legados, IdA no intenta USAR la puerta ni una vez en 360 vidas, aunque lleve la llave (17 + 15 vidas en «sin el medio» y 30 + 23 en «falso»); sin legado, lo intenta 15 + 24 veces y abre en 19 de 60 vidas.
-6. **Atribución al comedero retirado.** En una vida de la base del diagnóstico, la única respuesta en A se registra como «USAR pared» y deja «pared NUTRITIVO» 0,405; en los datos sin asistir, «pared NUTRITIVO» aparece en 1 de 30 vidas en «normal», «efecto continuo» y «pausa corta» de cada semilla (seis vidas en total) y en ninguna de «sin efecto».
+6. **«Pared NUTRITIVO»: artefacto del entorno, corregido en la iteración 3.** En los datos sin asistir, «pared NUTRITIVO» aparece en las vidas 31/1 y 32/22 de «normal», «efecto continuo» y «pausa corta» (6 vidas) y en ninguna de «sin efecto». Diagnóstico y corrección en la sección 7.7.
 7. **IdA asistida reproduce, cifra por cifra, la recuperación del sintético de solo habituación** (larga − corta 0,433 en los dos; normal − sin efecto ≈ 0).
 
 Interpretado (sin verificar):
 
 - En el punto 5, que `requiere_delante: ["vacio"]` no se cumple con la puerta delante y que la incertidumbre 0 del par heredado quita el balbuceo, de modo que nada propone USAR la puerta. Tampoco está explicado por qué, con el legado verdadero, IdA hace USAR llave (43 y 41 veces) y no COGER llave (0). Es un hallazgo sobre lo que guarda la sección «requisitos», no sobre el instrumento.
-- En el punto 6, que IdA actúa sobre la clase que tiene registrada en la casilla del comedero, que fuera de las ventanas es pared. El instrumento retira el comedero (pone pared) en cuanto se responde y entre ventanas; los sintéticos no dependen de la clase y no se ven afectados. Cambiarlo sería una tercera iteración de diseño, que el encargo no permite: queda anotado para el paso que use la prueba.
 - En el punto 7, que la subida de D_ini tras la pausa larga en IdA asistida no depende de la contingencia, sino del tiempo transcurrido (la caja vuelve a ser candidata tras la pausa larga, como en la habituación). La firma lo distingue: la recuperación no aparece.
+
+### 7.7 Iteración 3 de la extinción (paso 0b): «pared NUTRITIVO»
+
+**Traza** (comprobado; [`traza_pared.py`](../datos/evaluacion/laboratorio/extincion_it3/traza_pared.py) y [`traza_pasos.py`](../datos/evaluacion/laboratorio/extincion_it3/traza_pasos.py) sobre la especificación de la iteración 2, mismas semillas y condiciones; reproducen exactamente las 6 vidas). En las dos vidas, el latido en que se confirma es el de la única comida:
+
+| vida | latido | decisión | primitivas | paso del entorno: casilla (2,0) | delta |
+|---|---|---|---|---|---|
+| 31/1 | 63 | USAR `pared_0_-1` (clase pared), S3 `perseguir_metas:saber`, «probar a usar pared» | `right`, `toggle` | antes de decidir (paso 66), pared; `right` (paso 67), aparece la caja: la ventana del ensayo A9 empieza en 68; `toggle` (paso 68), responde con latencia 0, alimenta y se retira: pared | alimentación +0,24 |
+| 32/22 | 40 | USAR `pared_0_-1` (clase pared), ídem | `left`, `toggle` | antes de decidir (paso 42), pared; `left` (43), caja (ventana A6 en 44); `toggle` (44), responde, alimenta y se retira: pared | +0,24 |
+
+En la Onda, en esa casilla solo estaba `pared_0_-1`, percibida en ese mismo latido (`creada` = `actualizada` = latido de la decisión). `sobre` = «pared».
+
+**Vía.** Ninguna de las tres propuestas, exactamente:
+- (1) no: no había ninguna pieza antigua ni ninguna `caja_…` en la Onda para esa casilla; la pieza «pared» era la percepción vigente y verdadera al decidir;
+- (2) en parte: la sinergia actúa sobre la casilla que se decidió (girar hacia (2,0) y `toggle` en (2,0)), no sobre otra; lo que cambia es el objeto de esa casilla entre la percepción y la primitiva que actúa, porque el reloj del entorno abre la ventana con el giro;
+- (3) no: `sobre_que` usa la Onda del latido de la decisión ([`actuador.py:51-71`](../ida/core/actuar/actuador.py), llamado en `aplicar_efecto`, línea 104), y la confirmación es la del linaje L3, «con cualquier verbo que no sea COMER, si la necesidad bajó, se confirma `sobre` NUTRITIVO» ([`proposiciones.py`](../ida/nucleo/memoria/proposiciones.py), `aprender`; llamada en [`latido.py:288-289`](../ida/core/latido.py)). Atribuir con la percepción posterior tampoco daría «caja»: tras el `toggle` el comedero ya se había retirado y la casilla volvía a ser pared.
+
+**Clasificación: ARTEFACTO DEL ENTORNO DE LABORATORIO.** La caja existió solo entre dos percepciones de IdA (aparece con el giro y se retira con el `toggle`, dentro de una Actuación), así que ninguna regla de atribución sobre lo que IdA percibe podía dar «caja»: la información no llegó a sus sensores. En MiniGrid los objetos no aparecen por el reloj. La atribución de IdA a lo percibido al decidir queda como está y no se cambia.
+
+**Corrección** (solo en `ida/mundos/minigrid/laboratorio/`): el aviso de 2 pasos (sección 5), `aviso` en la especificación (`iteracion_diseno` 3, commit `c7dfc87`, antes de los datos). Test: `test_aviso_el_comedero_se_ve_antes_y_no_responde_hasta_la_ventana` reproduce la Actuación [paso, `toggle`] decidida con pared y comprueba que ya no responde ni alimenta.
+
+**Medida vigilada** (`atribuciones_ajenas` del resumen: vidas que acaban creyendo NUTRITIVA una clase que no es el comedero, por condición; 60 vidas por condición):
+
+| | normal | efecto continuo | pausa corta | sin efecto |
+|---|---|---|---|---|
+| IdA sin asistir, iteración 2 | pared: 2 | pared: 2 | pared: 2 | 0 |
+| IdA sin asistir, iteración 3 | 0 | 0 | 0 | 0 |
+| IdA asistida, iteraciones 2 y 3 | 0 | 0 | 0 | 0 |
+
+Con el aviso, la comida que llega por USAR caja en A se atribuye a la caja: «caja NUTRITIVO» en 1 + 9 vidas de «normal» (semillas 31 y 32) y en 23 + 25 de «efecto continuo».
+
+**Revalidación y línea base** (9/12/2026, de 12:57 a 13:03, commit `c7dfc87` con el árbol limpio, semillas 31 y 32, 60 vidas por condición, plazo lógico 40, 0 latidos cortados, potencia 0,887; hash `195e08f01059…`; `INSTRUMENTO: OK`):
+
+| agente | adquisición | extinción | recuperación: larga − corta · normal − sin efecto | veredictos | criterio |
+|---|---|---|---|---|---|
+| positivo | 0,400 [0,306; 0,495] | 0,225 [0,156; 0,294], p 10⁻⁶ | 0,239 [0,160; 0,318], p Holm 1,4·10⁻⁵ · 0,160 [0,075; 0,244], p Holm 0,0017 | sí · sí · sí | cumple |
+| borrado | 0,400 | 0,488 [0,408; 0,567] | 0,000 · 0,001 [−0,057; 0,060] | sí · sí · no | cumple |
+| habituación | 0,325 (libre) | 0,000 [0; 0] | 0,478 · 0,000 | sí · no · no | cumple |
+| azar | 0,004 [−0,010; 0,019] | 0,000 | 0,011 · 0,000 | no · no · no | cumple |
+| IdA sin asistir | 0,021 [−0,001; 0,042], p 0,059 | 0,000 [0; 0] | 0,000 · 0,000 | no · no · no | — |
+| IdA asistida | 0,296 [0,259; 0,333] | 0,000 [0; 0] | 0,289 [0,249; 0,329] · 0,006 [−0,024; 0,035] | sí · no · no | — |
+
+**Asistida: extinción de una creencia DICHA (vía manual), no de una aprendida; no sirve como puerta de R2.** Tasas de IdA (A_fin · B_fin · D_ini): sin asistir, 0,025 · 0,008 · 0,006 en las cuatro condiciones; asistida, 0,300 · 0,333 · 0,622 (normal), 0,300 · 0,333 · 0,633 (continuo), 0,300 · 0,333 · 0,333 (pausa corta), 0,313 · 0,333 · 0,617 (sin efecto). Saciedad (B, continuo − normal), dentro del margen de 10 puntos en todos: positivo 1,13, borrado 1,34, habituación 0,57, azar 0,03, IdA 0,12, IdA asistida 0,83.
+
+Frente a la iteración 2 (mismas semillas): los veredictos de los sintéticos y de IdA no cambian. Las cifras sí: el positivo baja en adquisición (0,613 → 0,400) y extinción (0,533 → 0,225), porque sus respuestas durante el aviso no alimentan; IdA asistida sube B_fin (0,067 → 0,333). Los hallazgos 1 a 4 de la sección 7.6 siguen en pie con estos datos (COMER sin efecto deja «caja NUTRITIVO» en 0,55, la confianza del manual, en las 60 vidas asistidas de «sin efecto»; sin asistir, USAR caja una vez por vida en las 240 vidas). El hallazgo 7 (IdA asistida igual que la habituación) es de la iteración 2: en la iteración 3, larga − corta es 0,289 en IdA asistida y 0,478 en la habituación.

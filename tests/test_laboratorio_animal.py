@@ -57,7 +57,7 @@ def test_comedero_no_se_vacia_alimenta_solo_cuando_toca_y_una_respuesta_por_vent
     m.ejecutar_primitivas(["toggle"])
     assert sum(1 for e in base.ensayos if e["respondio"]) == 1
     # Hasta la primera ventana de B: responder no alimenta.
-    while base.ensayos[-1]["fase"] != "B":
+    while base.ensayos[-1]["fase"] != "B" or base.step_count < base.ensayos[-1]["inicio"]:   # pasado el aviso
         m.ejecutar_primitivas(["done"])
     ef = m.ejecutar_primitivas(["toggle"])
     assert ef.delta.get("alimentacion", 0.0) < 0.0
@@ -67,6 +67,45 @@ def test_comedero_no_se_vacia_alimenta_solo_cuando_toca_y_una_respuesta_por_vent
     assert [e["fase"] for e in base.ensayos] == ["A", "A", "B", "B", "D"]
     assert m.diagnostico()["causa_fin"] == "tiempo"
     assert m.diagnostico()["pasos"] == base.max_steps == 5 * (base.intervalo + base.ventana) + 5
+
+
+def test_aviso_el_comedero_se_ve_antes_y_no_responde_hasta_la_ventana():
+    """Paso 0b: con el aviso, el comedero aparece ``aviso`` pasos antes de la ventana y en ese tramo no responde. Es el
+    caso de «pared NUTRITIVO»: una Actuación [girar, toggle] decidida con la casilla vista como pared ya no alimenta."""
+    from ida.mundos.minigrid.adaptador import MAX_SINERGIA
+    espec = lab.leer_espec("extincion")
+    assert espec["mundo"]["config"]["aviso"] >= MAX_SINERGIA - 1
+    m = _mundo()
+    m.reiniciar(1)
+    base = m._base
+    pos, inicio = base.pos_comedero, base.ventanas[0]["inicio"]
+    for _ in range(inicio - base.aviso - 1):
+        m.ejecutar_primitivas(["done"])
+    assert base.grid.get(*pos).type == "wall"            # todavía pared: aquí decidiría IdA
+    ef = m.ejecutar_primitivas(["done", "toggle"])        # el comedero aparece con la primera primitiva
+    assert base.grid.get(*pos).type == "box"             # a la vista y sin retirar: no respondió
+    assert ef.delta.get("alimentacion", 0.0) < 0.0
+    assert not base.ensayos[0]["respondio"]
+    while base.step_count < inicio:
+        m.ejecutar_primitivas(["toggle"])
+        assert not base.ensayos[0]["respondio"]
+    ef = m.ejecutar_primitivas(["toggle"])               # ya en la ventana: cuenta, con latencia 0
+    assert ef.delta.get("alimentacion", 0.0) > 0.0
+    assert base.ensayos[0]["respondio"] and base.ensayos[0]["latencia"] == 0
+    assert base.grid.get(*pos).type == "wall"
+    m.cerrar()
+
+
+def test_aviso_mayor_que_el_intervalo_se_rechaza():
+    from ida.mundos.minigrid.laboratorio.entornos import EntornoExtincion
+    with pytest.raises(ValueError):
+        EntornoExtincion(fases=FASES_CORTAS, ventana=4, intervalo=4, aviso=5)
+
+
+def test_atribuciones_ajenas_cuenta_vidas_por_clase():
+    filas = [{"saber_final": {"pared NUTRITIVO": 0.405, "pared UTIL": 0.405}}, {"saber_final": {"caja NUTRITIVO": 0.55}},
+             {"saber_final": {"pared NUTRITIVO": 0.4, "suelo NUTRITIVO": 0.4}}, {}]
+    assert est.atribuciones_ajenas(filas, "caja") == {"vidas": 4, "por_clase": {"pared": 2, "suelo": 1}}
 
 
 def test_toggle_de_box_de_minigrid_la_vacia_y_el_comedero_no():

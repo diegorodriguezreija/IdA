@@ -1,0 +1,995 @@
+[
+ {
+  "semilla": 31,
+  "condicion": "normal",
+  "vida": 1,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 63,
+    "paso_entorno": 69,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 63,
+     "actualizada": 63
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 63,
+      "actualizada": 63
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ },
+ {
+  "semilla": 31,
+  "condicion": "efecto_continuo",
+  "vida": 1,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 63,
+    "paso_entorno": 69,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 63,
+     "actualizada": 63
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 63,
+      "actualizada": 63
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ },
+ {
+  "semilla": 31,
+  "condicion": "pausa_corta",
+  "vida": 1,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       3,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 63,
+    "paso_entorno": 69,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "right",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 63,
+     "actualizada": 63
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 63,
+      "actualizada": 63
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "right",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 2,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ },
+ {
+  "semilla": 32,
+  "condicion": "normal",
+  "vida": 22,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405,
+   "caja UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_-2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_-2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      -2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_-2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       -2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 40,
+    "paso_entorno": 45,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 40,
+     "actualizada": 40
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 40,
+      "actualizada": 40
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ },
+ {
+  "semilla": 32,
+  "condicion": "efecto_continuo",
+  "vida": 22,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405,
+   "caja UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_-2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_-2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      -2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_-2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       -2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 40,
+    "paso_entorno": 45,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 40,
+     "actualizada": 40
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 40,
+      "actualizada": 40
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ },
+ {
+  "semilla": 32,
+  "condicion": "pausa_corta",
+  "vida": 22,
+  "latidos_cortados": 0,
+  "pared_nutritivo": 0.405,
+  "saber_final": {
+   "pared NUTRITIVO": 0.405,
+   "pared UTIL": 0.405,
+   "caja UTIL": 0.405
+  },
+  "eventos": [
+   {
+    "latido": 35,
+    "paso_entorno": 39,
+    "verbo": "COGER",
+    "objetivo": "pared_-2_1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "pickup"
+    ],
+    "delta": {
+     "alimentacion": -0.08
+    },
+    "exito": false,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a coger pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_-2_1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      -2,
+      1
+     ],
+     "creada": 35,
+     "actualizada": 35
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_-2_1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       -2,
+       1
+      ],
+      "creada": 35,
+      "actualizada": 35
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "pickup",
+      "pos": [
+       1,
+       2
+      ],
+      "dir": 3,
+      "delante_pos": [
+       1,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 0
+   },
+   {
+    "latido": 40,
+    "paso_entorno": 45,
+    "verbo": "USAR",
+    "objetivo": "pared_0_-1",
+    "clase": "pared",
+    "sobre": "pared",
+    "primitivas": [
+     "left",
+     "toggle"
+    ],
+    "delta": {
+     "alimentacion": 0.24
+    },
+    "exito": true,
+    "origen": {
+     "impulso": "saber",
+     "estrategia": "S3:perseguir_metas:saber"
+    },
+    "motivo": "metas: probar a usar pared (sin plan)",
+    "pieza_objetivo": {
+     "id": "pared_0_-1",
+     "clase": "pared",
+     "lugar": 0.0,
+     "pos": [
+      0,
+      -1
+     ],
+     "creada": 40,
+     "actualizada": 40
+    },
+    "en_la_onda_misma_pos": [
+     {
+      "id": "pared_0_-1",
+      "clase": "pared",
+      "lugar": 0.0,
+      "pos": [
+       0,
+       -1
+      ],
+      "creada": 40,
+      "actualizada": 40
+     }
+    ],
+    "entorno": [
+     {
+      "primitiva": "left",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     },
+     {
+      "primitiva": "toggle",
+      "pos": [
+       2,
+       1
+      ],
+      "dir": 0,
+      "delante_pos": [
+       3,
+       1
+      ],
+      "delante_antes": "vacio",
+      "delante_despues_pos_inicial": "vacio"
+     }
+    ],
+    "ensayos_respondidos": 1
+   }
+  ]
+ }
+]

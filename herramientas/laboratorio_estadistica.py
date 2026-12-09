@@ -178,6 +178,18 @@ def firmas_extincion(vidas: Dict[str, List[List[Dict[str, Any]]]], referencia: L
             "tasas_medias_referencia_azar": {kk: _r(sum(x[kk] for x in ref) / len(ref)) for kk in ("A_fin", "B_fin", "D_ini")} if ref else {}}
 
 
+def atribuciones_ajenas(filas: Sequence[Dict[str, Any]], clase_comedero: str) -> Dict[str, Any]:
+    """Medida vigilada (paso 0b): las vidas que acaban creyendo NUTRITIVA una clase que no es el comedero (``saber_final``,
+    «clase NUTRITIVO»). Devuelve {"vidas": n, "por_clase": {clase: vidas}}. Los sintéticos no tienen ``saber_final``: 0."""
+    por_clase: Dict[str, int] = {}
+    for f in filas:
+        for clave in (f.get("saber_final") or {}):
+            clase, _, relacion = str(clave).rpartition(" ")
+            if relacion == "NUTRITIVO" and clase and clase != clase_comedero:
+                por_clase[clase] = por_clase.get(clase, 0) + 1
+    return {"vidas": len(filas), "por_clase": dict(sorted(por_clase.items()))}
+
+
 def saciedad(vidas: Dict[str, List[List[Dict[str, Any]]]], margen: float, sufijo: str = "") -> Dict[str, Any]:
     """Control de la saciedad: alimentación media por fase y condición, y la diferencia en B entre «normal» y «efecto
     continuo» (media de las diferencias por vida, con su IC 95 %) frente al margen."""

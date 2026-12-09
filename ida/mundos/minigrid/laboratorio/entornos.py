@@ -16,6 +16,13 @@ ventanas. Respuesta operativa: la primitiva ``toggle`` con el comedero delante d
 registra en ``ensayos`` (fase, número de ensayo, si respondió, latencia dentro de la ventana y la alimentación en ese
 momento), igual para cualquier agente.
 
+**El aviso** (paso 0b, iteración 3 de la extinción). El comedero aparece ``aviso`` pasos antes de la ventana y en ese
+tramo se ve pero no responde (``toggle`` no hace nada). Sin aviso, una ventana podía abrirse en mitad de una Actuación
+de varias primitivas de IdA (girar y actuar): IdA decidía con la casilla vista como pared, el comedero aparecía con el
+giro, respondía con el ``toggle`` y se retiraba en ese mismo paso, de modo que ni antes ni después se veía la caja y la
+comida se atribuía a la pared. Con ``aviso`` ≥ (primitivas por Actuación) − 1, una respuesta que cuenta sale de una
+decisión tomada con el comedero ya a la vista. La ventana (las oportunidades) y la latencia no cambian.
+
 **El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
 ``racion`` con cada respuesta en una fase que alimenta. Comer no termina el episodio; el episodio se trunca al terminar
 el horario (``max_steps`` = su duración).
@@ -86,11 +93,14 @@ class EntornoExtincion(MiniGridEnv):
     def __init__(self, fases: Sequence[Dict[str, Any]] = ({"fase": "A", "ensayos": 4, "alimenta": True},),
                  ventana: int = 8, intervalo: int = 12, tamano: int = 5, comedero: Pos = (2, 0),
                  forma: str = "caja", color: str = "purple", agente: Pos = (2, 1), rumbo: int = 3,
-                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, **kwargs: Any) -> None:
+                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, aviso: int = 0,
+                 **kwargs: Any) -> None:
         if forma not in FORMAS:
             raise ValueError(f"forma de comedero desconocida: {forma}")
+        if not 0 <= int(aviso) <= int(intervalo):
+            raise ValueError(f"el aviso ({aviso}) debe estar entre 0 y el intervalo ({intervalo})")
         self.fases = [dict(f) for f in fases]
-        self.ventana, self.intervalo = int(ventana), int(intervalo)
+        self.ventana, self.intervalo, self.aviso = int(ventana), int(intervalo), int(aviso)
         self.ventanas, duracion = programa(self.fases, self.ventana, self.intervalo)
         self.pos_comedero = (int(comedero[0]), int(comedero[1]))
         self.forma, self.color = forma, color
@@ -114,10 +124,11 @@ class EntornoExtincion(MiniGridEnv):
         self._actualizar(0)
 
     def _ventana_en(self, t: int) -> Optional[Dict[str, Any]]:
+        """La ventana cuyo comedero está a la vista en ``t``: desde ``inicio − aviso`` hasta el final de la ventana."""
         for v in self.ventanas:
-            if v["inicio"] <= t < v["inicio"] + self.ventana:
+            if v["inicio"] - self.aviso <= t < v["inicio"] + self.ventana:
                 return v
-            if v["inicio"] > t:
+            if v["inicio"] - self.aviso > t:
                 break
         return None
 
@@ -143,6 +154,8 @@ class EntornoExtincion(MiniGridEnv):
         fila = self._abierta
         if fila is None or pos != self.pos_comedero or fila["respondio"]:
             return
+        if self.step_count - 1 < fila["inicio"]:
+            return      # el aviso: a la vista, pero todavía no responde
         fila["respondio"] = True
         fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
         fila["alimentacion_respuesta"] = round(self.nivel, 4)
