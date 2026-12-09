@@ -320,6 +320,8 @@ class Proposiciones:
         mortal: bool = False,
         sacia: bool = False,
         sobre: Optional[str] = None,
+        juicio: Optional[str] = None,
+        sin_evidencia: Optional[str] = None,
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 

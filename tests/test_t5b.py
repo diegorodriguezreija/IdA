@@ -358,13 +358,13 @@ CITAS = {
     "ida/nucleo/soma.py:97": "urgencia = max(peligro",
     "ida/nucleo/soma.py:98": "0.7 * self.estres + 0.3 * urgencia",
     "ida/nucleo/soma.py:99": "calma = acotar(1.0 - max(peligro, tension, self.estres))",
-    "ida/core/latido.py:291": "error_prediccion",
-    "ida/core/latido.py:364": "descanso >= 95.0",
-    "ida/core/latido.py:379": "tension = sum(cognitivas)",
+    "ida/core/latido.py:292": "error_prediccion",
+    "ida/core/latido.py:367": "descanso >= 95.0",
+    "ida/core/latido.py:382": "tension = sum(cognitivas)",
     "ida/core/actuar/tribunal.py:50": "base = arousal * estres + c.confianza * (1.0 - estres)",
     "ida/s2/sentir/emocion.py:17": "arousal=ctx.soma.estres",
     "ida/nucleo/arquitectura.py:57": "soma.placer",
-    "ida/nucleo/mundo.py:205": "def deficit",
+    "ida/nucleo/mundo.py:218": "def deficit",
 }
 
 
