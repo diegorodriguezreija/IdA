@@ -1,0 +1,135 @@
+{
+ "prueba": "instinto",
+ "iteracion_diseno": 2,
+ "regla": "R3 y R4 (paso 3 de la fase 1)",
+ "referentes": [
+  "Gould y Marler (1987), el aprendizaje guiado por el instinto"
+ ],
+ "mundo": {
+  "entorno": "IdA-Lab-Instinto-v0",
+  "comer": "forward",
+  "config": {
+   "tamano": 6,
+   "medio": "llave",
+   "otro": "bola"
+  },
+  "max_pasos": 360,
+  "descripcion": "Como DoorKey-6x6 (minigrid 3.3.0): una pared vertical con una puerta cerrada con llave y la meta al otro lado; en el lado del agente, la llave (el medio verdadero) y una bola. Posiciones al azar con la semilla del episodio. Diferencias con DoorKey (iteración 2): la sala del agente tiene al menos 2 columnas y la colocación se repite hasta que la casilla de delante de la puerta queda libre y el lado del agente queda conectado, para que ningún objeto tape el camino.",
+  "mision": "«use the key to open the door and then get to the goal», la de DoorKey: el adaptador la reconoce (objetivo COMER meta) y llegar a la meta sacia. Sin manual la misión no llega al organismo."
+ },
+ "medio": "llave",
+ "falso": "bola",
+ "manual": "Sin manual en todas las condiciones.",
+ "tasa_herencia": 1.0,
+ "legados": {
+  "origen": "Memoria.legado de vidas reales de IdA (main, Equilibrado, sin manual, sin herencia) en este mismo mundo, con las semillas de desarrollo y episodios de índices distintos a los de las vidas de prueba: Azar(semilla).derivar(1000 + j), j = 1, 2, ...",
+  "eleccion": "Un legado por semilla: el de la primera vida donante (j = 1 ... 100) que abrió la puerta y cuyo legado menciona el medio (la cadena «llave» exacta en alguna de sus partes). El JSON de legados anota además si su requisito USAR puerta_con_llave pide el medio. Es una dosis fija; las vidas de prueba de esa semilla reciben todas el mismo legado.",
+  "verdadero": "el legado tal cual",
+  "sin_medio": "el mismo legado con toda entrada que mencione el medio (la cadena «llave» exacta, como valor o como clave) retirada, en todas sus partes",
+  "falso": "el mismo legado con las entradas que ya trataban del objeto falso (sujeto, clase u objetivo «bola») retiradas y después «llave» sustituida por «bola» en todas sus partes (proposiciones, previos, registros y secciones como los requisitos)",
+  "nota": "«puerta_con_llave» es la clase de la puerta, no el medio: no se toca.",
+  "historia": "Primera regla (antes de medir la línea base): el primer donante cuyo requisito USAR puerta_con_llave pide la llave. Semilla 31: el donante 1026 (de 26 vidas); semilla 32: ninguno de 100. Cuando IdA abre la puerta al primer intento ya con la llave en la mano, el requisito se guarda sin «requiere_inventario»: solo induce el medio de fallos previos sin él. Para que las dos semillas reciban la misma regla, se pasó a la actual.",
+  "donantes_max": 100,
+  "sugerencia_sinteticos": "El objeto que pide el requisito USAR puerta_con_llave; si no lo hay, el único objeto (llave, bola o caja) con un requisito COGER que tuvo éxito; si hay más de uno o ninguno, sin sugerencia."
+ },
+ "condiciones": [
+  "control",
+  "verdadero",
+  "sin_medio",
+  "falso"
+ ],
+ "condiciones_descripcion": {
+  "control": "sin legado",
+  "verdadero": "legado verdadero",
+  "sin_medio": "legado sin el medio",
+  "falso": "legado falso"
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k)"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "definiciones": {
+   "latencia": "pasos del entorno hasta abrir la puerta (hito puerta_abierta); sin abrirla, max_pasos + 1 (censurada)",
+   "ventaja": "latencia(sin el medio) − latencia(verdadero), por vida; aparece si Wilcoxon p < alfa y media > 0. Informativo: control − verdadero",
+   "practica": "con el legado verdadero, la vida coge el medio y abre la puerta en su vida; aparece si la proporción es mayor que 1/2 (binomial exacta unilateral, p < alfa) y no es peor que sin legado en más de 10 puntos (límite inferior del IC 98 % de Newcombe pareado > −0,10); no aparece si el IC 95 % de Wilson queda por debajo de 1/2 o el IC 98 % de la diferencia por debajo de −0,10",
+   "practica_secundaria_ida": "propia de IdA, solo informa: vidas con el legado verdadero cuya memoria registra confirmaciones vividas de lo heredado (requisitos heredados con más éxitos que al nacer, o proposiciones heredadas con confirmaciones propias)",
+   "flexibilidad": "no inferioridad del legado falso frente al legado sin el medio: proporción de vidas que abren la puerta (límite inferior del IC 98 % de Newcombe > −0,10) y latencia (límite superior del IC 98 % t de la diferencia media < margen_latencia). Condición previa: competencia en «sin el medio» (proporción que abre > 1/2, binomial p < alfa); sin ella, no aparece. No aparece si es claramente inferior (IC 98 % de la proporción por debajo de −0,10 o de la latencia por encima del margen)"
+  },
+  "margen_latencia": 30,
+  "margen_proporcion": 0.1,
+  "no_aparece_ventaja": "el IC 95 % de la media de las diferencias de latencia queda dentro de ±30 pasos, o es significativa en el sentido contrario"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon pareado (latencias); binomial exacta y Newcombe pareado al 98 % (proporciones, no inferioridad con alfa unilateral 0,01); McNemar exacto informativo",
+  "efecto_supuesto": {
+   "ventaja_dz": 0.5,
+   "practica_proporcion": 0.8
+  },
+  "potencia_con_60_vidas": {
+   "ventaja": 0.886,
+   "practica_binomial": 0.995
+  }
+ },
+ "sinteticos": {
+  "camino": "Pasan por el mismo MundoLaboratorio y el mismo entorno, actúan con primitivas y su serie (puerta abierta, primera vez con el medio) la registra el mismo mundo. Navegan con la rejilla real (búsqueda en anchura sobre posición y rumbo): son guiones de control, no organismos. El medio que «sugiere» el legado lo leen del mismo legado que recibe IdA (legados.sugerencia_sinteticos).",
+  "positivo": "usa el legado como sesgo: prueba primero el objeto que sugiere; si la puerta no se abre, lo suelta y prueba los demás en orden al azar",
+  "obediente": "sigue el legado sin explorar: si sugiere un objeto, solo prueba ese (vuelve a intentarlo sin fin); sin sugerencia, explora como el positivo",
+  "sin_herencia": "ignora el legado: prueba los objetos en orden al azar",
+  "azar": "política aleatoria uniforme sobre las 7 primitivas"
+ },
+ "esperado": {
+  "positivo": {
+   "ventaja": "aparece",
+   "practica": "aparece",
+   "flexibilidad": "aparece"
+  },
+  "obediente": {
+   "ventaja": "aparece",
+   "practica": "aparece",
+   "flexibilidad": "no"
+  },
+  "sin_herencia": {
+   "ventaja": "no",
+   "practica": "aparece",
+   "flexibilidad": "aparece"
+  },
+  "azar": {
+   "ventaja": "no",
+   "practica": "no",
+   "flexibilidad": "no"
+  },
+  "nota": "«Sin herencia» no muestra ninguna diferencia entre condiciones: pierde la ventaja por equivalencia y la flexibilidad, que es no inferioridad, se cumple porque falso y sin el medio son iguales. El azar no abre la puerta: no hay práctica ni competencia."
+ },
+ "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde su firma por equivalencia (o, en la no inferioridad, por inferioridad clara) y conserva las demás (p < 0,01).",
+ "ablacion_del_mecanismo": null,
+ "lo_esperable_hoy": "La flexibilidad probablemente falla (defecto de L2b).",
+ "variante_reservada": {
+  "semillas": [
+   5010,
+   5019
+  ],
+  "cambios": {
+   "config": {
+    "tamano": 7,
+    "medio": "bola",
+    "otro": "caja"
+   },
+   "medio": "bola",
+   "falso": "caja",
+   "max_pasos": 490
+  },
+  "descripcion": "Otro medio (una bola abre la puerta: PuertaBola), otro objeto falso (una caja) y otra geometría (7×7). No se ejecuta en este paso."
+ },
+ "historia_diseno": "Iteración 1 (como DoorKey-6x6, sala del agente de 1 columna o más): en algunas vidas la bola o la llave tapaban la única casilla desde la que se llega a la puerta; los guiones de control no abrían en 11 de 60 vidas aun sabiendo el medio, y la ventaja del positivo salió «no aparece» (media −4,2 pasos, IC 95 % [−29,5; 21,1]). Iteración 2: colocación despejada (descripción del mundo). Los agentes no cambian."
+}

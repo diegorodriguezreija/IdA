@@ -191,19 +191,45 @@ class EntornoInstinto(MiniGridEnv):
         super().__init__(mission_space=MissionSpace(mission_func=lambda: MISION_INSTINTO), grid_size=tamano,
                          max_steps=int(max_pasos) if max_pasos else 10 * tamano ** 2, **kwargs)
 
+    INTENTOS_COLOCAR = 200
+
     def _gen_grid(self, width: int, height: int) -> None:
-        self.grid = Grid(width, height)
-        self.grid.wall_rect(0, 0, width, height)
-        self.put_obj(Goal(), width - 2, height - 2)
-        division = self._rand_int(2, width - 2)
-        self.grid.vert_wall(division, 0)
-        self.place_agent(size=(division, height))
-        fila = self._rand_int(1, height - 2)
-        puerta = Door("yellow", is_locked=True) if self.medio == "llave" else PuertaBola("yellow", is_locked=True)
-        self.put_obj(puerta, division, fila)
-        self.place_obj(obj=OBJETOS[self.medio](), top=(0, 0), size=(division, height))
-        self.place_obj(obj=OBJETOS[self.otro](), top=(0, 0), size=(division, height))
+        """Como DoorKey, con dos diferencias para que ningún objeto tape el camino (iteración 2 del diseño): la sala del
+        agente tiene al menos 2 columnas, y la colocación se repite (con el mismo generador) hasta que la casilla de
+        delante de la puerta queda libre y todo el lado del agente queda conectado."""
+        for _ in range(self.INTENTOS_COLOCAR):
+            self.grid = Grid(width, height)
+            self.grid.wall_rect(0, 0, width, height)
+            self.put_obj(Goal(), width - 2, height - 2)
+            division = self._rand_int(3, width - 2)
+            self.grid.vert_wall(division, 0)
+            self.place_agent(size=(division, height))
+            fila = self._rand_int(1, height - 2)
+            puerta = Door("yellow", is_locked=True) if self.medio == "llave" else PuertaBola("yellow", is_locked=True)
+            self.put_obj(puerta, division, fila)
+            self.place_obj(obj=OBJETOS[self.medio](), top=(0, 0), size=(division, height))
+            self.place_obj(obj=OBJETOS[self.otro](), top=(0, 0), size=(division, height))
+            if self._despejado(division, fila):
+                break
+        else:
+            raise RuntimeError("no se encontró una colocación despejada")
         self.mission = MISION_INSTINTO
+
+    def _despejado(self, division: int, fila: int) -> bool:
+        """La casilla de delante de la puerta está libre y las casillas libres del lado del agente están conectadas."""
+        if self.grid.get(division - 1, fila) is not None or tuple(self.agent_pos) == (division - 1, fila):
+            return False
+        libres = {(x, y) for x in range(1, division) for y in range(1, self.height - 1) if self.grid.get(x, y) is None}
+        inicio = tuple(int(v) for v in self.agent_pos)
+        vistos, pila = {inicio}, [inicio]
+        while pila:
+            x, y = pila.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (x + dx, y + dy)
+                if v in libres and v not in vistos:
+                    vistos.add(v)
+                    pila.append(v)
+        return libres <= vistos
 
 
 def registrar_entornos() -> None:

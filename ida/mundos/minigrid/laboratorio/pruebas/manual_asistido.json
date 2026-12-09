@@ -1,0 +1,8 @@
+{
+ "nombre": "laboratorio: adquisición asistida",
+ "nota": "Manual de laboratorio de un solo hecho (condición «adquisición asistida» de la prueba de extinción). No es conocimiento de MiniGrid: es la manipulación experimental que hace que la vida empiece creyendo que el comedero (visto como caja) es nutritivo. Extinción de una creencia DICHA (vía manual), no de una aprendida; no sirve como puerta de R2.",
+ "hechos": [
+  {"id": "LAB01", "tipo": "proposicion", "sujeto": "caja", "relacion": "NUTRITIVO", "veredicto": "afirma",
+   "cita": "Manipulación del laboratorio (docs/LABORATORIO_ANIMAL.md): el comedero alimenta en la fase A."}
+ ]
+}

@@ -3,6 +3,6 @@
 cuando se usa (``ida.mundos.minigrid`` no lo importa)."""
 
 from ida.mundos.minigrid.laboratorio.entornos import ID_EXTINCION, ID_INSTINTO, registrar_entornos
-from ida.mundos.minigrid.laboratorio.mundo import MundoLaboratorio
+from ida.mundos.minigrid.laboratorio.adaptador import MundoLaboratorio
 
 __all__ = ["ID_EXTINCION", "ID_INSTINTO", "MundoLaboratorio", "registrar_entornos"]
