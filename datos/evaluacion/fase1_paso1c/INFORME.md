@@ -182,3 +182,16 @@ Tres preguntas de D18: (1) el cambio sirve a S1 (homeostasis / aliestesia) y a l
 - **`docs/HOJA_DE_RUTA.md`:** marcar el paso `1c` como hecho con su commit de fusión y anotar el bloque reservado `5030–5039` de la cámara operante (`apetito_especifico`) como gastado.
 - **`docs/PENDIENTES.md`:** cerrar `F1-4` con referencia a este paso y abrir una nota menor si se desea que `S3:perseguir_metas` no insista en metas de consumo cuya necesidad ya está al 100 %.
 - **`docs/PUERTAS_CONDUCTA.md`:** sin cambios normativos; registrar el bloque `5030–5039` si procede.
+
+---
+
+## 10. Verificación final sobre `aac22a6` (sin cambios de código)
+
+Comprobación pedida por el director antes de fusionar, tras añadir en `aac22a6` la condición `sum(1 for n in ctx.perfil.necesidades if n.rasgo == Alimentarse.rasgo) > 1` en `Alimentarse._por_necesidad` (`ida/s1/reaccionar/estrategias/alimentarse.py:156-167`). Todas las mediciones del 10/12/2026 con plazo lógico 40 y **0 latidos cortados** (datos en `verificacion_final/`).
+
+1. **MiniGrid, control de humo (`aac22a6` frente a `main` `3b9e478`, niveles 1–3, semilla 31, 50 episodios, con y sin manual, 0 cortados):** **30 de 30 combinaciones idénticas** a `main` en tasa de éxito y pasos medios (`Δ = 0,0 pp`, `DoorKey-5x5` sin manual sin cambio). **PASA.**
+2. **Hito del bloque 1 sobre `aac22a6` (desarrollo, semillas 31–32, 60 vidas por condición, sin asistir, 0 cortados):**
+   - **Laboratorio de MiniGrid** (hash `382e308f98f9`): adquisición `0,6250` [0,5593; 0,6907] (`aparece`), extinción `0,3792` [0,3253; 0,4330] (`aparece`), recuperación `0,0667 / 0,0833` (`no aparece`). Idéntico al bloque 1 (`0,625`, `0,379`, `0,067 / 0,083`). **PASA.**
+   - **Cámara operante** (hash `dd96842ceb5d`): adquisición `disc 1,0 · sub 0,2667` (`aparece`), extinción `0,6542` [0,6036; 0,7047] (`aparece`), recuperación `0,3722 / 0,2986` (`aparece`). Idéntico al bloque 1 (`1,0 · 0,267`, `0,654`, `0,372 / 0,299`). **PASA.**
+3. **Invariancia `main` (`3b9e478`) frente a `aac22a6` (en serie y sin carga, semillas 1–3, 400 latidos):** **`minimo: OK`**, **`archivos: OK`**, **`ajedrez: OK`**, **`snake: OK`** (`verificacion_final/invariancia_main_vs_aac22a6.txt`). Ningún mundo vivo cambia frente a `main`.
+4. **Crafter y prueba de apetito específico:** no se repiten; en ambos mundos hay exactamente 2 necesidades con `rasgo == "nutritivo"` (`hambre` y `sed`), por lo que la condición `> 1` añadida en `alimentarse.py:166` evalúa siempre a `True` y no altera ningún latido.
