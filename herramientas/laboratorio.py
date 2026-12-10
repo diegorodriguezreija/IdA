@@ -54,10 +54,11 @@ import laboratorio_legado as leg  # noqa: E402
 import laboratorio_sinteticos as sin  # noqa: E402
 
 DIR_PRUEBAS = os.path.join(RAIZ, "ida", "mundos", "minigrid", "laboratorio", "pruebas")
-PRUEBAS = ("extincion", "instinto", "apetito_especifico")
+PRUEBAS = ("extincion", "instinto")
+TODAS_PRUEBAS = ("extincion", "instinto", "apetito_especifico")
 # Mundo -> (carpeta de sus especificaciones, pruebas, prefijo de sus ficheros de datos, linaje del arquetipo de IdA).
 MUNDOS_LAB: Dict[str, Tuple[str, Tuple[str, ...], str, str]] = {
-    "minigrid": (DIR_PRUEBAS, ("extincion", "instinto"), "", "MiniGrid"),
+    "minigrid": (DIR_PRUEBAS, PRUEBAS, "", "MiniGrid"),
     "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico"), "camara_", "Camara"),
 }
 SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
@@ -619,7 +620,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub = parser.add_subparsers(dest="orden", required=True)
     e = sub.add_parser("ejecutar")
     e.add_argument("--mundo", choices=tuple(MUNDOS_LAB), default="minigrid")
-    e.add_argument("--prueba", choices=PRUEBAS, required=True)
+    e.add_argument("--prueba", choices=TODAS_PRUEBAS, required=True)
     e.add_argument("--agente", required=True)
     e.add_argument("--semilla", type=int, required=True)
     e.add_argument("--vidas", type=int, default=None, help="Vidas por condición (por defecto, las de la especificación)")
@@ -641,7 +642,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     g.add_argument("--quiet", action="store_true")
     r = sub.add_parser("resumen")
     r.add_argument("--mundo", choices=tuple(MUNDOS_LAB), default="minigrid")
-    r.add_argument("--prueba", choices=PRUEBAS, required=True)
+    r.add_argument("--prueba", choices=TODAS_PRUEBAS, required=True)
     r.add_argument("--datos", required=True)
     r.add_argument("--variante-reservada", action="store_true")
     r.add_argument("--salida", default=None)

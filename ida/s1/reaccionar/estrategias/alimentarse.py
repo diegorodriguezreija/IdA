@@ -155,12 +155,15 @@ class Alimentarse(Definicion):
     # --- paso 0b y paso 1c: por necesidad -----------------------------------------------------
     @staticmethod
     def _por_necesidad(ctx: Contexto) -> bool:
-        """B6 / paso 1c: si el organismo distingue necesidades (``Apetencia`` emitió piezas o su sección «satisface» está
-        activa en memoria). Con ``APETITO_ESPECIFICO`` apagado (ablación), False."""
+        """B6 / paso 1c: si el organismo distingue necesidades (``Apetencia`` emitió piezas, o su sección «satisface» está
+        activa en memoria y varias necesidades del Perfil comparten el rasgo nutritivo). Con ``APETITO_ESPECIFICO`` apagado
+        (ablación), False."""
         if not Proposicion.APETITO_ESPECIFICO:
             return False
         return bool(ctx.onda.ev("Apetencia")) or (
-            ctx.memoria.tiene_seccion("satisface") and ctx.memoria.seccion("satisface").activa
+            ctx.memoria.tiene_seccion("satisface")
+            and ctx.memoria.seccion("satisface").activa
+            and sum(1 for n in ctx.perfil.necesidades if n.rasgo == Alimentarse.rasgo) > 1
         )
 
     @staticmethod
