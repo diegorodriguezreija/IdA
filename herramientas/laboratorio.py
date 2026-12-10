@@ -140,6 +140,8 @@ def fases_extincion(espec: Dict[str, Any], condicion: str) -> List[Dict[str, Any
     if pausa > 0:
         fases.append({"fase": "C", "pausa": pausa})
     fases.append({"fase": "D", "ensayos": int(h["D"]), "alimenta": bool(c["alimenta"]["D"])})
+    if h.get("nivel_D") is not None:       # el hambre igualada al empezar D (fase 1, bloque 1)
+        fases[-1]["nivel"] = float(h["nivel_D"])
     return fases
 
 
@@ -150,6 +152,19 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
         return MundoCamara(config)
     from ida.mundos.minigrid.laboratorio import MundoLaboratorio
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
+
+
+def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
+    """Cambia el Perfil de este mundo (solo esta instancia): para probar lo existente (fase 1, bloque 1: el sesgo de la
+    experiencia, F1 y E1). ``cambios``: campos del Perfil; ``mecanismos``, un diccionario de interruptores."""
+    if not cambios:
+        return
+    import dataclasses
+    cambios = dict(cambios)
+    mec = cambios.pop("mecanismos", None)
+    if mec:
+        cambios["mecanismos"] = dataclasses.replace(m.perfil.mecanismos, **mec)
+    m.perfil = dataclasses.replace(m.perfil, **cambios)
 
 
 def camino_sintetico(m: Any, mundo: str) -> Any:
@@ -232,13 +247,17 @@ def condiciones_extincion(espec: Dict[str, Any], agente: str, asistida: bool) ->
 
 
 def ejecutar_extincion(espec: Dict[str, Any], agente: str, semilla: int, vidas: int, asistida: bool,
-                       plazo: Optional[float], quiet: bool = False, mundo: str = "minigrid") -> Dict[str, Any]:
+                       plazo: Optional[float], quiet: bool = False, mundo: str = "minigrid",
+                       perfil: Optional[Dict[str, Any]] = None, condiciones: Optional[List[str]] = None) -> Dict[str, Any]:
     from ida.nucleo.azar import Azar
     manual = leer_manual_asistido(espec, mundo) if asistida else None
     linaje = MUNDOS_LAB[mundo][3]
     resultado: Dict[str, Any] = {}
     for cond in condiciones_extincion(espec, agente, asistida):
+        if condiciones and cond.removesuffix(SUFIJO_ASISTIDA) not in condiciones:
+            continue
         m = mundo_extincion(espec, cond, mundo)
+        aplicar_perfil(m, perfil)
         camino = camino_sintetico(m, mundo)
         filas = []
         try:
@@ -364,6 +383,8 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid") -> Dict[str, Any
         raise SystemExit(f"los datos no son de la especificación actual ({h}): {sorted(hashes)}")
     if any(j.get("variante_reservada") for j in jsons):
         raise SystemExit("hay datos de la variante reservada: se resumen aparte")
+    if any(j.get("informacion") for j in jsons):
+        raise SystemExit("hay datos de información (--perfil o --condiciones): se resumen aparte")
     datos = _por_agente(jsons)
     cortados = sum(int(f.get("latidos_cortados", 0)) for j in jsons for filas in j["condiciones"].values() for f in filas)
     salida: Dict[str, Any] = {"prueba": prueba, "mundo": mundo, "hash_especificacion": h, "iteracion_diseno": espec["iteracion_diseno"],
@@ -385,6 +406,7 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid") -> Dict[str, Any
                 clave = "asistida" if sufijo else "sin_asistir"
                 firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
                 res[clave] = {"firmas": firmas, "saciedad": est.saciedad(vidas, margen_sac, sufijo),
+                              "alimentacion_al_empezar_D": est.alimentacion_al_empezar(vidas, "D"),
                               "veredictos": {"adquisicion": firmas["adquisicion"]["veredicto"],
                                              "extincion": firmas["extincion"]["veredicto"],
                                              "recuperacion": firmas["recuperacion"]["veredicto"]}}
@@ -526,6 +548,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--variante-reservada", action="store_true", help="Ejecuta la variante reservada (solo con su bloque)")
     e.add_argument("--salida", default=None)
     e.add_argument("--quiet", action="store_true")
+    e.add_argument("--perfil", default=None,
+                   help="Extinción, solo información: cambios del Perfil en JSON (p. ej. peso_experiencia o mecanismos)")
+    e.add_argument("--condiciones", default=None, help="Extinción, solo información: condiciones separadas por comas")
     g = sub.add_parser("legados")
     g.add_argument("--semilla", type=int, required=True)
     g.add_argument("--plazo-logico", type=float, default=None)
@@ -565,8 +590,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
         if args.prueba == "extincion":
+            perfil = json.loads(args.perfil) if args.perfil else None
+            condiciones = args.condiciones.split(",") if args.condiciones else None
             datos = ejecutar_extincion(espec, args.agente, args.semilla, vidas, args.asistida, args.plazo_logico, args.quiet,
-                                       mundo)
+                                       mundo, perfil, condiciones)
+            if perfil or condiciones:
+                cab["informacion"] = {"perfil": perfil, "condiciones": condiciones}
             cab["asistida"] = bool(args.asistida)
             if args.asistida:
                 cab["hash_manual_asistido"] = hash_json(leer_manual_asistido(espec, mundo))

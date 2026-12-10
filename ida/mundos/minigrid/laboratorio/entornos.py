@@ -25,8 +25,9 @@ de cada Actuación (``MundoLaboratorio.ejecutar_primitivas``), lo dice con ``emp
 responde, y no hay estados ocultos. Sin ``empezar_actuacion`` (un uso directo del entorno), cuenta como visto.
 
 **El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
-``racion`` con cada respuesta en una fase que alimenta. Comer no termina el episodio; el episodio se trunca al terminar
-el horario (``max_steps`` = su duración).
+``racion`` con cada respuesta en una fase que alimenta. Una fase con ``nivel`` fija la alimentación en ese valor al
+empezar (``fijaciones``; la prueba de extinción la fija al empezar D, igual en todas las condiciones). Comer no
+termina el episodio; el episodio se trunca al terminar el horario (``max_steps`` = su duración).
 """
 
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
@@ -88,6 +89,20 @@ def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> T
     return ventanas, t
 
 
+def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Dict[int, float]:
+    """Instante (pasos dados) -> alimentación fijada: las fases con ``nivel`` fijan la alimentación al empezar (antes de
+    su primer intervalo). Es la privación controlada del experimentador: la misma en todas las condiciones."""
+    t, salida = 0, {}
+    for f in fases:
+        if "nivel" in f:
+            salida[t] = float(f["nivel"])
+        if "pausa" in f:
+            t += int(f["pausa"])
+            continue
+        t += int(f["ensayos"]) * (intervalo + ventana)
+    return salida
+
+
 class EntornoExtincion(MiniGridEnv):
     """Una sala pequeña con el comedero en una casilla de la pared y un horario de ensayos discretos."""
 
@@ -101,6 +116,7 @@ class EntornoExtincion(MiniGridEnv):
         self.ventana, self.intervalo = int(ventana), int(intervalo)
         self._visto_al_empezar = True
         self.ventanas, duracion = programa(self.fases, self.ventana, self.intervalo)
+        self._fijar = fijaciones(self.fases, self.ventana, self.intervalo)
         self.pos_comedero = (int(comedero[0]), int(comedero[1]))
         self.forma, self.color = forma, color
         self.pos_agente, self.rumbo = (int(agente[0]), int(agente[1])), int(rumbo)
@@ -117,7 +133,7 @@ class EntornoExtincion(MiniGridEnv):
         self.agent_pos = self.pos_agente
         self.agent_dir = self.rumbo
         self.mission = MISION_EXTINCION
-        self.nivel = self.nivel_inicial
+        self.nivel = self._fijar.get(0, self.nivel_inicial)
         self.ensayos = []
         self._abierta = None
         self._visto_al_empezar = True
@@ -169,6 +185,7 @@ class EntornoExtincion(MiniGridEnv):
     def step(self, action: Any) -> Tuple[Any, Any, bool, bool, Dict[str, Any]]:
         _, recompensa, terminado, truncado, info = super().step(action)
         self.nivel = max(0.0, self.nivel - self.gasto)
+        self.nivel = self._fijar.get(self.step_count, self.nivel)
         abierta = self._abierta
         self._actualizar(self.step_count)
         if abierta is not None and abierta["respondio"] and self._abierta is abierta:

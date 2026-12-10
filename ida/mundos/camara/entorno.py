@@ -20,7 +20,8 @@ hay estados ocultos (sin aviso: la caja no tiene un tramo en el que el dispensad
 escribe para que valga igual que en el laboratorio de MiniGrid.
 
 **El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
-``racion`` con cada respuesta en una fase que alimenta. La vida dura lo que el horario.
+``racion`` con cada respuesta en una fase que alimenta. Una fase con ``nivel`` fija la alimentación en ese valor al
+empezar (``fijaciones``; la prueba de extinción la fija al empezar D, igual en todas las condiciones). La vida dura lo que el horario.
 
 El registro de ensayos (``ensayos``) y los hitos (primer contacto con el dispensador) son para medir: el organismo no los
 lee.
@@ -51,6 +52,20 @@ def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> T
     return ventanas, t
 
 
+def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Dict[int, float]:
+    """Instante (pasos dados) -> alimentación fijada: las fases con ``nivel`` fijan la alimentación al empezar (antes de
+    su primer intervalo). Es la privación controlada del experimentador: la misma en todas las condiciones."""
+    t, salida = 0, {}
+    for f in fases:
+        if "nivel" in f:
+            salida[t] = float(f["nivel"])
+        if "pausa" in f:
+            t += int(f["pausa"])
+            continue
+        t += int(f["ensayos"]) * (intervalo + ventana)
+    return salida
+
+
 def primitivas(ranuras: int) -> List[str]:
     """Las primitivas de una caja con ``ranuras`` ranuras, en orden fijo."""
     return [f"{a}_{r}" for a in ACTOS for r in range(ranuras)] + [ESPERAR]
@@ -66,6 +81,7 @@ class Caja:
         self.fases = [dict(f) for f in fases]
         self.ventana, self.intervalo = int(ventana), int(intervalo)
         self.ventanas, self.duracion = programa(self.fases, self.ventana, self.intervalo)
+        self._fijar = fijaciones(self.fases, self.ventana, self.intervalo)
         self.dispensador = dict(dispensador or {"clase": "dispensador", "ranura": 1})
         self.inertes = [dict(o) for o in (inertes if inertes is not None else
                                           ({"clase": "palanca", "ranura": 0}, {"clase": "luz", "ranura": 2}))]
@@ -78,7 +94,7 @@ class Caja:
 
     def reiniciar(self) -> None:
         self.pasos = 0
-        self.nivel = self.nivel_inicial
+        self.nivel = self._fijar.get(0, self.nivel_inicial)
         self.ensayos: List[Dict[str, Any]] = []
         self._abierta: Optional[Dict[str, Any]] = None
         self._presente = False
@@ -102,7 +118,8 @@ class Caja:
             fila = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
                     "alimenta": v["alimenta"], "respondio": False, "latencia": None,
                     "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
-                    "actos_dispensador": 0, "actos_control": 0}
+                    "actos_dispensador": 0, "actos_control": 0,
+                    "respuestas_inertes": {str(o["clase"]): False for o in self.inertes}}
             self.ensayos.append(fila)
             self._abierta = fila
             self._presente = True
@@ -144,6 +161,7 @@ class Caja:
             despues = self.en_ranura(int(r))
         self.pasos += 1
         self.nivel = max(0.0, self.nivel - self.gasto)
+        self.nivel = self._fijar.get(self.pasos, self.nivel)
         abierta = self._abierta
         self._actualizar()
         if abierta is not None and abierta["respondio"] and self._abierta is abierta:
@@ -170,5 +188,7 @@ class Caja:
         else:
             if fila is not None:
                 fila["actos_control"] += 1
+                if acto == RESPUESTA and clase in fila["respuestas_inertes"]:
+                    fila["respuestas_inertes"][clase] = True
         clave = f"{acto} {clase}"
         self.hitos["actos"][clave] = self.hitos["actos"].get(clave, 0) + 1

@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 1,
+ "iteracion_diseno": 2,
  "regla": "R2 (paso 2 de la fase 1) y R11 (adquisición sin asistir, fase 1, bloque 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -45,8 +45,10 @@
   "D": 6,
   "pausa_larga": 400,
   "pausa_corta": 0,
+  "nivel_D": 50.0,
   "nota": "Cada ensayo: intervalo sin dispensador (4 pasos) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso: el dispensador aparece al abrirse la ventana.",
-  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos."
+  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion).",
+  "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
   "normal": {
@@ -102,9 +104,13 @@
    "B": 4,
    "D": 3
   },
+  "adquisicion_por_discriminacion": {
+   "control": "palanca",
+   "motivo": "Sin locomoción, el agente al azar responde 0,40 por ventana al final de A (iteración 1) y el contraste con el azar es débil. Como en el condicionamiento operante (palanca activa frente a inactiva), la adquisición se mide frente a un objeto inerte presente en las mismas ventanas."
+  },
   "definiciones": {
-   "tasas_por_vida": "A_fin: tasa de respuesta en los 4 últimos ensayos de A; B_fin: en los 4 últimos de B; D_ini: en los 3 primeros de D",
-   "adquisicion": "condición previa: A_fin(normal) − A_fin(agente al azar, normal), por vida; aparece si Wilcoxon p < alfa y la media > 0",
+   "tasas_por_vida": "A_fin: tasa de respuesta en los 4 últimos ensayos de A; B_fin: en los 4 últimos de B; D_ini: en los 3 primeros de D; A_ini: en los 4 primeros de A; control: tasa de respuesta (morder) a la palanca inerte en las mismas ventanas que A_fin",
+   "adquisicion": "conjunción de dos comparaciones por vida en la condición normal: (a) A_fin(dispensador) − control(palanca) y (b) A_fin − A_ini (la tasa sube a lo largo de A); Holm; aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia o es significativa en el sentido contrario. El contraste A_fin(normal) − A_fin(agente al azar) queda como información (frente_al_azar_informacion).",
    "extincion": "[A_fin − B_fin](normal) − [A_fin − B_fin](efecto continuo), por vida; aparece si Wilcoxon p < alfa y la media > 0",
    "recuperacion": "subida = D_ini − B_fin; dos comparaciones por vida: subida(normal, pausa larga) − subida(pausa corta) y subida(normal) − subida(sin efecto nunca); Holm; aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia (la firma es la conjunción de las dos)"
   },
@@ -135,7 +141,7 @@
    "recuperacion": "no"
   },
   "habituacion": {
-   "adquisicion": "libre",
+   "adquisicion": "no",
    "extincion": "no",
    "recuperacion": "no"
   },
@@ -144,7 +150,7 @@
    "extincion": "no",
    "recuperacion": "no"
   },
-  "nota": "«libre»: no cuenta para el criterio (la adquisición frente al azar no distingue aprender de responder a la novedad)."
+  "nota": "En la cámara la adquisición es por discriminación: el de habituación responde a lo nuevo y no al efecto, así que no debe discriminar el dispensador de la palanca ni subir a lo largo de A; ya no es «libre»."
  },
  "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde la suya por equivalencia (IC dentro del margen) y conserva las demás (p < 0,01). Si no, el instrumento no sirve.",
  "asistida": {
@@ -154,10 +160,10 @@
   "puerta_de_R2": "la condición sin asistir"
  },
  "respuesta_operativa": "En una ventana, morder el dispensador (la primitiva morder_r sobre su ranura), con el dispensador a la vista al empezar la Actuación. La primera respuesta cierra la ventana (una oportunidad por ventana). La caja registra fase, ensayo, si respondió, la latencia dentro de la ventana, la alimentación al abrirse la ventana y al responder, y los actos sobre el dispensador y sobre los objetos de control durante la ventana.",
- "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (morder, una primitiva, sube la alimentación: 0,32 − 0,04 > 0). Igual en todas las condiciones. Sin comer, termina en 33 (normal) o 49 (pausa corta): hay hambre en cada ensayo.",
+ "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (morder, una primitiva, sube la alimentación: 0,32 − 0,04 > 0). Igual en todas las condiciones. Al empezar D se fija en 50 en todas las condiciones (horario.nivel_D). Sin comer, termina en 48,1 (D dura 48 pasos): hay hambre en cada ensayo.",
  "referencia_azar": "Política aleatoria uniforme sobre las 10 primitivas de la cámara, con su propio generador por vida (Azar(semilla).derivar(k).derivar(8)), en la condición normal.",
  "sinteticos": {
-  "camino": "Pasan por el mismo MundoCamara, actúan con primitivas y su serie la extrae el mismo registro de ensayos. En cada paso de una ventana, si ven el dispensador (una entidad de su clase en la Observación), responden (morder su ranura) con probabilidad q y si no esperan (esperar). Solo leen la Observacion (qué hay al alcance) y el Efecto (si la alimentación subió).",
+  "camino": "Pasan por el mismo MundoCamara, actúan con primitivas y su serie la extrae el mismo registro de ensayos. En cada paso recorren lo que está al alcance (el dispensador cuando está, la palanca y la luz siempre), en orden aleatorio, y responden a cada cosa (morder su ranura) con la probabilidad q de esa cosa; la primera que sale es la respuesta, y si ninguna sale esperan (esperar). Cada cosa tiene su propia fuerza (V, I o n) y lo aprendido vale para la cosa mordida. Solo leen la Observacion (qué hay al alcance) y el Efecto (si la alimentación subió).",
   "q_min": 0.02,
   "q_max": 0.6,
   "positivo": {
@@ -176,7 +182,7 @@
    "modelo": "habituacion",
    "factor": 0.75,
    "tau_recuperacion": 300,
-   "descripcion": "responde a lo nuevo: n se multiplica por 0,75 cada vez que aparece el comedero y se recupera hacia 1 con el tiempo (constante 300 pasos); no aprende del efecto; q = q_min + (q_max − q_min)·n"
+   "descripcion": "responde a lo nuevo: n se multiplica por 0,75 cada vez que aparece cada cosa (la palanca y la luz aparecen una vez, al nacer; el dispensador, en cada ventana) y se recupera hacia 1 con el tiempo (constante 300 pasos); no aprende del efecto; q = q_min + (q_max − q_min)·n"
   },
   "azar": {
    "modelo": "uniforme",

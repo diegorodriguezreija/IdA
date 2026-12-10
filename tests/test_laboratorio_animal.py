@@ -69,12 +69,31 @@ def test_comedero_no_se_vacia_alimenta_solo_cuando_toca_y_una_respuesta_por_vent
     assert m.diagnostico()["pasos"] == base.max_steps == 5 * (base.intervalo + base.ventana) + 5
 
 
+def test_el_hambre_se_iguala_al_empezar_d():
+    """Ajuste 2 del director (fase 1, bloque 1): la alimentación se fija al empezar D (``horario.nivel_D``), así que la
+    pausa larga no deja más hambre que la corta."""
+    espec = lab.leer_espec("extincion")
+    inicio_d = {}
+    for cond in ("normal", "pausa_corta"):
+        m = lab.mundo_extincion(espec, cond)
+        m.reiniciar(1)
+        while not m.terminado():
+            m.ejecutar_primitivas(["done"])
+        d = [e for e in m.diagnostico()["ensayos"] if e["fase"] == "D"]
+        inicio_d[cond] = d[0]["alimentacion_inicio"]
+        m.cerrar()
+    nivel = float(espec["horario"]["nivel_D"])
+    intervalo = int(espec["mundo"]["config"]["intervalo"])
+    gasto = float(espec["mundo"]["config"]["gasto"])
+    assert inicio_d == {c: round(nivel - intervalo * gasto, 4) for c in inicio_d}
+
+
 def test_regla_de_la_actuacion_lo_que_aparece_a_mitad_no_responde():
     """Arreglo 0c (sustituye al aviso del paso 0b): el comedero solo responde si estaba a la vista al empezar la
     Actuación. Es el caso de «pared NUTRITIVO»: una Actuación [paso, toggle] decidida con la casilla vista como pared no
     responde ni alimenta, el comedero sigue a la vista y la Actuación siguiente, decidida viéndolo, sí responde."""
     espec = lab.leer_espec("extincion")
-    assert "aviso" not in espec["mundo"]["config"] and espec["iteracion_diseno"] == 4
+    assert "aviso" not in espec["mundo"]["config"] and espec["iteracion_diseno"] >= 4
     m = _mundo()
     m.reiniciar(1)
     base = m._base

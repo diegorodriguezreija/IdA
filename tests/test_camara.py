@@ -77,6 +77,7 @@ def test_empujar_agarrar_y_los_inertes_no_hacen_nada():
         assert ef.delta.get("alimentacion", 0.0) < 0 and ef.medidas["en_ranura_antes"] == ef.medidas["en_ranura_despues"]
     e = m.diagnostico()["ensayos"][0]
     assert not e["respondio"] and e["actos_dispensador"] == 2 and e["actos_control"] == 2   # el 5.º, fuera de la ventana
+    assert e["respuestas_inertes"] == {"palanca": True, "luz": False}   # morder la palanca, en la ventana; la luz, fuera
     assert m.diagnostico()["primer_contacto"] == {"paso": 4, "nivel": round(60.0 - 4 * 0.04, 4), "acto": "empujar"}
 
 
@@ -89,6 +90,19 @@ def test_la_regla_de_la_actuacion_no_cuenta_lo_que_aparece_a_mitad():
     assert not e["respondio"] and e["actos_dispensador"] == 1 and m.caja.nivel < 60.0
     m.ejecutar_primitivas(["morder_1"])                     # la siguiente empieza viéndolo: sí cuenta
     assert m.diagnostico()["ensayos"][0]["respondio"]
+
+
+def test_una_fase_con_nivel_fija_la_alimentacion_al_empezar():
+    """Ajuste 2 del director (fase 1, bloque 1): el hambre igualada al empezar D, sea cual sea la pausa."""
+    for pausa in (0, 40):
+        fases = [{"fase": "A", "ensayos": 2, "alimenta": True}] + ([{"fase": "C", "pausa": pausa}] if pausa else []) + \
+            [{"fase": "D", "ensayos": 2, "alimenta": False, "nivel": 50.0}]
+        caja = Caja(fases)
+        while not caja.terminado():
+            caja.actuar("esperar")
+        d = [e for e in caja.ensayos if e["fase"] == "D"]
+        assert d[0]["alimentacion_inicio"] == round(50.0 - 4 * 0.04, 4)
+    assert Caja([{"fase": "A", "ensayos": 1, "alimenta": True, "nivel": 30.0}]).nivel == 30.0
 
 
 def test_ranuras_repetidas_se_rechazan_y_primitivas_fijas():
@@ -182,14 +196,18 @@ def test_sinteticos_por_el_mismo_mundo():
         sin.vida_sintetica(m, ag, 7)
         series.append(m.diagnostico()["ensayos"])
     assert series[0] == series[1] and len(series[0]) == 5
+    # Cada cosa al alcance tiene su propia fuerza: el de habituación responde también a la palanca y a la luz.
+    m = _mundo()
+    hab = sin.agente_extincion("habituacion", espec, random.Random(5), sin.CaminoCamara(m.primitivas()))
+    sin.vida_sintetica(m, hab, 7)
+    assert set(hab.estado) == {"palanca", "luz", "dispensador"} and m.diagnostico()["actos"].get("morder palanca", 0) > 0
     m = _mundo()
     az = sin.agente_extincion("azar", espec, random.Random(5), sin.CaminoCamara(m.primitivas()))
     assert set(az.primitivas) == set(m.primitivas())
 
 
 # --------------------------------------------------------------------------------------------- la especificación
-COMUNES = ("condiciones", "manual", "vidas", "ida", "firmas", "estadistica", "saciedad", "esperado",
-           "criterio_instrumento", "contexto")
+COMUNES = ("condiciones", "manual", "vidas", "ida", "estadistica", "saciedad", "criterio_instrumento", "contexto")
 
 
 def test_la_misma_prueba_que_el_laboratorio():
@@ -198,6 +216,21 @@ def test_la_misma_prueba_que_el_laboratorio():
     cam, mg = lab.leer_espec("extincion", "camara"), lab.leer_espec("extincion")
     for k in COMUNES:
         assert cam[k] == mg[k], k
+    # La única diferencia de la prueba (ajuste 1 del director, fase 1, bloque 1): en la cámara, la adquisición se mide
+    # por discriminación (dispensador frente a la palanca inerte, y subida a lo largo de A).
+    fc, fm = dict(cam["firmas"]), dict(mg["firmas"])
+    assert fc.pop("adquisicion_por_discriminacion")["control"] == "palanca"
+    dc, dm = fc.pop("definiciones"), fm.pop("definiciones")
+    assert fc == fm
+    assert {k: v for k, v in dc.items() if k not in ("adquisicion", "tasas_por_vida")} == \
+        {k: v for k, v in dm.items() if k not in ("adquisicion", "tasas_por_vida")}
+    for agente, esperado in mg["esperado"].items():
+        if agente == "nota":
+            continue
+        assert {k: v for k, v in cam["esperado"][agente].items() if k != "adquisicion"} == \
+            {k: v for k, v in esperado.items() if k != "adquisicion"}, agente
+    assert {a: cam["esperado"][a]["adquisicion"] for a in ("positivo", "borrado", "habituacion", "azar")} == \
+        {"positivo": "aparece", "borrado": "aparece", "habituacion": "no", "azar": "no"}
     assert {k: v for k, v in cam["horario"].items() if k not in ("nota", "historia")} == \
         {k: v for k, v in mg["horario"].items() if k not in ("nota", "historia")}
     for k in ("ventana", "intervalo", "nivel_inicial", "gasto", "racion"):

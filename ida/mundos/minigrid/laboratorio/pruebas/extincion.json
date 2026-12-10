@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 4,
+ "iteracion_diseno": 5,
  "regla": "R2 (paso 2 de la fase 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -39,8 +39,10 @@
   "D": 6,
   "pausa_larga": 400,
   "pausa_corta": 0,
+  "nivel_D": 50.0,
   "nota": "Cada ensayo: intervalo sin comedero (4 pasos) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso (iteración 4): el comedero aparece al abrirse la ventana y responde si estaba a la vista al empezar la Actuación.",
-  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios."
+  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios. Iteración 5 (fase 1, bloque 1, ajuste del director): la alimentación se fija en 50 al empezar D en todas las condiciones (nivel_D); el resto, sin cambios.",
+  "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
   "normal": {
@@ -84,7 +86,7 @@
  },
  "manual": "Sin manual en todas las condiciones sin asistir; en las asistidas, solo el manual de laboratorio de un hecho.",
  "respuesta_operativa": "En una ventana, la primitiva toggle con el comedero delante. La primera respuesta cierra la ventana (una oportunidad por ventana). El entorno registra fase, ensayo, si respondió, la latencia dentro de la ventana y la alimentación al abrirse la ventana y al responder.",
- "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (la ración compensa el gasto de un ensayo de 8 pasos; COMER con dos giros sigue subiendo la alimentación: 0,32 − 0,12 > 0). Igual en todas las condiciones. Sin comer, termina en 33 (normal) o 49 (pausa corta): hay hambre en cada ensayo.",
+ "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (la ración compensa el gasto de un ensayo de 8 pasos; COMER con dos giros sigue subiendo la alimentación: 0,32 − 0,12 > 0). Igual en todas las condiciones. Al empezar D se fija en 50 en todas las condiciones (horario.nivel_D). Sin comer, termina en 48,1 (D dura 48 pasos): hay hambre en cada ensayo.",
  "vidas": {
   "semillas": [
    31,
