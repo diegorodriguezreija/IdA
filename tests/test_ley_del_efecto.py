@@ -319,3 +319,35 @@ def test_sin_primer_contacto_no_hay_comer():
     fila, _ = _vida_camara()
     assert not any(k.startswith("COMER") for k in fila["acciones"])
     assert not any(e["respondio"] for e in fila["ensayos"])
+
+
+def test_saciado_no_hay_primer_contacto():
+    """Etapa B (B2): el primer contacto solo se activa con hambre real (alimentación < 70, soma.hambre() > 0)."""
+    from ida.nucleo.azar import Azar
+    from ida.nucleo.pieza import Pieza
+    from ida.nucleo.soma import Soma
+
+    a = Alimentarse()
+    mem = Memoria()
+    cosa = Pieza(id="caja_1_0", tipo="Objeto", arousal=0.5, confianza=1.0,
+                 carga={"clase": "caja", "rasgos": {"proximidad": 1.0, "agente": 0.0, "peligro": 0.0}},
+                 sistema="S1", creada=1, actualizada=1)
+    onda = SimpleNamespace(
+        ev=lambda canal: {"caja_1_0": cosa} if canal == "Objeto" else {},
+        ei=lambda canal: {},
+        ef=lambda canal: {},
+    )
+    ctx_saciado = SimpleNamespace(
+        latido=1, azar=Azar(1), memoria=mem, con_experiencia=True,
+        verbos={Verbo.COMER, Verbo.MOVER}, cuerpo=None, onda=onda,
+        soma=Soma(alimentacion=85.0),
+    )
+    assert ctx_saciado.soma.hambre() == 0.0
+    assert not a.elegible(ctx_saciado, "hambre", 0.15)     # type: ignore[arg-type]
+    ctx_hambre = SimpleNamespace(
+        latido=2, azar=Azar(1), memoria=mem, con_experiencia=True,
+        verbos={Verbo.COMER, Verbo.MOVER}, cuerpo=None, onda=onda,
+        soma=Soma(alimentacion=60.0),
+    )
+    assert ctx_hambre.soma.hambre() > 0.0
+    assert a.elegible(ctx_hambre, "hambre", 0.4)           # type: ignore[arg-type]

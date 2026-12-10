@@ -62,6 +62,10 @@ class Alimentarse(Definicion):
       ``u``, la urgencia (la intensidad del impulso, o el hambre del soma); ``cerca``, la proximidad de la fuente más
       cercana a la vista (0 si no se ve) y ``segura``, 1 − su peligro. Sin fuente conocida, se prueba como antes.
     - **3c-c.** Lo intentado no se vuelve a probar (``Memoria.probada`` cuenta el intento).
+    - **Iteración 3, etapa B (forrajeo solo con hambre real).** El primer contacto solo se activa con déficit
+      homeostático real (``Soma.hambre() > 0`` sin ``Apetencia``, equivalente a alimentación < 70; con ``Apetencia``,
+      intensidad > 0,3, el mismo umbral de saciedad) y cede si ya se percibe comida conocida o su olor: un animal
+      saciado no muerde objetos desconocidos ni interrumpe la persecución de una meta (Barnett, 1958; Rozin, 1976).
 
     **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
     considera comestible lo que satisface **su** necesidad (``Apetencia``: satisface ≥ ``SATISFACE_MIN``),
@@ -213,20 +217,23 @@ class Alimentarse(Definicion):
         comestible = self._comestible(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, comestible)
         return bool(aceptables or rechazados or _aceptables_a_la_vista(ctx, self.rechaza, comestible)) or \
-            self._destino_olor(ctx, impulso) is not None or bool(self._por_probar(ctx, comestible, impulso))
+            self._destino_olor(ctx, impulso) is not None or (
+                self._intensidad(ctx, impulso) > 0.3 and bool(self._por_probar(ctx, comestible, impulso)))
 
     def _paso_por_necesidad(self, ctx: Contexto, impulso: str) -> str:
         comestible = self._comestible(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, comestible)
         if aceptables and Verbo.COMER in ctx.verbos and self._intensidad(ctx, impulso) > 0.0:
             return COMER
-        if self._intensidad(ctx, impulso) > 0.0 and self._por_probar(ctx, comestible, impulso):
-            return PROBAR
         if _aceptables_a_la_vista(ctx, self.rechaza, comestible):
             return ACERCARSE
         if rechazados and not aceptables:
             return BUSCAR
-        return ACERCARSE if self._destino_olor(ctx, impulso) is not None else BUSCAR
+        if self._destino_olor(ctx, impulso) is not None:
+            return ACERCARSE
+        if self._intensidad(ctx, impulso) > 0.3 and self._por_probar(ctx, comestible, impulso):
+            return PROBAR
+        return BUSCAR
 
     def _actuar_por_necesidad(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
         impulso = str(estrategia.carga["impulso"])
@@ -271,7 +278,7 @@ class Alimentarse(Definicion):
             return self._elegible_por_necesidad(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
         return bool(aceptables or rechazados) or _destino_comida(ctx) is not None or bool(self._habituales_a_la_vista(ctx)) \
-            or bool(self._por_probar(ctx, _nutritivo))
+            or (ctx.soma.hambre() > 0.0 and bool(self._por_probar(ctx, _nutritivo)))
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
         if self._por_necesidad(ctx):
@@ -279,11 +286,13 @@ class Alimentarse(Definicion):
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
         if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0:
             return COMER
-        if ctx.soma.alimentacion < 95.0 and self._por_probar(ctx, _nutritivo):
-            return PROBAR
         if rechazados and not aceptables:
             return ACERCARSE if _aceptables_a_la_vista(ctx, self.rechaza) else BUSCAR
-        return ACERCARSE if _destino_comida(ctx) is not None or self._habituales_a_la_vista(ctx) else BUSCAR
+        if _destino_comida(ctx) is not None or self._habituales_a_la_vista(ctx):
+            return ACERCARSE
+        if ctx.soma.hambre() > 0.0 and self._por_probar(ctx, _nutritivo):
+            return PROBAR
+        return BUSCAR
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
         if self._por_necesidad(ctx):
