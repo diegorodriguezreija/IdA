@@ -37,7 +37,8 @@ def test_coger_sin_obtener_nada_no_es_exito(mundo):
     intencion = Pieza(id="decision", tipo="Decision", carga={"verbo": Verbo.COGER, "objetivo": "suelo_0_0"})
     ef = mundo.ejecutar_primitivas(["do"])
     assert ef.exito is True                                  # el adaptador ya no juzga
-    assert set(ef.medidas) == {"inventario_antes", "inventario_despues", "objetos"}
+    assert set(ef.medidas) == {"inventario_antes", "inventario_despues", "objetos",
+                               "ejecutadas", "delante_antes", "delante_despues"}   # fase 1, paso 1: el juicio del efecto
     assert MotorCuadricula().juzgar(intencion, ["do"], ef) is False
 
 

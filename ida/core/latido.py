@@ -286,7 +286,8 @@ class Organismo:
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
-                                   sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
+                                   sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -335,7 +336,8 @@ class Organismo:
             return
         c = ej.carga
         ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
-                                   bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
+                                   bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
     def _aprender_del_final(self, onda: Onda) -> None:
@@ -349,7 +351,8 @@ class Organismo:
         c = ej.carga
         verbo = c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
-                                   bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"))
+                                   bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
     def _sacia(self, delta: Dict[str, float]) -> bool:

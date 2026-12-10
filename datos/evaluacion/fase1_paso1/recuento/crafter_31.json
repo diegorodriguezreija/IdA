@@ -1,0 +1,35 @@
+{
+ "mundo": "crafter",
+ "argumentos": [
+  "--pasos",
+  "20000",
+  "--semilla",
+  "31",
+  "--vista",
+  "oficial",
+  "--sin-herencia",
+  "--manual",
+  "estricto",
+  "--perfil",
+  "Equilibrado",
+  "--plazo-logico",
+  "40",
+  "--salida",
+  "F:/code/tmp/paso1/recuento/crafter_31_eval.json"
+ ],
+ "cuenta": {
+  "COGER|con_efecto|-|*": 695,
+  "COGER|sin_efecto|-|*": 447,
+  "COMER|con_efecto|-|agua": 287,
+  "COMER|con_efecto|-|vaca": 82,
+  "COMER|con_efecto|agente|vaca": 14,
+  "COMER|con_efecto|saciado|agua": 1,
+  "COMER|con_efecto|saciado|vaca": 21,
+  "COMER|no_ejecutada|-|vaca": 26,
+  "COMER|sin_efecto|agente|vaca": 60,
+  "COMER|sin_efecto|saciado|agua": 1735,
+  "COMER|sin_efecto|saciado|vaca": 46,
+  "USAR|con_efecto|-|*": 382,
+  "USAR|sin_efecto|-|*": 204
+ }
+}

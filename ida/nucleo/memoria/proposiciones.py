@@ -5,6 +5,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple, cast
 
+from ida.nucleo.mundo import CON_EFECTO, SIN_EFECTO
 from ida.nucleo.pieza import acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
@@ -320,6 +321,8 @@ class Proposiciones:
         mortal: bool = False,
         sacia: bool = False,
         sobre: Optional[str] = None,
+        juicio: Optional[str] = None,
+        sin_evidencia: Optional[str] = None,
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 
@@ -327,7 +330,13 @@ class Proposiciones:
         Organismo con las necesidades del Perfil); ``sobre`` es la clase de la cosa sobre la que se actuó
         (``actuador.sobre_que``). Con cualquier verbo que no sea COMER, si la necesidad bajó, se confirma ``sobre``
         NUTRITIVO, con la misma confirmación que COMER: la bajada de la necesidad es la prueba, como el progreso de la
-        frustración (paso 3). COMER sigue como antes."""
+        frustración (paso 3). COMER sigue como antes.
+
+        Fase 1, paso 1 (el juicio del efecto): ``juicio`` es el del cuerpo (``Efecto.juicio``: no ejecutada, sin efecto o
+        con efecto; None si el cuerpo no juzga, y entonces todo sigue con ``exito``). Cada relación se juzga con el efecto
+        que predice: NUTRITIVO, que suba una necesidad nutritiva (COMER ejecutado sobre la cosa sin que suba la refuta,
+        salvo con ``sin_evidencia``); UTIL, cualquier cambio observable (COGER o USAR sin efecto no la confirman). Lo no
+        ejecutado no es evidencia. Cuánto sube o baja la confianza no cambia (``confirmar`` y ``refutar``)."""
         ap = Aprendizaje()
         if not self.activa:
             return ap
@@ -365,8 +374,9 @@ class Proposiciones:
             if p.estado(ahora) != antes:
                 ap.textos.append(f"duda de {p.texto(ahora)}")
 
+        nutre = delta.get("alimentacion", 0.0) > 0.0 or delta.get("energia", 0.0) > 0.0
         if verbo == Verbo.COMER and clase and exito:
-            if delta.get("alimentacion", 0.0) > 0.0 or delta.get("energia", 0.0) > 0.0:
+            if nutre:
                 confirmar(clase, Relacion.NUTRITIVO)
             else:
                 refutar(clase, Relacion.NUTRITIVO)
@@ -374,6 +384,11 @@ class Proposiciones:
                 confirmar(clase, Relacion.PELIGROSO)
                 if d_vit <= -5.0:   # aversión gustativa: un envenenamiento grave se aprende casi de una vez
                     confirmar(clase, Relacion.PELIGROSO)
+        elif (verbo == Verbo.COMER and clase and juicio in (SIN_EFECTO, CON_EFECTO) and not nutre
+              and sin_evidencia is None):
+            # Paso 1: NUTRITIVO predice que suba una necesidad nutritiva. COMER ejecutado sobre la cosa sin que suba
+            # la refuta, aunque la cosa cambie o desaparezca; no, si ese efecto no se podía observar (``sin_evidencia``)
+            refutar(clase, Relacion.NUTRITIVO)
         if sacia and verbo is not None and verbo != Verbo.COMER and sobre:
             confirmar(sobre, Relacion.NUTRITIVO)
         if causa:
@@ -384,8 +399,8 @@ class Proposiciones:
                 p.confianza = max(p.confianza, Proposicion.CONFIANZA_DEMOSTRADA)
                 p.evidencia_demostrada = True   # paso T: el trauma es una demostración de una vez
                 p.asegurar_confianza(Proposicion.CONFIANZA_DEMOSTRADA)
-        if verbo in (Verbo.COGER, Verbo.USAR) and exito and (obtenido or clase):
-            confirmar(obtenido or clase, Relacion.UTIL)
+        if verbo in (Verbo.COGER, Verbo.USAR) and exito and juicio in (None, CON_EFECTO) and (obtenido or clase):
+            confirmar(obtenido or clase, Relacion.UTIL)   # paso 1: «útil» lo confirma cualquier cambio observable
 
         # Dimensión proactiva: validar la expectativa del latido anterior
         exp = self.expectativa

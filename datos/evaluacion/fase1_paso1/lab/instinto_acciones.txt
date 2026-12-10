@@ -1,0 +1,25 @@
+ejemplo acciones: {'MOVER suelo': 186, 'COGER pared': 2, 'USAR pared': 2, 'COGER llave': 1, 'COGER vacio': 1, 'COGER bola': 1, 'USAR bola': 1, 'COGER puerta_con_llave': 1} saber_final: {'pared UTIL': 0.494, 'llave UTIL': 0.552, 'bola UTIL': 0.405, 'puerta_con_llave UTIL': 0.335, 'meta NUTRITIVO': 0.335}
+== paso0
+   control {'COGER bola': 49, 'COGER llave': 55, 'COGER meta': 3, 'COGER pared': 115, 'COGER puerta': 2, 'COGER puerta_con_llave': 66, 'COGER vacio': 82, 'MOVER suelo': 9442, 'USAR bola': 20, 'USAR llave': 23, 'USAR pared': 93, 'USAR puerta_con_llave': 39, '_abren': 19}
+   verdadero {'COGER bola': 54, 'COGER pared': 103, 'COGER puerta_con_llave': 68, 'COGER vacio': 85, 'MOVER suelo': 11483, 'USAR llave': 84, 'USAR pared': 98, '_abren': 0}
+   sin_medio {'COGER bola': 54, 'COGER llave': 54, 'COGER pared': 100, 'COGER puerta_con_llave': 57, 'COGER vacio': 79, 'MOVER suelo': 11543, 'USAR bola': 21, 'USAR llave': 18, 'USAR pared': 93, '_abren': 0}
+   falso {'COGER llave': 53, 'COGER pared': 104, 'COGER puerta_con_llave': 57, 'COGER vacio': 79, 'MOVER suelo': 11486, 'USAR bola': 72, 'USAR pared': 99, '_abren': 0}
+== rama
+   control {'COGER bola': 50, 'COGER llave': 55, 'COGER meta': 3, 'COGER pared': 115, 'COGER puerta': 2, 'COGER puerta_con_llave': 67, 'COGER vacio': 80, 'MOVER suelo': 9259, 'USAR bola': 20, 'USAR llave': 23, 'USAR pared': 93, 'USAR puerta_con_llave': 44, '_abren': 22}
+   verdadero {'COGER bola': 53, 'COGER pared': 100, 'COGER puerta_con_llave': 72, 'COGER vacio': 84, 'MOVER suelo': 11502, 'USAR llave': 83, 'USAR pared': 99, '_abren': 0}
+   sin_medio {'COGER bola': 53, 'COGER llave': 56, 'COGER pared': 100, 'COGER puerta_con_llave': 65, 'COGER vacio': 80, 'MOVER suelo': 11519, 'USAR bola': 27, 'USAR llave': 21, 'USAR pared': 97, '_abren': 0}
+   falso {'COGER llave': 52, 'COGER pared': 102, 'COGER puerta_con_llave': 57, 'COGER vacio': 80, 'MOVER suelo': 11500, 'USAR bola': 76, 'USAR pared': 99, '_abren': 0}
+== rama_legados0
+   control {'COGER bola': 50, 'COGER llave': 55, 'COGER meta': 3, 'COGER pared': 115, 'COGER puerta': 2, 'COGER puerta_con_llave': 67, 'COGER vacio': 80, 'MOVER suelo': 9259, 'USAR bola': 20, 'USAR llave': 23, 'USAR pared': 93, 'USAR puerta_con_llave': 44, '_abren': 22}
+   verdadero {'COGER bola': 54, 'COGER pared': 103, 'COGER puerta_con_llave': 68, 'COGER vacio': 85, 'MOVER suelo': 11483, 'USAR llave': 84, 'USAR pared': 98, '_abren': 0}
+   sin_medio {'COGER bola': 54, 'COGER llave': 54, 'COGER pared': 100, 'COGER puerta_con_llave': 57, 'COGER vacio': 79, 'MOVER suelo': 11543, 'USAR bola': 21, 'USAR llave': 18, 'USAR pared': 93, '_abren': 0}
+   falso {'COGER llave': 53, 'COGER pared': 104, 'COGER puerta_con_llave': 57, 'COGER vacio': 79, 'MOVER suelo': 11486, 'USAR bola': 72, 'USAR pared': 99, '_abren': 0}
+paso0          verdadero  vidas con confirmación vivida de lo heredado 60/60; vidas por proposición {'bola UTIL': 54, 'llave UTIL': 54, 'pared UTIL': 60}
+paso0          sin_medio  vidas con confirmación vivida de lo heredado 60/60; vidas por proposición {'bola UTIL': 45, 'pared UTIL': 60}
+paso0          falso      vidas con confirmación vivida de lo heredado 60/60; vidas por proposición {'bola UTIL': 54, 'pared UTIL': 60}
+rama           verdadero  vidas con confirmación vivida de lo heredado 0/60; vidas por proposición {}
+rama           sin_medio  vidas con confirmación vivida de lo heredado 0/60; vidas por proposición {}
+rama           falso      vidas con confirmación vivida de lo heredado 0/60; vidas por proposición {}
+rama_legados0  verdadero  vidas con confirmación vivida de lo heredado 54/60; vidas por proposición {'bola UTIL': 54}
+rama_legados0  sin_medio  vidas con confirmación vivida de lo heredado 24/60; vidas por proposición {'bola UTIL': 24}
+rama_legados0  falso      vidas con confirmación vivida de lo heredado 0/60; vidas por proposición {}

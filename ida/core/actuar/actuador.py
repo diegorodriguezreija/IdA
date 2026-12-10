@@ -3,7 +3,7 @@
 from typing import Any, Callable, Dict, List, Optional
 
 from ida.nucleo.arquitectura import Componente, Contexto
-from ida.nucleo.mundo import Efecto, Motor
+from ida.nucleo.mundo import CON_EFECTO, SIN_EFECTO, Efecto, Motor
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
 
@@ -45,7 +45,29 @@ class Actuador(Componente):
         efecto = self._ejecutar_primitivas(primitivas) if primitivas else Efecto(exito=False)
         self._motor.contar(primitivas)    # copia eferente
         efecto.exito = self._motor.juzgar(d, primitivas, efecto)
+        efecto.juicio = self._motor.juicio(d, primitivas, efecto)
+        if verbo == Verbo.COMER and efecto.juicio in (SIN_EFECTO, CON_EFECTO) and not efecto.exito:
+            efecto.sin_evidencia = sin_evidencia_nutritiva(ctx, str(d.carga.get("objetivo", "")))
         aplicar_efecto(ctx, verbo, d, efecto, primitivas)
+
+
+def sin_evidencia_nutritiva(ctx: Contexto, objetivo: str) -> Optional[str]:
+    """Fase 1, paso 1: por qué un COMER ejecutado sobre la cosa sin que suba la alimentación no es evidencia en contra de
+    NUTRITIVO (ni confirma ni refuta), o None si lo es. Con lo que se percibía al decidir:
+
+    - «saciado»: alguna constante de una necesidad nutritiva del Perfil (``rasgo`` «nutritivo») estaba a 100 en la
+      interocepción. Lo que NUTRITIVO predice (que suba) no se puede observar: no se sacia lo que ya está lleno.
+    - «agente»: la cosa tiene el rasgo en bruto ``agente`` ≥ 0,5 (actúa por sí misma): una presa puede resistirse y pedir
+      varios actos sin efecto visible hasta abatirla, si el mundo no deja ver el daño. Sobre un agente, NUTRITIVO solo
+      se aprende por confirmación (limitación anotada para R2).
+    """
+    valores = {n: float(p.carga.get("valor", 0.0)) for n, p in ctx.onda.ev("Interocepcion").items()}
+    if any(valores.get(k, 0.0) >= 100.0 for n in ctx.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes):
+        return "saciado"
+    pieza = ctx.onda.ev("Exterocepcion").get(objetivo)
+    if pieza is not None and pieza.rasgo("agente") >= 0.5:
+        return "agente"
+    return None
 
 
 def sobre_que(ctx: Contexto, objetivo: str) -> Optional[str]:
@@ -104,6 +126,8 @@ def aplicar_efecto(ctx: Contexto, verbo: Verbo, decision: Pieza, efecto: Efecto,
             "sobre": sobre_que(ctx, str(decision.carga.get("objetivo", ""))),
             "mensaje": efecto.mensaje,
             **({"primitivas": list(primitivas)} if primitivas is not None else {}),
+            **({"juicio": efecto.juicio} if efecto.juicio is not None else {}),
+            **({"sin_evidencia": efecto.sin_evidencia} if efecto.sin_evidencia is not None else {}),
         },
         entradas=["decision"],
         sistema="CORE",

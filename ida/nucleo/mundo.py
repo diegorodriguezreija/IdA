@@ -126,6 +126,11 @@ class Motor:
         """Si la intención tuvo éxito, con lo medido en bruto."""
         return bool(primitivas)
 
+    def juicio(self, intencion: "Pieza", primitivas: List[str], efecto: "Efecto") -> Optional[str]:
+        """Fase 1, paso 1: el juicio del efecto de un acto sobre una cosa (uno de ``JUICIOS``), con lo medido en bruto.
+        Por defecto, None: el cuerpo no lo juzga y se aprende con ``exito``, como siempre."""
+        return None
+
     def actua_sobre_cosa(self, verbo: "Verbo") -> bool:
         """G3-b: si el cuerpo tiene un acto propio para hacer ``verbo`` sobre una cosa vecina. Es el repertorio con el que
         se explora manipulando (lo que una cosa permite hacer depende del cuerpo; Gibson, 1979). Por defecto, sí."""
@@ -185,6 +190,19 @@ class Efecto:
     muerte: bool = False
     mensaje: str = ""
     medidas: Dict[str, Any] = field(default_factory=dict)  # lo medido en bruto para juzgar el éxito (p. ej. inventario antes y después)
+    # Fase 1, paso 1 (el juicio del efecto). ``juicio``: lo que el cuerpo juzga de un acto sobre una cosa, uno de
+    # ``JUICIOS``. ``sin_evidencia``: por qué el efecto que predice la relación no se podía observar aunque el acto se
+    # ejecutara (p. ej. «saciado»). None en los dos (el valor por defecto): el cuerpo no lo juzga (los mundos sin Motor)
+    # y se aprende con ``exito``, como siempre.
+    juicio: Optional[str] = None
+    sin_evidencia: Optional[str] = None
+
+
+# El juicio del efecto (fase 1, paso 1): los tres resultados de un acto sobre una cosa.
+NO_EJECUTADA = "no_ejecutada"   # sin primitivas, o no llegó a actuar sobre la cosa: no es evidencia sobre ella
+SIN_EFECTO = "sin_efecto"       # la primitiva del verbo actuó sobre la cosa y no cambió nada observable
+CON_EFECTO = "con_efecto"       # hubo un cambio observable (necesidades, inventario o la cosa)
+JUICIOS = (NO_EJECUTADA, SIN_EFECTO, CON_EFECTO)
 
 
 @dataclass(frozen=True)

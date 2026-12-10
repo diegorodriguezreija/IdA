@@ -27,12 +27,16 @@ solo es éxito si sube la comida o la bebida (un golpe que aún no abate a la pr
 nuevo entra en el inventario (de las claves que el mundo mide como ``objetos``); con giro, MOVER solo si el cuerpo avanzó
 (``medidas["avance"]``, propiocepción del mundo); el resto, éxito. Que alimente se mide con ``delta["alimentacion"]``
 (constante del Soma).
+
+El juicio del efecto (fase 1, paso 1; ``juicio``): COMER, COGER y USAR se juzgan además en tres resultados, no
+ejecutada, ejecutada sin efecto y ejecutada con efecto, que aprende la memoria (``Efecto.juicio``). ``exito`` no cambia:
+otros lo leen como «la acción salió» (``MapaLocal``).
 """
 
 from typing import Any, Dict, List, Optional
 
 from ida.nucleo.arquitectura import Contexto
-from ida.nucleo.mundo import Efecto, Motor
+from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Efecto, Motor
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
 from ida.cuerpos.cuadricula.geometria import Pos, pos_de
@@ -180,3 +184,43 @@ class MotorCuadricula(Motor):
             if not efecto.medidas.get("avance"):
                 return False
         return True
+
+    def primitiva_del_verbo(self, verbo: Verbo) -> Optional[str]:
+        """La primitiva con la que el verbo actúa sobre la cosa: con giro, la que declara el mundo para ese verbo; directa,
+        [do] para COMER, ATACAR y COGER. None si el verbo no actúa sobre una cosa de delante (USAR directa es una receta)."""
+        if self.locomocion == "giro":
+            return self.nombres.get(verbo.value) if verbo in INTERACCIONES else None
+        return INTERACTUAR if verbo in (Verbo.COMER, Verbo.ATACAR, Verbo.COGER) else None
+
+    def juicio(self, intencion: Pieza, primitivas: List[str], efecto: Efecto) -> Optional[str]:
+        """Fase 1, paso 1: el juicio del efecto de COMER, COGER y USAR, en tres resultados (``JUICIOS``); los demás
+        verbos, None (no se juzgan). Con lo medido en bruto (``Efecto.medidas``):
+
+        - ``ejecutadas``: cuántas primitivas llegó a ejecutar el mundo (todas, si no lo dice);
+        - ``delante_antes`` y ``delante_despues``: lo de delante (en bruto, con su ``clase``) justo antes de la última
+          primitiva ejecutada y después de ella (None: nada delante). Si el mundo no lo mide, no se comprueba.
+
+        NO EJECUTADA: no hubo primitivas, la del verbo no llegó a ejecutarse (sinergia cortada o fin del episodio) o, si
+        el mundo lo mide, lo que había delante al ejecutarla no era la clase de la intención (la cosa se movió o
+        desapareció). SIN EFECTO: se ejecutó sobre la cosa y no cambió nada observable. CON EFECTO: subió alguna
+        constante vital (``delta`` > 0; las bajadas son el gasto que corre solo), cambió el inventario (las claves que el
+        mundo mide como ``objetos``) o cambió la cosa de delante (la idea de cambio de ``requisito.py``: una puerta que se
+        abre, algo que desaparece o cambia de estado). Qué efecto cuenta como evidencia de cada relación lo decide
+        ``Proposiciones.aprender``."""
+        verbo = intencion.carga["verbo"]
+        if verbo not in (Verbo.COMER, Verbo.COGER, Verbo.USAR):
+            return None
+        m = efecto.medidas
+        hechas = primitivas[: int(m.get("ejecutadas", len(primitivas)))]
+        final = self.primitiva_del_verbo(verbo)
+        if not hechas or (final is not None and hechas[-1] != final):
+            return NO_EJECUTADA
+        clase = str(intencion.carga.get("clase") or "")
+        if final is not None and clase and "delante_antes" in m and (m["delante_antes"] or {}).get("clase") != clase:
+            return NO_EJECUTADA
+        antes = m.get("inventario_antes") or {}
+        despues = m.get("inventario_despues") or {}
+        vital = any(float(v) > 0.0 for v in efecto.delta.values())
+        inventario = any(despues.get(k, 0) != antes.get(k, 0) for k in m.get("objetos") or ())
+        cosa = "delante_antes" in m and "delante_despues" in m and m["delante_antes"] != m["delante_despues"]
+        return CON_EFECTO if (vital or inventario or cosa) else SIN_EFECTO

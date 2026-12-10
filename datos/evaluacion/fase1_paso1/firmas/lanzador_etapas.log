@@ -1,0 +1,113 @@
+Wed Dec  9 15:57:18     2026 ETAPA 1
+15:57:18 inicio equiv_main
+15:57:18 inicio equiv_p1
+15:57:18 inicio equiv_c1
+16:03:39 fin equiv_p1 (código 0)
+16:03:40 inicio inv_c1
+16:03:42 fin equiv_main (código 0)
+16:03:42 inicio inv_p1
+16:03:49 fin equiv_c1 (código 0)
+16:03:49 inicio mg_main_n1_manual
+16:04:31 fin mg_main_n1_manual (código 0)
+16:04:31 inicio mg_main_n1_sinmanual
+16:04:37 fin inv_c1 (código 0)
+16:04:37 inicio mg_main_n2_manual
+16:04:39 fin inv_p1 (código 0)
+16:04:39 inicio mg_main_n2_sinmanual
+16:05:25 fin mg_main_n1_sinmanual (código 0)
+16:05:25 inicio mg_main_n3_manual
+16:06:08 fin mg_main_n3_manual (código 0)
+16:06:08 inicio mg_main_n3_sinmanual
+16:06:13 fin mg_main_n2_manual (código 0)
+16:06:14 inicio mg_c1_n1_manual
+16:06:32 fin mg_main_n3_sinmanual (código 0)
+16:06:33 inicio mg_c1_n1_sinmanual
+16:07:05 fin mg_c1_n1_manual (código 0)
+16:07:05 inicio mg_c1_n2_manual
+16:07:31 fin mg_c1_n1_sinmanual (código 0)
+16:07:32 inicio mg_c1_n2_sinmanual
+16:08:43 fin mg_c1_n2_manual (código 0)
+16:08:44 inicio mg_c1_n3_manual
+16:09:25 fin mg_c1_n3_manual (código 0)
+16:09:26 inicio mg_c1_n3_sinmanual
+16:09:50 fin mg_c1_n3_sinmanual (código 0)
+16:09:50 inicio mg_p1_n1_manual
+16:10:38 fin mg_p1_n1_manual (código 0)
+16:10:39 inicio mg_p1_n1_sinmanual
+16:11:10 fin mg_main_n2_sinmanual (código 0)
+16:11:10 inicio mg_p1_n2_manual
+16:11:35 fin mg_p1_n1_sinmanual (código 0)
+16:11:35 inicio mg_p1_n2_sinmanual
+16:12:47 fin mg_p1_n2_manual (código 0)
+16:12:48 inicio mg_p1_n3_manual
+16:13:32 fin mg_p1_n3_manual (código 0)
+16:13:33 inicio mg_p1_n3_sinmanual
+16:13:58 fin mg_p1_n3_sinmanual (código 0)
+16:13:58 inicio lab_ext_positivo_31
+16:14:06 fin mg_c1_n2_sinmanual (código 0)
+16:14:06 inicio lab_ext_borrado_31
+16:15:13 fin lab_ext_positivo_31 (código 0)
+16:15:13 inicio lab_ext_habituacion_31
+16:15:20 fin lab_ext_borrado_31 (código 0)
+16:15:20 inicio lab_ext_azar_31
+16:16:25 fin lab_ext_habituacion_31 (código 0)
+16:16:25 inicio lab_ext_referencia_azar_31
+16:16:33 fin lab_ext_azar_31 (código 0)
+16:16:33 inicio lab_ext_ida_31
+16:16:48 fin lab_ext_referencia_azar_31 (código 0)
+16:16:49 inicio lab_ext_ida_asistida_31
+16:17:55 fin mg_p1_n2_sinmanual (código 0)
+16:17:56 inicio lab_legados_31
+16:18:01 fin lab_legados_31 (código 0)
+16:18:02 inicio lab_ext_positivo_32
+16:19:01 fin lab_ext_positivo_32 (código 0)
+16:19:01 inicio lab_ext_borrado_32
+16:20:02 fin lab_ext_borrado_32 (código 0)
+16:20:03 inicio lab_ext_habituacion_32
+16:21:00 fin lab_ext_habituacion_32 (código 0)
+16:21:01 inicio lab_ext_azar_32
+16:22:04 fin lab_ext_azar_32 (código 0)
+16:22:04 inicio lab_ext_referencia_azar_32
+16:22:27 fin lab_ext_referencia_azar_32 (código 0)
+16:22:28 inicio lab_ext_ida_32
+16:24:22 fin lab_ext_ida_31 (código 0)
+16:24:23 inicio lab_ext_ida_asistida_32
+16:24:45 fin lab_ext_ida_asistida_31 (código 0)
+16:24:45 inicio lab_legados_32
+16:24:57 fin lab_legados_32 (código 0)
+16:30:30 fin lab_ext_ida_32 (código 0)
+16:32:02 fin lab_ext_ida_asistida_32 (código 0)
+Wed Dec  9 16:32:02     2026 ETAPA 2
+16:32:03 inicio lab_ins_positivo_31
+16:32:03 inicio lab_ins_obediente_31
+16:32:03 inicio lab_ins_sin_herencia_31
+16:32:10 fin lab_ins_sin_herencia_31 (código 0)
+16:32:11 fin lab_ins_positivo_31 (código 0)
+16:32:11 inicio lab_ins_azar_31
+16:32:11 inicio lab_ins_ida_31
+16:32:18 fin lab_ins_obediente_31 (código 0)
+16:32:18 inicio lab_ins_ida_legados0_31
+16:32:42 fin lab_ins_azar_31 (código 0)
+16:32:42 inicio traza_sin_asistir_31
+16:35:13 fin lab_ins_ida_31 (código 0)
+16:35:14 inicio traza_asistida_31
+16:35:23 fin lab_ins_ida_legados0_31 (código 0)
+16:35:24 inicio lab_ins_positivo_32
+16:35:29 fin lab_ins_positivo_32 (código 0)
+16:35:29 inicio lab_ins_obediente_32
+16:35:40 fin lab_ins_obediente_32 (código 0)
+16:35:41 inicio lab_ins_sin_herencia_32
+16:35:46 fin lab_ins_sin_herencia_32 (código 0)
+16:35:46 inicio lab_ins_azar_32
+16:36:17 fin lab_ins_azar_32 (código 0)
+16:36:17 inicio lab_ins_ida_32
+16:39:13 fin lab_ins_ida_32 (código 0)
+16:39:14 inicio lab_ins_ida_legados0_32
+16:40:47 fin traza_sin_asistir_31 (código 0)
+16:40:47 inicio traza_sin_asistir_32
+16:41:04 fin lab_ins_ida_legados0_32 (código 0)
+16:41:04 inicio traza_asistida_32
+16:42:15 fin traza_asistida_31 (código 0)
+16:44:37 fin traza_sin_asistir_32 (código 0)
+16:44:57 fin traza_asistida_32 (código 0)
+Wed Dec  9 16:44:57     2026 FIN
