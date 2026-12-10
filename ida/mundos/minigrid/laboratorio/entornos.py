@@ -16,12 +16,13 @@ ventanas. Respuesta operativa: la primitiva ``toggle`` con el comedero delante d
 registra en ``ensayos`` (fase, número de ensayo, si respondió, latencia dentro de la ventana y la alimentación en ese
 momento), igual para cualquier agente.
 
-**El aviso** (paso 0b, iteración 3 de la extinción). El comedero aparece ``aviso`` pasos antes de la ventana y en ese
-tramo se ve pero no responde (``toggle`` no hace nada). Sin aviso, una ventana podía abrirse en mitad de una Actuación
-de varias primitivas de IdA (girar y actuar): IdA decidía con la casilla vista como pared, el comedero aparecía con el
-giro, respondía con el ``toggle`` y se retiraba en ese mismo paso, de modo que ni antes ni después se veía la caja y la
-comida se atribuía a la pared. Con ``aviso`` ≥ (primitivas por Actuación) − 1, una respuesta que cuenta sale de una
-decisión tomada con el comedero ya a la vista. La ventana (las oportunidades) y la latencia no cambian.
+**La regla de la Actuación** (arreglo 0c, fase 1, bloque 1; sustituye al aviso del paso 0b). Una ventana podía abrirse
+en mitad de una Actuación de varias primitivas de IdA (girar y actuar): IdA decidía con la casilla vista como pared, el
+comedero aparecía con el giro, respondía con el ``toggle`` y se retiraba en ese mismo paso, y la comida se atribuía a la
+pared. El aviso (el comedero a la vista unos pasos antes de la ventana, sin responder) lo evitaba con un estado que IdA no
+percibe. Ahora el comedero solo responde si estaba a la vista al EMPEZAR la Actuación: el mundo, que conoce el principio
+de cada Actuación (``MundoLaboratorio.ejecutar_primitivas``), lo dice con ``empezar_actuacion``. Lo que no se ve no
+responde, y no hay estados ocultos. Sin ``empezar_actuacion`` (un uso directo del entorno), cuenta como visto.
 
 **El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
 ``racion`` con cada respuesta en una fase que alimenta. Comer no termina el episodio; el episodio se trunca al terminar
@@ -93,14 +94,12 @@ class EntornoExtincion(MiniGridEnv):
     def __init__(self, fases: Sequence[Dict[str, Any]] = ({"fase": "A", "ensayos": 4, "alimenta": True},),
                  ventana: int = 8, intervalo: int = 12, tamano: int = 5, comedero: Pos = (2, 0),
                  forma: str = "caja", color: str = "purple", agente: Pos = (2, 1), rumbo: int = 3,
-                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, aviso: int = 0,
-                 **kwargs: Any) -> None:
+                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, **kwargs: Any) -> None:
         if forma not in FORMAS:
             raise ValueError(f"forma de comedero desconocida: {forma}")
-        if not 0 <= int(aviso) <= int(intervalo):
-            raise ValueError(f"el aviso ({aviso}) debe estar entre 0 y el intervalo ({intervalo})")
         self.fases = [dict(f) for f in fases]
-        self.ventana, self.intervalo, self.aviso = int(ventana), int(intervalo), int(aviso)
+        self.ventana, self.intervalo = int(ventana), int(intervalo)
+        self._visto_al_empezar = True
         self.ventanas, duracion = programa(self.fases, self.ventana, self.intervalo)
         self.pos_comedero = (int(comedero[0]), int(comedero[1]))
         self.forma, self.color = forma, color
@@ -121,16 +120,21 @@ class EntornoExtincion(MiniGridEnv):
         self.nivel = self.nivel_inicial
         self.ensayos = []
         self._abierta = None
+        self._visto_al_empezar = True
         self._actualizar(0)
 
     def _ventana_en(self, t: int) -> Optional[Dict[str, Any]]:
-        """La ventana cuyo comedero está a la vista en ``t``: desde ``inicio − aviso`` hasta el final de la ventana."""
+        """La ventana abierta en ``t``: de ``inicio`` (incluido) a ``inicio + ventana``."""
         for v in self.ventanas:
-            if v["inicio"] - self.aviso <= t < v["inicio"] + self.ventana:
+            if v["inicio"] <= t < v["inicio"] + self.ventana:
                 return v
-            if v["inicio"] - self.aviso > t:
+            if v["inicio"] > t:
                 break
         return None
+
+    def empezar_actuacion(self, visto: bool) -> None:
+        """Principio de una Actuación: si el comedero estaba a la vista (la regla de la Actuación)."""
+        self._visto_al_empezar = bool(visto)
 
     def _actualizar(self, t: int) -> None:
         """Pone o quita el comedero según el horario en el instante ``t`` (pasos dados)."""
@@ -149,13 +153,12 @@ class EntornoExtincion(MiniGridEnv):
             self.grid.set(*self.pos_comedero, Wall())
 
     def responder(self, pos: Pos) -> None:
-        """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana). El comedero estaba a la vista
-        en el instante ``step_count − 1`` (``MiniGridEnv.step`` cuenta el paso antes de ejecutar la acción)."""
+        """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana), si el comedero estaba a la vista
+        al empezar la Actuación. La latencia cuenta desde el instante ``step_count − 1`` (``MiniGridEnv.step`` cuenta el
+        paso antes de ejecutar la acción)."""
         fila = self._abierta
-        if fila is None or pos != self.pos_comedero or fila["respondio"]:
+        if fila is None or pos != self.pos_comedero or fila["respondio"] or not self._visto_al_empezar:
             return
-        if self.step_count - 1 < fila["inicio"]:
-            return      # el aviso: a la vista, pero todavía no responde
         fila["respondio"] = True
         fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
         fila["alimentacion_respuesta"] = round(self.nivel, 4)
