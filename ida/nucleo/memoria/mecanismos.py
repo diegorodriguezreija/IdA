@@ -242,7 +242,7 @@ class Mecanismos:
             if p.estado(ahora) == EstadoSaber.DEMOSTRADA:
                 continue
             p.c_exp = acotar(p.c_exp * (1.0 - p.decay))   # metadato decay (por defecto, ×REDUCCION_HIPOTESIS)
-            if p.confianza < self.PODA_HIPOTESIS:
+            if p.excitatoria < self.PODA_HIPOTESIS:      # R2: lo inhibido no se poda
                 del self.saber[clave]
                 podado += 1
         return podado

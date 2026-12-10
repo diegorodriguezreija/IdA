@@ -1,11 +1,11 @@
 """Estrategia Alimentarse."""
 
-from typing import Optional
+from typing import List, Optional
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza, acotar
-from ida.nucleo.vocabulario import Verbo
+from ida.nucleo.vocabulario import Relacion, Verbo
 from ida.s1.comun import (
     SATISFACE_MIN,
     Comestible,
@@ -14,12 +14,13 @@ from ida.s1.comun import (
     _destino_comida,
     _hacia,
     _lugares_permitidos,
+    _nutritivo,
     _rechazado,
 )
 from ida.sistemas.motivacion import apetito
-from ida.sistemas.piezas import mejor
+from ida.sistemas.piezas import al_alcance, mejor, objetos
 
-BUSCAR, ACERCARSE, COMER = "buscar", "acercarse", "comer"
+BUSCAR, ACERCARSE, COMER, PROBAR = "buscar", "acercarse", "comer", "probar"
 
 
 class Alimentarse(Definicion):
@@ -34,6 +35,14 @@ class Alimentarse(Definicion):
     - **buscar**: lo único al alcance se rechaza (se valora mal o se sabe dañino) y no hay nada
     aceptable a la vista: no se come y se va a otro sitio, el lugar más nuevo y menos peligroso.
     Elegible mientras haya algo de eso; si no hay nada a la vista, se cierra y exploran otros sistemas.
+    - **probar** (fase 1, bloque 1: el primer contacto, parte de R11): no hay a la vista nada que se crea comestible y hay
+    al alcance cosas cuyo efecto nutritivo esta vida no ha probado nunca (``Memoria.probada``): se prueba una con COMER, el
+    acto que satisfaría la necesidad. Un animal hambriento prueba lo nuevo (forrajeo; Barnett, 1958; Rozin, 1976). Convive
+    con la neofobia y con lo letal: con comida conocida a la vista no se prueba lo nuevo, y no se prueba lo que se sabe o
+    se percibe peligroso, lo que se rechaza ni lo que se mueve por sí mismo (un agente: lo arbitra la seguridad). Lo
+    probado ya no es nuevo: si nutrió, R11 lo hace creer nutritivo y se come por **comer**; si no, no se vuelve a probar.
+    Sin cuerpo que pueda COMER sobre una cosa (``Motor.actua_sobre_cosa``), no se prueba. Su ablación,
+    ``PRIMER_CONTACTO`` = False.
 
     **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
     considera comestible lo que satisface **su** necesidad (``Apetencia``: satisface ≥ ``SATISFACE_MIN``),
@@ -47,6 +56,7 @@ class Alimentarse(Definicion):
     nombre = "alimentarse"
     rasgo = "nutritivo"
     prioridad = 10
+    PRIMER_CONTACTO = True   # fase 1, bloque 1, principio 0 (False: ablación)
 
     def rechaza(self, ctx: Contexto, o: Pieza) -> bool:
         """Criterio de elección del objeto. Un mundo puede ampliarlo con una estrategia propia."""
@@ -88,17 +98,52 @@ class Alimentarse(Definicion):
         imp = ctx.onda.ef("Impulso").get(impulso)
         return float(imp.carga["intensidad"]) if imp is not None else 0.0
 
+    # --- fase 1, bloque 1: el primer contacto ---------------------------------------------------
+    def _por_probar(self, ctx: Contexto, comestible: Comestible) -> List[Pieza]:
+        """Lo que se podría probar con COMER (el primer contacto): al alcance, sin que nada a la vista se crea comestible,
+        no probado nunca en esta vida, que no se crea ya comida (para otra necesidad), ni peligroso, ni rechazado, ni un
+        agente. En orden de id."""
+        if not self.PRIMER_CONTACTO or not ctx.con_experiencia or not ctx.memoria.activa or Verbo.COMER not in ctx.verbos:
+            return []
+        motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
+        if motor is not None and not motor.actua_sobre_cosa(Verbo.COMER):
+            return []
+        aceptables, _ = _al_alcance(ctx, self.rechaza, comestible)
+        if aceptables or _aceptables_a_la_vista(ctx, self.rechaza, comestible):
+            return []                       # neofobia: con comida conocida a la vista, lo nuevo no se prueba
+        return sorted((o for o in objetos(ctx) if al_alcance(o) and not comestible(o) and o.rasgo("agente") < 0.5
+                       and o.rasgo("peligro") < 0.3 and not ctx.memoria.peligrosa(o.clase)
+                       and not ctx.memoria.probada(o.clase, Relacion.NUTRITIVO) and not self._se_cree_comida(ctx, o)
+                       and not self.rechaza(ctx, o)),
+                      key=lambda o: o.id)
+
+    @staticmethod
+    def _se_cree_comida(ctx: Contexto, o: Pieza) -> bool:
+        """Lo que ya se cree comida (por cualquier fuente, aunque sea para otra necesidad) no es nuevo: no se prueba."""
+        p = ctx.memoria.proposicion(o.clase, Relacion.NUTRITIVO)
+        return p is not None and p.confianza >= 0.5
+
+    def _probar(self, ctx: Contexto, comestible: Comestible, ganas: float) -> Optional[Propuesta]:
+        """Probar una de las cosas nuevas al alcance (una al azar si hay varias), con la urgencia de la necesidad."""
+        candidatos = self._por_probar(ctx, comestible)
+        if not candidatos:
+            return None
+        o = candidatos[0] if len(candidatos) == 1 else ctx.azar.eleccion(candidatos)
+        return Propuesta(Verbo.COMER, o.id, acotar(0.2 + 0.3 * ganas), 0.5, f"probar {o.clase}", clase=o.clase)
+
     def _elegible_por_necesidad(self, ctx: Contexto, impulso: str) -> bool:
         comestible = self._comestible(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, comestible)
         return bool(aceptables or rechazados or _aceptables_a_la_vista(ctx, self.rechaza, comestible)) or \
-            self._destino_olor(ctx, impulso) is not None
+            self._destino_olor(ctx, impulso) is not None or bool(self._por_probar(ctx, comestible))
 
     def _paso_por_necesidad(self, ctx: Contexto, impulso: str) -> str:
         comestible = self._comestible(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, comestible)
         if aceptables and Verbo.COMER in ctx.verbos and self._intensidad(ctx, impulso) > 0.0:
             return COMER
+        if self._intensidad(ctx, impulso) > 0.0 and self._por_probar(ctx, comestible):
+            return PROBAR
         if _aceptables_a_la_vista(ctx, self.rechaza, comestible):
             return ACERCARSE
         if rechazados and not aceptables:
@@ -110,6 +155,8 @@ class Alimentarse(Definicion):
         ganas = 0.25 + 0.75 * self._intensidad(ctx, impulso)     # como ``apetito``, con la intensidad del impulso de origen
         comestible = self._comestible(ctx, impulso)
         paso = estrategia.carga.get("paso")
+        if paso == PROBAR:
+            return self._probar(ctx, comestible, ganas)
         if paso == COMER:
             aceptables, _ = _al_alcance(ctx, self.rechaza, comestible)
             cerca = mejor(aceptables, lambda o: self._deseo(ctx, o) - o.rasgo("peligro"))
@@ -140,7 +187,7 @@ class Alimentarse(Definicion):
         if self._por_necesidad(ctx):
             return self._elegible_por_necesidad(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza)
-        return bool(aceptables or rechazados) or _destino_comida(ctx) is not None
+        return bool(aceptables or rechazados) or _destino_comida(ctx) is not None or bool(self._por_probar(ctx, _nutritivo))
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
         if self._por_necesidad(ctx):
@@ -148,6 +195,8 @@ class Alimentarse(Definicion):
         aceptables, rechazados = _al_alcance(ctx, self.rechaza)
         if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0:
             return COMER
+        if ctx.soma.alimentacion < 95.0 and self._por_probar(ctx, _nutritivo):
+            return PROBAR
         if rechazados and not aceptables:
             return ACERCARSE if _aceptables_a_la_vista(ctx, self.rechaza) else BUSCAR
         return ACERCARSE if _destino_comida(ctx) is not None else BUSCAR
@@ -156,6 +205,8 @@ class Alimentarse(Definicion):
         if self._por_necesidad(ctx):
             return self._actuar_por_necesidad(ctx, estrategia)
         paso = estrategia.carga.get("paso")
+        if paso == PROBAR:
+            return self._probar(ctx, _nutritivo, apetito(ctx))
         if paso == COMER:
             aceptables, _ = _al_alcance(ctx, self.rechaza)
             cerca = mejor(aceptables, lambda o: o.rasgo("nutritivo") - o.rasgo("peligro"))

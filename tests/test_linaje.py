@@ -16,6 +16,7 @@ from ida.core.actuar.actuador import sobre_que
 from ida.core.latido import Organismo
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.nucleo.memoria import Memoria
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
@@ -46,11 +47,16 @@ def test_sobre_que_da_la_cosa_de_la_casilla_de_destino() -> None:
     assert sobre_que(ctx, "nada") is None
 
 
+# Una confirmación desde 0,3: con la ley del efecto (R11, fase 1 bloque 1) sube la mitad del error de predicción,
+# 0,3 + 0,5 · 0,7 = 0,65; antes sumaba 0,15 · 0,7 (0,405).
+UNA_CONFIRMACION = 0.3 + Proposicion.TASA_EXCITACION * 0.7
+
+
 def test_nutritivo_se_confirma_con_cualquier_verbo_si_baja_la_necesidad() -> None:
     mem = Memoria()
     mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
     p = mem.proposicion("meta", Relacion.NUTRITIVO)
-    assert p is not None and p.confirmaciones == 1 and p.confianza == pytest.approx(0.405)
+    assert p is not None and p.confirmaciones == 1 and p.confianza == pytest.approx(UNA_CONFIRMACION)
     assert mem.proposicion("suelo", Relacion.NUTRITIVO) is None
 
 
@@ -149,12 +155,13 @@ def test_lo_no_demostrado_pasa_como_previo_con_menos_peso() -> None:
     legado = mem.legado(100)
     assert legado["proposiciones"] == []
     d = _previo(legado, "meta", "NUTRITIVO")
-    assert d == {"sujeto": "meta", "relacion": "NUTRITIVO", "confianza": 0.405, "peso": Memoria.PESO_HERENCIA}
+    assert d == {"sujeto": "meta", "relacion": "NUTRITIVO", "confianza": pytest.approx(UNA_CONFIRMACION),
+                 "peso": Memoria.PESO_HERENCIA}
     hija = Memoria()
     hija.heredar(legado)
     p = hija.saber[("meta", Relacion.NUTRITIVO)]
-    assert p.c_her == pytest.approx(0.405) and p.w_her == pytest.approx(0.5)
-    assert p.confianza == pytest.approx((1 * 0.3 + 0.5 * 0.405) / 1.5)          # el previo, una fuente más
+    assert p.c_her == pytest.approx(UNA_CONFIRMACION) and p.w_her == pytest.approx(0.5)
+    assert p.confianza == pytest.approx((1 * 0.3 + 0.5 * UNA_CONFIRMACION) / 1.5)   # el previo, una fuente más
     assert p.estado(100) == EstadoSaber.HIPOTESIS
 
 

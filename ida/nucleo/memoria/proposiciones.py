@@ -22,6 +22,23 @@ class Proposicion:
     DECAY = 0.05             # bloque E, E4: caducidad por noche de c_exp (reducción nocturna ×0,95)
     DANO_SATURA = 10.0       # pérdida de vitalidad con la que el arousal de daño llega a 1 (el doble de un envenenamiento grave)
 
+    # Fase 1, bloque 1: R11 (la ley del efecto) y R2 (la extinción como aprendizaje nuevo), para la evidencia de un efecto
+    # valioso (que suba una necesidad nutritiva: NUTRITIVO). Dueño: ``Proposicion``.
+    # - R11: lo excitatorio (``c_exp``) sube con el error de predicción positivo, ``TASA_EXCITACION`` × (1 − lo esperado):
+    #   la primera comida inesperada cuenta mucho y las esperadas poco (Rescorla y Wagner, 1972; Schultz, Dayan y
+    #   Montague, 1997). Antes: +0,15 × (1 − c_exp), sin contar lo que se esperaba.
+    # - R2: un fallo NO resta de lo excitatorio: el error negativo alimenta lo inhibitorio (``inhibicion``), que resta
+    #   de la confianza y se debilita con el tiempo (constante ``TAU_INHIBICION``, en latidos); lo excitatorio no. De ahí
+    #   la recuperación espontánea (Bouton, 2004; Pavlov, 1927). Antes: c_exp × 0,7 − 0,05 (el borrado).
+    # Valores elegidos antes de medir: 0,5 (la mitad del error; con el previo de 0,3, una comida inesperada basta para
+    # creerlo, ≥ 0,5); 0,35 y 150, los del control positivo sintético de la prueba de extinción (Bouton), con los que se
+    # diseñó el horario. La persistencia del arquetipo (``responsabilidad``) escala lo inhibitorio: × (1,5 − r), 1 con r 0,5.
+    TASA_EXCITACION = 0.5
+    TASA_INHIBICION = 0.35
+    TAU_INHIBICION = 150.0
+    LEY_DEL_EFECTO = True    # R11 (False: la confirmación de antes; ablación)
+    INHIBICION = True        # R2 (False: el borrado de antes; ablación)
+
     def __init__(
         self,
         sujeto: str,
@@ -57,6 +74,10 @@ class Proposicion:
         # Paso T: la evidencia (propia o del linaje) ha quedado demostrada alguna vez: en esta vida (confirmaciones o
         # trauma) o en un antepasado (llegó en el legado como demostrada, o como previo que lo estuvo).
         self.evidencia_demostrada = False
+        # R2 (fase 1, bloque 1): lo inhibitorio, aparte de lo excitatorio, y el latido de su último cálculo. No se hereda:
+        # la extinción es de esta vida.
+        self.inhibicion = 0.0
+        self.t_inhibicion = 0
 
     # Paso T (la experiencia corrige el testimonio). Dueño: ``Proposicion``. Umbral de creencia: una proposición se cree
     # con confianza ≥ 0,5; es el mismo umbral de ``Memoria.peligrosa`` y de ``Valoracion.cree`` (no es nuevo ni se ajustó
@@ -84,6 +105,16 @@ class Proposicion:
 
     @property
     def confianza(self) -> float:
+        """La confianza neta: lo excitatorio de todas las fuentes menos lo inhibitorio (R2)."""
+        return max(0.0, self.excitatoria - self.inhibicion) if self.inhibicion else self.excitatoria
+
+    @confianza.setter
+    def confianza(self, valor: float) -> None:
+        self.c_exp = valor
+
+    @property
+    def excitatoria(self) -> float:
+        """La confianza sin lo inhibitorio (R2): la experiencia, el previo heredado y el manual."""
         if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
             w_exp = float(1 + self.confirmaciones + self.refutaciones)
             num, den = w_exp * self.c_exp + self.w_her * self.c_her, w_exp + self.w_her
@@ -94,10 +125,6 @@ class Proposicion:
             return self.c_exp
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
         return (w_exp * self.c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
-
-    @confianza.setter
-    def confianza(self, valor: float) -> None:
-        self.c_exp = valor
 
     def estado(self, ahora: int) -> EstadoSaber:
         if self.refutaciones > 0 and self.confianza < 0.15:
@@ -150,6 +177,43 @@ class Proposicion:
         manual), queda anotado (``evidencia_demostrada``)."""
         self.confirmaciones += 1
         self.c_exp = acotar(self.c_exp + 0.15 * (1.0 - self.c_exp))
+        self._anotar_confirmacion(ahora)
+
+    def decaer_inhibicion(self, ahora: int) -> None:
+        """R2: lo inhibitorio se debilita con el tiempo, ×exp(−Δt / ``TAU_INHIBICION``); lo excitatorio, no."""
+        if self.inhibicion > 0.0 and ahora > self.t_inhibicion:
+            self.inhibicion *= math.exp(-(ahora - self.t_inhibicion) / self.TAU_INHIBICION)
+            if self.inhibicion < 1e-4:
+                self.inhibicion = 0.0
+        self.t_inhibicion = max(self.t_inhibicion, ahora)
+
+    def efecto_valioso(self, ahora: int) -> None:
+        """R11: el efecto valioso llegó. Lo excitatorio sube con el error de predicción (lo que no se esperaba, según la
+        confianza neta). Con ``LEY_DEL_EFECTO`` apagado (ablación), la confirmación de antes."""
+        if not self.LEY_DEL_EFECTO:
+            self.confirmar(ahora)
+            return
+        self.decaer_inhibicion(ahora)
+        error = max(0.0, 1.0 - self.confianza)
+        self.confirmaciones += 1
+        self.c_exp = acotar(self.c_exp + self.TASA_EXCITACION * error)
+        self._anotar_confirmacion(ahora)
+
+    def sin_efecto_valioso(self, ahora: int, persistencia: float = 0.5) -> None:
+        """R2: el efecto valioso no llegó. Es evidencia en contra sin borrar lo aprendido: lo inhibitorio crece con lo
+        que se esperaba (la confianza neta), × ``TASA_INHIBICION`` × (1,5 − ``persistencia``); si no se esperaba nada,
+        no se aprende nada. Con ``INHIBICION`` apagado (ablación), la refutación de antes (el borrado)."""
+        if not self.INHIBICION:
+            self.refutar(ahora)
+            return
+        self.decaer_inhibicion(ahora)
+        esperado = self.confianza
+        self.refutaciones += 1
+        self.ultima_refutacion = ahora
+        self.actualizada = ahora
+        self.inhibicion += self.TASA_INHIBICION * (1.5 - acotar(persistencia)) * esperado
+
+    def _anotar_confirmacion(self, ahora: int) -> None:
         self.actualizada = ahora
         if (self.confirmaciones >= self.CONFIRMACIONES_MINIMAS
                 and self._confianza_evidencia() >= self.CONFIANZA_DEMOSTRADA
@@ -221,6 +285,10 @@ class Registro:
     n: int = 0
     suma: float = 0.0
     ultimo: int = 0
+    # R11 (fase 1, bloque 1): qué necesidad concreta subió con el efecto de este par, cuántas veces (aunque hoy solo se
+    # use para saber si el par produjo un efecto valioso; paso 1c, F1-4).
+    necesidades: Dict[str, int] = field(default_factory=dict)
+    saciaron: int = 0     # R2: veces que el par hizo subir una necesidad nutritiva (su acto ya tiene una expectativa)
 
     @property
     def media(self) -> float:
@@ -274,6 +342,12 @@ class Proposiciones:
             self.saber[clave] = Proposicion(clase, relacion)
         return self.saber.get(clave)
 
+    def probada(self, clase: str, relacion: Relacion) -> bool:
+        """Fase 1, bloque 1 (el primer contacto): si la experiencia de esta vida ya ha dado evidencia, a favor o en contra,
+        de que ``clase`` tiene ``relacion``. Lo que solo dice el manual o el linaje no cuenta como probado."""
+        p = self.saber.get((clase, relacion))
+        return p is not None and (p.confirmaciones - p.previas + p.refutaciones) > 0
+
     def demostrada(self, clase: str, relacion: Relacion, ahora: int) -> bool:
         p = self.saber.get((clase, relacion))
         return p is not None and p.estado(ahora) == EstadoSaber.DEMOSTRADA
@@ -323,6 +397,8 @@ class Proposiciones:
         sobre: Optional[str] = None,
         juicio: Optional[str] = None,
         sin_evidencia: Optional[str] = None,
+        subieron: Tuple[str, ...] = (),
+        persistencia: float = 0.5,
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 
@@ -336,10 +412,20 @@ class Proposiciones:
         con efecto; None si el cuerpo no juzga, y entonces todo sigue con ``exito``). Cada relación se juzga con el efecto
         que predice: NUTRITIVO, que suba una necesidad nutritiva (COMER ejecutado sobre la cosa sin que suba la refuta,
         salvo con ``sin_evidencia``); UTIL, cualquier cambio observable (COGER o USAR sin efecto no la confirman). Lo no
-        ejecutado no es evidencia. Cuánto sube o baja la confianza no cambia (``confirmar`` y ``refutar``)."""
+        ejecutado no es evidencia. Cuánto sube o baja la confianza no cambia (``confirmar`` y ``refutar``).
+
+        Fase 1, bloque 1 (R11 y R2): la evidencia de NUTRITIVO se aprende con ``efecto_valioso`` y ``sin_efecto_valioso``
+        (``Proposicion``): lo excitatorio, con el error de predicción; lo inhibitorio, aparte, y se debilita con el tiempo.
+        La evidencia depende del efecto, no del verbo: un verbo que no es COMER y que ya hizo subir una necesidad
+        nutritiva sobre esa clase (``Registro.necesidades``), ejecutado sobre ella sin que suba, es evidencia en contra
+        (antes solo COMER refutaba). ``subieron``: las necesidades que subieron con este efecto (las guarda el registro
+        del par); ``persistencia``: el rasgo del arquetipo que modula lo inhibitorio."""
         ap = Aprendizaje()
         if not self.activa:
             return ap
+        for prop in self.saber.values():          # R2: lo inhibitorio se debilita con el tiempo
+            if prop.inhibicion:
+                prop.decaer_inhibicion(ahora)
         d_vit = delta.get("vitalidad", 0.0)
         if causa and causa != clase:
             d_vit = max(0.0, d_vit)       # el daño lo causó otra cosa: no se atribuye a esta acción
@@ -348,12 +434,20 @@ class Proposiciones:
         if verbo is not None:   # L2: las clases sobre las que se ha actuado en esta vida (la exposición)
             self.tocadas.update(c for c in (clase, sobre) if c)
 
+        # R11 (d) y R2: si este par ya hizo subir una necesidad nutritiva (antes de este efecto)
+        previo_sobre = self.registros.get((verbo, sobre)) if verbo is not None and sobre else None
+        ya_sacio = previo_sobre is not None and previo_sobre.saciaron > 0
+
         # Dimensión activa: recuerdo agregado de (verbo, clase)
         if verbo is not None and clase:
             r = self.registros.setdefault((verbo, clase), Registro())
             r.n += 1
             r.suma += balance
             r.ultimo = ahora
+            for nombre in subieron:
+                r.necesidades[nombre] = r.necesidades.get(nombre, 0) + 1
+            if sacia:
+                r.saciaron += 1
 
         # Conocimiento formal a partir de la agencia
         perdida = max(0.0, -delta.get("vitalidad", 0.0))
@@ -374,12 +468,26 @@ class Proposiciones:
             if p.estado(ahora) != antes:
                 ap.textos.append(f"duda de {p.texto(ahora)}")
 
+        def valioso(c: str) -> None:            # R11
+            p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
+            antes = p.estado(ahora)
+            p.efecto_valioso(ahora)
+            if p.estado(ahora) != antes:
+                ap.textos.append(f"ahora sabe {p.texto(ahora)}")
+
+        def sin_valor(c: str) -> None:          # R2
+            p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
+            antes = p.estado(ahora)
+            p.sin_efecto_valioso(ahora, persistencia)
+            if p.estado(ahora) != antes:
+                ap.textos.append(f"duda de {p.texto(ahora)}")
+
         nutre = delta.get("alimentacion", 0.0) > 0.0 or delta.get("energia", 0.0) > 0.0
         if verbo == Verbo.COMER and clase and exito:
             if nutre:
-                confirmar(clase, Relacion.NUTRITIVO)
+                valioso(clase)
             else:
-                refutar(clase, Relacion.NUTRITIVO)
+                sin_valor(clase)
             if d_vit <= -1.0:
                 confirmar(clase, Relacion.PELIGROSO)
                 if d_vit <= -5.0:   # aversión gustativa: un envenenamiento grave se aprende casi de una vez
@@ -388,9 +496,13 @@ class Proposiciones:
               and sin_evidencia is None):
             # Paso 1: NUTRITIVO predice que suba una necesidad nutritiva. COMER ejecutado sobre la cosa sin que suba
             # la refuta, aunque la cosa cambie o desaparezca; no, si ese efecto no se podía observar (``sin_evidencia``)
-            refutar(clase, Relacion.NUTRITIVO)
+            sin_valor(clase)
         if sacia and verbo is not None and verbo != Verbo.COMER and sobre:
-            confirmar(sobre, Relacion.NUTRITIVO)
+            valioso(sobre)
+        elif (Proposicion.INHIBICION and not sacia and verbo is not None and verbo != Verbo.COMER and sobre and ya_sacio
+              and juicio in (SIN_EFECTO, CON_EFECTO) and sin_evidencia is None):
+            # R2, la evidencia depende del efecto (F1-5): el acto que ya sació, ejecutado sin que suba la necesidad
+            sin_valor(sobre)
         if causa:
             confirmar(causa, Relacion.PELIGROSO)
             if mortal:   # trauma: lo que mató queda demostrado de una vez (y puede pasar al linaje)
@@ -446,7 +558,7 @@ class Proposiciones:
             estado = p.estado(ahora)
             if estado == EstadoSaber.DEMOSTRADA:
                 continue
-            if estado == EstadoSaber.HIPOTESIS and ahora - p.actualizada > 150 and p.confianza < 0.4:
+            if estado == EstadoSaber.HIPOTESIS and ahora - p.actualizada > 150 and p.excitatoria < 0.4:   # R2: lo inhibido no se olvida
                 del self.saber[clave]
                 olvidadas += 1
         return olvidadas

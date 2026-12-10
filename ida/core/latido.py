@@ -287,7 +287,8 @@ class Organismo:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
                                    sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
-                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -337,7 +338,8 @@ class Organismo:
         c = ej.carga
         ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
                                    bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
-                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
     def _aprender_del_final(self, onda: Onda) -> None:
@@ -352,13 +354,19 @@ class Organismo:
         verbo = c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
                                    bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
-                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"))
+                                   juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
     def _sacia(self, delta: Dict[str, float]) -> bool:
         """Paso del linaje (L3): si el efecto subió alguna constante de una necesidad que sacia lo nutritivo (las del Perfil
         con ``rasgo`` «nutritivo»), es decir, si esa necesidad bajó."""
         return any(float(delta.get(k, 0.0)) > 0.0 for n in self.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes)
+
+    def _subieron(self, delta: Dict[str, float]) -> Tuple[str, ...]:
+        """R11 (d), fase 1, bloque 1: las necesidades del Perfil que subieron con el efecto (alguna de sus constantes
+        subió), en el orden del Perfil."""
+        return tuple(n.nombre for n in self.perfil.necesidades if any(float(delta.get(k, 0.0)) > 0.0 for k in n.constantes))
 
     def _dormir(self, ctx: Contexto) -> None:
         """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar."""

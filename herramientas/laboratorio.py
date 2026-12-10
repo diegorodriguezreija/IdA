@@ -154,6 +154,32 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
 
 
+ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto")
+
+
+def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Las ablaciones de la parte C (fase 1, bloque 1), escritas antes de medir. Apaga el interruptor en este proceso y
+    devuelve los cambios del Perfil que la acompañan:
+    - ``sin_r11``: la confirmación de antes (``Proposicion.LEY_DEL_EFECTO``) y peso_experiencia = 0 (sin el sesgo del
+      Tribunal); el primer contacto sigue.
+    - ``sin_r2``: el borrado de antes (``Proposicion.INHIBICION``).
+    - ``sin_primer_contacto``: ``Alimentarse.PRIMER_CONTACTO``."""
+    if ablacion is None:
+        return None
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    from ida.s1.reaccionar.estrategias.alimentarse import Alimentarse
+    if ablacion == "sin_r11":
+        Proposicion.LEY_DEL_EFECTO = False
+        return {"peso_experiencia": 0.0}
+    if ablacion == "sin_r2":
+        Proposicion.INHIBICION = False
+        return None
+    if ablacion == "sin_primer_contacto":
+        Alimentarse.PRIMER_CONTACTO = False
+        return None
+    raise ValueError(f"ablación desconocida: {ablacion}")
+
+
 def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
     """Cambia el Perfil de este mundo (solo esta instancia): para probar lo existente (fase 1, bloque 1: el sesgo de la
     experiencia, F1 y E1). ``cambios``: campos del Perfil; ``mecanismos``, un diccionario de interruptores."""
@@ -365,8 +391,8 @@ def _leer_datos(prueba: str, carpeta: str, mundo: str = "minigrid") -> List[Dict
 def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
     """agente -> condición -> filas, concatenando las semillas en orden (semilla, vida)."""
     salida: Dict[str, Dict[str, List[Any]]] = {}
-    for j in sorted(jsons, key=lambda x: (x["agente"], x["semilla"], x.get("asistida", False))):
-        por = salida.setdefault(j["agente"], {})
+    for j in sorted(jsons, key=lambda x: (x["agente"], x.get("ablacion") or "", x["semilla"], x.get("asistida", False))):
+        por = salida.setdefault(j["agente"] + (f"_{j['ablacion']}" if j.get("ablacion") else ""), {})
         for cond, filas in j["condiciones"].items():
             por.setdefault(cond, []).extend(sorted(filas, key=lambda f: f["vida"]))
     return salida
@@ -551,6 +577,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--perfil", default=None,
                    help="Extinción, solo información: cambios del Perfil en JSON (p. ej. peso_experiencia o mecanismos)")
     e.add_argument("--condiciones", default=None, help="Extinción, solo información: condiciones separadas por comas")
+    e.add_argument("--ablacion", choices=ABLACIONES, default=None, help="Extinción, solo IdA sin asistir: la ablación")
     g = sub.add_parser("legados")
     g.add_argument("--semilla", type=int, required=True)
     g.add_argument("--plazo-logico", type=float, default=None)
@@ -590,11 +617,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
         if args.prueba == "extincion":
+            if args.ablacion and (args.agente != "ida" or args.asistida):
+                parser.error("--ablacion es solo para IdA sin asistir")
             perfil = json.loads(args.perfil) if args.perfil else None
+            cambios_ablacion = aplicar_ablacion(args.ablacion)
+            if cambios_ablacion:
+                perfil = {**cambios_ablacion, **(perfil or {})}
             condiciones = args.condiciones.split(",") if args.condiciones else None
             datos = ejecutar_extincion(espec, args.agente, args.semilla, vidas, args.asistida, args.plazo_logico, args.quiet,
                                        mundo, perfil, condiciones)
-            if perfil or condiciones:
+            if args.ablacion:
+                cab["ablacion"] = args.ablacion
+            if (perfil and not args.ablacion) or condiciones:
                 cab["informacion"] = {"perfil": perfil, "condiciones": condiciones}
             cab["asistida"] = bool(args.asistida)
             if args.asistida:

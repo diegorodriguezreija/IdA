@@ -124,9 +124,10 @@ def _hechos(regs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 @pytest.fixture(scope="module")
 def vida_que_muere(tmp_path_factory) -> List[Dict[str, Any]]:
-    """Mínimo, semilla 5: muere antes de los 300 latidos (plazo lógico 40). Hasta M6 era la semilla 6 (muerte por hambre a los
-    201 latidos); con la curiosidad de M6-2 esa vida llega a los 300 (``herramientas/barrido_hambre.py``)."""
-    return _vida(tmp_path_factory.mktemp("muere"), "vital", semilla=5, latidos=300)
+    """Mínimo, semilla 2: muere antes de los 300 latidos (plazo lógico 40). Hasta M6 era la semilla 6 (muerte por hambre a los
+    201 latidos); con la curiosidad de M6-2 esa vida llega a los 300 (``herramientas/barrido_hambre.py``). Hasta la fase 1,
+    bloque 1 era la semilla 5 (241 latidos); con la ley del efecto (R11) esa vida llega a los 300."""
+    return _vida(tmp_path_factory.mktemp("muere"), "vital", semilla=2, latidos=300)
 
 
 def test_hechos_de_una_vida_corta(vida_que_muere):
