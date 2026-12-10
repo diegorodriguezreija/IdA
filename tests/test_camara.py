@@ -233,8 +233,18 @@ def test_la_misma_prueba_que_el_laboratorio():
         {"positivo": "aparece", "borrado": "aparece", "habituacion": "no", "azar": "no"}
     assert {k: v for k, v in cam["horario"].items() if k not in ("nota", "historia")} == \
         {k: v for k, v in mg["horario"].items() if k not in ("nota", "historia")}
-    for k in ("ventana", "intervalo", "nivel_inicial", "gasto", "racion"):
+    for k in ("intervalo", "nivel_inicial", "gasto", "racion"):
         assert cam["mundo"]["config"][k] == mg["mundo"]["config"][k], k
+    # La ventana la fija la geometría de cada mundo, × 2 de margen (fase 1, bloque 1, iteración 2; decisión del
+    # director): en MiniGrid, 7 pasos como mucho para responder desde cualquier casilla y rumbo de la sala → 14; en la
+    # cámara, sin locomoción, 1 paso → 2, y su ventana de 4 ya lo cubre.
+    assert mg["mundo"]["config"]["ventana"] == 2 * 7 and "7" in mg["mundo"]["ventana_por_geometria"]
+    assert cam["mundo"]["config"]["ventana"] >= 2 * 1
+    # Las medias del azar por vida de la cámara son las del horario y la alimentación fijos del laboratorio.
+    lo, hi = cam["mundo"]["config"]["intervalo_variable"]
+    assert (lo + hi) / 2 == mg["mundo"]["config"]["intervalo"]
+    lo, hi = cam["mundo"]["config"]["nivel_inicial_rango"]
+    assert (lo + hi) / 2 == mg["mundo"]["config"]["nivel_inicial"]
     for agente in ("positivo", "borrado", "habituacion", "azar"):
         assert {k: v for k, v in cam["sinteticos"][agente].items() if k != "descripcion"} == \
             {k: v for k, v in mg["sinteticos"][agente].items() if k != "descripcion"}
@@ -297,3 +307,42 @@ def test_la_camara_no_tiene_dependencias():
     with open(os.path.join(carpeta, "pruebas", "extincion.json"), encoding="utf-8") as f:
         assert json.load(f)["mundo"]["nombre"] == "camara"
 
+
+
+# --------------------------------------------------------------------------------------------- el azar por vida
+def test_cada_vida_sortea_su_horario_su_disposicion_y_su_hambre():
+    """Iteración 3 de la cámara: con la semilla de la vida, el intervalo de cada ensayo (2 a 6, media 4), la ranura de
+    cada cosa y la alimentación inicial (50 a 70) cambian de una vida a otra; con la misma semilla, son los mismos; y en
+    todas las condiciones la vida k sortea lo mismo (emparejamiento)."""
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    from ida.nucleo.azar import Azar
+    espec = lab.leer_espec("extincion", "camara")
+    vidas = []
+    for k in range(60):
+        semilla = Azar(31).derivar(k).semilla
+        por_condicion = []
+        for condicion in ("normal", "pausa_corta"):
+            m = lab.mundo_extincion(espec, condicion, "camara")
+            m.reiniciar(semilla)
+            c = m.caja
+            por_condicion.append((tuple(c.intervalos or ()), tuple(sorted(c.disposicion.items())), c.nivel_al_nacer))
+        assert por_condicion[0] == por_condicion[1]
+        vidas.append(por_condicion[0])
+    assert len(set(vidas)) == 60
+    intervalos = [i for v in vidas for i in v[0]]
+    assert set(intervalos) == {2, 3, 4, 5, 6} and abs(sum(intervalos) / len(intervalos) - 4) < 0.2
+    assert len({v[1] for v in vidas}) == 6 and all(50 <= v[2] <= 70 for v in vidas)
+    m = lab.mundo_extincion(espec, "normal", "camara")
+    m.reiniciar(Azar(31).derivar(3).semilla)
+    otra = (tuple(m.caja.intervalos or ()), tuple(sorted(m.caja.disposicion.items())), m.caja.nivel_al_nacer)
+    assert otra == vidas[3]
+
+
+def test_sin_semilla_la_caja_es_la_fija():
+    c = Caja(fases=({"fase": "A", "ensayos": 3, "alimenta": True},), intervalo_variable=(2, 6), ranuras_al_azar=True,
+             nivel_inicial_rango=(50.0, 70.0))
+    assert c.intervalos is None and c.disposicion == {"dispensador": 1, "palanca": 0, "luz": 2} and c.nivel == 60.0
+    assert [v["inicio"] for v in c.ventanas] == [4, 12, 20]
+    with pytest.raises(ValueError):
+        Caja(intervalo_variable=(2, 5))     # la media debe ser la del intervalo fijo

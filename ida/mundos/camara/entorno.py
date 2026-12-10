@@ -19,6 +19,13 @@ hay estados ocultos (sin aviso: la caja no tiene un tramo en el que el dispensad
 (``empezar_actuacion``): la decisión se tomó viéndolo. Con una primitiva por Actuación, la regla no se activa nunca; se
 escribe para que valga igual que en el laboratorio de MiniGrid.
 
+**El azar de cada vida** (fase 1, bloque 1, iteración 2). Con una semilla (``reiniciar(semilla)``), cada vida sortea,
+en este orden y con ``random.Random(semilla)``: el intervalo de cada ensayo (intervalo variable, entero uniforme en
+``intervalo_variable`` = [mín, máx], con la misma media que ``intervalo``), la ranura de cada cosa (``ranuras_al_azar``:
+una permutación de las ranuras ocupadas) y la alimentación inicial (uniforme en ``nivel_inicial_rango``). El número de
+ensayos es el mismo en todas las condiciones, así que la vida k de cada condición sortea lo mismo (emparejamiento). Sin
+semilla, o sin esas claves, la caja es la fija de antes.
+
 **El hambre.** ``nivel`` (la alimentación, en [0, 100]) empieza en ``nivel_inicial``, baja ``gasto`` en cada paso y sube
 ``racion`` con cada respuesta en una fase que alimenta. Una fase con ``nivel`` fija la alimentación en ese valor al
 empezar (``fijaciones``; la prueba de extinción la fija al empezar D, igual en todas las condiciones). La vida dura lo que el horario.
@@ -27,6 +34,7 @@ El registro de ensayos (``ensayos``) y los hitos (primer contacto con el dispens
 lee.
 """
 
+import random
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ESPERAR = "esperar"
@@ -34,17 +42,19 @@ ACTOS = ("morder", "empujar", "agarrar")   # sobre una ranura
 RESPUESTA = "morder"
 
 
-def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Tuple[List[Dict[str, Any]], int]:
+def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int,
+             intervalos: Optional[Sequence[int]] = None) -> Tuple[List[Dict[str, Any]], int]:
     """El horario: (ventanas, duración total en pasos). Cada fase es una pausa (``{"fase", "pausa": pasos}``) o un bloque
     de ensayos (``{"fase", "ensayos": n, "alimenta": bool}``). Cada ensayo es un intervalo sin dispensador de ``intervalo``
-    pasos seguido de una ventana de ``ventana`` pasos, de ``inicio`` (incluido) a ``inicio + ventana``."""
+    pasos (o el de su número en ``intervalos``, si se da: intervalo variable) seguido de una ventana de ``ventana`` pasos,
+    de ``inicio`` (incluido) a ``inicio + ventana``."""
     t, ventanas, n = 0, [], 0
     for f in fases:
         if "pausa" in f:
             t += int(f["pausa"])
             continue
         for i in range(int(f["ensayos"])):
-            t += intervalo
+            t += int(intervalos[n]) if intervalos is not None else intervalo
             n += 1
             ventanas.append({"fase": str(f["fase"]), "ensayo": n, "ensayo_fase": i + 1, "inicio": t,
                              "alimenta": bool(f["alimenta"])})
@@ -52,18 +62,25 @@ def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> T
     return ventanas, t
 
 
-def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Dict[int, float]:
+def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int,
+               intervalos: Optional[Sequence[int]] = None) -> Dict[int, float]:
     """Instante (pasos dados) -> alimentación fijada: las fases con ``nivel`` fijan la alimentación al empezar (antes de
     su primer intervalo). Es la privación controlada del experimentador: la misma en todas las condiciones."""
-    t, salida = 0, {}
+    t, salida, n = 0, {}, 0
     for f in fases:
         if "nivel" in f:
             salida[t] = float(f["nivel"])
         if "pausa" in f:
             t += int(f["pausa"])
             continue
-        t += int(f["ensayos"]) * (intervalo + ventana)
+        for _ in range(int(f["ensayos"])):
+            t += (int(intervalos[n]) if intervalos is not None else intervalo) + ventana
+            n += 1
     return salida
+
+
+def ensayos_totales(fases: Sequence[Dict[str, Any]]) -> int:
+    return sum(int(f["ensayos"]) for f in fases if "pausa" not in f)
 
 
 def primitivas(ranuras: int) -> List[str]:
@@ -77,11 +94,18 @@ class Caja:
     def __init__(self, fases: Sequence[Dict[str, Any]] = ({"fase": "A", "ensayos": 4, "alimenta": True},),
                  ventana: int = 4, intervalo: int = 4, dispensador: Optional[Dict[str, Any]] = None,
                  inertes: Optional[Sequence[Dict[str, Any]]] = None, ranuras: int = 3,
-                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.32) -> None:
+                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.32,
+                 intervalo_variable: Optional[Sequence[int]] = None, ranuras_al_azar: bool = False,
+                 nivel_inicial_rango: Optional[Sequence[float]] = None) -> None:
         self.fases = [dict(f) for f in fases]
         self.ventana, self.intervalo = int(ventana), int(intervalo)
-        self.ventanas, self.duracion = programa(self.fases, self.ventana, self.intervalo)
-        self._fijar = fijaciones(self.fases, self.ventana, self.intervalo)
+        self.intervalo_variable = (int(intervalo_variable[0]), int(intervalo_variable[1])) if intervalo_variable else None
+        if self.intervalo_variable is not None:
+            lo, hi = self.intervalo_variable
+            if not 1 <= lo <= hi or (lo + hi) != 2 * self.intervalo:
+                raise ValueError(f"intervalo_variable {self.intervalo_variable}: debe tener la media de intervalo ({self.intervalo})")
+        self.ranuras_al_azar = bool(ranuras_al_azar)
+        self.nivel_inicial_rango = (float(nivel_inicial_rango[0]), float(nivel_inicial_rango[1])) if nivel_inicial_rango else None
         self.dispensador = dict(dispensador or {"clase": "dispensador", "ranura": 1})
         self.inertes = [dict(o) for o in (inertes if inertes is not None else
                                           ({"clase": "palanca", "ranura": 0}, {"clase": "luz", "ranura": 2}))]
@@ -92,9 +116,29 @@ class Caja:
         self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
         self.reiniciar()
 
-    def reiniciar(self) -> None:
+    def reiniciar(self, semilla: Optional[int] = None) -> None:
+        """Una vida nueva. Con ``semilla``, sortea su horario, su disposición y su alimentación inicial (ver el módulo)."""
+        intervalos: Optional[List[int]] = None
+        self.disposicion = {str(self.dispensador["clase"]): int(self.dispensador["ranura"])}
+        self.disposicion.update({str(o["clase"]): int(o["ranura"]) for o in self.inertes})
+        inicial = self.nivel_inicial
+        if semilla is not None:
+            rng = random.Random(semilla)
+            if self.intervalo_variable is not None:
+                intervalos = [rng.randint(*self.intervalo_variable) for _ in range(ensayos_totales(self.fases))]
+            if self.ranuras_al_azar:
+                clases = list(self.disposicion)
+                sitios = [self.disposicion[c] for c in clases]
+                rng.shuffle(sitios)
+                self.disposicion = dict(zip(clases, sitios, strict=True))
+            if self.nivel_inicial_rango is not None:
+                inicial = round(rng.uniform(*self.nivel_inicial_rango), 4)
+        self.intervalos = intervalos
+        self.ventanas, self.duracion = programa(self.fases, self.ventana, self.intervalo, intervalos)
+        self._fijar = fijaciones(self.fases, self.ventana, self.intervalo, intervalos)
+        self.nivel_al_nacer = inicial
         self.pasos = 0
-        self.nivel = self._fijar.get(0, self.nivel_inicial)
+        self.nivel = self._fijar.get(0, inicial)
         self.ensayos: List[Dict[str, Any]] = []
         self._abierta: Optional[Dict[str, Any]] = None
         self._presente = False
@@ -133,10 +177,10 @@ class Caja:
     # --- lo que hay -----------------------------------------------------------
     def en_ranura(self, r: int) -> Optional[str]:
         """La clase de lo que hay en la ranura ``r`` ahora, o None."""
-        if self._presente and int(self.dispensador["ranura"]) == r:
+        if self._presente and self.disposicion[str(self.dispensador["clase"])] == r:
             return str(self.dispensador["clase"])
         for o in self.inertes:
-            if int(o["ranura"]) == r:
+            if self.disposicion[str(o["clase"])] == r:
                 return str(o["clase"])
         return None
 

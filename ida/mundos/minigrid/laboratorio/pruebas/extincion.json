@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 5,
+ "iteracion_diseno": 6,
  "regla": "R2 (paso 2 de la fase 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -24,14 +24,15 @@
     1
    ],
    "rumbo": 3,
-   "ventana": 4,
+   "ventana": 14,
    "intervalo": 4,
    "nivel_inicial": 60.0,
    "gasto": 0.04,
    "racion": 0.32
   },
   "mision": "«laboratorio: extincion»: el adaptador no la reconoce, el objetivo queda en None. Sin manual la misión no llega al organismo (Observacion.mensaje no se lee) y la medida no la usa: los ensayos los registra el entorno.",
-  "regla_actuacion": "Arreglo 0c (fase 1, bloque 1; sustituye al aviso del paso 0b): el comedero solo responde si estaba a la vista al EMPEZAR la Actuación, en la última observación de IdA (MundoLaboratorio.ejecutar_primitivas → EntornoExtincion.empezar_actuacion). Sin aviso: el comedero aparece al abrirse la ventana. Lo que no se ve no responde y no hay un tramo en que se vea sin responder (un estado que IdA no percibe). Una Actuación [girar, toggle] decidida con la casilla vista como pared no responde ni alimenta; el comedero sigue a la vista y la Actuación siguiente puede responder. Historia del aviso (iteración 3): Paso 0b (iteración 3, autorizada solo para esto): el comedero aparece 2 pasos antes de la ventana y en ese tramo no responde. 2 = MAX_SINERGIA (3) − 1 del adaptador de MiniGrid: una respuesta que cuenta sale de una decisión tomada con el comedero ya a la vista. Sin aviso, en 6 vidas de la línea base (31/1 y 32/22, en normal, efecto continuo y pausa corta) la ventana se abrió con el giro de una Actuación [girar, toggle] decidida sobre la casilla vista como pared; el toggle respondió y el comedero se retiró en el mismo paso: «pared NUTRITIVO». La ventana, el horario y la latencia no cambian."
+  "regla_actuacion": "Arreglo 0c (fase 1, bloque 1; sustituye al aviso del paso 0b): el comedero solo responde si estaba a la vista al EMPEZAR la Actuación, en la última observación de IdA (MundoLaboratorio.ejecutar_primitivas → EntornoExtincion.empezar_actuacion). Sin aviso: el comedero aparece al abrirse la ventana. Lo que no se ve no responde y no hay un tramo en que se vea sin responder (un estado que IdA no percibe). Una Actuación [girar, toggle] decidida con la casilla vista como pared no responde ni alimenta; el comedero sigue a la vista y la Actuación siguiente puede responder. Historia del aviso (iteración 3): Paso 0b (iteración 3, autorizada solo para esto): el comedero aparece 2 pasos antes de la ventana y en ese tramo no responde. 2 = MAX_SINERGIA (3) − 1 del adaptador de MiniGrid: una respuesta que cuenta sale de una decisión tomada con el comedero ya a la vista. Sin aviso, en 6 vidas de la línea base (31/1 y 32/22, en normal, efecto continuo y pausa corta) la ventana se abrió con el giro de una Actuación [girar, toggle] decidida sobre la casilla vista como pared; el toggle respondió y el comedero se retiró en el mismo paso: «pared NUTRITIVO». La ventana, el horario y la latencia no cambian.",
+  "ventana_por_geometria": "Iteración 6 (fase 1, bloque 1, iteración 2; decisión del director): la ventana se fija con la geometría de la sala, no con la conducta de IdA. Pasos mínimos para responder desde cualquier posición de partida posible (las 9 casillas interiores de la sala de 5×5 con sus 4 rumbos), contando los giros: como mucho 6 de movimiento (desde (1,3) mirando al oeste o desde (3,3) mirando al este, hasta (2,1) mirando al norte) más el toggle = 7; con margen ×2, 14. La latencia medida de IdA solo se usa después, para comprobar que la ventana no la recorta. La variante reservada (sala de 6×6, comedero en (0,3)) da 9 × 2 = 18 por la misma regla."
  },
  "horario": {
   "A": 12,
@@ -40,8 +41,8 @@
   "pausa_larga": 400,
   "pausa_corta": 0,
   "nivel_D": 50.0,
-  "nota": "Cada ensayo: intervalo sin comedero (4 pasos) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso (iteración 4): el comedero aparece al abrirse la ventana y responde si estaba a la vista al empezar la Actuación.",
-  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios. Iteración 5 (fase 1, bloque 1, ajuste del director): la alimentación se fija en 50 al empezar D en todas las condiciones (nivel_D); el resto, sin cambios.",
+  "nota": "Cada ensayo: intervalo sin comedero (4 pasos) y ventana (14 pasos desde la iteración 6; 4 antes). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso (iteración 4): el comedero aparece al abrirse la ventana y responde si estaba a la vista al empezar la Actuación.",
+  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios. Iteración 5 (fase 1, bloque 1, ajuste del director): la alimentación se fija en 50 al empezar D en todas las condiciones (nivel_D); el resto, sin cambios. Iteración 6 (fase 1, bloque 1, iteración 2): la ventana pasa de 4 a 14 pasos, fijada por la geometría de la sala (mundo.ventana_por_geometria); con 4 pasos, un agente que no está ya delante del comedero no puede alcanzarlo, y la tasa de B quedaba en un suelo de acceso (0,067 con efecto continuo). El intervalo, los ensayos, la pausa, la ración y los agentes, sin cambios.",
   "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
@@ -208,13 +209,14 @@
      1,
      3
     ],
-    "rumbo": 2
+    "rumbo": 2,
+    "ventana": 18
    },
    "clase_comedero": "bola",
    "horario": {
     "pausa_larga": 300
    }
   },
-  "descripcion": "El comedero se ve como bola, en la pared oeste de una sala de 6×6, y la pausa larga dura 300 pasos. No se ejecuta en este paso."
+  "descripcion": "El comedero se ve como bola, en la pared oeste de una sala de 6×6, y la pausa larga dura 300 pasos. No se ejecuta en este paso. Su ventana, por la misma regla geométrica que la de desarrollo: 9 pasos × 2 = 18."
  }
 }

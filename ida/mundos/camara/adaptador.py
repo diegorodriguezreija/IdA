@@ -90,8 +90,9 @@ class MundoCamara(Mundo):
 
     # --- ciclo de vida -------------------------------------------------------
     def reiniciar(self, semilla: Optional[int]) -> None:
-        """La caja no tiene azar: la semilla no cambia nada (el horario es fijo)."""
-        self.caja.reiniciar()
+        """Con semilla, la caja sortea el horario (intervalo variable), la disposición de las ranuras y la alimentación
+        inicial de esta vida, si su configuración lo declara (``entorno.Caja.reiniciar``)."""
+        self.caja.reiniciar(semilla)
         self._actuado = True       # la primera observación no gasta paso
 
     def terminado(self) -> bool:
@@ -152,7 +153,8 @@ class MundoCamara(Mundo):
         caja = self.caja
         return {"pasos": caja.pasos, "max_pasos": caja.duracion, "causa_fin": "tiempo" if caja.terminado() else None,
                 "ensayos": copy.deepcopy(caja.ensayos), "primer_contacto": copy.deepcopy(caja.hitos["primer_contacto"]),
-                "actos": dict(sorted(caja.hitos["actos"].items()))}
+                "actos": dict(sorted(caja.hitos["actos"].items())), "disposicion": dict(caja.disposicion),
+                "nivel_al_nacer": caja.nivel_al_nacer}
 
     def puntuacion(self) -> Dict[str, Any]:
         e = self.caja.ensayos

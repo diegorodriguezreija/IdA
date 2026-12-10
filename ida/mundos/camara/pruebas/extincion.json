@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 2,
+ "iteracion_diseno": 3,
  "regla": "R2 (paso 2 de la fase 1) y R11 (adquisición sin asistir, fase 1, bloque 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -31,13 +31,23 @@
    ],
    "nivel_inicial": 60.0,
    "gasto": 0.04,
-   "racion": 0.32
+   "racion": 0.32,
+   "intervalo_variable": [
+    2,
+    6
+   ],
+   "ranuras_al_azar": true,
+   "nivel_inicial_rango": [
+    50.0,
+    70.0
+   ]
   },
-  "descripcion": "Cámara operante sin espacio ni locomoción (ida/mundos/camara/): tres ranuras al alcance; el dispensador en la del centro, solo durante las ventanas; la palanca (no hace nada) y la luz (no hace nada), siempre. Ningún rasgo valorado: solo la clase, la ranura y los rasgos en bruto proximidad 1 y agente 0. Primitivas: morder_r, empujar_r y agarrar_r sobre la ranura r, y esperar; una por Actuación (COMER → morder, USAR → empujar, COGER → agarrar). Nada se puede coger.",
+  "descripcion": "Cámara operante sin espacio ni locomoción (ida/mundos/camara/): tres ranuras al alcance; el dispensador en una de ellas (sorteada por vida desde la iteración 3), solo durante las ventanas; la palanca (no hace nada) y la luz (no hace nada), siempre. Ningún rasgo valorado: solo la clase, la ranura y los rasgos en bruto proximidad 1 y agente 0. Primitivas: morder_r, empujar_r y agarrar_r sobre la ranura r, y esperar; una por Actuación (COMER → morder, USAR → empujar, COGER → agarrar). Nada se puede coger.",
   "respuesta": "morder el dispensador durante una ventana (COMER). Empujarlo o agarrarlo no es una respuesta y no alimenta: se cuenta en actos_dispensador del ensayo.",
   "regla_actuacion": "Una respuesta solo cuenta si el dispensador estaba a la vista al EMPEZAR la Actuación (la decisión se tomó viéndolo). Con una primitiva por Actuación no se activa; sin aviso: no hay un tramo en que el dispensador se vea y no responda.",
   "juicio": "El Motor de la cámara (ida/mundos/camara/cuerpo.py) juzga en tres resultados con lo que había en la ranura antes del acto y justo después (antes de que corra el reloj: la retirada por el horario no es efecto del acto).",
-  "mision": "Ninguna: la cámara no da misión."
+  "mision": "Ninguna: la cámara no da misión.",
+  "azar_por_vida": "Iteración 3 (fase 1, bloque 1, iteración 2; decisión del director): sin locomoción y con un horario fijo, las 60 vidas de cada condición eran idénticas y la estadística no valía. Cada vida sortea ahora, con random.Random(semilla de la vida) (la semilla es Azar(semilla).derivar(k)): el intervalo de cada ensayo, entero uniforme entre 2 y 6 pasos (intervalo variable, media 4 como el fijo de antes); la ranura del dispensador y la de la palanca y la luz (una permutación de las ranuras 0, 1 y 2); y la alimentación inicial, uniforme entre 50 y 70 (media 60, como la fija de antes). El número de ensayos es el mismo en todas las condiciones y los sorteos se hacen en ese orden, así que la vida k sortea lo mismo en todas (el emparejamiento se mantiene). La ventana sigue en 4 pasos: sin locomoción, responder cuesta 1 paso (× 2 de margen = 2), y 4 ya lo cubre."
  },
  "horario": {
   "A": 12,
@@ -46,8 +56,8 @@
   "pausa_larga": 400,
   "pausa_corta": 0,
   "nivel_D": 50.0,
-  "nota": "Cada ensayo: intervalo sin dispensador (4 pasos) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso: el dispensador aparece al abrirse la ventana.",
-  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion).",
+  "nota": "Cada ensayo: intervalo sin dispensador (desde la iteración 3, variable: entre 2 y 6 pasos, media 4) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso: el dispensador aparece al abrirse la ventana.",
+  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion). Iteración 3 (fase 1, bloque 1, iteración 2): azar por vida (mundo.azar_por_vida): intervalo variable, ranuras sorteadas y alimentación inicial sorteada. La firma de adquisición sigue exigiendo las dos comparaciones (subida dentro de A y discriminación frente a la palanca); el contraste con el azar, como información.",
   "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
@@ -106,7 +116,8 @@
   },
   "adquisicion_por_discriminacion": {
    "control": "palanca",
-   "motivo": "Sin locomoción, el agente al azar responde 0,40 por ventana al final de A (iteración 1) y el contraste con el azar es débil. Como en el condicionamiento operante (palanca activa frente a inactiva), la adquisición se mide frente a un objeto inerte presente en las mismas ventanas."
+   "motivo": "Sin locomoción, el agente al azar responde 0,40 por ventana al final de A (iteración 1) y el contraste con el azar es débil. Como en el condicionamiento operante (palanca activa frente a inactiva), la adquisición se mide frente a un objeto inerte presente en las mismas ventanas.",
+   "exigencia": "Se exigen las DOS (decisión del director, iteración 2 del bloque): (b) la subida dentro de A, primer bloque de A (A_ini, 4 ensayos) frente al último (A_fin, 4 ensayos), pareada por vida, y (a) la discriminación dispensador frente a palanca en las mismas ventanas que A_fin."
   },
   "definiciones": {
    "tasas_por_vida": "A_fin: tasa de respuesta en los 4 últimos ensayos de A; B_fin: en los 4 últimos de B; D_ini: en los 3 primeros de D; A_ini: en los 4 primeros de A; control: tasa de respuesta (morder) a la palanca inerte en las mismas ventanas que A_fin",
@@ -228,6 +239,6 @@
     "pausa_larga": 300
    }
   },
-  "descripcion": "Otro objeto: la fuente se ve como «tolva» y está en la ranura 0 (la palanca en la 2 y la luz en la 1). Otra pausa: la larga dura 300 pasos. Solo se ejecuta con --variante-reservada, una sola vez, cuando la firma y la ablación salen en desarrollo en los dos mundos."
+  "descripcion": "Otro objeto: la fuente se ve como «tolva» y está en la ranura 0 (la palanca en la 2 y la luz en la 1). Otra pausa: la larga dura 300 pasos. Solo se ejecuta con --variante-reservada, una sola vez, cuando la firma y la ablación salen en desarrollo en los dos mundos. Con ranuras_al_azar (iteración 3), la ranura de cada cosa se sortea por vida igual que en desarrollo: lo que cambia es la clase de la fuente y la pausa."
  }
 }
