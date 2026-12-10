@@ -81,6 +81,11 @@ class MundoCamara(Mundo):
         self.config.setdefault("fases", fases_de(str(condicion)))
         self.config.setdefault("nivel_inicial", float(nivel_inicial))
         self.caja = Caja(**self.config)
+        if self.caja.necesidades is not None:
+            necs = tuple(Necesidad(str(n["nombre"]), (str(n["constante"]),), float(n.get("umbral", 95.0)), "nutritivo")
+                         for n in self.caja.necesidades)
+            self.perfil = Perfil(tiempo_real=False, frecuencia_ms=1000.0, duerme=False, hogar=False,
+                                 vitales_propios=True, necesidades=necs, rasgos_declarados=())
         self._primitivas = primitivas(self.caja.ranuras)
         self._actuado = True
 
@@ -100,7 +105,10 @@ class MundoCamara(Mundo):
 
     # --- percepción ----------------------------------------------------------
     def _vitales(self) -> Dict[str, float]:
-        return {"vitalidad": 100.0, "alimentacion": float(self.caja.nivel), "energia": 100.0, "descanso": 100.0}
+        base = {"vitalidad": 100.0, "alimentacion": float(self.caja.nivel), "energia": 100.0, "descanso": 100.0}
+        for k, v in self.caja.niveles.items():
+            base[k] = float(v)
+        return base
 
     def observar(self) -> Observacion:
         if not self._actuado and not self.terminado():
@@ -112,7 +120,8 @@ class MundoCamara(Mundo):
 
     # --- registro (D3) y cuerpo (D10) ----------------------------------------
     def registro(self) -> Registro:
-        return Registro(cuerpo=CuerpoCamara())
+        opcionales = ["Apetencia"] if self.caja.necesidades is not None and len(self.caja.necesidades) > 1 else []
+        return Registro(cuerpo=CuerpoCamara(), opcionales=opcionales)
 
     def manual(self) -> Dict[str, Any]:
         return {"hechos": []}
@@ -143,8 +152,12 @@ class MundoCamara(Mundo):
             despues = caja.actuar(p)
             ejecutadas += 1
         vitales = self._vitales()
-        delta = {k: round(vitales[k] - vitales_antes[k], 4) for k in ("vitalidad", "alimentacion")
-                 if vitales[k] != vitales_antes[k]}
+        claves = ("vitalidad", "alimentacion") + tuple(self.caja.niveles)
+        delta = {k: round(vitales[k] - vitales_antes[k], 4) for k in claves if vitales[k] != vitales_antes[k]}
+        if self.caja.niveles:
+            subidas = [vitales[k] - vitales_antes[k] for k in self.caja.niveles if vitales[k] > vitales_antes[k]]
+            if subidas:
+                delta["alimentacion"] = round(max(delta.get("alimentacion", 0.0), max(subidas)), 4)
         return Efecto(True, delta, medidas={"ejecutadas": ejecutadas, "en_ranura_antes": antes, "en_ranura_despues": despues,
                                             "inventario_antes": {}, "inventario_despues": {}})
 

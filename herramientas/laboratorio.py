@@ -54,14 +54,15 @@ import laboratorio_legado as leg  # noqa: E402
 import laboratorio_sinteticos as sin  # noqa: E402
 
 DIR_PRUEBAS = os.path.join(RAIZ, "ida", "mundos", "minigrid", "laboratorio", "pruebas")
-PRUEBAS = ("extincion", "instinto")
+PRUEBAS = ("extincion", "instinto", "apetito_especifico")
 # Mundo -> (carpeta de sus especificaciones, pruebas, prefijo de sus ficheros de datos, linaje del arquetipo de IdA).
 MUNDOS_LAB: Dict[str, Tuple[str, Tuple[str, ...], str, str]] = {
-    "minigrid": (DIR_PRUEBAS, PRUEBAS, "", "MiniGrid"),
-    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion",), "camara_", "Camara"),
+    "minigrid": (DIR_PRUEBAS, ("extincion", "instinto"), "", "MiniGrid"),
+    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico"), "camara_", "Camara"),
 }
 SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
-              "instinto": ("positivo", "obediente", "sin_herencia", "azar")}
+              "instinto": ("positivo", "obediente", "sin_herencia", "azar"),
+              "apetito_especifico": ("positivo", "nutritivo_general", "azar")}
 REFERENCIA = "referencia_azar"
 SUFIJO_ASISTIDA = "_asistida"
 DERIVA_AGENTE, DERIVA_REFERENCIA, DERIVA_AZAR = 7, 8, 9
@@ -91,7 +92,7 @@ def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
     e = copy.deepcopy(espec)
     cambios = e["variante_reservada"]["cambios"]
     e["mundo"]["config"].update(cambios.get("config", {}))
-    for clave in ("clase_comedero",):
+    for clave in ("clase_comedero", "fuente_hambre", "fuente_sed", "control_inerte"):
         if clave in cambios:
             e["mundo"][clave] = cambios[clave]
     if "horario" in cambios:
@@ -154,7 +155,7 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
 
 
-ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto")
+ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico")
 
 
 def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -176,6 +177,9 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
         return None
     if ablacion == "sin_primer_contacto":
         Alimentarse.PRIMER_CONTACTO = False
+        return None
+    if ablacion == "sin_apetito_especifico":
+        Proposicion.APETITO_ESPECIFICO = False
         return None
     raise ValueError(f"ablación desconocida: {ablacion}")
 
@@ -202,6 +206,44 @@ def mundo_instinto(espec: Dict[str, Any]) -> Any:
     from ida.mundos.minigrid.laboratorio import MundoLaboratorio
     config = dict(espec["mundo"]["config"], max_pasos=int(espec["mundo"]["max_pasos"]))
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
+
+
+def mundo_apetito_especifico(espec: Dict[str, Any]) -> Any:
+    from ida.mundos.camara import MundoCamara
+    config = dict(espec["mundo"]["config"], fases=copy.deepcopy(espec["horario"]["fases"]))
+    return MundoCamara(config)
+
+
+def ejecutar_apetito_especifico(espec: Dict[str, Any], agente: str, semilla: int, vidas: int,
+                                plazo: Optional[float], quiet: bool = False,
+                                perfil: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    from ida.nucleo.azar import Azar
+    m = mundo_apetito_especifico(espec)
+    aplicar_perfil(m, perfil)
+    camino = camino_sintetico(m, "camara")
+    linaje = MUNDOS_LAB["camara"][3]
+    filas = []
+    try:
+        for k in range(1, vidas + 1):
+            azar_k = Azar(semilla).derivar(k)
+            t0 = time.perf_counter()
+            if agente == "ida":
+                fila, _, _ = vida_ida(m, azar_k, espec, plazo=plazo, linaje=linaje)
+            else:
+                rng = random.Random(azar_k.derivar(DERIVA_AZAR if agente == "azar" else DERIVA_AGENTE).semilla)
+                ag = sin.agente_apetito_especifico(agente, espec, rng, camino)
+                pasos = sin.vida_sintetica(m, ag, azar_k.semilla)
+                fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
+            fila["vida"] = k
+            fila["ensayos"] = m.diagnostico()["ensayos"]
+            fila["t_segundos"] = round(time.perf_counter() - t0, 3)
+            filas.append(fila)
+            if not quiet:
+                resp = "".join((e["fuente"][0] if e.get("fuente") else "0") for e in fila["ensayos"])
+                print(f"  {agente} vida {k:3d}: {resp} ({fila['t_segundos']} s, cortados {fila['latidos_cortados']})")
+    finally:
+        m.cerrar()
+    return {"normal": filas}
 
 
 # --------------------------------------------------------------------------------------------- una vida de IdA
@@ -398,17 +440,21 @@ def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
     return salida
 
 
-def resumir(prueba: str, carpeta: str, mundo: str = "minigrid") -> Dict[str, Any]:
-    espec = leer_espec(prueba, mundo)
-    h = hash_json(espec)
+def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reservada: bool = False) -> Dict[str, Any]:
+    espec_base = leer_espec(prueba, mundo)
+    h = hash_json(espec_base)
+    espec = aplicar_variante(espec_base) if variante_reservada else espec_base
     jsons = _leer_datos(prueba, carpeta, mundo)
     if not jsons:
         raise SystemExit(f"no hay datos de «{prueba}» en «{mundo}» en {carpeta}")
     hashes = {j["hash_especificacion"] for j in jsons}
     if hashes != {h}:
         raise SystemExit(f"los datos no son de la especificación actual ({h}): {sorted(hashes)}")
-    if any(j.get("variante_reservada") for j in jsons):
-        raise SystemExit("hay datos de la variante reservada: se resumen aparte")
+    if variante_reservada:
+        if not all(j.get("variante_reservada") for j in jsons):
+            raise SystemExit("hay datos que no son de la variante reservada")
+    elif any(j.get("variante_reservada") for j in jsons):
+        raise SystemExit("hay datos de la variante reservada: se resumen aparte (usa --variante-reservada)")
     if any(j.get("informacion") for j in jsons):
         raise SystemExit("hay datos de información (--perfil o --condiciones): se resumen aparte")
     datos = _por_agente(jsons)
@@ -446,6 +492,15 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid") -> Dict[str, Any
                     res[clave]["etiqueta"] = espec["asistida"]["etiqueta"]
             if agente in espec["esperado"] and "sin_asistir" in res:
                 ok, fallos = est.cumple_criterio(res["sin_asistir"]["veredictos"], espec["esperado"][agente])
+                res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
+            salida["agentes"][agente] = res
+    elif prueba == "apetito_especifico":
+        for agente, por in datos.items():
+            vidas_ens = [f["ensayos"] for f in por.get("normal", [])]
+            firmas = est.firmas_apetito_especifico(vidas_ens, espec)
+            res = {"firmas": firmas, "veredictos": {"apetito_especifico": firmas["apetito_especifico"]["veredicto"]}}
+            if agente in espec["esperado"]:
+                ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
                 res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
             salida["agentes"][agente] = res
     else:
@@ -588,6 +643,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--mundo", choices=tuple(MUNDOS_LAB), default="minigrid")
     r.add_argument("--prueba", choices=PRUEBAS, required=True)
     r.add_argument("--datos", required=True)
+    r.add_argument("--variante-reservada", action="store_true")
     r.add_argument("--salida", default=None)
     d = sub.add_parser("diagnostico")
     d.add_argument("--semilla", type=int, required=True)
@@ -634,6 +690,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             if args.asistida:
                 cab["hash_manual_asistido"] = hash_json(leer_manual_asistido(espec, mundo))
                 cab["etiqueta"] = espec["asistida"]["etiqueta"]
+        elif args.prueba == "apetito_especifico":
+            if args.ablacion and args.agente != "ida":
+                parser.error("--ablacion es solo para IdA")
+            perfil = json.loads(args.perfil) if args.perfil else None
+            cambios_ablacion = aplicar_ablacion(args.ablacion)
+            if cambios_ablacion:
+                perfil = {**cambios_ablacion, **(perfil or {})}
+            datos = ejecutar_apetito_especifico(espec, args.agente, args.semilla, vidas, args.plazo_logico, args.quiet, perfil)
+            if args.ablacion:
+                cab["ablacion"] = args.ablacion
         else:
             if not args.legados:
                 parser.error("la prueba de instinto necesita --legados (orden «legados»)")
@@ -659,7 +725,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Legado del donante {res['donante']} guardado en {args.salida}")
         return 0
     if args.orden == "resumen":
-        res = resumir(args.prueba, args.datos, mundo)
+        res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada))
         texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
         if args.salida:
             os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
