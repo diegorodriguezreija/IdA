@@ -41,6 +41,8 @@
   "mundo.instala_extra": "Instala el extra [{extra}]",
   "mundo.minigrid.nombre": "MiniGrid",
   "mundo.minigrid.desc": "Mundos de cuadrícula de la Farama Foundation: un cuerpo que gira y avanza, ve un cono delante y busca la meta verde.",
+  "mundo.camara.nombre": "Cámara operante",
+  "mundo.camara.desc": "Una caja sin espacio: IdA no se mueve; al alcance, un dispensador que aparece por turnos, una palanca y una luz. La prueba animal de la ley del efecto y la extinción.",
   "mundo.minimo.nombre": "Mínimo",
   "mundo.minimo.desc": "Una pradera pequeña con bayas, setas y un lobo. Ideal para ver cómo aprende lo básico.",
   "mundo.archivos.nombre": "Archivos",

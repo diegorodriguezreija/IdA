@@ -41,9 +41,10 @@ DEPENDENCIAS: Dict[str, Tuple[Optional[str], Optional[str]]] = {
     "snake": ("snake", "playwright"),
     "ajedrez": ("ajedrez", "chess"),
     "minigrid": ("minigrid", "minigrid"),
+    "camara": (None, None),
 }
 # Orden en la antesala: Crafter, el mundo estrella, primero.
-ORDEN = ("crafter", "minimo", "archivos", "snake", "ajedrez", "minigrid")
+ORDEN = ("crafter", "minimo", "archivos", "snake", "ajedrez", "minigrid", "camara")
 ESTRELLA = "crafter"
 
 # O20: ritmo cómodo para seguir cada mundo a ojo, en ms por latido. Es de la telemetría, no del motor: el plazo del latido

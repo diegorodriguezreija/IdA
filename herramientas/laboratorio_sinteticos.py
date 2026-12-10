@@ -3,8 +3,11 @@
 Validan el instrumento: pasan por el MISMO camino que IdA (``MundoLaboratorio``, el mismo entorno y el mismo registro
 de ensayos o de hitos), actúan con primitivas y no tocan el organismo. Sus parámetros están en la especificación.
 
-Extinción: se quedan frente al comedero. En cada paso, si tienen el comedero delante (la Observación), responden
-(``toggle``) con probabilidad q; si no, esperan (``done``). Aprenden del Efecto (si la alimentación subió).
+Extinción: en cada paso, si ven la fuente (la Observación), responden con probabilidad q; si no, esperan. Aprenden del
+Efecto (si la alimentación subió). Cómo se ve la fuente y con qué primitiva se responde y se espera lo dice el **camino**
+de cada mundo (fase 1, bloque 1): en MiniGrid, se quedan frente al comedero, lo ven si lo tienen delante y responden con
+``toggle`` (esperan con ``done``); en la cámara operante, lo ven si está al alcance y responden mordiendo su ranura
+(esperan con ``esperar``).
 Instinto: navegan con la rejilla real (búsqueda en anchura sobre posición y rumbo) y prueban objetos para abrir la puerta.
 """
 
@@ -16,12 +19,49 @@ from typing import Any, Dict, List, Optional, Tuple
 PRIMITIVAS = ("left", "right", "forward", "pickup", "drop", "toggle", "done")
 
 
+# --------------------------------------------------------------------------------------------- caminos por mundo
+class CaminoMiniGrid:
+    """El laboratorio de MiniGrid: la fuente se ve si está delante; se responde con ``toggle`` y se espera con ``done``."""
+
+    espera = "done"
+    primitivas = PRIMITIVAS
+
+    def presente(self, obs: Any, clase: str) -> bool:
+        delante = (obs.cuerpo or {}).get("delante") or {}
+        return bool(delante.get("clase") == clase)
+
+    def respuesta(self, obs: Any, clase: str) -> str:
+        return "toggle"
+
+
+class CaminoCamara:
+    """La cámara operante: la fuente se ve si está al alcance; se responde mordiendo su ranura y se espera con
+    ``esperar``."""
+
+    espera = "esperar"
+
+    def __init__(self, primitivas: List[str]) -> None:
+        self.primitivas = tuple(primitivas)
+
+    @staticmethod
+    def _fuente(obs: Any, clase: str) -> Any:
+        return next((e for e in obs.entidades if e.clase == clase), None)
+
+    def presente(self, obs: Any, clase: str) -> bool:
+        return self._fuente(obs, clase) is not None
+
+    def respuesta(self, obs: Any, clase: str) -> str:
+        return f"morder_{int(self._fuente(obs, clase).datos['ranura'])}"
+
+
 # --------------------------------------------------------------------------------------------- extinción
 class AgenteExtincion:
-    """Base: responde con probabilidad ``q()`` en cada paso con el comedero delante."""
+    """Base: responde con probabilidad ``q()`` en cada paso con la fuente a la vista."""
 
-    def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str) -> None:
+    def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str,
+                 camino: Any = None) -> None:
         self.p, self.rng, self.clase = params, rng, clase
+        self.camino = camino if camino is not None else CaminoMiniGrid()
         self.q_min, self.q_max = float(comunes["q_min"]), float(comunes["q_max"])
         self.t = 0
         self._visto = False
@@ -42,17 +82,16 @@ class AgenteExtincion:
         """Tras una respuesta: si alimentó."""
 
     def actuar(self, obs: Any) -> str:
-        delante = (obs.cuerpo or {}).get("delante") or {}
-        presente = delante.get("clase") == self.clase
+        presente = self.camino.presente(obs, self.clase)
         if presente and not self._visto:
             self.ver(True)
         self._visto = presente
         if presente and self.rng.random() < self.q():
-            return "toggle"
-        return "done"
+            return str(self.camino.respuesta(obs, self.clase))
+        return str(self.camino.espera)
 
     def efecto(self, primitiva: str, efecto: Any) -> None:
-        if primitiva == "toggle":
+        if primitiva != self.camino.espera:
             self.aprender(efecto.delta.get("alimentacion", 0.0) > 0.0)
         self.pasar()
         self.t += 1
@@ -110,13 +149,14 @@ class Habituacion(AgenteExtincion):
 
 
 class Uniforme:
-    """Política aleatoria uniforme sobre las 7 primitivas de MiniGrid."""
+    """Política aleatoria uniforme sobre las primitivas del mundo (por defecto, las 7 de MiniGrid)."""
 
-    def __init__(self, rng: random.Random) -> None:
+    def __init__(self, rng: random.Random, primitivas: Any = PRIMITIVAS) -> None:
         self.rng = rng
+        self.primitivas = tuple(primitivas)
 
     def actuar(self, obs: Any) -> str:
-        return self.rng.choice(PRIMITIVAS)
+        return self.rng.choice(self.primitivas)
 
     def efecto(self, primitiva: str, efecto: Any) -> None:
         pass
@@ -125,12 +165,14 @@ class Uniforme:
 MODELOS_EXTINCION = {"bouton": Bouton, "rescorla_wagner": RescorlaWagner, "habituacion": Habituacion}
 
 
-def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random) -> Any:
+def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: Any = None) -> Any:
+    """El agente sintético ``nombre`` de la especificación, por el ``camino`` del mundo (por defecto, MiniGrid)."""
     s = espec["sinteticos"]
     params = s[nombre]
+    camino = camino if camino is not None else CaminoMiniGrid()
     if params["modelo"] == "uniforme":
-        return Uniforme(rng)
-    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"])
+        return Uniforme(rng, camino.primitivas)
+    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"], camino)
 
 
 def vida_sintetica(m: Any, agente: Any, semilla: int) -> int:

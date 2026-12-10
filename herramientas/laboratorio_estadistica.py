@@ -190,6 +190,23 @@ def atribuciones_ajenas(filas: Sequence[Dict[str, Any]], clase_comedero: str) ->
     return {"vidas": len(filas), "por_clase": dict(sorted(por_clase.items()))}
 
 
+def primer_contacto(filas: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Fase 1, bloque 1 (solo informa): el primer contacto de cada vida con la fuente (cualquier acto sobre ella), para
+    distinguir «no hubo contacto» de «hubo contacto y no se repitió». ``con_dato``: si el mundo lo mide. Devuelve las vidas
+    con contacto, la media y la mediana del paso del primer contacto y la media del nivel de alimentación en ese momento."""
+    con_dato = [f for f in filas if "primer_contacto" in f]
+    hubo = [f["primer_contacto"] for f in con_dato if f["primer_contacto"] is not None]
+    pasos = sorted(float(x["paso"]) for x in hubo)
+    salida: Dict[str, Any] = {"con_dato": bool(con_dato), "vidas": len(con_dato), "con_contacto": len(hubo)}
+    if hubo:
+        mitad = len(pasos) // 2
+        salida.update({"paso_medio": _r(sum(pasos) / len(pasos), 2),
+                       "paso_mediana": _r(pasos[mitad] if len(pasos) % 2 else (pasos[mitad - 1] + pasos[mitad]) / 2, 2),
+                       "nivel_medio": _r(sum(float(x["nivel"]) for x in hubo) / len(hubo), 3),
+                       "acto": {a: sum(1 for x in hubo if x.get("acto") == a) for a in sorted({str(x.get("acto")) for x in hubo})}})
+    return salida
+
+
 def saciedad(vidas: Dict[str, List[List[Dict[str, Any]]]], margen: float, sufijo: str = "") -> Dict[str, Any]:
     """Control de la saciedad: alimentación media por fase y condición, y la diferencia en B entre «normal» y «efecto
     continuo» (media de las diferencias por vida, con su IC 95 %) frente al margen."""

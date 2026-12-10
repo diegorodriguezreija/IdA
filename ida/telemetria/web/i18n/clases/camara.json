@@ -1,0 +1,109 @@
+{
+ "mundo": "camara",
+ "clases": {
+  "dispensador": {
+   "es": {
+    "el": "el dispensador",
+    "un": "un dispensador",
+    "g": "m"
+   },
+   "en": {
+    "el": "the dispenser",
+    "un": "a dispenser"
+   }
+  },
+  "palanca": {
+   "es": {
+    "el": "la palanca",
+    "un": "una palanca",
+    "g": "f"
+   },
+   "en": {
+    "el": "the lever",
+    "un": "a lever"
+   }
+  },
+  "luz": {
+   "es": {
+    "el": "la luz",
+    "un": "una luz",
+    "g": "f"
+   },
+   "en": {
+    "el": "the light",
+    "un": "a light"
+   }
+  },
+  "tolva": {
+   "es": {
+    "el": "la tolva",
+    "un": "una tolva",
+    "g": "f"
+   },
+   "en": {
+    "el": "the hopper",
+    "un": "a hopper"
+   }
+  }
+ },
+ "acciones": {
+  "COMER:dispensador": {
+   "es": {
+    "inf": "morder {el}",
+    "pres": "muerde {el}"
+   },
+   "en": {
+    "inf": "bite {el}",
+    "pres": "bites {el}"
+   }
+  },
+  "USAR:palanca": {
+   "es": {
+    "inf": "empujar {el}",
+    "pres": "empuja {el}"
+   },
+   "en": {
+    "inf": "push {el}",
+    "pres": "pushes {el}"
+   }
+  }
+ },
+ "logros": {},
+ "puntos": {
+  "respuestas": {
+   "es": "Respuestas",
+   "en": "Responses"
+  },
+  "comidas": {
+   "es": "Comidas",
+   "en": "Meals"
+  },
+  "pasos": {
+   "es": "Pasos",
+   "en": "Steps"
+  }
+ },
+ "valores": {},
+ "cuerpo": {
+  "vitalidad": {
+   "etiqueta": {
+    "es": "Vitalidad",
+    "en": "Vitality"
+   },
+   "ayuda": {
+    "es": "Siempre 100: en la cámara nada hace daño.",
+    "en": "Always 100: nothing hurts in the chamber."
+   }
+  },
+  "alimentacion": {
+   "etiqueta": {
+    "es": "Alimentación",
+    "en": "Food"
+   },
+   "ayuda": {
+    "es": "Baja 0,04 con cada paso; morder el dispensador cuando alimenta la sube.",
+    "en": "Drops 0.04 with every step; biting the dispenser when it feeds raises it."
+   }
+  }
+ }
+}

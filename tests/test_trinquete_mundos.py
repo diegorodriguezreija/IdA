@@ -60,3 +60,16 @@ def test_trinquete_piezas_propias_minigrid():
     assert len(propias) <= LIMITE_PIEZAS_MINIGRID, (
         f"D18: las piezas propias de MiniGrid no pueden superar {LIMITE_PIEZAS_MINIGRID}; hay {len(propias)}: {propias}"
     )
+
+
+LIMITE_PIEZAS_CAMARA = 0   # fase 1, bloque 1: la cámara operante empieza en 0 (solo un cuerpo con su Motor)
+
+
+def test_trinquete_piezas_propias_camara():
+    mundo = cargar("camara")()
+    org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria(), Azar(31))
+
+    propias = [type(p).__name__ for p in _piezas_montadas(org) if _es_de_paquete(p, "ida.mundos.camara")]
+    assert len(propias) <= LIMITE_PIEZAS_CAMARA, (
+        f"D18: las piezas propias de la cámara no pueden superar {LIMITE_PIEZAS_CAMARA}; hay {len(propias)}: {propias}"
+    )

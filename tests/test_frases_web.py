@@ -104,6 +104,12 @@ def _declaradas(mundo):
         for h in a.cargar_manual()["hechos"]:
             clases |= {h[k] for k in ("sujeto", "objetivo") if h.get(k)}
             clases |= set(h.get("requiere_inventario") or {}) | set(h.get("requiere_cerca") or [])
+    elif mundo == "camara":
+        from ida.mundos.camara.entorno import Caja
+        caja = Caja()
+        clases |= {caja.dispensador["clase"]} | {o["clase"] for o in caja.inertes}
+        especificacion = _leer(os.path.join(os.path.dirname(ida.__file__), "mundos", "camara", "pruebas", "extincion.json"))
+        clases.add(especificacion["variante_reservada"]["cambios"]["config"]["dispensador"]["clase"])
     return clases
 
 

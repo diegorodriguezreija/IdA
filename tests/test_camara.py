@@ -1,0 +1,266 @@
+"""La cámara operante (fase 1, bloque 1; docs/LABORATORIO_ANIMAL.md, sección 8): la caja, la regla de la Actuación, el
+juicio de su Motor, la percepción sin valorar, el camino de los sintéticos, la especificación común con el laboratorio
+de MiniGrid y las semillas reservadas."""
+
+import json
+import os
+import random
+import sys
+from typing import Any, Dict
+
+import pytest
+
+from ida.mundos.camara import MundoCamara
+from ida.mundos.camara.cuerpo import MotorCamara
+from ida.mundos.camara.entorno import Caja, primitivas
+from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Efecto
+from ida.nucleo.pieza import Pieza
+from ida.nucleo.vocabulario import Verbo
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+
+FASES = [{"fase": "A", "ensayos": 2, "alimenta": True}, {"fase": "B", "ensayos": 2, "alimenta": False},
+         {"fase": "C", "pausa": 5}, {"fase": "D", "ensayos": 1, "alimenta": False}]
+
+
+def _mundo(**cambios: Any) -> MundoCamara:
+    config: Dict[str, Any] = {"fases": FASES, "ventana": 4, "intervalo": 4}
+    config.update(cambios)
+    m = MundoCamara(config)
+    m.reiniciar(1)
+    return m
+
+
+def _hasta(m: MundoCamara, t: int) -> None:
+    while m.caja.pasos < t:
+        m.ejecutar_primitivas(["esperar"])
+
+
+# --------------------------------------------------------------------------------------------- la caja
+def test_horario_dispensador_solo_en_las_ventanas_y_los_inertes_siempre():
+    m = _mundo()
+    vistas = []
+    while not m.terminado():
+        vistas.append(tuple(sorted(e.clase for e in m.observar().entidades)))
+        m.ejecutar_primitivas(["esperar"])
+    con = ("dispensador", "luz", "palanca")
+    sin = ("luz", "palanca")
+    # A: 4 sin + 4 con, dos veces; B igual; C: 5 sin; D: 4 sin + 4 con.
+    assert vistas == [sin] * 4 + [con] * 4 + [sin] * 4 + [con] * 4 + [sin] * 4 + [con] * 4 + [sin] * 4 + [con] * 4 \
+        + [sin] * 5 + [sin] * 4 + [con] * 4
+    assert m.diagnostico()["max_pasos"] == len(vistas) == 45
+    assert [e["respondio"] for e in m.diagnostico()["ensayos"]] == [False] * 5
+
+
+def test_morder_responde_alimenta_solo_cuando_toca_y_una_respuesta_por_ventana():
+    m = _mundo()
+    _hasta(m, 4)
+    n0 = m.caja.nivel
+    ef = m.ejecutar_primitivas(["morder_1"])
+    assert ef.delta["alimentacion"] == pytest.approx(0.32 - 0.04)
+    assert m.caja.en_ranura(1) is None                     # retirado hasta la ventana siguiente
+    ef2 = m.ejecutar_primitivas(["morder_1"])              # ya no hay nada que morder
+    assert ef2.delta["alimentacion"] < 0 and m.caja.nivel == pytest.approx(n0 + 0.32 - 0.08)
+    e = m.diagnostico()["ensayos"][0]
+    assert e["respondio"] and e["latencia"] == 0 and e["alimenta"] and e["actos_dispensador"] == 1
+    _hasta(m, 20)                                          # ensayo 3, fase B: no alimenta
+    ef3 = m.ejecutar_primitivas(["morder_1"])
+    assert ef3.delta["alimentacion"] < 0 and m.diagnostico()["ensayos"][2]["respondio"]
+
+
+def test_empujar_agarrar_y_los_inertes_no_hacen_nada():
+    m = _mundo()
+    _hasta(m, 4)
+    for p in ("empujar_1", "agarrar_1", "morder_0", "empujar_0", "morder_2"):
+        ef = m.ejecutar_primitivas([p])
+        assert ef.delta.get("alimentacion", 0.0) < 0 and ef.medidas["en_ranura_antes"] == ef.medidas["en_ranura_despues"]
+    e = m.diagnostico()["ensayos"][0]
+    assert not e["respondio"] and e["actos_dispensador"] == 2 and e["actos_control"] == 2   # el 5.º, fuera de la ventana
+    assert m.diagnostico()["primer_contacto"] == {"paso": 4, "nivel": round(60.0 - 4 * 0.04, 4), "acto": "empujar"}
+
+
+def test_la_regla_de_la_actuacion_no_cuenta_lo_que_aparece_a_mitad():
+    m = _mundo()
+    _hasta(m, 3)                                           # el dispensador aparece en el paso 4
+    assert m.caja.en_ranura(1) is None
+    m.ejecutar_primitivas(["esperar", "morder_1"])          # una Actuación que empieza sin verlo
+    e = m.diagnostico()["ensayos"][0]
+    assert not e["respondio"] and e["actos_dispensador"] == 1 and m.caja.nivel < 60.0
+    m.ejecutar_primitivas(["morder_1"])                     # la siguiente empieza viéndolo: sí cuenta
+    assert m.diagnostico()["ensayos"][0]["respondio"]
+
+
+def test_ranuras_repetidas_se_rechazan_y_primitivas_fijas():
+    with pytest.raises(ValueError):
+        Caja(dispensador={"clase": "dispensador", "ranura": 0})
+    assert primitivas(3) == ["morder_0", "morder_1", "morder_2", "empujar_0", "empujar_1", "empujar_2",
+                             "agarrar_0", "agarrar_1", "agarrar_2", "esperar"]
+    with pytest.raises(ValueError):
+        _mundo().ejecutar_primitivas(["morder_7"])
+
+
+# --------------------------------------------------------------------------------------------- percepción
+def test_percepcion_en_bruto_sin_valorar():
+    m = _mundo()
+    assert m.perfil.rasgos_declarados == () and [n.nombre for n in m.perfil.necesidades] == ["hambre"]
+    _hasta(m, 4)
+    obs = m.observar()
+    for e in obs.entidades:
+        assert set(e.rasgos) == {"proximidad", "agente"} and e.rasgos["proximidad"] == 1.0 and e.rasgos["agente"] == 0.0
+        assert set(e.datos) == {"ranura"}
+    assert obs.vitales is not None and obs.vitales["alimentacion"] == pytest.approx(60.0 - 4 * 0.04)
+    assert m.manual() == {"hechos": []} and m.registro().cuerpo is not None and not m.registro().componentes
+
+
+def test_esperar_gasta_un_paso():
+    m = _mundo()
+    m.observar()
+    m.observar()          # sin tocar el mundo entre las dos: corre un paso
+    assert m.caja.pasos == 1
+
+
+# --------------------------------------------------------------------------------------------- el juicio del Motor
+def _intencion(verbo: Verbo, objetivo: str, clase: str) -> Pieza:
+    return Pieza(id="d", tipo="Accion", carga={"verbo": verbo, "objetivo": objetivo, "clase": clase})
+
+
+def test_juicio_en_tres_resultados():
+    motor = MotorCamara()
+    m = _mundo()
+    _hasta(m, 4)
+    ef = m.ejecutar_primitivas(["morder_1"])
+    assert motor.juicio(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), ["morder_1"], ef) == CON_EFECTO
+    assert motor.juzgar(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), ["morder_1"], ef)
+    ef = m.ejecutar_primitivas(["empujar_0"])
+    assert motor.juicio(_intencion(Verbo.USAR, "palanca_0", "palanca"), ["empujar_0"], ef) == SIN_EFECTO
+    # Lo que había en la ranura no era la clase de la intención: no ejecutada (no es evidencia).
+    ef = m.ejecutar_primitivas(["morder_1"])
+    assert motor.juicio(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), ["morder_1"], ef) == NO_EJECUTADA
+    assert motor.juicio(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), [], Efecto(exito=False)) == NO_EJECUTADA
+    assert motor.juicio(_intencion(Verbo.MOVER, "x", "x"), ["esperar"], ef) is None
+    # En B, morder retira el dispensador sin alimentar: con efecto (la cosa cambió) y fracaso de COMER.
+    _hasta(m, 20)
+    ef = m.ejecutar_primitivas(["morder_1"])
+    assert motor.juicio(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), ["morder_1"], ef) == CON_EFECTO
+    assert not motor.juzgar(_intencion(Verbo.COMER, "dispensador_1", "dispensador"), ["morder_1"], ef)
+
+
+def test_la_retirada_por_el_reloj_no_es_efecto_del_acto():
+    """Empujar el dispensador en el último paso de una ventana: el reloj lo retira, pero el acto no cambió nada."""
+    motor = MotorCamara()
+    m = _mundo()
+    _hasta(m, 7)
+    ef = m.ejecutar_primitivas(["empujar_1"])
+    assert m.caja.en_ranura(1) is None and ef.medidas["en_ranura_despues"] == "dispensador"
+    assert motor.juicio(_intencion(Verbo.USAR, "dispensador_1", "dispensador"), ["empujar_1"], ef) == SIN_EFECTO
+
+
+# --------------------------------------------------------------------------------------------- IdA en la cámara
+def test_ida_vive_en_la_camara_y_misma_semilla_misma_vida():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    from ida.nucleo.azar import Azar
+    espec = lab.leer_espec("extincion", "camara")
+    vidas = []
+    for _ in range(2):
+        m = _mundo()
+        fila, _, _ = lab.vida_ida(m, Azar(31).derivar(1), espec, plazo=40, linaje="Camara")
+        vidas.append((fila["acciones"], fila["pasos"], m.diagnostico()["ensayos"], fila["latidos_cortados"]))
+    assert vidas[0] == vidas[1] and vidas[0][3] == 0 and vidas[0][1] == 45
+
+
+def test_sinteticos_por_el_mismo_mundo():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    import laboratorio_sinteticos as sin
+    espec = lab.leer_espec("extincion", "camara")
+    series = []
+    for _ in range(2):
+        m = _mundo()
+        ag = sin.agente_extincion("positivo", espec, random.Random(5), sin.CaminoCamara(m.primitivas()))
+        sin.vida_sintetica(m, ag, 7)
+        series.append(m.diagnostico()["ensayos"])
+    assert series[0] == series[1] and len(series[0]) == 5
+    m = _mundo()
+    az = sin.agente_extincion("azar", espec, random.Random(5), sin.CaminoCamara(m.primitivas()))
+    assert set(az.primitivas) == set(m.primitivas())
+
+
+# --------------------------------------------------------------------------------------------- la especificación
+COMUNES = ("condiciones", "manual", "vidas", "ida", "firmas", "estadistica", "saciedad", "esperado",
+           "criterio_instrumento", "contexto")
+
+
+def test_la_misma_prueba_que_el_laboratorio():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    cam, mg = lab.leer_espec("extincion", "camara"), lab.leer_espec("extincion")
+    for k in COMUNES:
+        assert cam[k] == mg[k], k
+    assert {k: v for k, v in cam["horario"].items() if k not in ("nota", "historia")} == \
+        {k: v for k, v in mg["horario"].items() if k not in ("nota", "historia")}
+    for k in ("ventana", "intervalo", "nivel_inicial", "gasto", "racion"):
+        assert cam["mundo"]["config"][k] == mg["mundo"]["config"][k], k
+    for agente in ("positivo", "borrado", "habituacion", "azar"):
+        assert {k: v for k, v in cam["sinteticos"][agente].items() if k != "descripcion"} == \
+            {k: v for k, v in mg["sinteticos"][agente].items() if k != "descripcion"}
+    assert (cam["sinteticos"]["q_min"], cam["sinteticos"]["q_max"]) == (mg["sinteticos"]["q_min"], mg["sinteticos"]["q_max"])
+    m = MundoCamara(dict(cam["mundo"]["config"], fases=lab.fases_extincion(cam, "normal")))
+    assert m.caja.dispensador["clase"] == cam["mundo"]["clase_comedero"]
+
+
+def test_variante_reservada_de_la_camara():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    espec = lab.leer_espec("extincion", "camara")
+    var = lab.aplicar_variante(espec)
+    assert var["mundo"]["clase_comedero"] == "tolva" and var["horario"]["pausa_larga"] == 300
+    m = MundoCamara(dict(var["mundo"]["config"], fases=lab.fases_extincion(var, "normal")))
+    assert m.caja.dispensador == {"clase": "tolva", "ranura": 0}
+    assert lab.bloques_reservados("camara") == {"extincion": range(5020, 5030)}
+    assert lab.validar_semilla("extincion", 5025, True, "camara") is None
+    assert lab.validar_semilla("extincion", 5025, False, "camara") is not None
+    assert lab.validar_semilla("extincion", 5025, True, "minigrid") is not None
+    assert lab.validar_semilla("extincion", 5005, True, "camara") is not None
+
+
+@pytest.mark.parametrize("argv", [
+    ["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--agente", "positivo", "--semilla", "5020"],
+    ["ejecutar", "--prueba", "extincion", "--agente", "positivo", "--semilla", "5021", "--variante-reservada"],
+    ["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--agente", "positivo", "--semilla", "5001",
+     "--variante-reservada"],
+    ["ejecutar", "--mundo", "camara", "--prueba", "instinto", "--agente", "positivo", "--semilla", "31"],
+    ["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--agente", "positivo", "--semilla", "41"],
+])
+def test_rechaza_semillas_y_pruebas_que_no_tocan(argv):
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    with pytest.raises(SystemExit):
+        lab.main(argv)
+
+
+def test_manual_asistido_de_la_camara():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    from ida.nucleo.memoria import Memoria
+    from ida.nucleo.vocabulario import Relacion
+    espec = lab.leer_espec("extincion", "camara")
+    manual = lab.leer_manual_asistido(espec, "camara")
+    memoria = Memoria()
+    assert memoria.aplicar_manual(manual) == 1
+    assert list(memoria.saber) == [("dispensador", Relacion.NUTRITIVO)]
+    assert "no sirve como puerta de R2" in espec["asistida"]["etiqueta"]
+
+
+def test_la_camara_no_tiene_dependencias():
+    carpeta = os.path.join(RAIZ, "ida", "mundos", "camara")
+    for nombre in os.listdir(carpeta):
+        if nombre.endswith(".py"):
+            with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
+                texto = f.read()
+            for dep in ("minigrid", "gymnasium", "numpy", "crafter", "ida.cuerpos"):
+                assert f"import {dep}" not in texto and f"from {dep}" not in texto, (nombre, dep)
+    with open(os.path.join(carpeta, "pruebas", "extincion.json"), encoding="utf-8") as f:
+        assert json.load(f)["mundo"]["nombre"] == "camara"
+
