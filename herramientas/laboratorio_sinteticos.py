@@ -57,15 +57,21 @@ class CaminoCamara:
 # --------------------------------------------------------------------------------------------- extinción
 class AgenteExtincion:
     """Base: en cada paso, recorre lo que puede responder (en orden aleatorio si hay más de una cosa) y responde a cada
-    cosa con probabilidad ``q(clase)``; la primera que sale es la respuesta. Cada cosa lleva su propia fuerza (``estado``)
-    y lo aprendido vale para la cosa a la que se respondió. Con una sola cosa (MiniGrid) es: si ve la fuente, responde
-    con probabilidad q."""
+    cosa con probabilidad ``q_paso(clase)``; la primera que sale es la respuesta. Cada cosa lleva su propia fuerza
+    (``estado``) y lo aprendido vale para la cosa a la que se respondió.
+
+    **La fuerza es por oportunidad** (fase 1, bloque 1, iteración 2; decisión del director): ``q(clase)`` es la
+    probabilidad de responder en una ventana, la de su modelo, y se reparte entre los ``n`` pasos de la ventana en que la
+    cosa está a su alcance, ``q_paso = 1 − (1 − q)^(1/n)``; así la probabilidad por ventana es q sea cual sea la ventana.
+    Los sintéticos se quedan frente a lo que pueden responder, así que n son los pasos de la ventana del mundo
+    (``pasos_por_ventana``). Sin ``pasos_por_ventana`` (n = 1), q es por paso, como antes."""
 
     def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str,
-                 camino: Any = None) -> None:
+                 camino: Any = None, pasos_por_ventana: int = 1) -> None:
         self.p, self.rng, self.clase = params, rng, clase
         self.camino = camino if camino is not None else CaminoMiniGrid()
         self.q_min, self.q_max = float(comunes["q_min"]), float(comunes["q_max"])
+        self.n = max(1, int(pasos_por_ventana))
         self.t = 0
         self.estado: Dict[str, Dict[str, float]] = {}
         self._vistos: set = set()
@@ -83,6 +89,11 @@ class AgenteExtincion:
 
     def q(self, clase: str) -> float:
         return self.q_min + (self.q_max - self.q_min) * max(0.0, min(1.0, self.fuerza(self.de(clase))))
+
+    def q_paso(self, clase: str) -> float:
+        """La probabilidad de responder en un paso, para que la de la ventana (n pasos) sea ``q``."""
+        q = self.q(clase)
+        return 1.0 if q >= 1.0 else 1.0 - (1.0 - q) ** (1.0 / self.n)
 
     def ver(self, e: Dict[str, float]) -> None:
         """Cada vez que aparece una cosa (habituación)."""
@@ -102,7 +113,7 @@ class AgenteExtincion:
         if len(objetos) > 1:
             self.rng.shuffle(objetos)
         for c, primitiva in objetos:
-            if self.rng.random() < self.q(c):
+            if self.rng.random() < self.q_paso(c):
                 return str(primitiva)
         return str(self.camino.espera)
 
@@ -189,7 +200,8 @@ def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random, cam
     camino = camino if camino is not None else CaminoMiniGrid()
     if params["modelo"] == "uniforme":
         return Uniforme(rng, camino.primitivas)
-    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"], camino)
+    n = int(espec["mundo"]["config"]["ventana"]) if s.get("fuerza_por_ventana") else 1
+    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"], camino, n)
 
 
 def vida_sintetica(m: Any, agente: Any, semilla: int) -> int:

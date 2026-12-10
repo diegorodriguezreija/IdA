@@ -378,3 +378,19 @@ def test_minigrid_no_importa_el_laboratorio():
     assert "laboratorio" not in mg.__all__
     with open(os.path.join(RAIZ, "ida", "mundos", "minigrid", "__init__.py"), encoding="utf-8") as f:
         assert "laboratorio" not in f.read()
+
+
+def test_la_fuerza_de_los_sinteticos_es_por_ventana():
+    """Fase 1, bloque 1, iteración 2: con la fuerza por ventana, la probabilidad de responder en una ventana es q, sea
+    cual sea su número de pasos; los dos mundos lo declaran y el agente toma n de la ventana del mundo."""
+    import laboratorio_sinteticos as sin
+    for mundo, n in (("minigrid", 14), ("camara", 4)):
+        espec = lab.leer_espec("extincion", mundo)
+        assert espec["sinteticos"]["fuerza_por_ventana"] is True and espec["mundo"]["config"]["ventana"] == n
+        ag = sin.agente_extincion("positivo", espec, random.Random(1))
+        assert ag.n == n
+        for v in (0.0, 0.3, 1.0):
+            ag.de(ag.clase).update({"v": v, "i": 0.0})
+            q = ag.q(ag.clase)
+            assert 1.0 - (1.0 - ag.q_paso(ag.clase)) ** n == pytest.approx(q)
+    assert sin.agente_extincion("positivo", lab.aplicar_variante(lab.leer_espec("extincion")), random.Random(1)).n == 18

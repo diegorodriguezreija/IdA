@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 3,
+ "iteracion_diseno": 4,
  "regla": "R2 (paso 2 de la fase 1) y R11 (adquisición sin asistir, fase 1, bloque 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -57,7 +57,7 @@
   "pausa_corta": 0,
   "nivel_D": 50.0,
   "nota": "Cada ensayo: intervalo sin dispensador (desde la iteración 3, variable: entre 2 y 6 pasos, media 4) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso: el dispensador aparece al abrirse la ventana.",
-  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion). Iteración 3 (fase 1, bloque 1, iteración 2): azar por vida (mundo.azar_por_vida): intervalo variable, ranuras sorteadas y alimentación inicial sorteada. La firma de adquisición sigue exigiendo las dos comparaciones (subida dentro de A y discriminación frente a la palanca); el contraste con el azar, como información.",
+  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion). Iteración 3 (fase 1, bloque 1, iteración 2): azar por vida (mundo.azar_por_vida): intervalo variable, ranuras sorteadas y alimentación inicial sorteada. La firma de adquisición sigue exigiendo las dos comparaciones (subida dentro de A y discriminación frente a la palanca); el contraste con el azar, como información. Iteración 4 (fase 1, bloque 1, iteración 2, etapa 1): solo los sintéticos, con la fuerza por ventana (sinteticos.fuerza_por_ventana); el horario, la ventana, la definición de respuesta y el mundo, sin cambios.",
   "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
@@ -174,9 +174,11 @@
  "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (morder, una primitiva, sube la alimentación: 0,32 − 0,04 > 0). Igual en todas las condiciones. Al empezar D se fija en 50 en todas las condiciones (horario.nivel_D). Sin comer, termina en 48,1 (D dura 48 pasos): hay hambre en cada ensayo.",
  "referencia_azar": "Política aleatoria uniforme sobre las 10 primitivas de la cámara, con su propio generador por vida (Azar(semilla).derivar(k).derivar(8)), en la condición normal.",
  "sinteticos": {
-  "camino": "Pasan por el mismo MundoCamara, actúan con primitivas y su serie la extrae el mismo registro de ensayos. En cada paso recorren lo que está al alcance (el dispensador cuando está, la palanca y la luz siempre), en orden aleatorio, y responden a cada cosa (morder su ranura) con la probabilidad q de esa cosa; la primera que sale es la respuesta, y si ninguna sale esperan (esperar). Cada cosa tiene su propia fuerza (V, I o n) y lo aprendido vale para la cosa mordida. Solo leen la Observacion (qué hay al alcance) y el Efecto (si la alimentación subió).",
+  "camino": "Pasan por el mismo MundoCamara, actúan con primitivas y su serie la extrae el mismo registro de ensayos. En cada paso recorren lo que está al alcance (el dispensador cuando está, la palanca y la luz siempre), en orden aleatorio, y responden a cada cosa (morder su ranura) con la probabilidad por paso q_paso de esa cosa (fuerza_por_ventana); la primera que sale es la respuesta, y si ninguna sale esperan (esperar). Cada cosa tiene su propia fuerza (V, I o n) y lo aprendido vale para la cosa mordida. Solo leen la Observacion (qué hay al alcance) y el Efecto (si la alimentación subió).",
   "q_min": 0.02,
   "q_max": 0.6,
+  "fuerza_por_ventana": true,
+  "fuerza_por_ventana_nota": "Fase 1, bloque 1, iteración 2 (decisión del director, camino 1, en los dos mundos): la fuerza de los sintéticos es POR OPORTUNIDAD. Cada uno fija su probabilidad de responder en una ventana, q (la de su modelo: aprendizaje, inhibición o habituación), y la reparte entre los n pasos de la ventana en que la cosa está a su alcance: q_paso = 1 − (1 − q)^(1/n). Así la probabilidad por ventana es q, sea cual sea la ventana, y la fuerza no se confunde con el tiempo de acceso. Como los sintéticos se quedan frente a lo que pueden responder, n son los pasos de la ventana del mundo (mundo.config.ventana: 14 en MiniGrid, 4 en la cámara, 18 en la variante reservada de MiniGrid). En la cámara se aplica igual a la palanca y la luz, que están siempre: q es su probabilidad por cada tramo de n pasos. Antes, q era por paso y en MiniGrid la tasa por ventana era 1 − (1 − q)^ventana (con 14 pasos, q_min 0,02 daba 0,25 por ventana y el positivo no se extinguía: validación de la etapa 1, INSTRUMENTO NO VALE). El agente al azar no tiene fuerza que repartir: sigue siendo la política uniforme sobre las primitivas, por paso, igual que la referencia_azar.",
   "positivo": {
    "modelo": "bouton",
    "alfa": 0.3,
