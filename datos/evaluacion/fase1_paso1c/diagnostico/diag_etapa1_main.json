@@ -1,0 +1,1743 @@
+{
+  "semilla": 31,
+  "pasos_entorno": 20000,
+  "episodios": 75,
+  "latidos": 19400,
+  "cortados": 0,
+  "comer_total": 3494,
+  "comer_por_clase": {
+    "agua": 3244,
+    "vaca": 220,
+    "piedra": 9,
+    "carbon": 3,
+    "horno": 3,
+    "planta": 3,
+    "mesa": 6,
+    "arbol": 6
+  },
+  "comer_por_juicio": {
+    "con_efecto": 406,
+    "sin_efecto": 3070,
+    "no_ejecutada": 18
+  },
+  "comer_por_sin_evidencia": {
+    "None": 385,
+    "saciado": 3047,
+    "agente": 62
+  },
+  "agua_con_sed_llena": {
+    "total": 2969,
+    "por_motivo": {
+      "comer agua": 1228,
+      "metas: agua ← COMER agua": 1736,
+      "comer agua (hábito)": 5
+    },
+    "por_estrategia": {
+      "S1:S1:alimentarse:hambre:hambre": 1233,
+      "S3:S3:perseguir_metas:progresar:progresar": 1736
+    },
+    "por_impulsos_activos": {
+      "exploracion,hambre": 99,
+      "cobijo,exploracion,hambre": 1539,
+      "cobijo,exploracion": 217,
+      "exploracion": 16,
+      "cansancio,cobijo,exploracion,hambre": 643,
+      "cansancio,cobijo,exploracion,hambre,salud,seguridad": 87,
+      "cansancio,cobijo,exploracion,hambre,seguridad": 7,
+      "cobijo,exploracion,hambre,seguridad": 51,
+      "cansancio,cobijo,exploracion,hambre,salud": 136,
+      "cobijo,exploracion,hambre,salud": 107,
+      "exploracion,hambre,salud": 10,
+      "cobijo,exploracion,hambre,salud,seguridad": 57
+    },
+    "por_apetencia": {
+      "ap=False,ap_obj=False": 1171,
+      "ap=True,ap_obj=True": 1483,
+      "ap=True,ap_obj=False": 315
+    },
+    "por_habito": {
+      "habito>0": 1233,
+      "habito=0": 1736
+    },
+    "muestra": [
+      {
+        "ep": 1,
+        "latido": 57,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 58,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 59,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 60,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {
+          "energia": -11.11
+        },
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 61,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 62,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 63,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0001,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 64,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0001,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 65,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0002,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 66,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0004,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 67,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0006,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 68,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0008,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 69,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0011,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 70,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0015,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "agua",
+          "deseo": 0.0,
+          "satisface": {
+            "sed": 0.9333
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      },
+      {
+        "ep": 1,
+        "latido": 71,
+        "clase": "agua",
+        "objetivo": "agua_1_17",
+        "comida": 77.78,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer agua",
+        "origen": {
+          "impulso": "hambre",
+          "estrategia": "S1:alimentarse:hambre"
+        },
+        "estrategia": "S1:alimentarse:hambre",
+        "impulso_origen": "hambre",
+        "impulsos": {
+          "hambre": 0.1813,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.002,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.9333,
+          "hambre": 0.0
+        },
+        "satisface_raw": {
+          "sed": [
+            2,
+            2,
+            0.8,
+            1.0
+          ],
+          "hambre": [
+            2,
+            0,
+            null,
+            0.0
+          ]
+        },
+        "valor_habito": 0.75,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5707
+      }
+    ]
+  },
+  "comida_con_hambre_llena": {
+    "total": 41,
+    "por_clase": {
+      "vaca": 41
+    },
+    "por_motivo": {
+      "metas: vaca ← COMER vaca": 31,
+      "comer vaca": 10
+    },
+    "por_estrategia": {
+      "S3:S3:perseguir_metas:progresar:progresar": 31,
+      "S1:S1:alimentarse:sed:sed": 10
+    },
+    "por_impulsos_activos": {
+      "cobijo,exploracion": 29,
+      "cobijo,exploracion,sed": 12
+    },
+    "por_apetencia": {
+      "ap=True,ap_obj=False": 5,
+      "ap=True,ap_obj=True": 35,
+      "ap=False,ap_obj=False": 1
+    },
+    "por_habito": {
+      "habito=0": 31,
+      "habito>0": 10
+    },
+    "muestra": [
+      {
+        "ep": 4,
+        "latido": 16,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0936,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 4,
+        "latido": 17,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0824,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 5,
+        "latido": 72,
+        "clase": "vaca",
+        "objetivo": "vaca_3",
+        "comida": 100.0,
+        "agua": 77.78,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer vaca",
+        "origen": {
+          "impulso": "sed",
+          "estrategia": "S1:alimentarse:sed"
+        },
+        "estrategia": "S1:alimentarse:sed",
+        "impulso_origen": "sed",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.1813,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0056,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.9
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.9
+        },
+        "satisface_raw": {
+          "sed": [
+            1,
+            0,
+            null,
+            0.0
+          ],
+          "hambre": [
+            1,
+            1,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.5,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5367
+      },
+      {
+        "ep": 6,
+        "latido": 13,
+        "clase": "vaca",
+        "objetivo": "vaca_2",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0994,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 6,
+        "latido": 14,
+        "clase": "vaca",
+        "objetivo": "vaca_2",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0936,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 6,
+        "latido": 15,
+        "clase": "vaca",
+        "objetivo": "vaca_2",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0879,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 7,
+        "latido": 9,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "no_ejecutada",
+        "sin_evidencia": "None",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.139,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 7,
+        "latido": 12,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.1118,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 7,
+        "latido": 88,
+        "clase": "vaca",
+        "objetivo": "vaca_8",
+        "comida": 100.0,
+        "agua": 55.56,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer vaca",
+        "origen": {
+          "impulso": "sed",
+          "estrategia": "S1:alimentarse:sed"
+        },
+        "estrategia": "S1:alimentarse:sed",
+        "impulso_origen": "sed",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.4152,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0267,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.9
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.9
+        },
+        "satisface_raw": {
+          "sed": [
+            1,
+            0,
+            null,
+            0.0
+          ],
+          "hambre": [
+            1,
+            1,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.5,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5367
+      },
+      {
+        "ep": 7,
+        "latido": 91,
+        "clase": "vaca",
+        "objetivo": "vaca_8",
+        "comida": 100.0,
+        "agua": 55.56,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {
+          "energia": -11.11
+        },
+        "sistema": "S1",
+        "motivo": "comer vaca",
+        "origen": {
+          "impulso": "sed",
+          "estrategia": "S1:alimentarse:sed"
+        },
+        "estrategia": "S1:alimentarse:sed",
+        "impulso_origen": "sed",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.4152,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0356,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.9
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.9
+        },
+        "satisface_raw": {
+          "sed": [
+            1,
+            0,
+            null,
+            0.0
+          ],
+          "hambre": [
+            1,
+            1,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.5,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5367
+      },
+      {
+        "ep": 7,
+        "latido": 92,
+        "clase": "vaca",
+        "objetivo": "vaca_8",
+        "comida": 100.0,
+        "agua": 55.56,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S1",
+        "motivo": "comer vaca",
+        "origen": {
+          "impulso": "sed",
+          "estrategia": "S1:alimentarse:sed"
+        },
+        "estrategia": "S1:alimentarse:sed",
+        "impulso_origen": "sed",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.4152,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0424,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": false,
+        "apetencia_obj": null,
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.9
+        },
+        "satisface_raw": {
+          "sed": [
+            1,
+            0,
+            null,
+            0.0
+          ],
+          "hambre": [
+            1,
+            1,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.5,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.5367
+      },
+      {
+        "ep": 14,
+        "latido": 8,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "sin_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.1463,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 14,
+        "latido": 9,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.139,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 14,
+        "latido": 11,
+        "clase": "vaca",
+        "objetivo": "vaca_1",
+        "comida": 100.0,
+        "agua": 100.0,
+        "exito": false,
+        "juicio": "con_efecto",
+        "sin_evidencia": "saciado",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.125,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      },
+      {
+        "ep": 14,
+        "latido": 33,
+        "clase": "vaca",
+        "objetivo": "vaca_3",
+        "comida": 100.0,
+        "agua": 88.89,
+        "exito": false,
+        "juicio": "no_ejecutada",
+        "sin_evidencia": "None",
+        "delta": {},
+        "sistema": "S3",
+        "motivo": "metas: vaca ← COMER vaca",
+        "origen": {
+          "impulso": "progresar",
+          "estrategia": "S3:perseguir_metas:progresar"
+        },
+        "estrategia": "S3:perseguir_metas:progresar",
+        "impulso_origen": "progresar",
+        "impulsos": {
+          "hambre": 0.0,
+          "sed": 0.0643,
+          "cansancio": 0.0,
+          "salud": 0.0,
+          "cobijo": 0.0241,
+          "seguridad": 0.0,
+          "exploracion": 0.5
+        },
+        "apetencia_activa": true,
+        "apetencia_obj": {
+          "clase": "vaca",
+          "deseo": 0.0,
+          "satisface": {
+            "hambre": 0.8
+          },
+          "necesidad": "sed"
+        },
+        "satisface_mem": {
+          "sed": 0.0,
+          "hambre": 0.8
+        },
+        "satisface_raw": {
+          "sed": null,
+          "hambre": [
+            0,
+            0,
+            0.8,
+            1.0
+          ]
+        },
+        "valor_habito": 0.0,
+        "reg_necesidades": {},
+        "conf_nutritivo": 0.55
+      }
+    ]
+  }
+}
