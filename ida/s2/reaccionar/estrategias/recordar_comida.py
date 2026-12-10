@@ -39,8 +39,8 @@ class RecordarComida(Plan):
                                  if r.carga.get("relacion") == Relacion.NUTRITIVO), key=lambda item: -item[1])
         else:
             candidatos = sorted(
-                ((clase, prop.confianza, ctx.memoria.donde_esta(clase)) for (clase, rel), prop in ctx.memoria.saber.items()
-                 if rel == Relacion.NUTRITIVO and prop.confianza >= 0.55 and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)),
+                ((clase, prop.confianza_en(ctx.latido), ctx.memoria.donde_esta(clase)) for (clase, rel), prop in ctx.memoria.saber.items()
+                 if rel == Relacion.NUTRITIVO and prop.confianza_en(ctx.latido) >= 0.55 and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)),
                 key=lambda item: -item[1],
             )
         for clase, confianza, destino in candidatos:
@@ -66,8 +66,12 @@ class RecordarComida(Plan):
             crudos = [(r.carga["clase"], r.confianza, r.carga["donde"]) for r in ctx.onda.ev("Recuerdo").values()
                       if r.carga.get("relacion") == Relacion.NUTRITIVO]
         else:
-            crudos = [(clase, prop.confianza, ctx.memoria.donde_esta(clase)) for (clase, rel), prop in ctx.memoria.saber.items()
-                      if rel == Relacion.NUTRITIVO and prop.confianza >= 0.55 and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)]
+            crudos = [
+                (clase, prop.confianza_en(ctx.latido), ctx.memoria.donde_esta(clase))
+                for (clase, rel), prop in ctx.memoria.saber.items()
+                if rel == Relacion.NUTRITIVO and prop.confianza_en(ctx.latido) >= 0.55
+                and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)
+            ]
         grafo = ctx.memoria.grafo
         return sorted(crudos, key=lambda c: (-c[1], -float(grafo.get(f"Objeto:{c[0]}", {}).get("fuerza", 0.0)), c[0]))
 

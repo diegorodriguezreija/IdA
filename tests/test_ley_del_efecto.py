@@ -84,30 +84,72 @@ def test_el_valor_de_la_accion_no_va_al_legado():
 
 
 # --------------------------------------------------------------------------------------------- R2
-def test_un_fallo_no_borra_lo_excitatorio_y_lo_inhibitorio_se_debilita_con_el_reloj_del_cuerpo():
+def test_un_fallo_no_borra_lo_excitatorio_y_lo_inhibitorio_se_debilita_con_los_latidos():
     mem = Memoria()
     for t in (1, 2, 3, 4, 5):
-        _comer(mem, "x", True, t, reloj=t)
+        _comer(mem, "x", True, t)
     p = mem.proposicion("x", Relacion.NUTRITIVO)
     r = _valor(mem, "x")
-    assert p is not None and p.confianza >= Proposicion.UMBRAL_CREENCIA
+    assert p is not None and p.confianza_en(5) >= Proposicion.UMBRAL_CREENCIA
     excitatoria, valor = p.c_exp, r.valor
-    _comer(mem, "x", False, 6, reloj=6)
-    _comer(mem, "x", False, 7, reloj=7)
-    assert p.c_exp == excitatoria and p.inhibicion > 0.0 and p.confianza < Proposicion.UMBRAL_CREENCIA
-    assert r.valor == valor and r.inhibicion > 0.0 and mem.valor_accion(Verbo.COMER, "x") < valor / 2
+    _comer(mem, "x", False, 6)
+    _comer(mem, "x", False, 7)
+    assert p.c_exp == excitatoria and p.inhibicion > 0.0 and p.confianza_en(7) < Proposicion.UMBRAL_CREENCIA
+    assert r.valor == valor and r.inhibicion > 0.0 and mem.valor_accion(Verbo.COMER, "x", 7) < valor / 2
     inhibida, inhibido = p.inhibicion, r.inhibicion
-    _comer(mem, "y", True, 8, reloj=7 + 200)           # pasan 200 primitivas (otro aprendizaje cualquiera)
-    assert p.inhibicion == pytest.approx(inhibida * math.exp(-200 / Proposicion.TAU_INHIBICION), rel=1e-6)
-    assert mem.valor_accion(Verbo.COMER, "x") == pytest.approx(valor - inhibido * math.exp(-200 / Proposicion.TAU_INHIBICION), rel=1e-6)
-    assert p.confianza >= Proposicion.UMBRAL_CREENCIA   # la recuperación espontánea
-    assert mem.valor_accion(Verbo.COMER, "x") > 0.9 * valor
+    t_despues = 7 + 400                                # pasan 400 latidos sin ninguna acción ni aprendizaje
+    assert p.inhibicion_en(t_despues) == pytest.approx(inhibida * math.exp(-400 / Proposicion.TAU_INHIBICION), rel=1e-6)
+    assert mem.valor_accion(Verbo.COMER, "x", t_despues) == pytest.approx(valor - inhibido * math.exp(-400 / Proposicion.TAU_INHIBICION), rel=1e-6)
+    assert p.confianza_en(t_despues) >= Proposicion.UMBRAL_CREENCIA   # la recuperación espontánea
+    assert mem.valor_accion(Verbo.COMER, "x", t_despues) > 0.9 * valor
+
+
+def test_la_inhibicion_decae_con_latidos_sin_accion():
+    """Etapa A (A1): la inhibición decae con el tiempo del organismo (latidos vividos), incluso si espera sin actuar."""
+    from ida.nucleo.vocabulario import EstadoSaber
+    mem = Memoria()
+    for t in range(1, 6):
+        _comer(mem, "x", True, t)
+    for t in range(6, 12):
+        _comer(mem, "x", False, t)
+    p = mem.proposicion("x", Relacion.NUTRITIVO)
+    assert p is not None
+    inh_inicial = p.inhibicion_en(11)
+    val_inicial = mem.valor_accion(Verbo.COMER, "x", 11)
+    assert inh_inicial > 0.0
+    # Sin ninguna acción ni llamada a aprender: el paso de latidos debilita la inhibición
+    t_pausa = 11 + int(Proposicion.TAU_INHIBICION)
+    assert p.inhibicion_en(t_pausa) == pytest.approx(inh_inicial * math.exp(-1.0), rel=1e-6)
+    assert mem.valor_accion(Verbo.COMER, "x", t_pausa) > val_inicial
+    assert p.estado(11 + 500) != EstadoSaber.REFUTADA
+
+
+def test_el_estado_refutada_se_lee_debilitado_sin_acto_nuevo():
+    """Etapa A (A2): un estado REFUTADA por inhibición no queda congelado sin un acto nuevo; al leer estado y
+    confianza_en en un latido posterior, la inhibición ya está debilitada."""
+    from ida.nucleo.vocabulario import EstadoSaber
+    from ida.s1.sentir.valoracion import Valoracion
+    mem = Memoria()
+    for t in range(1, 6):
+        _comer(mem, "x", True, t)
+    for t in range(6, 16):
+        _comer(mem, "x", False, t)
+    p = mem.proposicion("x", Relacion.NUTRITIVO)
+    assert p is not None and p.excitatoria >= Proposicion.UMBRAL_CREENCIA
+    assert p.estado(15) == EstadoSaber.REFUTADA
+    assert not Valoracion.cree(SimpleNamespace(memoria=mem, latido=15), "x", Relacion.NUTRITIVO)   # type: ignore[arg-type]
+    # Tras 400 latidos sin ningún acto sobre "x", estado y Valoracion.cree ya leen la inhibición debilitada
+    t_despues = 15 + 400
+    assert p.estado(t_despues) != EstadoSaber.REFUTADA
+    assert p.confianza_en(t_despues) >= Proposicion.UMBRAL_CREENCIA
+    assert Valoracion.cree(SimpleNamespace(memoria=mem, latido=t_despues), "x", Relacion.NUTRITIVO)   # type: ignore[arg-type]
 
 
 def test_los_parametros_no_son_los_del_control_sintetico():
-    """3b: ni la beta (0,35) ni la tau (150) del control positivo; los de la iteración 2, con su argumento."""
+    """3b / Etapa A: ni la beta (0,35) ni la tau (150) del control positivo; los de la iteración 3, con su argumento."""
     assert Proposicion.TASA_INHIBICION == TASA_ERROR == 0.5
-    assert Proposicion.TAU_INHIBICION == 50.0
+    assert Proposicion.TAU_INHIBICION == 100.0
+    assert Proposicion.TAU_INHIBICION != 150.0
 
 
 def test_sin_lo_esperado_un_fallo_no_ensena_nada():

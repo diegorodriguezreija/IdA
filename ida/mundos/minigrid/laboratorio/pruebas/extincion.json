@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 9,
+ "iteracion_diseno": 10,
  "regla": "R2 (paso 2 de la fase 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -198,9 +198,9 @@
   },
   "como": "herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --ablacion <nombre> (sin asistir), semillas 31 y 32; el resumen las da como ida_<nombre>.",
   "mecanismo": {
-   "iteracion": "Fase 1, bloque 1, iteración 2, etapa 3 (decisión del director): escrito antes de medir los datos que cuentan.",
+   "iteracion": "Fase 1, bloque 1, iteración 3, etapa A: R2 con el tiempo del organismo (latidos vividos) y decaimiento perezoso al leer la inhibición y el estado; declarado antes de medir.",
    "r11": "R11 va en el VALOR DE LA ACCIÓN (Registro, por verbo y clase): sube con el error de predicción, TASA_ERROR × (1 − neto), cuando el acto sació una necesidad nutritiva. Con la necesidad activa, una cosa de la clase cuenta como comestible en cada encuentro (desde que entra a la vista hasta que sale) con probabilidad igual al valor neto, aunque la creencia NUTRITIVO no llegue al umbral (operador lineal de Bush y Mosteller, 1951; control habitual frente al dirigido a la meta, Dickinson, 1985; Daw, Niv y Dayan, 2005). La creencia sigue su curso, el de main: +0,15 × (1 − c) por comida; una sola comida no la lleva al umbral (R7).",
-   "r2": "R2, la misma en la creencia y en el valor de la acción: un fallo con evidencia no resta de lo excitatorio; lo inhibitorio crece con lo esperado × TASA_ERROR × (1,5 − persistencia del arquetipo) y se debilita con el tiempo, × exp(−Δt / TAU_INHIBICION), con Δt en primitivas ejecutadas (el reloj del cuerpo). Sin adquisición no hay extinción: si la creencia no tiene nada aprendido ni dicho (ninguna confirmación de esta vida, ni manual, ni herencia), un fallo es evidencia en contra con el curso de main (c_exp × 0,7 − 0,05); en el valor de la acción, sin valor no hay nada que inhibir.",
+   "r2": "R2, la misma en la creencia y en el valor de la acción: un fallo con evidencia no resta de lo excitatorio; lo inhibitorio crece con lo esperado × TASA_ERROR × (1,5 − persistencia del arquetipo) y se debilita con el tiempo, × exp(−Δt / TAU_INHIBICION), con Δt en latidos vividos (el reloj del organismo, igual que el resto de la memoria). Toda lectura de la inhibición, la confianza o el estado aplica decaimiento perezoso hasta el instante actual, de modo que un estado refutado no queda congelado si no hay un acto nuevo. Sin adquisición no hay extinción: si la creencia no tiene nada aprendido ni dicho (ninguna confirmación de esta vida, ni manual, ni herencia), un fallo es evidencia en contra con el curso de main (c_exp × 0,7 − 0,05); en el valor de la acción, sin valor no hay nada que inhibir.",
    "primer_contacto": "3c: (a) en MiniGrid, rasgo en bruto «agente» = 1 para lo que se ha visto cambiar de sitio entre dos observaciones sin que el cuerpo lo llevara (no se prueba un agente); (b) con una fuente nutritiva creída (memoria o manual, se vea o no), cada cosa nueva se prueba en un encuentro con probabilidad max(PRUEBA_MIN, 1 − u · (1 + cerca · segura) / 2): u, la urgencia (intensidad del impulso, o el hambre del soma); cerca, la proximidad de la fuente más cercana a la vista (0 si no se ve); segura, 1 − su peligro; sin fuente conocida, como antes; (c) lo intentado (un COMER de esta vida sobre la clase, ejecutado o no, con evidencia o sin ella) no se vuelve a probar.",
    "parametros": {
     "TASA_ERROR": {
@@ -208,9 +208,9 @@
      "argumento": "La mitad del error de predicción: ni se ignora un efecto (0) ni lo fija uno solo (1). Es el valor de TASA_EXCITACION de la iteración 1, escogido antes de medir con este argumento. R2 es simétrica de R11 («un fallo también cuenta»): la misma tasa para los dos signos del error. Sustituye a TASA_INHIBICION = 0,35, que era la beta del control positivo."
     },
     "TAU_INHIBICION": {
-     "valor": 50,
-     "unidad": "primitivas ejecutadas",
-     "argumento": "Lo que tarda lo inhibido en recuperarse es lo que tarda un lugar visitado en volver a ser nuevo (Valoracion.OLVIDO_NOVEDAD = 50 primitivas), con el mismo reloj (la copia eferente del Motor). La extinción y la habituación son decrementos aprendidos de la respuesta que se recuperan solos con el tiempo (Pavlov, 1927; Thompson y Spencer, 1966; Rankin y colaboradores, 2009). Sustituye a TAU_INHIBICION = 150 latidos, igual en cifra a la tau del control positivo."
+     "valor": 100,
+     "unidad": "latidos vividos",
+     "argumento": "Iteración 3, etapa A: el tiempo del organismo (los latidos vividos, el mismo reloj que usa el resto de la memoria), no las primitivas ejecutadas del Motor (que no corren mientras el organismo espera). Igual a REPASO_VENTANA = 100 latidos (ida/nucleo/memoria/mecanismos.py:186, la ventana de lo que la memoria de IdA considera reciente). Referente: la extinción es aprendizaje dependiente del contexto temporal (Bouton, 2004); la inhibición gobierna la respuesta dentro del contexto temporal reciente y se debilita al salir de él (recuperación espontánea, Pavlov, 1927). Fijada antes de medir, sin usar el agente sintético (150) ni datos de IdA."
     },
     "PRUEBA_MIN": {
      "valor": 0.1,

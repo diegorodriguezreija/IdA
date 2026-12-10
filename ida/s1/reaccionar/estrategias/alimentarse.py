@@ -101,7 +101,7 @@ class Alimentarse(Definicion):
         """3a: si en este encuentro la cosa cuenta como comestible por el valor de COMER sobre su clase."""
         if not ctx.con_experiencia or not ctx.memoria.activa or Verbo.COMER not in ctx.verbos:
             return False
-        v = ctx.memoria.valor_accion(Verbo.COMER, o.clase)
+        v = ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido)
         return v > 0.0 and self._sorteo(ctx, ("habito", o.clase), v)
 
     def _con_habito(self, ctx: Contexto, comestible: Comestible) -> Comestible:
@@ -114,7 +114,8 @@ class Alimentarse(Definicion):
         satisface = ctx.memoria.seccion("satisface") if impulso and ctx.memoria.tiene_seccion("satisface") else None
         fuentes = []
         for (clase, rel), p in ctx.memoria.saber.items():
-            if rel != Relacion.NUTRITIVO or p.confianza < 0.5 or p.estado(0) == EstadoSaber.REFUTADA or ctx.memoria.peligrosa(clase):
+            if (rel != Relacion.NUTRITIVO or p.confianza_en(ctx.latido) < 0.5
+                    or p.estado(ctx.latido) == EstadoSaber.REFUTADA or ctx.memoria.peligrosa(clase, ctx.latido)):
                 continue
             if satisface is not None and satisface.estimacion_satisface(clase, impulso) < SATISFACE_MIN:   # type: ignore[attr-defined]
                 continue
@@ -198,7 +199,7 @@ class Alimentarse(Definicion):
     def _se_cree_comida(ctx: Contexto, o: Pieza) -> bool:
         """Lo que ya se cree comida (por cualquier fuente, aunque sea para otra necesidad) no es nuevo: no se prueba."""
         p = ctx.memoria.proposicion(o.clase, Relacion.NUTRITIVO)
-        return p is not None and p.confianza >= 0.5
+        return p is not None and p.confianza_en(ctx.latido) >= 0.5
 
     def _probar(self, ctx: Contexto, comestible: Comestible, ganas: float, impulso: Optional[str] = None) -> Optional[Propuesta]:
         """Probar una de las cosas nuevas al alcance (una al azar si hay varias), con la urgencia de la necesidad."""
@@ -312,7 +313,7 @@ class Alimentarse(Definicion):
             if habitual is not None:        # 3a: hacia lo que el hábito toma por comida, con la fuerza de su valor
                 lugar = _hacia(ctx, habitual)
                 if lugar is not None:
-                    v = ctx.memoria.valor_accion(Verbo.COMER, habitual.clase)
+                    v = ctx.memoria.valor_accion(Verbo.COMER, habitual.clase, ctx.latido)
                     ar = acotar(0.25 + 0.6 * apetito(ctx) * v)
                     return Propuesta(Verbo.MOVER, lugar.id, ar, 0.6, f"acercarse a {habitual.clase} (hábito)", clase=lugar.clase)
         if paso == BUSCAR:

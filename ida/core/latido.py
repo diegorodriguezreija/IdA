@@ -96,6 +96,7 @@ class Organismo:
     # -----------------------------------------------------------------------
     def latir(self) -> Onda:
         self.ciclo += 1
+        self.memoria.reloj = self.ciclo
         soma = self.soma
         soma.metabolismo()
         t_percibir = time.time_ns()
@@ -288,8 +289,7 @@ class Organismo:
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
                                    sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
                                    juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
-                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad,
-                                   reloj=self._reloj())
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -340,8 +340,7 @@ class Organismo:
         ap = self.memoria.aprender(c["verbo"], c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
                                    bool(c.get("exito")), self.ciclo, mortal=True, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
                                    juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
-                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad,
-                                   reloj=self._reloj())
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
 
     def _aprender_del_final(self, onda: Onda) -> None:
@@ -357,15 +356,8 @@ class Organismo:
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), self._causa_creida(c, onda, "sospecha"), c.get("obtenido"),
                                    bool(c.get("exito")), self.ciclo, sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
                                    juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
-                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad,
-                                   reloj=self._reloj())
+                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
         cast(List[str], onda.notas.setdefault("aprendizaje", [])).extend(ap.textos)
-
-    def _reloj(self) -> Optional[int]:
-        """R2 (fase 1, bloque 1, iteración 2): el tiempo del cuerpo, las primitivas ejecutadas (copia eferente del Motor,
-        ``Motor.ejecutadas``; el mismo reloj que ``Valoracion.OLVIDO_NOVEDAD``). Sin Motor, None (la memoria usa el latido)."""
-        motor = self.cuerpo.motor() if self.cuerpo is not None else None
-        return sum(motor.ejecutadas.values()) if motor is not None else None
 
     def _sacia(self, delta: Dict[str, float]) -> bool:
         """Paso del linaje (L3): si el efecto subió alguna constante de una necesidad que sacia lo nutritivo (las del Perfil

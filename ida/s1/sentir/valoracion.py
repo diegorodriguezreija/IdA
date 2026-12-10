@@ -73,7 +73,8 @@ class Valoracion(Componente):
         """Si la memoria cree que ``clase`` tiene ``relacion`` (manual o experiencia), con el criterio de
         ``Memoria.peligrosa``."""
         p = ctx.memoria.proposicion(clase, relacion)
-        return p is not None and p.estado(0) != EstadoSaber.REFUTADA and p.confianza >= 0.5
+        ahora = getattr(ctx, "latido", ctx.memoria.reloj)
+        return p is not None and p.estado(ahora) != EstadoSaber.REFUTADA and p.confianza_en(ahora) >= 0.5
 
     @staticmethod
     def cuenta(ctx: Contexto) -> int:

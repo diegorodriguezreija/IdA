@@ -25,5 +25,6 @@ class Proposicion(Componente):
                 if p is None:
                     continue
                 estado = p.estado(ctx.latido)
-                self.percibir(ctx, self.pieza(ctx, f"{o.clase}|{rel.name}", arousal=0.3 + 0.4 * p.confianza, confianza=p.confianza,
+                c = p.confianza_en(ctx.latido)
+                self.percibir(ctx, self.pieza(ctx, f"{o.clase}|{rel.name}", arousal=0.3 + 0.4 * c, confianza=c,
                                               carga={"clase": o.clase, "relacion": rel, "estado": estado, "texto": p.texto(ctx.latido)}))

@@ -29,7 +29,7 @@ class Proposicion:
     # su nombre de antes para la creencia. Interruptores de las ablaciones, en esta clase: ``LEY_DEL_EFECTO`` (False: sin
     # valor de la acción) e ``INHIBICION`` (False: el borrado de antes, en la creencia y en el valor).
     TASA_INHIBICION: float = 0.0       # se fija tras la clase (= TASA_ERROR, R2 simétrica de R11)
-    TAU_INHIBICION: float = 0.0        # se fija tras la clase (en primitivas ejecutadas, el reloj del cuerpo)
+    TAU_INHIBICION: float = 0.0        # se fija tras la clase (en latidos vividos, el reloj del organismo)
     LEY_DEL_EFECTO = True    # R11 (False: sin valor de la acción; ablación)
     INHIBICION = True        # R2 (False: el borrado de antes; ablación)
 
@@ -97,9 +97,21 @@ class Proposicion:
     def _con_autoridad(self) -> bool:
         return self.c_aut is not None and self.w_aut > 0.0 and not self.evidencia_manda()
 
+    def inhibicion_en(self, ahora: int) -> float:
+        """R2: lo inhibitorio debilitado hasta ``ahora`` (decaimiento perezoso, sin mutar)."""
+        if not self.inhibicion:
+            return 0.0
+        inh, _ = decaer(self.inhibicion, self.t_inhibicion, ahora)
+        return inh
+
+    def confianza_en(self, ahora: int) -> float:
+        """R2: la confianza neta en ``ahora``, con lo inhibitorio debilitado hasta ``ahora``."""
+        inh = self.inhibicion_en(ahora)
+        return max(0.0, self.excitatoria - inh) if inh else self.excitatoria
+
     @property
     def confianza(self) -> float:
-        """La confianza neta: lo excitatorio de todas las fuentes menos lo inhibitorio (R2)."""
+        """La confianza neta con la inhibición guardada (sin decaer); para lectura en un instante, usar ``confianza_en``."""
         return max(0.0, self.excitatoria - self.inhibicion) if self.inhibicion else self.excitatoria
 
     @confianza.setter
@@ -121,11 +133,12 @@ class Proposicion:
         return (w_exp * self.c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
 
     def estado(self, ahora: int) -> EstadoSaber:
-        if self.refutaciones > 0 and self.confianza < 0.15:
+        c = self.confianza_en(ahora)
+        if self.refutaciones > 0 and c < 0.15:
             return EstadoSaber.REFUTADA
         if (
             self.confirmaciones >= self.CONFIRMACIONES_MINIMAS
-            and self.confianza >= self.CONFIANZA_DEMOSTRADA
+            and c >= self.CONFIANZA_DEMOSTRADA
             and ahora - self.ultima_refutacion > self.LATIDOS_SIN_REFUTAR
         ):
             return EstadoSaber.DEMOSTRADA
@@ -173,18 +186,18 @@ class Proposicion:
         self.c_exp = acotar(self.c_exp + 0.15 * (1.0 - self.c_exp))
         self._anotar_confirmacion(ahora)
 
-    def decaer_inhibicion(self, reloj: int) -> None:
-        """R2: lo inhibitorio se debilita con el tiempo, ×exp(−Δt / ``TAU_INHIBICION``), con Δt en el reloj del cuerpo
-        (primitivas ejecutadas); lo excitatorio, no."""
-        self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, reloj)
+    def decaer_inhibicion(self, ahora: int) -> None:
+        """R2: lo inhibitorio se debilita con el tiempo, ×exp(−Δt / ``TAU_INHIBICION``), con Δt en latidos vividos (el
+        reloj del organismo); lo excitatorio, no."""
+        self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, ahora)
 
-    def efecto_valioso(self, ahora: int, reloj: Optional[int] = None) -> None:
+    def efecto_valioso(self, ahora: int) -> None:
         """El efecto valioso llegó: la creencia sigue su curso (``confirmar``, despacio: una comida sola no la lleva al
         umbral, R7). Lo que el efecto enseña con el error de predicción va al valor de la acción (``Registro.reforzar``)."""
-        self.decaer_inhibicion(ahora if reloj is None else reloj)
+        self.decaer_inhibicion(ahora)
         self.confirmar(ahora)
 
-    def sin_efecto_valioso(self, ahora: int, persistencia: float = 0.5, reloj: Optional[int] = None) -> None:
+    def sin_efecto_valioso(self, ahora: int, persistencia: float = 0.5) -> None:
         """R2: el efecto valioso no llegó. Es evidencia en contra sin borrar lo aprendido: lo inhibitorio crece con lo
         que se esperaba (la confianza neta), × ``TASA_INHIBICION`` × (1,5 − ``persistencia``); si no se esperaba nada,
         no se aprende nada. Con ``INHIBICION`` apagado (ablación), la refutación de antes (el borrado).
@@ -195,7 +208,7 @@ class Proposicion:
         if not self.INHIBICION or not self._con_algo_aprendido():
             self.refutar(ahora)
             return
-        self.decaer_inhibicion(ahora if reloj is None else reloj)
+        self.decaer_inhibicion(ahora)
         esperado = self.confianza
         self.refutaciones += 1
         self.ultima_refutacion = ahora
@@ -255,7 +268,7 @@ class Proposicion:
         if self.c_her is not None and self.w_her > 0.0:
             partes_origen.append("previo")
         origen = f", {', '.join(partes_origen)}" if partes_origen else ""
-        return f"«{self.sujeto} {self.relacion.value}» ({self.estado(ahora).value}{origen}, {self.confianza:.2f})"
+        return f"«{self.sujeto} {self.relacion.value}» ({self.estado(ahora).value}{origen}, {self.confianza_en(ahora):.2f})"
 
     def __repr__(self) -> str:
         return f"Proposicion({self.sujeto!r}, {self.relacion!r}, confianza={self.confianza:.3f})"
@@ -280,14 +293,15 @@ class Proposicion:
 #   Es el valor de ``TASA_EXCITACION`` de la iteración 1, escogido antes de medir con este mismo argumento. R2 es simétrica
 #   de R11 («un fallo también cuenta», HOJA_MEDIO_PLAZO, R2): la misma tasa para los dos signos del error, sin un
 #   parámetro más.
-# - ``TAU_INHIBICION`` = 50 primitivas ejecutadas: lo que tarda lo inhibido en recuperarse es lo que tarda un lugar visitado
-#   en volver a ser nuevo (``Valoracion.OLVIDO_NOVEDAD``), con el mismo reloj (la copia eferente del Motor). La extinción
-#   y la habituación son decrementos aprendidos de la respuesta que se recuperan solos con el tiempo (Pavlov, 1927;
-#   Thompson y Spencer, 1966; Rankin y colaboradores, 2009): un mismo tiempo propio del organismo, sin escala de mundo.
+# - ``TAU_INHIBICION`` = 100 latidos vividos (iteración 3, etapa A): el tiempo del organismo (los latidos vividos, el mismo
+#   reloj que el resto de la memoria), no las primitivas del Motor (que no corren mientras el organismo espera). Igual a
+#   ``REPASO_VENTANA`` = 100 latidos (``mecanismos.py``: lo que la memoria de IdA considera «reciente»). Referente: la
+#   extinción es aprendizaje dependiente del contexto temporal (Bouton, 2004); la inhibición domina dentro del contexto
+#   reciente y se debilita al salir de él (recuperación espontánea, Pavlov, 1927). No sale del sintético (150) ni de datos.
 TASA_ERROR = 0.5
-TAU_INHIBICION_PRIMITIVAS = 50.0
+TAU_INHIBICION_LATIDOS = 100.0
 Proposicion.TASA_INHIBICION = TASA_ERROR
-Proposicion.TAU_INHIBICION = TAU_INHIBICION_PRIMITIVAS
+Proposicion.TAU_INHIBICION = TAU_INHIBICION_LATIDOS
 
 
 def decaer(inhibicion: float, t: int, reloj: int) -> Tuple[float, int]:
@@ -414,20 +428,20 @@ class Proposiciones:
         r = self.registros.get((Verbo.COMER, clase)) if relacion == Relacion.NUTRITIVO else None
         return r is not None and r.intentos > 0
 
-    def valor_accion(self, verbo: Verbo, clase: str) -> float:
+    def valor_accion(self, verbo: Verbo, clase: str, ahora: Optional[int] = None) -> float:
         """R11 (iteración 2): el valor neto de hacer ``verbo`` sobre ``clase`` (``Registro.neto``), con lo inhibitorio
-        debilitado hasta el último reloj del cuerpo que vio ``aprender``. 0 si no hay registro."""
+        debilitado hasta ``ahora`` (o el último latido conocido ``self.reloj``). 0 si no hay registro."""
         if not self.activa or not clase:
             return 0.0
         r = self.registros.get((verbo, clase))
-        return r.neto(self.reloj) if r is not None else 0.0
+        return r.neto(self.reloj if ahora is None else ahora) if r is not None else 0.0
 
     def demostrada(self, clase: str, relacion: Relacion, ahora: int) -> bool:
         p = self.saber.get((clase, relacion))
         return p is not None and p.estado(ahora) == EstadoSaber.DEMOSTRADA
 
     def conocimiento(self, ahora: int) -> List[str]:
-        orden = sorted(self.saber.values(), key=lambda p: (-p.confianza, p.sujeto))
+        orden = sorted(self.saber.values(), key=lambda p: (-p.confianza_en(ahora), p.sujeto))
         return [p.texto(ahora) for p in orden]
 
     # --- dimensión activa: recuerdos -------------------------------------------
@@ -450,10 +464,10 @@ class Proposiciones:
         pelig = self.saber.get((clase, Relacion.PELIGROSO))
         if verbo == Verbo.COMER and nutr is not None:
             estado = nutr.estado(ahora)
-            proactiva += nutr.confianza if estado == EstadoSaber.DEMOSTRADA else (-0.5 if estado == EstadoSaber.REFUTADA else 0.0)
+            proactiva += nutr.confianza_en(ahora) if estado == EstadoSaber.DEMOSTRADA else (-0.5 if estado == EstadoSaber.REFUTADA else 0.0)
         if verbo in (Verbo.MOVER, Verbo.COMER, Verbo.COGER) and pelig is not None:
             if pelig.estado(ahora) == EstadoSaber.DEMOSTRADA:
-                proactiva -= pelig.confianza
+                proactiva -= pelig.confianza_en(ahora)
         return activa, acotar(proactiva, -1.0, 1.0)
 
     # --- el cuarteto: aprender del efecto de la acción anterior --------------
@@ -473,7 +487,6 @@ class Proposiciones:
         sin_evidencia: Optional[str] = None,
         subieron: Tuple[str, ...] = (),
         persistencia: float = 0.5,
-        reloj: Optional[int] = None,
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 
@@ -503,11 +516,7 @@ class Proposiciones:
         ap = Aprendizaje()
         if not self.activa:
             return ap
-        reloj = ahora if reloj is None else reloj
-        self.reloj = reloj
-        for prop in self.saber.values():          # R2: lo inhibitorio se debilita con el tiempo
-            if prop.inhibicion:
-                prop.decaer_inhibicion(reloj)
+        self.reloj = ahora
         d_vit = delta.get("vitalidad", 0.0)
         if causa and causa != clase:
             d_vit = max(0.0, d_vit)       # el daño lo causó otra cosa: no se atribuye a esta acción
@@ -554,16 +563,16 @@ class Proposiciones:
         def valioso(c: str, v: Verbo) -> None:            # R11: la creencia, con su curso; el valor del acto, con el error
             p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
             antes = p.estado(ahora)
-            p.efecto_valioso(ahora, reloj)
-            self.registros.setdefault((v, c), Registro()).reforzar(reloj)
+            p.efecto_valioso(ahora)
+            self.registros.setdefault((v, c), Registro()).reforzar(ahora)
             if p.estado(ahora) != antes:
                 ap.textos.append(f"ahora sabe {p.texto(ahora)}")
 
         def sin_valor(c: str, v: Verbo) -> None:          # R2, en la creencia y en el valor del acto
             p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
             antes = p.estado(ahora)
-            p.sin_efecto_valioso(ahora, persistencia, reloj)
-            self.registros.setdefault((v, c), Registro()).sin_refuerzo(reloj, persistencia)
+            p.sin_efecto_valioso(ahora, persistencia)
+            self.registros.setdefault((v, c), Registro()).sin_refuerzo(ahora, persistencia)
             if p.estado(ahora) != antes:
                 ap.textos.append(f"duda de {p.texto(ahora)}")
 
@@ -630,11 +639,12 @@ class Proposiciones:
         self.expectativa = Expectativa(ahora, verbo, clase, media)
         return self.expectativa
 
-    def peligrosa(self, clase: str) -> bool:
+    def peligrosa(self, clase: str, ahora: Optional[int] = None) -> bool:
         """Paso 6: si la memoria tiene la clase por peligrosa (``Relacion.PELIGROSO`` del manual o de la experiencia, no
         refutada). Es lo que da el previo de su daño."""
         p = self.saber.get((clase, Relacion.PELIGROSO))
-        return p is not None and p.estado(0) != EstadoSaber.REFUTADA and p.confianza >= 0.5
+        t = self.reloj if ahora is None else ahora
+        return p is not None and p.estado(t) != EstadoSaber.REFUTADA and p.confianza_en(t) >= 0.5
 
     def _olvidar_hipotesis(self, ahora: int) -> int:
         """Olvido de hipótesis por antigüedad (sin reducción nocturna): lo demostrado no se olvida."""

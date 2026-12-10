@@ -69,7 +69,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         self._diferido: List[Tuple[str, Dict[str, Any], float]] = []   # ("manual" | "legado", datos, tasa)
         self.heredados = 0                                             # hechos heredados, con los de las secciones
         self.reabiertos: Set[Tuple[Verbo, str]] = set()                # M6-1: pares que una sorpresa ha reabierto
-        self.reloj = 0                                                  # R2 (iteración 2): reloj del cuerpo en el último aprender
+        self.reloj = 0                                                  # R2 (iteración 3): último latido vivido (reloj del organismo)
         self.tocadas: Set[str] = set()                                 # L2: clases sobre las que se actuó en esta vida
 
     @property
