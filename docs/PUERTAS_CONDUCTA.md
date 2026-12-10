@@ -48,6 +48,8 @@ Desviación típica de la diferencia por episodio: ≈ 16,5 pp (ampliación del 
 
 Cada bloque decide una sola vez. Una semilla de validación que ya decidió no vuelve a decidir. **Crafter 2000–2009 (gastadas en el cierre de la fase B) y MiniGrid 3000–3009 (gastadas en G5, bloques A y B) quedan bloqueadas; MiniGrid 3100–3109 quedan reservadas para la evaluación reservada del linaje, fuera de todos los bloques.**
 
+**Al día (10/12/2026):** esta tabla es el registro histórico; las semillas vigentes de cada fase están en `HOJA_DE_RUTA.md`, que manda. Desde que se escribió la tabla se han gastado: MiniGrid 81–84 (cierre de la fase B, 5/12/2026) y Crafter 61–67 (control de la fase B). Los bloques de Crafter por paso (7.1) están asignados hasta el 121 (119–121, en el paso 1 de la fase 1). Con el modo rápido (8.4), las parejas y los bloques por paso solo se usan si el director los pide.
+
 | Mundo | Uso | Semillas | Estado |
 |---|---|---|---|
 | MiniGrid | Desarrollo | 31, 32 | En uso |
@@ -125,6 +127,28 @@ Al cerrar cada fase de la hoja a medio plazo:
 3. **Sensibilidad al arquetipo**, con la medida que ya existe. Solo informa.
 4. Las pruebas animales de la fase, repetidas con el código final (su variante reservada no se repite: ya decidió).
 5. Si algo falla, la fase no se cierra: se diagnostica qué paso aportó la pérdida (apartado 4).
+
+### 8.4 El modo rápido (aprobado por el autor, 9/12/2026)
+
+> Manda sobre los puntos 2 y 3 de 8.1. Siguen vigentes 8.1.1 (como mucho dos iteraciones de diseño, salvo que el encargo diga otra cosa), 8.1.4, 8.1.5, 8.2 y 8.3.
+
+**Motivo.** En la fase B, las puertas de cada paso sumaron +1,0 pp en Crafter y el control de la fase dio −0,8 pp (apartado 7): el coste por paso no protegía. El objetivo es el mecanismo, y las pruebas animales lo miden en minutos.
+
+**Por paso:**
+1. Los tests.
+2. La prueba animal del mecanismo, en dos mundos cuando exista el segundo (la cámara operante), con su ablación. La variante reservada se mide una sola vez, cuando la firma y la ablación ya salen en desarrollo.
+3. Las firmas de equivalencia, solo como información: dicen qué cambia, no deciden.
+4. Un control de humo, frente a main:
+   - Crafter: evaluar_crafter.py, semilla 31, 20 000 pasos, plazo lógico 40. El paso se para si la Score de la rama baja del 80 % de la de main, o si desaparece un logro que main consigue en 3 episodios o más.
+   - MiniGrid: evaluar_minigrid.py, niveles 1 a 3, semilla 31, 50 episodios, con y sin manual, plazo lógico 40. El paso se para si alguna tarea baja más de 20 puntos de éxito.
+No hay D17 ni pareja de validación de MiniGrid por paso, salvo que el director la pida.
+
+**Por fase:** 8.3 sin cambios. Si el cierre falla, se busca el paso responsable con git bisect (cada paso es un commit separado) y se rehace.
+
+**Encargos y revisión:**
+- Un encargo por bloque de pasos. Dentro del bloque, el agente decide los detalles con las reglas fijadas en el encargo, y solo para ante una decisión irreversible, una regla rota o un control de humo que falla.
+- Una sola revisión, sobre el resultado del bloque. Revisión doble solo en los cierres de fase y ante decisiones irreversibles.
+- El autor aprueba las fusiones.
 
 ## 9. Las pruebas animales (8/12/2026)
 

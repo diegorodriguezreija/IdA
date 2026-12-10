@@ -8,7 +8,7 @@
 
 - **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,80 %; MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
 - **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control.
-- **Ahora:** fase 1, paso 0 (laboratorio animal), en la rama `mundo/laboratorio-animal`. La parada de diseño se cerró el 8/12/2026.
+- **Ahora:** fase 1, bloque 1 en modo rápido (PUERTAS 8.4): la cámara operante, el arreglo 0c y la ley del efecto con la extinción (R11 y R2). **Hito de decisión: 17/12/2026** (sección «Hito de decisión»).
 
 ## Parada de diseño
 
@@ -26,22 +26,34 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 
 | # | Paso | Regla | Prueba dirigida | Estado |
 |---|---|---|---|---|
-| 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | En curso. Primera comprobación: IdA no adquiere la respuesta al comedero |
-| 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | En curso (rama `conducta/juicio-efecto`). Crafter cambia: D17 de conducta con el bloque **119–121**, frente a `origin/main` 5048a0e, con el resultado por semilla (7.2); anotada antes de medir |
+| 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | **Hecho** (`28a919d`; paso 0b, el aviso del comedero: `5048a0e`) |
+| 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | **Hecho** (`56b5442`). D17 con 119–121: cumple (Δ +0,01 pp). MiniGrid: control de humo (modo rápido); 61–62 sin usar |
+| 0c | **El aviso del comedero, sin estado oculto:** el comedero alimenta solo si estaba a la vista al empezar la Actuación; se quita el aviso, que IdA no percibe | — | Sintéticos; `atribuciones_ajenas` en 0 | Pendiente (bloque 1) |
+| C | **La cámara operante:** un segundo mundo para las pruebas animales, sin espacio y con un cuerpo propio | — | Las pruebas de extinción en los dos mundos | Pendiente (bloque 1) |
 | 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | Pendiente |
 | 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | Pendiente |
+| 1c | **Cada relación sabe qué necesidad satisface:** hoy NUTRITIVO no distingue el hambre de la sed (en Crafter, casi el 9 % de los pasos son beber con la sed llena). Después del hito | — | Por fijar | Pendiente |
 | 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | Pendiente |
 | 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | Pendiente |
 | 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Pendiente |
+
+**Bloque 1 (modo rápido):** 0c, la cámara operante, 1b y 2 van en un solo encargo. R11 guarda qué necesidad subió con cada efecto, para no cerrar el paso 1c.
 
 También se comprueba R7 (bloqueo) con su prueba; si falla, entra en esta fase.
 
 **Referencia del control de la fase 1:** el último commit de `main` antes del paso 1 (el primero que cambia la conducta): **5048a0e** (fusión de `mundo/laboratorio-0b`).
 
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
-- Crafter: desarrollo 31–33; puertas por paso, siguiente bloque sin usar **119–121**; control de fase **91–97**.
-- MiniGrid: desarrollo 31–32; validación por paso, siguiente pareja sin usar **61–62** (antes de medirla, comprobar en `datos/evaluacion/` que no aparece en ninguna cabecera); fin de fase **85–88**; evaluación reservada del linaje **3110–3119** y una tarea no vista, fijadas antes de medir.
-- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**.
+- Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**.
+- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **61–62** (no se midió en el paso 1); fin de fase **85–88**; evaluación reservada del linaje **3110–3119** y una tarea no vista, fijadas antes de medir.
+- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009 e instinto 5010–5019; cámara operante, extinción 5020–5029.
+
+## Hito de decisión (fijado el 10/12/2026, para el 17/12/2026)
+
+IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la extingue, en **dos mundos distintos** (el laboratorio de MiniGrid y la cámara operante), **con el mismo código**: las firmas de adquisición y de extinción aparecen, y desaparecen con la ablación del mecanismo. La recuperación espontánea se mide, pero no forma parte del hito.
+
+- Si se cumple: el enfoque tiene base y el modo rápido queda validado.
+- Si no se cumple, ni con la libertad del modo rápido: se replantea el enfoque, no solo el método. Lo decide el autor.
 
 ## Ramas aparcadas (sin fusionar)
 
