@@ -42,11 +42,28 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | B13 | **Atribución por contigüidad: lo que se le escapa.** Flechas atribuidas 272/585 (46,5 %) en B7 → 234/568 (41,2 %) en B5c; muertes por zombi creídas de necesidad 312/1053 → 314/1049. B5 no lo resuelve; causa probable: el daño a distancia no es contiguo. Bajo D18 | B7, B5c |
 | B15 | **Desempates por `id`.** Los desempates por `id` dependen del texto del identificador, que lleva coordenadas (`afrontar.py:91`, `:94`, `:151`; `s1/comun.py:66`; `sistemas/anticipacion.py:34`). Deben desempatar por algo con sentido (orden del cuerpo o azar). Toca la base: D17 | G2 |
 
+## F1 · Hallados en la fase 1 (laboratorio animal, 9/12/2026)
+
+| Punto | Qué | Origen |
+|---|---|---|
+| F1-1 | **Atribución con un mundo que cambia por reloj (R7, vigilar).** Si un objeto cambia por reloj en mitad de una Actuación, IdA atribuye a lo que percibió al decidir. En el laboratorio lo evitó el aviso del comedero; `atribuciones_ajenas` en el resumen de extinción debe quedar en 0 | Paso 0b |
+| F1-2 | **El aviso del comedero tiene un estado que IdA no percibe** (se ve como «caja», pero no responde); con el paso 1 refuta «caja NUTRITIVO» también en las fases que alimentan. Se arregla en 0c | Pasos 0b y 1 |
+| F1-3 | **El legado no transmite el medio, y algo que trae bloquea.** Un requisito descubierto por un primer éxito no guarda la llave (`requisito.py`), y se hereda con confianza 0,9. Con cualquier legado, IdA abre la puerta en 0 de 60 vidas (19 de 60 sin legado). Condición previa del paso 3: ablación 2×2 (con y sin `requiere_delante`; con y sin «lo heredado vuelve a probarse», de L2c), y donantes que hayan fallado antes sin la llave. Pregunta de diseño: lo que se llevaba al tener éxito, como requisito candidato con fuente «vivida, sin contrastar» (R1, R4), sin romper R7 | Paso 0 |
+| F1-4 | **NUTRITIVO no distingue qué necesidad satisface.** En Crafter, 1 736 de 2 272 COMER son beber con la sed llena (20 000 pasos, semilla 31). Hipótesis sin verificar: con hambre, IdA busca algo nutritivo y bebe. Paso 1c | Paso 1 |
+| F1-5 | **Asimetría USAR/COMER:** un USAR que alimenta confirma NUTRITIVO (`proposiciones.py`, vía L3), pero solo COMER lo refuta. Para R2: la evidencia depende del efecto, no del verbo | Paso 1 |
+| F1-6 | **Sobre los agentes, NUTRITIVO solo se aprende por confirmación** (regla de la presa que se resiste). Para R2: ¿un agente que desaparece sin alimentar debería refutar? | Paso 1 |
+| F1-7 | **Con hambre, no hay respuesta:** en el laboratorio, `S1:seguir_en_movimiento:hambre` gana el 96,8 % de los latidos; el balbuceo de curiosidad no ocurre con hambre | Paso 0 |
+
 ## Mediciones y validación
 
 | Qué | Detalle |
 |---|---|
 | **Snake** | En la web real `playsnake.org`, en tiempo real, no es repetible entre ejecuciones (`COMPARACION_MUNDOS.md`, sección 1): si se compara en la web real, debe ser estadístico (N partidas por versión). Para regresión determinista e invariancia (T0, 6/12/2026), el adaptador admite `--opcion simulado=1` (tablero local determinista con reloj lógico, incluido en `herramientas/invariancia.py` y `herramientas/equivalencia.py`) |
+| **Invariancia con carga** | `equivalencia.py` e `invariancia.py` dan resultados no reproducibles en mínimo y archivos con la máquina cargada, incluso en main (paso 1, 9/12/2026). Ejecutarlas siempre en serie y sin nada más en marcha. Averiguar si usan el reloj real en lugar del plazo lógico |
+| **Equivalencia de MiniGrid** | `equivalencia.py` solo cubre Crafter e `invariancia.py` no incluye MiniGrid. Hace falta una equivalencia de MiniGrid con firmas por tarea frente a una base guardada |
+| **MiniGrid en el CI** | Ningún trabajo del CI instala `minigrid`: sus tests, los del laboratorio incluidos, se saltan en el CI (así se escapó el error de mypy de la PR #21). Añadir `minigrid` al trabajo completo |
+| **`.gitignore` de los datos** | Cada paso añade una excepción a `datos/evaluacion/*`. Sustituirlas por una regla general |
+| **PR de Crafter a 20,80 %** | Actualizar la entrada existente (no abrir otra): etiqueta del commit medido `2c0313a` siguiendo la serie (`crafter-fase-b` o `crafter-general-v6`), revisión ligera de los 10 JSON de 2000–2009, ficha y README al día, con la entrada declarada (escena simbólica y manual de 62 hechos). Cuando se asiente la fase 1 |
 | V2 | Batería de perturbaciones (receta cambiada, día más corto o más largo, mapas de 48 y 96, agua escasa, vista de radio 3) |
 | V3 | Un segundo mundo de cuadrícula (por ejemplo, MiniGrid) con la auditoría de generalidad de D20: la prueba de que la separación es real. En curso (MiniGrid) |
 | V4 | **Carácter de la antesala antigua en Crafter.** `CONFIG_OPTIMA` (0.55/0.70/0.45/0.30/0.65) se presentaba como «óptimo» sin medir. Medirlo frente al perfil Equilibrado con el criterio D17 (semillas 31 y 32, 100 000 pasos); si gana, pasa a ser el «Recomendado» de Crafter | O8 |
