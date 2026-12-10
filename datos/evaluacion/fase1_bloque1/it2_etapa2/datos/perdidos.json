@@ -1,0 +1,3016 @@
+{
+ "n3_manual MiniGrid-Dynamic-Obstacles-8x8-v0": [
+  {
+   "ep": 1,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 2,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 5,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     16,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 6,
+   "causa": "otra",
+   "pasos": 19,
+   "probes": [
+    [
+     17,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 7,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     25,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 9,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 11,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 12,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     24,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 13,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     14,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 14,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 16,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     11,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 19,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     12,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 24,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 26,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 28,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 29,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 30,
+   "causa": "otra",
+   "pasos": 22,
+   "probes": [
+    [
+     21,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 31,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 33,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 34,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 35,
+   "causa": "otra",
+   "pasos": 21,
+   "probes": [
+    [
+     19,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 41,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 42,
+   "causa": "otra",
+   "pasos": 18,
+   "probes": [
+    [
+     16,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 45,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 1,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 46,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 48,
+   "causa": "otra",
+   "pasos": 36,
+   "probes": [
+    [
+     32,
+     "bola",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     33,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 49,
+   "causa": "otra",
+   "pasos": 14,
+   "probes": [
+    [
+     13,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  }
+ ],
+ "n3_sinmanual MiniGrid-Dynamic-Obstacles-8x8-v0": [
+  {
+   "ep": 1,
+   "causa": "otra",
+   "pasos": 27,
+   "probes": [
+    [
+     26,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 2,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     23,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 3,
+   "causa": "otra",
+   "pasos": 27,
+   "probes": [
+    [
+     25,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 4,
+   "causa": "otra",
+   "pasos": 28,
+   "probes": [
+    [
+     25,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 5,
+   "causa": "otra",
+   "pasos": 29,
+   "probes": [
+    [
+     27,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 6,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     25,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 11,
+   "causa": "otra",
+   "pasos": 29,
+   "probes": [
+    [
+     27,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 12,
+   "causa": "otra",
+   "pasos": 27,
+   "probes": [
+    [
+     25,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 13,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     16,
+     "bola",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     23,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 14,
+   "causa": "otra",
+   "pasos": 14,
+   "probes": [
+    [
+     13,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 15,
+   "causa": "otra",
+   "pasos": 15,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 20,
+   "causa": "otra",
+   "pasos": 33,
+   "probes": [
+    [
+     31,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 31,
+   "causa": "otra",
+   "pasos": 20,
+   "probes": [
+    [
+     18,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 34,
+   "causa": "otra",
+   "pasos": 27,
+   "probes": [
+    [
+     27,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 42,
+   "causa": "otra",
+   "pasos": 26,
+   "probes": [
+    [
+     25,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "pared",
+    "probar pared",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 46,
+   "causa": "otra",
+   "pasos": 18,
+   "probes": [
+    [
+     14,
+     "bola",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     15,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  },
+  {
+   "ep": 49,
+   "causa": "otra",
+   "pasos": 16,
+   "probes": [
+    [
+     15,
+     "bola",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "alimentarse · COMER",
+    "bola",
+    "probar bola",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«bola nutre» (hipótesis, 0.20)"
+   ]
+  }
+ ],
+ "n2_sinmanual MiniGrid-Unlock-v0": [
+  {
+   "ep": 3,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     9,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     44,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 5,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     21,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     22,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     57,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 6,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     15,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     20,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 7,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     17,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     33,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     144,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.22)"
+   ]
+  },
+  {
+   "ep": 8,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     18,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     41,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     77,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.24)"
+   ]
+  },
+  {
+   "ep": 10,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     18,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     19,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     29,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 11,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     21,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     47,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 14,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     9,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     10,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     68,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 16,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     22,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     23,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 19,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     41,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     57,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     66,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.25)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 20,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     10,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     11,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     42,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 22,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     12,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     13,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     46,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.27)",
+    "«pared nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 23,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     23,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     36,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     37,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)",
+    "«pared nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 25,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     12,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     50,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 26,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     17,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     23,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 27,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     9,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     31,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     44,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 28,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     25,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     26,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     45,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.26)",
+    "«pared nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 29,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     33,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     43,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     68,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 32,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     9,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     12,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     48,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 34,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     15,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     41,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     131,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.23)"
+   ]
+  },
+  {
+   "ep": 35,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     13,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     24,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     63,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 37,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     18,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     19,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     24,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.26)",
+    "«pared nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 40,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     26,
+     "pared",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     32,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     36,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 42,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     16,
+     "pared",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     17,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     40,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 43,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     14,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     15,
+     "llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ],
+    [
+     26,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.27)",
+    "«llave nutre» (hipótesis, 0.27)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  },
+  {
+   "ep": 45,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     23,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     24,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     55,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«llave nutre» (hipótesis, 0.26)",
+    "«pared nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 47,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     10,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     13,
+     "llave",
+     [
+      "forward"
+     ],
+     null
+    ],
+    [
+     54,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "right",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.25)"
+   ]
+  },
+  {
+   "ep": 49,
+   "causa": "tiempo",
+   "pasos": 288,
+   "probes": [
+    [
+     19,
+     "pared",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     21,
+     "llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ],
+    [
+     25,
+     "puerta_con_llave",
+     [
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "seguir_en_movimiento · MOVER",
+    "suelo",
+    "sin opción mejor: seguir en movimiento",
+    [
+     "left",
+     "forward"
+    ]
+   ],
+   "sin_candidatos": 0,
+   "saber": [
+    "«pared nutre» (hipótesis, 0.26)",
+    "«llave nutre» (hipótesis, 0.26)",
+    "«puerta_con_llave nutre» (hipótesis, 0.26)"
+   ]
+  }
+ ],
+ "n2_manual MiniGrid-KeyCorridorS3R1-v0": [
+  {
+   "ep": 1,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 8,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 12,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 16,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 18,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 19,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 24,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 27,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 38,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 42,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 45,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 47,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "left",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 48,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  },
+  {
+   "ep": 49,
+   "causa": "tiempo",
+   "pasos": 270,
+   "probes": [
+    [
+     13,
+     "puerta_con_llave",
+     [
+      "right",
+      "forward"
+     ],
+     null
+    ]
+   ],
+   "ultimo": [
+    "sin candidatos",
+    "",
+    "sin candidatos",
+    [
+     "done"
+    ]
+   ],
+   "sin_candidatos": 263,
+   "saber": [
+    "«meta nutre» (hipótesis, autoridad, 0.55)",
+    "«puerta_con_llave nutre» (hipótesis, 0.28)"
+   ]
+  }
+ ]
+}

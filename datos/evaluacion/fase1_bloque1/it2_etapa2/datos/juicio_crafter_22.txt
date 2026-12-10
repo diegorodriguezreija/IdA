@@ -1,0 +1,1 @@
+22 {('mesa', 'sin_efecto', 'None', False): 1, ('planta', 'sin_efecto', 'saciado', False): 19, ('arbol', 'con_efecto', 'None', False): 1}

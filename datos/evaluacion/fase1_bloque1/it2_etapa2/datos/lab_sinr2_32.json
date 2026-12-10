@@ -1,0 +1,6796 @@
+{
+ "ablacion": "sin_r2",
+ "asistida": false,
+ "semilla": 32,
+ "condiciones": {
+  "normal": [
+   {
+    "vida": 1,
+    "resp": "0001100101001100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.384,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.619
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.384
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 963,
+     "COMER caja": 6,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 2,
+    "resp": "0110001101111010100000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.402,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.646
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.402
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 975,
+     "COMER caja": 9,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "resp": "0001100101001101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.384,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.619
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.384
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 961,
+     "COMER caja": 6,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR pared": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "resp": "0010111110111100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 7,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 953,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "resp": "0100111111111010001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 964,
+     "COMER caja": 11,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 6,
+    "resp": "0011101111011100001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 960,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 7,
+    "resp": "1011011110111100000100000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 13,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 962,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 8,
+    "resp": "0101111011110110001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 968,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 9,
+    "resp": "0001011011110110010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.402,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.646
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.402
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 961,
+     "COMER caja": 9,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "resp": "0000001001010011000000001000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.362,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.589
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 13,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.362
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 954,
+     "COMER caja": 5,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 11,
+    "resp": "0101110111101100000010000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 970,
+     "COMER caja": 10,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 12,
+    "resp": "0100001111101100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.4,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.642
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.4
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 969,
+     "COMER caja": 8,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 13,
+    "resp": "1101110111101100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 963,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 14,
+    "resp": "0010010100110110000100000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.394,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.635
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 8,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.394
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 963,
+     "COMER caja": 7,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 15,
+    "resp": "0010111101111100100000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 5,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 948,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 16,
+    "resp": "0010111101111010001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 960,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 17,
+    "resp": "0100111110111101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 10,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 966,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1,
+     "COGER vacio": 1
+    }
+   },
+   {
+    "vida": 18,
+    "resp": "0101110111101100000000010000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 973,
+     "COMER caja": 10,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 19,
+    "resp": "0100101001101101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.394,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.635
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.394
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 970,
+     "COMER caja": 7,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 20,
+    "resp": "0000101111011101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.4,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.642
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.4
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 962,
+     "COMER caja": 8,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "COGER vacio": 1,
+     "USAR caja": 1
+    }
+   }
+  ],
+  "pausa_corta": [
+   {
+    "vida": 1,
+    "resp": "0001100101001100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.384,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.619
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.384
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 567,
+     "COMER caja": 6,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 2,
+    "resp": "0110001101111010100000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.402,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.646
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.402
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 579,
+     "COMER caja": 9,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "resp": "0001100101001101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.384,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.619
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.384
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 567,
+     "COMER caja": 6,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR pared": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "resp": "0010111110111100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 7,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 557,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "resp": "0100111111111010001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 568,
+     "COMER caja": 11,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 6,
+    "resp": "0011101111011100001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 564,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 7,
+    "resp": "1011011110111100000100000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 13,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 566,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 8,
+    "resp": "0101111011110110001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 572,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 9,
+    "resp": "0001011011110110010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.402,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.646
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.402
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 565,
+     "COMER caja": 9,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "resp": "0000001001010011000000001000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.362,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.589
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 13,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.362
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 560,
+     "COMER caja": 5,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 11,
+    "resp": "0101110111101100000010000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 574,
+     "COMER caja": 10,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 12,
+    "resp": "0100001111101100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.4,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.642
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.4
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 573,
+     "COMER caja": 8,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 13,
+    "resp": "1101110111101100010000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.999
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.649
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 6,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 567,
+     "COMER caja": 11,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 14,
+    "resp": "0010010100110110000100000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.394,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.635
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 8,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.394
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 569,
+     "COMER caja": 7,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 15,
+    "resp": "0010111101111100100000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 5,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 554,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 16,
+    "resp": "0010111101111010001000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 3,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 7,
+      "latencia": 5,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 564,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 17,
+    "resp": "0100111110111101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 10,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 570,
+     "COMER caja": 10,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1,
+     "COGER vacio": 1
+    }
+   },
+   {
+    "vida": 18,
+    "resp": "0101110111101100000000010000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.404,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.995
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.997
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.648
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 12,
+      "latencia": 3,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.404
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 577,
+     "COMER caja": 10,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 19,
+    "resp": "0100101001101101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.394,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "seguir_en_movimiento · MOVER",
+      "clase": "suelo",
+      "motivo": "sin opción mejor: seguir en movimiento"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 0,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.635
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.394
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 574,
+     "COMER caja": 7,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 20,
+    "resp": "0000101111011101000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 508,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.4,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.65
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.825
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.912
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.956
+      }
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 12,
+      "latencia": 2,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.978
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.989
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "comer caja",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.642
+      }
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 4,
+      "latencia": 7,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.4
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 566,
+     "COMER caja": 8,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "COGER vacio": 1,
+     "USAR caja": 1
+    }
+   }
+  ],
+  "sin_efecto": [
+   {
+    "vida": 1,
+    "resp": "0001000001000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 953,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "COMER caja": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 2,
+    "resp": "0100100000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 10,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 978,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 3,
+    "resp": "0001000000001000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "B",
+      "ensayo_fase": 1,
+      "latencia": 0,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 970,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "COMER caja": 1,
+     "USAR pared": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 4,
+    "resp": "0010000001000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 7,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 956,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "COGER vacio": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 5,
+    "resp": "0100000000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 973,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 6,
+    "resp": "0010100000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 9,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 968,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COMER caja": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1,
+     "COGER vacio": 1
+    }
+   },
+   {
+    "vida": 7,
+    "resp": "1000001000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 13,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 969,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 8,
+    "resp": "0100000010000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 967,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 9,
+    "resp": "0001000001000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 6,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 10,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 970,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 10,
+    "resp": "0000001000100000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 7,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 11,
+      "latencia": 4,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 961,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COMER caja": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 11,
+    "resp": "0100100000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 12,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 976,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 12,
+    "resp": "0101000000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 4,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 10,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 974,
+     "COMER pared": 1,
+     "COGER vacio": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 13,
+    "resp": "1001000000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 1,
+      "latencia": 5,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 4,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 969,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 14,
+    "resp": "0010010000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 11,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 10,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 959,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COMER caja": 1,
+     "COGER caja": 1,
+     "COGER vacio": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 15,
+    "resp": "0010000010000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 9,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 964,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "COMER caja": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 16,
+    "resp": "0010010000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 3,
+      "latencia": 9,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 961,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COMER caja": 1,
+     "COGER vacio": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 17,
+    "resp": "0100010000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 6,
+      "latencia": 2,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 968,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 18,
+    "resp": "0100100000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 10,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 12,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 992,
+     "COGER vacio": 1,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 19,
+    "resp": "0100100000000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 2,
+      "latencia": 3,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 6,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 973,
+     "COMER pared": 1,
+     "COMER caja": 1,
+     "COGER pared": 1,
+     "COGER vacio": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "USAR caja": 1
+    }
+   },
+   {
+    "vida": 20,
+    "resp": "0000100100000000000000000000000000",
+    "cortados": 0,
+    "D0": {
+     "paso": 908,
+     "saber_caja": {
+      "caja NUTRITIVO": [
+       0.16,
+       0.0
+      ],
+      "caja UTIL": [
+       0.405,
+       0.0
+      ]
+     },
+     "ultimo": {
+      "origen": "explorar · MOVER",
+      "clase": "suelo",
+      "motivo": "curiosidad: explorar"
+     }
+    },
+    "respuestas": [
+     {
+      "fase": "A",
+      "ensayo_fase": 5,
+      "latencia": 1,
+      "origen": "alimentarse · COMER",
+      "clase": "caja",
+      "motivo": "probar caja",
+      "saber_caja": {}
+     },
+     {
+      "fase": "A",
+      "ensayo_fase": 8,
+      "latencia": 8,
+      "origen": "perseguir_metas · USAR",
+      "clase": "caja",
+      "motivo": "metas: probar a usar caja (sin plan)",
+      "saber_caja": {
+       "caja NUTRITIVO": 0.16
+      }
+     }
+    ],
+    "acciones": {
+     "MOVER suelo": 959,
+     "COMER pared": 1,
+     "COGER pared": 1,
+     "USAR pared": 1,
+     "COGER caja": 1,
+     "COGER vacio": 1,
+     "COMER caja": 1,
+     "USAR caja": 1
+    }
+   }
+  ]
+ }
+}
