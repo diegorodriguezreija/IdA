@@ -938,16 +938,16 @@ fuera del Soma y de la telemetría lee la dopamina. **Para revisión del arquite
 | Vitalidad | salud; en mínimo y archivos +1 dormida con alimentación ≥ 25, +0,5 despierta con alimentación ≥ 60 y descanso ≥ 50, −2 sin comida; en Crafter, la salud del juego | **ninguno** (es la salud misma) | `soma.py:63,69,71` |
 | Alimentación | −0,5 por latido despierta (−0,8 cargando); sube con lo que come | aproximado: reservas de energía y saciedad (glucemia, reservas hepáticas) | `soma.py:65,80` |
 | Energía | +0,3 alimentada, −1 si no; +3 dormida | **ninguno** | `soma.py:61,67` |
-| Descanso | −0,3 despierta, +4 dormida; despierta descansada por encima de 95 (energía ≥ 85) | presión homeostática de sueño (proceso S del modelo de dos procesos), invertida | `soma.py:60,66`; `core/latido.py:375` |
-| Sueño | dormida solo duerme o espera; despierta por alarma (peligro ≥ 0,6 o hambre crítica) o descansada | desconexión sensorial y motora con umbral de despertar alto (la atonía es propia del sueño REM) | `core/latido.py:375` (`_dormir`) |
-| Dopamina | `+ rpe × 2` (entre −20 y 20) al aprender; vuelve un 15 % por latido a 35. **Ningún Componente la lee** | dopamina fásica del mesencéfalo como error de predicción de recompensa | `core/latido.py:293`; `soma.py:73,92` |
+| Descanso | −0,3 despierta, +4 dormida; despierta descansada por encima de 95 (energía ≥ 85) | presión homeostática de sueño (proceso S del modelo de dos procesos), invertida | `soma.py:60,66`; `core/latido.py:384` |
+| Sueño | dormida solo duerme o espera; despierta por alarma (peligro ≥ 0,6 o hambre crítica) o descansada | desconexión sensorial y motora con umbral de despertar alto (la atonía es propia del sueño REM) | `core/latido.py:384` (`_dormir`) |
+| Dopamina | `+ rpe × 2` (entre −20 y 20) al aprender; vuelve un 15 % por latido a 35. **Ningún Componente la lee** | dopamina fásica del mesencéfalo como error de predicción de recompensa | `core/latido.py:294`; `soma.py:73,92` |
 | Placer | +2 × lo comido; −1 por latido; entra en la valencia y en las expectativas de S1 y S2 | placer hedónico («gustar»), distinto del «querer» dopaminérgico | `soma.py:72,80`; `nucleo/arquitectura.py:57` |
 | Estrés | media móvil 0,7/0,3 de la urgencia (peligro o hambre crítica); a la mitad con placer ≥ 60; en el Tribunal, `base = arousal × estrés + confianza × (1 − estrés)` | aproximado: respuesta aguda de estrés (noradrenalina, eje hipotálamo-hipófiso-adrenal); desplaza la decisión de lo deliberado a lo reactivo | `soma.py:81-82,97-98`; `core/actuar/tribunal.py:50` |
 | Valencia | placer / 100 − estrés, en [−1, 1] | valencia del afecto nuclear | `soma.py:43` |
 | Activación | no es serie aparte: la emoción de S2 lleva el estrés como arousal | activación del afecto nuclear (aquí, el estrés) | `s2/sentir/emocion.py:17` |
 | Estado afectivo | umbrales sobre peligro, estrés, hambre, cansancio y novedad | aproximado: emociones básicas como estados discretos | `soma.py:101-112` |
-| Peligro | máximo de peligro × proximidad de lo percibido, o la señal de supervivencia | detección de amenaza (amígdala) | `core/latido.py:385-388` |
-| Tensión | media del arousal de las piezas no sensoriales del latido | **ninguno** | `core/latido.py:390` |
+| Peligro | máximo de peligro × proximidad de lo percibido, o la señal de supervivencia | detección de amenaza (amígdala) | `core/latido.py:394-397` |
+| Tensión | media del arousal de las piezas no sensoriales del latido | **ninguno** | `core/latido.py:399` |
 | Calma | 1 − máx(peligro, tensión, estrés) | **ninguno** | `soma.py:99` |
 | Déficit de una necesidad | `Necesidad.deficit` de cada necesidad declarada | señales interoceptivas de déficit homeostático (impulso) | `nucleo/mundo.py:223` |
 
