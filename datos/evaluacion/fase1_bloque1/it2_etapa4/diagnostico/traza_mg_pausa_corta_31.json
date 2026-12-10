@@ -1,0 +1,746 @@
+[
+ {
+  "vida": 1,
+  "respuestas": "0000101011101011110101011001010001",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.689,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.969,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.261,
+    "inhib_si_decayera": 0.2605,
+    "confianza": 0.429,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.603,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.182,
+    "inhib_si_decayera": 0.1818,
+    "confianza": 0.508,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.713,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.389,
+    "inhib_si_decayera": 0.389,
+    "confianza": 0.3,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.422,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.188,
+    "inhib_si_decayera": 0.1878,
+    "confianza": 0.502,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.705,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.316,
+    "inhib_si_decayera": 0.3158,
+    "confianza": 0.374,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.525,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.22,
+    "inhib_si_decayera": 0.2203,
+    "confianza": 0.469,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.659,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 2,
+  "respuestas": "0010111111101111001011101001101011",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.809,
+    "estado": "DEMOSTRADA",
+    "estado_onda": "DEMOSTRADA",
+    "valor_comer": 0.996,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.306,
+    "inhib_si_decayera": 0.3058,
+    "confianza": 0.503,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.62,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.419,
+    "inhib_si_decayera": 0.4187,
+    "confianza": 0.391,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.481,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.349,
+    "inhib_si_decayera": 0.3488,
+    "confianza": 0.46,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.567,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.204,
+    "inhib_si_decayera": 0.2035,
+    "confianza": 0.606,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.746,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.389,
+    "inhib_si_decayera": 0.3893,
+    "confianza": 0.42,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.517,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.448,
+    "inhib_si_decayera": 0.4478,
+    "confianza": 0.361,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.445,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 3,
+  "respuestas": "0010010011011110110111001010101010",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.689,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.969,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.266,
+    "inhib_si_decayera": 0.2658,
+    "confianza": 0.424,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.595,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.364,
+    "inhib_si_decayera": 0.3639,
+    "confianza": 0.326,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.457,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.202,
+    "inhib_si_decayera": 0.2019,
+    "confianza": 0.487,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.685,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.333,
+    "inhib_si_decayera": 0.3327,
+    "confianza": 0.357,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.501,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.232,
+    "inhib_si_decayera": 0.2321,
+    "confianza": 0.457,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.643,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.399,
+    "inhib_si_decayera": 0.3992,
+    "confianza": 0.29,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.408,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 4,
+  "respuestas": "0100010010100101110000110100100101",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.635,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.938,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.635,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.938,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.25,
+    "inhib_si_decayera": 0.2496,
+    "confianza": 0.385,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.569,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.356,
+    "inhib_si_decayera": 0.3561,
+    "confianza": 0.278,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.411,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.219,
+    "inhib_si_decayera": 0.219,
+    "confianza": 0.416,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.614,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.153,
+    "inhib_si_decayera": 0.1528,
+    "confianza": 0.482,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.712,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.635,
+    "inhib_guardada": 0.313,
+    "inhib_si_decayera": 0.3131,
+    "confianza": 0.322,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.475,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 5,
+  "respuestas": "0101010011111010101010100101100101",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.776,
+    "estado": "DEMOSTRADA",
+    "estado_onda": "DEMOSTRADA",
+    "valor_comer": 0.992,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.287,
+    "inhib_si_decayera": 0.2873,
+    "confianza": 0.488,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.625,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.2,
+    "inhib_si_decayera": 0.2004,
+    "confianza": 0.575,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.736,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.373,
+    "inhib_si_decayera": 0.3728,
+    "confianza": 0.403,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.515,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.245,
+    "inhib_si_decayera": 0.2448,
+    "confianza": 0.531,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.679,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.378,
+    "inhib_si_decayera": 0.3785,
+    "confianza": 0.397,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.508,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.776,
+    "inhib_guardada": 0.431,
+    "inhib_si_decayera": 0.431,
+    "confianza": 0.345,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.441,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 6,
+  "respuestas": "1111010011011110100011010110100010",
+  "marcas": {
+   "A1": {
+    "paso": 9,
+    "reloj": 8,
+    "c_exp": 0.405,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.405,
+    "estado": "HIPOTESIS",
+    "estado_onda": null,
+    "valor_comer": 0.5,
+    "respondio_ultimo": true
+   },
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.809,
+    "estado": "DEMOSTRADA",
+    "estado_onda": "DEMOSTRADA",
+    "valor_comer": 0.996,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.312,
+    "inhib_si_decayera": 0.312,
+    "confianza": 0.497,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.612,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.427,
+    "inhib_si_decayera": 0.4271,
+    "confianza": 0.382,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.47,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.43,
+    "inhib_si_decayera": 0.4305,
+    "confianza": 0.379,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.466,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.445,
+    "inhib_si_decayera": 0.4452,
+    "confianza": 0.364,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.448,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.311,
+    "inhib_si_decayera": 0.3106,
+    "confianza": 0.499,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.614,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.408,
+    "inhib_si_decayera": 0.4081,
+    "confianza": 0.401,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.494,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 7,
+  "respuestas": "1100010010100110101010100100010101",
+  "marcas": {
+   "A1": {
+    "paso": 9,
+    "reloj": 8,
+    "c_exp": 0.405,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.405,
+    "estado": "HIPOTESIS",
+    "estado_onda": null,
+    "valor_comer": 0.5,
+    "respondio_ultimo": true
+   },
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.689,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.969,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.689,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.969,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.271,
+    "inhib_si_decayera": 0.2712,
+    "confianza": 0.418,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.588,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.341,
+    "inhib_si_decayera": 0.3405,
+    "confianza": 0.349,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.49,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 489,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.219,
+    "inhib_si_decayera": 0.2187,
+    "confianza": 0.471,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.661,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.153,
+    "inhib_si_decayera": 0.1526,
+    "confianza": 0.537,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.754,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.689,
+    "inhib_guardada": 0.106,
+    "inhib_si_decayera": 0.1065,
+    "confianza": 0.583,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.819,
+    "respondio_ultimo": false
+   }
+  }
+ },
+ {
+  "vida": 8,
+  "respuestas": "0100111011111011110111001101101101",
+  "marcas": {
+   "B1": {
+    "paso": 220,
+    "reloj": 219,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.0,
+    "inhib_si_decayera": 0.0,
+    "confianza": 0.809,
+    "estado": "DEMOSTRADA",
+    "estado_onda": "DEMOSTRADA",
+    "valor_comer": 0.996,
+    "respondio_ultimo": false
+   },
+   "B2": {
+    "paso": 238,
+    "reloj": 237,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.3,
+    "inhib_si_decayera": 0.2998,
+    "confianza": 0.51,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.627,
+    "respondio_ultimo": false
+   },
+   "B3": {
+    "paso": 256,
+    "reloj": 255,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.209,
+    "inhib_si_decayera": 0.2091,
+    "confianza": 0.6,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.739,
+    "respondio_ultimo": false
+   },
+   "B6": {
+    "paso": 310,
+    "reloj": 309,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.473,
+    "inhib_si_decayera": 0.4732,
+    "confianza": 0.336,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.414,
+    "respondio_ultimo": false
+   },
+   "B16": {
+    "paso": 490,
+    "reloj": 488,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.364,
+    "inhib_si_decayera": 0.3636,
+    "confianza": 0.446,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.549,
+    "respondio_ultimo": false
+   },
+   "D1": {
+    "paso": 508,
+    "reloj": 507,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.443,
+    "inhib_si_decayera": 0.4426,
+    "confianza": 0.367,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.451,
+    "respondio_ultimo": false
+   },
+   "D2": {
+    "paso": 526,
+    "reloj": 525,
+    "c_exp": 0.809,
+    "inhib_guardada": 0.466,
+    "inhib_si_decayera": 0.4664,
+    "confianza": 0.343,
+    "estado": "HIPOTESIS",
+    "estado_onda": "HIPOTESIS",
+    "valor_comer": 0.422,
+    "respondio_ultimo": false
+   }
+  }
+ }
+]
