@@ -171,6 +171,7 @@ def test_cree_lo_que_dice_la_memoria() -> None:
     class Ctx:
         def __init__(self, memoria: Memoria) -> None:
             self.memoria = memoria
+            self.latido = memoria.reloj     # el tiempo interno, como ``Contexto.latido``
 
     mem = Memoria("completa")
     mem.aplicar_manual({"hechos": [{"tipo": "proposicion", "sujeto": "baya", "relacion": "NUTRITIVO", "veredicto": "afirma"},

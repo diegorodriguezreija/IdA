@@ -73,7 +73,7 @@ class Valoracion(Componente):
         """Si la memoria cree que ``clase`` tiene ``relacion`` (manual o experiencia), con el criterio de
         ``Memoria.peligrosa``."""
         p = ctx.memoria.proposicion(clase, relacion)
-        ahora = getattr(ctx, "latido", ctx.memoria.reloj)
+        ahora = ctx.latido   # el tiempo interno del organismo (D8 lo permite; es ``onda.ciclo``)
         return p is not None and p.estado(ahora) != EstadoSaber.REFUTADA and p.confianza_en(ahora) >= 0.5
 
     @staticmethod
