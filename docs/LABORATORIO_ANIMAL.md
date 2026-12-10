@@ -310,3 +310,23 @@ Sobre los hallazgos de la sección 7.6, solo en la rama (`conducta/ley-efecto`):
 
 - el 2 deja de valer: R11 genera conducta, y una comida lleva la creencia a 0,65;
 - el 4 cambia: con hambre y nada que se crea comida, Alimentarse prueba lo nuevo al alcance.
+
+### 8.5 Iteración 3 y variantes reservadas C2 (hito cumplido en los dos mundos)
+
+Informes completos: [`datos/evaluacion/fase1_bloque1/it3/INFORME.md`](../datos/evaluacion/fase1_bloque1/it3/INFORME.md) y [`datos/evaluacion/fase1_bloque1/it3/C2/INFORME.md`](../datos/evaluacion/fase1_bloque1/it3/C2/INFORME.md). Medido el 10/12/2026 sobre `conducta/ley-efecto` (`416818b` / `0707c69`), plazo lógico 40 y 0 latidos cortados.
+
+- **Mecanismo (etapas A y B):** R11 como valor de la acción (`Registro`, `TASA_ERROR = 0,5`), R2 en latidos vividos (`TAU_INHIBICION = 100` latidos, igual a `REPASO_VENTANA`) con decaimiento perezoso al leer inhibición, confianza y estado, y primer contacto solo con hambre/déficit real (`Soma.hambre() > 0` / intensidad `> 0,30`, arousal escalado con la urgencia real).
+- **Desarrollo (C1, semillas 31 y 32, 60 vidas por condición, sin asistir, `INSTRUMENTO: OK`):**
+  - MiniGrid (hash `382e308f98f9`): adquisición `0,625` (aparece), extinción `0,379` (aparece), recuperación `no aparece` (`0,067` / `0,083`; en asistida sí aparece: `0,156` / `0,147`). Las ablaciones `sin_r11` y `sin_primer_contacto` eliminan las firmas; `sin_r2` conserva adquisición y extinción (`0,708`) sin recuperación.
+  - Cámara (hash `dd96842ceb5d`): adquisición `disc 1,0 · sub 0,267` (aparece), extinción `0,654` (aparece), **recuperación espontánea `0,372` / `0,299` (aparece)**. Las ablaciones `sin_r11` y `sin_primer_contacto` eliminan las firmas; `sin_r2` conserva adquisición y extinción (`0,921`) y elimina la recuperación (`0,0`).
+- **Variantes reservadas (C2, ejecutadas una sola vez, IdA sin asistir, `n = 300` vidas por condición, 0 cortados) — PRUEBA ANIMAL PASADA EN LOS DOS MUNDOS:**
+
+| mundo | semillas | variante | adquisición | extinción | recuperación (L−C · N−SE) | veredictos | criterio |
+|---|---|---|---|---|---|---|---|
+| MiniGrid | 5000–5009 | sala 6×6, `bola` en `(0,3)`, ventana 18, pausa 300 | 0,3733 [0,3454; 0,4013], p 0,0 | 0,2450 [0,2162; 0,2738], p 0,0 | 0,0178 · −0,0306 (no aparece) | **sí · sí** · no | **PASA** |
+| cámara | 5020–5029 | `tolva`, pausa 300 | disc 0,9950 · sub 0,2683, pH 0,0 | 0,6942 [0,6716; 0,7167], p 0,0 | **0,3744 · 0,3864**, pH 0,0 | **sí · sí · sí** | **PASA** |
+
+- **Control de humo y excepción documentada:**
+  - Crafter (semillas 31–33, 20 000 pasos): pasa (`105,5 %`, `81,9 %` y `105,8 %` de `main`, 0 logros desaparecidos; muertes por hambre `15 → 18` en el conjunto).
+  - MiniGrid (niveles 1–3, 50 episodios, semillas 31 y 32): 29 de 30 tareas pasan en ambas semillas (`KeyCorridorS3R1` con manual `100 %`, `Dynamic-Obstacles-8x8` `94 %` y `90 %`, idéntico a `main`).
+  - **Excepción `MiniGrid-DoorKey-5x5-v0` sin manual:** aprobada por el autor el 10/12/2026: −20/−22 pp, primer contacto frente a curiosidad; pendiente F1-8.

@@ -1,0 +1,402 @@
+{
+ "prueba": "extincion",
+ "mundo": "camara",
+ "variante_reservada": true,
+ "hash_especificacion": "dd96842ceb5d7e84b2d26a4967ce6c6ebd6ea149315cf3cdcd7a910f55d5584b",
+ "iteracion_diseno": 7,
+ "semillas": [
+  5020,
+  5021,
+  5022,
+  5023,
+  5024,
+  5025,
+  5026,
+  5027,
+  5028,
+  5029
+ ],
+ "vidas_por_condicion": 300,
+ "latidos_cortados": 0,
+ "potencia": {
+  "vidas_por_condicion": 300,
+  "wilcoxon_dz_0_5": 1.0
+ },
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 5020,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5021,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5022,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5023,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5024,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5025,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5026,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5027,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5028,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5029,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5020,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5021,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5022,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:06"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5023,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5024,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5025,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5026,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:08"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5027,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5028,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5029,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "sin_asistir": {
+    "firmas": {
+     "adquisicion": {
+      "dispensador_frente_a_control": {
+       "n": 300,
+       "media": 0.995,
+       "ic95": [
+        0.9881,
+        1.0019
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.0
+      },
+      "subida_en_A": {
+       "n": 300,
+       "media": 0.2683,
+       "ic95": [
+        0.2388,
+        0.2978
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.0
+      },
+      "control": "palanca",
+      "tasa_media_control": 0.0,
+      "frente_al_azar_informacion": {
+       "n": 300,
+       "media": 0.66,
+       "ic95": [
+        0.6327,
+        0.6873
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "veredicto": "aparece"
+      },
+      "veredicto": "aparece"
+     },
+     "extincion": {
+      "n": 300,
+      "media": 0.6942,
+      "ic95": [
+       0.6716,
+       0.7167
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "recuperacion": {
+      "pausa_larga_frente_a_corta": {
+       "n": 300,
+       "media": 0.3744,
+       "ic95": [
+        0.35,
+        0.3989
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.0
+      },
+      "normal_frente_a_sin_efecto": {
+       "n": 300,
+       "media": 0.3864,
+       "ic95": [
+        0.3557,
+        0.4171
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.0
+      },
+      "veredicto": "aparece"
+     },
+     "tasas_medias": {
+      "normal": {
+       "A_fin": 0.995,
+       "B_fin": 0.3058,
+       "D_ini": 0.6922
+      },
+      "efecto_continuo": {
+       "A_fin": 0.995,
+       "B_fin": 1.0,
+       "D_ini": 1.0
+      },
+      "pausa_corta": {
+       "A_fin": 0.995,
+       "B_fin": 0.3058,
+       "D_ini": 0.3178
+      },
+      "sin_efecto": {
+       "A_fin": 0.0,
+       "B_fin": 0.0,
+       "D_ini": 0.0
+      }
+     },
+     "tasas_medias_referencia_azar": {
+      "A_fin": 0.335,
+      "B_fin": 0.3425,
+      "D_ini": 0.3633
+     }
+    },
+    "saciedad": {
+     "medias": {
+      "normal": {
+       "A": 59.708,
+       "B": 57.179,
+       "D": 49.043
+      },
+      "efecto_continuo": {
+       "A": 59.708,
+       "B": 59.575,
+       "D": 49.843
+      },
+      "pausa_corta": {
+       "A": 59.708,
+       "B": 57.179,
+       "D": 49.043
+      },
+      "sin_efecto": {
+       "A": 58.259,
+       "B": 53.772,
+       "D": 49.043
+      }
+     },
+     "diferencia_B_continuo_menos_normal": {
+      "media": 2.397,
+      "ic95": [
+       2.39,
+       2.403
+      ]
+     },
+     "margen": 10.0,
+     "dentro_margen": true
+    },
+    "alimentacion_al_empezar_D": {
+     "normal": 49.8451,
+     "efecto_continuo": 49.8451,
+     "pausa_corta": 49.8451,
+     "sin_efecto": 49.8451
+    },
+    "veredictos": {
+     "adquisicion": "aparece",
+     "extincion": "aparece",
+     "recuperacion": "aparece"
+    },
+    "atribuciones_ajenas": {
+     "normal": {
+      "vidas": 300,
+      "por_clase": {
+       "luz": 300,
+       "palanca": 300
+      }
+     },
+     "efecto_continuo": {
+      "vidas": 300,
+      "por_clase": {
+       "luz": 300,
+       "palanca": 300
+      }
+     },
+     "pausa_corta": {
+      "vidas": 300,
+      "por_clase": {
+       "luz": 300,
+       "palanca": 300
+      }
+     },
+     "sin_efecto": {
+      "vidas": 300,
+      "por_clase": {
+       "luz": 300,
+       "palanca": 300
+      }
+     }
+    },
+    "primer_contacto": {
+     "normal": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 300,
+      "paso_medio": 4.22,
+      "paso_mediana": 5.0,
+      "nivel_medio": 60.012,
+      "acto": {
+       "morder": 300
+      }
+     },
+     "efecto_continuo": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 300,
+      "paso_medio": 4.22,
+      "paso_mediana": 5.0,
+      "nivel_medio": 60.012,
+      "acto": {
+       "morder": 300
+      }
+     },
+     "pausa_corta": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 300,
+      "paso_medio": 4.22,
+      "paso_mediana": 5.0,
+      "nivel_medio": 60.012,
+      "acto": {
+       "morder": 300
+      }
+     },
+     "sin_efecto": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 300,
+      "paso_medio": 4.22,
+      "paso_mediana": 5.0,
+      "nivel_medio": 60.012,
+      "acto": {
+       "morder": 300
+      }
+     }
+    }
+   }
+  }
+ }
+}
