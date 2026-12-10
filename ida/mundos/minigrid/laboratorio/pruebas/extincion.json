@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 7,
+ "iteracion_diseno": 8,
  "regla": "R2 (paso 2 de la fase 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -42,7 +42,7 @@
   "pausa_corta": 0,
   "nivel_D": 50.0,
   "nota": "Cada ensayo: intervalo sin comedero (4 pasos) y ventana (14 pasos desde la iteración 6; 4 antes). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso (iteración 4): el comedero aparece al abrirse la ventana y responde si estaba a la vista al empezar la Actuación.",
-  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios. Iteración 5 (fase 1, bloque 1, ajuste del director): la alimentación se fija en 50 al empezar D en todas las condiciones (nivel_D); el resto, sin cambios. Iteración 6 (fase 1, bloque 1, iteración 2): la ventana pasa de 4 a 14 pasos, fijada por la geometría de la sala (mundo.ventana_por_geometria); con 4 pasos, un agente que no está ya delante del comedero no puede alcanzarlo, y la tasa de B quedaba en un suelo de acceso (0,067 con efecto continuo). El intervalo, los ensayos, la pausa, la ración y los agentes, sin cambios. Iteración 7 (fase 1, bloque 1, iteración 2, etapa 1): solo los sintéticos, con la fuerza por ventana (sinteticos.fuerza_por_ventana); el horario, la ventana, la definición de respuesta y el mundo, sin cambios.",
+  "historia": "Iteración 1 (ventana 8, intervalo 12, B 12, pausa larga 200, ración 0,8): el control positivo (Bouton) no se extinguía lo bastante (B_fin 0,72) y su recuperación frente a «sin efecto» salió sin potencia (media 0,071, IC 95 % [−0,010; 0,152], p de Holm 0,060). Iteración 2: ensayos más juntos que la constante de la inhibición (8 pasos frente a 150), una pausa larga mucho mayor que ella (400), una ventana corta que baja la respuesta de base (q_min da un 8 % por ventana en lugar de un 15 %) y más ensayos de extinción. Solo cambia el horario y la ración; los agentes, no. Iteración 3 (paso 0b): solo el aviso de 2 pasos (ver mundo.aviso); horario, ración y agentes sin cambios. Iteración 4 (arreglo 0c, fase 1, bloque 1): se quita el aviso y entra la regla de la Actuación (ver mundo.regla_actuacion); horario, ración y agentes sin cambios. Iteración 5 (fase 1, bloque 1, ajuste del director): la alimentación se fija en 50 al empezar D en todas las condiciones (nivel_D); el resto, sin cambios. Iteración 6 (fase 1, bloque 1, iteración 2): la ventana pasa de 4 a 14 pasos, fijada por la geometría de la sala (mundo.ventana_por_geometria); con 4 pasos, un agente que no está ya delante del comedero no puede alcanzarlo, y la tasa de B quedaba en un suelo de acceso (0,067 con efecto continuo). El intervalo, los ensayos, la pausa, la ración y los agentes, sin cambios. Iteración 7 (fase 1, bloque 1, iteración 2, etapa 1): solo los sintéticos, con la fuerza por ventana (sinteticos.fuerza_por_ventana); el horario, la ventana, la definición de respuesta y el mundo, sin cambios. Iteración 8 (fase 1, bloque 1, iteración 2, etapa 1): el positivo y el de borrado, con q_min 0,2 y q_max 0,9 por ventana (sinteticos.positivo.q_nota); el resto, sin cambios.",
   "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
  },
  "condiciones": {
@@ -140,11 +140,17 @@
    "alfa": 0.3,
    "beta": 0.35,
    "tau_inhibicion": 150,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "q_nota": "Fase 1, bloque 1, iteración 2 (decisión del director): un control positivo solo es válido si TIENE la conducta. Exigencia: consigue su primera comida en al menos el 90 % de las vidas de la fase A. Con 12 ensayos, q_min por ventana ≥ 1 − 0,1^(1/12) ≈ 0,175; se fija q_min = 0,2 por ventana (la exploración de lo nuevo de un animal de libro) y q_max = 0,9 por ventana (la asíntota). Se fija con lo que el control debe ser, no con datos de IdA. Vale para el positivo y el de borrado; la habituación y el azar no cambian (q_min y q_max comunes).",
    "descripcion": "excitación V (sube con cada respuesta que alimenta) e inhibición I (sube con cada respuesta que no alimenta y decae con el tiempo, constante 150 pasos); q = q_min + (q_max − q_min)·max(0, V − I)"
   },
   "borrado": {
    "modelo": "rescorla_wagner",
    "alfa": 0.3,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "q_nota": "Fase 1, bloque 1, iteración 2 (decisión del director): un control positivo solo es válido si TIENE la conducta. Exigencia: consigue su primera comida en al menos el 90 % de las vidas de la fase A. Con 12 ensayos, q_min por ventana ≥ 1 − 0,1^(1/12) ≈ 0,175; se fija q_min = 0,2 por ventana (la exploración de lo nuevo de un animal de libro) y q_max = 0,9 por ventana (la asíntota). Se fija con lo que el control debe ser, no con datos de IdA. Vale para el positivo y el de borrado; la habituación y el azar no cambian (q_min y q_max comunes).",
    "descripcion": "una sola V que sube con la comida y baja sin ella; nada decae"
   },
   "habituacion": {

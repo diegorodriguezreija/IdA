@@ -394,3 +394,18 @@ def test_la_fuerza_de_los_sinteticos_es_por_ventana():
             q = ag.q(ag.clase)
             assert 1.0 - (1.0 - ag.q_paso(ag.clase)) ** n == pytest.approx(q)
     assert sin.agente_extincion("positivo", lab.aplicar_variante(lab.leer_espec("extincion")), random.Random(1)).n == 18
+
+
+def test_los_controles_positivos_llegan_a_la_primera_comida():
+    """Un control positivo solo es válido si tiene la conducta: con q_min por ventana, su primera comida en los 12
+    ensayos de A llega en al menos el 90 % de las vidas (1 − (1 − q_min)^12 ≥ 0,9). La habituación y el azar, sin cambios."""
+    import laboratorio_sinteticos as sin
+    for mundo in ("minigrid", "camara"):
+        espec = lab.leer_espec("extincion", mundo)
+        ensayos_a = int(espec["horario"]["A"])
+        for nombre in ("positivo", "borrado"):
+            ag = sin.agente_extincion(nombre, espec, random.Random(1))
+            assert (ag.q_min, ag.q_max) == (0.2, 0.9)
+            assert 1.0 - (1.0 - ag.q(ag.clase)) ** ensayos_a >= 0.9
+        hab = sin.agente_extincion("habituacion", espec, random.Random(1))
+        assert (hab.q_min, hab.q_max) == (espec["sinteticos"]["q_min"], espec["sinteticos"]["q_max"]) == (0.02, 0.6)

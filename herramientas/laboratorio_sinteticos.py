@@ -70,7 +70,10 @@ class AgenteExtincion:
                  camino: Any = None, pasos_por_ventana: int = 1) -> None:
         self.p, self.rng, self.clase = params, rng, clase
         self.camino = camino if camino is not None else CaminoMiniGrid()
-        self.q_min, self.q_max = float(comunes["q_min"]), float(comunes["q_max"])
+        # q_min y q_max propios del agente si los declara (el positivo y el de borrado, fase 1, bloque 1, iteración 2);
+        # si no, los comunes.
+        self.q_min = float(params.get("q_min", comunes["q_min"]))
+        self.q_max = float(params.get("q_max", comunes["q_max"]))
         self.n = max(1, int(pasos_por_ventana))
         self.t = 0
         self.estado: Dict[str, Dict[str, float]] = {}
