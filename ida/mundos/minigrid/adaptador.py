@@ -14,8 +14,12 @@ Traducción al vocabulario común:
   llave se ve distinta (MiniGrid la entrega con su propio estado, ``STATE`` 2) y es otra clase percibida,
   «puerta_con_llave», como «planta» y «planta_madura» en Crafter (B12); la abierta y la cerrada siguen siendo «puerta».
   Al abrirla con la llave pasa a verse como «puerta». Rasgos en bruto: ``proximidad``
-  y ``agente``. Una casilla vacía (``empty`` en MiniGrid) no es una cosa: va en ``cuerpo["casillas"]`` (como la hierba
-  de Crafter) y, si es contigua, como lugar. El mundo no ordena por valor, no recorta y no valora: el orden es neutro
+  y ``agente``. **Agente (fase 1, bloque 1, iteración 2, 3c-a):** 1 para lo que MiniGrid da como agente y para lo que se
+  ha visto cambiar de sitio entre dos observaciones sin que el cuerpo lo llevara (la misma cosa, seguida de una
+  observación a la siguiente: lo que se mueve por sí mismo, como las bolas de Dynamic-Obstacles). Es percepción del
+  movimiento, no una valoración: lo mismo para cualquier cosa que se mueva sola, se vea después donde se vea.
+  Una casilla vacía (``empty`` en MiniGrid) no es una cosa: va en ``cuerpo["casillas"]`` (como la hierba de Crafter)
+  y, si es contigua, como lugar. El mundo no ordena por valor, no recorta y no valora: el orden es neutro
   (por distancia y posición) y la valoración es del organismo (``Valoracion``, con lo que cree la memoria).
 - **Lugares.** Las casillas contiguas a la vista (delante, izquierda y derecha; la de detrás no se ve) en las que el
   cuerpo puede entrar según las reglas de MiniGrid (``can_overlap``: vacía, baldosa, meta, lava o puerta abierta), con
@@ -268,6 +272,9 @@ class MundoMiniGrid(Mundo):
         self.recompensa, self.causa_fin, self._avance = 0.0, None, None
         self.odometria.nacer()
         self._obstaculos = set()   # casillas vistas por última vez ocupadas por algo que no se puede coger
+        self._seguidas: Dict[int, Tuple[Any, Pos]] = {}   # 3c-a: lo visto en la observación anterior y dónde estaba
+        self._se_mueven: Dict[int, Any] = {}              # 3c-a: lo que se ha visto moverse solo (se guarda la cosa)
+        self._llevadas: Dict[int, Any] = {}               # 3c-a: lo que el cuerpo ha llevado (su cambio de sitio es suyo)
         self._nacimiento = self._posicion_real()   # solo para medir el error de posición
         self.correcciones = []
         mision = str(self._obs.get("mission", ""))
@@ -356,6 +363,7 @@ class MundoMiniGrid(Mundo):
         lugares: List[Entidad] = []
         casillas: Dict[Pos, str] = {}
         delante: Optional[Dict[str, str]] = None
+        moviles = self._moviles(vistas)
         for rel, tipo, color, estado in vistas:
             pos = self.odometria.en_marco(self._en_brujula(rel))
             clase = clase_vista(tipo, estado)
@@ -367,7 +375,7 @@ class MundoMiniGrid(Mundo):
                     datos["estado"] = estado
                 entidades.append(Entidad(f"{clase}_{pos[0]}_{pos[1]}", clase,
                                          {"proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / alcance),
-                                          "agente": 1.0 if tipo == "agent" else 0.0}, datos))
+                                          "agente": 1.0 if tipo == "agent" or rel in moviles else 0.0}, datos))
             if self._transitable(tipo, estado) or CLASES.get(tipo) in INVENTARIO:
                 self._obstaculos.discard(pos)
             else:
@@ -390,6 +398,37 @@ class MundoMiniGrid(Mundo):
                            cuerpo={"orientacion": orientacion, "delante": delante, "casillas": casillas,
                                    "avance": self._avance},
                            mensaje=str(self._obs.get("mission", "")))
+
+    def _moviles(self, vistas: List[Any]) -> Set[Pos]:
+        """3c-a: las posiciones relativas de lo visto que se mueve por sí mismo. Cada cosa visible se sigue por su
+        identidad en la vista del agente (``gen_obs_grid``, la rejilla de la que sale ``obs["image"]``: la misma cosa de
+        una observación a la siguiente) y por su posición percibida (en el marco de la odometría, no la real). Si estaba
+        a la vista en la anterior en otra casilla y el cuerpo no la ha llevado, se mueve sola, y lo sigue haciendo para
+        siempre en esta vida. Solo cosas a la vista: no se lee nada que el cuerpo no vea."""
+        base = self._base
+        if base.carrying is not None:
+            self._llevadas[id(base.carrying)] = base.carrying
+        rejilla, _ = base.gen_obs_grid()
+        lado = int(self._obs["image"].shape[0])
+        medio = lado // 2
+        ahora: Dict[int, Tuple[Any, Pos]] = {}
+        moviles: Set[Pos] = set()
+        for rel, tipo, _, _ in vistas:
+            if tipo in ("empty", "wall", "agent"):
+                continue
+            cosa = rejilla.get(rel[1] + medio, lado - 1 - rel[0])
+            if cosa is None:
+                continue
+            clave = id(cosa)
+            pos = self.odometria.en_marco(self._en_brujula(rel))
+            previa = self._seguidas.get(clave)
+            if previa is not None and previa[0] is cosa and previa[1] != pos and clave not in self._llevadas:
+                self._se_mueven[clave] = cosa
+            ahora[clave] = (cosa, pos)
+            if clave in self._se_mueven and self._se_mueven[clave] is cosa:
+                moviles.add(rel)
+        self._seguidas = ahora
+        return moviles
 
     def manual(self) -> Dict[str, Any]:
         """El manual estricto y, si la misión del episodio casa con una de sus plantillas (G3), las metas del episodio:
