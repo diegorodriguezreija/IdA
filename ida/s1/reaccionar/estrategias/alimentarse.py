@@ -64,8 +64,10 @@ class Alimentarse(Definicion):
     - **3c-c.** Lo intentado no se vuelve a probar (``Memoria.probada`` cuenta el intento).
     - **Iteración 3, etapa B (forrajeo solo con hambre real).** El primer contacto solo se activa con déficit
       homeostático real (``Soma.hambre() > 0`` sin ``Apetencia``, equivalente a alimentación < 70; con ``Apetencia``,
-      intensidad > 0,3, el mismo umbral de saciedad) y cede si ya se percibe comida conocida o su olor: un animal
-      saciado no muerde objetos desconocidos ni interrumpe la persecución de una meta (Barnett, 1958; Rozin, 1976).
+      intensidad > 0,3, el mismo umbral de saciedad), cede si ya se percibe comida conocida o su olor, y su arousal
+      escala con la urgencia real (``0,15 + 0,35 · urgencia``, el mismo suelo que ``Explorar``) en lugar del apetito
+      basal: un animal saciado o con hambre mínima no interrumpe la exploración ni la persecución de una meta (Barnett,
+      1958; Rozin, 1976).
 
     **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
     considera comestible lo que satisface **su** necesidad (``Apetencia``: satisface ≥ ``SATISFACE_MIN``),
@@ -205,13 +207,13 @@ class Alimentarse(Definicion):
         p = ctx.memoria.proposicion(o.clase, Relacion.NUTRITIVO)
         return p is not None and p.confianza_en(ctx.latido) >= 0.5
 
-    def _probar(self, ctx: Contexto, comestible: Comestible, ganas: float, impulso: Optional[str] = None) -> Optional[Propuesta]:
-        """Probar una de las cosas nuevas al alcance (una al azar si hay varias), con la urgencia de la necesidad."""
+    def _probar(self, ctx: Contexto, comestible: Comestible, urgencia: float, impulso: Optional[str] = None) -> Optional[Propuesta]:
+        """Probar una de las cosas nuevas al alcance (una al azar si hay varias), con la urgencia real de la necesidad."""
         candidatos = self._por_probar(ctx, comestible, impulso)
         if not candidatos:
             return None
         o = candidatos[0] if len(candidatos) == 1 else ctx.azar.eleccion(candidatos)
-        return Propuesta(Verbo.COMER, o.id, acotar(0.2 + 0.3 * ganas), 0.5, f"probar {o.clase}", clase=o.clase)
+        return Propuesta(Verbo.COMER, o.id, acotar(0.15 + 0.35 * acotar(urgencia)), 0.5, f"probar {o.clase}", clase=o.clase)
 
     def _elegible_por_necesidad(self, ctx: Contexto, impulso: str) -> bool:
         comestible = self._comestible(ctx, impulso)
@@ -241,7 +243,7 @@ class Alimentarse(Definicion):
         comestible = self._comestible(ctx, impulso)
         paso = estrategia.carga.get("paso")
         if paso == PROBAR:
-            return self._probar(ctx, comestible, ganas, impulso)
+            return self._probar(ctx, comestible, self._intensidad(ctx, impulso), impulso)
         if paso == COMER:
             aceptables, _ = _al_alcance(ctx, self.rechaza, comestible)
             cerca = mejor(aceptables, lambda o: self._deseo(ctx, o) - o.rasgo("peligro"))
@@ -299,7 +301,7 @@ class Alimentarse(Definicion):
             return self._actuar_por_necesidad(ctx, estrategia)
         paso = estrategia.carga.get("paso")
         if paso == PROBAR:
-            return self._probar(ctx, _nutritivo, apetito(ctx))
+            return self._probar(ctx, _nutritivo, ctx.soma.hambre())
         if paso == COMER:
             aceptables, _ = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
             cerca = mejor(aceptables, lambda o: o.rasgo("nutritivo") - o.rasgo("peligro"))
