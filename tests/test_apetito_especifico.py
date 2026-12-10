@@ -4,6 +4,8 @@ import os
 import random
 import sys
 
+import pytest
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
 
@@ -78,6 +80,7 @@ def test_especificacion_y_variante_reservada_apetito() -> None:
 
 
 def test_sinteticos_apetito_corto() -> None:
+    pytest.importorskip("scipy")
     espec = lab.leer_espec("apetito_especifico", "camara")
     m = lab.mundo_apetito_especifico(espec)
     camino = sin.CaminoCamara(m.primitivas())
