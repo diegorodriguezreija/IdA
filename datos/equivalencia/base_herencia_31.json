@@ -1,8 +1,8 @@
 {
-  "commit": "81026aabf1b54c763e674a34d1d7625142ec1e2e",
-  "arbol_limpio": false,
+  "commit": "d293ddb4ea746da59bf7659aabc73f29ec97581b",
+  "arbol_limpio": true,
   "versiones": {
-    "python": "3.15.2",
+    "python": "3.15.1",
     "numpy": "2.5.4",
     "crafter": "1.8.3"
   },
@@ -12,9 +12,9 @@
   "latidos": 3000,
   "primitivas_por_latido": 1.025,
   "episodios": 12,
-  "tiempo_segundos": 65.0,
-  "ms_por_paso": 21.67,
-  "ms_por_latido": 21.67,
+  "tiempo_segundos": 67.97,
+  "ms_por_paso": 22.66,
+  "ms_por_latido": 22.66,
   "score": 9.5,
   "score_ci_95": [
     4.53,
@@ -435,7 +435,7 @@
         "s3.acierto_modelo": null,
         "s3.acierto_requisitos": 28.125,
         "s3.estrategias_completadas": 100.0,
-        "s3.demostradas": 4,
+        "s3.demostradas": 3,
         "s3.refutadas": 0
       }
     },
@@ -616,10 +616,10 @@
       "unidad": "%"
     },
     "s3.demostradas": {
-      "media": 2.4167,
+      "media": 2.3333,
       "ic_95": [
-        1.7578,
-        3.0755
+        1.7262,
+        2.9405
       ],
       "n": 12,
       "unidad": "proposiciones"

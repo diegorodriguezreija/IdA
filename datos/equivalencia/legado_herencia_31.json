@@ -104,8 +104,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.494,
+        "peso": 1.0
       },
       {
         "sujeto": "pico_madera",
@@ -132,16 +132,16 @@
         "peso": 0.5
       },
       {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
-      },
-      {
         "sujeto": "place_stone",
         "relacion": "UTIL",
         "confianza": 0.494,
         "peso": 1.0
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
       }
     ],
     "requisitos": [
@@ -493,8 +493,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.607,
-        "peso": 3.5
+        "confianza": 0.54,
+        "peso": 2.5
       },
       {
         "sujeto": "pico_madera",
@@ -521,16 +521,16 @@
         "peso": 0.5
       },
       {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
-      },
-      {
         "sujeto": "place_stone",
         "relacion": "UTIL",
         "confianza": 0.54,
         "peso": 2.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
       }
     ],
     "requisitos": [
@@ -986,8 +986,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.607,
-        "peso": 3.5
+        "confianza": 0.54,
+        "peso": 2.5
       },
       {
         "sujeto": "pico_madera",
@@ -1014,16 +1014,16 @@
         "peso": 0.5
       },
       {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
-      },
-      {
         "sujeto": "place_stone",
         "relacion": "UTIL",
         "confianza": 0.54,
         "peso": 2.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
       }
     ],
     "requisitos": [
@@ -1399,8 +1399,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.607,
-        "peso": 3.5
+        "confianza": 0.54,
+        "peso": 2.5
       },
       {
         "sujeto": "pico_madera",
@@ -1427,16 +1427,16 @@
         "peso": 0.5
       },
       {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
-      },
-      {
         "sujeto": "place_stone",
         "relacion": "UTIL",
         "confianza": 0.54,
         "peso": 2.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
       }
     ],
     "requisitos": [
@@ -1792,8 +1792,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.617,
-        "peso": 5.5
+        "confianza": 0.582,
+        "peso": 4.5
       },
       {
         "sujeto": "pico_madera",
@@ -1806,12 +1806,6 @@
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 1.0
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
       },
       {
         "sujeto": "place_stone",
@@ -2246,8 +2240,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.599,
-        "peso": 6.0
+        "confianza": 0.564,
+        "peso": 5.0
       },
       {
         "sujeto": "pico_madera",
@@ -2260,12 +2254,6 @@
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 1.0
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
       },
       {
         "sujeto": "place_stone",
@@ -2720,8 +2708,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.608,
-        "peso": 8.0
+        "confianza": 0.584,
+        "peso": 7.0
       },
       {
         "sujeto": "pico_madera",
@@ -2736,28 +2724,10 @@
         "peso": 1.5
       },
       {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
-      },
-      {
         "sujeto": "place_stone",
         "relacion": "UTIL",
         "confianza": 0.517,
         "peso": 3.0
-      },
-      {
-        "sujeto": "make_wood_pickaxe",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "make_wood_sword",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
       }
     ],
     "requisitos": [
@@ -3201,14 +3171,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.643,
-        "peso": 11.0
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.572,
+        "peso": 7.5
       },
       {
         "sujeto": "place_stone",
@@ -3648,14 +3612,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.643,
-        "peso": 11.0
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.572,
+        "peso": 7.5
       },
       {
         "sujeto": "place_stone",
@@ -4062,12 +4020,6 @@
         "relacion": "UTIL",
         "confianza": 0.807,
         "peso": 25.0
-      },
-      {
-        "sujeto": "place_table",
-        "relacion": "UTIL",
-        "confianza": 0.876,
-        "peso": 22.5
       }
     ],
     "registros": [
@@ -4135,10 +4087,10 @@
         "peso": 0.25
       },
       {
-        "sujeto": "place_furnace",
+        "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.562,
+        "peso": 8.0
       },
       {
         "sujeto": "place_stone",
@@ -4650,15 +4602,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.876,
-        "peso": 22.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.562,
+        "peso": 8.0
       },
       {
         "sujeto": "place_stone",
@@ -5106,15 +5051,8 @@
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.876,
-        "peso": 22.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_furnace",
-        "relacion": "UTIL",
-        "confianza": 0.635,
-        "peso": 2.0
+        "confianza": 0.562,
+        "peso": 8.0
       },
       {
         "sujeto": "place_stone",

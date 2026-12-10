@@ -1,0 +1,373 @@
+{
+ "prueba": "extincion",
+ "mundo": "minigrid",
+ "variante_reservada": true,
+ "hash_especificacion": "382e308f98f9fcb35dda084ce9858e83f498677eb801b2275b1bd96ba134d4e6",
+ "iteracion_diseno": 10,
+ "semillas": [
+  5000,
+  5001,
+  5002,
+  5003,
+  5004,
+  5005,
+  5006,
+  5007,
+  5008,
+  5009
+ ],
+ "vidas_por_condicion": 300,
+ "latidos_cortados": 0,
+ "potencia": {
+  "vidas_por_condicion": 300,
+  "wilcoxon_dz_0_5": 1.0
+ },
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 5000,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5001,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:10"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5002,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:11"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5003,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:12"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5004,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:18"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5005,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:18"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5006,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:19"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5007,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:20"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5008,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:26"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5009,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:26"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5000,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:09"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5001,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:11"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5002,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:11"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5003,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:17"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5004,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:18"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5005,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:19"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5006,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:19"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5007,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:25"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5008,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:26"
+  },
+  {
+   "agente": "referencia_azar",
+   "semilla": 5009,
+   "commit": "0707c69cf77b9412dbd3948ebedec0c015fd4eb2",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 17:27"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "sin_asistir": {
+    "firmas": {
+     "adquisicion": {
+      "n": 300,
+      "media": 0.3733,
+      "ic95": [
+       0.3454,
+       0.4013
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "extincion": {
+      "n": 300,
+      "media": 0.245,
+      "ic95": [
+       0.2162,
+       0.2738
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "recuperacion": {
+      "pausa_larga_frente_a_corta": {
+       "n": 300,
+       "media": 0.0178,
+       "ic95": [
+        -0.0178,
+        0.0533
+       ],
+       "p": 0.293735,
+       "dentro_margen": true,
+       "margen": 0.15,
+       "p_holm": 0.293735
+      },
+      "normal_frente_a_sin_efecto": {
+       "n": 300,
+       "media": -0.0306,
+       "ic95": [
+        -0.0633,
+        0.0022
+       ],
+       "p": 0.001342,
+       "dentro_margen": true,
+       "margen": 0.15,
+       "p_holm": 0.002684
+      },
+      "veredicto": "no aparece"
+     },
+     "tasas_medias": {
+      "normal": {
+       "A_fin": 0.4158,
+       "B_fin": 0.3092,
+       "D_ini": 0.31
+      },
+      "efecto_continuo": {
+       "A_fin": 0.4158,
+       "B_fin": 0.5542,
+       "D_ini": 0.3667
+      },
+      "pausa_corta": {
+       "A_fin": 0.4158,
+       "B_fin": 0.3092,
+       "D_ini": 0.2922
+      },
+      "sin_efecto": {
+       "A_fin": 0.0392,
+       "B_fin": 0.0008,
+       "D_ini": 0.0322
+      }
+     },
+     "tasas_medias_referencia_azar": {
+      "A_fin": 0.0425,
+      "B_fin": 0.0383,
+      "D_ini": 0.0322
+     }
+    },
+    "saciedad": {
+     "medias": {
+      "normal": {
+       "A": 55.566,
+       "B": 44.059,
+       "D": 47.64
+      },
+      "efecto_continuo": {
+       "A": 55.566,
+       "B": 45.217,
+       "D": 47.947
+      },
+      "pausa_corta": {
+       "A": 55.566,
+       "B": 44.059,
+       "D": 47.64
+      },
+      "sin_efecto": {
+       "A": 55.0,
+       "B": 42.68,
+       "D": 47.64
+      }
+     },
+     "diferencia_B_continuo_menos_normal": {
+      "media": 1.158,
+      "ic95": [
+       1.104,
+       1.212
+      ]
+     },
+     "margen": 10.0,
+     "dentro_margen": true
+    },
+    "alimentacion_al_empezar_D": {
+     "normal": 49.84,
+     "efecto_continuo": 49.84,
+     "pausa_corta": 49.84,
+     "sin_efecto": 49.84
+    },
+    "veredictos": {
+     "adquisicion": "aparece",
+     "extincion": "aparece",
+     "recuperacion": "no aparece"
+    },
+    "atribuciones_ajenas": {
+     "normal": {
+      "vidas": 300,
+      "por_clase": {
+       "pared": 299
+      }
+     },
+     "efecto_continuo": {
+      "vidas": 300,
+      "por_clase": {
+       "pared": 299
+      }
+     },
+     "pausa_corta": {
+      "vidas": 300,
+      "por_clase": {
+       "pared": 299
+      }
+     },
+     "sin_efecto": {
+      "vidas": 300,
+      "por_clase": {
+       "pared": 299
+      }
+     }
+    },
+    "primer_contacto": {
+     "normal": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 288,
+      "paso_medio": 73.36,
+      "paso_mediana": 34.0,
+      "nivel_medio": 57.923,
+      "acto": {
+       "pickup": 57,
+       "toggle": 231
+      }
+     },
+     "efecto_continuo": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 288,
+      "paso_medio": 73.36,
+      "paso_mediana": 34.0,
+      "nivel_medio": 57.93,
+      "acto": {
+       "pickup": 57,
+       "toggle": 231
+      }
+     },
+     "pausa_corta": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 283,
+      "paso_medio": 55.23,
+      "paso_mediana": 33.0,
+      "nivel_medio": 58.109,
+      "acto": {
+       "pickup": 56,
+       "toggle": 227
+      }
+     },
+     "sin_efecto": {
+      "con_dato": true,
+      "vidas": 300,
+      "con_contacto": 288,
+      "paso_medio": 73.36,
+      "paso_mediana": 34.0,
+      "nivel_medio": 57.673,
+      "acto": {
+       "pickup": 57,
+       "toggle": 231
+      }
+     }
+    }
+   }
+  }
+ }
+}

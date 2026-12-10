@@ -54,6 +54,7 @@ def test_valoracion_marca_peligro_en_lugar_ocupado_y_no_en_vecinos() -> None:
     cuerpo = Cuadricula()
     ctx = SimpleNamespace(
         onda=onda,
+        latido=onda.ciclo,      # el tiempo interno, como ``Contexto.latido``
         perfil=Perfil(),
         espacio=cuerpo,
         cuerpo=cuerpo,

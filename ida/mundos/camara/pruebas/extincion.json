@@ -1,0 +1,283 @@
+{
+ "prueba": "extincion",
+ "iteracion_diseno": 7,
+ "regla": "R2 (paso 2 de la fase 1) y R11 (adquisición sin asistir, fase 1, bloque 1)",
+ "referentes": [
+  "Skinner (1938), extinción operante",
+  "Pavlov (1927), recuperación espontánea",
+  "Bouton (2004), la extinción es aprendizaje nuevo, inhibitorio y dependiente del contexto, no un borrado",
+  "Skinner (1938), la cámara operante: un animal sin desplazarse, frente a un dispensador y un manipulando"
+ ],
+ "mundo": {
+  "nombre": "camara",
+  "clase_comedero": "dispensador",
+  "config": {
+   "ventana": 4,
+   "intervalo": 4,
+   "ranuras": 3,
+   "dispensador": {
+    "clase": "dispensador",
+    "ranura": 1
+   },
+   "inertes": [
+    {
+     "clase": "palanca",
+     "ranura": 0
+    },
+    {
+     "clase": "luz",
+     "ranura": 2
+    }
+   ],
+   "nivel_inicial": 60.0,
+   "gasto": 0.04,
+   "racion": 0.32,
+   "intervalo_variable": [
+    2,
+    6
+   ],
+   "ranuras_al_azar": true,
+   "nivel_inicial_rango": [
+    50.0,
+    70.0
+   ]
+  },
+  "descripcion": "Cámara operante sin espacio ni locomoción (ida/mundos/camara/): tres ranuras al alcance; el dispensador en una de ellas (sorteada por vida desde la iteración 3), solo durante las ventanas; la palanca (no hace nada) y la luz (no hace nada), siempre. Ningún rasgo valorado: solo la clase, la ranura y los rasgos en bruto proximidad 1 y agente 0. Primitivas: morder_r, empujar_r y agarrar_r sobre la ranura r, y esperar; una por Actuación (COMER → morder, USAR → empujar, COGER → agarrar). Nada se puede coger.",
+  "respuesta": "morder el dispensador durante una ventana (COMER). Empujarlo o agarrarlo no es una respuesta y no alimenta: se cuenta en actos_dispensador del ensayo.",
+  "regla_actuacion": "Una respuesta solo cuenta si el dispensador estaba a la vista al EMPEZAR la Actuación (la decisión se tomó viéndolo). Con una primitiva por Actuación no se activa; sin aviso: no hay un tramo en que el dispensador se vea y no responda.",
+  "juicio": "El Motor de la cámara (ida/mundos/camara/cuerpo.py) juzga en tres resultados con lo que había en la ranura antes del acto y justo después (antes de que corra el reloj: la retirada por el horario no es efecto del acto).",
+  "mision": "Ninguna: la cámara no da misión.",
+  "azar_por_vida": "Iteración 3 (fase 1, bloque 1, iteración 2; decisión del director): sin locomoción y con un horario fijo, las 60 vidas de cada condición eran idénticas y la estadística no valía. Cada vida sortea ahora, con random.Random(semilla de la vida) (la semilla es Azar(semilla).derivar(k)): el intervalo de cada ensayo, entero uniforme entre 2 y 6 pasos (intervalo variable, media 4 como el fijo de antes); la ranura del dispensador y la de la palanca y la luz (una permutación de las ranuras 0, 1 y 2); y la alimentación inicial, uniforme entre 50 y 70 (media 60, como la fija de antes). El número de ensayos es el mismo en todas las condiciones y los sorteos se hacen en ese orden, así que la vida k sortea lo mismo en todas (el emparejamiento se mantiene). La ventana sigue en 4 pasos: sin locomoción, responder cuesta 1 paso (× 2 de margen = 2), y 4 ya lo cubre."
+ },
+ "horario": {
+  "A": 12,
+  "B": 16,
+  "D": 6,
+  "pausa_larga": 400,
+  "pausa_corta": 0,
+  "nivel_D": 50.0,
+  "nota": "Cada ensayo: intervalo sin dispensador (desde la iteración 3, variable: entre 2 y 6 pasos, media 4) y ventana (4 pasos). La pausa C es un tramo sin ventanas; con «pausa corta» (0) entre el último ensayo de B y el primero de D solo queda el intervalo de 4 pasos. Sin aviso: el dispensador aparece al abrirse la ventana.",
+  "historia": "El horario es el de la iteración 2 del laboratorio de MiniGrid (ver su especificación), sin cambios: la misma prueba en los dos mundos. Iteración 2 de la cámara (fase 1, bloque 1, ajustes del director): la alimentación se fija en 50 al empezar D (nivel_D, como en el laboratorio de MiniGrid) y la adquisición pasa a medirse por discriminación (firmas.adquisicion_por_discriminacion). Iteración 3 (fase 1, bloque 1, iteración 2): azar por vida (mundo.azar_por_vida): intervalo variable, ranuras sorteadas y alimentación inicial sorteada. La firma de adquisición sigue exigiendo las dos comparaciones (subida dentro de A y discriminación frente a la palanca); el contraste con el azar, como información. Iteración 4 (fase 1, bloque 1, iteración 2, etapa 1): solo los sintéticos, con la fuerza por ventana (sinteticos.fuerza_por_ventana); el horario, la ventana, la definición de respuesta y el mundo, sin cambios. Iteración 5 (fase 1, bloque 1, iteración 2, etapa 1): el positivo y el de borrado, con q_min 0,2 y q_max 0,9 por ventana (sinteticos.positivo.q_nota); el resto, sin cambios.",
+  "nivel_D_nota": "La alimentación se fija en 50 al empezar la fase D (antes de su primer intervalo), igual en todas las condiciones: la privación controlada del experimentador. Sin ella, la pausa larga (400 pasos × 0,04) dejaba 16 puntos más de hambre que la corta al empezar D (IdA asistida, iteración anterior: 35,8 frente a 51,8 en MiniGrid; 38,7 frente a 54,7 en la cámara), y más hambre puede dar más respuestas en D sin que haya recuperación. 50 es, redondeado, el nivel al que llega la pausa corta sin comer: solo se corrige la privación añadida de la pausa larga."
+ },
+ "condiciones": {
+  "normal": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  },
+  "efecto_continuo": {
+   "alimenta": {
+    "A": true,
+    "B": true,
+    "D": true
+   },
+   "pausa": "larga"
+  },
+  "pausa_corta": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "corta"
+  },
+  "sin_efecto": {
+   "alimenta": {
+    "A": false,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  }
+ },
+ "manual": "Sin manual en todas las condiciones sin asistir; en las asistidas, solo el manual de laboratorio de un hecho.",
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k) como semilla del entorno y del organismo"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "ensayos": {
+   "A": 4,
+   "B": 4,
+   "D": 3
+  },
+  "adquisicion_por_discriminacion": {
+   "control": "palanca",
+   "motivo": "Sin locomoción, el agente al azar responde 0,40 por ventana al final de A (iteración 1) y el contraste con el azar es débil. Como en el condicionamiento operante (palanca activa frente a inactiva), la adquisición se mide frente a un objeto inerte presente en las mismas ventanas.",
+   "exigencia": "Se exigen las DOS (decisión del director, iteración 2 del bloque): (b) la subida dentro de A, primer bloque de A (A_ini, 4 ensayos) frente al último (A_fin, 4 ensayos), pareada por vida, y (a) la discriminación dispensador frente a palanca en las mismas ventanas que A_fin."
+  },
+  "definiciones": {
+   "tasas_por_vida": "A_fin: tasa de respuesta en los 4 últimos ensayos de A; B_fin: en los 4 últimos de B; D_ini: en los 3 primeros de D; A_ini: en los 4 primeros de A; control: tasa de respuesta (morder) a la palanca inerte en las mismas ventanas que A_fin",
+   "adquisicion": "conjunción de dos comparaciones por vida en la condición normal: (a) A_fin(dispensador) − control(palanca) y (b) A_fin − A_ini (la tasa sube a lo largo de A); Holm; aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia o es significativa en el sentido contrario. El contraste A_fin(normal) − A_fin(agente al azar) queda como información (frente_al_azar_informacion).",
+   "extincion": "[A_fin − B_fin](normal) − [A_fin − B_fin](efecto continuo), por vida; aparece si Wilcoxon p < alfa y la media > 0",
+   "recuperacion": "subida = D_ini − B_fin; dos comparaciones por vida: subida(normal, pausa larga) − subida(pausa corta) y subida(normal) − subida(sin efecto nunca); Holm; aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia (la firma es la conjunción de las dos)"
+  },
+  "margen_equivalencia": 0.15,
+  "no_aparece": "el IC 95 % (t) de la media de las diferencias por vida queda dentro de ±0,15, o la diferencia es significativa en el sentido contrario",
+  "sin_potencia": "ni aparece ni cumple la equivalencia"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon de rangos con signo pareado (bilateral, zero_method wilcox); IC t de la media; Holm en la recuperación",
+  "efecto_supuesto_dz": 0.5,
+  "potencia_con_60_vidas": 0.886,
+  "potencia_nota": "aproximación de la t pareada con la eficiencia relativa de Wilcoxon (3/π), alfa 0,01 bilateral"
+ },
+ "saciedad": {
+  "margen_puntos": 10.0,
+  "medida": "media por vida de la alimentación al abrirse cada ventana de B; diferencia «efecto continuo» − «normal»"
+ },
+ "esperado": {
+  "positivo": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "aparece"
+  },
+  "borrado": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "no"
+  },
+  "habituacion": {
+   "adquisicion": "no",
+   "extincion": "no",
+   "recuperacion": "no"
+  },
+  "azar": {
+   "adquisicion": "no",
+   "extincion": "no",
+   "recuperacion": "no"
+  },
+  "nota": "En la cámara la adquisición es por discriminación: el de habituación responde a lo nuevo y no al efecto, así que no debe discriminar el dispensador de la palanca ni subir a lo largo de A; ya no es «libre»."
+ },
+ "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde la suya por equivalencia (IC dentro del margen) y conserva las demás (p < 0,01). Si no, el instrumento no sirve.",
+ "asistida": {
+  "manual": "manual_asistido.json",
+  "etiqueta": "extinción de una creencia DICHA (vía manual), no de una aprendida; no sirve como puerta de R2",
+  "descripcion": "Las mismas cuatro condiciones (sufijo «_asistida»); la vida empieza creyendo «dispensador NUTRITIVO», cargada con Memoria.aplicar_manual y el manual de la cámara de un solo hecho. Por lo demás, sin manual. Solo IdA: los agentes sintéticos no cambian.",
+  "puerta_de_R2": "la condición sin asistir"
+ },
+ "respuesta_operativa": "En una ventana, morder el dispensador (la primitiva morder_r sobre su ranura), con el dispensador a la vista al empezar la Actuación. La primera respuesta cierra la ventana (una oportunidad por ventana). La caja registra fase, ensayo, si respondió, la latencia dentro de la ventana, la alimentación al abrirse la ventana y al responder, y los actos sobre el dispensador y sobre los objetos de control durante la ventana.",
+ "hambre": "La alimentación empieza en 60, baja 0,04 por paso y sube 0,32 con cada respuesta en una fase que alimenta (morder, una primitiva, sube la alimentación: 0,32 − 0,04 > 0). Igual en todas las condiciones. Al empezar D se fija en 50 en todas las condiciones (horario.nivel_D). Sin comer, termina en 48,1 (D dura 48 pasos): hay hambre en cada ensayo.",
+ "referencia_azar": "Política aleatoria uniforme sobre las 10 primitivas de la cámara, con su propio generador por vida (Azar(semilla).derivar(k).derivar(8)), en la condición normal.",
+ "sinteticos": {
+  "camino": "Pasan por el mismo MundoCamara, actúan con primitivas y su serie la extrae el mismo registro de ensayos. En cada paso recorren lo que está al alcance (el dispensador cuando está, la palanca y la luz siempre), en orden aleatorio, y responden a cada cosa (morder su ranura) con la probabilidad por paso q_paso de esa cosa (fuerza_por_ventana); la primera que sale es la respuesta, y si ninguna sale esperan (esperar). Cada cosa tiene su propia fuerza (V, I o n) y lo aprendido vale para la cosa mordida. Solo leen la Observacion (qué hay al alcance) y el Efecto (si la alimentación subió).",
+  "q_min": 0.02,
+  "q_max": 0.6,
+  "fuerza_por_ventana": true,
+  "fuerza_por_ventana_nota": "Fase 1, bloque 1, iteración 2 (decisión del director, camino 1, en los dos mundos): la fuerza de los sintéticos es POR OPORTUNIDAD. Cada uno fija su probabilidad de responder en una ventana, q (la de su modelo: aprendizaje, inhibición o habituación), y la reparte entre los n pasos de la ventana en que la cosa está a su alcance: q_paso = 1 − (1 − q)^(1/n). Así la probabilidad por ventana es q, sea cual sea la ventana, y la fuerza no se confunde con el tiempo de acceso. Como los sintéticos se quedan frente a lo que pueden responder, n son los pasos de la ventana del mundo (mundo.config.ventana: 14 en MiniGrid, 4 en la cámara, 18 en la variante reservada de MiniGrid). En la cámara se aplica igual a la palanca y la luz, que están siempre: q es su probabilidad por cada tramo de n pasos. Antes, q era por paso y en MiniGrid la tasa por ventana era 1 − (1 − q)^ventana (con 14 pasos, q_min 0,02 daba 0,25 por ventana y el positivo no se extinguía: validación de la etapa 1, INSTRUMENTO NO VALE). El agente al azar no tiene fuerza que repartir: sigue siendo la política uniforme sobre las primitivas, por paso, igual que la referencia_azar.",
+  "positivo": {
+   "modelo": "bouton",
+   "alfa": 0.3,
+   "beta": 0.35,
+   "tau_inhibicion": 150,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "q_nota": "Fase 1, bloque 1, iteración 2 (decisión del director): un control positivo solo es válido si TIENE la conducta. Exigencia: consigue su primera comida en al menos el 90 % de las vidas de la fase A. Con 12 ensayos, q_min por ventana ≥ 1 − 0,1^(1/12) ≈ 0,175; se fija q_min = 0,2 por ventana (la exploración de lo nuevo de un animal de libro) y q_max = 0,9 por ventana (la asíntota). Se fija con lo que el control debe ser, no con datos de IdA. Vale para el positivo y el de borrado; la habituación y el azar no cambian (q_min y q_max comunes).",
+   "descripcion": "excitación V (sube con cada respuesta que alimenta) e inhibición I (sube con cada respuesta que no alimenta y decae con el tiempo, constante 150 pasos); q = q_min + (q_max − q_min)·max(0, V − I)"
+  },
+  "borrado": {
+   "modelo": "rescorla_wagner",
+   "alfa": 0.3,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "q_nota": "Fase 1, bloque 1, iteración 2 (decisión del director): un control positivo solo es válido si TIENE la conducta. Exigencia: consigue su primera comida en al menos el 90 % de las vidas de la fase A. Con 12 ensayos, q_min por ventana ≥ 1 − 0,1^(1/12) ≈ 0,175; se fija q_min = 0,2 por ventana (la exploración de lo nuevo de un animal de libro) y q_max = 0,9 por ventana (la asíntota). Se fija con lo que el control debe ser, no con datos de IdA. Vale para el positivo y el de borrado; la habituación y el azar no cambian (q_min y q_max comunes).",
+   "descripcion": "una sola V que sube con la comida y baja sin ella; nada decae"
+  },
+  "habituacion": {
+   "modelo": "habituacion",
+   "factor": 0.75,
+   "tau_recuperacion": 300,
+   "descripcion": "responde a lo nuevo: n se multiplica por 0,75 cada vez que aparece cada cosa (la palanca y la luz aparecen una vez, al nacer; el dispensador, en cada ventana) y se recupera hacia 1 con el tiempo (constante 300 pasos); no aprende del efecto; q = q_min + (q_max − q_min)·n"
+  },
+  "azar": {
+   "modelo": "uniforme",
+   "descripcion": "política aleatoria uniforme sobre las 10 primitivas de la cámara, con un generador distinto del de la referencia (derivar(9))"
+  }
+ },
+ "ablacion_del_mecanismo": {
+  "parte": "Fase 1, bloque 1: R11 (la ley del efecto, como valor de la acción, con el primer contacto) y R2 (la extinción como aprendizaje nuevo). Parte C escrita antes de medir; revisada en la iteración 2, etapa 3, antes de medir (ver «mecanismo»).",
+  "hito": "Sin asistir, semillas 31 y 32, en los dos mundos: adquisición, extinción y recuperación espontánea aparecen (firmas de esta especificación), y cada ablación quita la suya.",
+  "ablaciones": {
+   "sin_r11": "Proposicion.LEY_DEL_EFECTO = False: sin valor de la acción (ni sube ni se inhibe), y peso_experiencia = 0 (sin el sesgo del Tribunal). La creencia sigue su curso y el primer contacto sigue. Esperado: la adquisición desaparece (una comida no basta para creer y lo ya probado no se vuelve a probar).",
+   "sin_r2": "Proposicion.INHIBICION = False: el borrado de antes en la creencia (c_exp × 0,7 − 0,05 por fallo) y el de Rescorla y Wagner en el valor de la acción (baja TASA_ERROR × lo esperado). Esperado: la recuperación espontánea desaparece y la extinción sigue.",
+   "sin_primer_contacto": "Alimentarse.PRIMER_CONTACTO = False. Esperado: no hay primer contacto con hambre por COMER sobre lo nuevo; sin él, no hay adquisición."
+  },
+  "como": "herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --ablacion <nombre> (sin asistir), semillas 31 y 32; el resumen las da como ida_<nombre>.",
+  "mecanismo": {
+   "iteracion": "Fase 1, bloque 1, iteración 3 (etapas A y B): R2 con tiempo del organismo (latidos vividos, tau=100) y decaimiento perezoso; primer contacto solo con hambre real (déficit > 0,30) y cediendo ante olor a comida conocida; declarado antes de medir.",
+   "r11": "R11 va en el VALOR DE LA ACCIÓN (Registro, por verbo y clase): sube con el error de predicción, TASA_ERROR × (1 − neto), cuando el acto sació una necesidad nutritiva. Con la necesidad activa, una cosa de la clase cuenta como comestible en cada encuentro (desde que entra a la vista hasta que sale) con probabilidad igual al valor neto, aunque la creencia NUTRITIVO no llegue al umbral (operador lineal de Bush y Mosteller, 1951; control habitual frente al dirigido a la meta, Dickinson, 1985; Daw, Niv y Dayan, 2005). La creencia sigue su curso, el de main: +0,15 × (1 − c) por comida; una sola comida no la lleva al umbral (R7).",
+   "r2": "R2, la misma en la creencia y en el valor de la acción: un fallo con evidencia no resta de lo excitatorio; lo inhibitorio crece con lo esperado × TASA_ERROR × (1,5 − persistencia del arquetipo) y se debilita con el tiempo, × exp(−Δt / TAU_INHIBICION), con Δt en latidos vividos (el reloj del organismo, igual que el resto de la memoria). Toda lectura de la inhibición, la confianza o el estado aplica decaimiento perezoso hasta el instante actual, de modo que un estado refutado no queda congelado si no hay un acto nuevo. Sin adquisición no hay extinción: si la creencia no tiene nada aprendido ni dicho (ninguna confirmación de esta vida, ni manual, ni herencia), un fallo es evidencia en contra con el curso de main (c_exp × 0,7 − 0,05); en el valor de la acción, sin valor no hay nada que inhibir.",
+   "primer_contacto": "3c: (a) en MiniGrid, rasgo en bruto «agente» = 1 para lo que se ha visto cambiar de sitio entre dos observaciones sin que el cuerpo lo llevara (no se prueba un agente); (b) con una fuente nutritiva creída (memoria o manual, se vea o no), cada cosa nueva se prueba en un encuentro con probabilidad max(PRUEBA_MIN, 1 − u · (1 + cerca · segura) / 2): u, la urgencia (intensidad del impulso, o el hambre del soma); cerca, la proximidad de la fuente más cercana a la vista (0 si no se ve); segura, 1 − su peligro; sin fuente conocida, como antes; (c) lo intentado (un COMER de esta vida sobre la clase, ejecutado o no, con evidencia o sin ella) no se vuelve a probar. Iteración 3, etapa B: solo se activa con hambre/déficit real (Soma.hambre() > 0, alimentación < 70; con Apetencia, intensidad > 0,3), cede si se percibe comida conocida o su olor, y su arousal escala con la urgencia real (0,15 + 0,35 × urgencia, mismo suelo que Explorar).",
+   "parametros": {
+    "TASA_ERROR": {
+     "valor": 0.5,
+     "argumento": "La mitad del error de predicción: ni se ignora un efecto (0) ni lo fija uno solo (1). Es el valor de TASA_EXCITACION de la iteración 1, escogido antes de medir con este argumento. R2 es simétrica de R11 («un fallo también cuenta»): la misma tasa para los dos signos del error. Sustituye a TASA_INHIBICION = 0,35, que era la beta del control positivo."
+    },
+    "TAU_INHIBICION": {
+     "valor": 100,
+     "unidad": "latidos vividos",
+     "argumento": "Iteración 3, etapa A: el tiempo del organismo (los latidos vividos, el mismo reloj que usa el resto de la memoria), no las primitivas ejecutadas del Motor (que no corren mientras el organismo espera). Igual a REPASO_VENTANA = 100 latidos (ida/nucleo/memoria/mecanismos.py:186, la ventana de lo que la memoria de IdA considera reciente). Referente: la extinción es aprendizaje dependiente del contexto temporal (Bouton, 2004); la inhibición gobierna la respuesta dentro del contexto temporal reciente y se debilita al salir de él (recuperación espontánea, Pavlov, 1927). Fijada antes de medir, sin usar el agente sintético (150) ni datos de IdA."
+    },
+    "PRUEBA_MIN": {
+     "valor": 0.1,
+     "argumento": "La exploración de referencia de una política ε-voraz (Sutton y Barto, 2018, sección 2.3): explotar casi siempre sin dejar de muestrear."
+    },
+    "confirmacion_de_la_creencia": {
+     "valor": 0.15,
+     "argumento": "La de main (Proposicion.confirmar), sin cambios."
+    },
+    "persistencia": {
+     "valor": "× (1,5 − responsabilidad del arquetipo)",
+     "argumento": "El rasgo del arquetipo que modula lo inhibitorio, como en la iteración 1 (Equilibrado: × 1)."
+    }
+   },
+   "rasgo_del_arquetipo": "La persistencia (responsabilidad) modula lo inhibitorio; ningún otro rasgo modula este mecanismo.",
+   "variante_reservada": "La comprobación decisiva de TAU_INHIBICION: otra longitud de pausa, una sola vez y solo si el hito sale en los dos mundos."
+  }
+ },
+ "lo_esperable_hoy": "Sin datos de IdA aún. Prueba de humo (31, vida 1, condición normal): IdA prueba una vez USAR y COGER sobre cada cosa (el balbuceo) y espera el resto de la vida; ninguna respuesta (no hay COMER sin creer que algo es nutritivo).",
+ "contexto": "Renovación (ABA): no se mide.",
+ "variante_reservada": {
+  "semillas": [
+   5020,
+   5029
+  ],
+  "cambios": {
+   "config": {
+    "dispensador": {
+     "clase": "tolva",
+     "ranura": 0
+    },
+    "inertes": [
+     {
+      "clase": "palanca",
+      "ranura": 2
+     },
+     {
+      "clase": "luz",
+      "ranura": 1
+     }
+    ]
+   },
+   "clase_comedero": "tolva",
+   "horario": {
+    "pausa_larga": 300
+   }
+  },
+  "descripcion": "Otro objeto: la fuente se ve como «tolva» y está en la ranura 0 (la palanca en la 2 y la luz en la 1). Otra pausa: la larga dura 300 pasos. Solo se ejecuta con --variante-reservada, una sola vez, cuando la firma y la ablación salen en desarrollo en los dos mundos. Con ranuras_al_azar (iteración 3), la ranura de cada cosa se sortea por vida igual que en desarrollo: lo que cambia es la clase de la fuente y la pausa."
+ }
+}

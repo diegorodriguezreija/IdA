@@ -41,6 +41,8 @@
   "mundo.instala_extra": "Installs the [{extra}] extra",
   "mundo.minigrid.nombre": "MiniGrid",
   "mundo.minigrid.desc": "Grid worlds from the Farama Foundation: a body that turns and moves forward, sees a cone ahead and looks for the green goal.",
+  "mundo.camara.nombre": "Operant chamber",
+  "mundo.camara.desc": "A box without space: IdA does not move; within reach, a dispenser that appears in turns, a lever and a light. The animal test of the law of effect and extinction.",
   "mundo.minimo.nombre": "Minimal",
   "mundo.minimo.desc": "A small meadow with berries, mushrooms and a wolf. Ideal to watch it learn the basics.",
   "mundo.archivos.nombre": "Files",

@@ -28,6 +28,8 @@ OPTIMO_POR_MUNDO: Dict[str, Dict[str, float]] = {
     "snake": {"apertura": 0.45, "responsabilidad": 0.65, "neuroticismo": 0.60, "extraversion": 0.30, "umbral_miedo": 0.50},
     # MiniGrid (G1): el arquetipo con el que se mide (Equilibrado, herramientas/evaluar_minigrid.py).
     "minigrid": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
+    # Cámara operante (fase 1, bloque 1): el arquetipo con el que se mide (Equilibrado, herramientas/laboratorio.py).
+    "camara": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
 }
 
 PRESETS: List[Dict[str, Any]] = [

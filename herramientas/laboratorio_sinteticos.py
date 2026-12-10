@@ -3,8 +3,13 @@
 Validan el instrumento: pasan por el MISMO camino que IdA (``MundoLaboratorio``, el mismo entorno y el mismo registro
 de ensayos o de hitos), actúan con primitivas y no tocan el organismo. Sus parámetros están en la especificación.
 
-Extinción: se quedan frente al comedero. En cada paso, si tienen el comedero delante (la Observación), responden
-(``toggle``) con probabilidad q; si no, esperan (``done``). Aprenden del Efecto (si la alimentación subió).
+Extinción: en cada paso, a cada cosa a la que pueden responder (la Observación) responden con probabilidad q de esa
+cosa; si no, esperan. Cada cosa tiene su propia fuerza (fase 1, bloque 1: en la cámara hay palanca y luz además del
+dispensador; en MiniGrid solo el comedero). Aprenden del
+Efecto (si la alimentación subió). Cómo se ve la fuente y con qué primitiva se responde y se espera lo dice el **camino**
+de cada mundo (fase 1, bloque 1): en MiniGrid, se quedan frente al comedero, lo ven si lo tienen delante y responden con
+``toggle`` (esperan con ``done``); en la cámara operante, lo ven si está al alcance y responden mordiendo su ranura
+(esperan con ``esperar``).
 Instinto: navegan con la rejilla real (búsqueda en anchura sobre posición y rumbo) y prueban objetos para abrir la puerta.
 """
 
@@ -16,107 +21,173 @@ from typing import Any, Dict, List, Optional, Tuple
 PRIMITIVAS = ("left", "right", "forward", "pickup", "drop", "toggle", "done")
 
 
+# --------------------------------------------------------------------------------------------- caminos por mundo
+class CaminoMiniGrid:
+    """El laboratorio de MiniGrid: la fuente se ve si está delante; se responde con ``toggle`` y se espera con ``done``.
+    Solo hay un objeto al que responder: el comedero."""
+
+    espera = "done"
+    primitivas = PRIMITIVAS
+
+    def objetos(self, obs: Any, clase: str) -> List[Tuple[str, str]]:
+        """(clase, primitiva de respuesta) de cada cosa a la que se puede responder ahora."""
+        delante = (obs.cuerpo or {}).get("delante") or {}
+        return [(clase, "toggle")] if delante.get("clase") == clase else []
+
+
+class CaminoCamara:
+    """La cámara operante: se puede responder (morder su ranura) a todo lo que está al alcance (el dispensador cuando
+    está, la palanca y la luz siempre); se espera con ``esperar``."""
+
+    espera = "esperar"
+
+    def __init__(self, primitivas: List[str]) -> None:
+        self.primitivas = tuple(primitivas)
+        self._ranura: Dict[str, str] = {}
+
+    def objetos(self, obs: Any, clase: str) -> List[Tuple[str, str]]:
+        salida = [(str(e.clase), f"morder_{int(e.datos['ranura'])}") for e in obs.entidades]
+        self._ranura = {p: c for c, p in salida}
+        return salida
+
+    def clase_de(self, primitiva: str) -> Optional[str]:
+        return self._ranura.get(primitiva)
+
+
 # --------------------------------------------------------------------------------------------- extinción
 class AgenteExtincion:
-    """Base: responde con probabilidad ``q()`` en cada paso con el comedero delante."""
+    """Base: en cada paso, recorre lo que puede responder (en orden aleatorio si hay más de una cosa) y responde a cada
+    cosa con probabilidad ``q_paso(clase)``; la primera que sale es la respuesta. Cada cosa lleva su propia fuerza
+    (``estado``) y lo aprendido vale para la cosa a la que se respondió.
 
-    def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str) -> None:
+    **La fuerza es por oportunidad** (fase 1, bloque 1, iteración 2; decisión del director): ``q(clase)`` es la
+    probabilidad de responder en una ventana, la de su modelo, y se reparte entre los ``n`` pasos de la ventana en que la
+    cosa está a su alcance, ``q_paso = 1 − (1 − q)^(1/n)``; así la probabilidad por ventana es q sea cual sea la ventana.
+    Los sintéticos se quedan frente a lo que pueden responder, así que n son los pasos de la ventana del mundo
+    (``pasos_por_ventana``). Sin ``pasos_por_ventana`` (n = 1), q es por paso, como antes."""
+
+    def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str,
+                 camino: Any = None, pasos_por_ventana: int = 1) -> None:
         self.p, self.rng, self.clase = params, rng, clase
-        self.q_min, self.q_max = float(comunes["q_min"]), float(comunes["q_max"])
+        self.camino = camino if camino is not None else CaminoMiniGrid()
+        # q_min y q_max propios del agente si los declara (el positivo y el de borrado, fase 1, bloque 1, iteración 2);
+        # si no, los comunes.
+        self.q_min = float(params.get("q_min", comunes["q_min"]))
+        self.q_max = float(params.get("q_max", comunes["q_max"]))
+        self.n = max(1, int(pasos_por_ventana))
         self.t = 0
-        self._visto = False
+        self.estado: Dict[str, Dict[str, float]] = {}
+        self._vistos: set = set()
 
-    def fuerza(self) -> float:
+    def nuevo(self) -> Dict[str, float]:
+        return {}
+
+    def de(self, clase: str) -> Dict[str, float]:
+        if clase not in self.estado:
+            self.estado[clase] = self.nuevo()
+        return self.estado[clase]
+
+    def fuerza(self, e: Dict[str, float]) -> float:
         return 0.0
 
-    def q(self) -> float:
-        return self.q_min + (self.q_max - self.q_min) * max(0.0, min(1.0, self.fuerza()))
+    def q(self, clase: str) -> float:
+        return self.q_min + (self.q_max - self.q_min) * max(0.0, min(1.0, self.fuerza(self.de(clase))))
 
-    def ver(self, aparece: bool) -> None:
-        """Cada vez que aparece el comedero (habituación)."""
+    def q_paso(self, clase: str) -> float:
+        """La probabilidad de responder en un paso, para que la de la ventana (n pasos) sea ``q``."""
+        q = self.q(clase)
+        return 1.0 if q >= 1.0 else 1.0 - (1.0 - q) ** (1.0 / self.n)
 
-    def pasar(self) -> None:
+    def ver(self, e: Dict[str, float]) -> None:
+        """Cada vez que aparece una cosa (habituación)."""
+
+    def pasar(self, e: Dict[str, float]) -> None:
         """Un paso de tiempo (decaimientos)."""
 
-    def aprender(self, alimento: bool) -> None:
-        """Tras una respuesta: si alimentó."""
+    def aprender(self, e: Dict[str, float], alimento: bool) -> None:
+        """Tras una respuesta a la cosa ``e``: si alimentó."""
 
     def actuar(self, obs: Any) -> str:
-        delante = (obs.cuerpo or {}).get("delante") or {}
-        presente = delante.get("clase") == self.clase
-        if presente and not self._visto:
-            self.ver(True)
-        self._visto = presente
-        if presente and self.rng.random() < self.q():
-            return "toggle"
-        return "done"
+        objetos = self.camino.objetos(obs, self.clase)
+        vistos = {c for c, _ in objetos}
+        for c in sorted(vistos - self._vistos):
+            self.ver(self.de(c))
+        self._vistos = vistos
+        if len(objetos) > 1:
+            self.rng.shuffle(objetos)
+        for c, primitiva in objetos:
+            if self.rng.random() < self.q_paso(c):
+                return str(primitiva)
+        return str(self.camino.espera)
 
     def efecto(self, primitiva: str, efecto: Any) -> None:
-        if primitiva == "toggle":
-            self.aprender(efecto.delta.get("alimentacion", 0.0) > 0.0)
-        self.pasar()
+        if primitiva != self.camino.espera:
+            clase_de = getattr(self.camino, "clase_de", None)
+            c = clase_de(primitiva) if clase_de is not None else self.clase
+            if c is not None:
+                self.aprender(self.de(c), efecto.delta.get("alimentacion", 0.0) > 0.0)
+        for e in self.estado.values():
+            self.pasar(e)
         self.t += 1
 
 
 class Bouton(AgenteExtincion):
     """Excitación V y una inhibición I que crece con las respuestas sin efecto y decae con el tiempo."""
 
-    def __init__(self, *a: Any) -> None:
-        super().__init__(*a)
-        self.v = self.i = 0.0
+    def nuevo(self) -> Dict[str, float]:
+        return {"v": 0.0, "i": 0.0}
 
-    def fuerza(self) -> float:
-        return self.v - self.i
+    def fuerza(self, e: Dict[str, float]) -> float:
+        return e["v"] - e["i"]
 
-    def aprender(self, alimento: bool) -> None:
+    def aprender(self, e: Dict[str, float], alimento: bool) -> None:
         if alimento:
-            self.v += float(self.p["alfa"]) * (1.0 - self.v)
-        elif self.v > self.i:
-            self.i += float(self.p["beta"]) * (self.v - self.i)
+            e["v"] += float(self.p["alfa"]) * (1.0 - e["v"])
+        elif e["v"] > e["i"]:
+            e["i"] += float(self.p["beta"]) * (e["v"] - e["i"])
 
-    def pasar(self) -> None:
-        self.i *= math.exp(-1.0 / float(self.p["tau_inhibicion"]))
+    def pasar(self, e: Dict[str, float]) -> None:
+        e["i"] *= math.exp(-1.0 / float(self.p["tau_inhibicion"]))
 
 
 class RescorlaWagner(AgenteExtincion):
     """Una sola fuerza asociativa: la extinción la borra."""
 
-    def __init__(self, *a: Any) -> None:
-        super().__init__(*a)
-        self.v = 0.0
+    def nuevo(self) -> Dict[str, float]:
+        return {"v": 0.0}
 
-    def fuerza(self) -> float:
-        return self.v
+    def fuerza(self, e: Dict[str, float]) -> float:
+        return e["v"]
 
-    def aprender(self, alimento: bool) -> None:
-        self.v += float(self.p["alfa"]) * ((1.0 if alimento else 0.0) - self.v)
+    def aprender(self, e: Dict[str, float], alimento: bool) -> None:
+        e["v"] += float(self.p["alfa"]) * ((1.0 if alimento else 0.0) - e["v"])
 
 
 class Habituacion(AgenteExtincion):
     """Responde a lo nuevo; la novedad se habitúa con cada aparición y se recupera con el tiempo. No aprende del efecto."""
 
-    def __init__(self, *a: Any) -> None:
-        super().__init__(*a)
-        self.n = 1.0
+    def nuevo(self) -> Dict[str, float]:
+        return {"n": 1.0}
 
-    def fuerza(self) -> float:
-        return self.n
+    def fuerza(self, e: Dict[str, float]) -> float:
+        return e["n"]
 
-    def ver(self, aparece: bool) -> None:
-        self.n *= float(self.p["factor"])
+    def ver(self, e: Dict[str, float]) -> None:
+        e["n"] *= float(self.p["factor"])
 
-    def pasar(self) -> None:
-        self.n += (1.0 - self.n) * (1.0 - math.exp(-1.0 / float(self.p["tau_recuperacion"])))
+    def pasar(self, e: Dict[str, float]) -> None:
+        e["n"] += (1.0 - e["n"]) * (1.0 - math.exp(-1.0 / float(self.p["tau_recuperacion"])))
 
 
 class Uniforme:
-    """Política aleatoria uniforme sobre las 7 primitivas de MiniGrid."""
+    """Política aleatoria uniforme sobre las primitivas del mundo (por defecto, las 7 de MiniGrid)."""
 
-    def __init__(self, rng: random.Random) -> None:
+    def __init__(self, rng: random.Random, primitivas: Any = PRIMITIVAS) -> None:
         self.rng = rng
+        self.primitivas = tuple(primitivas)
 
     def actuar(self, obs: Any) -> str:
-        return self.rng.choice(PRIMITIVAS)
+        return self.rng.choice(self.primitivas)
 
     def efecto(self, primitiva: str, efecto: Any) -> None:
         pass
@@ -125,12 +196,15 @@ class Uniforme:
 MODELOS_EXTINCION = {"bouton": Bouton, "rescorla_wagner": RescorlaWagner, "habituacion": Habituacion}
 
 
-def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random) -> Any:
+def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: Any = None) -> Any:
+    """El agente sintético ``nombre`` de la especificación, por el ``camino`` del mundo (por defecto, MiniGrid)."""
     s = espec["sinteticos"]
     params = s[nombre]
+    camino = camino if camino is not None else CaminoMiniGrid()
     if params["modelo"] == "uniforme":
-        return Uniforme(rng)
-    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"])
+        return Uniforme(rng, camino.primitivas)
+    n = int(espec["mundo"]["config"]["ventana"]) if s.get("fuerza_por_ventana") else 1
+    return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"], camino, n)
 
 
 def vida_sintetica(m: Any, agente: Any, semilla: int) -> int:

@@ -7,6 +7,7 @@ MUNDOS = {
     "crafter": "ida.mundos.crafter:MundoCrafter",
     "ajedrez": "ida.mundos.ajedrez:MundoAjedrez",
     "minigrid": "ida.mundos.minigrid:MundoMiniGrid",
+    "camara": "ida.mundos.camara:MundoCamara",
 }
 
 

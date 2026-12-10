@@ -57,7 +57,7 @@ def test_comedero_no_se_vacia_alimenta_solo_cuando_toca_y_una_respuesta_por_vent
     m.ejecutar_primitivas(["toggle"])
     assert sum(1 for e in base.ensayos if e["respondio"]) == 1
     # Hasta la primera ventana de B: responder no alimenta.
-    while base.ensayos[-1]["fase"] != "B" or base.step_count < base.ensayos[-1]["inicio"]:   # pasado el aviso
+    while base.ensayos[-1]["fase"] != "B" or base.step_count < base.ensayos[-1]["inicio"]:
         m.ejecutar_primitivas(["done"])
     ef = m.ejecutar_primitivas(["toggle"])
     assert ef.delta.get("alimentacion", 0.0) < 0.0
@@ -69,37 +69,62 @@ def test_comedero_no_se_vacia_alimenta_solo_cuando_toca_y_una_respuesta_por_vent
     assert m.diagnostico()["pasos"] == base.max_steps == 5 * (base.intervalo + base.ventana) + 5
 
 
-def test_aviso_el_comedero_se_ve_antes_y_no_responde_hasta_la_ventana():
-    """Paso 0b: con el aviso, el comedero aparece ``aviso`` pasos antes de la ventana y en ese tramo no responde. Es el
-    caso de «pared NUTRITIVO»: una Actuación [girar, toggle] decidida con la casilla vista como pared ya no alimenta."""
-    from ida.mundos.minigrid.adaptador import MAX_SINERGIA
+def test_el_hambre_se_iguala_al_empezar_d():
+    """Ajuste 2 del director (fase 1, bloque 1): la alimentación se fija al empezar D (``horario.nivel_D``), así que la
+    pausa larga no deja más hambre que la corta."""
     espec = lab.leer_espec("extincion")
-    assert espec["mundo"]["config"]["aviso"] >= MAX_SINERGIA - 1
+    inicio_d = {}
+    for cond in ("normal", "pausa_corta"):
+        m = lab.mundo_extincion(espec, cond)
+        m.reiniciar(1)
+        while not m.terminado():
+            m.ejecutar_primitivas(["done"])
+        d = [e for e in m.diagnostico()["ensayos"] if e["fase"] == "D"]
+        inicio_d[cond] = d[0]["alimentacion_inicio"]
+        m.cerrar()
+    nivel = float(espec["horario"]["nivel_D"])
+    intervalo = int(espec["mundo"]["config"]["intervalo"])
+    gasto = float(espec["mundo"]["config"]["gasto"])
+    assert inicio_d == {c: round(nivel - intervalo * gasto, 4) for c in inicio_d}
+
+
+def test_regla_de_la_actuacion_lo_que_aparece_a_mitad_no_responde():
+    """Arreglo 0c (sustituye al aviso del paso 0b): el comedero solo responde si estaba a la vista al empezar la
+    Actuación. Es el caso de «pared NUTRITIVO»: una Actuación [paso, toggle] decidida con la casilla vista como pared no
+    responde ni alimenta, el comedero sigue a la vista y la Actuación siguiente, decidida viéndolo, sí responde."""
+    espec = lab.leer_espec("extincion")
+    assert "aviso" not in espec["mundo"]["config"] and espec["iteracion_diseno"] >= 4
     m = _mundo()
     m.reiniciar(1)
     base = m._base
     pos, inicio = base.pos_comedero, base.ventanas[0]["inicio"]
-    for _ in range(inicio - base.aviso - 1):
+    for _ in range(inicio - 1):
         m.ejecutar_primitivas(["done"])
     assert base.grid.get(*pos).type == "wall"            # todavía pared: aquí decidiría IdA
     ef = m.ejecutar_primitivas(["done", "toggle"])        # el comedero aparece con la primera primitiva
     assert base.grid.get(*pos).type == "box"             # a la vista y sin retirar: no respondió
     assert ef.delta.get("alimentacion", 0.0) < 0.0
     assert not base.ensayos[0]["respondio"]
-    while base.step_count < inicio:
-        m.ejecutar_primitivas(["toggle"])
-        assert not base.ensayos[0]["respondio"]
-    ef = m.ejecutar_primitivas(["toggle"])               # ya en la ventana: cuenta, con latencia 0
+    assert m.diagnostico()["primer_contacto"] == {"paso": inicio, "nivel": pytest.approx(base.nivel, abs=1e-3), "acto": "toggle"}
+    ef = m.ejecutar_primitivas(["toggle"])               # decidida viéndolo: cuenta
     assert ef.delta.get("alimentacion", 0.0) > 0.0
-    assert base.ensayos[0]["respondio"] and base.ensayos[0]["latencia"] == 0
+    assert base.ensayos[0]["respondio"] and base.ensayos[0]["latencia"] == 1
     assert base.grid.get(*pos).type == "wall"
     m.cerrar()
 
 
-def test_aviso_mayor_que_el_intervalo_se_rechaza():
+def test_sin_aviso_el_comedero_aparece_al_abrirse_la_ventana():
     from ida.mundos.minigrid.laboratorio.entornos import EntornoExtincion
-    with pytest.raises(ValueError):
-        EntornoExtincion(fases=FASES_CORTAS, ventana=4, intervalo=4, aviso=5)
+    with pytest.raises(TypeError):
+        EntornoExtincion(fases=FASES_CORTAS, ventana=4, intervalo=4, aviso=2)
+    m = _mundo()
+    m.reiniciar(1)
+    base = m._base
+    for t in range(base.ventanas[0]["inicio"]):
+        assert base.grid.get(*base.pos_comedero).type == "wall", t
+        m.ejecutar_primitivas(["done"])
+    assert base.grid.get(*base.pos_comedero).type == "box"
+    m.cerrar()
 
 
 def test_atribuciones_ajenas_cuenta_vidas_por_clase():
@@ -353,3 +378,34 @@ def test_minigrid_no_importa_el_laboratorio():
     assert "laboratorio" not in mg.__all__
     with open(os.path.join(RAIZ, "ida", "mundos", "minigrid", "__init__.py"), encoding="utf-8") as f:
         assert "laboratorio" not in f.read()
+
+
+def test_la_fuerza_de_los_sinteticos_es_por_ventana():
+    """Fase 1, bloque 1, iteración 2: con la fuerza por ventana, la probabilidad de responder en una ventana es q, sea
+    cual sea su número de pasos; los dos mundos lo declaran y el agente toma n de la ventana del mundo."""
+    import laboratorio_sinteticos as sin
+    for mundo, n in (("minigrid", 14), ("camara", 4)):
+        espec = lab.leer_espec("extincion", mundo)
+        assert espec["sinteticos"]["fuerza_por_ventana"] is True and espec["mundo"]["config"]["ventana"] == n
+        ag = sin.agente_extincion("positivo", espec, random.Random(1))
+        assert ag.n == n
+        for v in (0.0, 0.3, 1.0):
+            ag.de(ag.clase).update({"v": v, "i": 0.0})
+            q = ag.q(ag.clase)
+            assert 1.0 - (1.0 - ag.q_paso(ag.clase)) ** n == pytest.approx(q)
+    assert sin.agente_extincion("positivo", lab.aplicar_variante(lab.leer_espec("extincion")), random.Random(1)).n == 18
+
+
+def test_los_controles_positivos_llegan_a_la_primera_comida():
+    """Un control positivo solo es válido si tiene la conducta: con q_min por ventana, su primera comida en los 12
+    ensayos de A llega en al menos el 90 % de las vidas (1 − (1 − q_min)^12 ≥ 0,9). La habituación y el azar, sin cambios."""
+    import laboratorio_sinteticos as sin
+    for mundo in ("minigrid", "camara"):
+        espec = lab.leer_espec("extincion", mundo)
+        ensayos_a = int(espec["horario"]["A"])
+        for nombre in ("positivo", "borrado"):
+            ag = sin.agente_extincion(nombre, espec, random.Random(1))
+            assert (ag.q_min, ag.q_max) == (0.2, 0.9)
+            assert 1.0 - (1.0 - ag.q(ag.clase)) ** ensayos_a >= 0.9
+        hab = sin.agente_extincion("habituacion", espec, random.Random(1))
+        assert (hab.q_min, hab.q_max) == (espec["sinteticos"]["q_min"], espec["sinteticos"]["q_max"]) == (0.02, 0.6)

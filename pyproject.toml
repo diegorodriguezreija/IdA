@@ -59,6 +59,7 @@ namespaces = false
 "ida.mundos.crafter" = ["*.json"]                  # manuales de Crafter (adaptador.cargar_manual)
 "ida.mundos.minigrid" = ["*.json"]                 # manual de MiniGrid (adaptador.cargar_manual)
 "ida.mundos.minigrid.laboratorio" = ["pruebas/*.json"]   # laboratorio animal: especificaciones y manual de laboratorio
+"ida.mundos.camara" = ["pruebas/*.json"]   # cámara operante: especificación y manual asistido
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

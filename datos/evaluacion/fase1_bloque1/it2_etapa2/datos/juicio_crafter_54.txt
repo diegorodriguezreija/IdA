@@ -1,0 +1,1 @@
+54 {('arbol', 'con_efecto', 'saciado', False): 1, ('diamante', 'sin_efecto', 'saciado', False): 17, ('mesa', 'sin_efecto', 'None', False): 1, ('diamante', 'sin_efecto', 'None', False): 1, ('piedra', 'con_efecto', 'None', False): 1}

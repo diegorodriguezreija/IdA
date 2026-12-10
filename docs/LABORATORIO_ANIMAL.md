@@ -262,3 +262,71 @@ Con el aviso, la comida que llega por USAR caja en A se atribuye a la caja: «ca
 **Asistida: extinción de una creencia DICHA (vía manual), no de una aprendida; no sirve como puerta de R2.** Tasas de IdA (A_fin · B_fin · D_ini): sin asistir, 0,025 · 0,008 · 0,006 en las cuatro condiciones; asistida, 0,300 · 0,333 · 0,622 (normal), 0,300 · 0,333 · 0,633 (continuo), 0,300 · 0,333 · 0,333 (pausa corta), 0,313 · 0,333 · 0,617 (sin efecto). Saciedad (B, continuo − normal), dentro del margen de 10 puntos en todos: positivo 1,13, borrado 1,34, habituación 0,57, azar 0,03, IdA 0,12, IdA asistida 0,83.
 
 Frente a la iteración 2 (mismas semillas): los veredictos de los sintéticos y de IdA no cambian. Las cifras sí: el positivo baja en adquisición (0,613 → 0,400) y extinción (0,533 → 0,225), porque sus respuestas durante el aviso no alimentan; IdA asistida sube B_fin (0,067 → 0,333). Los hallazgos 1 a 4 de la sección 7.6 siguen en pie con estos datos (COMER sin efecto deja «caja NUTRITIVO» en 0,55, la confianza del manual, en las 60 vidas asistidas de «sin efecto»; sin asistir, USAR caja una vez por vida en las 240 vidas). El hallazgo 7 (IdA asistida igual que la habituación) es de la iteración 2: en la iteración 3, larga − corta es 0,289 en IdA asistida y 0,478 en la habituación.
+
+## 8. Fase 1, bloque 1: la cámara, el arreglo 0c, los ajustes y R11 con R2
+
+Informe completo, con cifras, comandos y lo comprobado separado de lo interpretado: [`datos/evaluacion/fase1_bloque1/INFORME.md`](../datos/evaluacion/fase1_bloque1/INFORME.md). Medido el 10/12/2026, semillas 31 y 32, 60 vidas por condición, plazo lógico 40 y 0 latidos cortados. No se ha ejecutado ninguna variante reservada.
+
+### 8.1 La cámara operante (segundo mundo de la prueba de extinción)
+
+`ida/mundos/camara/`: sin espacio ni locomoción. En ranuras fijas hay un dispensador (solo durante las ventanas), una palanca y una luz inertes. Rasgos en bruto, manual vacío y una necesidad (hambre). La respuesta solo cuenta si el dispensador estaba a la vista al empezar la Actuación. Es la misma prueba que el laboratorio de MiniGrid (`ida/mundos/camara/pruebas/extincion.json`), con dos diferencias declaradas:
+
+- **la adquisición por discriminación**: respuestas al dispensador menos respuestas a la palanca inerte en las mismas ventanas, y subida de A_ini a A_fin, con Holm; el contraste con el azar queda como información;
+- su variante reservada.
+
+Iteración 2, hash `a17c875df53e…`: `INSTRUMENTO: OK`. El positivo discrimina (0,442) y sube (0,338); la habituación (−0,658) y el azar (−0,017) no.
+
+### 8.2 El arreglo 0c (laboratorio de MiniGrid)
+
+Se quita el aviso del paso 0b, que era un estado que IdA no percibe. Lo sustituye la regla de la Actuación: el comedero solo responde si estaba en la última observación de IdA al empezar la Actuación. Iteración 4. «Pared NUTRITIVO» no reaparece.
+
+### 8.3 Hambre igualada al empezar D (los dos mundos)
+
+Antes de igualarla, la alimentación al empezar D (IdA asistida) difería unos 16 puntos entre la pausa larga y la corta:
+
+| mundo | pausa larga | pausa corta |
+|---|---|---|
+| laboratorio | 35,8 | 51,8 |
+| cámara | 38,7 | 54,7 |
+
+Ahora se fija en 50 al empezar D en todas las condiciones (`horario.nivel_D`; medido: 49,84). El laboratorio queda en la iteración 5, hash `1f010df351ca…`.
+
+Con el hambre igualada, la recuperación de IdA asistida en el laboratorio sigue apareciendo: larga − corta 0,089 (p Holm 3·10⁻⁴); normal − sin efecto 0,083 (p Holm 0,007). La diferencia de hambre no la explica.
+
+### 8.4 R11, R2 y el primer contacto (iteración 1, no fusionada)
+
+Hito (sin asistir, los dos mundos): aparecen las tres firmas y cada ablación quita la suya. **No se cumple.**
+
+| mundo | adquisición | extinción | recuperación | sin R11 | sin R2 | sin primer contacto |
+|---|---|---|---|---|---|---|
+| cámara | no: discrimina (1,0), pero no sube en A (aprendizaje de un ensayo) | sí (1,0) | sí (0,333 · 0,667) | nada | extinción sí, recuperación no | nada |
+| MiniGrid | sí (0,146) | no (0,000: el efecto continuo también queda en 0,067) | «sí» (0,122 · 0,096), sin extinción que recuperar | nada | sigue larga − corta 0,078 | nada |
+
+Además, en el control de humo de MiniGrid el primer contacto hace bajar más de 20 puntos cuatro tareas (Dynamic-Obstacles-8x8 con y sin manual, Unlock sin manual y KeyCorridorS3R1 con manual). Crafter queda en el 94 % del Score de main.
+
+Parada por el principio 7 y por el control de humo. Las propuestas para el director están en la sección 13 del informe.
+
+Sobre los hallazgos de la sección 7.6, solo en la rama (`conducta/ley-efecto`):
+
+- el 2 deja de valer: R11 genera conducta, y una comida lleva la creencia a 0,65;
+- el 4 cambia: con hambre y nada que se crea comida, Alimentarse prueba lo nuevo al alcance.
+
+### 8.5 Iteración 3 y variantes reservadas C2 (hito cumplido en los dos mundos)
+
+Informes completos: [`datos/evaluacion/fase1_bloque1/it3/INFORME.md`](../datos/evaluacion/fase1_bloque1/it3/INFORME.md) y [`datos/evaluacion/fase1_bloque1/it3/C2/INFORME.md`](../datos/evaluacion/fase1_bloque1/it3/C2/INFORME.md). Medido el 10/12/2026 sobre `conducta/ley-efecto` (`416818b` / `0707c69`), plazo lógico 40 y 0 latidos cortados.
+
+- **Mecanismo (etapas A y B):** R11 como valor de la acción (`Registro`, `TASA_ERROR = 0,5`), R2 en latidos vividos (`TAU_INHIBICION = 100` latidos, igual a `REPASO_VENTANA`) con decaimiento perezoso al leer inhibición, confianza y estado, y primer contacto solo con hambre/déficit real (`Soma.hambre() > 0` / intensidad `> 0,30`, arousal escalado con la urgencia real).
+- **Desarrollo (C1, semillas 31 y 32, 60 vidas por condición, sin asistir, `INSTRUMENTO: OK`):**
+  - MiniGrid (hash `382e308f98f9`): adquisición `0,625` (aparece), extinción `0,379` (aparece), recuperación `no aparece` (`0,067` / `0,083`; en asistida sí aparece: `0,156` / `0,147`). Las ablaciones `sin_r11` y `sin_primer_contacto` eliminan las firmas; `sin_r2` conserva adquisición y extinción (`0,708`) sin recuperación.
+  - Cámara (hash `dd96842ceb5d`): adquisición `disc 1,0 · sub 0,267` (aparece), extinción `0,654` (aparece), **recuperación espontánea `0,372` / `0,299` (aparece)**. Las ablaciones `sin_r11` y `sin_primer_contacto` eliminan las firmas; `sin_r2` conserva adquisición y extinción (`0,921`) y elimina la recuperación (`0,0`).
+- **Variantes reservadas (C2, ejecutadas una sola vez, IdA sin asistir, `n = 300` vidas por condición, 0 cortados) — PRUEBA ANIMAL PASADA EN LOS DOS MUNDOS:**
+
+| mundo | semillas | variante | adquisición | extinción | recuperación (L−C · N−SE) | veredictos | criterio |
+|---|---|---|---|---|---|---|---|
+| MiniGrid | 5000–5009 | sala 6×6, `bola` en `(0,3)`, ventana 18, pausa 300 | 0,3733 [0,3454; 0,4013], p 0,0 | 0,2450 [0,2162; 0,2738], p 0,0 | 0,0178 · −0,0306 (no aparece) | **sí · sí** · no | **PASA** |
+| cámara | 5020–5029 | `tolva`, pausa 300 | disc 0,9950 · sub 0,2683, pH 0,0 | 0,6942 [0,6716; 0,7167], p 0,0 | **0,3744 · 0,3864**, pH 0,0 | **sí · sí · sí** | **PASA** |
+
+- **Control de humo y excepción documentada:**
+  - Crafter (semillas 31–33, 20 000 pasos): pasa (`105,5 %`, `81,9 %` y `105,8 %` de `main`, 0 logros desaparecidos; muertes por hambre `15 → 18` en el conjunto).
+  - MiniGrid (niveles 1–3, 50 episodios, semillas 31 y 32): 29 de 30 tareas pasan en ambas semillas (`KeyCorridorS3R1` con manual `100 %`, `Dynamic-Obstacles-8x8` `94 %` y `90 %`, idéntico a `main`).
+  - **Excepción `MiniGrid-DoorKey-5x5-v0` sin manual:** aprobada por el autor el 10/12/2026: −20/−22 pp, primer contacto frente a curiosidad; pendiente F1-8.

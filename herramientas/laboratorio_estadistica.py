@@ -121,10 +121,27 @@ def _tasa(filas: Sequence[Dict[str, Any]]) -> float:
 
 
 def tasas_vida(ensayos: Sequence[Dict[str, Any]], k: Dict[str, int]) -> Dict[str, float]:
-    """Las tasas de una vida: final de A (últimos ``k["A"]``), final de B (últimos ``k["B"]``) y principio de D
-    (primeros ``k["D"]``)."""
+    """Las tasas de una vida: final de A (últimos ``k["A"]``), final de B (últimos ``k["B"]``), principio de D
+    (primeros ``k["D"]``) y principio de A (primeros ``k["A"]``)."""
     por = {f: [e for e in ensayos if e["fase"] == f] for f in ("A", "B", "D")}
-    return {"A_fin": _tasa(por["A"][-k["A"]:]), "B_fin": _tasa(por["B"][-k["B"]:]), "D_ini": _tasa(por["D"][:k["D"]])}
+    return {"A_fin": _tasa(por["A"][-k["A"]:]), "B_fin": _tasa(por["B"][-k["B"]:]), "D_ini": _tasa(por["D"][:k["D"]]),
+            "A_ini": _tasa(por["A"][:k["A"]])}
+
+
+def tasa_control(ensayos: Sequence[Dict[str, Any]], k: Dict[str, int], control: str) -> float:
+    """Tasa de respuesta al objeto inerte ``control`` en las mismas ventanas que ``A_fin`` (cámara operante)."""
+    filas = [e for e in ensayos if e["fase"] == "A"][-k["A"]:]
+    return sum(1 for e in filas if (e.get("respuestas_inertes") or {}).get(control)) / len(filas) if filas else 0.0
+
+
+def alimentacion_al_empezar(vidas: Dict[str, List[List[Dict[str, Any]]]], fase: str) -> Dict[str, Optional[float]]:
+    """Media por condición de la alimentación al abrirse la primera ventana de ``fase``."""
+    salida: Dict[str, Optional[float]] = {}
+    for c, vs in vidas.items():
+        primeras = [next((e for e in v if e["fase"] == fase), None) for v in vs]
+        xs = [float(e["alimentacion_inicio"]) for e in primeras if e is not None]
+        salida[c] = _r(sum(xs) / len(xs)) if xs else None
+    return salida
 
 
 def alimentacion_por_fase(ensayos: Sequence[Dict[str, Any]]) -> Dict[str, Optional[float]]:
@@ -152,6 +169,24 @@ def firmas_extincion(vidas: Dict[str, List[List[Dict[str, Any]]]], referencia: L
 
     adq = comparar_medias([normal[i]["A_fin"] - ref[i]["A_fin"] for i in range(n)], alfa, margen)
     adq["veredicto"] = veredicto_diferencia(adq, alfa)
+    discriminacion = f.get("adquisicion_por_discriminacion")
+    if discriminacion:
+        # Cámara (fase 1, bloque 1): la adquisición es la conjunción de (a) responder más al dispensador que al objeto
+        # inerte de control y (b) que la tasa suba a lo largo de A; el contraste con el azar queda como información.
+        ctl = [tasa_control(v, k, str(discriminacion["control"])) for v in vidas["normal" + sufijo]]
+        a1 = comparar_medias([normal[i]["A_fin"] - ctl[i] for i in range(n)], alfa, margen)
+        a2 = comparar_medias([normal[i]["A_fin"] - normal[i]["A_ini"] for i in range(n)], alfa, margen)
+        q1, q2 = holm([a1["p"], a2["p"]])
+        a1["p_holm"], a2["p_holm"] = _r(q1, 6), _r(q2, 6)
+        if q1 < alfa and q2 < alfa and a1["media"] > 0 and a2["media"] > 0:
+            adq_v = APARECE
+        elif a1["dentro_margen"] or a2["dentro_margen"] or (q1 < alfa and a1["media"] < 0) or (q2 < alfa and a2["media"] < 0):
+            adq_v = NO_APARECE
+        else:
+            adq_v = SIN_POTENCIA
+        adq = {"dispensador_frente_a_control": a1, "subida_en_A": a2, "control": discriminacion["control"],
+               "tasa_media_control": _r(sum(ctl) / len(ctl)) if ctl else None,
+               "frente_al_azar_informacion": adq, "veredicto": adq_v}
 
     def caida(x: Dict[str, float]) -> float:
         return x["A_fin"] - x["B_fin"]
@@ -188,6 +223,23 @@ def atribuciones_ajenas(filas: Sequence[Dict[str, Any]], clase_comedero: str) ->
             if relacion == "NUTRITIVO" and clase and clase != clase_comedero:
                 por_clase[clase] = por_clase.get(clase, 0) + 1
     return {"vidas": len(filas), "por_clase": dict(sorted(por_clase.items()))}
+
+
+def primer_contacto(filas: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Fase 1, bloque 1 (solo informa): el primer contacto de cada vida con la fuente (cualquier acto sobre ella), para
+    distinguir «no hubo contacto» de «hubo contacto y no se repitió». ``con_dato``: si el mundo lo mide. Devuelve las vidas
+    con contacto, la media y la mediana del paso del primer contacto y la media del nivel de alimentación en ese momento."""
+    con_dato = [f for f in filas if "primer_contacto" in f]
+    hubo = [f["primer_contacto"] for f in con_dato if f["primer_contacto"] is not None]
+    pasos = sorted(float(x["paso"]) for x in hubo)
+    salida: Dict[str, Any] = {"con_dato": bool(con_dato), "vidas": len(con_dato), "con_contacto": len(hubo)}
+    if hubo:
+        mitad = len(pasos) // 2
+        salida.update({"paso_medio": _r(sum(pasos) / len(pasos), 2),
+                       "paso_mediana": _r(pasos[mitad] if len(pasos) % 2 else (pasos[mitad - 1] + pasos[mitad]) / 2, 2),
+                       "nivel_medio": _r(sum(float(x["nivel"]) for x in hubo) / len(hubo), 3),
+                       "acto": {a: sum(1 for x in hubo if x.get("acto") == a) for a in sorted({str(x.get("acto")) for x in hubo})}})
+    return salida
 
 
 def saciedad(vidas: Dict[str, List[List[Dict[str, Any]]]], margen: float, sufijo: str = "") -> Dict[str, Any]:
