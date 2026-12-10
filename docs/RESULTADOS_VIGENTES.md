@@ -6,7 +6,7 @@
 
 | Evaluación | Score | Reward | Semillas | Informe |
 |---|---|---|---|---|
-| **Reservada tras la fase B** (`main`, 6/12/2026) | **20,80 %** ± 0,60 (IC 95 % bootstrap 20,31–21,26) | 8,18 ± 0,19 | 2000–2009, 1 M de pasos del entorno, 3445 episodios | [`CIERRE_FASE.md`](historico/CIERRE_FASE.md#evaluación-reservada) |
+| **Reservada tras la fase B** (`main`, 6/12/2026) | **20,74 % ± 0,60** por semilla, la cifra del ranking (20,80 % con todos los episodios; IC 95 % bootstrap 20,31–21,26); código `crafter-publicacion-v2` | 8,18 ± 0,19 | 2000–2009, 1 M de pasos del entorno, 3445 episodios | [`CIERRE_FASE.md`](historico/CIERRE_FASE.md#evaluación-reservada) |
 | Publicada (M7, ranking de Crafter) | 17,49 % ± 0,79 por semilla (17,53 % con todos los episodios) | 7,49 ± 0,18 | 1000–1009, 1 M de pasos del entorno, 3523 episodios | [`M7_RESULTADOS.md`](historico/M7_RESULTADOS.md), [revisión R1](historico/R1_REVISION.md) |
 
 Sin entrenamiento, con la escena simbólica y un manual de 62 hechos ([entrada declarada](historico/M7_PROTOCOLO.md#entrada-declarada-completa-tras-r1)). Crafter es ahora un control de que nada se rompe; no se persigue su Score. Reservadas aún sin usar: 4000–4009.
