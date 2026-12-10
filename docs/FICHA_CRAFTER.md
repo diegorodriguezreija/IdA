@@ -50,6 +50,16 @@ This PR adds **IdA** to the External Knowledge table.
 
 ---
 
+## Actualización v2 (10/12/2026)
+
+Fila nueva para la tabla del PR (sustituye a la de M7):
+
+```markdown
+| IdA | 20.7±0.6 | 8.2±0.2 | Symbolic view, Crafter paper, hand design | 0 | [diegorodriguezreija/IdA](https://github.com/diegorodriguezreija/IdA) |
+```
+
+Valores exactos: Score 20.74% ± 0.60 (media por semilla, `n - 1`), Reward 8.18 ± 0.19, semillas 2000–2009, 3445 episodios, `scores/crafter_noreward-ida_v2.json`, etiqueta `crafter-publicacion-v2` (commit `2c0313a`). El comentario publicado en el PR está en el informe de la conversación del 10/12/2026.
+
 ## Para el autor
 
 Enviado desde la web de GitHub (edición del README con fork automático). Si los mantenedores piden cambios, se responden en el propio PR.
