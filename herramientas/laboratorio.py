@@ -160,9 +160,9 @@ ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto")
 def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
     """Las ablaciones de la parte C (fase 1, bloque 1), escritas antes de medir. Apaga el interruptor en este proceso y
     devuelve los cambios del Perfil que la acompañan:
-    - ``sin_r11``: la confirmación de antes (``Proposicion.LEY_DEL_EFECTO``) y peso_experiencia = 0 (sin el sesgo del
-      Tribunal); el primer contacto sigue.
-    - ``sin_r2``: el borrado de antes (``Proposicion.INHIBICION``).
+    - ``sin_r11``: sin valor de la acción (``Proposicion.LEY_DEL_EFECTO``; iteración 2: R11 vive en el ``Registro``) y
+      peso_experiencia = 0 (sin el sesgo del Tribunal); la creencia sigue su curso y el primer contacto sigue.
+    - ``sin_r2``: el borrado de antes en la creencia y en el valor de la acción (``Proposicion.INHIBICION``).
     - ``sin_primer_contacto``: ``Alimentarse.PRIMER_CONTACTO``."""
     if ablacion is None:
         return None

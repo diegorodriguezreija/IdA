@@ -1,6 +1,6 @@
 {
  "prueba": "extincion",
- "iteracion_diseno": 8,
+ "iteracion_diseno": 9,
  "regla": "R2 (paso 2 de la fase 1)",
  "referentes": [
   "Skinner (1938), extinción operante",
@@ -189,14 +189,45 @@
  },
  "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde la suya por equivalencia (IC dentro del margen) y conserva las demás (p < 0,01). Si no, el instrumento no sirve.",
  "ablacion_del_mecanismo": {
-  "parte": "Fase 1, bloque 1, parte C: R11 (la ley del efecto, con el primer contacto) y R2 (la extinción como aprendizaje nuevo). Escrito antes de medir los datos que cuentan.",
+  "parte": "Fase 1, bloque 1: R11 (la ley del efecto, como valor de la acción, con el primer contacto) y R2 (la extinción como aprendizaje nuevo). Parte C escrita antes de medir; revisada en la iteración 2, etapa 3, antes de medir (ver «mecanismo»).",
   "hito": "Sin asistir, semillas 31 y 32, en los dos mundos: adquisición, extinción y recuperación espontánea aparecen (firmas de esta especificación), y cada ablación quita la suya.",
   "ablaciones": {
-   "sin_r11": "Proposicion.LEY_DEL_EFECTO = False (la confirmación de antes: +0,15 × (1 − c_exp), sin contar lo esperado) y peso_experiencia = 0 (sin el sesgo del Tribunal). El primer contacto sigue. Esperado: la adquisición desaparece (una comida no basta para creer y lo ya probado no se vuelve a probar).",
-   "sin_r2": "Proposicion.INHIBICION = False (el borrado de antes: c_exp × 0,7 − 0,05 en cada fallo). Esperado: la recuperación espontánea desaparece y la extinción sigue.",
+   "sin_r11": "Proposicion.LEY_DEL_EFECTO = False: sin valor de la acción (ni sube ni se inhibe), y peso_experiencia = 0 (sin el sesgo del Tribunal). La creencia sigue su curso y el primer contacto sigue. Esperado: la adquisición desaparece (una comida no basta para creer y lo ya probado no se vuelve a probar).",
+   "sin_r2": "Proposicion.INHIBICION = False: el borrado de antes en la creencia (c_exp × 0,7 − 0,05 por fallo) y el de Rescorla y Wagner en el valor de la acción (baja TASA_ERROR × lo esperado). Esperado: la recuperación espontánea desaparece y la extinción sigue.",
    "sin_primer_contacto": "Alimentarse.PRIMER_CONTACTO = False. Esperado: no hay primer contacto con hambre por COMER sobre lo nuevo; sin él, no hay adquisición."
   },
-  "como": "herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --ablacion <nombre> (sin asistir), semillas 31 y 32; el resumen las da como ida_<nombre>."
+  "como": "herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --ablacion <nombre> (sin asistir), semillas 31 y 32; el resumen las da como ida_<nombre>.",
+  "mecanismo": {
+   "iteracion": "Fase 1, bloque 1, iteración 2, etapa 3 (decisión del director): escrito antes de medir los datos que cuentan.",
+   "r11": "R11 va en el VALOR DE LA ACCIÓN (Registro, por verbo y clase): sube con el error de predicción, TASA_ERROR × (1 − neto), cuando el acto sació una necesidad nutritiva. Con la necesidad activa, una cosa de la clase cuenta como comestible en cada encuentro (desde que entra a la vista hasta que sale) con probabilidad igual al valor neto, aunque la creencia NUTRITIVO no llegue al umbral (operador lineal de Bush y Mosteller, 1951; control habitual frente al dirigido a la meta, Dickinson, 1985; Daw, Niv y Dayan, 2005). La creencia sigue su curso, el de main: +0,15 × (1 − c) por comida; una sola comida no la lleva al umbral (R7).",
+   "r2": "R2, la misma en la creencia y en el valor de la acción: un fallo con evidencia no resta de lo excitatorio; lo inhibitorio crece con lo esperado × TASA_ERROR × (1,5 − persistencia del arquetipo) y se debilita con el tiempo, × exp(−Δt / TAU_INHIBICION), con Δt en primitivas ejecutadas (el reloj del cuerpo). Sin adquisición no hay extinción: si la creencia no tiene nada aprendido ni dicho (ninguna confirmación de esta vida, ni manual, ni herencia), un fallo es evidencia en contra con el curso de main (c_exp × 0,7 − 0,05); en el valor de la acción, sin valor no hay nada que inhibir.",
+   "primer_contacto": "3c: (a) en MiniGrid, rasgo en bruto «agente» = 1 para lo que se ha visto cambiar de sitio entre dos observaciones sin que el cuerpo lo llevara (no se prueba un agente); (b) con una fuente nutritiva creída (memoria o manual, se vea o no), cada cosa nueva se prueba en un encuentro con probabilidad max(PRUEBA_MIN, 1 − u · (1 + cerca · segura) / 2): u, la urgencia (intensidad del impulso, o el hambre del soma); cerca, la proximidad de la fuente más cercana a la vista (0 si no se ve); segura, 1 − su peligro; sin fuente conocida, como antes; (c) lo intentado (un COMER de esta vida sobre la clase, ejecutado o no, con evidencia o sin ella) no se vuelve a probar.",
+   "parametros": {
+    "TASA_ERROR": {
+     "valor": 0.5,
+     "argumento": "La mitad del error de predicción: ni se ignora un efecto (0) ni lo fija uno solo (1). Es el valor de TASA_EXCITACION de la iteración 1, escogido antes de medir con este argumento. R2 es simétrica de R11 («un fallo también cuenta»): la misma tasa para los dos signos del error. Sustituye a TASA_INHIBICION = 0,35, que era la beta del control positivo."
+    },
+    "TAU_INHIBICION": {
+     "valor": 50,
+     "unidad": "primitivas ejecutadas",
+     "argumento": "Lo que tarda lo inhibido en recuperarse es lo que tarda un lugar visitado en volver a ser nuevo (Valoracion.OLVIDO_NOVEDAD = 50 primitivas), con el mismo reloj (la copia eferente del Motor). La extinción y la habituación son decrementos aprendidos de la respuesta que se recuperan solos con el tiempo (Pavlov, 1927; Thompson y Spencer, 1966; Rankin y colaboradores, 2009). Sustituye a TAU_INHIBICION = 150 latidos, igual en cifra a la tau del control positivo."
+    },
+    "PRUEBA_MIN": {
+     "valor": 0.1,
+     "argumento": "La exploración de referencia de una política ε-voraz (Sutton y Barto, 2018, sección 2.3): explotar casi siempre sin dejar de muestrear."
+    },
+    "confirmacion_de_la_creencia": {
+     "valor": 0.15,
+     "argumento": "La de main (Proposicion.confirmar), sin cambios."
+    },
+    "persistencia": {
+     "valor": "× (1,5 − responsabilidad del arquetipo)",
+     "argumento": "El rasgo del arquetipo que modula lo inhibitorio, como en la iteración 1 (Equilibrado: × 1)."
+    }
+   },
+   "rasgo_del_arquetipo": "La persistencia (responsabilidad) modula lo inhibitorio; ningún otro rasgo modula este mecanismo.",
+   "variante_reservada": "La comprobación decisiva de TAU_INHIBICION: otra longitud de pausa, una sola vez y solo si el hito sale en los dos mundos."
+  }
  },
  "lo_esperable_hoy": "Primera comprobación (informe del 9/12/2026): sin asistir, IdA da como mucho una respuesta por vida (no adquiere). COMER sin efecto no refuta NUTRITIVO (motor.py, juzgar; proposiciones.py, aprender).",
  "contexto": "Renovación (ABA): no se mide.",
