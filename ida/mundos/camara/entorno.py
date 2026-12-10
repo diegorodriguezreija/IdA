@@ -67,7 +67,8 @@ def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int,
     """Instante (pasos dados) -> alimentación fijada (float, o dict constante -> float si la fase declara ``niveles``):
     las fases con ``nivel`` o ``niveles`` fijan las necesidades al empezar (antes de su primer intervalo). Es la
     privación controlada del experimentador: la misma en todas las condiciones."""
-    t, salida, n = 0, {}, 0
+    t, n = 0, 0
+    salida: Dict[int, Any] = {}
     for f in fases:
         if "niveles" in f:
             salida[t] = {str(k): float(v) for k, v in dict(f["niveles"]).items()}
@@ -129,6 +130,7 @@ class Caja:
         if len(set(ocupadas)) != len(ocupadas) or not all(0 <= r < self.ranuras for r in ocupadas):
             raise ValueError(f"ranuras repetidas o fuera de 0..{self.ranuras - 1}: {ocupadas}")
         self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
+        self.nivel: float = self.nivel_inicial
         self.niveles: Dict[str, float] = {}
         self._saciadas: set[str] = set()
         self.reiniciar()

@@ -289,7 +289,9 @@ class Organismo:
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
                                    sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"),
                                    juicio=c.get("juicio"), sin_evidencia=c.get("sin_evidencia"),
-                                   subieron=self._subieron(c.get("delta", {})), persistencia=self.arquetipo.responsabilidad)
+                                   subieron=self._subieron(c.get("delta", {}), ctx.onda),
+                                   persistencia=self.arquetipo.responsabilidad,
+                                   activas=self._necesidades_activas(ctx.onda))
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
@@ -364,10 +366,18 @@ class Organismo:
         con ``rasgo`` «nutritivo»), es decir, si esa necesidad bajó."""
         return any(float(delta.get(k, 0.0)) > 0.0 for n in self.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes)
 
-    def _subieron(self, delta: Dict[str, float]) -> Tuple[str, ...]:
-        """R11 (d), fase 1, bloque 1: las necesidades del Perfil que subieron con el efecto (alguna de sus constantes
-        subió), en el orden del Perfil."""
-        return tuple(n.nombre for n in self.perfil.necesidades if any(float(delta.get(k, 0.0)) > 0.0 for k in n.constantes))
+    def _subieron(self, delta: Dict[str, float], onda: Optional[Onda] = None) -> Tuple[str, ...]:
+        """R11 (d) y paso 1c: las necesidades del Perfil que subieron con el efecto (alguna de sus constantes subió,
+        en ``Efecto.delta`` o en el ``delta`` de la interocepción de ``onda``), en el orden del Perfil."""
+        d_inter = {k: float(p.carga.get("delta", 0.0)) for k, p in onda.ev("Interocepcion").items()} if onda is not None else {}
+        return tuple(n.nombre for n in self.perfil.necesidades
+                     if any(float(delta.get(k, 0.0)) > 0.0 or d_inter.get(k, 0.0) > 0.0 for k in n.constantes))
+
+    def _necesidades_activas(self, onda: Onda) -> Tuple[str, ...]:
+        """Paso 1c: las necesidades nutritivas del Perfil con déficit al evaluar el efecto."""
+        inter = {k: float(p.carga.get("valor", 100.0)) for k, p in onda.ev("Interocepcion").items()}
+        return tuple(n.nombre for n in self.perfil.necesidades
+                     if n.rasgo == "nutritivo" and (n.deficit(inter) or 0.0) > 0.0)
 
     def _dormir(self, ctx: Contexto) -> None:
         """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar."""

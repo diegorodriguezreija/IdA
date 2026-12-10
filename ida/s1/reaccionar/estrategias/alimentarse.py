@@ -4,8 +4,10 @@ from typing import Dict, Hashable, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
+from ida.s1.interpretar.apetencia import satisface_de
 from ida.s1.comun import (
     SATISFACE_MIN,
     Comestible,
@@ -103,29 +105,37 @@ class Alimentarse(Definicion):
         encuentros[clave] = (ctx.latido, decision)
         return decision
 
-    def _habito(self, ctx: Contexto, o: Pieza) -> bool:
-        """3a: si en este encuentro la cosa cuenta como comestible por el valor de COMER sobre su clase."""
+    def _habito(self, ctx: Contexto, o: Pieza, impulso: Optional[str] = None) -> bool:
+        """3a / paso 1c: si en este encuentro la cosa cuenta como comestible por el valor de COMER sobre su clase
+        (específico de ``impulso`` cuando se distinguen necesidades)."""
         if not ctx.con_experiencia or not ctx.memoria.activa or Verbo.COMER not in ctx.verbos:
             return False
-        v = ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido)
-        return v > 0.0 and self._sorteo(ctx, ("habito", o.clase), v)
+        v = ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido, necesidad=impulso)
+        clave: Hashable = ("habito", impulso, o.clase) if impulso is not None else ("habito", o.clase)
+        return v > 0.0 and self._sorteo(ctx, clave, v)
 
-    def _con_habito(self, ctx: Contexto, comestible: Comestible) -> Comestible:
-        return lambda o: comestible(o) or self._habito(ctx, o)
+    def _con_habito(self, ctx: Contexto, comestible: Comestible, impulso: Optional[str] = None) -> Comestible:
+        return lambda o: comestible(o) or self._habito(ctx, o, impulso)
 
     @staticmethod
     def _fuentes(ctx: Contexto, impulso: Optional[str]) -> List[str]:
-        """3c-b: las clases que se creen nutritivas (``Valoracion.cree``: confianza ≥ 0,5, sin refutar), no peligrosas y, si
-        la memoria sabe a qué necesidad sirve cada clase (``satisface``), de la del impulso."""
+        """3c-b / paso 1c: las clases que se creen nutritivas (``Valoracion.cree``: confianza ≥ 0,5, sin refutar) o tienen
+        valor de hábito positivo para ``impulso``, no peligrosas y, si la memoria sabe a qué necesidad sirve cada clase
+        (``satisface``), de la del impulso."""
         satisface = ctx.memoria.seccion("satisface") if impulso and ctx.memoria.tiene_seccion("satisface") else None
-        fuentes = []
+        fuentes: set[str] = set()
         for (clase, rel), p in ctx.memoria.saber.items():
             if (rel != Relacion.NUTRITIVO or p.confianza_en(ctx.latido) < 0.5
                     or p.estado(ctx.latido) == EstadoSaber.REFUTADA or ctx.memoria.peligrosa(clase, ctx.latido)):
                 continue
             if satisface is not None and satisface.estimacion_satisface(clase, impulso) < SATISFACE_MIN:   # type: ignore[attr-defined]
                 continue
-            fuentes.append(clase)
+            fuentes.add(clase)
+        if impulso is not None and Proposicion.APETITO_ESPECIFICO:
+            for (verbo, clase), _ in ctx.memoria.registros.items():
+                if verbo == Verbo.COMER and not ctx.memoria.peligrosa(clase, ctx.latido):
+                    if ctx.memoria.valor_accion(Verbo.COMER, clase, ctx.latido, necesidad=impulso) > 0.0:
+                        fuentes.add(clase)
         return sorted(fuentes)
 
     def _prob_probar(self, ctx: Contexto, impulso: Optional[str]) -> float:
@@ -142,11 +152,16 @@ class Alimentarse(Definicion):
         """Criterio de elección del objeto. Un mundo puede ampliarlo con una estrategia propia."""
         return _rechazado(ctx, o)
 
-    # --- paso 0b: por necesidad ---------------------------------------------------------------
+    # --- paso 0b y paso 1c: por necesidad -----------------------------------------------------
     @staticmethod
     def _por_necesidad(ctx: Contexto) -> bool:
-        """B6: si ``Apetencia`` ha emitido piezas en este latido (la aliestesia ha valorado algo a la vista)."""
-        return bool(ctx.onda.ev("Apetencia"))
+        """B6 / paso 1c: si el organismo distingue necesidades (``Apetencia`` emitió piezas o su sección «satisface» está
+        activa en memoria). Con ``APETITO_ESPECIFICO`` apagado (ablación), False."""
+        if not Proposicion.APETITO_ESPECIFICO:
+            return False
+        return bool(ctx.onda.ev("Apetencia")) or (
+            ctx.memoria.tiene_seccion("satisface") and ctx.memoria.seccion("satisface").activa
+        )
 
     @staticmethod
     def _apetencia(ctx: Contexto, o: Pieza) -> Optional[Pieza]:
@@ -155,8 +170,12 @@ class Alimentarse(Definicion):
     def _comestible(self, ctx: Contexto, impulso: str) -> Comestible:
         def comestible(o: Pieza) -> bool:
             a = self._apetencia(ctx, o)
-            return a is not None and float(a.carga["satisface"].get(impulso, 0.0)) >= SATISFACE_MIN
-        return self._con_habito(ctx, comestible)
+            if a is not None:
+                return float(a.carga["satisface"].get(impulso, 0.0)) >= SATISFACE_MIN
+            if _nutritivo(o) and ctx.memoria.tiene_seccion("satisface"):
+                return float(satisface_de(ctx, o).get(impulso, 0.0)) >= SATISFACE_MIN
+            return False
+        return self._con_habito(ctx, comestible, impulso)
 
     def _deseo(self, ctx: Contexto, o: Pieza) -> float:
         a = self._apetencia(ctx, o)
@@ -193,7 +212,8 @@ class Alimentarse(Definicion):
             return []                       # neofobia: con comida conocida a la vista, lo nuevo no se prueba
         nuevas = sorted((o for o in objetos(ctx) if al_alcance(o) and not comestible(o) and o.rasgo("agente") < 0.5
                          and o.rasgo("peligro") < 0.3 and not ctx.memoria.peligrosa(o.clase)
-                         and not ctx.memoria.probada(o.clase, Relacion.NUTRITIVO) and not self._se_cree_comida(ctx, o)
+                         and not ctx.memoria.probada(o.clase, Relacion.NUTRITIVO, necesidad=impulso)
+                         and not self._se_cree_comida(ctx, o)
                          and not self.rechaza(ctx, o)),
                         key=lambda o: o.id)
         if not nuevas:
@@ -246,17 +266,22 @@ class Alimentarse(Definicion):
             return self._probar(ctx, comestible, self._intensidad(ctx, impulso), impulso)
         if paso == COMER:
             aceptables, _ = _al_alcance(ctx, self.rechaza, comestible)
-            cerca = mejor(aceptables, lambda o: self._deseo(ctx, o) - o.rasgo("peligro"))
+            cerca = mejor(aceptables, lambda o: max(
+                self._deseo(ctx, o), ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido, necesidad=impulso)
+            ) - o.rasgo("peligro"))
             if cerca is not None:
                 return Propuesta(Verbo.COMER, cerca.id, acotar(0.35 + 0.6 * ganas), 0.7, f"comer {cerca.clase}", clase=cerca.clase)
         if paso == ACERCARSE:
             vista = mejor(_aceptables_a_la_vista(ctx, self.rechaza, comestible),
-                          lambda o: self._deseo(ctx, o) * o.rasgo("proximidad") - o.rasgo("peligro"))
+                          lambda o: max(
+                              self._deseo(ctx, o), ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido, necesidad=impulso)
+                          ) * o.rasgo("proximidad") - o.rasgo("peligro"))
             if vista is not None:
                 lugar = _hacia(ctx, vista)
                 if lugar is not None:
                     a = self._apetencia(ctx, vista)
-                    s = float(a.carga["satisface"].get(impulso, 0.0)) if a is not None else 0.0
+                    s_ap = float(a.carga["satisface"].get(impulso, 0.0)) if a is not None else 0.0
+                    s = max(s_ap, ctx.memoria.valor_accion(Verbo.COMER, vista.clase, ctx.latido, necesidad=impulso))
                     return Propuesta(Verbo.MOVER, lugar.id, acotar(0.25 + 0.6 * ganas * s), 0.6, f"acercarse a {vista.clase}", clase=lugar.clase)
             destino = self._destino_olor(ctx, impulso)
             if destino is not None:

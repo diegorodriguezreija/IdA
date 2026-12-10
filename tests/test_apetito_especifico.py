@@ -93,3 +93,72 @@ def test_mundo_camara_extincion_sin_cambios() -> None:
     m = MundoCamara()
     assert len(m.perfil.necesidades) == 1
     assert m.registro().opcionales == []
+
+
+def test_valor_accion_y_probada_por_necesidad() -> None:
+    from ida.nucleo.memoria import Memoria
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    from ida.nucleo.vocabulario import Relacion, Verbo
+
+    mem = Memoria("completa")
+    mem.aprender(Verbo.COMER, "comedero", {"alimentacion": 2.0}, None, None, True, 1, subieron=("hambre",), activas=("hambre",))
+    assert mem.valor_accion(Verbo.COMER, "comedero", 1, necesidad="hambre") > 0.0
+    assert mem.valor_accion(Verbo.COMER, "comedero", 1, necesidad="sed") == 0.0
+    # Ablación: sin APETITO_ESPECIFICO devuelve el valor global para cualquier necesidad
+    try:
+        Proposicion.APETITO_ESPECIFICO = False
+        assert mem.valor_accion(Verbo.COMER, "comedero", 1, necesidad="sed") > 0.0
+    finally:
+        Proposicion.APETITO_ESPECIFICO = True
+
+    # Probada por necesidad: probar bebedero con hambre activa no lo marca probado para sed
+    mem.aprender(Verbo.COMER, "bebedero", {}, None, None, False, 2, juicio="sin_efecto", activas=("hambre",))
+    assert mem.probada("bebedero", Relacion.NUTRITIVO, necesidad="hambre") is True
+    assert mem.probada("bebedero", Relacion.NUTRITIVO, necesidad="sed") is False
+
+
+def test_sin_evidencia_saciado_por_necesidad() -> None:
+    from types import SimpleNamespace
+
+    from ida.core.actuar.actuador import sin_evidencia_nutritiva
+    from ida.nucleo.memoria import Memoria
+    from ida.nucleo.mundo import Necesidad, Perfil
+    from ida.nucleo.pieza import Pieza
+    from ida.s1.interpretar.apetencia import Aliestesia
+
+    perfil = Perfil(
+        necesidades=(
+            Necesidad("hambre", ("comida",), 95.0, "nutritivo"),
+            Necesidad("sed", ("agua",), 95.0, "nutritivo"),
+        ),
+    )
+    mem = Memoria("completa")
+    sec = Aliestesia()
+    sec.aprender_satisface("agua", {"hambre": False, "sed": True})
+    sec.aprender_satisface("agua", {"hambre": False, "sed": True})
+    sec.aprender_satisface("vaca", {"hambre": True, "sed": False})
+    sec.aprender_satisface("vaca", {"hambre": True, "sed": False})
+    mem.registrar_seccion("satisface", "Apetencia", sec)
+
+    piezas = {
+        "Interocepcion": {
+            "comida": Pieza("comida", "Interocepcion", carga={"valor": 50.0}),
+            "agua": Pieza("agua", "Interocepcion", carga={"valor": 100.0}),
+        },
+        "Exterocepcion": {
+            "agua_1": Pieza("agua_1", "Exterocepcion", carga={"clase": "agua", "rasgos": {"agente": 0.0}}),
+            "vaca_1": Pieza("vaca_1", "Exterocepcion", carga={"clase": "vaca", "rasgos": {"agente": 0.0}}),
+            "palanca_1": Pieza("palanca_1", "Exterocepcion", carga={"clase": "palanca", "rasgos": {"agente": 0.0}}),
+        },
+    }
+    ctx = SimpleNamespace(onda=SimpleNamespace(ev=lambda c: piezas.get(c, {})), memoria=mem, perfil=perfil)
+    # agua satisface sed (llena) -> saciado
+    assert sin_evidencia_nutritiva(ctx, "agua_1") == "saciado"  # type: ignore[arg-type]
+    # vaca (sin agente aquí) satisface hambre (no llena) -> evidencia real (None)
+    assert sin_evidencia_nutritiva(ctx, "vaca_1") is None  # type: ignore[arg-type]
+    # palanca (desconocida) con hambre no llena -> evidencia real (None)
+    assert sin_evidencia_nutritiva(ctx, "palanca_1") is None  # type: ignore[arg-type]
+    # Con ambas llenas -> saciado siempre
+    piezas["Interocepcion"]["comida"] = Pieza("comida", "Interocepcion", carga={"valor": 100.0})
+    assert sin_evidencia_nutritiva(ctx, "palanca_1") == "saciado"  # type: ignore[arg-type]
+
