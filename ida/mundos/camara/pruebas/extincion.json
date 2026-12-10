@@ -189,7 +189,16 @@
    "descripcion": "política aleatoria uniforme sobre las 10 primitivas de la cámara, con un generador distinto del de la referencia (derivar(9))"
   }
  },
- "ablacion_del_mecanismo": null,
+ "ablacion_del_mecanismo": {
+  "parte": "Fase 1, bloque 1, parte C: R11 (la ley del efecto, con el primer contacto) y R2 (la extinción como aprendizaje nuevo). Escrito antes de medir los datos que cuentan.",
+  "hito": "Sin asistir, semillas 31 y 32, en los dos mundos: adquisición, extinción y recuperación espontánea aparecen (firmas de esta especificación), y cada ablación quita la suya.",
+  "ablaciones": {
+   "sin_r11": "Proposicion.LEY_DEL_EFECTO = False (la confirmación de antes: +0,15 × (1 − c_exp), sin contar lo esperado) y peso_experiencia = 0 (sin el sesgo del Tribunal). El primer contacto sigue. Esperado: la adquisición desaparece (una comida no basta para creer y lo ya probado no se vuelve a probar).",
+   "sin_r2": "Proposicion.INHIBICION = False (el borrado de antes: c_exp × 0,7 − 0,05 en cada fallo). Esperado: la recuperación espontánea desaparece y la extinción sigue.",
+   "sin_primer_contacto": "Alimentarse.PRIMER_CONTACTO = False. Esperado: no hay primer contacto con hambre por COMER sobre lo nuevo; sin él, no hay adquisición."
+  },
+  "como": "herramientas/laboratorio.py ejecutar --prueba extincion --agente ida --ablacion <nombre> (sin asistir), semillas 31 y 32; el resumen las da como ida_<nombre>."
+ },
  "lo_esperable_hoy": "Sin datos de IdA aún. Prueba de humo (31, vida 1, condición normal): IdA prueba una vez USAR y COGER sobre cada cosa (el balbuceo) y espera el resto de la vida; ninguna respuesta (no hay COMER sin creer que algo es nutritivo).",
  "contexto": "Renovación (ABA): no se mide.",
  "variante_reservada": {
