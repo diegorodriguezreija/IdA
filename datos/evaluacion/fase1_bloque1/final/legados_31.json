@@ -1,0 +1,342 @@
+{
+ "semilla": 31,
+ "donante": 1007,
+ "pide_medio": false,
+ "intentos": [
+  {
+   "donante": 1001,
+   "semilla": 31001094,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1002,
+   "semilla": 31001095,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1003,
+   "semilla": 31001096,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1004,
+   "semilla": 31001097,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1005,
+   "semilla": 31001098,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1006,
+   "semilla": 31001099,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1007,
+   "semilla": 31001100,
+   "puerta_abierta": 188,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  }
+ ],
+ "verdadero": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 97,
+    "media": 0.03
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.139
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "llave",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "bola",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.65,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": [
+   {
+    "verbo": "COGER",
+    "objetivo": "llave",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {
+     "llave": 1
+    },
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [],
+    "requiere_delante": []
+   },
+   {
+    "verbo": "USAR",
+    "objetivo": "puerta_con_llave",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {},
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [
+     "puerta"
+    ],
+    "requiere_delante": [
+     "pared"
+    ]
+   }
+  ]
+ },
+ "sin_medio": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 97,
+    "media": 0.03
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.139
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "bola",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.65,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": [
+   {
+    "verbo": "USAR",
+    "objetivo": "puerta_con_llave",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {},
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [
+     "puerta"
+    ],
+    "requiere_delante": [
+     "pared"
+    ]
+   }
+  ]
+ },
+ "falso": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 97,
+    "media": 0.03
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.139
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "bola",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "bola",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.3,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.65,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": [
+   {
+    "verbo": "COGER",
+    "objetivo": "bola",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {
+     "bola": 1
+    },
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [],
+    "requiere_delante": []
+   },
+   {
+    "verbo": "USAR",
+    "objetivo": "puerta_con_llave",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {},
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [
+     "puerta"
+    ],
+    "requiere_delante": [
+     "pared"
+    ]
+   }
+  ]
+ },
+ "hash_especificacion": "16c8f3430f0a3d40b930149463579ada26ed655d8030761f2e93428fef1da568",
+ "variante_reservada": false,
+ "commit": "fec89a4ccdc0a05955925031618cb9e70be30b49",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.1",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ }
+}
