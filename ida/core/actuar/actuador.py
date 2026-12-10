@@ -3,9 +3,12 @@
 from typing import Any, Callable, Dict, List, Optional
 
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.mundo import CON_EFECTO, SIN_EFECTO, Efecto, Motor
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
+
+SATISFACE_MIN_SACIADO = 0.3
 
 
 class Actuador(Componente):
@@ -52,19 +55,29 @@ class Actuador(Componente):
 
 
 def sin_evidencia_nutritiva(ctx: Contexto, objetivo: str) -> Optional[str]:
-    """Fase 1, paso 1: por qué un COMER ejecutado sobre la cosa sin que suba la alimentación no es evidencia en contra de
-    NUTRITIVO (ni confirma ni refuta), o None si lo es. Con lo que se percibía al decidir:
+    """Fase 1, paso 1 y paso 1c: por qué un COMER ejecutado sobre la cosa sin que suba la alimentación no es evidencia
+    en contra de NUTRITIVO (ni confirma ni refuta), o None si lo es. Con lo que se percibía al decidir:
 
-    - «saciado»: alguna constante de una necesidad nutritiva del Perfil (``rasgo`` «nutritivo») estaba a 100 en la
-      interocepción. Lo que NUTRITIVO predice (que suba) no se puede observar: no se sacia lo que ya está lleno.
-    - «agente»: la cosa tiene el rasgo en bruto ``agente`` ≥ 0,5 (actúa por sí misma): una presa puede resistirse y pedir
-      varios actos sin efecto visible hasta abatirla, si el mundo no deja ver el daño. Sobre un agente, NUTRITIVO solo
-      se aprende por confirmación (limitación anotada para R2).
+    - «saciado» (paso 1c, por necesidad): si todas las necesidades nutritivas del Perfil estaban llenas (≥ 100), o si
+      la clase satisface una necesidad nutritiva (sección «satisface» ≥ 0,3) que estaba llena. Si la clase no satisface
+      ninguna necesidad llena y hay otra necesidad nutritiva con déficit, SÍ es evidencia (salvo que sea un agente).
+      Con ``APETITO_ESPECIFICO`` apagado (ablación), la regla anterior (basta con que alguna constante esté a 100).
+    - «agente»: la cosa tiene el rasgo en bruto ``agente`` ≥ 0,5 (actúa por sí misma).
     """
     valores = {n: float(p.carga.get("valor", 0.0)) for n, p in ctx.onda.ev("Interocepcion").items()}
-    if any(valores.get(k, 0.0) >= 100.0 for n in ctx.perfil.necesidades if n.rasgo == "nutritivo" for k in n.constantes):
-        return "saciado"
     pieza = ctx.onda.ev("Exterocepcion").get(objetivo)
+    nutritivas = [n for n in ctx.perfil.necesidades if n.rasgo == "nutritivo"]
+    llenas = {n.nombre for n in nutritivas if any(valores.get(k, 0.0) >= 100.0 for k in n.constantes)}
+    if llenas:
+        memoria = getattr(ctx, "memoria", None)
+        if (not Proposicion.APETITO_ESPECIFICO or len(llenas) == len(nutritivas)
+                or memoria is None or not memoria.tiene_seccion("satisface")):
+            return "saciado"
+        if pieza is not None and pieza.clase:
+            sec = memoria.seccion("satisface")
+            sat = sec.satisfaccion(pieza.clase)
+            if sat is not None and any(float(sat.get(n, 0.0)) >= SATISFACE_MIN_SACIADO for n in llenas):
+                return "saciado"
     if pieza is not None and pieza.rasgo("agente") >= 0.5:
         return "agente"
     return None

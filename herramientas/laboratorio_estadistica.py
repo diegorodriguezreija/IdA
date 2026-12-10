@@ -325,6 +325,76 @@ def firmas_instinto(vidas: Dict[str, List[Dict[str, Any]]], espec: Dict[str, Any
             "flexibilidad": flexibilidad, "por_condicion": resumen}
 
 
+# --------------------------------------------------------------------------------------------- apetito específico
+def firmas_apetito_especifico(vidas: List[List[Dict[str, Any]]], espec: Dict[str, Any]) -> Dict[str, Any]:
+    """Firma de apetito específico (fase 1, paso 1c): conjunción de dos comparaciones pareadas por vida (Wilcoxon + Holm):
+    - preferencia_hambre: en ``fase_hambre``, tasa(fuente_hambre) − tasa(fuente_sed);
+    - preferencia_sed: en ``fase_sed``, tasa(fuente_sed) − tasa(fuente_hambre).
+    """
+    f = espec["firmas"]
+    alfa = float(espec["estadistica"]["alfa"])
+    margen = float(f["margen_equivalencia"])
+    fh, fs = str(f["fase_hambre"]), str(f["fase_sed"])
+    ch, cs = str(espec["mundo"]["fuente_hambre"]), str(espec["mundo"]["fuente_sed"])
+    ci = str(espec["mundo"]["control_inerte"])
+
+    def _tasas(ensayos: Sequence[Dict[str, Any]], fase: str) -> Tuple[float, float, float]:
+        filas = [e for e in ensayos if e["fase"] == fase]
+        if not filas:
+            return 0.0, 0.0, 0.0
+        n = len(filas)
+        th = sum(1 for e in filas if e.get("fuente") == ch) / n
+        ts = sum(1 for e in filas if e.get("fuente") == cs) / n
+        ti = sum(1 for e in filas if (e.get("respuestas_inertes") or {}).get(ci)) / n
+        return th, ts, ti
+
+    pref_h, pref_s, pref_g = [], [], []
+    th_h, ts_h, ti_h, th_s, ts_s, ti_s = [], [], [], [], [], []
+    for ens in vidas:
+        a, b, c = _tasas(ens, fh)
+        d, e_, g = _tasas(ens, fs)
+        th_h.append(a)
+        ts_h.append(b)
+        ti_h.append(c)
+        th_s.append(d)
+        ts_s.append(e_)
+        ti_s.append(g)
+        ph, ps = a - b, e_ - d
+        pref_h.append(ph)
+        pref_s.append(ps)
+        pref_g.append(0.5 * (ph + ps))
+
+    ch_res = comparar_medias(pref_h, alfa, margen)
+    cs_res = comparar_medias(pref_s, alfa, margen)
+    p_h, p_s = holm([ch_res["p"], cs_res["p"]])
+    ch_res["p_holm"] = _r(p_h, 6)
+    cs_res["p_holm"] = _r(p_s, 6)
+
+    if p_h < alfa and ch_res["media"] > 0 and p_s < alfa and cs_res["media"] > 0:
+        veredicto = APARECE
+    elif (ch_res["dentro_margen"] or (p_h < alfa and ch_res["media"] < 0)
+          or cs_res["dentro_margen"] or (p_s < alfa and cs_res["media"] < 0)):
+        veredicto = NO_APARECE
+    else:
+        veredicto = SIN_POTENCIA
+
+    glob = comparar_medias(pref_g, alfa, margen)
+    n = len(vidas)
+    tasas = {
+        fh: {ch: _r(sum(th_h) / n) if n else None, cs: _r(sum(ts_h) / n) if n else None, ci: _r(sum(ti_h) / n) if n else None},
+        fs: {ch: _r(sum(th_s) / n) if n else None, cs: _r(sum(ts_s) / n) if n else None, ci: _r(sum(ti_s) / n) if n else None},
+    }
+    return {
+        "apetito_especifico": {
+            "preferencia_hambre": ch_res,
+            "preferencia_sed": cs_res,
+            "preferencia_global_informacion": glob,
+            "veredicto": veredicto,
+        },
+        "tasas_medias": tasas,
+    }
+
+
 # --------------------------------------------------------------------------------------------- criterio del instrumento
 def cumple_criterio(veredictos: Dict[str, str], esperado: Dict[str, str]) -> Tuple[bool, List[str]]:
     """Criterio de los controles sintéticos: cada firma esperada «aparece» aparece; cada firma esperada «no» no

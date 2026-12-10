@@ -1,0 +1,5 @@
+Invariancia main (3b9e478) frente a aac22a6 (semillas 1-3, 400 latidos, en serie y sin carga):
+minimo: OK
+archivos: OK
+ajedrez: OK
+snake: OK

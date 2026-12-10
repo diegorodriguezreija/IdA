@@ -63,12 +63,16 @@ def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int,
 
 
 def fijaciones(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int,
-               intervalos: Optional[Sequence[int]] = None) -> Dict[int, float]:
-    """Instante (pasos dados) -> alimentación fijada: las fases con ``nivel`` fijan la alimentación al empezar (antes de
-    su primer intervalo). Es la privación controlada del experimentador: la misma en todas las condiciones."""
-    t, salida, n = 0, {}, 0
+               intervalos: Optional[Sequence[int]] = None) -> Dict[int, Any]:
+    """Instante (pasos dados) -> alimentación fijada (float, o dict constante -> float si la fase declara ``niveles``):
+    las fases con ``nivel`` o ``niveles`` fijan las necesidades al empezar (antes de su primer intervalo). Es la
+    privación controlada del experimentador: la misma en todas las condiciones."""
+    t, n = 0, 0
+    salida: Dict[int, Any] = {}
     for f in fases:
-        if "nivel" in f:
+        if "niveles" in f:
+            salida[t] = {str(k): float(v) for k, v in dict(f["niveles"]).items()}
+        elif "nivel" in f:
             salida[t] = float(f["nivel"])
         if "pausa" in f:
             t += int(f["pausa"])
@@ -96,7 +100,9 @@ class Caja:
                  inertes: Optional[Sequence[Dict[str, Any]]] = None, ranuras: int = 3,
                  nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.32,
                  intervalo_variable: Optional[Sequence[int]] = None, ranuras_al_azar: bool = False,
-                 nivel_inicial_rango: Optional[Sequence[float]] = None) -> None:
+                 nivel_inicial_rango: Optional[Sequence[float]] = None,
+                 fuentes: Optional[Sequence[Dict[str, Any]]] = None,
+                 necesidades: Optional[Sequence[Dict[str, Any]]] = None) -> None:
         self.fases = [dict(f) for f in fases]
         self.ventana, self.intervalo = int(ventana), int(intervalo)
         self.intervalo_variable = (int(intervalo_variable[0]), int(intervalo_variable[1])) if intervalo_variable else None
@@ -106,20 +112,46 @@ class Caja:
                 raise ValueError(f"intervalo_variable {self.intervalo_variable}: debe tener la media de intervalo ({self.intervalo})")
         self.ranuras_al_azar = bool(ranuras_al_azar)
         self.nivel_inicial_rango = (float(nivel_inicial_rango[0]), float(nivel_inicial_rango[1])) if nivel_inicial_rango else None
-        self.dispensador = dict(dispensador or {"clase": "dispensador", "ranura": 1})
+        self.fuentes: List[Dict[str, Any]] = ([dict(x) for x in fuentes] if fuentes is not None else
+                                              [dict(dispensador or {"clase": "dispensador", "ranura": 1})])
+        self.dispensador = dict(self.fuentes[0])
+        self.necesidades: Optional[List[Dict[str, Any]]] = [dict(x) for x in necesidades] if necesidades is not None else None
+        self._constante_de: Dict[str, str] = {}
+        if self.necesidades is not None:
+            por_nombre = {str(n["nombre"]): str(n["constante"]) for n in self.necesidades}
+            for f in self.fuentes:
+                nec = str(f.get("necesidad", ""))
+                if nec in por_nombre:
+                    self._constante_de[str(f["clase"])] = por_nombre[nec]
         self.inertes = [dict(o) for o in (inertes if inertes is not None else
                                           ({"clase": "palanca", "ranura": 0}, {"clase": "luz", "ranura": 2}))]
         self.ranuras = int(ranuras)
-        ocupadas = [int(self.dispensador["ranura"])] + [int(o["ranura"]) for o in self.inertes]
+        ocupadas = [int(f["ranura"]) for f in self.fuentes] + [int(o["ranura"]) for o in self.inertes]
         if len(set(ocupadas)) != len(ocupadas) or not all(0 <= r < self.ranuras for r in ocupadas):
             raise ValueError(f"ranuras repetidas o fuera de 0..{self.ranuras - 1}: {ocupadas}")
         self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
+        self.nivel: float = self.nivel_inicial
+        self.niveles: Dict[str, float] = {}
+        self._saciadas: set[str] = set()
         self.reiniciar()
+
+    def _aplicar_fijacion(self, t: int) -> None:
+        fij = self._fijar.get(t)
+        if fij is None:
+            return
+        if isinstance(fij, dict) and self.necesidades is not None:
+            self._saciadas = {k for k, v in fij.items() if float(v) >= 100.0}
+            for k, v in fij.items():
+                if k in self.niveles:
+                    self.niveles[k] = float(v)
+            self.nivel = min(self.niveles.values()) if self.niveles else self.nivel
+        elif isinstance(fij, (int, float)):
+            self.nivel = float(fij)
 
     def reiniciar(self, semilla: Optional[int] = None) -> None:
         """Una vida nueva. Con ``semilla``, sortea su horario, su disposición y su alimentación inicial (ver el módulo)."""
         intervalos: Optional[List[int]] = None
-        self.disposicion = {str(self.dispensador["clase"]): int(self.dispensador["ranura"])}
+        self.disposicion = {str(f["clase"]): int(f["ranura"]) for f in self.fuentes}
         self.disposicion.update({str(o["clase"]): int(o["ranura"]) for o in self.inertes})
         inicial = self.nivel_inicial
         if semilla is not None:
@@ -138,7 +170,14 @@ class Caja:
         self._fijar = fijaciones(self.fases, self.ventana, self.intervalo, intervalos)
         self.nivel_al_nacer = inicial
         self.pasos = 0
-        self.nivel = self._fijar.get(0, inicial)
+        self._saciadas = set()
+        if self.necesidades is not None:
+            self.niveles = {str(n["constante"]): float(n.get("nivel_inicial", inicial)) for n in self.necesidades}
+            self.nivel = min(self.niveles.values()) if self.niveles else inicial
+        else:
+            self.niveles = {}
+            self.nivel = inicial
+        self._aplicar_fijacion(0)
         self.ensayos: List[Dict[str, Any]] = []
         self._abierta: Optional[Dict[str, Any]] = None
         self._presente = False
@@ -156,14 +195,16 @@ class Caja:
         return None
 
     def _actualizar(self) -> None:
-        """Pone o quita el dispensador según el horario en el instante ``t`` (pasos dados)."""
+        """Pone o quita las fuentes según el horario en el instante ``t`` (pasos dados)."""
         v = self._ventana_en(self.pasos)
         if v is not None and (self._abierta is None or self._abierta["ensayo"] != v["ensayo"]):
-            fila = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
-                    "alimenta": v["alimenta"], "respondio": False, "latencia": None,
-                    "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
-                    "actos_dispensador": 0, "actos_control": 0,
-                    "respuestas_inertes": {str(o["clase"]): False for o in self.inertes}}
+            fila: Dict[str, Any] = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
+                                    "alimenta": v["alimenta"], "respondio": False, "fuente": None, "latencia": None,
+                                    "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
+                                    "actos_dispensador": 0, "actos_control": 0,
+                                    "respuestas_inertes": {str(o["clase"]): False for o in self.inertes}}
+            if self.niveles:
+                fila["niveles_inicio"] = {k: round(val, 4) for k, val in self.niveles.items()}
             self.ensayos.append(fila)
             self._abierta = fila
             self._presente = True
@@ -177,8 +218,10 @@ class Caja:
     # --- lo que hay -----------------------------------------------------------
     def en_ranura(self, r: int) -> Optional[str]:
         """La clase de lo que hay en la ranura ``r`` ahora, o None."""
-        if self._presente and self.disposicion[str(self.dispensador["clase"])] == r:
-            return str(self.dispensador["clase"])
+        if self._presente:
+            for f in self.fuentes:
+                if self.disposicion[str(f["clase"])] == r:
+                    return str(f["clase"])
         for o in self.inertes:
             if self.disposicion[str(o["clase"])] == r:
                 return str(o["clase"])
@@ -204,8 +247,14 @@ class Caja:
             self._sobre(acto, int(r))
             despues = self.en_ranura(int(r))
         self.pasos += 1
-        self.nivel = max(0.0, self.nivel - self.gasto)
-        self.nivel = self._fijar.get(self.pasos, self.nivel)
+        if self.necesidades is not None:
+            for k in self.niveles:
+                if k not in self._saciadas:
+                    self.niveles[k] = max(0.0, self.niveles[k] - self.gasto)
+            self.nivel = min(self.niveles.values()) if self.niveles else self.nivel
+        else:
+            self.nivel = max(0.0, self.nivel - self.gasto)
+        self._aplicar_fijacion(self.pasos)
         abierta = self._abierta
         self._actualizar()
         if abierta is not None and abierta["respondio"] and self._abierta is abierta:
@@ -217,17 +266,27 @@ class Caja:
         if clase is None:
             return
         fila = self._abierta
-        if clase == self.dispensador["clase"] and self._presente:
+        es_fuente = any(str(f["clase"]) == clase for f in self.fuentes)
+        if es_fuente and self._presente:
             if self.hitos["primer_contacto"] is None:
-                self.hitos["primer_contacto"] = {"paso": self.pasos, "nivel": round(self.nivel, 4), "acto": acto}
+                hito = {"paso": self.pasos, "nivel": round(self.nivel, 4), "acto": acto}
+                if len(self.fuentes) > 1:
+                    hito["clase"] = clase
+                self.hitos["primer_contacto"] = hito
             if fila is not None:
                 fila["actos_dispensador"] += 1
             if acto == RESPUESTA and fila is not None and not fila["respondio"] and self._visto_al_empezar:
                 fila["respondio"] = True
+                fila["fuente"] = clase
                 fila["latencia"] = int(self.pasos - fila["inicio"])
                 fila["alimentacion_respuesta"] = round(self.nivel, 4)
                 if fila["alimenta"]:
-                    self.nivel = min(100.0, self.nivel + self.racion)
+                    const = self._constante_de.get(clase)
+                    if const is not None and const in self.niveles:
+                        self.niveles[const] = min(100.0, self.niveles[const] + self.racion)
+                        self.nivel = min(self.niveles.values())
+                    else:
+                        self.nivel = min(100.0, self.nivel + self.racion)
                 self._presente = False    # retirado hasta la ventana siguiente
         else:
             if fila is not None:

@@ -32,6 +32,7 @@ class Proposicion:
     TAU_INHIBICION: float = 0.0        # se fija tras la clase (en latidos vividos, el reloj del organismo)
     LEY_DEL_EFECTO = True    # R11 (False: sin valor de la acción; ablación)
     INHIBICION = True        # R2 (False: el borrado de antes; ablación)
+    APETITO_ESPECIFICO = True  # paso 1c: valor de acción, preferencia y «saciado» por necesidad (False: ablación)
 
     def __init__(
         self,
@@ -336,35 +337,66 @@ class Registro:
     inhibicion: float = 0.0
     t_inhibicion: int = 0
     intentos: int = 0
+    # Paso 1c (apetito específico): valor de la acción e inhibición por necesidad (necesidad -> (valor, inhibicion, t))
+    # e intentos por necesidad activa, para que el hábito y el primer contacto distingan necesidades.
+    por_necesidad: Dict[str, Tuple[float, float, int]] = field(default_factory=dict)
+    intentos_necesidad: Dict[str, int] = field(default_factory=dict)
 
     @property
     def media(self) -> float:
         return self.suma / self.n if self.n else 0.0
 
-    def neto(self, reloj: int) -> float:
-        """El valor de la acción menos lo inhibitorio, este debilitado hasta ``reloj`` (sin guardarlo)."""
+    def neto(self, reloj: int, necesidad: Optional[str] = None) -> float:
+        """El valor de la acción menos lo inhibitorio, este debilitado hasta ``reloj`` (sin guardarlo).
+        Paso 1c: con ``necesidad`` y ``por_necesidad`` poblado (y ``APETITO_ESPECIFICO`` activo), devuelve el valor
+        neto para esa necesidad (0 si este par solo ha servido a otra necesidad)."""
+        if necesidad is not None and Proposicion.APETITO_ESPECIFICO and self.por_necesidad:
+            entrada = self.por_necesidad.get(necesidad)
+            if entrada is None:
+                return 0.0
+            v, inh, t = entrada
+            inh_d, _ = decaer(inh, t, reloj)
+            return max(0.0, v - inh_d)
         inhibicion, _ = decaer(self.inhibicion, self.t_inhibicion, reloj)
         return max(0.0, self.valor - inhibicion)
 
-    def reforzar(self, reloj: int) -> None:
-        """R11: el acto sació. El valor sube con el error de predicción (1 − neto). Sin ``LEY_DEL_EFECTO``, nada."""
+    def reforzar(self, reloj: int, necesidades: Tuple[str, ...] = ()) -> None:
+        """R11: el acto sació. El valor sube con el error de predicción (1 − neto). Sin ``LEY_DEL_EFECTO``, nada.
+        Paso 1c: refuerza también ``por_necesidad`` para cada necesidad concreta que subió."""
         if not Proposicion.LEY_DEL_EFECTO:
             return
         self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, reloj)
-        self.valor = acotar(self.valor + TASA_ERROR * (1.0 - self.neto(reloj)))
+        self.valor = acotar(self.valor + TASA_ERROR * (1.0 - max(0.0, self.valor - self.inhibicion)))
+        for nec in necesidades:
+            v, inh, t = self.por_necesidad.get(nec, (0.0, 0.0, reloj))
+            inh, t = decaer(inh, t, reloj)
+            v = acotar(v + TASA_ERROR * (1.0 - max(0.0, v - inh)))
+            self.por_necesidad[nec] = (v, inh, t)
 
-    def sin_refuerzo(self, reloj: int, persistencia: float = 0.5) -> None:
+    def sin_refuerzo(self, reloj: int, persistencia: float = 0.5, necesidades: Tuple[str, ...] = ()) -> None:
         """R2: el acto se ejecutó con evidencia y no sació. Lo inhibitorio crece con lo esperado (el neto) ×
         ``TASA_ERROR`` × (1,5 − ``persistencia``), como en la creencia; sin lo esperado no se aprende nada. Sin
         ``INHIBICION`` (ablación), el borrado de Rescorla y Wagner: el valor baja ``TASA_ERROR`` × lo esperado."""
         if not Proposicion.LEY_DEL_EFECTO:
             return
         self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, reloj)
-        esperado = self.neto(reloj)
+        esperado = max(0.0, self.valor - self.inhibicion)
         if Proposicion.INHIBICION:
             self.inhibicion += TASA_ERROR * (1.5 - acotar(persistencia)) * esperado
         else:
             self.valor = acotar(self.valor - TASA_ERROR * esperado)
+        objetivo = necesidades if necesidades else tuple(self.por_necesidad)
+        for nec in objetivo:
+            if nec not in self.por_necesidad:
+                continue
+            v, inh, t = self.por_necesidad[nec]
+            inh, t = decaer(inh, t, reloj)
+            esp = max(0.0, v - inh)
+            if Proposicion.INHIBICION:
+                inh += TASA_ERROR * (1.5 - acotar(persistencia)) * esp
+            else:
+                v = acotar(v - TASA_ERROR * esp)
+            self.por_necesidad[nec] = (v, inh, t)
 
 
 @dataclass
@@ -415,26 +447,34 @@ class Proposiciones:
             self.saber[clave] = Proposicion(clase, relacion)
         return self.saber.get(clave)
 
-    def probada(self, clase: str, relacion: Relacion) -> bool:
+    def probada(self, clase: str, relacion: Relacion, necesidad: Optional[str] = None) -> bool:
         """Fase 1, bloque 1 (el primer contacto): si la experiencia de esta vida ya ha dado evidencia, a favor o en contra,
         de que ``clase`` tiene ``relacion``. Lo que solo dice el manual o el linaje no cuenta como probado.
 
         Iteración 2, 3c-c: para NUTRITIVO cuenta también el intento. Un COMER de esta vida sobre la clase, ejecutado o no,
         con evidencia o sin ella (``Registro.intentos``), la deja probada: lo que no se pudo hacer o no se pudo observar no
-        se vuelve a probar."""
+        se vuelve a probar.
+        Paso 1c: con ``necesidad`` y ``APETITO_ESPECIFICO`` activo, para NUTRITIVO comprueba si se probó con esa necesidad
+        activa (``Registro.intentos_necesidad``), para que probar algo con una necesidad saciada no impida probarlo cuando
+        esa necesidad aparece."""
+        if relacion == Relacion.NUTRITIVO and necesidad is not None and Proposicion.APETITO_ESPECIFICO:
+            r = self.registros.get((Verbo.COMER, clase))
+            if r is not None and r.intentos_necesidad:
+                return r.intentos_necesidad.get(necesidad, 0) > 0
         p = self.saber.get((clase, relacion))
         if p is not None and (p.confirmaciones - p.previas + p.refutaciones) > 0:
             return True
         r = self.registros.get((Verbo.COMER, clase)) if relacion == Relacion.NUTRITIVO else None
         return r is not None and r.intentos > 0
 
-    def valor_accion(self, verbo: Verbo, clase: str, ahora: Optional[int] = None) -> float:
-        """R11 (iteración 2): el valor neto de hacer ``verbo`` sobre ``clase`` (``Registro.neto``), con lo inhibitorio
-        debilitado hasta ``ahora`` (o el último latido conocido ``self.reloj``). 0 si no hay registro."""
+    def valor_accion(self, verbo: Verbo, clase: str, ahora: Optional[int] = None,
+                     necesidad: Optional[str] = None) -> float:
+        """R11 (iteración 2) y paso 1c: el valor neto de hacer ``verbo`` sobre ``clase`` (``Registro.neto``), para
+        ``necesidad`` si se especifica, con lo inhibitorio debilitado hasta ``ahora`` (o ``self.reloj``). 0 sin registro."""
         if not self.activa or not clase:
             return 0.0
         r = self.registros.get((verbo, clase))
-        return r.neto(self.reloj if ahora is None else ahora) if r is not None else 0.0
+        return r.neto(self.reloj if ahora is None else ahora, necesidad=necesidad) if r is not None else 0.0
 
     def demostrada(self, clase: str, relacion: Relacion, ahora: int) -> bool:
         p = self.saber.get((clase, relacion))
@@ -487,6 +527,7 @@ class Proposiciones:
         sin_evidencia: Optional[str] = None,
         subieron: Tuple[str, ...] = (),
         persistencia: float = 0.5,
+        activas: Tuple[str, ...] = (),
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 
@@ -538,6 +579,8 @@ class Proposiciones:
             r.ultimo = ahora
             for nombre in subieron:
                 r.necesidades[nombre] = r.necesidades.get(nombre, 0) + 1
+            for nombre in activas:
+                r.intentos_necesidad[nombre] = r.intentos_necesidad.get(nombre, 0) + 1
             if sacia:
                 r.saciaron += 1
 
@@ -564,7 +607,7 @@ class Proposiciones:
             p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
             antes = p.estado(ahora)
             p.efecto_valioso(ahora)
-            self.registros.setdefault((v, c), Registro()).reforzar(ahora)
+            self.registros.setdefault((v, c), Registro()).reforzar(ahora, necesidades=subieron)
             if p.estado(ahora) != antes:
                 ap.textos.append(f"ahora sabe {p.texto(ahora)}")
 
@@ -572,7 +615,7 @@ class Proposiciones:
             p = cast(Proposicion, self.proposicion(c, Relacion.NUTRITIVO, crear=True))
             antes = p.estado(ahora)
             p.sin_efecto_valioso(ahora, persistencia)
-            self.registros.setdefault((v, c), Registro()).sin_refuerzo(ahora, persistencia)
+            self.registros.setdefault((v, c), Registro()).sin_refuerzo(ahora, persistencia, necesidades=activas)
             if p.estado(ahora) != antes:
                 ap.textos.append(f"duda de {p.texto(ahora)}")
 

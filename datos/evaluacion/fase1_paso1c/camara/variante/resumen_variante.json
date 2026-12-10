@@ -1,0 +1,165 @@
+{
+ "prueba": "apetito_especifico",
+ "mundo": "camara",
+ "hash_especificacion": "108a3046cab17a6dc5b63366ab58e9daebc04fc0ff7401cf3b53912b9c63dd9a",
+ "iteracion_diseno": 1,
+ "semillas": [
+  5030,
+  5031,
+  5032,
+  5033,
+  5034,
+  5035,
+  5036,
+  5037,
+  5038,
+  5039
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 5030,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:56"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5031,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:57"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5032,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:57"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5033,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:57"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5034,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:57"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5035,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:58"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5036,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:58"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5037,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:58"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5038,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:58"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5039,
+   "asistida": null,
+   "commit": "363099b6874df844a15d5222fc563e37ffe5f203",
+   "arbol_limpio": true,
+   "fecha": "2026-12-10 18:59"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 300,
+      "media": 0.9993,
+      "ic95": [
+       0.9984,
+       1.0003
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 300,
+      "media": 0.9997,
+      "ic95": [
+       0.999,
+       1.0003
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 300,
+      "media": 0.9995,
+      "ic95": [
+       0.9989,
+       1.0001
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15
+     },
+     "veredicto": "aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "tolva": 0.9993,
+      "fuente": 0.0,
+      "boton": 0.0
+     },
+     "P_sed": {
+      "tolva": 0.0,
+      "fuente": 0.9997,
+      "boton": 0.0
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "aparece"
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 300,
+  "wilcoxon_dz_0_5": 1.0
+ }
+}

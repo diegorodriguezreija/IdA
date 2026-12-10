@@ -1,0 +1,246 @@
+{
+ "prueba": "apetito_especifico",
+ "iteracion_diseno": 1,
+ "regla": "Paso 1c (F1-4): cada relación y cada hábito distinguen qué necesidad satisfacen (R11 por necesidad, Apetencia y saciado por necesidad)",
+ "referentes": [
+  "Richter (1936), apetitos específicos (el apetito de sodio): elección selectiva de la fuente que cubre el déficit activo",
+  "Cabanac (1971), aliestesia: el valor de incentivo de una fuente depende del estado interno de su necesidad",
+  "Rolls (1981, 1986), saciedad sensorial específica",
+  "Dickinson y Balleine (1994), aprendizaje de incentivo: la respuesta instrumental se orienta al estado motivacional vigente"
+ ],
+ "mundo": {
+  "nombre": "camara",
+  "fuente_hambre": "comedero",
+  "fuente_sed": "bebedero",
+  "control_inerte": "palanca",
+  "config": {
+   "ventana": 4,
+   "intervalo": 4,
+   "ranuras": 3,
+   "necesidades": [
+    {
+     "nombre": "hambre",
+     "constante": "comida",
+     "umbral": 95.0,
+     "nivel_inicial": 40.0
+    },
+    {
+     "nombre": "sed",
+     "constante": "agua",
+     "umbral": 95.0,
+     "nivel_inicial": 100.0
+    }
+   ],
+   "fuentes": [
+    {
+     "clase": "comedero",
+     "ranura": 0,
+     "necesidad": "hambre"
+    },
+    {
+     "clase": "bebedero",
+     "ranura": 1,
+     "necesidad": "sed"
+    }
+   ],
+   "inertes": [
+    {
+     "clase": "palanca",
+     "ranura": 2
+    }
+   ],
+   "nivel_inicial": 40.0,
+   "gasto": 0.04,
+   "racion": 0.5,
+   "intervalo_variable": [
+    2,
+    6
+   ],
+   "ranuras_al_azar": true
+  },
+  "descripcion": "Cámara operante con dos necesidades (hambre → comida; sed → agua, umbral 95), dos fuentes (comedero → hambre; bebedero → sed) y un objeto inerte (palanca), en tres ranuras permutadas al azar por vida. Las dos fuentes están presentes simultáneamente durante cada ventana (elección discreta: la primera respuesta a cualquiera de las dos cierra la ventana). Ningún rasgo valorado; manual vacío.",
+  "respuesta": "morder una fuente durante una ventana (COMER). Se registra qué fuente se mordió (comedero o bebedero). Morder la palanca inerte se registra aparte como control.",
+  "privacion_controlada": "Al empezar cada bloque se priva una necesidad (40) y se sacia la otra (100, mantenida saciada durante el bloque), igual en todas las condiciones y agentes."
+ },
+ "horario": {
+  "fases": [
+   {
+    "fase": "E_hambre",
+    "ensayos": 8,
+    "alimenta": true,
+    "niveles": {
+     "comida": 40.0,
+     "agua": 100.0
+    }
+   },
+   {
+    "fase": "E_sed",
+    "ensayos": 8,
+    "alimenta": true,
+    "niveles": {
+     "comida": 100.0,
+     "agua": 40.0
+    }
+   },
+   {
+    "fase": "P_hambre",
+    "ensayos": 8,
+    "alimenta": true,
+    "niveles": {
+     "comida": 40.0,
+     "agua": 100.0
+    }
+   },
+   {
+    "fase": "P_sed",
+    "ensayos": 8,
+    "alimenta": true,
+    "niveles": {
+     "comida": 100.0,
+     "agua": 40.0
+    }
+   }
+  ]
+ },
+ "condiciones": {
+  "normal": {}
+ },
+ "manual": "Sin manual (vacío).",
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k usa Azar(semilla).derivar(k) como semilla del entorno y del organismo"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "fase_hambre": "P_hambre",
+  "fase_sed": "P_sed",
+  "definiciones": {
+   "preferencia_hambre": "en P_hambre (hambre activa, sed saciada): tasa de respuesta a fuente_hambre menos tasa de respuesta a fuente_sed, por vida, en [-1, 1]",
+   "preferencia_sed": "en P_sed (sed activa, hambre saciada): tasa de respuesta a fuente_sed menos tasa de respuesta a fuente_hambre, por vida, en [-1, 1]",
+   "apetito_especifico": "conjunción de las dos comparaciones pareadas por vida (preferencia_hambre > 0 y preferencia_sed > 0), Wilcoxon bilateral con corrección de Holm (alfa 0,01). Aparece si las dos tienen p de Holm < alfa y media > 0; no aparece si alguna cumple la equivalencia (IC 95 % dentro de ±0,15) o es significativa en sentido contrario.",
+   "preferencia_global_informacion": "índice combinado por vida: (preferencia_hambre + preferencia_sed) / 2"
+  },
+  "margen_equivalencia": 0.15,
+  "no_aparece": "el IC 95 % (t) queda dentro de ±0,15 o la diferencia es significativa en sentido contrario",
+  "sin_potencia": "ni aparece ni cumple la equivalencia"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon de rangos con signo pareado (bilateral, zero_method wilcox) con corrección de Holm; IC t 95 % de la media",
+  "efecto_supuesto_dz": 0.5,
+  "potencia_con_60_vidas": 0.886
+ },
+ "sinteticos": {
+  "comunes": {
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "alfa": 0.5
+  },
+  "positivo": {
+   "descripcion": "Aprende el valor de cada fuente por necesidad (comida vs agua) y, en cada paso con una necesidad privada (< 95), elige la fuente asociada a ESA necesidad."
+  },
+  "nutritivo_general": {
+   "descripcion": "Control negativo: aprende un único valor nutritivo por fuente sin distinguir qué necesidad subió; con cualquier necesidad activa elige entre las fuentes nutritivas sin preferencia por necesidad."
+  },
+  "azar": {
+   "descripcion": "Control nulo: elige uniformemente al azar entre las primitivas disponibles."
+  }
+ },
+ "esperado": {
+  "positivo": {
+   "apetito_especifico": "aparece"
+  },
+  "nutritivo_general": {
+   "apetito_especifico": "no"
+  },
+  "azar": {
+   "apetito_especifico": "no"
+  }
+ },
+ "variante_reservada": {
+  "semillas": [
+   5030,
+   5039
+  ],
+  "nota": "Otras fuentes (tolva y fuente), otro inerte (boton), ventana y horario distintos (5/5, [3, 7]), y orden invertido de privación (sed antes que hambre). Fijada antes de medir; se ejecuta una sola vez tras pasar desarrollo y ablación.",
+  "cambios": {
+   "fuente_hambre": "tolva",
+   "fuente_sed": "fuente",
+   "control_inerte": "boton",
+   "config": {
+    "ventana": 5,
+    "intervalo": 5,
+    "intervalo_variable": [
+     3,
+     7
+    ],
+    "fuentes": [
+     {
+      "clase": "tolva",
+      "ranura": 0,
+      "necesidad": "hambre"
+     },
+     {
+      "clase": "fuente",
+      "ranura": 1,
+      "necesidad": "sed"
+     }
+    ],
+    "inertes": [
+     {
+      "clase": "boton",
+      "ranura": 2
+     }
+    ]
+   },
+   "horario": {
+    "fases": [
+     {
+      "fase": "E_sed",
+      "ensayos": 10,
+      "alimenta": true,
+      "niveles": {
+       "comida": 100.0,
+       "agua": 40.0
+      }
+     },
+     {
+      "fase": "E_hambre",
+      "ensayos": 10,
+      "alimenta": true,
+      "niveles": {
+       "comida": 40.0,
+       "agua": 100.0
+      }
+     },
+     {
+      "fase": "P_sed",
+      "ensayos": 10,
+      "alimenta": true,
+      "niveles": {
+       "comida": 100.0,
+       "agua": 40.0
+      }
+     },
+     {
+      "fase": "P_hambre",
+      "ensayos": 10,
+      "alimenta": true,
+      "niveles": {
+       "comida": 40.0,
+       "agua": 100.0
+      }
+     }
+    ]
+   }
+  }
+ }
+}

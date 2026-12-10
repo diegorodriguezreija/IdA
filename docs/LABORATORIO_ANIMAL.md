@@ -330,3 +330,16 @@ Informes completos: [`datos/evaluacion/fase1_bloque1/it3/INFORME.md`](../datos/e
   - Crafter (semillas 31–33, 20 000 pasos): pasa (`105,5 %`, `81,9 %` y `105,8 %` de `main`, 0 logros desaparecidos; muertes por hambre `15 → 18` en el conjunto).
   - MiniGrid (niveles 1–3, 50 episodios, semillas 31 y 32): 29 de 30 tareas pasan en ambas semillas (`KeyCorridorS3R1` con manual `100 %`, `Dynamic-Obstacles-8x8` `94 %` y `90 %`, idéntico a `main`).
   - **Excepción `MiniGrid-DoorKey-5x5-v0` sin manual:** aprobada por el autor el 10/12/2026: −20/−22 pp, primer contacto frente a curiosidad; pendiente F1-8.
+
+## 9. Fase 1, paso 1c: prueba del apetito específico (cámara operante)
+
+Informe completo: [`datos/evaluacion/fase1_paso1c/INFORME.md`](../datos/evaluacion/fase1_paso1c/INFORME.md). Especificación: [`ida/mundos/camara/pruebas/apetito_especifico.json`](../ida/mundos/camara/pruebas/apetito_especifico.json) (hash `108a3046cab1…`). Medido el 10/12/2026 sobre `conducta/apetito-especifico` (`363099b`), plazo lógico 40 y 0 latidos cortados.
+
+- **Diseño:** cámara operante con dos necesidades (`hambre → comida`, `sed → agua`, umbral 95), dos fuentes simultáneas en cada ventana (`comedero → hambre`, `bebedero → sed`) y un objeto inerte (`palanca`), en tres ranuras permutadas al azar por vida, intervalo variable `[2, 6]` y ventana 4. Manual vacío, sin rasgos valorados. Privación controlada en 4 bloques de 8 ensayos (`E_hambre`, `E_sed`, `P_hambre`, `P_sed`): al empezar cada bloque se priva una necesidad (40) y se sacia la otra (100, mantenida saciada durante el bloque).
+- **Firma (fijada antes de medir):** conjunción de dos comparaciones pareadas por vida (Wilcoxon bilateral + Holm, α = 0,01, margen ±0,15): `preferencia_hambre` (`comedero − bebedero` en `P_hambre`) > 0 y `preferencia_sed` (`bebedero − comedero` en `P_sed`) > 0.
+- **Desarrollo (semillas 31 y 32, 60 vidas por agente, `INSTRUMENTO: OK`, potencia 0,887):**
+  - Controles sintéticos: `positivo` `+0,6062` / `+0,6708` (`aparece`, cumple); `nutritivo_general` `+0,3104` / `−0,2625` (`no aparece`, cumple); `azar` `+0,0396` / `−0,0083` (`no aparece`, cumple).
+  - **IdA:** `preferencia_hambre = +0,9958` [0,9875; 1,0042], `preferencia_sed = +0,9812` [0,9535; 1,0090], p Holm = 0,0 → **`aparece`**.
+  - **Ablación (`sin_apetito_especifico`):** `preferencia_hambre = +0,9958`, `preferencia_sed = −1,0000` (p Holm = 0,0 en sentido contrario) → **`no aparece`**.
+- **Variante reservada (semillas `5030–5039`, una sola vez, `n = 300` vidas, 0 cortados):** fuentes `tolva` y `fuente`, inerte `boton`, ventana 5, intervalo 5 (`[3, 7]`), orden invertido (`sed` antes que `hambre`): `preferencia_hambre = +0,9993` [0,9984; 1,0003], `preferencia_sed = +0,9997` [0,9990; 1,0003], p Holm = 0,0 → **`aparece` (PASA)**.
+- **Segundo mundo (Crafter, semillas 31–33, 20 000 pasos):** `COMER agua` con sed al 100 % en `S1:Alimentarse` baja de `3 333` a `0` (`9 494 → 5 785` en total, quedando solo `S3:perseguir_metas`); control de humo: Score `105,9 %`, `123,4 %` y `101,7 %` de `main`, 0 logros desaparecidos. MiniGrid (semilla 31): 30/30 combinaciones idénticas a `main`.

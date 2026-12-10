@@ -342,3 +342,79 @@ def vida_instinto(m: Any, agente: Any, semilla: int) -> int:
             agente.despues(m, p)
         pasos += 1
     return pasos
+
+
+# --------------------------------------------------------------------------------------------- apetito específico
+class AgenteApetitoEspecifico:
+    """Sintéticos para la prueba de apetito específico (fase 1, paso 1c) en la cámara operante.
+
+    - ``por_necesidad=True`` (``positivo``): aprende el valor de cada clase por constante vital (``comida``, ``agua``) y,
+      en cada paso, usa el valor correspondiente a la necesidad activa (constante < 95).
+    - ``por_necesidad=False`` (``nutritivo_general``): aprende un único valor por clase con cualquier subida nutritiva y
+      elige sin distinguir qué necesidad está activa.
+    """
+
+    def __init__(self, espec: Dict[str, Any], rng: random.Random, camino: CaminoCamara, por_necesidad: bool) -> None:
+        com = espec["sinteticos"]["comunes"]
+        self.q_min = float(com["q_min"])
+        self.q_max = float(com["q_max"])
+        self.alfa = float(com["alfa"])
+        self.n = max(1, int(espec["mundo"]["config"]["ventana"]))
+        self.rng = rng
+        self.camino = camino
+        self.por_necesidad = por_necesidad
+        self.constantes = [str(x["constante"]) for x in espec["mundo"]["config"]["necesidades"]]
+        self.umbrales = {str(x["constante"]): float(x.get("umbral", 95.0)) for x in espec["mundo"]["config"]["necesidades"]}
+        self.v_nec: Dict[Tuple[str, str], float] = {}
+        self.v_gen: Dict[str, float] = {}
+        self._activas: List[str] = []
+
+    def _fuerza(self, clase: str) -> float:
+        if not self._activas:
+            return 0.0
+        if self.por_necesidad:
+            return max(self.v_nec.get((clase, k), 0.0) for k in self._activas)
+        return self.v_gen.get(clase, 0.0)
+
+    def _q_paso(self, clase: str) -> float:
+        q = self.q_min + (self.q_max - self.q_min) * max(0.0, min(1.0, self._fuerza(clase)))
+        return 1.0 if q >= 1.0 else 1.0 - (1.0 - q) ** (1.0 / self.n)
+
+    def actuar(self, obs: Any) -> str:
+        vitales = obs.vitales or {}
+        self._activas = [k for k in self.constantes if float(vitales.get(k, 100.0)) < self.umbrales[k]]
+        objetos = self.camino.objetos(obs, "")
+        if not self._activas or not objetos:
+            return str(self.camino.espera)
+        # En positivo, prioriza el objeto de mayor fuerza para la necesidad activa (con desempate aleatorio).
+        self.rng.shuffle(objetos)
+        objetos.sort(key=lambda par: -self._fuerza(par[0]))
+        for c, primitiva in objetos:
+            if self.rng.random() < self._q_paso(c):
+                return str(primitiva)
+        return str(self.camino.espera)
+
+    def efecto(self, primitiva: str, efecto: Any) -> None:
+        if primitiva == self.camino.espera:
+            return
+        c = self.camino.clase_de(primitiva)
+        if c is None:
+            return
+        if self.por_necesidad:
+            for k in self.constantes:
+                if float(efecto.delta.get(k, 0.0)) > 0.0:
+                    prev = self.v_nec.get((c, k), 0.0)
+                    self.v_nec[(c, k)] = prev + self.alfa * (1.0 - prev)
+        elif float(efecto.delta.get("alimentacion", 0.0)) > 0.0:
+            prev = self.v_gen.get(c, 0.0)
+            self.v_gen[c] = prev + self.alfa * (1.0 - prev)
+
+
+def agente_apetito_especifico(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: CaminoCamara) -> Any:
+    if nombre == "azar":
+        return Uniforme(rng, camino.primitivas)
+    if nombre == "positivo":
+        return AgenteApetitoEspecifico(espec, rng, camino, por_necesidad=True)
+    if nombre == "nutritivo_general":
+        return AgenteApetitoEspecifico(espec, rng, camino, por_necesidad=False)
+    raise ValueError(f"agente sintético desconocido para apetito_especifico: {nombre}")
