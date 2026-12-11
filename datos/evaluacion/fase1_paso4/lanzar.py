@@ -115,6 +115,12 @@ LOTES = {
                             *linajes("rama", "--herencia-control", "rama_ctl_falso", LAVA_FALSO, FALSO)],
     # Control de humo frente a main (ae21ac4)
     "humo_crafter": lambda: [*crafter("rama", "rama", (31, 32, 33), 20000), *crafter("main", "main", (31, 32, 33), 20000)],
+    # Iteración 3 (punto 1 del director): la puerta del humo de Crafter, sin herencia, rama y main en el mismo modo
+    "humo_crafter_sh": lambda: [*crafter("rama", "rama_sh", (31, 32, 33), 20000, ["--sin-herencia"]),
+                                *crafter("main", "main_sh", (31, 32, 33), 20000, ["--sin-herencia"])],
+    "humo_crafter_sh_main": lambda: list(crafter("main", "main_sh", (31, 32, 33), 20000, ["--sin-herencia"])),
+    "humo_crafter_rama": lambda: list(crafter("rama", "rama", (31, 32, 33), 20000)),
+    "humo_crafter_sh_rama": lambda: list(crafter("rama", "rama_sh", (31, 32, 33), 20000, ["--sin-herencia"])),
     "humo_mg": lambda: [*humo_mg("rama"), *humo_mg("main")],
     "humo_mg_32": lambda: [*humo_mg("rama", 32), *humo_mg("main", 32)],
     # Etapa 3: el instrumento antes que IdA (los cuatro sintéticos, 31 y 32, las vidas de la especificación, en los dos mundos)
