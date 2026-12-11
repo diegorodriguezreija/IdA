@@ -185,6 +185,23 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
     raise ValueError(f"ablación desconocida: {ablacion}")
 
 
+INTERRUPTORES = {"heredado_se_prueba": "LO_HEREDADO_SE_PRUEBA", "heredar_delante": "HEREDAR_DELANTE"}
+
+
+def aplicar_interruptores(nombres: Optional[List[str]]) -> List[str]:
+    """Paso 3, etapa 1 (diagnóstico): enciende en este proceso los interruptores de ``Requisitos`` (apagados por defecto):
+    ``heredado_se_prueba`` (L2c, parte A) y ``heredar_delante`` (``heredar`` lee ``requiere_delante``). Devuelve los
+    encendidos, ordenados."""
+    if not nombres:
+        return []
+    from ida.s3.interpretar.requisito import Requisitos
+    for n in nombres:
+        if n not in INTERRUPTORES:
+            raise ValueError(f"interruptor desconocido: {n} ({', '.join(INTERRUPTORES)})")
+        setattr(Requisitos, INTERRUPTORES[n], True)
+    return sorted(set(nombres))
+
+
 def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
     """Cambia el Perfil de este mundo (solo esta instancia): para probar lo existente (fase 1, bloque 1: el sesgo de la
     experiencia, F1 y E1). ``cambios``: campos del Perfil; ``mecanismos``, un diccionario de interruptores."""
@@ -641,6 +658,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="Extinción, solo información: cambios del Perfil en JSON (p. ej. peso_experiencia o mecanismos)")
     e.add_argument("--condiciones", default=None, help="Extinción, solo información: condiciones separadas por comas")
     e.add_argument("--ablacion", choices=ABLACIONES, default=None, help="Extinción, solo IdA sin asistir: la ablación")
+    e.add_argument("--interruptores", default=None,
+                   help=f"Paso 3, diagnóstico: interruptores de Requisitos que se encienden, separados por comas ({', '.join(INTERRUPTORES)})")
     g = sub.add_parser("legados")
     g.add_argument("--semilla", type=int, required=True)
     g.add_argument("--plazo-logico", type=float, default=None)
@@ -682,6 +701,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
+        if args.interruptores:
+            if args.agente != "ida":
+                parser.error("--interruptores es solo para IdA")
+            cab["interruptores"] = aplicar_interruptores(args.interruptores.split(","))
         if args.prueba == "extincion":
             if args.ablacion and (args.agente != "ida" or args.asistida):
                 parser.error("--ablacion es solo para IdA sin asistir")

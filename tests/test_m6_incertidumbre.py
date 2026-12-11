@@ -5,6 +5,8 @@ descritas por el manual, paso bloqueado) y «requisitos» de S3 para COGER y USA
 lo no probado, 1; lo probado, 0; una sorpresa sobre el par lo reabre a ``Memoria.REAPERTURA`` hasta que se vuelve a probar
 sin sorpresa. Sin sección que sepa del verbo, los recuerdos agregados de la memoria: con alguno, 0; sin ninguno, 1."""
 
+from typing import Tuple
+
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.nucleo.memoria import Memoria
 from ida.nucleo.vocabulario import Verbo
@@ -123,3 +125,41 @@ def test_el_balbuceo_vuelve_a_probar_con_otra_cosa_en_la_mano() -> None:
     assert plan.actuar(ctx, hambre) == []
     ctx.onda.canales["Propiocepcion"]["yo"].carga["cargando"] = "llave"
     assert [(p.verbo, p.objetivo) for p in plan.actuar(ctx, hambre)] == [(Verbo.COGER, "pared_0_-1")]
+
+
+def test_lo_heredado_se_practica_con_el_interruptor(monkeypatch) -> None:
+    """Paso 3, etapa 1b (L2c-A detrás de ``Requisitos.LO_HEREDADO_SE_PRUEBA``): un requisito heredado y aún no ejecutado
+    en esta vida guía, pero no cierra la incertidumbre ni cuenta como conocido; la primera ejecución (con efecto o sin él)
+    lo cierra. Lo que declara el manual sigue siendo un previo. Con el interruptor apagado, como main."""
+    legado = {"requisitos": [
+        {"verbo": "COGER", "objetivo": "llave", "efecto": {"llave": 1}, "fuente": "experiencia", "exitos": 1},
+        {"verbo": "USAR", "objetivo": "puerta", "fuente": "experiencia", "exitos": 2, "requiere_delante": ["vacio"]},
+        {"verbo": "USAR", "objetivo": "mesa", "fuente": "manual", "exitos": 1},
+        {"verbo": "USAR", "objetivo": "horno", "fuente": "experiencia", "exitos": 1}]}
+
+    def montar() -> Tuple[Memoria, Requisitos]:
+        mem = Memoria()
+        mem.aplicar_manual({"hechos": [{"tipo": "requisito", "verbo": "USAR", "objetivo": "horno"}]})
+        mem.heredar(legado)
+        req = Requisitos()
+        mem.registrar_seccion("requisitos", "Requisito", req)
+        return mem, req
+
+    mem, req = montar()                                            # apagado: como main
+    assert mem.incertidumbre(Verbo.COGER, "llave") == 0.0 and req.conocidos() == 4
+    assert req.requisitos[(Verbo.USAR, "puerta")].requiere_delante == set()
+    monkeypatch.setattr(Requisitos, "LO_HEREDADO_SE_PRUEBA", True)
+    monkeypatch.setattr(Requisitos, "HEREDAR_DELANTE", True)
+    mem, req = montar()
+    assert req.requisitos[(Verbo.USAR, "puerta")].requiere_delante == {"vacio"}
+    assert req.puede_salir(Verbo.COGER, "llave")                    # sigue ahí para los planes
+    assert mem.incertidumbre(Verbo.COGER, "llave") == 1.0           # heredado, no vivido
+    assert mem.incertidumbre(Verbo.USAR, "puerta") == 1.0
+    assert mem.incertidumbre(Verbo.USAR, "mesa") == 0.0             # del manual en el linaje: previo D19
+    assert mem.incertidumbre(Verbo.USAR, "horno") == 0.0            # lo declara el manual de esta vida
+    assert req.conocidos() == 2
+    req.aprender_requisito(Verbo.COGER, "llave", {}, {"llave": 1}, set(), exito=True)   # con efecto
+    req.aprender_requisito(Verbo.USAR, "puerta", {}, {}, set(), exito=False)             # sin efecto
+    assert mem.incertidumbre(Verbo.COGER, "llave") == 0.0
+    assert mem.incertidumbre(Verbo.USAR, "puerta") == 0.0
+    assert req.conocidos() == 5                                   # y el contexto del intento fallido

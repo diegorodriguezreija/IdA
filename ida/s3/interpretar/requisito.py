@@ -42,6 +42,7 @@ class RequisitoAccion:
     exitos: int = 0
     fallos: int = 0
     heredado: bool = False
+    por_vivir: bool = False  # L2c-A (paso 3): heredado y aún no ejecutado en esta vida (sin manual que lo declare)
     aparece: Set[str] = field(default_factory=set)          # clases que la acción deja cerca (colocar)
     requiere_delante: Set[str] = field(default_factory=set)  # clases de delante con las que ha funcionado
     delante_fallido: Set[str] = field(default_factory=set)   # clases de delante con las que solo ha fallado
@@ -115,6 +116,12 @@ class Requisitos(Seccion):
     """
 
     orden_legado = 1     # D7: su parte va la primera tras lo del Core (la forma de antes)
+    # Paso 3 de la fase 1, etapa 1 (diagnóstico, interruptores apagados: con ellos apagados, la conducta es la de main):
+    # - LO_HEREDADO_SE_PRUEBA: L2c, parte A (rama conducta/linaje-l2c, 2cbd8e2): un requisito heredado y aún no ejecutado en
+    #   esta vida (``por_vivir``) da incertidumbre 1 y no cuenta en ``conocidos`` hasta su primera ejecución.
+    # - HEREDAR_DELANTE: ``heredar`` lee ``requiere_delante`` del legado (hoy el legado lo escribe y ``heredar`` lo ignora).
+    LO_HEREDADO_SE_PRUEBA = False
+    HEREDAR_DELANTE = False
     PASO_CONFIANZA_REQUISITO = 0.1
     MAX_INTENTOS = 50           # intentos fallidos recordados por (verbo, objetivo); se olvidan los más antiguos
     FALLOS_BLOQUEO = 3          # paso 5: fallos seguidos sin ningún éxito que bloquean una acción
@@ -178,14 +185,21 @@ class Requisitos(Seccion):
             requisitos = sorted(requisitos, key=lambda d: -float(d["exitos"]))[:k]
         n = 0
         for d in requisitos:   # lo heredado sustituye a lo del manual: la experiencia del linaje lo ha corregido
+            fuente = str(d.get("fuente", "experiencia"))
+            previo = self.requisitos.get((Verbo[d["verbo"]], str(d["objetivo"])))
+            # L2c-A: lo que el manual declara (en el linaje o en esta vida) es un previo D19 y no cuenta como heredado
+            no_vivido = fuente != "manual" and (previo is None or previo.fuente != "manual")
             req = RequisitoAccion(
                 Verbo[d["verbo"]], str(d["objetivo"]),
                 {str(k): (None if v is None else int(v)) for k, v in d.get("requiere_inventario", {}).items()},
                 {str(c) for c in d.get("requiere_cerca", [])},
                 {str(k): int(v) for k, v in d.get("efecto", {}).items()},
-                fuente=str(d.get("fuente", "experiencia")), confianza=float(d.get("confianza", 0.5)) * 0.8,
+                fuente=fuente, confianza=float(d.get("confianza", 0.5)) * 0.8,
                 exitos=max(1, int(d.get("exitos", 1)) // 2), fallos=int(d.get("fallos", 0)) // 2, heredado=True,
+                por_vivir=no_vivido,
             )
+            if self.HEREDAR_DELANTE:
+                req.requiere_delante = {str(c) for c in d.get("requiere_delante", [])}
             self.requisitos[(req.verbo, req.objetivo)] = req
             n += 1
         return n
@@ -241,8 +255,9 @@ class Requisitos(Seccion):
         if verbo not in self.VERBOS_INCERTIDUMBRE or not clase:
             return None
         clave = (verbo, clase)
-        if clave in self.requisitos:
-            return 0.0
+        r = self.requisitos.get(clave)
+        if r is not None:
+            return 1.0 if (self.LO_HEREDADO_SE_PRUEBA and r.por_vivir) else 0.0
         if clave in self.intentos:     # M6-1b: probado sin efecto, pero quizá con otra cosa en la mano
             probados = self.contextos.get(clave)
             return 0.0 if probados is None or contexto in probados else 1.0
@@ -250,7 +265,9 @@ class Requisitos(Seccion):
 
     def conocidos(self) -> int:
         """M6-2: los requisitos conocidos y, de cada par probado sin efecto, los contextos en que se probó."""
-        return len(self.requisitos) + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
+        vividos = (sum(not r.por_vivir for r in self.requisitos.values()) if self.LO_HEREDADO_SE_PRUEBA
+                   else len(self.requisitos))   # L2c-A: lo heredado aún no ejecutado no cuenta como conocido
+        return vividos + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
 
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
@@ -325,6 +342,8 @@ class Requisitos(Seccion):
         self._tenidos_iniciado = True
         clave = (verbo, objetivo)
         r = self.requisitos.get(clave)
+        if r is not None:
+            r.por_vivir = False   # L2c-A: ejecutado en esta vida, con efecto o sin él: ya no es solo heredado
         if exito and (delta or cambio):
             llevado = {k for k, v in antes.items() if v >= 1}       # G3-a: llevarlo no impide este verbo
             self.llevado_en_exito.setdefault(verbo, set()).update(llevado)
