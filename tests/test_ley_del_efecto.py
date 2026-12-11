@@ -21,9 +21,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 @pytest.fixture(autouse=True)
 def _interruptores():
     """Las ablaciones cambian atributos de clase: cada test vuelve a dejarlos como estaban."""
-    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO)
+    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO)
     yield
-    Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO = previos
+    Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO = previos
+
+
+def _sin_olvido() -> None:
+    """R10 (paso 4) lee el valor y lo esperado con lo que se recupera, que decae con los latidos: las cifras exactas de
+    R11 y R2 se comprueban con el olvido apagado, como las demás ablaciones (tests/test_olvido_r10.py prueba R10)."""
+    Proposicion.OLVIDO = False
 
 
 def _comer(mem: Memoria, clase: str, nutre: bool, t: int, **kw) -> None:
@@ -47,6 +53,7 @@ def test_una_comida_da_valor_a_la_accion_pero_no_lleva_la_creencia_al_umbral():
 
 
 def test_el_valor_sube_con_el_error_de_prediccion_y_lo_esperado_cuenta_poco():
+    _sin_olvido()
     mem = Memoria()
     valores = []
     for t in (1, 2, 3):
@@ -85,6 +92,7 @@ def test_el_valor_de_la_accion_no_va_al_legado():
 
 # --------------------------------------------------------------------------------------------- R2
 def test_un_fallo_no_borra_lo_excitatorio_y_lo_inhibitorio_se_debilita_con_los_latidos():
+    _sin_olvido()
     mem = Memoria()
     for t in (1, 2, 3, 4, 5):
         _comer(mem, "x", True, t)
@@ -102,6 +110,9 @@ def test_un_fallo_no_borra_lo_excitatorio_y_lo_inhibitorio_se_debilita_con_los_l
     assert mem.valor_accion(Verbo.COMER, "x", t_despues) == pytest.approx(valor - inhibido * math.exp(-400 / Proposicion.TAU_INHIBICION), rel=1e-6)
     assert p.confianza_en(t_despues) >= Proposicion.UMBRAL_CREENCIA   # la recuperación espontánea
     assert mem.valor_accion(Verbo.COMER, "x", t_despues) > 0.9 * valor
+    Proposicion.OLVIDO = True                          # R10: en 400 latidos también se olvida algo de lo excitatorio
+    assert mem.valor_accion(Verbo.COMER, "x", t_despues) < valor - inhibido * math.exp(-400 / Proposicion.TAU_INHIBICION)
+    assert r.valor == valor                            # sin perder lo guardado
 
 
 def test_la_inhibicion_decae_con_latidos_sin_accion():
@@ -189,6 +200,7 @@ def test_la_persistencia_del_arquetipo_escala_lo_inhibitorio():
 
 
 def test_sin_r2_vuelve_el_borrado():
+    _sin_olvido()
     Proposicion.INHIBICION = False
     mem = Memoria()
     for t in (1, 2, 3):
