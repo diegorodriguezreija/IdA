@@ -267,7 +267,19 @@ def test_firmas_de_instinto_sobre_series_conocidas():
     assert est.firmas_instinto(obediente, espec)["flexibilidad"]["veredicto"] == "no aparece"
     nada = {c: [v(False, 0) for _ in range(n)] for c in positivo}
     f = est.firmas_instinto(nada, espec)
-    assert [f[k]["veredicto"] for k in ("ventaja", "practica", "flexibilidad")] == ["no aparece"] * 3
+    # Iteración 3 del diseño (paso 3 de la fase 1, decisión del autor): la flexibilidad se mide frente al control y sin
+    # condición previa de competencia; si nadie abre, falso y control son iguales y no es inferior.
+    assert [f[k]["veredicto"] for k in ("ventaja", "practica", "flexibilidad")] == ["no aparece", "no aparece", "aparece"]
+    assert f["flexibilidad"]["referencia"] == "control"
+    # La referencia es el control, no «sin el medio»: un falso como el control y peor que «sin el medio» no es inferior.
+    cerca = dict(positivo, control=[v(i % 2 == 0, 200) for i in range(n)], falso=[v(i % 2 == 0, 200) for i in range(n)])
+    f = est.firmas_instinto(cerca, espec)
+    assert f["flexibilidad"]["veredicto"] == "aparece"
+    assert f["flexibilidad_informativo_frente_a_sin_medio"]["veredicto"] == "no aparece"
+    # Con la especificación del paso 0 (referencia «sin el medio» con condición previa), como antes.
+    viejo = dict(espec, firmas=dict(espec["firmas"], flexibilidad_referencia="sin_medio", flexibilidad_competencia_previa=True))
+    f = est.firmas_instinto(nada, viejo)
+    assert f["flexibilidad"]["veredicto"] == "no aparece" and "flexibilidad_informativo_frente_a_sin_medio" not in f
 
 
 def test_criterio_del_instrumento():

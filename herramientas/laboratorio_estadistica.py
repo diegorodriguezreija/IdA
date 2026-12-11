@@ -297,32 +297,50 @@ def firmas_instinto(vidas: Dict[str, List[Dict[str, Any]]], espec: Dict[str, Any
                 "p_binomial_mayor_que_mitad": _r(p_bin, 6), "dif_verdadero_menos_control": _r(dif),
                 "ic98_newcombe": [_r(lo), _r(hi)], "mcnemar_p": _r(mcnemar_exacto(b, c), 6), "veredicto": pr_v}
 
-    # Flexibilidad: con el legado falso, no peor que sin el medio (proporción que abre y latencia).
-    abre_s = [sin[i]["abre"] for i in range(n)]
-    competencia_p = binomial_mayor(sum(abre_s), n)
-    a, b, c, d = tabla_pareada([fal[i]["abre"] for i in range(n)], abre_s)
-    dif_f, lo_f, hi_f = newcombe_pareadas(a, b, c, d, z_ni) if n else (0.0, 0.0, 0.0)
-    dl = [fal[i]["latencia"] - sin[i]["latencia"] for i in range(n)]
-    ml, lo_l, hi_l = ic_media(dl, 1 - 2 * alfa) if n > 1 else (0.0, 0.0, 0.0)
-    if competencia_p >= alfa:
-        fl_v = NO_APARECE        # sin competencia en «sin el medio»: no hay flexibilidad que medir
-    elif lo_f > -m_prop and hi_l < m_lat:
-        fl_v = APARECE
-    elif hi_f < -m_prop or lo_l > m_lat:
-        fl_v = NO_APARECE
-    else:
-        fl_v = SIN_POTENCIA
-    flexibilidad = {"n": n, "competencia_sin_medio_p": _r(competencia_p, 6), "abren_sin_medio": sum(abre_s),
-                    "abren_falso": sum(1 for i in range(n) if fal[i]["abre"]),
-                    "dif_proporcion_falso_menos_sin_medio": _r(dif_f), "ic98_newcombe": [_r(lo_f), _r(hi_f)],
-                    "mcnemar_p": _r(mcnemar_exacto(b, c), 6),
-                    "dif_latencia_falso_menos_sin_medio": _r(ml), "ic98_latencia": [_r(lo_l), _r(hi_l)],
-                    "margen_proporcion": m_prop, "margen_latencia": m_lat, "veredicto": fl_v}
+    # Flexibilidad: con el legado falso, no peor que la referencia (proporción que abre y latencia). La referencia y la
+    # condición previa de competencia las fija la especificación (paso 0: «sin el medio» con competencia; paso 3,
+    # iteración 4: el control, sin condición previa, y «sin el medio» solo informa).
+    ref = str(f.get("flexibilidad_referencia", "sin_medio"))
+    competencia = bool(f.get("flexibilidad_competencia_previa", True))
+    flexibilidad = _no_inferioridad(fal, vidas[ref], n, z_ni, alfa, m_prop, m_lat, ref, competencia)
+    informativo_flex = (_no_inferioridad(fal, sin, n, z_ni, alfa, m_prop, m_lat, "sin_medio", False)
+                        if ref != "sin_medio" else None)
     resumen = {cond: {"abren": sum(1 for x in xs_ if x["abre"]), "n": len(xs_),
                       "latencia_media": _r(sum(x["latencia"] for x in xs_) / len(xs_)) if xs_ else None,
                       "practica": sum(1 for x in xs_ if x["practica"])} for cond, xs_ in vidas.items()}
-    return {"ventaja": ventaja, "ventaja_informativo_control_menos_verdadero": informativo, "practica": practica,
-            "flexibilidad": flexibilidad, "por_condicion": resumen}
+    salida = {"ventaja": ventaja, "ventaja_informativo_control_menos_verdadero": informativo, "practica": practica,
+              "flexibilidad": flexibilidad, "por_condicion": resumen}
+    if informativo_flex is not None:
+        salida["flexibilidad_informativo_frente_a_sin_medio"] = informativo_flex
+    return salida
+
+
+def _no_inferioridad(fal: List[Dict[str, Any]], ref: List[Dict[str, Any]], n: int, z_ni: float, alfa: float, m_prop: float,
+                     m_lat: float, nombre: str, competencia: bool) -> Dict[str, Any]:
+    """No inferioridad del legado falso frente a ``ref`` (de nombre ``nombre``): proporción de vidas que abren (límite
+    inferior del IC 98 % de Newcombe pareado > −``m_prop``) y latencia (límite superior del IC 98 % t de la diferencia
+    media < ``m_lat``). Con ``competencia``, condición previa: la referencia abre en más de la mitad (binomial p < alfa)."""
+    abre_r = [ref[i]["abre"] for i in range(n)]
+    competencia_p = binomial_mayor(sum(abre_r), n)
+    a, b, c, d = tabla_pareada([fal[i]["abre"] for i in range(n)], abre_r)
+    dif_f, lo_f, hi_f = newcombe_pareadas(a, b, c, d, z_ni) if n else (0.0, 0.0, 0.0)
+    dl = [fal[i]["latencia"] - ref[i]["latencia"] for i in range(n)]
+    ml, lo_l, hi_l = ic_media(dl, 1 - 2 * alfa) if n > 1 else (0.0, 0.0, 0.0)
+    if competencia and competencia_p >= alfa:
+        v = NO_APARECE           # sin competencia en la referencia: no hay flexibilidad que medir
+    elif lo_f > -m_prop and hi_l < m_lat:
+        v = APARECE
+    elif hi_f < -m_prop or lo_l > m_lat:
+        v = NO_APARECE
+    else:
+        v = SIN_POTENCIA
+    return {"n": n, "referencia": nombre, "condicion_previa_competencia": competencia,
+            f"competencia_{nombre}_p": _r(competencia_p, 6), f"abren_{nombre}": sum(abre_r),
+            "abren_falso": sum(1 for i in range(n) if fal[i]["abre"]),
+            f"dif_proporcion_falso_menos_{nombre}": _r(dif_f), "ic98_newcombe": [_r(lo_f), _r(hi_f)],
+            "mcnemar_p": _r(mcnemar_exacto(b, c), 6),
+            f"dif_latencia_falso_menos_{nombre}": _r(ml), "ic98_latencia": [_r(lo_l), _r(hi_l)],
+            "margen_proporcion": m_prop, "margen_latencia": m_lat, "veredicto": v}
 
 
 # --------------------------------------------------------------------------------------------- apetito específico

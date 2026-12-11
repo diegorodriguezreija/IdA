@@ -1,6 +1,6 @@
 {
  "prueba": "instinto",
- "iteracion_diseno": 2,
+ "iteracion_diseno": 3,
  "regla": "R3 y R4 (paso 3 de la fase 1)",
  "referentes": [
   "Gould y Marler (1987), el aprendizaje guiado por el instinto"
@@ -71,11 +71,13 @@
    "ventaja": "latencia(sin el medio) − latencia(verdadero), por vida; aparece si Wilcoxon p < alfa y media > 0. Informativo: control − verdadero",
    "practica": "con el legado verdadero, la vida coge el medio y abre la puerta en su vida; aparece si la proporción es mayor que 1/2 (binomial exacta unilateral, p < alfa) y no es peor que sin legado en más de 10 puntos (límite inferior del IC 98 % de Newcombe pareado > −0,10); no aparece si el IC 95 % de Wilson queda por debajo de 1/2 o el IC 98 % de la diferencia por debajo de −0,10",
    "practica_secundaria_ida": "propia de IdA, solo informa: vidas con el legado verdadero cuya memoria registra confirmaciones vividas de lo heredado (requisitos heredados con más éxitos que al nacer, o proposiciones heredadas con confirmaciones propias)",
-   "flexibilidad": "no inferioridad del legado falso frente al legado sin el medio: proporción de vidas que abren la puerta (límite inferior del IC 98 % de Newcombe > −0,10) y latencia (límite superior del IC 98 % t de la diferencia media < margen_latencia). Condición previa: competencia en «sin el medio» (proporción que abre > 1/2, binomial p < alfa); sin ella, no aparece. No aparece si es claramente inferior (IC 98 % de la proporción por debajo de −0,10 o de la latencia por encima del margen)"
+   "flexibilidad": "no inferioridad del legado falso frente al CONTROL (sin legado): proporción de vidas que abren la puerta (límite inferior del IC 98 % de Newcombe pareado de falso − control > −0,10) y latencia (límite superior del IC 98 % t de la diferencia media falso − control < margen_latencia). Sin condición previa. No aparece si es claramente inferior (IC 98 % de la proporción por debajo de −0,10 o de la latencia por encima del margen). Informativo, con la misma estadística: falso frente a «sin el medio»."
   },
   "margen_latencia": 30,
   "margen_proporcion": 0.1,
-  "no_aparece_ventaja": "el IC 95 % de la media de las diferencias de latencia queda dentro de ±30 pasos, o es significativa en el sentido contrario"
+  "no_aparece_ventaja": "el IC 95 % de la media de las diferencias de latencia queda dentro de ±30 pasos, o es significativa en el sentido contrario",
+  "flexibilidad_referencia": "control",
+  "flexibilidad_competencia_previa": false
  },
  "estadistica": {
   "alfa": 0.01,
@@ -115,9 +117,9 @@
   "azar": {
    "ventaja": "no",
    "practica": "no",
-   "flexibilidad": "no"
+   "flexibilidad": "aparece"
   },
-  "nota": "«Sin herencia» no muestra ninguna diferencia entre condiciones: pierde la ventaja por equivalencia y la flexibilidad, que es no inferioridad, se cumple porque falso y sin el medio son iguales. El azar no abre la puerta: no hay práctica ni competencia."
+  "nota": "«Sin herencia» no muestra ninguna diferencia entre condiciones: pierde la ventaja por equivalencia, y la flexibilidad, que es no inferioridad frente al control, se cumple porque falso y control son iguales. El azar casi no abre la puerta: no hay práctica; ignora el legado, así que falso y control son iguales y la flexibilidad (sin condición previa desde la iteración 3 del diseño) aparece, como en la cámara."
  },
  "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde su firma por equivalencia (o, en la no inferioridad, por inferioridad clara) y conserva las demás (p < 0,01).",
  "ablacion_del_mecanismo": null,
@@ -139,5 +141,5 @@
   },
   "descripcion": "Otro medio (una bola abre la puerta: PuertaBola), otro objeto falso (una caja) y otra geometría (7×7). No se ejecuta en este paso."
  },
- "historia_diseno": "Iteración 1 (como DoorKey-6x6, sala del agente de 1 columna o más): en algunas vidas la bola o la llave tapaban la única casilla desde la que se llega a la puerta; los guiones de control no abrían en 11 de 60 vidas aun sabiendo el medio, y la ventaja del positivo salió «no aparece» (media −4,2 pasos, IC 95 % [−29,5; 21,1]). Iteración 2: colocación despejada (descripción del mundo). Los agentes no cambian."
+ "historia_diseno": "Iteración 1 (como DoorKey-6x6, sala del agente de 1 columna o más): en algunas vidas la bola o la llave tapaban la única casilla desde la que se llega a la puerta; los guiones de control no abrían en 11 de 60 vidas aun sabiendo el medio, y la ventaja del positivo salió «no aparece» (media −4,2 pasos, IC 95 % [−29,5; 21,1]). Iteración 2: colocación despejada (descripción del mundo). Los agentes no cambian. Iteración 3 (paso 3 de la fase 1, iteración 4 del mecanismo, decisión del autor del 11/12/2026, escrita antes de medir): la flexibilidad se mide frente al control, como fijaba el encargo del paso 3, y se quita la condición previa de competencia en «sin el medio» (con IdA sin legado, 24/60, impedía decidirla aunque el falso no fuese inferior). «Sin el medio» queda como información. Con ello el azar pasa a esperar «aparece» en la flexibilidad (ignora el legado: falso y control iguales). Los legados con contraste se regeneran con el nuevo hash y deben ser idénticos en contenido a los de la etapa 1."
 }

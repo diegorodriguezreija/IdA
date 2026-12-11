@@ -103,3 +103,35 @@ la conjunción de sus dos preferencias.
   (DoorKey-5x5 sin manual: la excepción vigente, que no empeore). Si algo queda a 5 puntos o menos del límite, se
   confirma con la semilla 32 sin cambiar nada.
 - Equivalencia e invariancia contra las referencias de la etapa 0, en serie y sin carga: solo información.
+
+## Iteración 4 (autorizada por el autor como excepción; escrita el 11/12/2026 antes de medir)
+
+- **Arreglo** (`5b02597`): soltar para probar solo cuando lo que se lleva lo pedía un requisito heredado refutado. Sin
+  ningún otro cambio de mecanismo.
+- **Flexibilidad (3a):** con el legado falso, la proporción de vidas que abren y la latencia no son peores que las del
+  **control** (sin legado) en más de los márgenes declarados (10 puntos, IC 98 % de Newcombe pareado; 30 pasos, IC 98 %
+  t). **Sin condición previa.** «Sin el medio» se informa con la misma estadística. Especificación de instinto de
+  MiniGrid: iteración de diseño 3, hash nuevo. El azar pasa a esperar «aparece» en la flexibilidad (ignora el legado).
+  Los legados con contraste se regeneran con el hash nuevo (mismos donantes y semillas) y deben ser idénticos en
+  contenido a los de la etapa 1; si no lo son, se informa y se usan los nuevos.
+- **Criterio 3c, separado en dos** (rama; linaje corto de 10 generaciones, DoorKey-8x8 sin manual y Crafter 31h, semilla
+  31, repetido sobre el commit del arreglo porque los datos de la iteración 3 no guardan la evidencia propia de cada
+  vida; las herramientas registran ahora, por generación, el peso que llegó y la evidencia propia de cada proposición,
+  `herramientas/evidencia_linaje.py`):
+  - (a) **lo heredado sin demostrar en la propia vida no crece:** ningún previo del legado cuya vida no tuvo evidencia
+    propia (ni confirmaciones vividas ni refutaciones) sale con más peso del que llegó al nacer, en ninguna generación de
+    ninguno de los dos mundos. Cumple o no cumple.
+  - (b) **lo demostrado en cada vida** (previos con evidencia propia): su peso puede crecer; se informa por generación con
+    su máximo y su Spearman.
+  - El cálculo es `analizar_superposicion_it4.py` (tolerancia 0,0015 por el redondeo a 3 decimales del peso).
+  - `main` no tiene el registro; se informa con la aproximación de la iteración 3 (peso de los previos que no suben en
+    la generación), solo como información.
+- **Se vuelve a medir sobre el commit del arreglo:** humo de MiniGrid (semilla 31 y confirmación 32, niveles 1–3, con y
+  sin manual; criterio 8.4; DoorKey-5x5 sin manual no peor que `main`), linajes 3d (DoorKey y Unlock, mismas semillas y
+  protocolo; misma regla de parada), instinto 3a y 3b, Crafter (humo 31–33) y la regresión 3f.
+- **`main` de referencia:** `origin/main` es ahora `6da8969`, que solo cambia documentos respecto a `39090d0` (ningún
+  fichero de `ida/`, `herramientas/` ni `tests/`): se reutilizan las mediciones de `main` de la iteración 3.
+- **Variantes reservadas**, una sola vez: laboratorio 5010–5019 solo si salen en desarrollo las tres firmas del
+  instinto en MiniGrid; cámara 5040–5049 solo para la flexibilidad, si sale en desarrollo (la ventaja de la cámara se
+  anota como límite del instrumento).
+- Si se mantiene alguna parada (Unlock por debajo de sin herencia con p < 0,05, o el humo fuera del criterio), PARA.

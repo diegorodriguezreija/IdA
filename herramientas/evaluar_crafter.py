@@ -76,6 +76,7 @@ from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
 from datos_json import escribir_episodios  # noqa: E402
+import evidencia_linaje  # noqa: E402
 
 PERFILES = {
     "Equilibrado": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
@@ -226,6 +227,7 @@ def evaluar(
     vivencia: Optional[Dict[str, float]] = None
     p_params = PERFILES.get(perfil, PERFILES["Equilibrado"])
     legados: Optional[List[Dict[str, Any]]] = [] if legado_salida else None
+    evidencias: List[List[Dict[str, Any]]] = []
     f_parcial = None
     if parcial:
         import json as _json_parcial
@@ -324,6 +326,7 @@ def evaluar(
             linaje.registrar(arq, resumen, legado_ep)
             if legados is not None:
                 legados.append(legado_ep)
+                evidencias.append(evidencia_linaje.evidencia(memoria))   # paso 3, criterio 3c
 
             ep_info = {
                 "episodio": g + 1,
@@ -409,6 +412,8 @@ def evaluar(
         os.makedirs(os.path.dirname(os.path.abspath(legado_salida)), exist_ok=True)
         with open(legado_salida, "w", encoding="utf-8") as f:
             json.dump(legados, f, indent=2)
+        with open(os.path.splitext(legado_salida)[0] + ".evidencia.json", "w", encoding="utf-8") as f:
+            json.dump(evidencias, f, indent=1)   # paso 3: la evidencia de cada vida, junto a su legado
 
     res: Dict[str, Any] = {
         **metadatos_ejecucion(RAIZ, ("numpy", "crafter")),
