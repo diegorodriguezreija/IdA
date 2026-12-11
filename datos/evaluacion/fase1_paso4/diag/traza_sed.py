@@ -7,7 +7,7 @@ Ejecuta evaluar_crafter.evaluar en el modo del humo (vista oficial, manual estri
   consolidaciones;
 - cada confirmación de la creencia «agua NUTRITIVO»: lo guardado y lo recuperado justo antes;
 - cada descanso (``_consolidar_descanso``).
-Una vida nueva se detecta cuando el reloj vuelve atrás. No cambia la conducta (solo lee)."""
+Cada Memoria nueva es una vida nueva (el índice coincide con ``por_episodio``). No cambia la conducta (solo lee)."""
 import json
 import sys
 
@@ -21,14 +21,24 @@ from ida.nucleo.vocabulario import Relacion  # noqa: E402
 semilla, pasos, salida = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 sin_herencia = "--sin-herencia" in sys.argv
 EVENTOS = []
-vida = [0, -1]
+vida = [-1]
 
 
 def _vida(reloj):
-    if reloj < vida[1]:
-        vida[0] += 1
-    vida[1] = reloj
     return vida[0]
+
+
+from ida.nucleo.memoria import Memoria  # noqa: E402
+
+orig_init = Memoria.__init__
+
+
+def init(self, *a, **k):
+    orig_init(self, *a, **k)
+    vida[0] += 1
+
+
+Memoria.__init__ = init
 
 
 orig_reforzar = pr.Registro.reforzar
@@ -49,7 +59,7 @@ orig_confirmar = pr.Proposicion.confirmar
 
 
 def confirmar(self, ahora, *a, **k):
-    if self.clase == "agua" and self.relacion == Relacion.NUTRITIVO:
+    if self.sujeto == "agua" and self.relacion == Relacion.NUTRITIVO:
         EVENTOS.append({"ev": "creencia", "vida": _vida(ahora), "latido": ahora,
                         "dt": ahora - self.t_confirmacion if self.c_base is not None else None,
                         "practica": self.practica, "guardado": round(self.c_exp, 4),
