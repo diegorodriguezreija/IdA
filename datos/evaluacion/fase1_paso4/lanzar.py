@@ -56,7 +56,26 @@ def superposicion(lote_dir):
             "--legado-salida", f"{BASE}/{lote_dir}/crafter31h_rama_legados.json"], True)
 
 
+SINT_OLVIDO = ("positivo", "sin_olvido", "borrado", "azar")
+
+
+def olvido(lote_dir, arbol, agentes, ablaciones=(None,), mundos=("minigrid", "camara"), extra=(), semillas=(31, 32),
+           sufijo=""):
+    """Etapa 3: la prueba del olvido en los dos mundos (especificaciones olvido.json)."""
+    for mundo in mundos:
+        pref = "camara_" if mundo == "camara" else ""
+        for s in semillas:
+            for a in agentes:
+                for abl in ablaciones:
+                    ab = ["--ablacion", abl] if abl else []
+                    nombre = f"{pref}olvido_{a}{'_' + abl if abl else ''}{sufijo}_{s}"
+                    yield lab(lote_dir, nombre, arbol, ["ejecutar", "--mundo", mundo, "--prueba", "olvido", "--agente", a,
+                                                        "--semilla", str(s), *PL, *ab, *extra])
+
+
 LOTES = {
+    # Etapa 3: el instrumento antes que IdA (los cuatro sintéticos, 31 y 32, las vidas de la especificación, en los dos mundos)
+    "inst_olvido": lambda: list(olvido("inst_olvido", "rama", SINT_OLVIDO)),
     # Etapa 1 (1c): LavaGapS7 con P02 invertido, el protocolo de 3d del paso 3; main es origin/main (ae21ac4, con el paso 3)
     "e1_linajes": lambda: [*linajes("rama", "--herencia", "rama_her_falso", LAVA_FALSO, FALSO),
                            *linajes("rama", "--herencia-control", "rama_ctl_falso", LAVA_FALSO, FALSO),

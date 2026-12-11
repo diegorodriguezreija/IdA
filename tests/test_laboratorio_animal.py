@@ -211,7 +211,8 @@ def test_variante_reservada_definida_y_distinta():
         espec = lab.leer_espec(prueba)
         var = lab.aplicar_variante(espec)
         assert var != espec and espec["variante_reservada"]["semillas"][1] - espec["variante_reservada"]["semillas"][0] == 9
-    assert lab.bloques_reservados() == {"extincion": range(5000, 5010), "instinto": range(5010, 5020)}
+    assert lab.bloques_reservados() == {"extincion": range(5000, 5010), "instinto": range(5010, 5020),
+                                      "olvido": range(5060, 5070)}
     assert lab.validar_semilla("extincion", 5003, True) is None
     assert lab.validar_semilla("instinto", 5013, True) is None
 

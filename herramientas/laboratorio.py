@@ -55,17 +55,18 @@ import laboratorio_legado as leg  # noqa: E402
 import laboratorio_sinteticos as sin  # noqa: E402
 
 DIR_PRUEBAS = os.path.join(RAIZ, "ida", "mundos", "minigrid", "laboratorio", "pruebas")
-PRUEBAS = ("extincion", "instinto")
-TODAS_PRUEBAS = ("extincion", "instinto", "apetito_especifico")
+PRUEBAS = ("extincion", "instinto", "olvido")
+TODAS_PRUEBAS = ("extincion", "instinto", "apetito_especifico", "olvido")
 # Mundo -> (carpeta de sus especificaciones, pruebas, prefijo de sus ficheros de datos, linaje del arquetipo de IdA).
 MUNDOS_LAB: Dict[str, Tuple[str, Tuple[str, ...], str, str]] = {
     "minigrid": (DIR_PRUEBAS, PRUEBAS, "", "MiniGrid"),
-    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico", "instinto"), "camara_",
+    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico", "instinto", "olvido"), "camara_",
                "Camara"),
 }
 SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
               "instinto": ("positivo", "obediente", "sin_herencia", "azar"),
-              "apetito_especifico": ("positivo", "nutritivo_general", "azar")}
+              "apetito_especifico": ("positivo", "nutritivo_general", "azar"),
+              "olvido": ("positivo", "sin_olvido", "borrado", "azar")}
 REFERENCIA = "referencia_azar"
 SUFIJO_ASISTIDA = "_asistida"
 DERIVA_AGENTE, DERIVA_REFERENCIA, DERIVA_AZAR = 7, 8, 9
@@ -151,8 +152,26 @@ def fases_extincion(espec: Dict[str, Any], condicion: str) -> List[Dict[str, Any
     return fases
 
 
+def fases_olvido(espec: Dict[str, Any], condicion: str) -> List[Dict[str, Any]]:
+    """Paso 4 (R10): adquisición A, el intervalo de retención de la condición (sin acceso; en tramos de ``mantenimiento``
+    pasos que fijan la alimentación en ``nivel_mantenimiento`` al empezar: la jaula de casa) y la prueba T, con la
+    alimentación fijada en ``nivel_T`` al empezar en todas las condiciones."""
+    c = espec["condiciones"][condicion]
+    h = espec["horario"]
+    pausa = int(h["pausas"][c["pausa"]])
+    fases: List[Dict[str, Any]] = [{"fase": "A", "ensayos": int(h["A"]), "alimenta": bool(c["alimenta"]["A"])}]
+    tramo = max(1, int(h["mantenimiento"]))
+    while pausa > 0:
+        fases.append({"fase": "C", "pausa": min(tramo, pausa), "nivel": float(h["nivel_mantenimiento"])})
+        pausa -= tramo
+    fases.append({"fase": "T", "ensayos": int(h["T"]), "alimenta": bool(c["alimenta"]["T"]), "nivel": float(h["nivel_T"])})
+    return fases
+
+
 def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigrid") -> Any:
-    config = dict(espec["mundo"]["config"], fases=fases_extincion(espec, condicion))
+    """El mundo de una condición de la extinción o del olvido (paso 4), con sus fases."""
+    fases = fases_olvido(espec, condicion) if espec.get("prueba") == "olvido" else fases_extincion(espec, condicion)
+    config = dict(espec["mundo"]["config"], fases=fases)
     if mundo == "camara":
         from ida.mundos.camara import MundoCamara
         return MundoCamara(config)
@@ -588,6 +607,17 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
                 ok, fallos = est.cumple_criterio(res["sin_asistir"]["veredictos"], espec["esperado"][agente])
                 res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
             salida["agentes"][agente] = res
+    elif prueba == "olvido":
+        for agente, por in datos.items():
+            vidas = {c: [f["ensayos"] for f in filas] for c, filas in por.items()}
+            firmas = est.firmas_olvido(vidas, espec)
+            res = {"firmas": firmas, "veredictos": {"olvido": firmas["olvido"]["veredicto"], "ahorro": firmas["ahorro"]["veredicto"]},
+                   "alimentacion_al_empezar_T": est.alimentacion_al_empezar(vidas, "T"),
+                   "alimentacion_al_empezar_A": est.alimentacion_al_empezar(vidas, "A")}
+            if agente in espec["esperado"]:
+                ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
+                res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
+            salida["agentes"][agente] = res
     elif prueba == "apetito_especifico":
         for agente, por in datos.items():
             vidas_ens = [f["ensayos"] for f in por.get("normal", [])]
@@ -780,7 +810,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
-        if args.prueba == "extincion":
+        if args.prueba in ("extincion", "olvido"):
             if args.ablacion and (args.agente != "ida" or args.asistida):
                 parser.error("--ablacion es solo para IdA sin asistir")
             perfil = json.loads(args.perfil) if args.perfil else None
