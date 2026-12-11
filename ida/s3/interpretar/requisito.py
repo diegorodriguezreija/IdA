@@ -44,6 +44,7 @@ class RequisitoAccion:
     heredado: bool = False
     por_vivir: bool = False  # paso 3 (R3/R4): heredado y aún sin un éxito vivido en esta vida (sin manual que lo declare)
     refutado: bool = False   # paso 3 (R4): heredado, por vivir, y ha fallado en esta vida cumpliendo lo que pide
+    descartado: Set[str] = field(default_factory=set)   # paso 3: lo que pedía llevar cuando quedó refutado
     aparece: Set[str] = field(default_factory=set)          # clases que la acción deja cerca (colocar)
     requiere_delante: Set[str] = field(default_factory=set)  # clases de delante con las que ha funcionado
     delante_fallido: Set[str] = field(default_factory=set)   # clases de delante con las que solo ha fallado
@@ -124,6 +125,9 @@ class Requisitos(Seccion):
     #   legado dice que funciona con lo que se lleva va primero (``por_probar``), hasta que falla cumpliéndolo
     #   (``refutado``). Es el aprendizaje guiado por el instinto: lo heredado dice qué probar antes, no que ya se sabe
     #   (Gould y Marler, 1987).
+    # - Iteración 3: lo que falla es el medio, no el fin. Al quedar refutado se descarta lo que pedía llevar
+    #   (``descartado``), y la acción sigue orientando, pero solo con algo en la mano con lo que aún no se ha probado.
+    #   Lo que se lleva y pedía un requisito refutado se suelta para probar (``PerseguirMetas._soltar_para_probar``).
     # - Al primer éxito vivido, de lo que pedía llevar queda solo lo que se llevaba (lo demás era del linaje y no hizo
     #   falta) y la inducción por diferencia hace el resto con los intentos de esta vida.
     # - R4: el legado lo transmite con la mitad de sus éxitos (hacia abajo); sin ninguno, no pasa. Lo no vivido baja en
@@ -283,12 +287,21 @@ class Requisitos(Seccion):
                    else len(self.requisitos))   # R3: lo heredado aún sin éxito vivido no cuenta como conocido
         return vividos + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
 
-    def orienta(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> bool:
-        """R3 (``HERENCIA_COMO_PREVIO``): si lo heredado dice que (verbo, objetivo) funciona con lo que se lleva y esta vida
-        aún no lo ha visto funcionar ni fallar cumpliéndolo."""
+    def orienta(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float], contexto: Optional[str] = None) -> bool:
+        """R3 (``HERENCIA_COMO_PREVIO``): si lo heredado dice que (verbo, objetivo) funciona y esta vida aún no lo ha visto
+        funcionar: con lo que se lleva, si no ha fallado cumpliéndolo; si ha fallado (``refutado``), solo con un
+        ``contexto`` (lo que se lleva) con el que aún no se ha probado: lo que falló fue el medio."""
         r = self.requisitos.get((verbo, objetivo))
-        return (self.HERENCIA_COMO_PREVIO and r is not None and r.por_vivir and not r.refutado
-                and r.cumple_inventario(self.objetos(inventario)))
+        if not (self.HERENCIA_COMO_PREVIO and r is not None and r.por_vivir):
+            return False
+        if r.refutado:
+            return contexto is not None and contexto not in self.contextos.get((verbo, objetivo), set())
+        return r.cumple_inventario(self.objetos(inventario))
+
+    def llevado_por_refutado(self, contexto: Optional[str]) -> bool:
+        """Paso 3: si lo que se lleva (``contexto``) lo pedía un requisito heredado que esta vida ha refutado."""
+        return (self.HERENCIA_COMO_PREVIO and contexto is not None
+                and any(r.refutado and r.por_vivir and contexto in r.descartado for r in self.requisitos.values()))
 
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
@@ -416,8 +429,13 @@ class Requisitos(Seccion):
         if r is not None and delante and delante not in r.requiere_delante:
             r.delante_fallido.add(delante)
         if r is not None and r.cumple(antes, cerca):
-            if r.por_vivir:
-                r.refutado = True          # R3: falla cumpliendo lo que dice el legado: deja de orientar
+            if r.por_vivir and self.HERENCIA_COMO_PREVIO:   # R3: falla cumpliendo lo que dice el legado: el medio era falso
+                r.refutado = True
+                r.descartado |= set(r.requiere_inventario)
+                r.requiere_inventario = {}
+                r.fallos += 1
+                r.ajustar_confianza(-self.PASO_CONFIANZA_REQUISITO)
+                return
             r.fallos += 1
             for k, n in list(r.requiere_inventario.items()):
                 if r.efecto.get(k, 0) < 0:
@@ -494,7 +512,7 @@ def por_probar(ctx: Contexto) -> List[Tuple[Verbo, str]]:
         return pares
     situacion = situacion_inventario(ctx)
     inventario = situacion[0] if situacion is not None else {}
-    return sorted(pares, key=lambda par: not req.orienta(par[0], par[1], inventario))
+    return sorted(pares, key=lambda par: not req.orienta(par[0], par[1], inventario, contexto))
 
 
 def firmas(ctx: Contexto) -> Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]:

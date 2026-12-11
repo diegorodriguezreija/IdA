@@ -191,8 +191,10 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
         return None
     if ablacion == "sin_previo":              # paso 3: el mecanismo R3/R4 apagado (la conducta de main)
         from ida.s3.interpretar.requisito import Requisitos
+        from ida.s3.reaccionar.estrategias.perseguir_metas import PerseguirMetas
         Requisitos.HERENCIA_COMO_PREVIO = False
         Proposicion.PREVIO_SIN_ACUMULAR = False
+        PerseguirMetas.SOLTAR_PARA_PROBAR = False
         return None
     raise ValueError(f"ablación desconocida: {ablacion}")
 

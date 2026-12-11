@@ -17,7 +17,7 @@ from ida.s3.comun import (
     ir_por_el_mapa,
 )
 from ida.s3.comun import SABER
-from ida.s3.interpretar.requisito import Requisitos, cargando, por_probar
+from ida.s3.interpretar.requisito import Requisitos, a_la_vista, cargando, por_probar
 from ida.sistemas.motivacion import calma
 from ida.sistemas.piezas import al_alcance, lugares, mejor
 
@@ -72,6 +72,10 @@ class PerseguirMetas(ConPropuestas):
     PROFUNDIDAD = 5
     AROUSAL = 0.5
     CADA_EXPLORACION = 5          # latidos entre pruebas de efectos
+    # Paso 3 de la fase 1 (iteración 2): soltar para probar. Si el balbuceo no encuentra qué probar con lo que se lleva y
+    # algo a la vista solo estaría por probar con las manos vacías (M6-1b), suelta lo que lleva. False: la conducta de
+    # main (ablación ``sin_previo``).
+    SOLTAR_PARA_PROBAR = True
     VERBOS_PLAN = (Verbo.USAR, Verbo.COGER, Verbo.COMER)
     VERBOS_PROBAR = (Verbo.COGER, Verbo.USAR)   # G3-b: las acciones sobre una cosa cuyo efecto aprende S3 (requisitos)
     SIN_ACERCARSE = 8             # propuestas seguidas de MOVER al mismo destino sin que baje la distancia...
@@ -606,6 +610,10 @@ class PerseguirMetas(ConPropuestas):
         se acerca a lo que no conoce y lo manipula (Berlyne, 1960; Power, 2000)."""
         if not self._prueba_vigente(ctx):
             self._prueba = None
+            req = self._requisitos(ctx)
+            if self.SOLTAR_PARA_PROBAR and req is not None and req.llevado_por_refutado(cargando(ctx)):
+                self._soltar_para_probar(ctx, refutado=True)   # paso 3: lo pedía un requisito heredado refutado; un acto
+                return                                         # que dura, como una prueba: en cada latido hasta soltarlo
             if ctx.latido % self.CADA_EXPLORACION:
                 return
             for verbo, clase in self._que_probar(ctx):
@@ -613,6 +621,8 @@ class PerseguirMetas(ConPropuestas):
                 if q is not None and "receta" not in q.datos:
                     self._prueba = (verbo, clase, cargando(ctx))
                     break
+            if self._prueba is None and self.SOLTAR_PARA_PROBAR:
+                self._soltar_para_probar(ctx)
         if self._prueba is None:
             return
         verbo, clase, _ = self._prueba
@@ -625,6 +635,26 @@ class PerseguirMetas(ConPropuestas):
             f" ← {m}" for m in paso.motivo if paso.verbo == Verbo.MOVER)
         self.proponer(ctx, paso.verbo, paso.objetivo, acotar(0.3 * float(ctx.soma.curiosidad)), 0.5, motivo, clase=paso.clase,
                       **paso.datos)
+
+    def _soltar_para_probar(self, ctx: Contexto, refutado: bool = False) -> None:
+        """Paso 3 (``SOLTAR_PARA_PROBAR``): con lo que se lleva no hay nada que probar al alcance del balbuceo, y algo a la
+        vista solo estaría por probar con las manos vacías (la incertidumbre de M6-1b depende de lo que se lleva; con lo
+        que se lleva ya se probó): se suelta lo que se lleva
+        (``_soltar``), con la fuerza del balbuceo. Nada si hay algo peligroso a la vista. Es cambiar de contexto para
+        probar, como el animal que deja lo que tiene para manipular otra cosa; no dice qué soltar por el nombre: lo que
+        se lleva. Con ``refutado`` (lo que se lleva lo pedía un requisito heredado que esta vida ha refutado), se suelta
+        sin más condición que la del peligro."""
+        llevado = cargando(ctx)
+        if llevado is None or Verbo.SOLTAR not in ctx.verbos or any(p.rasgo("peligro") > 0.0 for p in _cosas(ctx)):
+            return
+        if not refutado and not any(ctx.memoria.incertidumbre(v, c, None) > 0.0
+                                    and ctx.memoria.incertidumbre(v, c, llevado) == 0.0 for v, c in a_la_vista(ctx)):
+            return
+        paso = self._soltar(ctx, llevado, 0.5)
+        if paso is None:
+            return
+        self.proponer(ctx, paso.verbo, paso.objetivo, acotar(0.3 * float(ctx.soma.curiosidad)), 0.5,
+                      f"metas: soltar {llevado} para probar con las manos vacías", clase=paso.clase, **paso.datos)
 
     def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False) -> None:
         """5.2 c y G3-b: balbuceo motor. Cada ``CADA_EXPLORACION`` latidos, prueba una acción cuyo efecto no conoce

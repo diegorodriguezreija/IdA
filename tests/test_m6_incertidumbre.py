@@ -177,6 +177,23 @@ def test_r3_orienta_hasta_que_falla_cumpliendolo() -> None:
     assert not req.orienta(Verbo.USAR, "puerta", {"llave": 1})
 
 
+def test_r3_lo_refutado_es_el_medio_no_el_fin() -> None:
+    """Iteración 3: al fallar cumpliendo lo que pedía, se descarta lo que pedía llevar (sin subir cantidades); la acción
+    sigue orientando solo con algo en la mano con lo que no se ha probado, y lo que se lleva por ese requisito refutado
+    queda señalado para soltarlo."""
+    falso = {"requisitos": [{"verbo": "USAR", "objetivo": "puerta", "requiere_inventario": {"bola": 1},
+                             "fuente": "experiencia", "exitos": 2}]}
+    mem, req = _montar(falso)
+    assert not req.llevado_por_refutado("bola")
+    req.aprender_requisito(Verbo.USAR, "puerta", {"bola": 1}, {"bola": 1}, set(), exito=False, contexto="bola")
+    r = req.requisitos[(Verbo.USAR, "puerta")]
+    assert r.refutado and r.descartado == {"bola"} and r.requiere_inventario == {}
+    assert req.llevado_por_refutado("bola") and not req.llevado_por_refutado("llave")
+    assert not req.orienta(Verbo.USAR, "puerta", {"bola": 1}, "bola")      # ya probado con la bola
+    assert not req.orienta(Verbo.USAR, "puerta", {}, None)                 # sin nada en la mano: no
+    assert req.orienta(Verbo.USAR, "puerta", {"llave": 1}, "llave")        # con otra cosa: sí
+
+
 def test_r3_el_primer_exito_vivido_deja_solo_lo_que_se_llevaba() -> None:
     """Al primer éxito vivido de un requisito heredado, de lo que pedía llevar queda lo que se llevaba; la inducción por
     diferencia con los intentos de esta vida hace el resto (un legado falso que pedía la bola se corrige a la llave)."""
