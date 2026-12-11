@@ -224,3 +224,7 @@ Para que la idea original no se diluya, y sin meter nada con calzador:
 3. **La relevancia por entidad y por sistemas**, con el mismo id (secciones 6 y 7).
 4. **Declarar entradas en todos los Componentes**, con la equivalencia como puerta (ver sección 2), y, más adelante, las líneas de procesamiento (sección 2).
 5. **Pasar a Componentes los mecanismos del Core que deciden conducta** (curiosidad, episodios, consolidación), para que se vean, se midan y se puedan sustituir.
+
+## 10. La periferia del organismo (decisión del autor, 10/12/2026)
+
+Los sensores y los actuadores son del organismo conectado a un mundo, no de la IdA base ni del mundo. El adaptador de cada mundo mezcla hoy dos papeles: el **entorno** (el estado y la física del mundo) y la **periferia del organismo** (la transducción a señales en bruto y los efectores). La regla «el mundo percibe; IdA piensa» se lee como **«la periferia transduce; el organismo interpreta y valora»**: la periferia puede procesar sin valorar (como la retina detecta bordes y movimiento; por ejemplo, el rasgo en bruto «agente» de lo que se mueve solo en MiniGrid), pero nunca dice «peligroso» ni «útil». Los vitales que hoy entrega el mundo serían, biológicamente, interoceptores del organismo. No se refactoriza ahora: se aplica a los mundos nuevos y a la percepción futura.
