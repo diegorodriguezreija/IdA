@@ -1,0 +1,2028 @@
+[
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 2,
+   "heredada": false
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 7,
+   "heredada": false
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 7,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 2,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 2,
+   "heredada": false
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 5,
+   "heredada": false
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 3,
+   "heredada": false
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 3.5,
+   "evidencia_propia": 9,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.5,
+   "evidencia_propia": 5,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 1.0,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.0,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 2.5,
+   "evidencia_propia": 3,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 12,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 2.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 6.0,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 8,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.5,
+   "evidencia_propia": 10,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 2.5,
+   "evidencia_propia": 5,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 6.0,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 5.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 2.5,
+   "evidencia_propia": 5,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 6.0,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 5.0,
+   "evidencia_propia": 6,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 2.5,
+   "evidencia_propia": 6,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 6.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 2,
+   "heredada": false
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 5.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_furnace",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 3.0,
+   "evidencia_propia": 2,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 6.0,
+   "evidencia_propia": 23,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 7,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 2.5,
+   "evidencia_propia": 6,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 3.0,
+   "evidencia_propia": 2,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 11.5,
+   "evidencia_propia": 4,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 5,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.0,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 3.0,
+   "evidencia_propia": 5,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 11.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 1,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 6,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.0,
+   "evidencia_propia": 6,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.5,
+   "evidencia_propia": 2,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 3.0,
+   "evidencia_propia": 4,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 11.5,
+   "evidencia_propia": 7,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 6,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.25,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.0,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 1,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.5,
+   "evidencia_propia": 3,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 3.0,
+   "evidencia_propia": 8,
+   "heredada": true
+  }
+ ],
+ [
+  {
+   "sujeto": "agua",
+   "relacion": "NUTRITIVO",
+   "recibido": 11.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "arbol",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "carbon",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "diamante",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "espada_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "espada_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "esqueleto",
+   "relacion": "PELIGROSO",
+   "recibido": 1.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "flecha",
+   "relacion": "PELIGROSO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "hierro",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "horno",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "lava",
+   "relacion": "PELIGROSO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "madera",
+   "relacion": "UTIL",
+   "recibido": 4.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "mesa",
+   "relacion": "UTIL",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "pico_madera",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "pico_piedra",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "piedra",
+   "relacion": "UTIL",
+   "recibido": 3.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_plant",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_stone",
+   "relacion": "UTIL",
+   "recibido": 2.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "place_table",
+   "relacion": "UTIL",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "planta_madura",
+   "relacion": "NUTRITIVO",
+   "recibido": 0.0,
+   "evidencia_propia": 0,
+   "heredada": false
+  },
+  {
+   "sujeto": "reto\u00f1o",
+   "relacion": "UTIL",
+   "recibido": 0.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "vaca",
+   "relacion": "NUTRITIVO",
+   "recibido": 1.5,
+   "evidencia_propia": 0,
+   "heredada": true
+  },
+  {
+   "sujeto": "zombi",
+   "relacion": "PELIGROSO",
+   "recibido": 4.0,
+   "evidencia_propia": 0,
+   "heredada": true
+  }
+ ]
+]

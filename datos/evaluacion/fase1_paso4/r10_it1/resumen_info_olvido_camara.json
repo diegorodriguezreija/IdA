@@ -1,0 +1,124 @@
+{
+ "prueba": "olvido",
+ "mundo": "camara",
+ "hash_especificacion": "7ec009856fc4b5239146146868683ea9b2e9038d728a7d3739c18494d7e16a22",
+ "iteracion_diseno": 2,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "9ff5ec4ae5da62a63ca0e3f9fc0aca4efaac22cc",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 19:15"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "9ff5ec4ae5da62a63ca0e3f9fc0aca4efaac22cc",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 19:24"
+  }
+ ],
+ "agentes": {
+  "ida_sin_r10": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 1.0,
+      "medio": 1.0,
+      "largo": 1.0
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 1.4167,
+     "ic95": [
+      1.123,
+      1.7104
+     ],
+     "p": 0.0,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 2.4167,
+     "L_T_media": 1.0,
+     "sin_criterio_A": 0,
+     "sin_criterio_T": 0,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 1.4167,
+      "ic95": [
+       1.123,
+       1.7104
+      ],
+      "p": 0.0,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8389,
+    "medio": 59.8389,
+    "largo": 59.8389
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.5218,
+    "medio": 60.5218,
+    "largo": 60.5218
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 180,
+  "wilcoxon_dz_0_5": 1.0
+ }
+}

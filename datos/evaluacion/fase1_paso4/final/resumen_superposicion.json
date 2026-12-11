@@ -1,0 +1,426 @@
+{
+ "doorkey": {
+  "generaciones": [
+   {
+    "generacion": 1,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 4,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 2,
+    "a_sin_evidencia": {
+     "n": 1,
+     "peso_max": 0.25,
+     "peso_max_recibido": 0.5
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 3,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 4,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 5,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 5,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 6,
+    "a_sin_evidencia": {
+     "n": 2,
+     "peso_max": 0.25,
+     "peso_max_recibido": 0.5
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 7,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 8,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 9,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 10,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 0.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5,
+      1
+     ]
+    }
+   }
+  ],
+  "violaciones_a": [],
+  "previos_sin_registro": [],
+  "a_cumple": true,
+  "a_tendencia_10": {
+   "rho": -0.2611,
+   "p_unilateral_crece": 0.766907
+  },
+  "b_tendencia_10": {
+   "rho": null,
+   "p_unilateral_crece": null
+  }
+ },
+ "crafter": {
+  "generaciones": [
+   {
+    "generacion": 1,
+    "a_sin_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "peso_max_recibido": 0.0
+    },
+    "b_con_evidencia": {
+     "n": 9,
+     "peso_max": 1.0,
+     "mayor": [
+      "agua",
+      "NUTRITIVO",
+      1.0,
+      2
+     ]
+    }
+   },
+   {
+    "generacion": 2,
+    "a_sin_evidencia": {
+     "n": 5,
+     "peso_max": 1.0,
+     "peso_max_recibido": 1.0
+    },
+    "b_con_evidencia": {
+     "n": 6,
+     "peso_max": 2.0,
+     "mayor": [
+      "place_stone",
+      "UTIL",
+      2.0,
+      4
+     ]
+    }
+   },
+   {
+    "generacion": 3,
+    "a_sin_evidencia": {
+     "n": 4,
+     "peso_max": 3.5,
+     "peso_max_recibido": 3.5
+    },
+    "b_con_evidencia": {
+     "n": 2,
+     "peso_max": 1.5,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      1.5,
+      2
+     ]
+    }
+   },
+   {
+    "generacion": 4,
+    "a_sin_evidencia": {
+     "n": 1,
+     "peso_max": 1.5,
+     "peso_max_recibido": 1.5
+    },
+    "b_con_evidencia": {
+     "n": 12,
+     "peso_max": 2.0,
+     "mayor": [
+      "place_stone",
+      "UTIL",
+      2.0,
+      3
+     ]
+    }
+   },
+   {
+    "generacion": 5,
+    "a_sin_evidencia": {
+     "n": 10,
+     "peso_max": 5.0,
+     "peso_max_recibido": 5.0
+    },
+    "b_con_evidencia": {
+     "n": 4,
+     "peso_max": 1.5,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      1.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 6,
+    "a_sin_evidencia": {
+     "n": 7,
+     "peso_max": 1.5,
+     "peso_max_recibido": 1.5
+    },
+    "b_con_evidencia": {
+     "n": 6,
+     "peso_max": 2.0,
+     "mayor": [
+      "place_stone",
+      "UTIL",
+      2.0,
+      4
+     ]
+    }
+   },
+   {
+    "generacion": 7,
+    "a_sin_evidencia": {
+     "n": 13,
+     "peso_max": 6.0,
+     "peso_max_recibido": 6.0
+    },
+    "b_con_evidencia": {
+     "n": 5,
+     "peso_max": 1.5,
+     "mayor": [
+      "flecha",
+      "PELIGROSO",
+      1.5,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 8,
+    "a_sin_evidencia": {
+     "n": 3,
+     "peso_max": 1.5,
+     "peso_max_recibido": 1.5
+    },
+    "b_con_evidencia": {
+     "n": 10,
+     "peso_max": 2.0,
+     "mayor": [
+      "place_stone",
+      "UTIL",
+      2.0,
+      4
+     ]
+    }
+   },
+   {
+    "generacion": 9,
+    "a_sin_evidencia": {
+     "n": 11,
+     "peso_max": 3.0,
+     "peso_max_recibido": 3.0
+    },
+    "b_con_evidencia": {
+     "n": 3,
+     "peso_max": 1.5,
+     "mayor": [
+      "vaca",
+      "NUTRITIVO",
+      1.5,
+      3
+     ]
+    }
+   },
+   {
+    "generacion": 10,
+    "a_sin_evidencia": {
+     "n": 8,
+     "peso_max": 11.5,
+     "peso_max_recibido": 11.5
+    },
+    "b_con_evidencia": {
+     "n": 7,
+     "peso_max": 2.0,
+     "mayor": [
+      "place_stone",
+      "UTIL",
+      2.0,
+      1
+     ]
+    }
+   },
+   {
+    "generacion": 11,
+    "a_sin_evidencia": {
+     "n": 7,
+     "peso_max": 2.0,
+     "peso_max_recibido": 2.0
+    },
+    "b_con_evidencia": {
+     "n": 6,
+     "peso_max": 1.5,
+     "mayor": [
+      "vaca",
+      "NUTRITIVO",
+      1.5,
+      3
+     ]
+    }
+   },
+   {
+    "generacion": 12,
+    "a_sin_evidencia": {
+     "n": 17,
+     "peso_max": 11.5,
+     "peso_max_recibido": 11.5
+    },
+    "b_con_evidencia": {
+     "n": 0,
+     "peso_max": 0.0,
+     "mayor": null
+    }
+   }
+  ],
+  "violaciones_a": [],
+  "previos_sin_registro": [],
+  "a_cumple": true,
+  "a_tendencia_10": {
+   "rho": 0.6442,
+   "p_unilateral_crece": 0.022191
+  },
+  "b_tendencia_10": {
+   "rho": 0.3015,
+   "p_unilateral_crece": 0.198602
+  }
+ },
+ "criterio_a": true,
+ "cortados_doorkey": 0,
+ "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b"
+}

@@ -1,0 +1,3 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --agente referencia_azar --semilla 32 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/paso4/final/regresion/camara_extincion_referencia_azar_32.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/ida-p4)
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/paso4/final/regresion/camara_extincion_referencia_azar_32.json.gz
