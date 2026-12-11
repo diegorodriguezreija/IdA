@@ -34,6 +34,12 @@ class Proposicion:
     INHIBICION = True        # R2 (False: el borrado de antes; ablación)
     APETITO_ESPECIFICO = True  # paso 1c: valor de acción, preferencia y «saciado» por necesidad (False: ablación)
     PREVIO_SIN_ACUMULAR = True  # paso 3 (R4): el peso de linaje no se suma entre generaciones (False: ablación sin_previo)
+    # Paso 4 de la fase 1 (F1-10, el miedo preparado): lo PELIGROSO, heredado o vivido, no decae por el paso de las
+    # generaciones (R4) ni por el tiempo (R10), y la curiosidad no lo vuelve a probar (``requisito.temida``). Se aprende de
+    # una vez (R6) y resiste la extinción: la evitación no se extingue sin exposición al daño, y el miedo a lo que fue
+    # peligroso en la historia de la especie es «preparado» (Seligman, 1971; Öhman y Mineka, 2001). Lo refutado por la
+    # propia experiencia (R2) sí cuenta: lo que cambia es que no se desvanece solo. False: ablación ``sin_miedo_preparado``.
+    MIEDO_PREPARADO = True
 
     def __init__(
         self,
@@ -169,7 +175,8 @@ class Proposicion:
           cada una: lo heredado pesa menos que lo vivido.
         Lo heredado se atenúa (×``peso``) en la generación que ``tocada`` (actuó sobre la clase) y no la confirmó: la
         extinción necesita exposición; lo que se evita sin tocarlo no se extingue (Mowrer, 1947; Solomon y Wynne, 1954).
-        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``).
+        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``). F1-10: lo peligroso
+        (``preparada``) no se atenúa así; solo baja si la propia experiencia lo refuta.
 
         R4 (``PREVIO_SIN_ACUMULAR``, paso 3 de la fase 1): el peso no se acumula entre generaciones. Es el mayor entre lo
         que llegó (atenuado como arriba) y lo de esta vida, no su suma: el legado transmite lo que la vida del donante
@@ -178,7 +185,7 @@ class Proposicion:
         w_ant = self.w_her + self.w_previas
         c_ant = ((self.w_her * (self.c_her or 0.0) + self.w_previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
         confirmadas = max(0, self.confirmaciones - self.previas)
-        if confirmadas == 0 and tocada:
+        if confirmadas == 0 and tocada and not self.preparada:   # F1-10: lo peligroso no se atenúa por tocarlo
             w_ant *= peso
         propias = peso * (confirmadas + self.refutaciones)
         w = w_ant + propias
@@ -186,6 +193,11 @@ class Proposicion:
             return 0.0, 0.0
         c = (w_ant * c_ant + propias * self.c_exp) / w
         return (c, max(w_ant, propias)) if self.PREVIO_SIN_ACUMULAR else (c, w)
+
+    @property
+    def preparada(self) -> bool:
+        """F1-10 (``MIEDO_PREPARADO``): si es un miedo, que no se desvanece solo (R4 y R10): la relación PELIGROSO."""
+        return self.MIEDO_PREPARADO and self.relacion == Relacion.PELIGROSO
 
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio. Paso T: si la evidencia sola cumple ya el criterio de lo demostrado (sin el
