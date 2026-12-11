@@ -110,3 +110,20 @@ def test_el_descanso_consolida_lo_usado_desde_el_anterior(olvido):
     assert m._consolidar_descanso(200) == 0             # nada se usó desde el anterior
     p = m.saber[("baya", Relacion.NUTRITIVO)]
     assert p.practica == 6
+
+
+def test_lo_probado_y_olvidado_vuelve_a_ser_nuevo(olvido):
+    """Iteración 2: cuánto se recuerda haber probado algo sigue a lo aprendido al comerlo; lo que no sació no se olvida."""
+    m = Memoria()
+    assert m.recuerdo_probada("baya", Relacion.NUTRITIVO, 0) == 0.0          # no probada: nueva
+    r = Registro(intentos=3)
+    for t in range(3):
+        r.reforzar(t)
+    m.registros[(Verbo.COMER, "baya")] = r
+    m.registros[(Verbo.COMER, "piedra")] = Registro(intentos=2)              # probada, nunca sació
+    assert m.recuerdo_probada("baya", Relacion.NUTRITIVO, 2) == 1.0
+    tarde = m.recuerdo_probada("baya", Relacion.NUTRITIVO, 3000)
+    assert tarde == pytest.approx(recuperacion(2998, 3)) and 0.0 < tarde < 0.1
+    assert m.recuerdo_probada("piedra", Relacion.NUTRITIVO, 3000) == 1.0
+    Proposicion.OLVIDO = False
+    assert m.recuerdo_probada("baya", Relacion.NUTRITIVO, 3000) == 1.0         # sin olvido, la conducta de antes

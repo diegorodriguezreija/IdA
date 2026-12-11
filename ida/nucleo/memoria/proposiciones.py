@@ -430,6 +430,16 @@ class Registro:
     consolidadas: int = 0
     refuerzos_necesidad: Dict[str, Tuple[int, int]] = field(default_factory=dict)
 
+    def recordado_en(self, reloj: int, necesidad: Optional[str] = None) -> float:
+        """R10, iteración 2: la fracción que se recupera en ``reloj`` de lo aprendido al hacer el acto (la de su valor; la
+        de ``necesidad`` si esa necesidad tiene refuerzos). 1 si no hubo refuerzo: lo que no sació no se olvida aquí."""
+        if necesidad is not None and necesidad in self.refuerzos_necesidad:
+            t, n = self.refuerzos_necesidad[necesidad]
+            return recuperacion(reloj - t, n + self.consolidadas)
+        if self.refuerzos <= 0:
+            return 1.0
+        return recuperacion(reloj - self.t_valor, self.refuerzos + self.consolidadas)
+
     def valor_en(self, reloj: int, necesidad: Optional[str] = None) -> float:
         """R10: el valor de la acción que se recupera en ``reloj`` (perezoso, sin mutar): lo guardado ×
         ``recuperacion`` desde el último refuerzo, con los refuerzos y las consolidaciones como práctica. Con
@@ -553,6 +563,15 @@ class Proposiciones:
         if clave not in self.saber and crear:
             self.saber[clave] = Proposicion(clase, relacion)
         return self.saber.get(clave)
+
+    def recuerdo_probada(self, clase: str, relacion: Relacion, ahora: int, necesidad: Optional[str] = None) -> float:
+        """R10, iteración 2 (la recuperación espontánea de lo habituado): cuánto se recuerda en ``ahora`` haber probado
+        ``clase``. 0 si no se ha probado (``probada``); si se probó, la fracción que se recupera de lo aprendido al
+        comerla (``Registro.recordado_en``), 1 sin registro o sin olvido."""
+        if not self.probada(clase, relacion, necesidad=necesidad):
+            return 0.0
+        r = self.registros.get((Verbo.COMER, clase)) if relacion == Relacion.NUTRITIVO else None
+        return r.recordado_en(ahora, necesidad) if r is not None else 1.0
 
     def probada(self, clase: str, relacion: Relacion, necesidad: Optional[str] = None) -> bool:
         """Fase 1, bloque 1 (el primer contacto): si la experiencia de esta vida ya ha dado evidencia, a favor o en contra,
