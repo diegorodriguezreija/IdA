@@ -1,5 +1,5 @@
 {
-  "commit": "d293ddb4ea746da59bf7659aabc73f29ec97581b",
+  "commit": "39090d054db6454552780a8d49cc8f0b324a5f38",
   "arbol_limpio": true,
   "versiones": {
     "python": "3.15.1",
@@ -8,30 +8,30 @@
   },
   "contabilidad": "latidos",
   "pasos": 3000,
-  "pasos_entorno": 3103,
+  "pasos_entorno": 3101,
   "latidos": 3000,
-  "primitivas_por_latido": 1.0343,
+  "primitivas_por_latido": 1.0337,
   "episodios": 14,
-  "tiempo_segundos": 65.08,
-  "ms_por_paso": 21.69,
-  "ms_por_latido": 21.69,
-  "score": 18.56,
+  "tiempo_segundos": 82.64,
+  "ms_por_paso": 27.55,
+  "ms_por_latido": 27.55,
+  "score": 18.19,
   "score_ci_95": [
-    9.19,
-    23.93
+    8.92,
+    23.0
   ],
-  "recompensa_media": 7.1929,
-  "recompensa_std": 4.6158,
+  "recompensa_media": 7.1643,
+  "recompensa_std": 4.5128,
   "tasas_logros": {
     "collect_coal": 21.43,
     "collect_diamond": 0.0,
     "collect_drink": 64.29,
-    "collect_iron": 14.29,
+    "collect_iron": 21.43,
     "collect_sapling": 50.0,
     "collect_stone": 57.14,
     "collect_wood": 85.71,
     "defeat_skeleton": 7.14,
-    "defeat_zombie": 42.86,
+    "defeat_zombie": 35.71,
     "eat_cow": 64.29,
     "eat_plant": 0.0,
     "make_iron_pickaxe": 0.0,
@@ -44,11 +44,11 @@
     "place_plant": 50.0,
     "place_stone": 57.14,
     "place_table": 78.57,
-    "wake_up": 14.29
+    "wake_up": 7.14
   },
   "causas_muerte": {
-    "zombi": 12,
-    "sed": 1,
+    "zombi": 11,
+    "sed": 2,
     "cortado por presupuesto": 1
   },
   "causas_creidas": {
@@ -60,8 +60,8 @@
   },
   "atribucion": {
     "pares": {
-      "ninguna->ninguna": 12,
-      "zombi->zombi": 48
+      "ninguna->ninguna": 17,
+      "zombi->zombi": 44
     },
     "credito_medio": {
       "ninguna": 1.0,
@@ -120,7 +120,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 39.5722,
-        "core.uso_plazo": 0.4515,
+        "core.uso_plazo": 0.4517,
         "s1.confort": 0.0,
         "s1.deficit_max": 34.918,
         "s1.dano_100": 59.4177,
@@ -136,9 +136,9 @@
       }
     },
     {
-      "pasos": 335,
+      "pasos": 334,
       "pasos_entorno": 346,
-      "latidos": 335,
+      "latidos": 334,
       "causa_muerte": "sed",
       "causa_creida": "sed",
       "vivo": false,
@@ -159,11 +159,11 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 23.6559,
-        "core.uso_plazo": 0.4643,
+        "core.amplitud_agotada": 32.3741,
+        "core.uso_plazo": 0.4761,
         "s1.confort": 0.0,
-        "s1.deficit_max": 70.2141,
-        "s1.dano_100": 36.4842,
+        "s1.deficit_max": 70.125,
+        "s1.dano_100": 36.5935,
         "s1.muerte_necesidad": true,
         "s2.rpe_medio": 1.0718,
         "s2.rpe_tendencia": 1.0272,
@@ -190,7 +190,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 27.4854,
-        "core.uso_plazo": 0.4893,
+        "core.uso_plazo": 0.4911,
         "s1.confort": 0.0,
         "s1.deficit_max": 40.7383,
         "s1.dano_100": 58.4795,
@@ -258,7 +258,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 33.7079,
-        "core.uso_plazo": 0.4523,
+        "core.uso_plazo": 0.4526,
         "s1.confort": 0.0,
         "s1.deficit_max": 32.4189,
         "s1.dano_100": 62.422,
@@ -318,11 +318,11 @@
       }
     },
     {
-      "pasos": 256,
-      "pasos_entorno": 261,
-      "latidos": 256,
+      "pasos": 248,
+      "pasos_entorno": 254,
+      "latidos": 248,
       "causa_muerte": "zombi",
-      "causa_creida": "sed",
+      "causa_creida": "zombi",
       "vivo": false,
       "recompensa": 10.1,
       "logros": [
@@ -340,36 +340,36 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 38.6719,
-        "core.uso_plazo": 0.4501,
+        "core.amplitud_agotada": 38.7097,
+        "core.uso_plazo": 0.4535,
         "s1.confort": 0.0,
-        "s1.deficit_max": 59.2016,
-        "s1.dano_100": 43.4028,
-        "s1.muerte_necesidad": true,
-        "s2.rpe_medio": 11.2026,
-        "s2.rpe_tendencia": 14.443,
-        "s2.signo_primera": 50.0,
+        "s1.deficit_max": 57.8855,
+        "s1.dano_100": 44.8029,
+        "s1.muerte_necesidad": false,
+        "s2.rpe_medio": 9.3602,
+        "s2.rpe_tendencia": 4.9532,
+        "s2.signo_primera": 66.6667,
         "s3.acierto_modelo": null,
-        "s3.acierto_requisitos": 82.1429,
+        "s3.acierto_requisitos": 81.4815,
         "s3.estrategias_completadas": 100.0,
-        "s3.demostradas": 1,
+        "s3.demostradas": 2,
         "s3.refutadas": 0
       }
     },
     {
-      "pasos": 277,
-      "pasos_entorno": 288,
-      "latidos": 277,
-      "causa_muerte": "zombi",
-      "causa_creida": "zombi",
+      "pasos": 365,
+      "pasos_entorno": 373,
+      "latidos": 365,
+      "causa_muerte": "sed",
+      "causa_creida": "sed",
       "vivo": false,
-      "recompensa": 14.1,
+      "recompensa": 13.1,
       "logros": [
         "collect_coal",
+        "collect_iron",
         "collect_sapling",
         "collect_stone",
         "collect_wood",
-        "defeat_zombie",
         "eat_cow",
         "make_stone_pickaxe",
         "make_stone_sword",
@@ -378,24 +378,23 @@
         "place_furnace",
         "place_plant",
         "place_stone",
-        "place_table",
-        "wake_up"
+        "place_table"
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 21.267,
-        "core.uso_plazo": 0.404,
+        "core.amplitud_agotada": 31.5961,
+        "core.uso_plazo": 0.4074,
         "s1.confort": 0.0,
-        "s1.deficit_max": 62.2738,
-        "s1.dano_100": 36.1011,
-        "s1.muerte_necesidad": false,
-        "s2.rpe_medio": 2.0986,
-        "s2.rpe_tendencia": 1.3193,
+        "s1.deficit_max": 71.5278,
+        "s1.dano_100": 27.3973,
+        "s1.muerte_necesidad": true,
+        "s2.rpe_medio": 1.0154,
+        "s2.rpe_tendencia": -0.0249,
         "s2.signo_primera": 33.3333,
         "s3.acierto_modelo": null,
-        "s3.acierto_requisitos": 87.5,
+        "s3.acierto_requisitos": 90.9091,
         "s3.estrategias_completadas": null,
-        "s3.demostradas": 3,
+        "s3.demostradas": 2,
         "s3.refutadas": 0
       }
     },
@@ -417,7 +416,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 30.9645,
-        "core.uso_plazo": 0.497,
+        "core.uso_plazo": 0.4978,
         "s1.confort": 0.0,
         "s1.deficit_max": 46.1912,
         "s1.dano_100": 62.0406,
@@ -450,7 +449,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 40.9574,
-        "core.uso_plazo": 0.4719,
+        "core.uso_plazo": 0.472,
         "s1.confort": 0.0,
         "s1.deficit_max": 38.035,
         "s1.dano_100": 59.1017,
@@ -466,9 +465,9 @@
       }
     },
     {
-      "pasos": 201,
-      "pasos_entorno": 206,
-      "latidos": 201,
+      "pasos": 185,
+      "pasos_entorno": 190,
+      "latidos": 185,
       "causa_muerte": "zombi",
       "causa_creida": "zombi",
       "vivo": false,
@@ -485,11 +484,11 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 33.3333,
-        "core.uso_plazo": 0.4596,
+        "core.amplitud_agotada": 29.7297,
+        "core.uso_plazo": 0.4478,
         "s1.confort": 0.0,
-        "s1.deficit_max": 32.3981,
-        "s1.dano_100": 55.2792,
+        "s1.deficit_max": 26.8607,
+        "s1.dano_100": 60.0595,
         "s1.muerte_necesidad": false,
         "s2.rpe_medio": 1.1573,
         "s2.rpe_tendencia": 1.7359,
@@ -549,7 +548,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 63.7131,
-        "core.uso_plazo": 0.4867,
+        "core.uso_plazo": 0.4868,
         "s1.confort": 0.0,
         "s1.deficit_max": 48.2028,
         "s1.dano_100": 46.8823,
@@ -565,13 +564,13 @@
       }
     },
     {
-      "pasos": 172,
-      "pasos_entorno": 175,
-      "latidos": 172,
+      "pasos": 109,
+      "pasos_entorno": 111,
+      "latidos": 109,
       "causa_muerte": null,
       "causa_creida": null,
       "vivo": true,
-      "recompensa": 7.4,
+      "recompensa": 8.0,
       "logros": [
         "collect_drink",
         "collect_stone",
@@ -584,14 +583,14 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 28.4884,
-        "core.uso_plazo": 0.4333,
+        "core.amplitud_agotada": 18.3486,
+        "core.uso_plazo": 0.3772,
         "s1.confort": 0.0,
-        "s1.deficit_max": 24.6759,
-        "s1.dano_100": 38.7597,
+        "s1.deficit_max": 12.2864,
+        "s1.dano_100": 0.0,
         "s1.muerte_necesidad": false,
         "s2.rpe_medio": 0.2089,
-        "s2.rpe_tendencia": null,
+        "s2.rpe_tendencia": -0.3481,
         "s2.signo_primera": 100.0,
         "s3.acierto_modelo": null,
         "s3.acierto_requisitos": 81.8182,
@@ -612,19 +611,19 @@
       "unidad": "% latidos despiertos"
     },
     "core.amplitud_agotada": {
-      "media": 37.0454,
+      "media": 37.4269,
       "ic_95": [
-        31.0457,
-        43.0451
+        31.5383,
+        43.3156
       ],
       "n": 14,
       "unidad": "% latidos despiertos"
     },
     "core.uso_plazo": {
-      "media": 0.4627,
+      "media": 0.4594,
       "ic_95": [
-        0.4498,
-        0.4756
+        0.4421,
+        0.4767
       ],
       "n": 14,
       "unidad": "% del plazo"
@@ -639,19 +638,19 @@
       "unidad": "% latidos"
     },
     "s1.deficit_max": {
-      "media": 42.5051,
+      "media": 41.7852,
       "ic_95": [
-        35.5599,
-        49.4502
+        33.2886,
+        50.2818
       ],
       "n": 14,
       "unidad": "%"
     },
     "s1.dano_100": {
-      "media": 52.1423,
+      "media": 49.2013,
       "ic_95": [
-        46.9257,
-        57.3589
+        39.9102,
+        58.4925
       ],
       "n": 14,
       "unidad": "vitalidad / 100 latidos"
@@ -666,28 +665,28 @@
       "unidad": "% vidas"
     },
     "s2.rpe_medio": {
-      "media": 2.4222,
+      "media": 2.2133,
       "ic_95": [
-        0.7887,
-        4.0558
+        0.7697,
+        3.6569
       ],
       "n": 14,
       "unidad": "balance"
     },
     "s2.rpe_tendencia": {
-      "media": 2.7924,
+      "media": 1.3949,
       "ic_95": [
-        -0.1612,
-        5.7459
+        0.2914,
+        2.4984
       ],
-      "n": 9,
+      "n": 10,
       "unidad": "balance"
     },
     "s2.signo_primera": {
-      "media": 66.0714,
+      "media": 67.2619,
       "ic_95": [
-        49.4301,
-        82.7128
+        50.7977,
+        83.7261
       ],
       "n": 14,
       "unidad": "% clases"
@@ -699,10 +698,10 @@
       "unidad": "%"
     },
     "s3.acierto_requisitos": {
-      "media": 82.9786,
+      "media": 83.19,
       "ic_95": [
-        76.6029,
-        89.3543
+        76.731,
+        89.649
       ],
       "n": 13,
       "unidad": "%"
@@ -719,8 +718,8 @@
     "s3.demostradas": {
       "media": 1.6429,
       "ic_95": [
-        1.0762,
-        2.2095
+        1.1147,
+        2.171
       ],
       "n": 14,
       "unidad": "proposiciones"
