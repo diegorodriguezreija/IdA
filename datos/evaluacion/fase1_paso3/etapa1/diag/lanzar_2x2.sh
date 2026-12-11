@@ -3,7 +3,7 @@
 cd /f/code/tmp/ida-p3
 PY=/f/code/IdA/.venv/Scripts/python.exe
 for s in 31 32; do
-  for c in base:- A:heredar_delante ; do
+  for c in base:- A:heredar_delante B:heredado_se_prueba AB:heredar_delante,heredado_se_prueba; do
     n=${c%%:*}; i=${c#*:}
     echo "$s $n $i"
   done
