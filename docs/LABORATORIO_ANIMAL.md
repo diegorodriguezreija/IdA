@@ -344,31 +344,36 @@ Informe completo: [`datos/evaluacion/fase1_paso1c/INFORME.md`](../datos/evaluaci
 - **Variante reservada (semillas `5030–5039`, una sola vez, `n = 300` vidas, 0 cortados):** fuentes `tolva` y `fuente`, inerte `boton`, ventana 5, intervalo 5 (`[3, 7]`), orden invertido (`sed` antes que `hambre`): `preferencia_hambre = +0,9993` [0,9984; 1,0003], `preferencia_sed = +0,9997` [0,9990; 1,0003], p Holm = 0,0 → **`aparece` (PASA)**.
 - **Segundo mundo (Crafter, semillas 31–33, 20 000 pasos):** `COMER agua` con sed al 100 % en `S1:Alimentarse` baja de `3 333` a `0` (`9 494 → 5 785` en total, quedando solo `S3:perseguir_metas`); control de humo: Score `105,9 %`, `123,4 %` y `101,7 %` de `main`, 0 logros desaparecidos. MiniGrid (semilla 31): 30/30 combinaciones idénticas a `main`.
 
-## 10. Fase 1, paso 3: la herencia como previo que se desvanece (R3 y R4) — PARA
+## 10. Fase 1, paso 3: la herencia como previo que se desvanece (R3 y R4)
 
 Informe completo: [`datos/evaluacion/fase1_paso3/INFORME.md`](../datos/evaluacion/fase1_paso3/INFORME.md). Rama
-`conducta/herencia-previo`, sobre `origin/main` `39090d0`; 11/12/2026; plazo lógico 40; 0 latidos cortados; semillas de
-desarrollo (31–32 en el laboratorio y la cámara, 31–33 en Crafter, linajes 201–210).
+`conducta/herencia-previo`, sobre `origin/main` `39090d0`; 11/12/2026; plazo lógico 40; 0 latidos cortados. Semillas de
+desarrollo: 31–32 en el laboratorio y la cámara, 31–33 en Crafter y linajes 201–210. Variantes reservadas una vez:
+5010–5019 y 5040–5049.
 
-- **Causa del 0/60 con legado (2×2, 60 vidas por condición):** un requisito heredado cerraba la incertidumbre de la
-  curiosidad. `requiere_delante` heredado no influye (0/240 vidas distintas).
-- **Mecanismo** (`cdc02ab`, tres interruptores encendidos; apagados, `EQUIVALENCIA: OK` idéntica a `main`):
-  - lo heredado no cierra la curiosidad hasta vivirlo, orienta qué probar y lo refutado descarta el medio;
-  - se transmite con la mitad de sus éxitos;
-  - el peso de linaje no se suma entre generaciones;
-  - el balbuceo suelta para probar.
-- **Instinto, laboratorio de MiniGrid (60 vidas):** ventaja **aparece** (verdadero 57/60, sin el medio 24/60), práctica
-  **aparece**. La flexibilidad **no aparece** por la condición previa de competencia en «sin el medio» (24/60), aunque
-  el falso abre 41/60. Ablaciones: `sin_previo` 0/60; `sin_herencia`, sin ventaja.
-- **Instinto, cámara (prueba nueva, `ida/mundos/camara/pruebas/instinto.json`):** ventaja **no aparece** (techo: el
-  control responde en 4,2 pasos) y flexibilidad **aparece**. `INSTRUMENTO: OK` en los dos mundos.
-- **Superstición (3c):** el peso no crece en DoorKey (0,5 en 10 generaciones; `main` 0,5 → 0,998). En Crafter sí
-  crece (ρ = 0,80), por evidencia vivida en cada generación: el criterio fijado **no se cumple**.
-- **Linajes (3d):**
-  - DoorKey E −7 (`main` −177).
-  - Unlock E −34, mediana −3,5, p = 0,018 (`main` −107): **regla de parada**.
-- **Control de humo:**
-  - Crafter con herencia: Score de 1,63 a 2,08 veces la de `main`; ningún logro perdido.
-  - MiniGrid sin manual: DoorKey-6x6 −22 puntos (semilla 31): **falla**.
-- **Regresión:** extinción (los dos mundos) y apetito específico, sin cambios en sus veredictos.
-- Variantes reservadas: no se ejecutaron.
+- **Causa del 0/60 con legado** (2×2, 60 vidas por condición): un requisito heredado cerraba la incertidumbre de la
+  curiosidad.
+- **Mecanismo:** tres interruptores encendidos. Apagados, `EQUIVALENCIA: OK`, idéntica a `main`.
+  - Lo heredado no cierra la curiosidad hasta vivirlo, orienta qué probar, y lo refutado descarta el medio.
+  - Se transmite con la mitad de sus éxitos.
+  - El peso de linaje no se suma entre generaciones.
+  - El balbuceo suelta lo que lleva solo si lo pedía un requisito heredado refutado (iteración 4, `5b02597`).
+- **Iteración 3** (`cdc02ab`): **paró**. Unlock en linaje quedó por debajo de sin herencia (p = 0,018), y DoorKey-6x6
+  sin manual bajó 22 puntos en el humo, porque el balbuceo soltaba también sin legado.
+- **Iteración 4**, autorizada como excepción; datos en `datos/evaluacion/fase1_paso3/iteracion4/`:
+  - **Instinto en el laboratorio de MiniGrid** (60 vidas): aparecen la ventaja, la práctica y la flexibilidad.
+    - Abren: verdadero 56, sin el medio 25, falso 41 y control 17.
+    - La flexibilidad se mide frente al control, sin condición previa (especificación, iteración de diseño 3). La
+      pasan también quien ignora el legado (el sintético azar y la ablación `sin_herencia`): se lee junto con la
+      ventaja.
+    - En la **variante reservada** (300 vidas por condición) aparecen las tres.
+  - **Instinto en la cámara:**
+    - La flexibilidad aparece en desarrollo y en la variante.
+    - La ventaja no se puede medir: el control responde en la primera ventana. Es un límite del instrumento.
+  - **Superstición (3c, criterio separado):** lo heredado sin demostrar en la propia vida no gana peso en ninguna
+    generación, ni en DoorKey ni en Crafter. Lo demostrado puede crecer, y en Crafter crece.
+  - **Linajes:** DoorKey E +12 (`main` −177); Unlock E +24 (`main` −107).
+  - **Humo:**
+    - MiniGrid: idéntico a `main` con las semillas 31 y 32.
+    - Crafter con herencia: Score de 1,63 a 2,08 veces el de `main`, sin logros perdidos.
+  - **Regresión:** la extinción (en los dos mundos) y el apetito específico mantienen sus veredictos.
