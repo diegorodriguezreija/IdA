@@ -57,6 +57,7 @@ def superposicion(lote_dir):
 
 
 SINT_OLVIDO = ("positivo", "sin_olvido", "borrado", "azar")
+E124 = '{"mecanismos": {"buffer": true, "consolidacion": true, "reduccion": true}}'
 
 
 def olvido(lote_dir, arbol, agentes, ablaciones=(None,), mundos=("minigrid", "camara"), extra=(), semillas=(31, 32),
@@ -76,6 +77,11 @@ def olvido(lote_dir, arbol, agentes, ablaciones=(None,), mundos=("minigrid", "ca
 LOTES = {
     # Etapa 3: el instrumento antes que IdA (los cuatro sintéticos, 31 y 32, las vidas de la especificación, en los dos mundos)
     "inst_olvido": lambda: list(olvido("inst_olvido", "rama", SINT_OLVIDO)),
+    # Etapa 3: IdA con R10 y la ablación sin_r10 (desarrollo, 31 y 32, en los dos mundos)
+    "ida_olvido": lambda: list(olvido("ida_olvido", "rama", ("ida",), (None, "sin_r10"))),
+    # Etapa 3, información (5.0.1): lo existente, E1, E2 y E4 encendidos, con R10 apagado
+    "info_olvido": lambda: list(olvido("info_olvido", "rama", ("ida",), ("sin_r10",),
+                                       extra=["--perfil", E124], sufijo="_e124")),
     # Etapa 1 (1c): LavaGapS7 con P02 invertido, el protocolo de 3d del paso 3; main es origin/main (ae21ac4, con el paso 3)
     "e1_linajes": lambda: [*linajes("rama", "--herencia", "rama_her_falso", LAVA_FALSO, FALSO),
                            *linajes("rama", "--herencia-control", "rama_ctl_falso", LAVA_FALSO, FALSO),

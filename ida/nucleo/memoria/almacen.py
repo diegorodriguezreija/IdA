@@ -71,6 +71,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         self.reabiertos: Set[Tuple[Verbo, str]] = set()                # M6-1: pares que una sorpresa ha reabierto
         self.reloj = 0                                                  # R2 (iteración 3): último latido vivido (reloj del organismo)
         self.tocadas: Set[str] = set()                                 # L2: clases sobre las que se actuó en esta vida
+        self.ultimo_descanso = 0                                       # R10 (paso 4): latido del último descanso
 
     @property
     def activa(self) -> bool:
@@ -144,7 +145,9 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
     # --- sueño: lo costoso, fuera del camino crítico --------------------------
     def consolidar(self, ahora: int, reduccion: bool = False) -> Dict[str, int]:
         """Olvido, consolidación y replay inverso de trayectorias. Lo demostrado y lo de arousal extremo no se olvida.
-        Con ``reduccion`` (bloque E, E4), la reducción nocturna sustituye al olvido de hipótesis por antigüedad."""
+        Con ``reduccion`` (bloque E, E4), la reducción nocturna sustituye al olvido de hipótesis por antigüedad.
+        R10 (paso 4): el descanso consolida lo que se usó desde el anterior (``_consolidar_descanso``) antes de podar."""
+        consolidadas = self._consolidar_descanso(ahora)
         olvidadas = self.reducir(ahora) if reduccion else self._olvidar_hipotesis(ahora)
         recuerdos_olvidados = self._olvidar_registros(ahora)
         aristas_olvidadas = self._olvidar_lugares(ahora)
@@ -159,6 +162,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             "recuerdos_olvidados": recuerdos_olvidados,
             "aristas_olvidadas": aristas_olvidadas,
             "episodios_replay": episodios_replay,
+            "consolidadas": consolidadas,
         }
 
     # --- manual del mundo y requisitos de las acciones (paso 2) ----------------
@@ -210,7 +214,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
                 {"sujeto": p.sujeto, "relacion": p.relacion.name, "confianza": round(p.confianza, 3),
                  "peso": round(max(self.PESO_MINIMO_HERENCIA, p.evidencia_linaje(self.PESO_HERENCIA, p.sujeto in self.tocadas)[1]), 3)}
                 for p in self.saber.values()
-                if p.estado(ahora) == EstadoSaber.DEMOSTRADA
+                if p.estado(ahora, recuperada=False) == EstadoSaber.DEMOSTRADA   # R10: lo guardado
             ],
             "registros": [
                 {"verbo": v.name, "clase": c, "n": r.n, "media": round(r.media, 3)}
@@ -220,7 +224,7 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         }
         previos = []
         for p in self.saber.values():
-            if p.estado(ahora) == EstadoSaber.DEMOSTRADA:
+            if p.estado(ahora, recuperada=False) == EstadoSaber.DEMOSTRADA:
                 continue
             c, w = p.evidencia_linaje(self.PESO_HERENCIA, p.sujeto in self.tocadas)
             if w >= self.PESO_MINIMO_HERENCIA:

@@ -40,6 +40,10 @@ class Proposicion:
     # peligroso en la historia de la especie es «preparado» (Seligman, 1971; Öhman y Mineka, 2001). Lo refutado por la
     # propia experiencia (R2) sí cuenta: lo que cambia es que no se desvanece solo. False: ablación ``sin_miedo_preparado``.
     MIEDO_PREPARADO = True
+    # Paso 4 de la fase 1 (R10, el olvido): lo vivido que no se vuelve a confirmar se recupera peor con el tiempo, y lo
+    # guardado se conserva (ahorro). Ver ``recuperacion``. False: ablación ``sin_r10``.
+    OLVIDO = True
+    TAU_OLVIDO: float = 0.0            # se fija tras la clase (en latidos vividos)
 
     def __init__(
         self,
@@ -80,6 +84,11 @@ class Proposicion:
         # la extinción es de esta vida.
         self.inhibicion = 0.0
         self.t_inhibicion = 0
+        # R10 (paso 4): lo que había antes de la primera confirmación de esta vida (el previo, lo heredado o lo dicho: no
+        # se olvida), el latido de la última confirmación y las consolidaciones del descanso. No se heredan.
+        self.c_base: Optional[float] = None
+        self.t_confirmacion = 0
+        self.consolidadas = 0
 
     # Paso T (la experiencia corrige el testimonio). Dueño: ``Proposicion``. Umbral de creencia: una proposición se cree
     # con confianza ≥ 0,5; es el mismo umbral de ``Memoria.peligrosa`` y de ``Valoracion.cree`` (no es nuevo ni se ajustó
@@ -105,6 +114,26 @@ class Proposicion:
     def _con_autoridad(self) -> bool:
         return self.c_aut is not None and self.w_aut > 0.0 and not self.evidencia_manda()
 
+    @property
+    def practica(self) -> int:
+        """R10: las confirmaciones de esta vida (sin las ``previas`` de la herencia) y las consolidaciones del descanso."""
+        return max(0, self.confirmaciones - self.previas) + self.consolidadas
+
+    def c_exp_en(self, ahora: int) -> float:
+        """R10: la experiencia de esta vida que se recupera en ``ahora`` (perezoso, sin mutar). Lo que la vida añadió sobre
+        lo que había antes (``c_base``) se recupera × ``recuperacion``; lo guardado (``c_exp``) no cambia. Lo peligroso
+        (``preparada``, F1-10), lo que no tiene confirmaciones de esta vida y lo que bajó (las refutaciones) no decaen."""
+        if self.c_base is None or not self.OLVIDO or self.preparada:
+            return self.c_exp
+        exceso = self.c_exp - self.c_base
+        if exceso <= 0.0:
+            return self.c_exp
+        return self.c_base + exceso * recuperacion(ahora - self.t_confirmacion, self.practica)
+
+    def excitatoria_en(self, ahora: int) -> float:
+        """La confianza sin lo inhibitorio en ``ahora``: como ``excitatoria`` con la experiencia recuperada (R10)."""
+        return self._excitatoria(self.c_exp_en(ahora))
+
     def inhibicion_en(self, ahora: int) -> float:
         """R2: lo inhibitorio debilitado hasta ``ahora`` (decaimiento perezoso, sin mutar)."""
         if not self.inhibicion:
@@ -112,10 +141,12 @@ class Proposicion:
         inh, _ = decaer(self.inhibicion, self.t_inhibicion, ahora)
         return inh
 
-    def confianza_en(self, ahora: int) -> float:
-        """R2: la confianza neta en ``ahora``, con lo inhibitorio debilitado hasta ``ahora``."""
+    def confianza_en(self, ahora: int, recuperada: bool = True) -> float:
+        """R2: la confianza neta en ``ahora``, con lo inhibitorio debilitado hasta ``ahora`` y, R10, con la experiencia
+        que se recupera en ``ahora`` (``recuperada`` False: con la guardada; la usa el legado)."""
         inh = self.inhibicion_en(ahora)
-        return max(0.0, self.excitatoria - inh) if inh else self.excitatoria
+        exc = self.excitatoria_en(ahora) if recuperada else self.excitatoria
+        return max(0.0, exc - inh) if inh else exc
 
     @property
     def confianza(self) -> float:
@@ -129,19 +160,25 @@ class Proposicion:
     @property
     def excitatoria(self) -> float:
         """La confianza sin lo inhibitorio (R2): la experiencia, el previo heredado y el manual."""
+        return self._excitatoria(self.c_exp)
+
+    def _excitatoria(self, c_exp: float) -> float:
+        """``excitatoria`` con la experiencia ``c_exp`` (la guardada o, R10, la que se recupera)."""
         if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
             w_exp = float(1 + self.confirmaciones + self.refutaciones)
-            num, den = w_exp * self.c_exp + self.w_her * self.c_her, w_exp + self.w_her
+            num, den = w_exp * c_exp + self.w_her * self.c_her, w_exp + self.w_her
             if self._con_autoridad():
                 num, den = num + self.w_aut * cast(float, self.c_aut), den + self.w_aut
             return num / den
         if not self._con_autoridad():
-            return self.c_exp
+            return c_exp
         w_exp = float(1 + self.confirmaciones + self.refutaciones)
-        return (w_exp * self.c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
+        return (w_exp * c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
 
-    def estado(self, ahora: int) -> EstadoSaber:
-        c = self.confianza_en(ahora)
+    def estado(self, ahora: int, recuperada: bool = True) -> EstadoSaber:
+        """El estado del saber en ``ahora``. R10: con lo que se recupera; con ``recuperada`` False, con lo guardado (el
+        legado transmite lo que la vida aprendió, no lo que recuerda al morir)."""
+        c = self.confianza_en(ahora, recuperada)
         if self.refutaciones > 0 and c < 0.15:
             return EstadoSaber.REFUTADA
         if (
@@ -201,9 +238,17 @@ class Proposicion:
 
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio. Paso T: si la evidencia sola cumple ya el criterio de lo demostrado (sin el
-        manual), queda anotado (``evidencia_demostrada``)."""
+        manual), queda anotado (``evidencia_demostrada``).
+
+        R10 (el ahorro): lo guardado sube con lo que falta a lo que se recupera, 0,15 × (1 − recuperado), y la
+        recuperación vuelve a lo guardado: lo olvidado se reaprende más deprisa que lo nuevo (Ebbinghaus, 1885; Bjork y
+        Bjork, 1992). Sin olvido, recuperado = guardado y es la regla de siempre."""
+        if self.c_base is None:
+            self.c_base = self.c_exp
+        recuperado = self.c_exp_en(ahora)
         self.confirmaciones += 1
-        self.c_exp = acotar(self.c_exp + 0.15 * (1.0 - self.c_exp))
+        self.c_exp = acotar(self.c_exp + 0.15 * (1.0 - recuperado))
+        self.t_confirmacion = ahora
         self._anotar_confirmacion(ahora)
 
     def decaer_inhibicion(self, ahora: int) -> None:
@@ -229,7 +274,7 @@ class Proposicion:
             self.refutar(ahora)
             return
         self.decaer_inhibicion(ahora)
-        esperado = self.confianza
+        esperado = self.confianza_en(ahora)    # R10: lo que se esperaba es lo que se recuerda
         self.refutaciones += 1
         self.ultima_refutacion = ahora
         self.actualizada = ahora
@@ -323,6 +368,24 @@ TAU_INHIBICION_LATIDOS = 100.0
 Proposicion.TASA_INHIBICION = TASA_ERROR
 Proposicion.TAU_INHIBICION = TAU_INHIBICION_LATIDOS
 
+# Paso 4 de la fase 1 (R10, el olvido), fijado antes de medir y con su argumento; no sale del control sintético ni de datos
+# de IdA:
+# - ``TAU_OLVIDO`` = 150 latidos vividos: el horizonte de antigüedad que la memoria ya usaba para olvidar una hipótesis
+#   sin actualizar (``_olvidar_hipotesis``: 150 latidos). Es la constante de una confirmación aislada; cada confirmación
+#   de esta vida y cada consolidación del descanso la alargan, τ = ``TAU_OLVIDO`` × (1 + práctica): lo más practicado se
+#   olvida más despacio (Ebbinghaus, 1885; la ley de Jost) y la recuperación vuelve a lo guardado con cada uso (Bjork y
+#   Bjork, 1992).
+TAU_OLVIDO_LATIDOS = 150.0
+Proposicion.TAU_OLVIDO = TAU_OLVIDO_LATIDOS
+
+
+def recuperacion(dt: int, practica: int) -> float:
+    """R10: qué fracción de lo aprendido se recupera ``dt`` latidos después del último uso, con ``practica`` usos y
+    consolidaciones: exp(−dt / (``TAU_OLVIDO`` × (1 + práctica))). Sin práctica o sin ``OLVIDO``, 1."""
+    if not Proposicion.OLVIDO or practica <= 0 or dt <= 0:
+        return 1.0
+    return math.exp(-dt / (Proposicion.TAU_OLVIDO * (1.0 + practica)))
+
 
 def decaer(inhibicion: float, t: int, reloj: int) -> Tuple[float, int]:
     """R2: lo inhibitorio debilitado de ``t`` a ``reloj`` (×exp(−Δt / ``TAU_INHIBICION``)) y el nuevo instante."""
@@ -360,6 +423,24 @@ class Registro:
     # e intentos por necesidad activa, para que el hábito y el primer contacto distingan necesidades.
     por_necesidad: Dict[str, Tuple[float, float, int]] = field(default_factory=dict)
     intentos_necesidad: Dict[str, int] = field(default_factory=dict)
+    # R10 (paso 4, el olvido): el latido del último refuerzo y cuántos hubo (en el valor y por necesidad: necesidad ->
+    # (latido, refuerzos)) y las consolidaciones del descanso. El valor guardado se conserva; el que se recupera decae.
+    t_valor: int = 0
+    refuerzos: int = 0
+    consolidadas: int = 0
+    refuerzos_necesidad: Dict[str, Tuple[int, int]] = field(default_factory=dict)
+
+    def valor_en(self, reloj: int, necesidad: Optional[str] = None) -> float:
+        """R10: el valor de la acción que se recupera en ``reloj`` (perezoso, sin mutar): lo guardado ×
+        ``recuperacion`` desde el último refuerzo, con los refuerzos y las consolidaciones como práctica. Con
+        ``necesidad``, el de esa necesidad (0 si no hay)."""
+        if necesidad is None:
+            return self.valor * recuperacion(reloj - self.t_valor, self.refuerzos + self.consolidadas)
+        entrada = self.por_necesidad.get(necesidad)
+        if entrada is None:
+            return 0.0
+        t, n = self.refuerzos_necesidad.get(necesidad, (reloj, 0))
+        return entrada[0] * recuperacion(reloj - t, n + self.consolidadas)
 
     @property
     def media(self) -> float:
@@ -373,24 +454,29 @@ class Registro:
             entrada = self.por_necesidad.get(necesidad)
             if entrada is None:
                 return 0.0
-            v, inh, t = entrada
+            _, inh, t = entrada
             inh_d, _ = decaer(inh, t, reloj)
-            return max(0.0, v - inh_d)
+            return max(0.0, self.valor_en(reloj, necesidad) - inh_d)
         inhibicion, _ = decaer(self.inhibicion, self.t_inhibicion, reloj)
-        return max(0.0, self.valor - inhibicion)
+        return max(0.0, self.valor_en(reloj) - inhibicion)
 
     def reforzar(self, reloj: int, necesidades: Tuple[str, ...] = ()) -> None:
         """R11: el acto sació. El valor sube con el error de predicción (1 − neto). Sin ``LEY_DEL_EFECTO``, nada.
-        Paso 1c: refuerza también ``por_necesidad`` para cada necesidad concreta que subió."""
+        Paso 1c: refuerza también ``por_necesidad`` para cada necesidad concreta que subió.
+        R10 (el ahorro): el error se mide con el valor que se recupera y se suma a lo guardado; el refuerzo devuelve la
+        recuperación a lo guardado. Sin olvido, recuperado = guardado y es la regla de siempre."""
         if not Proposicion.LEY_DEL_EFECTO:
             return
         self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, reloj)
-        self.valor = acotar(self.valor + TASA_ERROR * (1.0 - max(0.0, self.valor - self.inhibicion)))
+        self.valor = acotar(self.valor + TASA_ERROR * (1.0 - max(0.0, self.valor_en(reloj) - self.inhibicion)))
+        self.t_valor, self.refuerzos = reloj, self.refuerzos + 1
         for nec in necesidades:
+            recuperado = self.valor_en(reloj, nec)
             v, inh, t = self.por_necesidad.get(nec, (0.0, 0.0, reloj))
             inh, t = decaer(inh, t, reloj)
-            v = acotar(v + TASA_ERROR * (1.0 - max(0.0, v - inh)))
+            v = acotar(v + TASA_ERROR * (1.0 - max(0.0, recuperado - inh)))
             self.por_necesidad[nec] = (v, inh, t)
+            self.refuerzos_necesidad[nec] = (reloj, self.refuerzos_necesidad.get(nec, (reloj, 0))[1] + 1)
 
     def sin_refuerzo(self, reloj: int, persistencia: float = 0.5, necesidades: Tuple[str, ...] = ()) -> None:
         """R2: el acto se ejecutó con evidencia y no sació. Lo inhibitorio crece con lo esperado (el neto) ×
@@ -399,7 +485,7 @@ class Registro:
         if not Proposicion.LEY_DEL_EFECTO:
             return
         self.inhibicion, self.t_inhibicion = decaer(self.inhibicion, self.t_inhibicion, reloj)
-        esperado = max(0.0, self.valor - self.inhibicion)
+        esperado = max(0.0, self.valor_en(reloj) - self.inhibicion)     # R10: lo que se esperaba es lo que se recuerda
         if Proposicion.INHIBICION:
             self.inhibicion += TASA_ERROR * (1.5 - acotar(persistencia)) * esperado
         else:
@@ -408,9 +494,10 @@ class Registro:
         for nec in objetivo:
             if nec not in self.por_necesidad:
                 continue
+            recuperado = self.valor_en(reloj, nec)
             v, inh, t = self.por_necesidad[nec]
             inh, t = decaer(inh, t, reloj)
-            esp = max(0.0, v - inh)
+            esp = max(0.0, recuperado - inh)
             if Proposicion.INHIBICION:
                 inh += TASA_ERROR * (1.5 - acotar(persistencia)) * esp
             else:
@@ -453,6 +540,7 @@ class Proposiciones:
     fallos: int
     reabiertos: Set[Tuple[Verbo, str]]     # M6-1 (``almacen.py``)
     reloj: int                             # R2 (iteración 2): el último reloj del cuerpo visto por ``aprender`` (``almacen.py``)
+    ultimo_descanso: int                   # R10 (paso 4): el latido del último descanso (``almacen.py``)
     tocadas: Set[str]                      # paso del linaje, L2 (``almacen.py``)
 
     if TYPE_CHECKING:
@@ -708,8 +796,27 @@ class Proposiciones:
         t = self.reloj if ahora is None else ahora
         return p is not None and p.estado(t) != EstadoSaber.REFUTADA and p.confianza_en(t) >= 0.5
 
+    def _consolidar_descanso(self, ahora: int) -> int:
+        """R10 (paso 4): el descanso consolida lo que se usó desde el anterior: cada proposición confirmada (salvo lo
+        peligroso, que no decae) y cada valor de acción reforzado desde el último descanso suma una consolidación a su
+        práctica, y se olvida más despacio (la consolidación en el sueño de lo usado durante la vigilia: Stickgold, 2005;
+        Diekelmann y Born, 2010). Devuelve cuántas consolidó. Sin ``OLVIDO``, nada."""
+        n = 0
+        if Proposicion.OLVIDO:
+            for p in self.saber.values():
+                if p.c_base is not None and not p.preparada and p.t_confirmacion > self.ultimo_descanso:
+                    p.consolidadas += 1
+                    n += 1
+            for r in self.registros.values():
+                if r.refuerzos > 0 and r.t_valor > self.ultimo_descanso:
+                    r.consolidadas += 1
+                    n += 1
+        self.ultimo_descanso = ahora
+        return n
+
     def _olvidar_hipotesis(self, ahora: int) -> int:
-        """Olvido de hipótesis por antigüedad (sin reducción nocturna): lo demostrado no se olvida."""
+        """Olvido de hipótesis por antigüedad (sin reducción nocturna): lo demostrado no se olvida. R10 no lo cambia: se
+        poda con lo guardado (``excitatoria``), así que lo inhibido (R2) y lo olvidado con ahorro no se podan."""
         olvidadas = 0
         for clave, p in list(self.saber.items()):
             estado = p.estado(ahora)

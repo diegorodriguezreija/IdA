@@ -179,7 +179,7 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
 
 
-ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico", "sin_herencia", "sin_previo")
+ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico", "sin_herencia", "sin_previo", "sin_r10")
 ABLACIONES_INSTINTO = ("sin_herencia", "sin_previo")
 
 
@@ -214,6 +214,9 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
         Requisitos.HERENCIA_COMO_PREVIO = False
         Proposicion.PREVIO_SIN_ACUMULAR = False
         PerseguirMetas.SOLTAR_PARA_PROBAR = False
+        return None
+    if ablacion == "sin_r10":                 # paso 4: sin el olvido (``Proposicion.OLVIDO``)
+        Proposicion.OLVIDO = False
         return None
     raise ValueError(f"ablación desconocida: {ablacion}")
 
