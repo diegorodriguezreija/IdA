@@ -1,0 +1,134 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_crafter.py --pasos 20000 --semilla 31 --vista oficial --manual estricto --perfil Equilibrado --plazo-logico 40 --sin-herencia --salida C:/Users/aline/Documents/diego/IdA/tmp/paso4/it3/humo_crafter_sh_rama/crafter_rama_sh_31.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/ida-p4)
+Episodio   1 (semilla 31000094):   197 pasos del entorno (   197/20000; 187 latidos, 197 pasos del entorno), 12 logros, muerto (zombi) · 3.1s
+Episodio   2 (semilla 31000095):   346 pasos del entorno (   543/20000; 334 latidos, 346 pasos del entorno), 12 logros, muerto (sed) · 4.3s
+Episodio   3 (semilla 31000096):   176 pasos del entorno (   719/20000; 171 latidos, 176 pasos del entorno),  2 logros, muerto (zombi) · 1.5s
+Episodio   4 (semilla 31000097):   204 pasos del entorno (   923/20000; 198 latidos, 204 pasos del entorno),  4 logros, muerto (zombi) · 2.1s
+Episodio   5 (semilla 31000098):   186 pasos del entorno (  1109/20000; 178 latidos, 186 pasos del entorno),  8 logros, muerto (zombi) · 2.4s
+Episodio   6 (semilla 31000099):   204 pasos del entorno (  1313/20000; 188 latidos, 204 pasos del entorno), 16 logros, muerto (zombi) · 2.9s
+Episodio   7 (semilla 31000100):   254 pasos del entorno (  1567/20000; 248 latidos, 254 pasos del entorno), 11 logros, muerto (zombi) · 4.5s
+Episodio   8 (semilla 31000101):   373 pasos del entorno (  1940/20000; 365 latidos, 373 pasos del entorno), 14 logros, muerto (sed) · 5.2s
+Episodio   9 (semilla 31000102):   201 pasos del entorno (  2141/20000; 197 latidos, 201 pasos del entorno),  5 logros, muerto (zombi) · 1.8s
+Episodio  10 (semilla 31000103):   194 pasos del entorno (  2335/20000; 188 latidos, 194 pasos del entorno),  5 logros, muerto (zombi) · 2.4s
+Episodio  11 (semilla 31000104):   190 pasos del entorno (  2525/20000; 185 latidos, 190 pasos del entorno),  8 logros, muerto (zombi) · 3.9s
+Episodio  12 (semilla 31000105):   225 pasos del entorno (  2750/20000; 215 latidos, 225 pasos del entorno),  6 logros, muerto (zombi) · 2.4s
+Episodio  13 (semilla 31000106):   240 pasos del entorno (  2990/20000; 237 latidos, 240 pasos del entorno),  1 logros, muerto (zombi) · 2.4s
+Episodio  14 (semilla 31000107):   192 pasos del entorno (  3182/20000; 188 latidos, 192 pasos del entorno),  8 logros, muerto (zombi) · 5.2s
+Episodio  15 (semilla 31000108):   306 pasos del entorno (  3488/20000; 302 latidos, 306 pasos del entorno),  8 logros, muerto (flecha) · 3.6s
+Episodio  16 (semilla 31000109):   284 pasos del entorno (  3772/20000; 278 latidos, 284 pasos del entorno),  6 logros, muerto (zombi) · 4.2s
+Episodio  17 (semilla 31000110):   217 pasos del entorno (  3989/20000; 208 latidos, 217 pasos del entorno), 10 logros, muerto (zombi) · 4.3s
+Episodio  18 (semilla 31000111):   285 pasos del entorno (  4274/20000; 282 latidos, 285 pasos del entorno),  4 logros, muerto (zombi) · 4.5s
+Episodio  19 (semilla 31000112):    74 pasos del entorno (  4348/20000; 74 latidos, 74 pasos del entorno),  1 logros, muerto (flecha) · 0.6s
+Episodio  20 (semilla 31000113):   603 pasos del entorno (  4951/20000; 587 latidos, 603 pasos del entorno), 17 logros, muerto (zombi) · 5.6s
+Episodio  21 (semilla 31000114):   257 pasos del entorno (  5208/20000; 252 latidos, 257 pasos del entorno),  9 logros, muerto (zombi) · 2.2s
+Episodio  22 (semilla 31000115):   289 pasos del entorno (  5497/20000; 275 latidos, 289 pasos del entorno), 13 logros, muerto (zombi) · 3.3s
+Episodio  23 (semilla 31000116):   303 pasos del entorno (  5800/20000; 284 latidos, 303 pasos del entorno), 14 logros, muerto (hambre) · 3.4s
+Episodio  24 (semilla 31000117):   439 pasos del entorno (  6239/20000; 425 latidos, 439 pasos del entorno), 12 logros, muerto (zombi) · 5.0s
+Episodio  25 (semilla 31000118):   236 pasos del entorno (  6475/20000; 228 latidos, 236 pasos del entorno),  8 logros, muerto (zombi) · 2.2s
+Episodio  26 (semilla 31000119):   276 pasos del entorno (  6751/20000; 267 latidos, 276 pasos del entorno),  4 logros, muerto (zombi) · 2.8s
+Episodio  27 (semilla 31000120):   504 pasos del entorno (  7255/20000; 487 latidos, 504 pasos del entorno), 17 logros, muerto (hambre) · 5.8s
+Episodio  28 (semilla 31000121):   554 pasos del entorno (  7809/20000; 539 latidos, 554 pasos del entorno), 14 logros, muerto (zombi) · 10.0s
+Episodio  29 (semilla 31000122):   244 pasos del entorno (  8053/20000; 235 latidos, 244 pasos del entorno),  9 logros, muerto (zombi) · 2.3s
+Episodio  30 (semilla 31000123):   956 pasos del entorno (  9009/20000; 929 latidos, 956 pasos del entorno), 17 logros, muerto (hambre) · 13.4s
+Episodio  31 (semilla 31000124):   188 pasos del entorno (  9197/20000; 186 latidos, 188 pasos del entorno),  1 logros, muerto (zombi) · 1.5s
+Episodio  32 (semilla 31000125):   634 pasos del entorno (  9831/20000; 620 latidos, 634 pasos del entorno), 17 logros, muerto (flecha) · 8.5s
+Episodio  33 (semilla 31000126):   285 pasos del entorno ( 10116/20000; 277 latidos, 285 pasos del entorno), 12 logros, muerto (zombi) · 6.1s
+Episodio  34 (semilla 31000127):   248 pasos del entorno ( 10364/20000; 241 latidos, 248 pasos del entorno),  5 logros, muerto (zombi) · 1.9s
+Episodio  35 (semilla 31000128):   234 pasos del entorno ( 10598/20000; 233 latidos, 234 pasos del entorno),  3 logros, muerto (zombi) · 1.8s
+Episodio  36 (semilla 31000129):   300 pasos del entorno ( 10898/20000; 297 latidos, 300 pasos del entorno),  5 logros, muerto (sed) · 2.5s
+Episodio  37 (semilla 31000130):   198 pasos del entorno ( 11096/20000; 194 latidos, 198 pasos del entorno),  3 logros, muerto (zombi) · 2.2s
+Episodio  38 (semilla 31000131):   187 pasos del entorno ( 11283/20000; 175 latidos, 187 pasos del entorno),  9 logros, muerto (zombi) · 2.2s
+Episodio  39 (semilla 31000132):   801 pasos del entorno ( 12084/20000; 779 latidos, 801 pasos del entorno), 16 logros, muerto (hambre) · 9.7s
+Episodio  40 (semilla 31000133):   159 pasos del entorno ( 12243/20000; 149 latidos, 159 pasos del entorno), 15 logros, muerto (zombi) · 1.7s
+Episodio  41 (semilla 31000134):   199 pasos del entorno ( 12442/20000; 195 latidos, 199 pasos del entorno), 10 logros, muerto (zombi) · 3.0s
+Episodio  42 (semilla 31000135):   203 pasos del entorno ( 12645/20000; 199 latidos, 203 pasos del entorno),  6 logros, muerto (zombi) · 1.8s
+Episodio  43 (semilla 31000136):   487 pasos del entorno ( 13132/20000; 471 latidos, 487 pasos del entorno), 16 logros, muerto (zombi) · 5.7s
+Episodio  44 (semilla 31000137):   186 pasos del entorno ( 13318/20000; 181 latidos, 186 pasos del entorno),  8 logros, muerto (zombi) · 3.4s
+Episodio  45 (semilla 31000138):   243 pasos del entorno ( 13561/20000; 240 latidos, 243 pasos del entorno),  5 logros, muerto (sed) · 4.8s
+Episodio  46 (semilla 31000139):   442 pasos del entorno ( 14003/20000; 430 latidos, 442 pasos del entorno), 13 logros, muerto (zombi) · 9.8s
+Episodio  47 (semilla 31000140):   197 pasos del entorno ( 14200/20000; 190 latidos, 197 pasos del entorno),  8 logros, muerto (zombi) · 2.1s
+Episodio  48 (semilla 31000141):   254 pasos del entorno ( 14454/20000; 246 latidos, 254 pasos del entorno),  5 logros, muerto (zombi) · 5.1s
+Episodio  49 (semilla 31000142):   340 pasos del entorno ( 14794/20000; 330 latidos, 340 pasos del entorno),  9 logros, muerto (hambre) · 3.9s
+Episodio  50 (semilla 31000143):   204 pasos del entorno ( 14998/20000; 199 latidos, 204 pasos del entorno),  6 logros, muerto (zombi) · 2.9s
+Episodio  51 (semilla 31000144):   271 pasos del entorno ( 15269/20000; 268 latidos, 271 pasos del entorno),  7 logros, muerto (zombi) · 2.8s
+Episodio  52 (semilla 31000145):   189 pasos del entorno ( 15458/20000; 181 latidos, 189 pasos del entorno),  5 logros, muerto (flecha) · 4.4s
+Episodio  53 (semilla 31000146):   240 pasos del entorno ( 15698/20000; 240 latidos, 240 pasos del entorno),  4 logros, muerto (zombi) · 2.4s
+Episodio  54 (semilla 31000147):   392 pasos del entorno ( 16090/20000; 382 latidos, 392 pasos del entorno), 13 logros, muerto (hambre) · 4.4s
+Episodio  55 (semilla 31000148):   518 pasos del entorno ( 16608/20000; 512 latidos, 518 pasos del entorno), 13 logros, muerto (hambre) · 7.8s
+Episodio  56 (semilla 31000149):   461 pasos del entorno ( 17069/20000; 443 latidos, 461 pasos del entorno), 14 logros, muerto (zombi) · 5.5s
+Episodio  57 (semilla 31000150):   205 pasos del entorno ( 17274/20000; 199 latidos, 205 pasos del entorno),  5 logros, muerto (zombi) · 1.7s
+Episodio  58 (semilla 31000151):   203 pasos del entorno ( 17477/20000; 197 latidos, 203 pasos del entorno),  2 logros, muerto (zombi) · 1.7s
+Episodio  59 (semilla 31000152):   284 pasos del entorno ( 17761/20000; 273 latidos, 284 pasos del entorno), 13 logros, muerto (zombi) · 3.4s
+Episodio  60 (semilla 31000153):   186 pasos del entorno ( 17947/20000; 185 latidos, 186 pasos del entorno),  0 logros, muerto (zombi) · 1.6s
+Episodio  61 (semilla 31000154):   171 pasos del entorno ( 18118/20000; 168 latidos, 171 pasos del entorno), 11 logros, muerto (zombi) · 2.9s
+Episodio  62 (semilla 31000155):   476 pasos del entorno ( 18594/20000; 466 latidos, 476 pasos del entorno), 14 logros, muerto (zombi) · 5.3s
+Episodio  63 (semilla 31000156):   306 pasos del entorno ( 18900/20000; 294 latidos, 306 pasos del entorno), 13 logros, muerto (flecha) · 3.0s
+Episodio  64 (semilla 31000157):   224 pasos del entorno ( 19124/20000; 215 latidos, 224 pasos del entorno),  8 logros, muerto (zombi) · 4.1s
+Episodio  65 (semilla 31000158):   224 pasos del entorno ( 19348/20000; 217 latidos, 224 pasos del entorno), 13 logros, muerto (zombi) · 3.0s
+Episodio  66 (semilla 31000159):   187 pasos del entorno ( 19535/20000; 174 latidos, 187 pasos del entorno), 10 logros, muerto (zombi) · 3.1s
+Episodio  67 (semilla 31000160):   242 pasos del entorno ( 19777/20000; 233 latidos, 242 pasos del entorno),  8 logros, muerto (sed) · 2.7s
+Episodio  68 (semilla 31000161):   166 pasos del entorno ( 19943/20000; 164 latidos, 166 pasos del entorno),  1 logros, muerto (zombi) · 1.8s
+Episodio  69 (semilla 31000162):    57 pasos del entorno ( 20000/20000; 52 latidos, 57 pasos del entorno),  4 logros, vivo · 0.5s
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · SIN herencia
+Mecanismos:    ninguno
+Presupuesto:   20000 pasos del entorno en 69 episodios (semilla base 31); 19426 latidos, 1.0295 primitivas por latido
+Rendimiento:   364.3 s total (18.21 ms por paso del entorno, 18.75 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score sin herencia      : 19.86 %  (IC 95 %: [16.65, 22.78] %)
+Reward por episodio     : 7.8812 ± 4.7287
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            89.86 %  █████████████████
+  place_table             79.71 %  ███████████████
+  collect_drink           76.81 %  ███████████████
+  eat_cow                 68.12 %  █████████████
+  make_wood_pickaxe       68.12 %  █████████████
+  collect_sapling         65.22 %  █████████████
+  place_plant             65.22 %  █████████████
+  collect_stone           56.52 %  ███████████
+  make_wood_sword         56.52 %  ███████████
+  defeat_zombie           52.17 %  ██████████
+  place_stone             52.17 %  ██████████
+  make_stone_pickaxe      30.43 %  ██████
+  place_furnace           30.43 %  ██████
+  make_stone_sword        27.54 %  █████
+  wake_up                 24.64 %  ████
+  collect_coal            18.84 %  ███
+  collect_iron             8.70 %  █
+  defeat_skeleton          5.80 %  █
+  collect_diamond          0.00 %  
+  eat_plant                0.00 %  
+  make_iron_pickaxe        0.00 %  
+  make_iron_sword          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                    51 episodios ( 73.9 %)
+  hambre                    7 episodios ( 10.1 %)
+  sed                       5 episodios (  7.2 %)
+  flecha                    5 episodios (  7.2 %)
+  cortado por presupuesto    1 episodios (  1.4 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 69)
+  core.amplitud_agotada           39.005  [36.307, 41.702]  % latidos despiertos (n = 69)
+  core.uso_plazo                   0.468  [0.461, 0.476]  % del plazo (n = 69)
+  s1.confort                       0.187  [0.054, 0.320]  % latidos (n = 69)
+  s1.deficit_max                  49.084  [45.634, 52.534]  % (n = 69)
+  s1.dano_100                     50.522  [46.155, 54.890]  vitalidad / 100 latidos (n = 69)
+  s1.muerte_necesidad             33.333  [22.129, 44.538]  % vidas (n = 69)
+  s2.rpe_medio                     2.492  [1.976, 3.009]  balance (n = 65)
+  s2.rpe_tendencia                 1.878  [0.592, 3.164]  balance (n = 48)
+  s2.signo_primera                64.363  [57.647, 71.079]  % clases (n = 68)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           85.084  [83.120, 87.048]  % (n = 63)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 14)
+  s3.demostradas                   1.681  [1.382, 1.980]  proposiciones (n = 69)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 69)
+=================================================================
+
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/paso4/it3/humo_crafter_sh_rama/crafter_rama_sh_31.json.gz
