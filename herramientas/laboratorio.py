@@ -203,10 +203,13 @@ def camino_sintetico(m: Any, mundo: str) -> Any:
     return sin.CaminoCamara(m.primitivas()) if mundo == "camara" else sin.CaminoMiniGrid()
 
 
-def mundo_instinto(espec: Dict[str, Any]) -> Any:
+def mundo_instinto(espec: Dict[str, Any], donantes_contraste: bool = False) -> Any:
+    """El mundo de las vidas de prueba o, con ``donantes_contraste``, el de los donantes con contraste
+    (``legados.contraste.entorno``), con la misma configuración."""
     from ida.mundos.minigrid.laboratorio import MundoLaboratorio
     config = dict(espec["mundo"]["config"], max_pasos=int(espec["mundo"]["max_pasos"]))
-    return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
+    entorno = espec["legados"]["contraste"]["entorno"] if donantes_contraste else espec["mundo"]["entorno"]
+    return MundoLaboratorio(entorno, config, comer=espec["mundo"]["comer"])
 
 
 def mundo_apetito_especifico(espec: Dict[str, Any]) -> Any:
@@ -359,13 +362,17 @@ def ejecutar_extincion(espec: Dict[str, Any], agente: str, semilla: int, vidas: 
 
 # --------------------------------------------------------------------------------------------- instinto
 def generar_legados(espec: Dict[str, Any], semilla: int, plazo: Optional[float], donantes: Optional[int] = None,
-                    quiet: bool = False) -> Dict[str, Any]:
+                    quiet: bool = False, contraste: bool = False) -> Dict[str, Any]:
     """El legado verdadero (el de la primera vida donante que abrió la puerta y cuyo legado menciona el medio) y sus dos
-    manipulaciones. Donantes: ``Azar(semilla).derivar(1000 + j)``. Anota si el requisito de la puerta pide el medio."""
+    manipulaciones. Donantes: ``Azar(semilla).derivar(1000 + j)``. Anota si el requisito de la puerta pide el medio.
+
+    Con ``contraste`` (paso 3, etapa 1a; ``legados.contraste`` de la especificación), los donantes viven en el entorno de
+    donantes con contraste (el medio aparece tras el primer intento sobre la puerta) y se elige la primera vida que abrió
+    la puerta y cuyo legado PIDE el medio para la puerta (``con_medio``). Las vidas de prueba no cambian de entorno."""
     from ida.nucleo.azar import Azar
     medio, falso = espec["medio"], espec["falso"]
     donantes = int(donantes or espec["legados"]["donantes_max"])
-    m = mundo_instinto(espec)
+    m = mundo_instinto(espec, donantes_contraste=contraste)
     intentos = []
     try:
         for j in range(1, donantes + 1):
@@ -373,7 +380,7 @@ def generar_legados(espec: Dict[str, Any], semilla: int, plazo: Optional[float],
             fila, org, memoria = vida_ida(m, azar_j, espec, plazo=plazo)
             legado = memoria.legado(org.ciclo)
             abierta = m.diagnostico()["puerta_abierta"]
-            ok = abierta is not None and leg.menciona(legado, medio)
+            ok = abierta is not None and (leg.con_medio(legado, medio) if contraste else leg.menciona(legado, medio))
             intentos.append({"donante": 1000 + j, "semilla": azar_j.semilla, "puerta_abierta": abierta,
                              "menciona_medio": leg.menciona(legado, medio), "pide_medio": leg.con_medio(legado, medio),
                              "latidos_cortados": fila["latidos_cortados"]})
@@ -381,7 +388,7 @@ def generar_legados(espec: Dict[str, Any], semilla: int, plazo: Optional[float],
                 print(f"  donante {1000 + j}: puerta {abierta}, menciona el medio {intentos[-1]['menciona_medio']}, "
                       f"lo pide para la puerta {intentos[-1]['pide_medio']}")
             if ok:
-                return {"semilla": semilla, "donante": 1000 + j, "pide_medio": leg.con_medio(legado, medio),
+                return {"semilla": semilla, "donante": 1000 + j, "pide_medio": leg.con_medio(legado, medio), "contraste": contraste,
                         "intentos": intentos, "verdadero": legado,
                         "sin_medio": leg.sin_medio(legado, medio), "falso": leg.falsear(legado, medio, falso)}
     finally:
@@ -638,6 +645,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     g.add_argument("--semilla", type=int, required=True)
     g.add_argument("--plazo-logico", type=float, default=None)
     g.add_argument("--variante-reservada", action="store_true")
+    g.add_argument("--contraste", action="store_true",
+                   help="Donantes con contraste (paso 3): el medio aparece tras el primer intento sobre la puerta")
     g.add_argument("--salida", required=True)
     g.add_argument("--quiet", action="store_true")
     r = sub.add_parser("resumen")
@@ -708,7 +717,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             if legados.get("hash_especificacion") != hash_json(espec_base) or int(legados["semilla"]) != args.semilla:
                 parser.error("los legados no son de esta especificación o de esta semilla")
             datos = ejecutar_instinto(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet)
-            cab["legados_info"] = {"donante": legados["donante"], "hash_legados": hash_json(
+            cab["legados_info"] = {"donante": legados["donante"], "contraste": bool(legados.get("contraste", False)),
+                                   "pide_medio": legados.get("pide_medio"), "hash_legados": hash_json(
                 {k: legados[k] for k in ("verdadero", "sin_medio", "falso")})}
         cab["condiciones"] = datos
         if args.salida:
@@ -717,7 +727,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.orden == "legados":
         espec_base = leer_espec("instinto")
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
-        res = generar_legados(espec, args.semilla, args.plazo_logico, quiet=args.quiet)
+        res = generar_legados(espec, args.semilla, args.plazo_logico, quiet=args.quiet, contraste=args.contraste)
         res.update({"hash_especificacion": hash_json(espec_base), "variante_reservada": args.variante_reservada,
                     **metadatos_ejecucion(RAIZ, ("minigrid", "gymnasium"))})
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)

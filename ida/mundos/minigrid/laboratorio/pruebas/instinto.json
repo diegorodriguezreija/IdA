@@ -30,7 +30,15 @@
   "nota": "«puerta_con_llave» es la clase de la puerta, no el medio: no se toca.",
   "historia": "Primera regla (antes de medir la línea base): el primer donante cuyo requisito USAR puerta_con_llave pide la llave. Semilla 31: el donante 1026 (de 26 vidas); semilla 32: ninguno de 100. Cuando IdA abre la puerta al primer intento ya con la llave en la mano, el requisito se guarda sin «requiere_inventario»: solo induce el medio de fallos previos sin él. Para que las dos semillas reciban la misma regla, se pasó a la actual.",
   "donantes_max": 100,
-  "sugerencia_sinteticos": "El objeto que pide el requisito USAR puerta_con_llave; si no lo hay, el único objeto (llave, bola o caja) con un requisito COGER que tuvo éxito; si hay más de uno o ninguno, sin sugerencia."
+  "sugerencia_sinteticos": "El objeto que pide el requisito USAR puerta_con_llave; si no lo hay, el único objeto (llave, bola o caja) con un requisito COGER que tuvo éxito; si hay más de uno o ninguno, sin sugerencia.",
+  "contraste": {
+   "paso": "fase 1, paso 3, etapa 1a (escrito antes de generar ningún legado con contraste)",
+   "motivo": "En el paso 0 ningún legado pedía el medio: el requisito descubierto con un primer éxito no guarda la llave, porque la necesidad de llevarla solo se induce por contraste con fallos previos sin ella (Requisitos.aprender_requisito, inducción por diferencia). Para que el legado verdadero contenga el medio, los donantes tienen que haber fallado antes sin él.",
+   "entorno": "IdA-Lab-InstintoDonante-v0",
+   "descripcion": "Entorno de donantes, declarado como tal: el de instinto con la misma configuración, salvo que el medio no está al empezar y aparece en el lado del agente (casilla libre al azar con el generador del episodio, con la casilla de delante de la puerta libre y el lado conectado) la primera vez que el agente hace toggle sobre la puerta cerrada. Toda vida que abre la puerta ha fallado antes sin el medio. Solo genera legados; las vidas de prueba siguen en IdA-Lab-Instinto-v0.",
+   "eleccion": "Un legado por semilla: el de la primera vida donante (j = 1 ... donantes_max, Azar(semilla).derivar(1000 + j)) que abrió la puerta y cuyo legado PIDE el medio (requisito USAR puerta_con_llave con el medio en requiere_inventario). Verdadero, sin el medio y falso, con las mismas reglas que los legados del paso 0.",
+   "orden": "python herramientas/laboratorio.py legados --contraste --semilla S --plazo-logico 40 --salida ..."
+  }
  },
  "condiciones": [
   "control",

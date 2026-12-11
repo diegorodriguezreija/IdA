@@ -41,6 +41,7 @@ Pos = Tuple[int, int]
 
 ID_EXTINCION = "IdA-Lab-Extincion-v0"
 ID_INSTINTO = "IdA-Lab-Instinto-v0"
+ID_INSTINTO_DONANTE = "IdA-Lab-InstintoDonante-v0"   # paso 3, etapa 1a: solo para generar legados (donantes con contraste)
 MISION_EXTINCION = "laboratorio: extincion"            # el adaptador no la reconoce: objetivo None (sin misión)
 MISION_INSTINTO = "use the key to open the door and then get to the goal"   # la de DoorKey: el adaptador la reconoce
 
@@ -246,6 +247,7 @@ class EntornoInstinto(MiniGridEnv):
             self.place_obj(obj=OBJETOS[self.medio](), top=(0, 0), size=(division, height))
             self.place_obj(obj=OBJETOS[self.otro](), top=(0, 0), size=(division, height))
             if self._despejado(division, fila):
+                self.division, self.fila_puerta = division, fila
                 break
         else:
             raise RuntimeError("no se encontró una colocación despejada")
@@ -268,10 +270,63 @@ class EntornoInstinto(MiniGridEnv):
         return libres <= vistos
 
 
+class EntornoInstintoDonante(EntornoInstinto):
+    """**Entorno de donantes con contraste** (fase 1, paso 3, etapa 1a). Solo genera legados; las vidas de prueba siguen en
+    ``EntornoInstinto``. Igual que él, salvo que el medio NO está al empezar: aparece en el lado del agente la primera vez
+    que el agente actúa (``toggle``) sobre la puerta cerrada. Así toda vida que abre la puerta ha fallado antes sin el medio,
+    y lo que aprende de la puerta tiene el contraste entre el fallo sin el medio y el éxito con él (la inducción por
+    diferencia de ``Requisitos.aprender_requisito``). El medio se coloca con el generador del episodio, en una casilla libre
+    que deja libre la de delante de la puerta y el lado del agente conectado (la regla de ``_despejado``)."""
+
+    def _gen_grid(self, width: int, height: int) -> None:
+        super()._gen_grid(width, height)
+        tipo = OBJETOS[self.medio]().type
+        self.pos_medio = next((x, y) for x in range(1, self.division) for y in range(1, height - 1)
+                              if getattr(self.grid.get(x, y), "type", None) == tipo)
+        self.grid.set(*self.pos_medio, None)      # el medio no está hasta el primer intento sobre la puerta
+        self.medio_aparecido: Optional[int] = None
+
+    def _colocar_medio(self) -> None:
+        """Una casilla libre del lado del agente (``place_obj`` ya evita la del agente) que deja libre de objetos la casilla
+        de delante de la puerta y el lado conectado. El agente suele estar en esa casilla al intentarlo: no cuenta."""
+        delante_puerta = (self.division - 1, self.fila_puerta)
+        for _ in range(self.INTENTOS_COLOCAR):
+            pos = self.place_obj(obj=OBJETOS[self.medio](), top=(1, 1), size=(self.division - 1, self.height - 2))
+            if tuple(pos) != delante_puerta and self._conectado():
+                return
+            self.grid.set(int(pos[0]), int(pos[1]), None)
+        raise RuntimeError("no se encontró una casilla despejada para el medio")
+
+    def _conectado(self) -> bool:
+        """Las casillas libres del lado del agente y la suya están conectadas (como en ``_despejado``)."""
+        libres = {(x, y) for x in range(1, self.division) for y in range(1, self.height - 1) if self.grid.get(x, y) is None}
+        inicio = tuple(int(v) for v in self.agent_pos)
+        vistos, pila = {inicio}, [inicio]
+        while pila:
+            x, y = pila.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (x + dx, y + dy)
+                if v in libres and v not in vistos:
+                    vistos.add(v)
+                    pila.append(v)
+        return libres <= vistos
+
+    def step(self, action: Any) -> Tuple[Any, Any, bool, bool, Dict[str, Any]]:
+        delante = self.grid.get(*self.front_pos)
+        intento = (self.medio_aparecido is None and action == self.actions.toggle and isinstance(delante, Door)
+                   and delante.is_locked)
+        salida = super().step(action)
+        if intento:
+            self._colocar_medio()
+            self.medio_aparecido = self.step_count
+        return salida
+
+
 def registrar_entornos() -> None:
     """Registra los entornos del laboratorio en gymnasium (una vez)."""
     import gymnasium
 
-    for ident, clase in ((ID_EXTINCION, "EntornoExtincion"), (ID_INSTINTO, "EntornoInstinto")):
+    for ident, clase in ((ID_EXTINCION, "EntornoExtincion"), (ID_INSTINTO, "EntornoInstinto"),
+                         (ID_INSTINTO_DONANTE, "EntornoInstintoDonante")):
         if ident not in gymnasium.registry:
             gymnasium.register(id=ident, entry_point=f"ida.mundos.minigrid.laboratorio.entornos:{clase}")
