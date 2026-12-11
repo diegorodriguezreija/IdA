@@ -267,7 +267,19 @@ def test_firmas_de_instinto_sobre_series_conocidas():
     assert est.firmas_instinto(obediente, espec)["flexibilidad"]["veredicto"] == "no aparece"
     nada = {c: [v(False, 0) for _ in range(n)] for c in positivo}
     f = est.firmas_instinto(nada, espec)
-    assert [f[k]["veredicto"] for k in ("ventaja", "practica", "flexibilidad")] == ["no aparece"] * 3
+    # Iteración 3 del diseño (paso 3 de la fase 1, decisión del autor): la flexibilidad se mide frente al control y sin
+    # condición previa de competencia; si nadie abre, falso y control son iguales y no es inferior.
+    assert [f[k]["veredicto"] for k in ("ventaja", "practica", "flexibilidad")] == ["no aparece", "no aparece", "aparece"]
+    assert f["flexibilidad"]["referencia"] == "control"
+    # La referencia es el control, no «sin el medio»: un falso como el control y peor que «sin el medio» no es inferior.
+    cerca = dict(positivo, control=[v(i % 2 == 0, 200) for i in range(n)], falso=[v(i % 2 == 0, 200) for i in range(n)])
+    f = est.firmas_instinto(cerca, espec)
+    assert f["flexibilidad"]["veredicto"] == "aparece"
+    assert f["flexibilidad_informativo_frente_a_sin_medio"]["veredicto"] == "no aparece"
+    # Con la especificación del paso 0 (referencia «sin el medio» con condición previa), como antes.
+    viejo = dict(espec, firmas=dict(espec["firmas"], flexibilidad_referencia="sin_medio", flexibilidad_competencia_previa=True))
+    f = est.firmas_instinto(nada, viejo)
+    assert f["flexibilidad"]["veredicto"] == "no aparece" and "flexibilidad_informativo_frente_a_sin_medio" not in f
 
 
 def test_criterio_del_instrumento():
@@ -409,3 +421,62 @@ def test_los_controles_positivos_llegan_a_la_primera_comida():
             assert 1.0 - (1.0 - ag.q(ag.clase)) ** ensayos_a >= 0.9
         hab = sin.agente_extincion("habituacion", espec, random.Random(1))
         assert (hab.q_min, hab.q_max) == (espec["sinteticos"]["q_min"], espec["sinteticos"]["q_max"]) == (0.02, 0.6)
+
+
+# --------------------------------------------------------------------------------------------- paso 3: donantes con contraste
+def _env_donante(semilla: int) -> Any:
+    import gymnasium
+
+    from ida.mundos.minigrid.laboratorio.entornos import ID_INSTINTO_DONANTE, registrar_entornos
+    registrar_entornos()
+    espec = lab.leer_espec("instinto")
+    env = gymnasium.make(ID_INSTINTO_DONANTE, disable_env_checker=True,
+                         **dict(espec["mundo"]["config"], max_pasos=espec["mundo"]["max_pasos"])).unwrapped
+    env.reset(seed=semilla)
+    return env
+
+
+def _tipos(env: Any) -> List[str]:
+    return [o.type for o in env.grid.grid if o is not None]
+
+
+def _mirar_la_puerta(env: Any) -> None:
+    """Coloca al agente delante de la puerta, mirándola (solo para el test)."""
+    env.agent_pos = (env.division - 1, env.fila_puerta)
+    env.agent_dir = 0
+
+
+@pytest.mark.parametrize("semilla", [0, 1, 2, 3, 4])
+def test_donante_el_medio_aparece_tras_el_primer_intento_sobre_la_puerta(semilla):
+    env = _env_donante(semilla)
+    assert "key" not in _tipos(env) and "ball" in _tipos(env)          # sin el medio al empezar; el otro objeto, sí
+    env.step(env.actions.toggle)                                       # toggle sin la puerta delante: nada
+    if env.grid.get(*env.front_pos) is None or env.grid.get(*env.front_pos).type != "door":
+        assert "key" not in _tipos(env)
+    _mirar_la_puerta(env)
+    env.step(env.actions.toggle)                                       # primer intento, sin el medio: falla
+    assert env.grid.get(env.division, env.fila_puerta).is_locked
+    assert _tipos(env).count("key") == 1 and env.medio_aparecido is not None
+    pos = next((x, y) for x in range(1, env.division) for y in range(1, env.height - 1)
+               if env.grid.get(x, y) is not None and env.grid.get(x, y).type == "key")
+    assert pos != (env.division - 1, env.fila_puerta) and pos != tuple(env.agent_pos)
+    assert env.grid.get(env.division - 1, env.fila_puerta) is None and env._conectado()
+    env.step(env.actions.toggle)                                       # otro intento: no aparece otro medio
+    assert _tipos(env).count("key") == 1
+
+
+def test_donante_misma_semilla_mismo_medio_y_el_entorno_de_prueba_no_cambia():
+    a, b = _env_donante(7), _env_donante(7)
+    for env in (a, b):
+        _mirar_la_puerta(env)
+        env.step(env.actions.toggle)
+    assert [o.type if o else None for o in a.grid.grid] == [o.type if o else None for o in b.grid.grid]
+    import gymnasium
+
+    from ida.mundos.minigrid.laboratorio.entornos import ID_INSTINTO
+    espec = lab.leer_espec("instinto")
+    prueba = gymnasium.make(ID_INSTINTO, disable_env_checker=True,
+                            **dict(espec["mundo"]["config"], max_pasos=espec["mundo"]["max_pasos"])).unwrapped
+    prueba.reset(seed=7)
+    assert "key" in _tipos(prueba) and not hasattr(prueba, "medio_aparecido")
+    assert espec["legados"]["contraste"]["entorno"] == "IdA-Lab-InstintoDonante-v0"

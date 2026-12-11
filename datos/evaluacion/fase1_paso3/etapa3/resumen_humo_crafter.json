@@ -1,0 +1,202 @@
+{
+ "31": {
+  "score_main": 6.61,
+  "score_rama": 12.82,
+  "ratio": 1.939485627836611,
+  "episodios": [
+   83,
+   71
+  ],
+  "desaparecen": [],
+  "muertes_main": {
+   "zombi": 60,
+   "sed": 11,
+   "hambre": 4,
+   "flecha": 8
+  },
+  "muertes_rama": {
+   "zombi": 49,
+   "sed": 10,
+   "hambre": 7,
+   "flecha": 4,
+   "cortado por presupuesto": 1
+  },
+  "logros_main": {
+   "collect_wood": 73,
+   "eat_cow": 43,
+   "collect_sapling": 14,
+   "collect_drink": 50,
+   "make_wood_pickaxe": 15,
+   "make_wood_sword": 8,
+   "collect_stone": 10,
+   "place_plant": 11,
+   "place_table": 38,
+   "defeat_zombie": 62,
+   "place_furnace": 3,
+   "place_stone": 7,
+   "defeat_skeleton": 5,
+   "make_stone_pickaxe": 2,
+   "make_stone_sword": 1,
+   "collect_coal": 2,
+   "wake_up": 3
+  },
+  "logros_rama": {
+   "collect_wood": 64,
+   "eat_cow": 58,
+   "collect_sapling": 38,
+   "collect_drink": 61,
+   "make_wood_pickaxe": 38,
+   "make_wood_sword": 16,
+   "collect_stone": 14,
+   "place_plant": 30,
+   "place_table": 52,
+   "defeat_zombie": 55,
+   "place_furnace": 7,
+   "place_stone": 11,
+   "collect_coal": 7,
+   "wake_up": 16,
+   "make_stone_pickaxe": 3,
+   "make_stone_sword": 2,
+   "defeat_skeleton": 16,
+   "collect_iron": 1
+  },
+  "commits": [
+   "39090d0",
+   "cdc02ab"
+  ]
+ },
+ "32": {
+  "score_main": 5.53,
+  "score_rama": 11.48,
+  "ratio": 2.0759493670886076,
+  "episodios": [
+   86,
+   70
+  ],
+  "desaparecen": [],
+  "muertes_main": {
+   "zombi": 61,
+   "sed": 9,
+   "hambre": 3,
+   "flecha": 11,
+   "desgaste": 1,
+   "cortado por presupuesto": 1
+  },
+  "muertes_rama": {
+   "zombi": 51,
+   "sed": 8,
+   "hambre": 7,
+   "flecha": 3,
+   "cortado por presupuesto": 1
+  },
+  "logros_main": {
+   "collect_wood": 66,
+   "eat_cow": 36,
+   "collect_drink": 51,
+   "make_wood_pickaxe": 9,
+   "make_wood_sword": 5,
+   "collect_stone": 5,
+   "place_table": 14,
+   "collect_coal": 2,
+   "defeat_zombie": 62,
+   "place_furnace": 3,
+   "place_stone": 4,
+   "make_stone_pickaxe": 2,
+   "make_stone_sword": 2,
+   "collect_sapling": 15,
+   "place_plant": 13,
+   "wake_up": 5,
+   "defeat_skeleton": 2
+  },
+  "logros_rama": {
+   "collect_wood": 68,
+   "eat_cow": 56,
+   "collect_drink": 60,
+   "make_wood_pickaxe": 22,
+   "make_wood_sword": 10,
+   "collect_stone": 16,
+   "place_table": 42,
+   "collect_coal": 6,
+   "defeat_zombie": 51,
+   "place_furnace": 8,
+   "place_stone": 13,
+   "make_stone_pickaxe": 4,
+   "make_stone_sword": 3,
+   "collect_sapling": 32,
+   "place_plant": 14,
+   "wake_up": 15,
+   "defeat_skeleton": 13
+  },
+  "commits": [
+   "39090d0",
+   "cdc02ab"
+  ]
+ },
+ "33": {
+  "score_main": 5.38,
+  "score_rama": 8.79,
+  "ratio": 1.6338289962825276,
+  "episodios": [
+   81,
+   74
+  ],
+  "desaparecen": [],
+  "muertes_main": {
+   "zombi": 56,
+   "sed": 14,
+   "flecha": 9,
+   "hambre": 1,
+   "cortado por presupuesto": 1
+  },
+  "muertes_rama": {
+   "zombi": 65,
+   "lava": 1,
+   "hambre": 2,
+   "sed": 3,
+   "desgaste": 1,
+   "flecha": 1,
+   "cortado por presupuesto": 1
+  },
+  "logros_main": {
+   "collect_wood": 59,
+   "eat_cow": 44,
+   "collect_sapling": 14,
+   "make_wood_pickaxe": 9,
+   "make_wood_sword": 4,
+   "place_plant": 13,
+   "place_table": 26,
+   "collect_drink": 23,
+   "collect_stone": 5,
+   "make_stone_pickaxe": 2,
+   "make_stone_sword": 2,
+   "defeat_zombie": 58,
+   "place_furnace": 2,
+   "place_stone": 2,
+   "wake_up": 7,
+   "defeat_skeleton": 2,
+   "collect_iron": 1
+  },
+  "logros_rama": {
+   "collect_wood": 72,
+   "eat_cow": 56,
+   "collect_sapling": 40,
+   "make_wood_pickaxe": 20,
+   "make_wood_sword": 9,
+   "place_plant": 23,
+   "place_table": 51,
+   "collect_drink": 62,
+   "collect_stone": 9,
+   "make_stone_pickaxe": 4,
+   "make_stone_sword": 3,
+   "defeat_zombie": 55,
+   "place_furnace": 3,
+   "place_stone": 6,
+   "wake_up": 11,
+   "defeat_skeleton": 6
+  },
+  "commits": [
+   "39090d0",
+   "cdc02ab"
+  ]
+ }
+}

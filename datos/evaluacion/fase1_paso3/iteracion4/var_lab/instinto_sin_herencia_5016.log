@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente sin_herencia --semilla 5016 --legados F:/code/tmp/paso3/it4/var_legados/legados_contraste_5016.json --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_lab/instinto_sin_herencia_5016.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/it4/var_lab/instinto_sin_herencia_5016.json.gz

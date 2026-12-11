@@ -42,6 +42,9 @@ class RequisitoAccion:
     exitos: int = 0
     fallos: int = 0
     heredado: bool = False
+    por_vivir: bool = False  # paso 3 (R3/R4): heredado y aún sin un éxito vivido en esta vida (sin manual que lo declare)
+    refutado: bool = False   # paso 3 (R4): heredado, por vivir, y ha fallado en esta vida cumpliendo lo que pide
+    descartado: Set[str] = field(default_factory=set)   # paso 3: lo que pedía llevar cuando quedó refutado
     aparece: Set[str] = field(default_factory=set)          # clases que la acción deja cerca (colocar)
     requiere_delante: Set[str] = field(default_factory=set)  # clases de delante con las que ha funcionado
     delante_fallido: Set[str] = field(default_factory=set)   # clases de delante con las que solo ha fallado
@@ -115,6 +118,22 @@ class Requisitos(Seccion):
     """
 
     orden_legado = 1     # D7: su parte va la primera tras lo del Core (la forma de antes)
+    # Paso 3 de la fase 1 (R3 y R4): la herencia como previo que se desvanece. Un requisito heredado que esta vida aún no
+    # ha visto funcionar (``por_vivir``; lo que declara el manual es un previo D19 y no cuenta como heredado):
+    # - R3: no cierra la curiosidad. Su incertidumbre es la de un par sin requisito (los intentos y su contexto, M6-1b) y
+    #   no cuenta en ``conocidos`` (M6-2) hasta el primer éxito vivido. Orienta: entre lo que hay por probar, lo que el
+    #   legado dice que funciona con lo que se lleva va primero (``por_probar``), hasta que falla cumpliéndolo
+    #   (``refutado``). Es el aprendizaje guiado por el instinto: lo heredado dice qué probar antes, no que ya se sabe
+    #   (Gould y Marler, 1987).
+    # - Iteración 3: lo que falla es el medio, no el fin. Al quedar refutado se descarta lo que pedía llevar
+    #   (``descartado``), y la acción sigue orientando, pero solo con algo en la mano con lo que aún no se ha probado.
+    #   Lo que se lleva y pedía un requisito refutado se suelta para probar (``PerseguirMetas._soltar_para_probar``).
+    # - Al primer éxito vivido, de lo que pedía llevar queda solo lo que se llevaba (lo demás era del linaje y no hizo
+    #   falta) y la inducción por diferencia hace el resto con los intentos de esta vida.
+    # - R4: el legado lo transmite con la mitad de sus éxitos (hacia abajo); sin ninguno, no pasa. Lo no vivido baja en
+    #   cada generación y nunca sube; lo vivido pasa como hoy.
+    # Apagado (``False``), la conducta es la de main (ablación ``sin_previo``).
+    HERENCIA_COMO_PREVIO = True
     PASO_CONFIANZA_REQUISITO = 0.1
     MAX_INTENTOS = 50           # intentos fallidos recordados por (verbo, objetivo); se olvidan los más antiguos
     FALLOS_BLOQUEO = 3          # paso 5: fallos seguidos sin ningún éxito que bloquean una acción
@@ -164,8 +183,15 @@ class Requisitos(Seccion):
                     r.aparece |= aparece
 
     def legado(self, ahora: int) -> Dict[str, Any]:
-        """Los requisitos que la experiencia ha visto cumplirse al menos una vez."""
-        requisitos = [r.a_dict() for r in self.requisitos.values() if r.exitos >= 1]
+        """Los requisitos que la experiencia ha visto cumplirse al menos una vez. R4 (``HERENCIA_COMO_PREVIO``): uno
+        heredado que esta vida no ha visto funcionar pasa con la mitad de sus éxitos (hacia abajo), o no pasa."""
+        requisitos = []
+        for r in self.requisitos.values():
+            d = r.a_dict()
+            if self.HERENCIA_COMO_PREVIO and r.por_vivir:
+                d["exitos"] = r.exitos // 2
+            if int(d["exitos"]) >= 1:
+                requisitos.append(d)
         return {"requisitos": requisitos} if requisitos else {}
 
     def heredar(self, legado: Dict[str, Any], tasa: float = 1.0) -> int:
@@ -178,13 +204,18 @@ class Requisitos(Seccion):
             requisitos = sorted(requisitos, key=lambda d: -float(d["exitos"]))[:k]
         n = 0
         for d in requisitos:   # lo heredado sustituye a lo del manual: la experiencia del linaje lo ha corregido
+            fuente = str(d.get("fuente", "experiencia"))
+            previo = self.requisitos.get((Verbo[d["verbo"]], str(d["objetivo"])))
+            # Paso 3: lo que el manual declara (en el linaje o en esta vida) es un previo D19 y no cuenta como heredado
+            no_vivido = fuente != "manual" and (previo is None or previo.fuente != "manual")
             req = RequisitoAccion(
                 Verbo[d["verbo"]], str(d["objetivo"]),
                 {str(k): (None if v is None else int(v)) for k, v in d.get("requiere_inventario", {}).items()},
                 {str(c) for c in d.get("requiere_cerca", [])},
                 {str(k): int(v) for k, v in d.get("efecto", {}).items()},
-                fuente=str(d.get("fuente", "experiencia")), confianza=float(d.get("confianza", 0.5)) * 0.8,
+                fuente=fuente, confianza=float(d.get("confianza", 0.5)) * 0.8,
                 exitos=max(1, int(d.get("exitos", 1)) // 2), fallos=int(d.get("fallos", 0)) // 2, heredado=True,
+                por_vivir=no_vivido,
             )
             self.requisitos[(req.verbo, req.objetivo)] = req
             n += 1
@@ -234,6 +265,7 @@ class Requisitos(Seccion):
     def incertidumbre(self, verbo: Any, clase: str, contexto: Optional[str] = None) -> Optional[float]:
         """M6-1: de COGER y USAR, 0 si se conoce un requisito (del manual, previo D19; heredado; o de un efecto visto) o
         hay intentos fallidos (lo que estorba, G3-a, se aprende de ellos); 1 si no se ha probado. De los demás, None.
+        R3 (``HERENCIA_COMO_PREVIO``): un requisito heredado que esta vida no ha visto funcionar no cuenta como sabido.
 
         **M6-1b, contexto de los intentos fallidos.** Un intento sin efecto se recuerda con lo que se llevaba
         (``contexto``, la clase de lo que se carga). Con otra cosa en la mano, el par vuelve a tener incertidumbre 1: lo
@@ -241,7 +273,8 @@ class Requisitos(Seccion):
         if verbo not in self.VERBOS_INCERTIDUMBRE or not clase:
             return None
         clave = (verbo, clase)
-        if clave in self.requisitos:
+        r = self.requisitos.get(clave)
+        if r is not None and not (self.HERENCIA_COMO_PREVIO and r.por_vivir):
             return 0.0
         if clave in self.intentos:     # M6-1b: probado sin efecto, pero quizá con otra cosa en la mano
             probados = self.contextos.get(clave)
@@ -250,7 +283,25 @@ class Requisitos(Seccion):
 
     def conocidos(self) -> int:
         """M6-2: los requisitos conocidos y, de cada par probado sin efecto, los contextos en que se probó."""
-        return len(self.requisitos) + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
+        vividos = (sum(not r.por_vivir for r in self.requisitos.values()) if self.HERENCIA_COMO_PREVIO
+                   else len(self.requisitos))   # R3: lo heredado aún sin éxito vivido no cuenta como conocido
+        return vividos + sum(len(self.contextos.get(k) or {None}) for k in self.intentos)
+
+    def orienta(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float], contexto: Optional[str] = None) -> bool:
+        """R3 (``HERENCIA_COMO_PREVIO``): si lo heredado dice que (verbo, objetivo) funciona y esta vida aún no lo ha visto
+        funcionar: con lo que se lleva, si no ha fallado cumpliéndolo; si ha fallado (``refutado``), solo con un
+        ``contexto`` (lo que se lleva) con el que aún no se ha probado: lo que falló fue el medio."""
+        r = self.requisitos.get((verbo, objetivo))
+        if not (self.HERENCIA_COMO_PREVIO and r is not None and r.por_vivir):
+            return False
+        if r.refutado:
+            return contexto is not None and contexto not in self.contextos.get((verbo, objetivo), set())
+        return r.cumple_inventario(self.objetos(inventario))
+
+    def llevado_por_refutado(self, contexto: Optional[str]) -> bool:
+        """Paso 3: si lo que se lleva (``contexto``) lo pedía un requisito heredado que esta vida ha refutado."""
+        return (self.HERENCIA_COMO_PREVIO and contexto is not None
+                and any(r.refutado and r.por_vivir and contexto in r.descartado for r in self.requisitos.values()))
 
     def estorba(self, verbo: Verbo, objetivo: str, inventario: Dict[str, float]) -> Set[str]:
         """G3-a: lo que se lleva y se ha aprendido que impide (verbo, objetivo)."""
@@ -335,6 +386,11 @@ class Requisitos(Seccion):
             nuevo = r is None
             if r is None:
                 r = self.requisitos[clave] = RequisitoAccion(verbo, objetivo, {}, set(), fuente="experiencia")
+            elif r.por_vivir:              # paso 3: el primer éxito vivido de lo heredado
+                if self.HERENCIA_COMO_PREVIO:   # de lo que pedía llevar, queda lo que se llevaba
+                    r.requiere_inventario = {k: (n if n is None or antes.get(k, 0.0) >= n else int(antes[k]))
+                                             for k, n in r.requiere_inventario.items() if antes.get(k, 0.0) >= 1}
+                r.por_vivir = r.refutado = False
             r.exitos += 1
             r.efecto = dict(delta)
             for k, d in delta.items():
@@ -373,6 +429,13 @@ class Requisitos(Seccion):
         if r is not None and delante and delante not in r.requiere_delante:
             r.delante_fallido.add(delante)
         if r is not None and r.cumple(antes, cerca):
+            if r.por_vivir and self.HERENCIA_COMO_PREVIO:   # R3: falla cumpliendo lo que dice el legado: el medio era falso
+                r.refutado = True
+                r.descartado |= set(r.requiere_inventario)
+                r.requiere_inventario = {}
+                r.fallos += 1
+                r.ajustar_confianza(-self.PASO_CONFIANZA_REQUISITO)
+                return
             r.fallos += 1
             for k, n in list(r.requiere_inventario.items()):
                 if r.efecto.get(k, 0) < 0:
@@ -439,9 +502,17 @@ def a_la_vista(ctx: Contexto) -> List[Tuple[Verbo, str]]:
 
 
 def por_probar(ctx: Contexto) -> List[Tuple[Verbo, str]]:
-    """M6b: los pares de ``a_la_vista`` cuyo efecto, con lo que se lleva, la memoria no sabe (``Memoria.incertidumbre``)."""
+    """M6b: los pares de ``a_la_vista`` cuyo efecto, con lo que se lleva, la memoria no sabe (``Memoria.incertidumbre``).
+    R3 (``Requisitos.HERENCIA_COMO_PREVIO``): primero los que lo heredado dice que funcionan con lo que se lleva
+    (``Requisitos.orienta``); en lo demás, el orden de ``a_la_vista``."""
     contexto = cargando(ctx)
-    return [(v, c) for v, c in a_la_vista(ctx) if ctx.memoria.incertidumbre(v, c, contexto) > 0.0]
+    pares = [(v, c) for v, c in a_la_vista(ctx) if ctx.memoria.incertidumbre(v, c, contexto) > 0.0]
+    req = ctx.memoria.seccion("requisitos") if ctx.memoria.tiene_seccion("requisitos") else None
+    if not isinstance(req, Requisitos) or not req.HERENCIA_COMO_PREVIO or len(pares) < 2:
+        return pares
+    situacion = situacion_inventario(ctx)
+    inventario = situacion[0] if situacion is not None else {}
+    return sorted(pares, key=lambda par: not req.orienta(par[0], par[1], inventario, contexto))
 
 
 def firmas(ctx: Contexto) -> Tuple[Dict[str, Hashable], Dict[Hashable, Tuple[Tuple[str, bool], ...]]]:

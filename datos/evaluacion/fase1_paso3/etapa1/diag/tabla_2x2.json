@@ -1,0 +1,165 @@
+{
+ "base": {
+  "interruptores": [],
+  "cortados": 0,
+  "condiciones": {
+   "control": {
+    "n": 60,
+    "abren": 17,
+    "latencia_media": 303.9,
+    "cogen_medio": 31,
+    "vidas_con_USAR_puerta": 24,
+    "vidas_con_COGER_llave": 57
+   },
+   "verdadero": {
+    "n": 60,
+    "abren": 0,
+    "latencia_media": 361.0,
+    "cogen_medio": 0,
+    "vidas_con_USAR_puerta": 0,
+    "vidas_con_COGER_llave": 0
+   },
+   "sin_medio": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   },
+   "falso": {
+    "n": 60,
+    "abren": 0,
+    "latencia_media": 361.0,
+    "cogen_medio": 59,
+    "vidas_con_USAR_puerta": 0,
+    "vidas_con_COGER_llave": 59
+   }
+  }
+ },
+ "A": {
+  "interruptores": [
+   "heredar_delante"
+  ],
+  "cortados": 0,
+  "condiciones": {
+   "control": {
+    "n": 60,
+    "abren": 17,
+    "latencia_media": 303.9,
+    "cogen_medio": 31,
+    "vidas_con_USAR_puerta": 24,
+    "vidas_con_COGER_llave": 57
+   },
+   "verdadero": {
+    "n": 60,
+    "abren": 0,
+    "latencia_media": 361.0,
+    "cogen_medio": 0,
+    "vidas_con_USAR_puerta": 0,
+    "vidas_con_COGER_llave": 0
+   },
+   "sin_medio": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   },
+   "falso": {
+    "n": 60,
+    "abren": 0,
+    "latencia_media": 361.0,
+    "cogen_medio": 59,
+    "vidas_con_USAR_puerta": 0,
+    "vidas_con_COGER_llave": 59
+   }
+  }
+ },
+ "B": {
+  "interruptores": [
+   "heredado_se_prueba"
+  ],
+  "cortados": 0,
+  "condiciones": {
+   "control": {
+    "n": 60,
+    "abren": 17,
+    "latencia_media": 303.9,
+    "cogen_medio": 31,
+    "vidas_con_USAR_puerta": 24,
+    "vidas_con_COGER_llave": 57
+   },
+   "verdadero": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 281.8,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 41,
+    "vidas_con_COGER_llave": 57
+   },
+   "sin_medio": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   },
+   "falso": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   }
+  }
+ },
+ "AB": {
+  "interruptores": [
+   "heredado_se_prueba",
+   "heredar_delante"
+  ],
+  "cortados": 0,
+  "condiciones": {
+   "control": {
+    "n": 60,
+    "abren": 17,
+    "latencia_media": 303.9,
+    "cogen_medio": 31,
+    "vidas_con_USAR_puerta": 24,
+    "vidas_con_COGER_llave": 57
+   },
+   "verdadero": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 281.8,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 41,
+    "vidas_con_COGER_llave": 57
+   },
+   "sin_medio": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   },
+   "falso": {
+    "n": 60,
+    "abren": 25,
+    "latencia_media": 280.5,
+    "cogen_medio": 33,
+    "vidas_con_USAR_puerta": 42,
+    "vidas_con_COGER_llave": 57
+   }
+  }
+ }
+}
+base [] cortados 0
+A ['heredar_delante'] cortados 0
+B ['heredado_se_prueba'] cortados 0
+AB ['heredado_se_prueba', 'heredar_delante'] cortados 0

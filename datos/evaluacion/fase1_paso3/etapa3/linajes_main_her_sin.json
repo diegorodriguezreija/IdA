@@ -1,0 +1,286 @@
+{
+ "integridad": true,
+ "problemas": [],
+ "tareas": {
+  "MiniGrid-DoorKey-8x8-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    -18,
+    -19,
+    -18,
+    -17,
+    -14,
+    -18,
+    -19,
+    -17,
+    -18,
+    -19
+   ],
+   "L": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "suma_E": -177,
+   "suma_L": 0,
+   "mediana_E": -18.0,
+   "exitos_her": 0,
+   "exitos_ctl": 177,
+   "lava_her": 0,
+   "lava_ctl": 0,
+   "llave_her": 0,
+   "llave_ctl": 190,
+   "g1_igual": true,
+   "commits": [
+    [
+     "39090d0",
+     "39090d0"
+    ]
+   ],
+   "p_E_less": 0.0009765625,
+   "p_L_less": null
+  },
+  "MiniGrid-Unlock-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    -12,
+    -12,
+    -8,
+    -10,
+    -13,
+    -10,
+    -14,
+    -7,
+    -9,
+    -12
+   ],
+   "L": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "suma_E": -107,
+   "suma_L": 0,
+   "mediana_E": -11.0,
+   "exitos_her": 0,
+   "exitos_ctl": 107,
+   "lava_her": 0,
+   "lava_ctl": 0,
+   "llave_her": 0,
+   "llave_ctl": 187,
+   "g1_igual": true,
+   "commits": [
+    [
+     "39090d0",
+     "39090d0"
+    ]
+   ],
+   "p_E_less": 0.0009765625,
+   "p_L_less": null
+  },
+  "MiniGrid-LavaGapS7-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+   ],
+   "L": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+   ],
+   "suma_E": 190,
+   "suma_L": 190,
+   "mediana_E": 19.0,
+   "exitos_her": 190,
+   "exitos_ctl": 0,
+   "lava_her": 0,
+   "lava_ctl": 190,
+   "llave_her": 0,
+   "llave_ctl": 0,
+   "g1_igual": true,
+   "commits": [
+    [
+     "39090d0",
+     "39090d0"
+    ]
+   ],
+   "p_E_less": 1.0,
+   "p_L_less": 1.0
+  },
+  "MiniGrid-DistShift1-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+   ],
+   "L": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+   ],
+   "suma_E": 190,
+   "suma_L": 190,
+   "mediana_E": 19.0,
+   "exitos_her": 190,
+   "exitos_ctl": 0,
+   "lava_her": 0,
+   "lava_ctl": 190,
+   "llave_her": 0,
+   "llave_ctl": 0,
+   "g1_igual": true,
+   "commits": [
+    [
+     "39090d0",
+     "39090d0"
+    ]
+   ],
+   "p_E_less": 1.0,
+   "p_L_less": 1.0
+  },
+  "MiniGrid-FourRooms-v0": {
+   "semillas": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "E": [
+    0,
+    -1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "L": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "suma_E": 1,
+   "suma_L": 0,
+   "mediana_E": 0.0,
+   "exitos_her": 100,
+   "exitos_ctl": 99,
+   "lava_her": 0,
+   "lava_ctl": 0,
+   "llave_her": 0,
+   "llave_ctl": 0,
+   "g1_igual": true,
+   "commits": [
+    [
+     "39090d0",
+     "39090d0"
+    ]
+   ],
+   "p_E_less": 0.75,
+   "p_L_less": null
+  }
+ }
+}

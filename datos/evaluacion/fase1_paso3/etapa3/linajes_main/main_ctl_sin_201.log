@@ -1,0 +1,8 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 201 --herencia-control --generaciones 20 --plazo-logico 40 --quiet --sin-manual --entorno MiniGrid-DoorKey-8x8-v0 --entorno MiniGrid-Unlock-v0 --entorno MiniGrid-LavaGapS7-v0 --entorno MiniGrid-DistShift1-v0 --entorno MiniGrid-FourRooms-v0 --salida F:/code/tmp/paso3/linajes_main/main_ctl_sin_201.json
+(cwd F:/code/tmp/ida-p3-main)
+MiniGrid-DoorKey-8x8-v0: éxito 95.0 % (19/20, IC 95 % [76.4, 99.1]), recompensa media 0.658, pasos medios 239.9 (en éxitos 218.842), latidos medios 153.7, causas {'meta': 19, 'tiempo': 1}, latidos cortados 0, 3.688 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 65.0 % (13/20, IC 95 % [43.3, 81.9]), recompensa media 0.29, pasos medios 216.05 (en éxitos 177.308), latidos medios 133.9, causas {'objetivo': 13, 'tiempo': 7}, latidos cortados 0, 3.645 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-LavaGapS7-v0: éxito 0.0 % (0/20, IC 95 % [0.0, 16.1]), recompensa media 0.0, pasos medios 4.85 (en éxitos None), latidos medios 3.35, causas {'lava': 20}, latidos cortados 0, 4.147 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 0.0 % (0/20, IC 95 % [0.0, 16.1]), recompensa media 0.0, pasos medios 2.0 (en éxitos None), latidos medios 2.0, causas {'lava': 20}, latidos cortados 0, 5.244 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-FourRooms-v0: éxito 55.0 % (11/20, IC 95 % [34.2, 74.2]), recompensa media 0.486, pasos medios 52.15 (en éxitos 13.0), latidos medios 33.5, causas {'meta': 11, 'tiempo': 9}, latidos cortados 0, 4.387 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/paso3/linajes_main/main_ctl_sin_201.json.gz

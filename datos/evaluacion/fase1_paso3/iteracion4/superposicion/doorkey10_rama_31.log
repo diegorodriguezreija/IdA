@@ -1,0 +1,4 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 31 --herencia --generaciones 10 --plazo-logico 40 --quiet --sin-manual --entorno MiniGrid-DoorKey-8x8-v0 --salida F:/code/tmp/paso3/it4/superposicion/doorkey10_rama_31.json
+(cwd F:/code/tmp/ida-p3)
+MiniGrid-DoorKey-8x8-v0: éxito 100.0 % (10/10, IC 95 % [72.2, 100.0]), recompensa media 0.791, pasos medios 148.7 (en éxitos 148.7), latidos medios 88.4, causas {'meta': 10}, latidos cortados 0, 3.976 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/paso3/it4/superposicion/doorkey10_rama_31.json.gz

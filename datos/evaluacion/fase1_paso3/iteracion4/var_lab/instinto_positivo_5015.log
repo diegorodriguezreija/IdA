@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente positivo --semilla 5015 --legados F:/code/tmp/paso3/it4/var_legados/legados_contraste_5015.json --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_lab/instinto_positivo_5015.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/it4/var_lab/instinto_positivo_5015.json.gz

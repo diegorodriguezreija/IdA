@@ -1,0 +1,81 @@
+{
+ "semilla": 5048,
+ "donante": 1001,
+ "mundo": "camara",
+ "intentos": [
+  {
+   "donante": 1001,
+   "semilla": 5048016145,
+   "respuestas": 11,
+   "afirma_medio": true,
+   "latidos_cortados": 0
+  }
+ ],
+ "verdadero": {
+  "proposiciones": [
+   {
+    "sujeto": "tolva",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.883,
+    "peso": 5.5
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "tolva",
+    "n": 11,
+    "media": 0.14
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "campana",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "boton",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   }
+  ]
+ },
+ "falso": {
+  "proposiciones": [
+   {
+    "sujeto": "boton",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.883,
+    "peso": 5.5
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "boton",
+    "n": 11,
+    "media": 0.14
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "campana",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   }
+  ]
+ },
+ "hash_especificacion": "3b484e3fbca3aa0838562592c1501cf92ace6e6a36f2c10784c6b4112ea43d6d",
+ "variante_reservada": true,
+ "commit": "afcdf72a716c77baf531d9dcb94fe8f21eab4f48",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.1",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ }
+}

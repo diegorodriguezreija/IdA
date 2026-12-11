@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente positivo --semilla 32 --legados F:/code/tmp/paso3/cam_legados/legados_camara_32.json --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/cam_instinto/camara_instinto_positivo_32.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/cam_instinto/camara_instinto_positivo_32.json.gz

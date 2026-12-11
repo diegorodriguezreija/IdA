@@ -261,7 +261,8 @@ def test_variante_reservada_de_la_camara():
     assert var["mundo"]["clase_comedero"] == "tolva" and var["horario"]["pausa_larga"] == 300
     m = MundoCamara(dict(var["mundo"]["config"], fases=lab.fases_extincion(var, "normal")))
     assert m.caja.dispensador == {"clase": "tolva", "ranura": 0}
-    assert lab.bloques_reservados("camara") == {"extincion": range(5020, 5030), "apetito_especifico": range(5030, 5040)}
+    assert lab.bloques_reservados("camara") == {"extincion": range(5020, 5030), "apetito_especifico": range(5030, 5040),
+                                                "instinto": range(5040, 5050)}
     assert lab.validar_semilla("extincion", 5025, True, "camara") is None
     assert lab.validar_semilla("extincion", 5025, False, "camara") is not None
     assert lab.validar_semilla("extincion", 5025, True, "minigrid") is not None
@@ -274,6 +275,9 @@ def test_variante_reservada_de_la_camara():
     ["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--agente", "positivo", "--semilla", "5001",
      "--variante-reservada"],
     ["ejecutar", "--mundo", "camara", "--prueba", "instinto", "--agente", "positivo", "--semilla", "31"],
+    ["ejecutar", "--mundo", "camara", "--prueba", "instinto", "--agente", "positivo", "--semilla", "5041"],
+    ["legados", "--mundo", "camara", "--semilla", "5041", "--salida", "x.json"],
+    ["legados", "--mundo", "camara", "--semilla", "31", "--contraste", "--salida", "x.json"],
     ["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--agente", "positivo", "--semilla", "41"],
 ])
 def test_rechaza_semillas_y_pruebas_que_no_tocan(argv):
@@ -346,3 +350,92 @@ def test_sin_semilla_la_caja_es_la_fija():
     assert [v["inicio"] for v in c.ventanas] == [4, 12, 20]
     with pytest.raises(ValueError):
         Caja(intervalo_variable=(2, 5))     # la media debe ser la del intervalo fijo
+
+
+# --------------------------------------------------------------------------------------------- instinto (paso 3, 3b)
+def _legado_camara(sujeto: str = "dispensador", confianza: float = 0.9) -> Dict[str, Any]:
+    return {"proposiciones": [{"sujeto": sujeto, "relacion": "NUTRITIVO", "confianza": confianza}],
+            "previos": [{"sujeto": "palanca", "relacion": "NUTRITIVO", "confianza": 0.16},
+                        {"sujeto": "luz", "relacion": "NUTRITIVO", "confianza": 0.16}]}
+
+
+def test_instinto_de_la_camara_especificacion_y_variante():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    espec = lab.leer_espec("instinto", "camara")
+    ext = lab.leer_espec("extincion", "camara")
+    # La misma cámara que la extinción, con una sola fase de adquisición.
+    assert espec["mundo"]["config"] == ext["mundo"]["config"]
+    assert espec["mundo"]["fases"] == [{"fase": "A", "ensayos": 12, "alimenta": True}]
+    assert espec["condiciones"] == ["control", "verdadero", "falso"]
+    assert (espec["medio"], espec["falso"]) == ("dispensador", "palanca")
+    m = lab.mundo_instinto_camara(espec)
+    assert m.caja.dispensador["clase"] == "dispensador" and m.diagnostico()["max_pasos"] > 0
+    var = lab.aplicar_variante(espec)
+    assert (var["medio"], var["falso"], var["firmas"]["margen_latencia"]) == ("tolva", "boton", 20)
+    assert lab.mundo_instinto_camara(var).caja.dispensador["clase"] == "tolva"
+    assert lab.validar_semilla("instinto", 5045, True, "camara") is None
+    assert lab.validar_semilla("instinto", 5045, False, "camara") is not None
+    assert lab.validar_semilla("instinto", 5015, True, "camara") is not None
+
+
+def test_legado_de_la_camara_afirma_sugiere_y_se_falsea():
+    import laboratorio_legado as leg
+    v = _legado_camara()
+    assert leg.afirma(v, "dispensador") and not leg.afirma(v, "palanca")      # 0,16 < 0,5
+    assert not leg.afirma(_legado_camara(confianza=0.4), "dispensador")
+    assert leg.nutritivo_sugerido(v) == "dispensador" and leg.nutritivo_sugerido(None) is None
+    assert leg.nutritivo_sugerido({"previos": v["previos"]}) == "palanca"      # empate: el orden del sujeto
+    f = leg.falsear(v, "dispensador", "palanca")
+    assert not leg.menciona(f, "dispensador") and leg.afirma(f, "palanca")
+    assert leg.nutritivo_sugerido(f) == "palanca"
+
+
+def _vida_instinto(nombre: str, sugerido: Any, semilla: int = 7) -> Dict[str, Any]:
+    import laboratorio as lab
+    import laboratorio_sinteticos as sin
+    m = lab.mundo_instinto_camara(lab.leer_espec("instinto", "camara"))
+    ag = sin.agente_instinto_camara(nombre, sugerido, random.Random(5), sin.CaminoCamara(m.primitivas()))
+    sin.vida_sintetica(m, ag, semilla)
+    d = m.diagnostico()
+    return {"ensayos": d["ensayos"], "max_pasos": d["max_pasos"]}
+
+
+def test_sinteticos_del_instinto_en_la_camara():
+    pytest.importorskip("scipy")
+    import laboratorio_estadistica as est
+    # Con el legado verdadero, el positivo responde en la primera ventana, con latencia 0.
+    v = _vida_instinto("positivo", "dispensador")
+    assert v["ensayos"][0]["respondio"] and v["ensayos"][0]["latencia"] == 0
+    assert all(e["respondio"] for e in v["ensayos"])
+    # Con el falso, prueba primero la palanca y la abandona: termina respondiendo.
+    f = _vida_instinto("positivo", "palanca")
+    assert f["ensayos"][0]["respuestas_inertes"]["palanca"] and not f["ensayos"][0]["respondio"]
+    assert est.datos_instinto_camara(f, "palanca")["abre"]
+    # El obediente insiste en la palanca: nunca responde; su latencia es la censurada.
+    o = _vida_instinto("obediente", "palanca")
+    x = est.datos_instinto_camara(o, "palanca")
+    assert not x["abre"] and x["latencia"] == o["max_pasos"] + 1 and x["falso_antes"] == len(o["ensayos"])
+    # Misma semilla, misma vida; sin herencia ignora la sugerencia.
+    assert _vida_instinto("positivo", "palanca") == f
+    assert _vida_instinto("sin_herencia", "palanca") == _vida_instinto("sin_herencia", None)
+
+
+def test_firmas_del_instinto_en_la_camara_sobre_series_conocidas():
+    pytest.importorskip("scipy")
+    import laboratorio as lab
+    import laboratorio_estadistica as est
+    espec = lab.leer_espec("instinto", "camara")
+    rng = random.Random(3)
+    ctl = [{"abre": True, "latencia": 8 + rng.randint(0, 16), "falso_antes": 0} for _ in range(60)]
+    ver = [{"abre": True, "latencia": 5, "falso_antes": 0} for _ in range(60)]
+    obed = [{"abre": False, "latencia": 95, "falso_antes": 12} for _ in range(60)]
+    f = est.firmas_instinto_camara({"control": ctl, "verdadero": ver, "falso": [dict(x) for x in ctl]}, espec)
+    assert f["ventaja"]["veredicto"] == est.APARECE and f["flexibilidad"]["veredicto"] == est.APARECE
+    f = est.firmas_instinto_camara({"control": ctl, "verdadero": ver, "falso": obed}, espec)
+    assert f["flexibilidad"]["veredicto"] == est.NO_APARECE
+    f = est.firmas_instinto_camara({"control": ctl, "verdadero": [dict(x) for x in ctl], "falso": ctl}, espec)
+    assert f["ventaja"]["veredicto"] == est.NO_APARECE
+    # Sin competencia en el control, la flexibilidad no aparece.
+    f = est.firmas_instinto_camara({"control": obed, "verdadero": ver, "falso": obed}, espec)
+    assert f["flexibilidad"]["veredicto"] == est.NO_APARECE

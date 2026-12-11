@@ -1,0 +1,81 @@
+{
+ "semilla": 32,
+ "donante": 1001,
+ "mundo": "camara",
+ "intentos": [
+  {
+   "donante": 1001,
+   "semilla": 32001097,
+   "respuestas": 12,
+   "afirma_medio": true,
+   "latidos_cortados": 0
+  }
+ ],
+ "verdadero": {
+  "proposiciones": [
+   {
+    "sujeto": "dispensador",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.9,
+    "peso": 6.0
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "dispensador",
+    "n": 12,
+    "media": 0.14
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "luz",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "palanca",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   }
+  ]
+ },
+ "falso": {
+  "proposiciones": [
+   {
+    "sujeto": "palanca",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.9,
+    "peso": 6.0
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "palanca",
+    "n": 12,
+    "media": 0.14
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "luz",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   }
+  ]
+ },
+ "hash_especificacion": "3b484e3fbca3aa0838562592c1501cf92ace6e6a36f2c10784c6b4112ea43d6d",
+ "variante_reservada": false,
+ "commit": "ce4bdae76ce39ca931a3dafaa86710930248066a",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.1",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ }
+}

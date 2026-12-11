@@ -1,0 +1,5 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --semilla 206 --herencia-control --generaciones 20 --plazo-logico 40 --quiet --manual-ablacion falso --entorno MiniGrid-LavaGapS7-v0 --salida F:/code/tmp/paso3/linajes_main/main_ctl_falso_206.json
+(cwd F:/code/tmp/ida-p3-main)
+Manual de la ablación falso: sha256 8a0167161a8bdeca59389299feac3d1b0f60e8f58ea2c3e1b7f7c47adca6d1db, hechos P01, P02, R01, R02, R03, R04, M01, M02, M03, M04, M05, M06, M07, M08, M09, M10
+MiniGrid-LavaGapS7-v0: éxito 5.0 % (1/20, IC 95 % [0.9, 23.6]), recompensa media 0.046, pasos medios 10.85 (en éxitos 18.0), latidos medios 5.85, causas {'lava': 19, 'meta': 1}, latidos cortados 0, 7.286 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/paso3/linajes_main/main_ctl_falso_206.json.gz

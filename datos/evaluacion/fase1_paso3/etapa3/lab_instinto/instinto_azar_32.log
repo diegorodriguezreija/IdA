@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente azar --semilla 32 --legados F:/code/tmp/ida-p3/datos/evaluacion/fase1_paso3/etapa1/legados/legados_contraste_32.json --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/lab_instinto/instinto_azar_32.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/lab_instinto/instinto_azar_32.json.gz

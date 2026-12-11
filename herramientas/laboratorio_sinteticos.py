@@ -418,3 +418,58 @@ def agente_apetito_especifico(nombre: str, espec: Dict[str, Any], rng: random.Ra
     if nombre == "nutritivo_general":
         return AgenteApetitoEspecifico(espec, rng, camino, por_necesidad=False)
     raise ValueError(f"agente sintético desconocido para apetito_especifico: {nombre}")
+
+
+# --------------------------------------------------------------------------------------------- instinto en la cámara (paso 3, 3b)
+class AgenteInstintoCamara:
+    """Guiones de control de la prueba de instinto en la cámara (``ida/mundos/camara/pruebas/instinto.json``). En cada
+    ventana (el paso en que aparece la fuente: un objeto nuevo a la vista) hacen UN intento: muerden un objeto; entre
+    ventanas, y tras el intento, esperan. Lo que alimentó lo siguen mordiendo en cada ventana.
+
+    - ``sugerido`` primero (si lo hay y no se ha abandonado); con ``insistir``, solo ese, siempre (obediente).
+    - Si no alimenta, se abandona y se prueban los demás no probados, en orden al azar, uno por ventana."""
+
+    def __init__(self, sugerido: Optional[str], insistir: bool, rng: random.Random, camino: CaminoCamara) -> None:
+        self.sugerido, self.insistir, self.rng, self.camino = sugerido, insistir, rng, camino
+        self.probados: set = set()
+        self.fuente: Optional[str] = None
+        self._antes: Optional[set] = None
+
+    def _elegir(self, clases: List[str]) -> Optional[str]:
+        if self.fuente is not None and self.fuente in clases:
+            return self.fuente
+        if self.sugerido is not None and (self.insistir or self.sugerido not in self.probados):
+            return self.sugerido if self.sugerido in clases else None
+        resto = [c for c in sorted(clases) if c not in self.probados]
+        return self.rng.choice(resto) if resto else None
+
+    def actuar(self, obs: Any) -> str:
+        clases = dict(self.camino.objetos(obs, ""))
+        nuevas = set(clases) - self._antes if self._antes is not None else set()   # al nacer ya hay palanca y luz
+        self._antes = set(clases)
+        if not nuevas:                    # solo un intento, al abrirse cada ventana
+            return str(self.camino.espera)
+        c = self._elegir(list(clases))
+        return str(clases[c]) if c is not None else str(self.camino.espera)
+
+    def efecto(self, primitiva: str, efecto: Any) -> None:
+        if primitiva == self.camino.espera:
+            return
+        c = self.camino.clase_de(primitiva)
+        if c is None:
+            return
+        self.probados.add(c)
+        if float(efecto.delta.get("alimentacion", 0.0)) > 0.0:
+            self.fuente = c
+
+
+def agente_instinto_camara(nombre: str, sugerido: Optional[str], rng: random.Random, camino: CaminoCamara) -> Any:
+    if nombre == "azar":
+        return Uniforme(rng, camino.primitivas)
+    if nombre == "positivo":
+        return AgenteInstintoCamara(sugerido, False, rng, camino)
+    if nombre == "obediente":
+        return AgenteInstintoCamara(sugerido, True, rng, camino)
+    if nombre == "sin_herencia":
+        return AgenteInstintoCamara(None, False, rng, camino)
+    raise ValueError(f"agente sintético desconocido para instinto en la cámara: {nombre}")

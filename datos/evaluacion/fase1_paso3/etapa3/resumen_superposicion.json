@@ -1,0 +1,587 @@
+{
+ "rama": {
+  "doorkey": {
+   "generaciones": [
+    {
+     "generacion": 1,
+     "previos": 4,
+     "peso_max": 0.5,
+     "peso_suma": 2.0,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 2,
+     "previos": 4,
+     "peso_max": 0.5,
+     "peso_suma": 1.75,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 3,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 4,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 5,
+     "previos": 5,
+     "peso_max": 0.5,
+     "peso_suma": 2.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 6,
+     "previos": 5,
+     "peso_max": 0.5,
+     "peso_suma": 2.0,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 7,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 8,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 9,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 10,
+     "previos": 3,
+     "peso_max": 0.5,
+     "peso_suma": 1.5,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    }
+   ],
+   "tendencia": {
+    "rho": null,
+    "p_unilateral_crece": null,
+    "no_crece": true,
+    "n": 10
+   },
+   "cortados": 0,
+   "commit": "cdc02abd09c15556b8fdb71489d13fcfe3f5671f",
+   "arbol_limpio": true
+  },
+  "crafter": {
+   "generaciones": [
+    {
+     "generacion": 1,
+     "previos": 9,
+     "peso_max": 1.0,
+     "peso_suma": 6.0,
+     "mayor": [
+      "agua",
+      "NUTRITIVO",
+      1.0
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 23
+    },
+    {
+     "generacion": 2,
+     "previos": 9,
+     "peso_max": 1.5,
+     "peso_suma": 7.0,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      1.5
+     ],
+     "requisitos": 8,
+     "exitos_requisitos": 32
+    },
+    {
+     "generacion": 3,
+     "previos": 9,
+     "peso_max": 1.5,
+     "peso_suma": 7.5,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      1.5
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 35
+    },
+    {
+     "generacion": 4,
+     "previos": 13,
+     "peso_max": 3.5,
+     "peso_suma": 14.5,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      3.5
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 40
+    },
+    {
+     "generacion": 5,
+     "previos": 11,
+     "peso_max": 3.5,
+     "peso_suma": 12.5,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      3.5
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 33
+    },
+    {
+     "generacion": 6,
+     "previos": 10,
+     "peso_max": 2.5,
+     "peso_suma": 9.5,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      2.5
+     ],
+     "requisitos": 10,
+     "exitos_requisitos": 44
+    },
+    {
+     "generacion": 7,
+     "previos": 10,
+     "peso_max": 2.5,
+     "peso_suma": 9.5,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      2.5
+     ],
+     "requisitos": 11,
+     "exitos_requisitos": 44
+    },
+    {
+     "generacion": 8,
+     "previos": 9,
+     "peso_max": 5.5,
+     "peso_suma": 14.0,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      5.5
+     ],
+     "requisitos": 11,
+     "exitos_requisitos": 32
+    },
+    {
+     "generacion": 9,
+     "previos": 10,
+     "peso_max": 11.0,
+     "peso_suma": 21.5,
+     "mayor": [
+      "agua",
+      "NUTRITIVO",
+      11.0
+     ],
+     "requisitos": 10,
+     "exitos_requisitos": 41
+    },
+    {
+     "generacion": 10,
+     "previos": 10,
+     "peso_max": 3.5,
+     "peso_suma": 14.0,
+     "mayor": [
+      "zombi",
+      "PELIGROSO",
+      3.5
+     ],
+     "requisitos": 10,
+     "exitos_requisitos": 44
+    }
+   ],
+   "tendencia": {
+    "rho": 0.7964,
+    "p_unilateral_crece": 0.002914,
+    "no_crece": false,
+    "n": 10
+   },
+   "vidas": 10
+  }
+ },
+ "main": {
+  "doorkey": {
+   "generaciones": [
+    {
+     "generacion": 1,
+     "previos": 4,
+     "peso_max": 0.5,
+     "peso_suma": 2.0,
+     "mayor": [
+      "llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 2,
+     "previos": 5,
+     "peso_max": 0.5,
+     "peso_suma": 2.25,
+     "mayor": [
+      "puerta_con_llave",
+      "UTIL",
+      0.5
+     ]
+    },
+    {
+     "generacion": 3,
+     "previos": 4,
+     "peso_max": 0.75,
+     "peso_suma": 2.25,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.75
+     ]
+    },
+    {
+     "generacion": 4,
+     "previos": 5,
+     "peso_max": 0.875,
+     "peso_suma": 2.625,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.875
+     ]
+    },
+    {
+     "generacion": 5,
+     "previos": 4,
+     "peso_max": 0.938,
+     "peso_suma": 2.188,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.938
+     ]
+    },
+    {
+     "generacion": 6,
+     "previos": 4,
+     "peso_max": 0.969,
+     "peso_suma": 2.594,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.969
+     ]
+    },
+    {
+     "generacion": 7,
+     "previos": 4,
+     "peso_max": 0.984,
+     "peso_suma": 2.296,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.984
+     ]
+    },
+    {
+     "generacion": 8,
+     "previos": 3,
+     "peso_max": 0.992,
+     "peso_suma": 1.992,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.992
+     ]
+    },
+    {
+     "generacion": 9,
+     "previos": 4,
+     "peso_max": 0.996,
+     "peso_suma": 2.496,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.996
+     ]
+    },
+    {
+     "generacion": 10,
+     "previos": 4,
+     "peso_max": 0.998,
+     "peso_suma": 2.748,
+     "mayor": [
+      "llave",
+      "NUTRITIVO",
+      0.998
+     ]
+    }
+   ],
+   "tendencia": {
+    "rho": 0.997,
+    "p_unilateral_crece": 0.0,
+    "no_crece": false,
+    "n": 10
+   },
+   "cortados": 0,
+   "commit": "39090d054db6454552780a8d49cc8f0b324a5f38",
+   "arbol_limpio": true
+  },
+  "crafter": {
+   "generaciones": [
+    {
+     "generacion": 1,
+     "previos": 9,
+     "peso_max": 1.0,
+     "peso_suma": 6.0,
+     "mayor": [
+      "agua",
+      "NUTRITIVO",
+      1.0
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 23
+    },
+    {
+     "generacion": 2,
+     "previos": 9,
+     "peso_max": 2.5,
+     "peso_suma": 11.0,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      2.5
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 33
+    },
+    {
+     "generacion": 3,
+     "previos": 10,
+     "peso_max": 8.0,
+     "peso_suma": 21.75,
+     "mayor": [
+      "madera",
+      "UTIL",
+      8.0
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 20
+    },
+    {
+     "generacion": 4,
+     "previos": 10,
+     "peso_max": 8.5,
+     "peso_suma": 21.75,
+     "mayor": [
+      "madera",
+      "UTIL",
+      8.5
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 12
+    },
+    {
+     "generacion": 5,
+     "previos": 11,
+     "peso_max": 4.0,
+     "peso_suma": 20.25,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      4.0
+     ],
+     "requisitos": 9,
+     "exitos_requisitos": 29
+    },
+    {
+     "generacion": 6,
+     "previos": 11,
+     "peso_max": 5.5,
+     "peso_suma": 18.0,
+     "mayor": [
+      "place_table",
+      "UTIL",
+      5.5
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 48
+    },
+    {
+     "generacion": 7,
+     "previos": 13,
+     "peso_max": 7.75,
+     "peso_suma": 26.0,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      7.75
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 35
+    },
+    {
+     "generacion": 8,
+     "previos": 12,
+     "peso_max": 7.75,
+     "peso_suma": 26.75,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      7.75
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 26
+    },
+    {
+     "generacion": 9,
+     "previos": 12,
+     "peso_max": 7.75,
+     "peso_suma": 27.0,
+     "mayor": [
+      "piedra",
+      "UTIL",
+      7.75
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 18
+    },
+    {
+     "generacion": 10,
+     "previos": 13,
+     "peso_max": 26.0,
+     "peso_suma": 49.125,
+     "mayor": [
+      "madera",
+      "UTIL",
+      26.0
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 15
+    },
+    {
+     "generacion": 11,
+     "previos": 7,
+     "peso_max": 27.0,
+     "peso_suma": 42.625,
+     "mayor": [
+      "madera",
+      "UTIL",
+      27.0
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 15
+    },
+    {
+     "generacion": 12,
+     "previos": 8,
+     "peso_max": 27.0,
+     "peso_suma": 55.125,
+     "mayor": [
+      "madera",
+      "UTIL",
+      27.0
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 13
+    },
+    {
+     "generacion": 13,
+     "previos": 8,
+     "peso_max": 27.0,
+     "peso_suma": 48.875,
+     "mayor": [
+      "madera",
+      "UTIL",
+      27.0
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 12
+    },
+    {
+     "generacion": 14,
+     "previos": 9,
+     "peso_max": 31.5,
+     "peso_suma": 80.375,
+     "mayor": [
+      "zombi",
+      "PELIGROSO",
+      31.5
+     ],
+     "requisitos": 12,
+     "exitos_requisitos": 12
+    }
+   ],
+   "tendencia": {
+    "rho": 0.5583,
+    "p_unilateral_crece": 0.046732,
+    "no_crece": false,
+    "n": 10
+   },
+   "vidas": 14
+  }
+ },
+ "criterio_rama": false
+}

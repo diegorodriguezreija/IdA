@@ -79,6 +79,7 @@ from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))   # datos_json (política de datos), junto a esta herramienta
 from datos_json import escribir_episodios  # noqa: E402
+import evidencia_linaje  # noqa: E402
 
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
@@ -260,7 +261,8 @@ def evaluar_entorno(entorno: str, episodios: int, semilla: int, sin_manual: bool
                     vida.update({"generacion": k + 1, "heredados": int(memoria.heredados),
                                  "saber_final": _saber(memoria, org.ciclo),
                                  "legado_proposiciones": legado_ep.get("proposiciones", []),
-                                 "legado_previos": legado_ep.get("previos", [])})
+                                 "legado_previos": legado_ep.get("previos", []),
+                                 "evidencia_linaje": evidencia_linaje.evidencia(memoria)})   # paso 3, criterio 3c
             diag = m.diagnostico()
             causa = diag["causa_fin"] or "latidos agotados"
             fila = {"episodio": k + 1, "semilla": azar_k.semilla, "exito": bool(diag["exito"]), "causa_fin": causa,

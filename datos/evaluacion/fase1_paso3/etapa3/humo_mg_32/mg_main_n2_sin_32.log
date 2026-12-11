@@ -1,0 +1,10 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 32 --plazo-logico 40 --quiet --sin-manual --salida F:/code/tmp/paso3/humo_mg_32/mg_main_n2_sin_32.json
+(cwd F:/code/tmp/ida-p3-main)
+MiniGrid-DoorKey-5x5-v0: éxito 54.0 % (27/50, IC 95 % [40.4, 67.0]), recompensa media 0.274, pasos medios 188.86 (en éxitos 136.778), latidos medios 86.96, causas {'meta': 27, 'tiempo': 23}, latidos cortados 0, 3.654 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-6x6-v0: éxito 84.0 % (42/50, IC 95 % [71.5, 91.7]), recompensa media 0.51, pasos medios 189.68 (en éxitos 157.238), latidos medios 108.3, causas {'meta': 42, 'tiempo': 8}, latidos cortados 0, 3.757 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DoorKey-8x8-v0: éxito 94.0 % (47/50, IC 95 % [83.8, 97.9]), recompensa media 0.65, pasos medios 244.5 (en éxitos 219.255), latidos medios 159.14, causas {'meta': 47, 'tiempo': 3}, latidos cortados 0, 3.405 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Unlock-v0: éxito 50.0 % (25/50, IC 95 % [36.6, 63.4]), recompensa media 0.267, pasos medios 218.64 (en éxitos 149.28), latidos medios 136.58, causas {'objetivo': 25, 'tiempo': 25}, latidos cortados 0, 3.329 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-UnlockPickup-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 288.0 (en éxitos None), latidos medios 181.68, causas {'tiempo': 50}, latidos cortados 0, 3.572 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R1-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 270.0 (en éxitos None), latidos medios 132.46, causas {'tiempo': 50}, latidos cortados 0, 2.967 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-KeyCorridorS3R2-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 270.0 (en éxitos None), latidos medios 137.34, causas {'tiempo': 50}, latidos cortados 0, 3.036 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/paso3/humo_mg_32/mg_main_n2_sin_32.json.gz

@@ -33,6 +33,7 @@ class Proposicion:
     LEY_DEL_EFECTO = True    # R11 (False: sin valor de la acción; ablación)
     INHIBICION = True        # R2 (False: el borrado de antes; ablación)
     APETITO_ESPECIFICO = True  # paso 1c: valor de acción, preferencia y «saciado» por necesidad (False: ablación)
+    PREVIO_SIN_ACUMULAR = True  # paso 3 (R4): el peso de linaje no se suma entre generaciones (False: ablación sin_previo)
 
     def __init__(
         self,
@@ -168,7 +169,12 @@ class Proposicion:
           cada una: lo heredado pesa menos que lo vivido.
         Lo heredado se atenúa (×``peso``) en la generación que ``tocada`` (actuó sobre la clase) y no la confirmó: la
         extinción necesita exposición; lo que se evita sin tocarlo no se extingue (Mowrer, 1947; Solomon y Wynne, 1954).
-        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``)."""
+        Lo que se toca y nunca se confirma se atenúa hasta desaparecer (lo decide ``Memoria.legado``).
+
+        R4 (``PREVIO_SIN_ACUMULAR``, paso 3 de la fase 1): el peso no se acumula entre generaciones. Es el mayor entre lo
+        que llegó (atenuado como arriba) y lo de esta vida, no su suma: el legado transmite lo que la vida del donante
+        mostró, y lo heredado que no se vuelve a mostrar no sube (con la regla de arriba, baja si se toca). La confianza
+        sigue mezclando las dos fuentes con sus pesos. Sin herencia (nada llegó) da lo mismo que la suma."""
         w_ant = self.w_her + self.w_previas
         c_ant = ((self.w_her * (self.c_her or 0.0) + self.w_previas * self.c_previas) / w_ant) if w_ant > 0.0 else 0.0
         confirmadas = max(0, self.confirmaciones - self.previas)
@@ -178,7 +184,8 @@ class Proposicion:
         w = w_ant + propias
         if w <= 0.0:
             return 0.0, 0.0
-        return (w_ant * c_ant + propias * self.c_exp) / w, w
+        c = (w_ant * c_ant + propias * self.c_exp) / w
+        return (c, max(w_ant, propias)) if self.PREVIO_SIN_ACUMULAR else (c, w)
 
     def confirmar(self, ahora: int) -> None:
         """La confianza sube despacio. Paso T: si la evidencia sola cumple ya el criterio de lo demostrado (sin el

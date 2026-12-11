@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py legados --contraste --semilla 5013 --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_legados/legados_contraste_5013.json
+(cwd F:/code/tmp/ida-p3)
+Legado del donante 1010 guardado en F:/code/tmp/paso3/it4/var_legados/legados_contraste_5013.json

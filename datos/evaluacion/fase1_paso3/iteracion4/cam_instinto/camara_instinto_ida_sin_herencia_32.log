@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --legados F:/code/tmp/paso3/it4/cam_legados/legados_camara_32.json --plazo-logico 40 --ablacion sin_herencia --quiet --salida F:/code/tmp/paso3/it4/cam_instinto/camara_instinto_ida_sin_herencia_32.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/it4/cam_instinto/camara_instinto_ida_sin_herencia_32.json.gz
