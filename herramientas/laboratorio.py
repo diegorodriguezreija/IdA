@@ -160,7 +160,8 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
 
 
-ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico", "sin_herencia")
+ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico", "sin_herencia", "sin_previo")
+ABLACIONES_INSTINTO = ("sin_herencia", "sin_previo")
 
 
 def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -188,24 +189,12 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
         return None
     if ablacion == "sin_herencia":            # instinto (paso 3): lo hace ``ejecutar_instinto``, sin interruptor
         return None
+    if ablacion == "sin_previo":              # paso 3: el mecanismo R3/R4 apagado (la conducta de main)
+        from ida.s3.interpretar.requisito import Requisitos
+        Requisitos.HERENCIA_COMO_PREVIO = False
+        Proposicion.PREVIO_SIN_ACUMULAR = False
+        return None
     raise ValueError(f"ablación desconocida: {ablacion}")
-
-
-INTERRUPTORES = {"heredado_se_prueba": "LO_HEREDADO_SE_PRUEBA", "heredar_delante": "HEREDAR_DELANTE"}
-
-
-def aplicar_interruptores(nombres: Optional[List[str]]) -> List[str]:
-    """Paso 3, etapa 1 (diagnóstico): enciende en este proceso los interruptores de ``Requisitos`` (apagados por defecto):
-    ``heredado_se_prueba`` (L2c, parte A) y ``heredar_delante`` (``heredar`` lee ``requiere_delante``). Devuelve los
-    encendidos, ordenados."""
-    if not nombres:
-        return []
-    from ida.s3.interpretar.requisito import Requisitos
-    for n in nombres:
-        if n not in INTERRUPTORES:
-            raise ValueError(f"interruptor desconocido: {n} ({', '.join(INTERRUPTORES)})")
-        setattr(Requisitos, INTERRUPTORES[n], True)
-    return sorted(set(nombres))
 
 
 def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
@@ -746,9 +735,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="Extinción, solo información: cambios del Perfil en JSON (p. ej. peso_experiencia o mecanismos)")
     e.add_argument("--condiciones", default=None, help="Extinción, solo información: condiciones separadas por comas")
     e.add_argument("--ablacion", choices=ABLACIONES, default=None,
-                   help="Solo IdA: la ablación (extinción sin asistir y apetito específico; en el instinto, sin_herencia)")
-    e.add_argument("--interruptores", default=None,
-                   help=f"Paso 3, diagnóstico: interruptores de Requisitos que se encienden, separados por comas ({', '.join(INTERRUPTORES)})")
+                   help="Solo IdA: la ablación (extinción sin asistir y apetito específico; instinto: sin_herencia, sin_previo)")
     g = sub.add_parser("legados")
     g.add_argument("--mundo", choices=tuple(MUNDOS_LAB), default="minigrid")
     g.add_argument("--semilla", type=int, required=True)
@@ -791,10 +778,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
-        if args.interruptores:
-            if args.agente != "ida":
-                parser.error("--interruptores es solo para IdA")
-            cab["interruptores"] = aplicar_interruptores(args.interruptores.split(","))
         if args.prueba == "extincion":
             if args.ablacion and (args.agente != "ida" or args.asistida):
                 parser.error("--ablacion es solo para IdA sin asistir")
@@ -829,8 +812,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             legados = leer_json(args.legados)
             if legados.get("hash_especificacion") != hash_json(espec_base) or int(legados["semilla"]) != args.semilla:
                 parser.error("los legados no son de esta especificación o de esta semilla")
-            if args.ablacion not in (None, "sin_herencia") or (args.ablacion and args.agente != "ida"):
-                parser.error("en el instinto, --ablacion solo admite sin_herencia, y solo para IdA")
+            if (args.ablacion and args.ablacion not in ABLACIONES_INSTINTO) or (args.ablacion and args.agente != "ida"):
+                parser.error(f"en el instinto, --ablacion solo admite {', '.join(ABLACIONES_INSTINTO)}, y solo para IdA")
+            aplicar_ablacion(args.ablacion)
             sin_her = args.ablacion == "sin_herencia"
             if mundo == "camara":
                 datos = ejecutar_instinto_camara(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet,

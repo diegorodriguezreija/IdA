@@ -207,8 +207,13 @@ def test_lo_demostrado_se_hereda_como_antes() -> None:
     assert nieta.peligrosa("lava")                                               # (0,3 + 1,5 · 0,7) / 2,5 = 0,54
 
 
-def test_el_linaje_refuta_un_hecho_falso_del_manual() -> None:
-    """El manual niega que la lava sea peligrosa; cada generación muere en ella. El linaje lo lleva en el legado."""
+@pytest.mark.parametrize("sin_acumular", [True, False])
+def test_el_linaje_refuta_un_hecho_falso_del_manual(monkeypatch, sin_acumular: bool) -> None:
+    """El manual niega que la lava sea peligrosa; cada generación muere en ella. El linaje lo lleva en el legado.
+    Paso 3 (R4, ``Proposicion.PREVIO_SIN_ACUMULAR``): el peso es el que muestra cada vida (1,5), no la suma de las tres;
+    con la ablación ``sin_previo`` (apagado, la conducta de main) se suma y crece."""
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    monkeypatch.setattr(Proposicion, "PREVIO_SIN_ACUMULAR", sin_acumular)
     legado: Dict[str, Any] = {}
     for _ in range(3):
         mem = Memoria()
@@ -218,7 +223,28 @@ def test_el_linaje_refuta_un_hecho_falso_del_manual() -> None:
         mem.aprender(Verbo.MOVER, "suelo", {"vitalidad": -100.0}, "lava", None, True, 1, mortal=True, sobre="lava")
         legado = mem.legado(100)
     d = next(d for d in legado["proposiciones"] if d["sujeto"] == "lava")
-    assert d["relacion"] == "PELIGROSO" and d["confianza"] == pytest.approx(0.7, abs=1e-3) and d["peso"] > 1.5
+    assert d["relacion"] == "PELIGROSO" and d["confianza"] == pytest.approx(0.7, abs=1e-3)
+    assert d["peso"] == pytest.approx(1.5) if sin_acumular else d["peso"] > 1.5
+
+
+@pytest.mark.parametrize("sin_acumular, esperado", [(True, [0.5, 0.5, 0.5]), (False, [1.0, 1.5, 2.0])])
+def test_r4_el_previo_confirmado_en_cada_generacion_no_crece(monkeypatch, sin_acumular: bool, esperado: list) -> None:
+    """Paso 3 (R4): un previo que cada generación confirma una vez (sin llegar a demostrarlo) pasa con el peso de una
+    vida; en main (``PREVIO_SIN_ACUMULAR`` apagado) el peso se suma y crece sin límite (el defecto de PASO_L2B, 1)."""
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    monkeypatch.setattr(Proposicion, "PREVIO_SIN_ACUMULAR", sin_acumular)
+    mem = Memoria()
+    mem.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+    legado = mem.legado(100)
+    pesos = []
+    for _ in range(3):
+        hija = Memoria()
+        hija.heredar(legado)
+        hija.aprender(Verbo.MOVER, "suelo", {"alimentacion": 60.0}, None, None, True, 1, sacia=True, sobre="meta")
+        legado = hija.legado(100)
+        d = _previo(legado, "meta", "NUTRITIVO")
+        pesos.append(d["peso"] if d else None)
+    assert pesos == pytest.approx(esperado)
 
 
 def test_sin_previo_la_confianza_no_cambia() -> None:
