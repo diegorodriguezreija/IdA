@@ -50,6 +50,33 @@ def lab_legados():
                                                   "--salida", LEGADOS_LAB.format(s=s)], False)
 
 
+VAR_LAB = range(5010, 5020)
+VAR_CAM = range(5040, 5050)
+VAR_LEG_LAB = BASE + "/var_legados/legados_contraste_{s}.json"
+VAR_LEG_CAM = BASE + "/var_legados/legados_camara_{s}.json"
+VR = ["--variante-reservada"]
+
+
+def var_legados():
+    """3e, una sola vez: legados con contraste de donantes de la variante (laboratorio) y de la cámara."""
+    for s in VAR_LAB:
+        yield (f"legados_contraste_{s}", "rama", [LAB, "legados", "--contraste", "--semilla", str(s), *VR, *PL, "--quiet",
+                                                  "--salida", VAR_LEG_LAB.format(s=s)], False)
+    for s in VAR_CAM:
+        yield (f"legados_camara_{s}", "rama", [LAB, "legados", "--mundo", "camara", "--semilla", str(s), *VR, *PL,
+                                               "--quiet", "--salida", VAR_LEG_CAM.format(s=s)], False)
+
+
+def variantes(mundo, lote_dir):
+    """3e, una sola vez: IdA y los sintéticos (para el criterio del instrumento) en la variante reservada."""
+    pref, semillas, leg = ("camara_", VAR_CAM, VAR_LEG_CAM) if mundo == "camara" else ("", VAR_LAB, VAR_LEG_LAB)
+    for s in semillas:
+        for a in ("ida", *SINT_INSTINTO):
+            yield lab(lote_dir, f"{pref}instinto_{a}_{s}", "rama",
+                      ["ejecutar", "--mundo", mundo, "--prueba", "instinto", "--agente", a, "--semilla", str(s),
+                       "--legados", leg.format(s=s), *VR, *PL])
+
+
 def cam_legados():
     for s in (31, 32):
         yield (f"legados_camara_{s}", "rama", [LAB, "legados", "--mundo", "camara", "--semilla", str(s), *PL, "--quiet",
@@ -122,6 +149,9 @@ LOTES = {
     "humo_mg_32": lambda: [(n.replace("_31", "_32"), a, [x if x != "31" else "32" for x in c], t)
                            for n, a, c, t in [*humo_mg("rama"), *humo_mg("main")]],
     "regresion": regresion,
+    "var_legados": var_legados,
+    "var_lab": lambda: list(variantes("minigrid", "var_lab")),
+    "var_cam": lambda: list(variantes("camara", "var_cam")),
     "humo_crafter_rama": lambda: list(crafter("rama", "rama", (31, 32, 33), 20000)),
     "humo_mg_rama": lambda: list(humo_mg("rama")),
     "humo_mg_32_rama": lambda: [(n.replace("_31", "_32"), a, [x if x != "31" else "32" for x in c], t)
