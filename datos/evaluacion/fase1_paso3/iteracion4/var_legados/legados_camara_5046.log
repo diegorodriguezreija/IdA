@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py legados --mundo camara --semilla 5046 --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_legados/legados_camara_5046.json
+(cwd F:/code/tmp/ida-p3)
+Legado del donante 1001 guardado en F:/code/tmp/paso3/it4/var_legados/legados_camara_5046.json

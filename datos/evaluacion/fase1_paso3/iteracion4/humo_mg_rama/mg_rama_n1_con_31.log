@@ -1,0 +1,7 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --nivel 1 --episodios 50 --semilla 31 --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/humo_mg_rama/mg_rama_n1_con_31.json
+(cwd F:/code/tmp/ida-p3)
+MiniGrid-Empty-5x5-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.932, pasos medios 7.54 (en éxitos 7.54), latidos medios 4.36, causas {'meta': 50}, latidos cortados 0, 6.481 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-8x8-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.932, pasos medios 19.4 (en éxitos 19.4), latidos medios 12.8, causas {'meta': 50}, latidos cortados 0, 4.99 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Empty-16x16-v0: éxito 100.0 % (50/50, IC 95 % [92.9, 100.0]), recompensa media 0.962, pasos medios 43.0 (en éxitos 43.0), latidos medios 30.0, causas {'meta': 50}, latidos cortados 0, 4.294 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-FourRooms-v0: éxito 74.0 % (37/50, IC 95 % [60.4, 84.1]), recompensa media 0.433, pasos medios 60.06 (en éxitos 46.027), latidos medios 39.06, causas {'meta': 37, 'tiempo': 13}, latidos cortados 0, 4.911 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/paso3/it4/humo_mg_rama/mg_rama_n1_con_31.json.gz

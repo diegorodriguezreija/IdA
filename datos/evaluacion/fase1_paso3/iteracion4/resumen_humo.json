@@ -1,0 +1,399 @@
+{
+ "mg_31": {
+  "tareas": {
+   "n1_con_MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-FourRooms-v0": [
+    74.0,
+    74.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-FourRooms-v0": [
+    54.0,
+    54.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-6x6-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-Unlock-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-UnlockPickup-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-KeyCorridorS3R1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-KeyCorridorS3R2-v0": [
+    42.0,
+    42.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-5x5-v0": [
+    54.0,
+    54.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-6x6-v0": [
+    86.0,
+    86.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-8x8-v0": [
+    92.0,
+    92.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-Unlock-v0": [
+    46.0,
+    46.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-UnlockPickup-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-KeyCorridorS3R1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-KeyCorridorS3R2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-LavaGapS7-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-DistShift1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-DistShift2-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-LavaGapS7-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-DistShift1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-DistShift2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ]
+  },
+  "cortados_rama": 0,
+  "commit_rama": "ce4bdae76ce39ca931a3dafaa86710930248066a"
+ },
+ "mg_32": {
+  "tareas": {
+   "n1_con_MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_con_MiniGrid-FourRooms-v0": [
+    78.0,
+    78.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n1_sin_MiniGrid-FourRooms-v0": [
+    48.0,
+    48.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-6x6-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-DoorKey-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-Unlock-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-UnlockPickup-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-KeyCorridorS3R1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n2_con_MiniGrid-KeyCorridorS3R2-v0": [
+    36.0,
+    36.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-5x5-v0": [
+    54.0,
+    54.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-6x6-v0": [
+    84.0,
+    84.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-DoorKey-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-Unlock-v0": [
+    50.0,
+    50.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-UnlockPickup-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-KeyCorridorS3R1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n2_sin_MiniGrid-KeyCorridorS3R2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-LavaGapS7-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-DistShift1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-DistShift2-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "n3_con_MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-LavaGapS7-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-DistShift1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-DistShift2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n3_sin_MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    90.0,
+    90.0,
+    0.0
+   ]
+  },
+  "cortados_rama": 0,
+  "commit_rama": "ce4bdae76ce39ca931a3dafaa86710930248066a"
+ },
+ "crafter": {
+  "31": {
+   "score_main": 6.61,
+   "score_rama": 12.82,
+   "ratio": 1.94,
+   "episodios": [
+    83,
+    71
+   ],
+   "logros_perdidos": [],
+   "muertes_main": {
+    "zombi": 60,
+    "sed": 11,
+    "hambre": 4,
+    "flecha": 8
+   },
+   "muertes_rama": {
+    "zombi": 49,
+    "sed": 10,
+    "hambre": 7,
+    "flecha": 4,
+    "cortado por presupuesto": 1
+   },
+   "cortados_rama": 0,
+   "commit_rama": "ce4bdae76ce39ca931a3dafaa86710930248066a",
+   "arbol_limpio": true
+  },
+  "32": {
+   "score_main": 5.53,
+   "score_rama": 11.48,
+   "ratio": 2.08,
+   "episodios": [
+    86,
+    70
+   ],
+   "logros_perdidos": [],
+   "muertes_main": {
+    "zombi": 61,
+    "sed": 9,
+    "hambre": 3,
+    "flecha": 11,
+    "desgaste": 1,
+    "cortado por presupuesto": 1
+   },
+   "muertes_rama": {
+    "zombi": 51,
+    "sed": 8,
+    "hambre": 7,
+    "flecha": 3,
+    "cortado por presupuesto": 1
+   },
+   "cortados_rama": 0,
+   "commit_rama": "ce4bdae76ce39ca931a3dafaa86710930248066a",
+   "arbol_limpio": true
+  },
+  "33": {
+   "score_main": 5.38,
+   "score_rama": 8.79,
+   "ratio": 1.63,
+   "episodios": [
+    81,
+    74
+   ],
+   "logros_perdidos": [],
+   "muertes_main": {
+    "zombi": 56,
+    "sed": 14,
+    "flecha": 9,
+    "hambre": 1,
+    "cortado por presupuesto": 1
+   },
+   "muertes_rama": {
+    "zombi": 65,
+    "lava": 1,
+    "hambre": 2,
+    "sed": 3,
+    "desgaste": 1,
+    "flecha": 1,
+    "cortado por presupuesto": 1
+   },
+   "cortados_rama": 0,
+   "commit_rama": "ce4bdae76ce39ca931a3dafaa86710930248066a",
+   "arbol_limpio": true
+  }
+ }
+}

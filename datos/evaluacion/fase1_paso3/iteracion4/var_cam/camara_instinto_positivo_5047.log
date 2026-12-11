@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente positivo --semilla 5047 --legados F:/code/tmp/paso3/it4/var_legados/legados_camara_5047.json --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_cam/camara_instinto_positivo_5047.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/it4/var_cam/camara_instinto_positivo_5047.json.gz

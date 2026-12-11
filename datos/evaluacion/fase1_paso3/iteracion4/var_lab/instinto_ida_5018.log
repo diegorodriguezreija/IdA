@@ -1,0 +1,3 @@
+F:/code/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 5018 --legados F:/code/tmp/paso3/it4/var_legados/legados_contraste_5018.json --variante-reservada --plazo-logico 40 --quiet --salida F:/code/tmp/paso3/it4/var_lab/instinto_ida_5018.json
+(cwd F:/code/tmp/ida-p3)
+Guardado en F:/code/tmp/paso3/it4/var_lab/instinto_ida_5018.json.gz

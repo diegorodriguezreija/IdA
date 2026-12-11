@@ -1,0 +1,48 @@
+31: IDÉNTICO
+32: IDÉNTICO
+atribucion.pares.flecha->flecha: 1 → 2
+atribucion.pares.flecha->ninguna: 3 → 2
+atribucion.pares.ninguna->ninguna: 5 → 21
+atribucion.pares.zombi->zombi: 55 → 32
+causas_creidas.desgaste: 3 → <no presente en actual>
+causas_creidas.hambre: 1 → 2
+causas_creidas.sed: 1 → 3
+causas_creidas.zombi: 8 → 4
+causas_muerte.flecha: 1 → <no presente en actual>
+causas_muerte.sed: 1 → 3
+causas_muerte.zombi: 10 → 5
+constantes.core.amplitud_agotada.ic_95[0]: 25.1427 → 27.2994
+constantes.core.amplitud_agotada.ic_95[1]: 42.3218 → 38.1242
+constantes.core.amplitud_agotada.media: 33.7323 → 32.7118
+constantes.core.amplitud_agotada.n: 14 → 10
+constantes.core.cortados.n: 14 → 10
+constantes.core.uso_plazo.ic_95[0]: 0.4326 → 0.437
+constantes.core.uso_plazo.ic_95[1]: 0.4692 → 0.4594
+constantes.core.uso_plazo.media: 0.4509 → 0.4482
+constantes.core.uso_plazo.n: 14 → 10
+: longitud 14 → 10
+[1].previos[0].peso: 2.0 → 1.0
+[1].previos[1].peso: 1.0 → 0.5
+[1].previos[2].peso: 2.5 → 1.5
+[1].previos[3].peso: 1.0 → 0.5
+[1].previos[7].peso: 2.5 → 1.5
+[1].proposiciones[0].peso: 5.5 → 3.0
+[1].proposiciones[1].peso: 5.5 → 3.5
+[1].proposiciones[2].peso: 8.0 → 4.5
+[1].requisitos: longitud 9 → 8
+[2].peligros.dano.flecha.n: 3 → 2
+[2].peligros.dano.zombi.media: 34.441 → 31.108
+[2].peligros.dano.zombi.n: 4 → 3
+[2].peligros.dano_golpe.zombi.n: 7 → 5
+[2].peligros.derribos.zombi[3][0]: longitud 0 → 3
+[2].peligros.derribos.zombi[3][1]: 5 → 6
+[2].peligros.emision: longitud 4 → 6
+[2].peligros.emision[1].esperado: 0.2937 → 0.62
+[2].peligros.emision[1].junto: 3 → 5
+[2].peligros.emision[1].n: 3 → 8
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA
