@@ -335,6 +335,10 @@ Cuando un mecanismo general no basta en un mundo, en este orden: (1) mecanismo g
 
 ---
 
+### D22. Componentes especializados de un mundo (del autor, 10/12/2026)
+
+Un Componente propio de un mundo es legítimo, como una adaptación a un nicho (la ecolocalización, la electrorrecepción), y también como preprocesador que traduce lo propio de ese mundo al vocabulario común (la cóclea, la línea lateral). La frontera está en lo que produce: **rasgos** (qué hay, dónde, cómo se mueve, a qué distancia, si cambió) son legítimos; **valoraciones o decisiones** («peligroso», «ahora toca ir a por la mesa») codifican la solución, como G4b. Tres comprobaciones: (1) su salida está en el vocabulario común y la usan los mecanismos generales; (2) el aprendizaje y la valoración siguen en los mecanismos generales; (3) su ablación degrada la percepción, no convierte «resuelve» en «no resuelve» una tarea concreta. Un modelo de visión o un LLM que convierta datos en bruto en piezas sería un Componente de este tipo.
+
 ## 4. Riesgos
 
 | Riesgo | Dónde | Mitigación |

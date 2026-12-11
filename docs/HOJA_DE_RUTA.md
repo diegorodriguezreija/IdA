@@ -6,9 +6,9 @@
 
 ## Dónde estamos
 
-- **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,80 %; MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
+- **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,74 % por semilla (20,80 % con todos los episodios); MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
 - **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control.
-- **Ahora:** fase 1, bloque 1 en modo rápido (PUERTAS 8.4): la cámara operante, el arreglo 0c y la ley del efecto con la extinción (R11 y R2). **Hito de decisión: 17/12/2026** (sección «Hito de decisión»).
+- **Ahora:** fase 1, paso 3 (la herencia como previo que se desvanece, R3 y R4), en la rama `conducta/herencia-previo`. El hito de decisión se cumplió el 10/12/2026 (sección «Hito de decisión»).
 
 ## Parada de diseño
 
@@ -28,11 +28,11 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 |---|---|---|---|---|
 | 0 | **Laboratorio animal:** armazón común de mundos diminutos sobre MiniGrid (lanzador, resumen con firma, ablación y variante) y las pruebas de extinción e instinto | — | Tests; sin cambio de conducta (equivalencia idéntica) | **Hecho** (`28a919d`; paso 0b, el aviso del comedero: `5048a0e`) |
 | 1 | **El juicio del efecto:** USAR sin efecto no cuenta como éxito (B16), y COMER sin efecto refuta NUTRITIVO cuando la primitiva se ejecutó con el objeto delante (hoy el Motor lo juzga fracaso y `aprender` no lo refuta). Errores de medida del cuerpo de cuadrícula, compartido con Crafter | — | Firmas; D17 si Crafter cambia (previsible) | **Hecho** (`56b5442`). D17 con 119–121: cumple (Δ +0,01 pp). MiniGrid: control de humo (modo rápido); 61–62 sin usar |
-| 0c | **El aviso del comedero, sin estado oculto:** el comedero alimenta solo si estaba a la vista al empezar la Actuación; se quita el aviso, que IdA no percibe | — | Sintéticos; `atribuciones_ajenas` en 0 | Pendiente (bloque 1) |
-| C | **La cámara operante:** un segundo mundo para las pruebas animales, sin espacio y con un cuerpo propio | — | Las pruebas de extinción en los dos mundos | Pendiente (bloque 1) |
-| 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | Pendiente |
-| 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | Pendiente |
-| 1c | **Cada relación sabe qué necesidad satisface:** hoy NUTRITIVO no distingue el hambre de la sed (en Crafter, casi el 9 % de los pasos son beber con la sed llena). Después del hito | — | Por fijar | Pendiente |
+| 0c | **El aviso del comedero, sin estado oculto:** el comedero alimenta solo si estaba a la vista al empezar la Actuación; se quita el aviso, que IdA no percibe | — | Sintéticos; `atribuciones_ajenas` en 0 | **Hecho** (bloque 1, `3b9e478`) |
+| C | **La cámara operante:** un segundo mundo para las pruebas animales, sin espacio y con un cuerpo propio | — | Las pruebas de extinción en los dos mundos | **Hecho** (bloque 1, `3b9e478`) |
+| 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | **Hecho** (bloque 1, `3b9e478`) |
+| 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | **Hecho** (bloque 1, `3b9e478`) |
+| 1c | **Cada relación sabe qué necesidad satisface:** hoy NUTRITIVO no distingue el hambre de la sed (en Crafter, casi el 9 % de los pasos son beber con la sed llena). Después del hito | — | Por fijar | **Hecho** (`39090d0`). La premisa era en parte falsa (PENDIENTES, F1-4) |
 | 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | Pendiente |
 | 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | Pendiente |
 | 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Pendiente |
@@ -54,6 +54,8 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 
 - Si se cumple: el enfoque tiene base y el modo rápido queda validado.
 - Si no se cumple, ni con la libertad del modo rápido: se replantea el enfoque, no solo el método. Lo decide el autor.
+
+**Resultado (10/12/2026): cumplido.** En el laboratorio de MiniGrid y en la cámara operante, con el mismo código, IdA sin asistir adquiere (0,625 y discriminación 1,0) y extingue (0,379 y 0,654); sin R11 o sin el primer contacto desaparecen las firmas. En la cámara aparece además la recuperación espontánea (0,372 · 0,299), que desaparece sin R2 mientras la extinción sigue (la disociación de Bouton). Las variantes reservadas (5000–5009 y 5020–5029) pasan. Límite: demuestra independencia del mundo, del espacio y del cuerpo, no de la tarea. Informe: `datos/evaluacion/fase1_bloque1/`.
 
 ## Ramas aparcadas (sin fusionar)
 

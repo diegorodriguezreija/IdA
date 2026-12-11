@@ -145,6 +145,10 @@ No hay D17 ni pareja de validación de MiniGrid por paso, salvo que el director 
 
 **Por fase:** 8.3 sin cambios. Si el cierre falla, se busca el paso responsable con git bisect (cada paso es un commit separado) y se rehace.
 
+**Las referencias (autorizado por el autor, 11/12/2026).** Después de cada fusión que cambie la conducta, el primer commit del paso siguiente regenera `datos/equivalencia/` y `datos/invariancia/referencia.json` desde un worktree limpio de `origin/main`, en serie y sin carga, con el hash de main en el mensaje, y comprueba que main da OK contra las dos. Nunca desde una rama.
+
+**Higiene de cada paso (lecciones del bloque 1 y del paso 1c):** pytest completo, ruff y mypy justo antes del último push; ningún código después de los datos sin volver a medir lo afectado; un test que use una dependencia opcional (scipy, minigrid) lleva `pytest.importorskip`; no se ajusta nada contra la semilla del control de humo (si algo queda cerca del límite, se confirma con la semilla 32 sin cambiar nada).
+
 **Encargos y revisión:**
 - Un encargo por bloque de pasos. Dentro del bloque, el agente decide los detalles con las reglas fijadas en el encargo, y solo para ante una decisión irreversible, una regla rota o un control de humo que falla.
 - Una sola revisión, sobre el resultado del bloque. Revisión doble solo en los cierres de fase y ante decisiones irreversibles.
