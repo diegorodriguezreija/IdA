@@ -107,7 +107,17 @@ def regresion():
                       ["ejecutar", "--mundo", "camara", "--prueba", "apetito_especifico", "--agente", a, "--semilla", str(s), *PL])
 
 
+def var_olvido(mundo, lote_dir):
+    """Etapa 3, una sola vez: IdA y los sintéticos (para el criterio del instrumento) en la variante reservada del olvido
+    (cámara 5050-5059, laboratorio 5060-5069), sobre el código final. Como 3e del paso 3."""
+    semillas = range(5050, 5060) if mundo == "camara" else range(5060, 5070)
+    yield from olvido(lote_dir, "rama", ("ida", *SINT_OLVIDO), mundos=(mundo,), extra=["--variante-reservada"],
+                      semillas=semillas)
+
+
 LOTES = {
+    "var_olvido_lab": lambda: list(var_olvido("minigrid", "var_olvido_lab")),
+    "var_olvido_cam": lambda: list(var_olvido("camara", "var_olvido_cam")),
     # Regresión sobre el código final (extinción, apetito específico; el instinto y 3c con los lotes e1_*)
     "regresion": lambda: list(regresion()),
     # Regresión de F1-10 en la rama (main no cambia: sus linajes son los de la etapa 1)
