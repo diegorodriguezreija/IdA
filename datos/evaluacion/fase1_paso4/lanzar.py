@@ -123,6 +123,7 @@ LOTES = {
     "humo_crafter_sh_rama": lambda: list(crafter("rama", "rama_sh", (31, 32, 33), 20000, ["--sin-herencia"])),
     "humo_mg": lambda: [*humo_mg("rama"), *humo_mg("main")],
     "humo_mg_32": lambda: [*humo_mg("rama", 32), *humo_mg("main", 32)],
+    "humo_mg_rama": lambda: list(humo_mg("rama")),
     # Etapa 3: el instrumento antes que IdA (los cuatro sintéticos, 31 y 32, las vidas de la especificación, en los dos mundos)
     "inst_olvido": lambda: list(olvido("inst_olvido", "rama", SINT_OLVIDO)),
     # Iteración de diseño 3 (solo MiniGrid: la firma (a) sobre las oportunidades): el instrumento antes que IdA

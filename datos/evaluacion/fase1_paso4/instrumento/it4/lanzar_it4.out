@@ -1,0 +1,13 @@
+9b39842 laboratorio: olvido, iteración de diseño 4 en MiniGrid (la oportunidad en toda la ventana)
+8 trabajos, 3 en paralelo, datos en C:/Users/aline/Documents/diego/IdA/tmp/paso4/it4
+23:36:57 olvido_sin_olvido_31: rc=0 239s
+23:36:59 olvido_positivo_31: rc=0 240s
+23:36:59 olvido_borrado_31: rc=0 241s
+23:40:55 olvido_positivo_32: rc=0 237s
+23:40:57 olvido_sin_olvido_32: rc=0 238s
+23:40:58 olvido_azar_31: rc=0 241s
+23:44:45 olvido_borrado_32: rc=0 230s
+23:44:49 olvido_azar_32: rc=0 231s
+FIN OK
+
+[exited with code 0]
