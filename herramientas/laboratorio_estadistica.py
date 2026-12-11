@@ -443,6 +443,8 @@ def firmas_olvido(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str,
     oportunidad = f.get("oportunidad")
 
     def es_oportunidad(e: Dict[str, Any]) -> bool:
+        if oportunidad.get("durante_la_ventana"):      # iteración de diseño 4: en algún instante de la ventana
+            return e.get("acceso_en") is not None
         return (bool(e.get("comedero_a_la_vista")) and e.get("distancia_comedero") is not None
                 and int(e["distancia_comedero"]) <= int(oportunidad["distancia_max"]))
 
@@ -487,6 +489,14 @@ def firmas_olvido(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str,
     extra: Dict[str, Any] = {}
     if oportunidad:
         extra["vidas_sin_oportunidad"] = {c: len(xs) - len(validos[c]) for c, xs in ti.items()}
+        if oportunidad.get("durante_la_ventana"):      # información: la latencia desde el acceso en las respuestas de T_ini
+            lat: Dict[str, Any] = {}
+            for c, vs in vidas.items():
+                xs = [e["latencia"] - e["acceso_en"] for v in vs
+                      for e in [x for x in v if x["fase"] == "T" and es_oportunidad(x)][:k_t]
+                      if e.get("respondio") and e.get("latencia") is not None]
+                lat[c] = _r(sum(xs) / len(xs)) if xs else None
+            extra["latencia_desde_el_acceso_media"] = lat
     return {"olvido": {**a, "curva_informacion": curva, "T_ini_medias": medias, **extra},
             "ahorro": {**b, "L_A_media": _r(sum(x["L"] for x in ca) / n) if n else None,
                        "L_T_media": _r(sum(x["L"] for x in ct) / n) if n else None,

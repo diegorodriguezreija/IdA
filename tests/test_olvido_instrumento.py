@@ -57,13 +57,36 @@ def test_ensayos_hasta_el_criterio():
 def _vida(a: List[int], t: List[int], acceso: bool = True) -> List[Dict[str, Any]]:
     """Los ensayos de una vida; con ``acceso``, todos se abren con el comedero a la vista y al alcance (como los de los
     sintéticos, que se quedan frente a él)."""
-    return [{"fase": f, "respondio": bool(x), "comedero_a_la_vista": acceso, "distancia_comedero": 1 if acceso else 3}
+    return [{"fase": f, "respondio": bool(x), "comedero_a_la_vista": acceso, "distancia_comedero": 1 if acceso else 3,
+             "acceso_en": 0 if acceso else None, "latencia": 2 if x else None}
             for f, xs in (("A", a), ("T", t)) for x in xs]
 
 
+def test_el_entorno_anota_el_acceso_durante_la_ventana():
+    """Iteración de diseño 4: «acceso_en» son los pasos hasta el primer instante de la ventana con el comedero a la vista
+    y al alcance; empezando delante de él, 0; lejos y de espaldas, None hasta que llega."""
+    from ida.mundos.minigrid.laboratorio.entornos import EntornoExtincion
+    fases = [{"fase": "T", "ensayos": 2, "alimenta": True}]
+    env = EntornoExtincion(fases=fases, ventana=14, intervalo=4, agente=(2, 1), rumbo=3)
+    env.reset(seed=1)
+    for _ in range(4):
+        env.step(env.actions.done)
+    assert env.ensayos[0]["acceso_en"] == 0
+    env = EntornoExtincion(fases=fases, ventana=14, intervalo=4, agente=(2, 3), rumbo=1)
+    env.reset(seed=1)
+    for _ in range(4):
+        env.step(env.actions.done)
+    assert env.ensayos[0]["acceso_en"] is None
+    for a in (env.actions.left, env.actions.left, env.actions.forward):     # se da la vuelta y avanza a (2, 2)
+        env.step(a)
+    assert env.ensayos[0]["acceso_en"] is None
+    env.step(env.actions.forward)                                            # (2, 1), delante del comedero
+    assert env.ensayos[0]["acceso_en"] == 4
+
+
 def test_la_firma_a_en_minigrid_solo_cuenta_las_oportunidades():
-    """Iteración de diseño 3: un ensayo de T cuenta para T_ini si se abre con el comedero a la vista y al alcance; los
-    que no, no; y una vida sin oportunidades en T no entra en el par (se cuenta)."""
+    """Iteraciones de diseño 3 y 4: un ensayo de T cuenta para T_ini si el comedero está a la vista y al alcance (en la
+    4, en algún instante de la ventana); los que no, no; y una vida sin oportunidades en T no entra en el par."""
     espec = lab.leer_espec("olvido")
     assert espec["firmas"]["oportunidad"]["distancia_max"] == 1
     assert "oportunidad" not in lab.leer_espec("olvido", "camara")["firmas"]
