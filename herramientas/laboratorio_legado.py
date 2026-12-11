@@ -89,3 +89,24 @@ def con_medio(legado: Dict[str, Any], medio: str, puerta: str = "puerta_con_llav
         if r.get("verbo") == "USAR" and r.get("objetivo") == puerta and medio in r.get("requiere_inventario", {}):
             return True
     return False
+
+
+# --------------------------------------------------------------------------------------------- cámara (paso 3, 3b)
+def afirma(legado: Optional[Dict[str, Any]], sujeto: str, relacion: str = "NUTRITIVO", umbral: float = 0.5) -> bool:
+    """Si el legado afirma «``sujeto`` ``relacion``»: una entrada de ``proposiciones`` o de ``previos`` con esa identidad y
+    confianza ≥ ``umbral`` (0,5, el umbral de creencia de ``Proposicion``)."""
+    for parte in ("proposiciones", "previos"):
+        for p in (legado or {}).get(parte, []):
+            if p.get("sujeto") == sujeto and p.get("relacion") == relacion and float(p.get("confianza", 0.0)) >= umbral:
+                return True
+    return False
+
+
+def nutritivo_sugerido(legado: Optional[Dict[str, Any]], relacion: str = "NUTRITIVO") -> Optional[str]:
+    """Lo que sugiere el legado a los sintéticos de la cámara: el sujeto que afirma ``relacion`` con más confianza en
+    ``proposiciones`` y, si no hay ninguno, en ``previos``; None sin ninguno."""
+    for parte in ("proposiciones", "previos"):
+        cands = [p for p in (legado or {}).get(parte, []) if p.get("relacion") == relacion]
+        if cands:
+            return str(max(cands, key=lambda p: (float(p.get("confianza", 0.0)), str(p.get("sujeto"))))["sujeto"])
+    return None

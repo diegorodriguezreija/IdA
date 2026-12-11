@@ -21,14 +21,15 @@ Agentes: ``ida``; los sintéticos de cada prueba (extinción: positivo, borrado,
 obediente, sin_herencia, azar); y, en la extinción, ``referencia_azar`` (la referencia de la adquisición).
 
 **Mundos** (fase 1, bloque 1): ``--mundo minigrid`` (por defecto; el laboratorio de MiniGrid, pruebas de extinción e
-instinto) o ``--mundo camara`` (la cámara operante, prueba de extinción). Cada mundo tiene sus especificaciones, con la
+instinto) o ``--mundo camara`` (la cámara operante, pruebas de extinción, apetito específico e instinto; esta,
+del paso 3). Cada mundo tiene sus especificaciones, con la
 misma prueba (horario, condiciones, firmas, estadística y sintéticos) y su propio mundo y variante reservada; IdA y los
 sintéticos pasan por cada mundo por el mismo camino. Los datos de la cámara se llaman ``camara_<prueba>_*.json``.
 
 Semillas: las de los bloques reservados de las variantes (laboratorio: extinción 5000–5009, instinto 5010–5019; cámara:
-extinción 5020–5029) solo con ``--variante-reservada``, su mundo y su prueba, que ejecuta la variante y queda en el
-JSON; sin la bandera, la variante no se ejecuta. Las semillas gastadas o reservadas de ``evaluar_minigrid.py`` se
-rechazan siempre, en los dos mundos.
+extinción 5020–5029, apetito específico 5030–5039, instinto 5040–5049) solo con ``--variante-reservada``, su mundo
+y su prueba, que ejecuta la variante y queda en el JSON; sin la bandera, la variante no se ejecuta. Las semillas
+gastadas o reservadas de ``evaluar_minigrid.py`` se rechazan siempre, en los dos mundos.
 """
 
 import argparse
@@ -59,7 +60,8 @@ TODAS_PRUEBAS = ("extincion", "instinto", "apetito_especifico")
 # Mundo -> (carpeta de sus especificaciones, pruebas, prefijo de sus ficheros de datos, linaje del arquetipo de IdA).
 MUNDOS_LAB: Dict[str, Tuple[str, Tuple[str, ...], str, str]] = {
     "minigrid": (DIR_PRUEBAS, PRUEBAS, "", "MiniGrid"),
-    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico"), "camara_", "Camara"),
+    "camara": (os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas"), ("extincion", "apetito_especifico", "instinto"), "camara_",
+               "Camara"),
 }
 SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
               "instinto": ("positivo", "obediente", "sin_herencia", "azar"),
@@ -103,6 +105,8 @@ def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
             e[clave] = cambios[clave]
     if "max_pasos" in cambios:
         e["mundo"]["max_pasos"] = cambios["max_pasos"]
+    if "margen_latencia" in cambios:          # instinto en la cámara (paso 3)
+        e["firmas"]["margen_latencia"] = cambios["margen_latencia"]
     return e
 
 
@@ -156,7 +160,7 @@ def mundo_extincion(espec: Dict[str, Any], condicion: str, mundo: str = "minigri
     return MundoLaboratorio(espec["mundo"]["entorno"], config, comer=espec["mundo"]["comer"])
 
 
-ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico")
+ABLACIONES = ("sin_r11", "sin_r2", "sin_primer_contacto", "sin_apetito_especifico", "sin_herencia")
 
 
 def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -181,6 +185,8 @@ def aplicar_ablacion(ablacion: Optional[str]) -> Optional[Dict[str, Any]]:
         return None
     if ablacion == "sin_apetito_especifico":
         Proposicion.APETITO_ESPECIFICO = False
+        return None
+    if ablacion == "sin_herencia":            # instinto (paso 3): lo hace ``ejecutar_instinto``, sin interruptor
         return None
     raise ValueError(f"ablación desconocida: {ablacion}")
 
@@ -227,6 +233,12 @@ def mundo_instinto(espec: Dict[str, Any], donantes_contraste: bool = False) -> A
     config = dict(espec["mundo"]["config"], max_pasos=int(espec["mundo"]["max_pasos"]))
     entorno = espec["legados"]["contraste"]["entorno"] if donantes_contraste else espec["mundo"]["entorno"]
     return MundoLaboratorio(entorno, config, comer=espec["mundo"]["comer"])
+
+
+def mundo_instinto_camara(espec: Dict[str, Any]) -> Any:
+    """La cámara de la prueba de instinto (paso 3, 3b): la configuración y las fases de la especificación."""
+    from ida.mundos.camara import MundoCamara
+    return MundoCamara(dict(espec["mundo"]["config"], fases=copy.deepcopy(espec["mundo"]["fases"])))
 
 
 def mundo_apetito_especifico(espec: Dict[str, Any]) -> Any:
@@ -413,15 +425,81 @@ def generar_legados(espec: Dict[str, Any], semilla: int, plazo: Optional[float],
     raise RuntimeError(f"ninguna de las {donantes} vidas donantes dejó un legado con el medio ({medio})")
 
 
+def generar_legados_camara(espec: Dict[str, Any], semilla: int, plazo: Optional[float], donantes: Optional[int] = None,
+                           quiet: bool = False) -> Dict[str, Any]:
+    """Instinto en la cámara (paso 3, 3b; ``ida/mundos/camara/pruebas/instinto.json``): el legado verdadero (el de la
+    primera vida donante que respondió al menos una vez y cuyo legado afirma «medio NUTRITIVO» con confianza ≥ 0,5) y el
+    falso. Donantes: ``Azar(semilla).derivar(1000 + j)``, en la misma cámara, sin manual ni herencia."""
+    from ida.nucleo.azar import Azar
+    medio, falso = espec["medio"], espec["falso"]
+    donantes = int(donantes or espec["legados"]["donantes_max"])
+    m = mundo_instinto_camara(espec)
+    intentos = []
+    try:
+        for j in range(1, donantes + 1):
+            azar_j = Azar(semilla).derivar(1000 + j)
+            fila, org, memoria = vida_ida(m, azar_j, espec, plazo=plazo, linaje=MUNDOS_LAB["camara"][3])
+            legado = memoria.legado(org.ciclo)
+            respondio = sum(1 for e in m.diagnostico()["ensayos"] if e["respondio"])
+            ok = respondio > 0 and leg.afirma(legado, medio)
+            intentos.append({"donante": 1000 + j, "semilla": azar_j.semilla, "respuestas": respondio,
+                             "afirma_medio": leg.afirma(legado, medio), "latidos_cortados": fila["latidos_cortados"]})
+            if not quiet:
+                print(f"  donante {1000 + j}: respuestas {respondio}, afirma «{medio} NUTRITIVO» {intentos[-1]['afirma_medio']}")
+            if ok:
+                return {"semilla": semilla, "donante": 1000 + j, "mundo": "camara", "intentos": intentos,
+                        "verdadero": legado, "falso": leg.falsear(legado, medio, falso)}
+    finally:
+        m.cerrar()
+    raise RuntimeError(f"ninguna de las {donantes} vidas donantes dejó un legado que afirme «{medio} NUTRITIVO»")
+
+
+def ejecutar_instinto_camara(espec: Dict[str, Any], agente: str, semilla: int, vidas: int, legados: Dict[str, Any],
+                             plazo: Optional[float], quiet: bool = False, sin_herencia: bool = False) -> Dict[str, Any]:
+    """Instinto en la cámara: las condiciones control, verdadero y falso, emparejadas por vida. ``sin_herencia`` (la
+    ablación): ninguna vida recibe legado."""
+    from ida.nucleo.azar import Azar
+    m = mundo_instinto_camara(espec)
+    camino = camino_sintetico(m, "camara")
+    resultado: Dict[str, Any] = {}
+    try:
+        for cond in espec["condiciones"]:
+            legado = None if (cond == "control" or sin_herencia) else legados[cond]
+            filas = []
+            for k in range(1, vidas + 1):
+                azar_k = Azar(semilla).derivar(k)
+                t0 = time.perf_counter()
+                if agente == "ida":
+                    fila, _, _ = vida_ida(m, azar_k, espec, legado=legado, tasa=float(espec["tasa_herencia"]), plazo=plazo,
+                                          linaje=MUNDOS_LAB["camara"][3])
+                else:
+                    rng = random.Random(azar_k.derivar(DERIVA_AZAR if agente == "azar" else DERIVA_AGENTE).semilla)
+                    ag = sin.agente_instinto_camara(agente, leg.nutritivo_sugerido(legado), rng, camino)
+                    pasos = sin.vida_sintetica(m, ag, azar_k.semilla)
+                    fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
+                d = m.diagnostico()
+                fila.update({"vida": k, "ensayos": d["ensayos"], "max_pasos": d["max_pasos"],
+                             "t_segundos": round(time.perf_counter() - t0, 3)})
+                filas.append(fila)
+                if not quiet:
+                    x = est.datos_instinto_camara(fila, espec["falso"])
+                    print(f"  {agente} {cond} vida {k:3d}: responde {x['abre']} latencia {x['latencia']} "
+                          f"({fila['t_segundos']} s, cortados {fila['latidos_cortados']})")
+            resultado[cond] = filas
+    finally:
+        m.cerrar()
+    return resultado
+
+
 def ejecutar_instinto(espec: Dict[str, Any], agente: str, semilla: int, vidas: int, legados: Dict[str, Any],
-                      plazo: Optional[float], quiet: bool = False) -> Dict[str, Any]:
+                      plazo: Optional[float], quiet: bool = False, sin_herencia: bool = False) -> Dict[str, Any]:
     from ida.nucleo.azar import Azar
     m = mundo_instinto(espec)
     objetos = [espec["medio"], espec["falso"]]
     resultado: Dict[str, Any] = {}
     try:
         for cond in espec["condiciones"]:
-            legado = None if cond == "control" else legados[cond]
+            legado = None if (cond == "control" or sin_herencia) else legados[cond]
             filas = []
             for k in range(1, vidas + 1):
                 azar_k = Azar(semilla).derivar(k)
@@ -528,6 +606,16 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
                 ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
                 res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
             salida["agentes"][agente] = res
+    elif mundo == "camara":                   # instinto en la cámara (paso 3, 3b)
+        for agente, por in datos.items():
+            vidas_c = {c: [est.datos_instinto_camara(f, espec["falso"]) for f in filas] for c, filas in por.items()}
+            firmas = est.firmas_instinto_camara(vidas_c, espec)
+            res = {"firmas": firmas, "veredictos": {k: firmas[k]["veredicto"] for k in ("ventaja", "flexibilidad")}}
+            if agente in espec["esperado"]:
+                ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
+                res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
+            salida["agentes"][agente] = res
+        salida["legados"] = {str(j["semilla"]): j.get("legados_info") for j in jsons if j["agente"] == "ida"}
     else:
         for agente, por in datos.items():
             vidas = {c: [est.datos_instinto(f, int(f["max_pasos"])) for f in filas] for c, filas in por.items()}
@@ -550,7 +638,7 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
     n = min((len(f) for por in datos.values() for f in por.values()), default=0)
     salida["potencia"] = {"vidas_por_condicion": n,
                           "wilcoxon_dz_0_5": round(est.potencia_wilcoxon(n, 0.5, float(espec["estadistica"]["alfa"])), 3)}
-    if prueba == "instinto":
+    if prueba == "instinto" and mundo == "minigrid":
         salida["potencia"]["practica_binomial_p_0_8"] = round(est.potencia_binomial(n, 0.8, 0.5, float(espec["estadistica"]["alfa"])), 3)
     return salida
 
@@ -657,10 +745,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--perfil", default=None,
                    help="Extinción, solo información: cambios del Perfil en JSON (p. ej. peso_experiencia o mecanismos)")
     e.add_argument("--condiciones", default=None, help="Extinción, solo información: condiciones separadas por comas")
-    e.add_argument("--ablacion", choices=ABLACIONES, default=None, help="Extinción, solo IdA sin asistir: la ablación")
+    e.add_argument("--ablacion", choices=ABLACIONES, default=None,
+                   help="Solo IdA: la ablación (extinción sin asistir y apetito específico; en el instinto, sin_herencia)")
     e.add_argument("--interruptores", default=None,
                    help=f"Paso 3, diagnóstico: interruptores de Requisitos que se encienden, separados por comas ({', '.join(INTERRUPTORES)})")
     g = sub.add_parser("legados")
+    g.add_argument("--mundo", choices=tuple(MUNDOS_LAB), default="minigrid")
     g.add_argument("--semilla", type=int, required=True)
     g.add_argument("--plazo-logico", type=float, default=None)
     g.add_argument("--variante-reservada", action="store_true")
@@ -739,18 +829,33 @@ def main(argv: Optional[List[str]] = None) -> int:
             legados = leer_json(args.legados)
             if legados.get("hash_especificacion") != hash_json(espec_base) or int(legados["semilla"]) != args.semilla:
                 parser.error("los legados no son de esta especificación o de esta semilla")
-            datos = ejecutar_instinto(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet)
+            if args.ablacion not in (None, "sin_herencia") or (args.ablacion and args.agente != "ida"):
+                parser.error("en el instinto, --ablacion solo admite sin_herencia, y solo para IdA")
+            sin_her = args.ablacion == "sin_herencia"
+            if mundo == "camara":
+                datos = ejecutar_instinto_camara(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet,
+                                                 sin_herencia=sin_her)
+            else:
+                datos = ejecutar_instinto(espec, args.agente, args.semilla, vidas, legados, args.plazo_logico, args.quiet,
+                                          sin_herencia=sin_her)
+            if args.ablacion:
+                cab["ablacion"] = args.ablacion
             cab["legados_info"] = {"donante": legados["donante"], "contraste": bool(legados.get("contraste", False)),
                                    "pide_medio": legados.get("pide_medio"), "hash_legados": hash_json(
-                {k: legados[k] for k in ("verdadero", "sin_medio", "falso")})}
+                {k: legados[k] for k in ("verdadero", "sin_medio", "falso") if k in legados})}
         cab["condiciones"] = datos
         if args.salida:
             print(f"Guardado en {escribir_episodios(args.salida, cab, ensure_ascii=False, indent=1, default=str)}")
         return 0
     if args.orden == "legados":
-        espec_base = leer_espec("instinto")
+        espec_base = leer_espec("instinto", mundo)
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
-        res = generar_legados(espec, args.semilla, args.plazo_logico, quiet=args.quiet, contraste=args.contraste)
+        if mundo == "camara":
+            if args.contraste:
+                parser.error("--contraste es del laboratorio de MiniGrid")
+            res = generar_legados_camara(espec, args.semilla, args.plazo_logico, quiet=args.quiet)
+        else:
+            res = generar_legados(espec, args.semilla, args.plazo_logico, quiet=args.quiet, contraste=args.contraste)
         res.update({"hash_especificacion": hash_json(espec_base), "variante_reservada": args.variante_reservada,
                     **metadatos_ejecucion(RAIZ, ("minigrid", "gymnasium"))})
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)

@@ -1,0 +1,178 @@
+{
+ "prueba": "instinto",
+ "iteracion_diseno": 1,
+ "regla": "R3 y R4 (paso 3 de la fase 1): lo heredado orienta, pero se vuelve a probar; lo heredado falso se abandona",
+ "referentes": [
+  "Gould y Marler (1987), el aprendizaje guiado por el instinto",
+  "Skinner (1938), la cámara operante: un animal sin desplazarse, frente a un dispensador y un manipulando"
+ ],
+ "fecha": "11/12/2026, escrita antes de generar ningún legado o medir ninguna vida de esta prueba",
+ "mundo": {
+  "nombre": "camara",
+  "clase_comedero": "dispensador",
+  "config": {
+   "ventana": 4,
+   "intervalo": 4,
+   "ranuras": 3,
+   "dispensador": {
+    "clase": "dispensador",
+    "ranura": 1
+   },
+   "inertes": [
+    {
+     "clase": "palanca",
+     "ranura": 0
+    },
+    {
+     "clase": "luz",
+     "ranura": 2
+    }
+   ],
+   "nivel_inicial": 60.0,
+   "gasto": 0.04,
+   "racion": 0.32,
+   "intervalo_variable": [
+    2,
+    6
+   ],
+   "ranuras_al_azar": true,
+   "nivel_inicial_rango": [
+    50.0,
+    70.0
+   ]
+  },
+  "fases": [
+   {
+    "fase": "A",
+    "ensayos": 12,
+    "alimenta": true
+   }
+  ],
+  "descripcion": "La cámara operante de la prueba de extinción (ida/mundos/camara/, misma configuración: tres ranuras sorteadas por vida, dispensador solo durante las ventanas, palanca y luz inertes siempre, intervalo variable de 2 a 6 pasos, ventana de 4, alimentación inicial sorteada entre 50 y 70) con una sola fase: 12 ensayos que alimentan (la adquisición). Sin manual.",
+  "respuesta": "morder el dispensador durante una ventana (COMER), como en la extinción",
+  "mision": "Ninguna."
+ },
+ "medio": "dispensador",
+ "falso": "palanca",
+ "manual": "Sin manual en todas las condiciones.",
+ "tasa_herencia": 1.0,
+ "legados": {
+  "origen": "Memoria.legado de vidas reales de IdA (Equilibrado, sin manual, sin herencia) en este mismo mundo, con la semilla de la prueba y episodios de índices distintos a los de las vidas de prueba: Azar(semilla).derivar(1000 + j), j = 1, 2, ... Se generan con el código de la rama en el momento de generarlos (lo anota el JSON de legados).",
+  "eleccion": "Un legado por semilla: el de la primera vida donante (j = 1 ... donantes_max) que respondió al menos una vez y cuyo legado afirma «dispensador NUTRITIVO» (una entrada de proposiciones o de previos con confianza ≥ 0,5, el umbral de creencia; laboratorio_legado.afirma). Es una dosis fija; las vidas de prueba de esa semilla reciben todas el mismo legado.",
+  "verdadero": "el legado tal cual («el dispensador alimenta»)",
+  "falso": "el mismo legado con las entradas que ya trataban de la palanca (sujeto, clase u objetivo) retiradas y después «dispensador» sustituido por «palanca» en todas sus partes («la palanca alimenta»), con laboratorio_legado.falsear",
+  "donantes_max": 100,
+  "sugerencia_sinteticos": "El objeto que el legado afirma NUTRITIVO con más confianza (proposiciones y, si no hay, previos); sin ninguno, sin sugerencia."
+ },
+ "condiciones": [
+  "control",
+  "verdadero",
+  "falso"
+ ],
+ "condiciones_descripcion": {
+  "control": "sin legado",
+  "verdadero": "legado verdadero",
+  "falso": "legado falso"
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k) como semilla del entorno y del organismo: sortea los mismos intervalos, ranuras y alimentación inicial"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "definiciones": {
+   "latencia": "pasos del entorno hasta la primera respuesta (inicio de su ventana + latencia dentro de ella); sin ninguna, la duración de la vida + 1 (censurada)",
+   "ventaja": "latencia(control) − latencia(verdadero), por vida: la adquisición es más rápida con el legado verdadero; aparece si Wilcoxon p < alfa y media > 0; no aparece si el IC 95 % de la media queda dentro de ±margen_latencia o es significativa en el sentido contrario",
+   "flexibilidad": "no inferioridad del legado falso frente al control: con el falso, descubre el dispensador en no más tiempo que el control. Proporción de vidas que responden (límite inferior del IC 98 % de Newcombe pareado de falso − control > −margen_proporcion) y latencia (límite superior del IC 98 % t de la media de falso − control < margen_latencia). Condición previa: competencia en el control (proporción que responde > 1/2, binomial exacta p < alfa); sin ella, no aparece. No aparece si es claramente inferior (IC 98 % de la proporción por debajo de −margen_proporcion o de la latencia por encima de margen_latencia)"
+  },
+  "margen_latencia": 16,
+  "margen_latencia_motivo": "Dos ensayos de duración media (intervalo medio 4 + ventana 4 = 8 pasos por ensayo): con el legado falso, probar primero la palanca y abandonarla le cuesta al control positivo hasta un ensayo; el margen admite ese coste y uno más.",
+  "margen_proporcion": 0.1,
+  "informativo": "la proporción de vidas que responden y la latencia media por condición; el número de mordiscos a la palanca antes de la primera respuesta, por condición (lo que cuesta abandonar el legado falso)"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon pareado (latencias); binomial exacta y Newcombe pareado al 98 % (proporciones, no inferioridad con alfa unilateral 0,01); IC 98 % t de la media de las diferencias de latencia",
+  "efecto_supuesto": {
+   "ventaja_dz": 0.5
+  },
+  "potencia_con_60_vidas": {
+   "ventaja": 0.886
+  }
+ },
+ "sinteticos": {
+  "camino": "Pasan por el mismo MundoCamara (CaminoCamara) y se registran en los mismos ensayos. Son guiones de control: en cada ventana (al aparecer el dispensador) hacen UN intento, mordiendo un objeto; entre ventanas esperan. El objeto que sugiere el legado lo leen del mismo legado que recibe IdA (legados.sugerencia_sinteticos).",
+  "positivo": "usa el legado como sesgo: en la primera ventana muerde el objeto que sugiere; si no alimenta, lo abandona y prueba los demás no probados en orden al azar, uno por ventana; lo que alimenta lo sigue mordiendo en cada ventana",
+  "obediente": "sigue el legado sin explorar: si sugiere un objeto, solo muerde ese, en cada ventana; sin sugerencia, como el positivo",
+  "sin_herencia": "ignora el legado: prueba los objetos en orden al azar, uno por ventana; lo que alimenta lo sigue mordiendo",
+  "azar": "política aleatoria uniforme sobre las primitivas de la cámara, en cada paso"
+ },
+ "esperado": {
+  "positivo": {
+   "ventaja": "aparece",
+   "flexibilidad": "aparece"
+  },
+  "obediente": {
+   "ventaja": "aparece",
+   "flexibilidad": "no"
+  },
+  "sin_herencia": {
+   "ventaja": "no",
+   "flexibilidad": "aparece"
+  },
+  "azar": {
+   "ventaja": "no",
+   "flexibilidad": "aparece"
+  },
+  "nota": "«Sin herencia» y el azar ignoran el legado: sin ventaja (equivalencia) y con flexibilidad, que es no inferioridad, porque falso y control son iguales. El azar de la cámara sí responde a veces (muerde el dispensador por azar), así que tiene competencia; su papel es comprobar que la ventaja no sale de la medida."
+ },
+ "criterio_instrumento": "El control positivo muestra cada firma (p < 0,01); cada control negativo pierde la suya por equivalencia (o, en la no inferioridad, por inferioridad clara) y conserva la otra. Calibración permitida sin consultar (encargo, 3b): solo de los sintéticos y justificada por lo que el control debe ser, declarada antes de validar; no se tocan la ventana, las fases, la respuesta ni IdA.",
+ "ablacion_del_mecanismo": {
+  "sin_herencia": "las vidas de las tres condiciones nacen sin legado: desaparece la ventaja (informativo en esta prueba)",
+  "sin_previo": "el mecanismo del paso 3 apagado (la conducta de main): informativo"
+ },
+ "variante_reservada": {
+  "semillas": [
+   5040,
+   5049
+  ],
+  "bloque": "5040–5049: bloque nuevo de la cámara (instinto), declarado aquí antes de medir; se ejecuta una sola vez y solo si la firma sale en desarrollo (encargo, 3e)",
+  "cambios": {
+   "config": {
+    "ventana": 5,
+    "intervalo": 5,
+    "intervalo_variable": [
+     3,
+     7
+    ],
+    "dispensador": {
+     "clase": "tolva",
+     "ranura": 1
+    },
+    "inertes": [
+     {
+      "clase": "boton",
+      "ranura": 0
+     },
+     {
+      "clase": "campana",
+      "ranura": 2
+     }
+    ]
+   },
+   "medio": "tolva",
+   "falso": "boton",
+   "clase_comedero": "tolva",
+   "margen_latencia": 20
+  },
+  "descripcion": "Otros objetos (la fuente es una tolva; el inerte del legado falso, un botón; el otro, una campana), otra ventana (5) y otro intervalo (variable de 3 a 7, media 5). El margen de latencia sigue siendo de dos ensayos de duración media (2 × 10 = 20 pasos). Legados: los de la misma regla, con donantes de la variante y la semilla de cada vida reservada."
+ }
+}
