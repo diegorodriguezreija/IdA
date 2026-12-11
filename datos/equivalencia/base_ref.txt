@@ -1,2 +1,2 @@
-39090d054db6454552780a8d49cc8f0b324a5f38
-python.exe herramientas/equivalencia.py --base (sus funciones ejecutar_evaluacion, con los mismos parámetros, sobre el worktree de origin/main; sin el worktree temporal)
+e5180e215fe102269165f80a69d05e935d1b3af5
+python herramientas/equivalencia.py --base --ref e5180e2

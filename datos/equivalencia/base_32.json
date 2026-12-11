@@ -1,8 +1,8 @@
 {
-  "commit": "39090d054db6454552780a8d49cc8f0b324a5f38",
+  "commit": "e5180e215fe102269165f80a69d05e935d1b3af5",
   "arbol_limpio": true,
   "versiones": {
-    "python": "3.15.1",
+    "python": "3.15.2",
     "numpy": "2.5.4",
     "crafter": "1.8.3"
   },
@@ -12,9 +12,9 @@
   "latidos": 3000,
   "primitivas_por_latido": 1.0377,
   "episodios": 13,
-  "tiempo_segundos": 65.94,
-  "ms_por_paso": 21.98,
-  "ms_por_latido": 21.98,
+  "tiempo_segundos": 58.41,
+  "ms_por_paso": 19.47,
+  "ms_por_latido": 19.47,
   "score": 16.95,
   "score_ci_95": [
     9.46,
