@@ -1,0 +1,481 @@
+{
+ "semilla": 31,
+ "donante": 1023,
+ "pide_medio": true,
+ "contraste": true,
+ "intentos": [
+  {
+   "donante": 1001,
+   "semilla": 31001094,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1002,
+   "semilla": 31001095,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1003,
+   "semilla": 31001096,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1004,
+   "semilla": 31001097,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1005,
+   "semilla": 31001098,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1006,
+   "semilla": 31001099,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1007,
+   "semilla": 31001100,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1008,
+   "semilla": 31001101,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1009,
+   "semilla": 31001102,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1010,
+   "semilla": 31001103,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1011,
+   "semilla": 31001104,
+   "puerta_abierta": null,
+   "menciona_medio": false,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1012,
+   "semilla": 31001105,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1013,
+   "semilla": 31001106,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1014,
+   "semilla": 31001107,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1015,
+   "semilla": 31001108,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1016,
+   "semilla": 31001109,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1017,
+   "semilla": 31001110,
+   "puerta_abierta": null,
+   "menciona_medio": false,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1018,
+   "semilla": 31001111,
+   "puerta_abierta": null,
+   "menciona_medio": false,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1019,
+   "semilla": 31001112,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1020,
+   "semilla": 31001113,
+   "puerta_abierta": null,
+   "menciona_medio": false,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1021,
+   "semilla": 31001114,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1022,
+   "semilla": 31001115,
+   "puerta_abierta": null,
+   "menciona_medio": true,
+   "pide_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1023,
+   "semilla": 31001116,
+   "puerta_abierta": 196,
+   "menciona_medio": true,
+   "pide_medio": true,
+   "latidos_cortados": 0
+  }
+ ],
+ "verdadero": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 148,
+    "media": -0.179
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "COGER",
+    "clase": "puerta_con_llave",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "USAR",
+    "clase": "puerta_con_llave",
+    "n": 2,
+    "media": -0.278
+   },
+   {
+    "verbo": "COGER",
+    "clase": "vacio",
+    "n": 2,
+    "media": -0.139
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "bola",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.405,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": [
+   {
+    "verbo": "COGER",
+    "objetivo": "llave",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {
+     "llave": 1
+    },
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [],
+    "requiere_delante": []
+   },
+   {
+    "verbo": "USAR",
+    "objetivo": "puerta_con_llave",
+    "requiere_inventario": {
+     "llave": 1
+    },
+    "requiere_cerca": [],
+    "efecto": {},
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [
+     "puerta"
+    ],
+    "requiere_delante": [
+     "vacio"
+    ]
+   }
+  ]
+ },
+ "sin_medio": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 148,
+    "media": -0.179
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "COGER",
+    "clase": "puerta_con_llave",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "USAR",
+    "clase": "puerta_con_llave",
+    "n": 2,
+    "media": -0.278
+   },
+   {
+    "verbo": "COGER",
+    "clase": "vacio",
+    "n": 2,
+    "media": -0.139
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "bola",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.405,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": []
+ },
+ "falso": {
+  "proposiciones": [],
+  "registros": [
+   {
+    "verbo": "MOVER",
+    "clase": "suelo",
+    "n": 148,
+    "media": -0.179
+   },
+   {
+    "verbo": "COGER",
+    "clase": "pared",
+    "n": 2,
+    "media": -0.208
+   },
+   {
+    "verbo": "USAR",
+    "clase": "pared",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "COGER",
+    "clase": "puerta_con_llave",
+    "n": 3,
+    "media": -0.185
+   },
+   {
+    "verbo": "USAR",
+    "clase": "puerta_con_llave",
+    "n": 2,
+    "media": -0.278
+   },
+   {
+    "verbo": "COGER",
+    "clase": "vacio",
+    "n": 2,
+    "media": -0.139
+   }
+  ],
+  "previos": [
+   {
+    "sujeto": "bola",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta_con_llave",
+    "relacion": "UTIL",
+    "confianza": 0.405,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "puerta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.16,
+    "peso": 0.5
+   },
+   {
+    "sujeto": "meta",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.405,
+    "peso": 0.5
+   }
+  ],
+  "requisitos": [
+   {
+    "verbo": "COGER",
+    "objetivo": "bola",
+    "requiere_inventario": {},
+    "requiere_cerca": [],
+    "efecto": {
+     "bola": 1
+    },
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [],
+    "requiere_delante": []
+   },
+   {
+    "verbo": "USAR",
+    "objetivo": "puerta_con_llave",
+    "requiere_inventario": {
+     "bola": 1
+    },
+    "requiere_cerca": [],
+    "efecto": {},
+    "fuente": "experiencia",
+    "confianza": 0.9,
+    "exitos": 1,
+    "fallos": 0,
+    "aparece": [
+     "puerta"
+    ],
+    "requiere_delante": [
+     "vacio"
+    ]
+   }
+  ]
+ },
+ "hash_especificacion": "6391826bd1fe5f88f899a808b6f9f2c3636d47c0efc98b4a6e5449c580fb0bef",
+ "variante_reservada": false,
+ "commit": "cf435b382e142f2949637204b8edc22c7e67133a",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.1",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ }
+}

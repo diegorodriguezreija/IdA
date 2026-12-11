@@ -1,0 +1,421 @@
+[
+ {
+  "episodio": 7,
+  "latido": 3,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "1",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 30,
+  "por_vivir": [
+   "COGER arbol",
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 7,
+  "latido": 169,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "4",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 37,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 7,
+  "latido": 204,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "170",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 40,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 8,
+  "latido": 175,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "1",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 34,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 9,
+  "latido": 161,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "1",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 34,
+  "por_vivir": [
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 10,
+  "latido": 57,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "1",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 30,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 3,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "1",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 24,
+  "por_vivir": [
+   "COGER arbol",
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 190,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "5",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 192,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "191",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 194,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "193",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 196,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "195",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 198,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "197",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 200,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "199",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 202,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "201",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 204,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "203",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 206,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "205",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 208,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "207",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 210,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "209",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 212,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "211",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 214,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "213",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 216,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "215",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 31,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ },
+ {
+  "episodio": 11,
+  "latido": 218,
+  "id": "S3:estudiar:saber",
+  "estado": "completada",
+  "carga": {
+   "impulso": "saber",
+   "objetivo": "0.0",
+   "progreso": "1.0",
+   "inicio": "217",
+   "estado": "completada",
+   "paso": "0"
+  },
+  "saber_conocido": 30,
+  "por_vivir": [
+   "COGER carbon",
+   "COGER hierba"
+  ]
+ }
+]
