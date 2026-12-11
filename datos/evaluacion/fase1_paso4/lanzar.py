@@ -1,0 +1,108 @@
+"""Lanzador de las mediciones del paso 4 de la fase 1 (el olvido, R10, con lo letal aparte). Uso:
+    python lanzar.py <lote> [<lote> ...] --paralelos N [--datos SUBCARPETA]
+Variante del lanzador del paso 3 (datos/evaluacion/fase1_paso3/lanzar.py) con las rutas de este PC. Árboles: la rama
+(worktree tmp/ida-p4) y main (worktree tmp/ida-p4-main, en origin/main ae21ac4). Plazo lógico 40 en todo. Cada invocación
+se ejecuta una sola vez; si una falla, no se lanza ninguna más. Sin reintentos. Datos en tmp/paso4/<subcarpeta>/<lote>/;
+se copian al repositorio al final."""
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+PY = "C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe"
+RAIZ_TMP = "C:/Users/aline/Documents/diego/IdA/tmp"
+ARBOL = {"rama": RAIZ_TMP + "/ida-p4", "main": RAIZ_TMP + "/ida-p4-main"}
+BASE = RAIZ_TMP + "/paso4"
+# Legados con contraste del paso 3 (iteración 4; mismo hash de la especificación del instinto), solo lectura
+LEGADOS_LAB = ARBOL["rama"] + "/datos/evaluacion/fase1_paso3/iteracion4/lab_legados/legados_contraste_{s}.json"
+LAVA_FALSO = ["MiniGrid-LavaGapS7-v0"]
+SIN = ["--sin-manual"]
+FALSO = ["--manual-ablacion", "falso"]
+LAB = "herramientas/laboratorio.py"
+SINT_INSTINTO = ("positivo", "obediente", "sin_herencia", "azar")
+PL = ["--plazo-logico", "40"]
+
+
+def lab(lote_dir, nombre, arbol, args):
+    return nombre, arbol, [LAB, *args, "--quiet", "--salida", f"{BASE}/{lote_dir}/{nombre}.json"], False
+
+
+def instinto(lote_dir, arbol, agentes, ablaciones=(None,)):
+    for s in (31, 32):
+        for a in agentes:
+            for abl in ablaciones:
+                extra = ["--ablacion", abl] if abl else []
+                nombre = f"instinto_{a}{'_' + abl if abl else ''}_{s}"
+                yield lab(lote_dir, nombre, arbol, ["ejecutar", "--mundo", "minigrid", "--prueba", "instinto", "--agente", a,
+                                                    "--semilla", str(s), "--legados", LEGADOS_LAB.format(s=s), *PL, *extra])
+
+
+def linajes(arbol, bandera, etiqueta, entornos, extra, generaciones=20, semillas=range(201, 211)):
+    for s in semillas:
+        cmd = ["herramientas/evaluar_minigrid.py", "--semilla", str(s), bandera, "--generaciones", str(generaciones),
+               *PL, "--quiet", *extra]
+        for e in entornos:
+            cmd += ["--entorno", e]
+        yield f"{etiqueta}_{s}", arbol, cmd, True
+
+
+def superposicion(lote_dir):
+    """3c del paso 3: linaje corto de 10 generaciones (DoorKey) y la 31h con sus legados, en la rama."""
+    yield from linajes("rama", "--herencia", "doorkey10_rama", ["MiniGrid-DoorKey-8x8-v0"], SIN, 10, (31,))
+    yield ("crafter31h_rama", "rama",
+           ["herramientas/evaluar_crafter.py", "--pasos", "3000", "--semilla", "31", "--vista", "oficial",
+            "--manual", "estricto", *PL, "--contar", "latidos", "--quiet",
+            "--legado-salida", f"{BASE}/{lote_dir}/crafter31h_rama_legados.json"], True)
+
+
+LOTES = {
+    # Etapa 1 (1c): LavaGapS7 con P02 invertido, el protocolo de 3d del paso 3; main es origin/main (ae21ac4, con el paso 3)
+    "e1_linajes": lambda: [*linajes("rama", "--herencia", "rama_her_falso", LAVA_FALSO, FALSO),
+                           *linajes("rama", "--herencia-control", "rama_ctl_falso", LAVA_FALSO, FALSO),
+                           *linajes("main", "--herencia", "main_her_falso", LAVA_FALSO, FALSO)],
+    # Etapa 1 (1c, regresión): el instinto (3a) y la superstición (3c) del paso 3
+    "e1_instinto": lambda: [*instinto("e1_instinto", "rama", ("ida",), (None, "sin_herencia", "sin_previo")),
+                            *instinto("e1_instinto", "rama", SINT_INSTINTO)],
+    "e1_superposicion": lambda: list(superposicion("e1_superposicion")),
+}
+
+fallo = [False]
+
+
+def correr(lote, nombre, arbol, cmd, con_salida):
+    if fallo[0]:
+        return nombre, None, 0.0
+    t = time.time()
+    cmd = [PY] + cmd + (["--salida", f"{BASE}/{lote}/{nombre}.json"] if con_salida else [])
+    with open(f"{BASE}/{lote}/{nombre}.log", "w", encoding="utf-8") as log:
+        log.write(" ".join(cmd) + f"\n(cwd {ARBOL[arbol]})\n")
+        log.flush()
+        rc = subprocess.call(cmd, cwd=ARBOL[arbol], stdout=log, stderr=subprocess.STDOUT)
+    if rc != 0:
+        fallo[0] = True
+    return nombre, rc, time.time() - t
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    paralelos = 3
+    if "--paralelos" in args:
+        i = args.index("--paralelos")
+        paralelos = int(args[i + 1])
+        del args[i:i + 2]
+    if "--datos" in args:
+        i = args.index("--datos")
+        BASE = f"{BASE}/{args[i + 1]}"
+        del args[i:i + 2]
+    trabajos = []
+    for lote in args:
+        os.makedirs(f"{BASE}/{lote}", exist_ok=True)
+        trabajos += [(lote, *t) for t in LOTES[lote]()]
+    print(f"{len(trabajos)} trabajos, {paralelos} en paralelo, datos en {BASE}", flush=True)
+    with ThreadPoolExecutor(max_workers=paralelos) as ex:
+        futuros = [ex.submit(correr, *t) for t in trabajos]
+        for f in as_completed(futuros):
+            n, rc, dt = f.result()
+            print(f"{time.strftime('%H:%M:%S')} {n}: rc={rc} {dt:.0f}s", flush=True)
+    print("FALLO" if fallo[0] else "FIN OK", flush=True)
