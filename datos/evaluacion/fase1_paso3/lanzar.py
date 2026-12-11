@@ -3,7 +3,9 @@
 Variante del lanzador de L2c (rama conducta/linaje-l2c, datos/evaluacion/minigrid/linaje/l2c/lanzar.py) con las
 rutas de este paso. Árboles: la rama (worktree F:/code/tmp/ida-p3) y main (worktree F:/code/tmp/ida-p3-main, en
 origin/main). Plazo lógico 40 en todo. Cada invocación se ejecuta una sola vez; si una falla, no se lanza ninguna más.
-Sin reintentos. Los trabajos más largos van primero dentro de cada lote. Datos en F:/code/tmp/paso3/<lote>/."""
+Sin reintentos. Los trabajos más largos van primero dentro de cada lote. Datos en F:/code/tmp/paso3/<lote>/.
+Iteración 4: datos en F:/code/tmp/paso3/it4/<lote>/, legados con contraste regenerados con el hash nuevo (lote
+``lab_legados``) y lotes ``*_rama`` que solo miden la rama (main se reutiliza de la iteración 3)."""
 import os
 import subprocess
 import sys
@@ -11,9 +13,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 PY = "F:/code/IdA/.venv/Scripts/python.exe"
-BASE = "F:/code/tmp/paso3"
+BASE = "F:/code/tmp/paso3/it4"
 ARBOL = {"rama": "F:/code/tmp/ida-p3", "main": "F:/code/tmp/ida-p3-main"}
-LEGADOS_LAB = "F:/code/tmp/ida-p3/datos/evaluacion/fase1_paso3/etapa1/legados/legados_contraste_{s}.json"
+LEGADOS_LAB = BASE + "/lab_legados/legados_contraste_{s}.json"
 LEGADOS_CAM = BASE + "/cam_legados/legados_camara_{s}.json"
 DK = ["MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0"]
 LAVA_SIN = ["MiniGrid-LavaGapS7-v0", "MiniGrid-DistShift1-v0"]
@@ -42,6 +44,12 @@ def instinto(mundo, lote_dir, arbol, agentes, ablaciones=(None,)):
                                                     "--semilla", str(s), "--legados", leg.format(s=s), *PL, *extra])
 
 
+def lab_legados():
+    for s in (31, 32):
+        yield (f"legados_contraste_{s}", "rama", [LAB, "legados", "--contraste", "--semilla", str(s), *PL, "--quiet",
+                                                  "--salida", LEGADOS_LAB.format(s=s)], False)
+
+
 def cam_legados():
     for s in (31, 32):
         yield (f"legados_camara_{s}", "rama", [LAB, "legados", "--mundo", "camara", "--semilla", str(s), *PL, "--quiet",
@@ -66,7 +74,7 @@ def crafter(arbol, etiqueta, semillas, pasos, extra=()):
 
 def superposicion():
     """3c: linaje corto de 10 generaciones (DoorKey) y la 31h de la equivalencia con sus legados, rama y main."""
-    for arbol in ("rama", "main"):
+    for arbol in ("rama",):   # iteración 4: solo la rama
         yield from linajes(arbol, "--herencia", f"doorkey10_{arbol}", ["MiniGrid-DoorKey-8x8-v0"], SIN, 10, (31,))
         yield (f"crafter31h_{arbol}", arbol,
                ["herramientas/evaluar_crafter.py", "--pasos", "3000", "--semilla", "31", "--vista", "oficial",
@@ -96,6 +104,7 @@ def humo_mg(arbol):
 
 
 LOTES = {
+    "lab_legados": lab_legados,
     "lab_instinto": lambda: [*instinto("minigrid", "lab_instinto", "rama", ("ida",), (None, "sin_herencia", "sin_previo")),
                              *instinto("minigrid", "lab_instinto", "rama", SINT_INSTINTO)],
     "cam_legados": cam_legados,
@@ -113,6 +122,10 @@ LOTES = {
     "humo_mg_32": lambda: [(n.replace("_31", "_32"), a, [x if x != "31" else "32" for x in c], t)
                            for n, a, c, t in [*humo_mg("rama"), *humo_mg("main")]],
     "regresion": regresion,
+    "humo_crafter_rama": lambda: list(crafter("rama", "rama", (31, 32, 33), 20000)),
+    "humo_mg_rama": lambda: list(humo_mg("rama")),
+    "humo_mg_32_rama": lambda: [(n.replace("_31", "_32"), a, [x if x != "31" else "32" for x in c], t)
+                                for n, a, c, t in humo_mg("rama")],
 }
 
 fallo = [False]
