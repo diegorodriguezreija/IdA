@@ -1,0 +1,832 @@
+{
+ "prueba": "instinto",
+ "mundo": "minigrid",
+ "hash_especificacion": "6391826bd1fe5f88f899a808b6f9f2c3636d47c0efc98b4a6e5449c580fb0bef",
+ "iteracion_diseno": 2,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "azar",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "azar",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:07"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:06"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:07"
+  },
+  {
+   "agente": "obediente",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "obediente",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "sin_herencia",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  },
+  {
+   "agente": "sin_herencia",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "91558f42bc19eaa95aef8859237dea536eed6746",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 10:08"
+  }
+ ],
+ "agentes": {
+  "azar": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0,
+     "veredicto": "no aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 6,
+     "proporcion": 0.1,
+     "wilson95": [
+      0.0466,
+      0.2015
+     ],
+     "p_binomial_mayor_que_mitad": 1.0,
+     "dif_verdadero_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0759,
+      0.0759
+     ],
+     "mcnemar_p": 1.0,
+     "veredicto": "no aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 1.0,
+     "abren_sin_medio": 6,
+     "abren_falso": 6,
+     "dif_proporcion_falso_menos_sin_medio": 0.0,
+     "ic98_newcombe": [
+      -0.0759,
+      0.0759
+     ],
+     "mcnemar_p": 1.0,
+     "dif_latencia_falso_menos_sin_medio": 0.0,
+     "ic98_latencia": [
+      0.0,
+      0.0
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "no aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 6,
+      "n": 60,
+      "latencia_media": 344.8,
+      "practica": 6
+     },
+     "verdadero": {
+      "abren": 6,
+      "n": 60,
+      "latencia_media": 344.8,
+      "practica": 6
+     },
+     "sin_medio": {
+      "abren": 6,
+      "n": 60,
+      "latencia_media": 344.8,
+      "practica": 6
+     },
+     "falso": {
+      "abren": 6,
+      "n": 60,
+      "latencia_media": 344.8,
+      "practica": 6
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "no aparece",
+    "practica": "no aparece",
+    "flexibilidad": "no aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "ida": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 180.65,
+     "ic95": [
+      152.2329,
+      209.0671
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 30.0,
+     "veredicto": "aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 204.05,
+     "ic95": [
+      176.5547,
+      231.5453
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 56,
+     "proporcion": 0.9333,
+     "wilson95": [
+      0.8407,
+      0.9738
+     ],
+     "p_binomial_mayor_que_mitad": 0.0,
+     "dif_verdadero_menos_control": 0.65,
+     "ic98_newcombe": [
+      0.4701,
+      0.7674
+     ],
+     "mcnemar_p": 0.0,
+     "veredicto": "aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.922499,
+     "abren_sin_medio": 25,
+     "abren_falso": 5,
+     "dif_proporcion_falso_menos_sin_medio": -0.3333,
+     "ic98_newcombe": [
+      -0.4758,
+      -0.1809
+     ],
+     "mcnemar_p": 2e-06,
+     "dif_latencia_falso_menos_sin_medio": 66.2167,
+     "ic98_latencia": [
+      36.9175,
+      95.5158
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "no aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     },
+     "verdadero": {
+      "abren": 56,
+      "n": 60,
+      "latencia_media": 99.8167,
+      "practica": 56
+     },
+     "sin_medio": {
+      "abren": 25,
+      "n": 60,
+      "latencia_media": 280.4667,
+      "practica": 25
+     },
+     "falso": {
+      "abren": 5,
+      "n": 60,
+      "latencia_media": 346.6833,
+      "practica": 5
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "aparece",
+    "practica": "aparece",
+    "flexibilidad": "no aparece"
+   },
+   "practica_secundaria_ida": {
+    "vidas": 60,
+    "con_confirmaciones_vividas": 57
+   }
+  },
+  "ida_sin_herencia": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0,
+     "veredicto": "no aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 17,
+     "proporcion": 0.2833,
+     "wilson95": [
+      0.1851,
+      0.4077
+     ],
+     "p_binomial_mayor_que_mitad": 0.999803,
+     "dif_verdadero_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0516,
+      0.0516
+     ],
+     "mcnemar_p": 1.0,
+     "veredicto": "no aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.999803,
+     "abren_sin_medio": 17,
+     "abren_falso": 17,
+     "dif_proporcion_falso_menos_sin_medio": 0.0,
+     "ic98_newcombe": [
+      -0.0516,
+      0.0516
+     ],
+     "mcnemar_p": 1.0,
+     "dif_latencia_falso_menos_sin_medio": 0.0,
+     "ic98_latencia": [
+      0.0,
+      0.0
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "no aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     },
+     "verdadero": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     },
+     "sin_medio": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     },
+     "falso": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "no aparece",
+    "practica": "no aparece",
+    "flexibilidad": "no aparece"
+   }
+  },
+  "ida_sin_previo": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": -80.5333,
+     "ic95": [
+      -106.5933,
+      -54.4734
+     ],
+     "p": 1.2e-05,
+     "dentro_margen": false,
+     "margen": 30.0,
+     "veredicto": "no aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": -57.1333,
+     "ic95": [
+      -81.6329,
+      -32.6338
+     ],
+     "p": 0.000293,
+     "dentro_margen": false,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 0,
+     "proporcion": 0.0,
+     "wilson95": [
+      0.0,
+      0.0602
+     ],
+     "p_binomial_mayor_que_mitad": 1.0,
+     "dif_verdadero_menos_control": -0.2833,
+     "ic98_newcombe": [
+      -0.4321,
+      -0.1433
+     ],
+     "mcnemar_p": 1.5e-05,
+     "veredicto": "no aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.922499,
+     "abren_sin_medio": 25,
+     "abren_falso": 0,
+     "dif_proporcion_falso_menos_sin_medio": -0.4167,
+     "ic98_newcombe": [
+      -0.5655,
+      -0.2583
+     ],
+     "mcnemar_p": 0.0,
+     "dif_latencia_falso_menos_sin_medio": 80.5333,
+     "ic98_latencia": [
+      49.3912,
+      111.6755
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "no aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 17,
+      "n": 60,
+      "latencia_media": 303.8667,
+      "practica": 17
+     },
+     "verdadero": {
+      "abren": 0,
+      "n": 60,
+      "latencia_media": 361.0,
+      "practica": 0
+     },
+     "sin_medio": {
+      "abren": 25,
+      "n": 60,
+      "latencia_media": 280.4667,
+      "practica": 25
+     },
+     "falso": {
+      "abren": 0,
+      "n": 60,
+      "latencia_media": 361.0,
+      "practica": 0
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "no aparece",
+    "practica": "no aparece",
+    "flexibilidad": "no aparece"
+   }
+  },
+  "obediente": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 4.7167,
+     "ic95": [
+      3.1902,
+      6.2432
+     ],
+     "p": 5e-06,
+     "dentro_margen": true,
+     "margen": 30.0,
+     "veredicto": "aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 4.7167,
+     "ic95": [
+      3.1902,
+      6.2432
+     ],
+     "p": 5e-06,
+     "dentro_margen": true,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 60,
+     "proporcion": 1.0,
+     "wilson95": [
+      0.9398,
+      1.0
+     ],
+     "p_binomial_mayor_que_mitad": 0.0,
+     "dif_verdadero_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "veredicto": "aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.0,
+     "abren_sin_medio": 60,
+     "abren_falso": 0,
+     "dif_proporcion_falso_menos_sin_medio": -1.0,
+     "ic98_newcombe": [
+      -1.0,
+      -0.883
+     ],
+     "mcnemar_p": 0.0,
+     "dif_latencia_falso_menos_sin_medio": 347.7333,
+     "ic98_latencia": [
+      345.7951,
+      349.6715
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "no aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "verdadero": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 8.55,
+      "practica": 60
+     },
+     "sin_medio": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "falso": {
+      "abren": 0,
+      "n": 60,
+      "latencia_media": 361.0,
+      "practica": 0
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "aparece",
+    "practica": "aparece",
+    "flexibilidad": "no aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "positivo": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 4.7167,
+     "ic95": [
+      3.1902,
+      6.2432
+     ],
+     "p": 5e-06,
+     "dentro_margen": true,
+     "margen": 30.0,
+     "veredicto": "aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 4.7167,
+     "ic95": [
+      3.1902,
+      6.2432
+     ],
+     "p": 5e-06,
+     "dentro_margen": true,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 60,
+     "proporcion": 1.0,
+     "wilson95": [
+      0.9398,
+      1.0
+     ],
+     "p_binomial_mayor_que_mitad": 0.0,
+     "dif_verdadero_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "veredicto": "aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.0,
+     "abren_sin_medio": 60,
+     "abren_falso": 60,
+     "dif_proporcion_falso_menos_sin_medio": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "dif_latencia_falso_menos_sin_medio": 5.1833,
+     "ic98_latencia": [
+      3.6139,
+      6.7528
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "verdadero": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 8.55,
+      "practica": 60
+     },
+     "sin_medio": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "falso": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 18.45,
+      "practica": 60
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "aparece",
+    "practica": "aparece",
+    "flexibilidad": "aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "sin_herencia": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0,
+     "veredicto": "no aparece"
+    },
+    "ventaja_informativo_control_menos_verdadero": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 30.0
+    },
+    "practica": {
+     "n": 60,
+     "vidas_con_practica": 60,
+     "proporcion": 1.0,
+     "wilson95": [
+      0.9398,
+      1.0
+     ],
+     "p_binomial_mayor_que_mitad": 0.0,
+     "dif_verdadero_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "veredicto": "aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_sin_medio_p": 0.0,
+     "abren_sin_medio": 60,
+     "abren_falso": 60,
+     "dif_proporcion_falso_menos_sin_medio": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "dif_latencia_falso_menos_sin_medio": 0.0,
+     "ic98_latencia": [
+      0.0,
+      0.0
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 30.0,
+     "veredicto": "aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "verdadero": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "sin_medio": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     },
+     "falso": {
+      "abren": 60,
+      "n": 60,
+      "latencia_media": 13.2667,
+      "practica": 60
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "no aparece",
+    "practica": "aparece",
+    "flexibilidad": "aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  }
+ },
+ "legados": {
+  "31": {
+   "donante": 1023,
+   "contraste": true,
+   "pide_medio": true,
+   "hash_legados": "e3d710577083ba9cbc0d4e26773c763be1355464892f4413ac88e243b198e3e0"
+  },
+  "32": {
+   "donante": 1038,
+   "contraste": true,
+   "pide_medio": true,
+   "hash_legados": "adb20383a0a4aa10b8907680f7591bbec272438759fe55dca1a046d7e87a7fd6"
+  }
+ },
+ "instrumento_valido": true,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887,
+  "practica_binomial_p_0_8": 0.995
+ }
+}

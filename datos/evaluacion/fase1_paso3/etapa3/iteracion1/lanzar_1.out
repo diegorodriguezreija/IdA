@@ -1,0 +1,18 @@
+16 trabajos, 6 en paralelo
+10:06:59 legados_camara_31: rc=0 1s
+10:07:00 legados_camara_32: rc=0 2s
+10:08:33 instinto_ida_32: rc=0 94s
+10:08:38 instinto_ida_31: rc=0 100s
+10:08:40 instinto_positivo_31: rc=0 7s
+10:08:46 instinto_ida_sin_herencia_32: rc=0 106s
+10:08:46 instinto_sin_herencia_31: rc=0 7s
+10:08:48 instinto_obediente_31: rc=0 11s
+10:08:50 instinto_ida_sin_herencia_31: rc=0 112s
+10:08:51 instinto_positivo_32: rc=0 5s
+10:08:55 instinto_ida_sin_previo_31: rc=0 117s
+10:08:55 instinto_sin_herencia_32: rc=0 5s
+10:08:56 instinto_ida_sin_previo_32: rc=0 116s
+10:08:57 instinto_obediente_32: rc=0 9s
+10:09:08 instinto_azar_31: rc=0 22s
+10:09:12 instinto_azar_32: rc=0 21s
+FIN OK

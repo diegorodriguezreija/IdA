@@ -1,0 +1,14 @@
+12 trabajos, 4 en paralelo
+11:08:52 mg_rama_n1_con_32: rc=0 23s
+11:08:55 mg_rama_n1_sin_32: rc=0 27s
+11:09:05 mg_rama_n3_sin_32: rc=0 10s
+11:09:14 mg_rama_n3_con_32: rc=0 22s
+11:09:18 mg_rama_n2_con_32: rc=0 49s
+11:09:29 mg_main_n1_con_32: rc=0 23s
+11:09:40 mg_main_n1_sin_32: rc=0 26s
+11:10:00 mg_main_n3_con_32: rc=0 21s
+11:10:06 mg_main_n2_con_32: rc=0 48s
+11:10:10 mg_main_n3_sin_32: rc=0 9s
+11:11:31 mg_rama_n2_sin_32: rc=0 182s
+11:12:09 mg_main_n2_sin_32: rc=0 161s
+FIN OK
