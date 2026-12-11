@@ -54,8 +54,30 @@ def test_ensayos_hasta_el_criterio():
     assert est.ensayos_hasta_criterio([False] * 11 + [True], 2)["L"] == 12
 
 
-def _vida(a: List[int], t: List[int]) -> List[Dict[str, Any]]:
-    return [{"fase": f, "respondio": bool(x)} for f, xs in (("A", a), ("T", t)) for x in xs]
+def _vida(a: List[int], t: List[int], acceso: bool = True) -> List[Dict[str, Any]]:
+    """Los ensayos de una vida; con ``acceso``, todos se abren con el comedero a la vista y al alcance (como los de los
+    sintéticos, que se quedan frente a él)."""
+    return [{"fase": f, "respondio": bool(x), "comedero_a_la_vista": acceso, "distancia_comedero": 1 if acceso else 3}
+            for f, xs in (("A", a), ("T", t)) for x in xs]
+
+
+def test_la_firma_a_en_minigrid_solo_cuenta_las_oportunidades():
+    """Iteración de diseño 3: un ensayo de T cuenta para T_ini si se abre con el comedero a la vista y al alcance; los
+    que no, no; y una vida sin oportunidades en T no entra en el par (se cuenta)."""
+    espec = lab.leer_espec("olvido")
+    assert espec["firmas"]["oportunidad"]["distancia_max"] == 1
+    assert "oportunidad" not in lab.leer_espec("olvido", "camara")["firmas"]
+    n = 40
+    lento, rapido = [0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1], [1] * 12
+    lejos = _vida(lento, [0, 0, 0], acceso=False)[:12] + _vida([], [0, 0, 0], acceso=False) + _vida([], [1] * 9)
+    assert sum(1 for e in lejos if e["fase"] == "T") == 12
+    sin_memoria = {"corto": [_vida(lento, rapido) for _ in range(n)], "medio": [_vida(lento, rapido) for _ in range(n)],
+                   "largo": [lejos for _ in range(n)]}
+    f = est.firmas_olvido(sin_memoria, espec)
+    assert f["olvido"]["T_ini_medias"]["largo"] == 1.0 and f["olvido"]["veredicto"] == "no aparece"
+    nunca = _vida(lento, [0] * 12, acceso=False)
+    f = est.firmas_olvido(dict(sin_memoria, largo=[lejos] * (n // 2) + [nunca] * (n // 2)), espec)
+    assert f["olvido"]["vidas_sin_oportunidad"]["largo"] == n // 2 and f["olvido"]["n"] == n // 2
 
 
 def test_firmas_del_olvido_sobre_series_conocidas():

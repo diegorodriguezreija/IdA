@@ -119,6 +119,8 @@ LOTES = {
     "humo_mg_32": lambda: [*humo_mg("rama", 32), *humo_mg("main", 32)],
     # Etapa 3: el instrumento antes que IdA (los cuatro sintéticos, 31 y 32, las vidas de la especificación, en los dos mundos)
     "inst_olvido": lambda: list(olvido("inst_olvido", "rama", SINT_OLVIDO)),
+    # Iteración de diseño 3 (solo MiniGrid: la firma (a) sobre las oportunidades): el instrumento antes que IdA
+    "inst_olvido_mg": lambda: list(olvido("inst_olvido_mg", "rama", SINT_OLVIDO, mundos=("minigrid",))),
     # Etapa 3: IdA con R10 y la ablación sin_r10 (desarrollo, 31 y 32, en los dos mundos)
     "ida_olvido": lambda: list(olvido("ida_olvido", "rama", ("ida",), (None, "sin_r10"))),
     # Etapa 3, información (5.0.1): lo existente, E1, E2 y E4 encendidos, con R10 apagado

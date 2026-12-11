@@ -440,17 +440,33 @@ def firmas_olvido(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str,
     k_t, seguidas = int(f["ensayos"]["T_ini"]), int(f["criterio_seguidas"])
     m_tasa, m_ens = float(f["margen_equivalencia"]), float(f["margen_ensayos"])
 
-    def t_ini(v: List[Dict[str, Any]]) -> float:
-        return _tasa([e for e in v if e["fase"] == "T"][:k_t])
+    oportunidad = f.get("oportunidad")
+
+    def es_oportunidad(e: Dict[str, Any]) -> bool:
+        return (bool(e.get("comedero_a_la_vista")) and e.get("distancia_comedero") is not None
+                and int(e["distancia_comedero"]) <= int(oportunidad["distancia_max"]))
+
+    def t_ini(v: List[Dict[str, Any]]) -> Optional[float]:
+        """Sin «oportunidad», los k_t primeros ensayos de T; con ella (iteración de diseño 3), los k_t primeros ensayos
+        de T que se abren con el comedero a la vista y al alcance (None si no hay ninguno)."""
+        t = [e for e in v if e["fase"] == "T"]
+        if oportunidad:
+            t = [e for e in t if es_oportunidad(e)]
+            if not t:
+                return None
+        return _tasa(t[:k_t])
+
+    def dif(x: List[Optional[float]], y: List[Optional[float]]) -> List[float]:
+        return [x[i] - y[i] for i in range(n) if x[i] is not None and y[i] is not None]  # type: ignore[operator]
 
     def crit(v: List[Dict[str, Any]], fase: str) -> Dict[str, int]:
         return ensayos_hasta_criterio([bool(e["respondio"]) for e in v if e["fase"] == fase], seguidas)
 
     ti = {c: [t_ini(v) for v in vs] for c, vs in vidas.items()}
     n = min(len(ti["corto"]), len(ti["medio"]), len(ti["largo"]))
-    a = comparar_medias([ti["corto"][i] - ti["largo"][i] for i in range(n)], alfa, m_tasa)
-    curva = {"corto_menos_medio": comparar_medias([ti["corto"][i] - ti["medio"][i] for i in range(n)], alfa, m_tasa),
-             "medio_menos_largo": comparar_medias([ti["medio"][i] - ti["largo"][i] for i in range(n)], alfa, m_tasa)}
+    a = comparar_medias(dif(ti["corto"], ti["largo"]), alfa, m_tasa)
+    curva = {"corto_menos_medio": comparar_medias(dif(ti["corto"], ti["medio"]), alfa, m_tasa),
+             "medio_menos_largo": comparar_medias(dif(ti["medio"], ti["largo"]), alfa, m_tasa)}
     largo = vidas["largo"][:n]
     ca, ct = [crit(v, "A") for v in largo], [crit(v, "T") for v in largo]
     b = comparar_medias([float(ca[i]["L"] - ct[i]["L"]) for i in range(n)], alfa, m_ens)
@@ -466,8 +482,12 @@ def firmas_olvido(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str,
 
     a["veredicto"], b["veredicto"] = veredicto(a, pa), veredicto(b, pb)
     desde = comparar_medias([float(ca[i]["desde_inicio"] - ct[i]["desde_inicio"]) for i in range(n)], alfa, m_ens)
-    medias = {c: _r(sum(xs) / len(xs)) if xs else None for c, xs in ti.items()}
-    return {"olvido": {**a, "curva_informacion": curva, "T_ini_medias": medias},
+    validos = {c: [x for x in xs if x is not None] for c, xs in ti.items()}
+    medias = {c: _r(sum(xs) / len(xs)) if xs else None for c, xs in validos.items()}
+    extra: Dict[str, Any] = {}
+    if oportunidad:
+        extra["vidas_sin_oportunidad"] = {c: len(xs) - len(validos[c]) for c, xs in ti.items()}
+    return {"olvido": {**a, "curva_informacion": curva, "T_ini_medias": medias, **extra},
             "ahorro": {**b, "L_A_media": _r(sum(x["L"] for x in ca) / n) if n else None,
                        "L_T_media": _r(sum(x["L"] for x in ct) / n) if n else None,
                        "sin_criterio_A": sum(1 for x in ca if not x["criterio"]),

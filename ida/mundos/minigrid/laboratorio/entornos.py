@@ -161,6 +161,7 @@ class EntornoExtincion(MiniGridEnv):
                     "alimenta": v["alimenta"], "respondio": False, "latencia": None,
                     "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None}
             self.ensayos.append(fila)
+            self._acceso(fila)
             self._abierta = fila
             self.grid.set(*self.pos_comedero, FORMAS[self.forma](self.color))
         elif v is None and self._abierta is not None:
@@ -168,6 +169,14 @@ class EntornoExtincion(MiniGridEnv):
             self.grid.set(*self.pos_comedero, Wall())
         elif v is None:
             self.grid.set(*self.pos_comedero, Wall())
+
+    def _acceso(self, fila: Dict[str, Any]) -> None:
+        """Paso 4 (el olvido, iteración de diseño 3): el acceso al abrirse la ventana, solo para el instrumento (IdA no lo
+        lee): si el agente ve la casilla del comedero (``agent_sees``) y su distancia de Manhattan a ella."""
+        cx, cy = self.pos_comedero
+        ax, ay = (int(v) for v in self.agent_pos)
+        fila["comedero_a_la_vista"] = bool(self.agent_sees(cx, cy))
+        fila["distancia_comedero"] = abs(ax - cx) + abs(ay - cy)
 
     def responder(self, pos: Pos) -> None:
         """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana), si el comedero estaba a la vista
