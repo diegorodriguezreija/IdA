@@ -73,7 +73,9 @@ class Alimentarse(Definicion):
 
     **Paso 5b (F1-8): la prueba de lo nuevo crece con la privación (motivación de incentivo).** La probabilidad de probar
     una cosa nueva en un encuentro se multiplica por la urgencia ``u`` de la necesidad a la que sirve (la intensidad del
-    impulso, o ``Soma.hambre()``): ``u · p``, con ``p`` la de 3c-b (1 sin fuente conocida). La fuerza de una respuesta
+    impulso, o ``Soma.hambre()``): ``u · p``, con ``p`` la de 3c-b (1 sin fuente conocida). ``PRUEBA_MIN`` es el suelo
+    de ``p``, la parte que depende de lo aprendido sobre las fuentes, no de la probabilidad final ``u · p``, que con
+    ``u`` pequeña puede quedar por debajo de él. La fuerza de una respuesta
     apetitiva es el producto del impulso por lo aprendido (D × H, Hull, 1943); el valor de incentivo de lo que podría
     ser comida depende del estado fisiológico (Toates, 1986; Berridge, 2004). Con la necesidad apenas activa casi no se
     prueba lo nuevo y domina la exploración y la manipulación de los objetos, que no dependen de una privación
@@ -94,8 +96,9 @@ class Alimentarse(Definicion):
     prioridad = 10
     PRIMER_CONTACTO = True   # fase 1, bloque 1, principio 0 (False: ablación)
     INCENTIVO = True         # paso 5b (F1-8): la prueba de lo nuevo, por la urgencia de la necesidad (False: ablación)
-    # 3c-b: lo que nunca baja la prueba de lo nuevo. ε = 0,1, la exploración de referencia de una política ε-voraz (Sutton
-    # y Barto, 2018, 2.3): explotar casi siempre sin dejar de muestrear. Fijado antes de medir.
+    # 3c-b: el suelo de p, la parte aprendida de la prueba de lo nuevo (no de u · p, la probabilidad final). ε = 0,1, la
+    # exploración de referencia de una política ε-voraz (Sutton y Barto, 2018, 2.3): explotar casi siempre sin dejar de
+    # muestrear. Fijado antes de medir.
     PRUEBA_MIN = 0.1
 
     # --- iteración 2: decisiones por encuentro ---------------------------------------------------
