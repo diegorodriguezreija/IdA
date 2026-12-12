@@ -1,0 +1,65 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_crafter.py --pasos 20000 --semilla 32 --vista oficial --manual estricto --perfil Equilibrado --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_ch/crafter_rama_ch_32.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18)
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · CON linaje
+Mecanismos:    ninguno
+Presupuesto:   20000 pasos del entorno en 76 episodios (semilla base 32); 19413 latidos, 1.0302 primitivas por latido
+Rendimiento:   395.4 s total (19.77 ms por paso del entorno, 20.37 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score con linaje        : 11.71 %  (IC 95 %: [8.30, 14.58] %)
+Reward por episodio     : 5.0289 ± 3.1445
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            88.16 %  █████████████████
+  collect_drink           85.53 %  █████████████████
+  eat_cow                 76.32 %  ███████████████
+  defeat_zombie           72.37 %  ██████████████
+  place_table             56.58 %  ███████████
+  collect_sapling         50.00 %  ██████████
+  place_plant             27.63 %  █████
+  make_wood_pickaxe       26.32 %  █████
+  defeat_skeleton         21.05 %  ████
+  collect_stone           18.42 %  ███
+  place_stone             17.11 %  ███
+  collect_coal            11.84 %  ██
+  wake_up                 11.84 %  ██
+  make_wood_sword          9.21 %  █
+  place_furnace            7.89 %  █
+  make_stone_pickaxe       5.26 %  █
+  make_stone_sword         3.95 %  
+  collect_iron             1.32 %  
+  eat_plant                1.32 %  
+  collect_diamond          0.00 %  
+  make_iron_pickaxe        0.00 %  
+  make_iron_sword          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                    63 episodios ( 82.9 %)
+  sed                       6 episodios (  7.9 %)
+  flecha                    5 episodios (  6.6 %)
+  lava                      1 episodios (  1.3 %)
+  cortado por presupuesto    1 episodios (  1.3 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 76)
+  core.amplitud_agotada           40.033  [36.977, 43.089]  % latidos despiertos (n = 76)
+  core.uso_plazo                   0.467  [0.460, 0.474]  % del plazo (n = 76)
+  s1.confort                       0.253  [0.091, 0.414]  % latidos (n = 76)
+  s1.deficit_max                  46.671  [44.283, 49.060]  % (n = 76)
+  s1.dano_100                     56.040  [52.604, 59.476]  vitalidad / 100 latidos (n = 76)
+  s1.muerte_necesidad             18.421  [9.648, 27.195]  % vidas (n = 76)
+  s2.rpe_medio                     3.838  [3.429, 4.247]  balance (n = 76)
+  s2.rpe_tendencia                 2.786  [2.081, 3.491]  balance (n = 76)
+  s2.signo_primera                63.419  [56.635, 70.203]  % clases (n = 75)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           71.815  [64.713, 78.918]  % (n = 73)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 34)
+  s3.demostradas                   2.382  [2.144, 2.619]  proposiciones (n = 76)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 76)
+=================================================================
+
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_ch/crafter_rama_ch_32.json.gz

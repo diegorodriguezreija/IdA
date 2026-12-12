@@ -1,0 +1,66 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_crafter.py --pasos 20000 --semilla 33 --vista oficial --manual estricto --perfil Equilibrado --plazo-logico 40 --quiet --sin-herencia --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_sh/crafter_rama_sh_33.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18)
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · SIN herencia
+Mecanismos:    ninguno
+Presupuesto:   20000 pasos del entorno en 72 episodios (semilla base 33); 19440 latidos, 1.0288 primitivas por latido
+Rendimiento:   370.5 s total (18.52 ms por paso del entorno, 19.06 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score sin herencia      : 19.70 %  (IC 95 %: [16.54, 22.13] %)
+Reward por episodio     : 7.8042 ± 4.5622
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            95.83 %  ███████████████████
+  place_table             79.17 %  ███████████████
+  collect_drink           77.78 %  ███████████████
+  make_wood_pickaxe       68.06 %  █████████████
+  collect_sapling         63.89 %  ████████████
+  place_plant             62.50 %  ████████████
+  eat_cow                 61.11 %  ████████████
+  make_wood_sword         59.72 %  ███████████
+  collect_stone           54.17 %  ██████████
+  place_stone             52.78 %  ██████████
+  defeat_zombie           44.44 %  ████████
+  place_furnace           34.72 %  ██████
+  wake_up                 27.78 %  █████
+  make_stone_pickaxe      25.00 %  █████
+  collect_coal            23.61 %  ████
+  make_stone_sword        23.61 %  ████
+  defeat_skeleton         11.11 %  ██
+  collect_iron             4.17 %  
+  collect_diamond          0.00 %  
+  eat_plant                0.00 %  
+  make_iron_pickaxe        0.00 %  
+  make_iron_sword          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                    49 episodios ( 68.1 %)
+  sed                      13 episodios ( 18.1 %)
+  flecha                    5 episodios (  6.9 %)
+  hambre                    3 episodios (  4.2 %)
+  esqueleto                 1 episodios (  1.4 %)
+  cortado por presupuesto    1 episodios (  1.4 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 72)
+  core.amplitud_agotada           37.856  [35.144, 40.569]  % latidos despiertos (n = 72)
+  core.uso_plazo                   0.466  [0.460, 0.471]  % del plazo (n = 72)
+  s1.confort                       0.331  [0.126, 0.536]  % latidos (n = 72)
+  s1.deficit_max                  48.591  [45.480, 51.702]  % (n = 72)
+  s1.dano_100                     52.367  [47.836, 56.898]  vitalidad / 100 latidos (n = 72)
+  s1.muerte_necesidad             36.111  [24.938, 47.284]  % vidas (n = 72)
+  s2.rpe_medio                     2.760  [1.696, 3.824]  balance (n = 68)
+  s2.rpe_tendencia                 1.211  [0.234, 2.187]  balance (n = 57)
+  s2.signo_primera                58.873  [52.201, 65.546]  % clases (n = 71)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           82.178  [79.432, 84.924]  % (n = 70)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 23)
+  s3.demostradas                   1.611  [1.373, 1.849]  proposiciones (n = 72)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 72)
+=================================================================
+
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_sh/crafter_rama_sh_33.json.gz

@@ -1,0 +1,66 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_crafter.py --pasos 20000 --semilla 33 --vista oficial --manual estricto --perfil Equilibrado --plazo-logico 40 --quiet --sin-herencia --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_sh/crafter_main_sh_33.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_main)
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · SIN herencia
+Mecanismos:    ninguno
+Presupuesto:   20000 pasos del entorno en 70 episodios (semilla base 33); 19471 latidos, 1.0272 primitivas por latido
+Rendimiento:   359.1 s total (17.95 ms por paso del entorno, 18.44 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score sin herencia      : 19.92 %  (IC 95 %: [16.53, 22.73] %)
+Reward por episodio     : 7.8414 ± 4.6974
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            95.71 %  ███████████████████
+  place_table             80.00 %  ████████████████
+  collect_drink           78.57 %  ███████████████
+  make_wood_pickaxe       67.14 %  █████████████
+  collect_sapling         65.71 %  █████████████
+  place_plant             64.29 %  ████████████
+  eat_cow                 58.57 %  ███████████
+  make_wood_sword         58.57 %  ███████████
+  collect_stone           54.29 %  ██████████
+  place_stone             52.86 %  ██████████
+  defeat_zombie           41.43 %  ████████
+  place_furnace           32.86 %  ██████
+  wake_up                 31.43 %  ██████
+  make_stone_pickaxe      27.14 %  █████
+  make_stone_sword        25.71 %  █████
+  collect_coal            21.43 %  ████
+  defeat_skeleton         12.86 %  ██
+  collect_iron             4.29 %  
+  collect_diamond          0.00 %  
+  eat_plant                0.00 %  
+  make_iron_pickaxe        0.00 %  
+  make_iron_sword          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                    48 episodios ( 68.6 %)
+  sed                       9 episodios ( 12.9 %)
+  hambre                    7 episodios ( 10.0 %)
+  flecha                    4 episodios (  5.7 %)
+  esqueleto                 1 episodios (  1.4 %)
+  cortado por presupuesto    1 episodios (  1.4 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 70)
+  core.amplitud_agotada           37.562  [34.935, 40.189]  % latidos despiertos (n = 70)
+  core.uso_plazo                   0.465  [0.460, 0.471]  % del plazo (n = 70)
+  s1.confort                       0.336  [0.126, 0.546]  % latidos (n = 70)
+  s1.deficit_max                  49.203  [45.707, 52.700]  % (n = 70)
+  s1.dano_100                     51.137  [46.263, 56.012]  vitalidad / 100 latidos (n = 70)
+  s1.muerte_necesidad             38.571  [27.086, 50.057]  % vidas (n = 70)
+  s2.rpe_medio                     2.641  [1.573, 3.708]  balance (n = 68)
+  s2.rpe_tendencia                 0.734  [-0.174, 1.641]  balance (n = 55)
+  s2.signo_primera                59.155  [52.030, 66.280]  % clases (n = 69)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           82.313  [79.533, 85.092]  % (n = 68)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 21)
+  s3.demostradas                   1.657  [1.415, 1.899]  proposiciones (n = 70)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 70)
+=================================================================
+
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/humo_crafter_sh/crafter_main_sh_33.json.gz

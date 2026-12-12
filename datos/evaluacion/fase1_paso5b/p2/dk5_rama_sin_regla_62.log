@@ -1,0 +1,3 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe C:/Users/aline/Documents/diego/IdA/tmp/p5b/scripts/diag_f18.py C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18 C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/p2/dk5_rama_sin_regla_62.json --semilla 62 --episodios 200 --sin-manual --plazo-logico 40 --sin-regla
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18)
+MiniGrid-DoorKey-5x5-v0 s62 ['sin_regla']: éxito 49.5 % (99/200), cortados 0 -> C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/p2/dk5_rama_sin_regla_62.json.gz

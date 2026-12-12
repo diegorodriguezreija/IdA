@@ -1,0 +1,7 @@
+MiniGrid-DoorKey-5x5-v0 s31 []: éxito 67.0 % (134/200), cortados 0 -> t1/dk5_ref_31.json.gz
+MiniGrid-DoorKey-5x5-v0 s31 []: éxito 51.0 % (102/200), cortados 0 -> t1/dk5_main_31.json.gz
+MiniGrid-DoorKey-5x5-v0 s31 ['sin_primer_contacto']: éxito 76.0 % (152/200), cortados 0 -> t1/dk5_main_sinpc_31.json.gz
+MiniGrid-DoorKey-5x5-v0 s32 []: éxito 52.0 % (104/200), cortados 0 -> t1/dk5_main_32.json.gz
+MiniGrid-DoorKey-5x5-v0 s32 []: éxito 69.5 % (139/200), cortados 0 -> t1/dk5_ref_32.json.gz
+MiniGrid-DoorKey-5x5-v0 s32 ['sin_primer_contacto']: éxito 78.0 % (156/200), cortados 0 -> t1/dk5_main_sinpc_32.json.gz
+FIN

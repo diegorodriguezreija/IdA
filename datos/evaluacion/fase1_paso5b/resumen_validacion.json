@@ -1,0 +1,779 @@
+{
+ "P1": {
+  "rama": {
+   "exitos": 261,
+   "episodios": 400,
+   "tasa": 65.2,
+   "cortados": 0,
+   "por_semilla": {
+    "dk5_rama_61": [
+     135,
+     200,
+     67.5,
+     0
+    ],
+    "dk5_rama_62": [
+     126,
+     200,
+     63.0,
+     0
+    ]
+   },
+   "cumple": true
+  },
+  "main_info": {
+   "exitos": 200,
+   "episodios": 400,
+   "tasa": 50.0,
+   "cortados": 0,
+   "por_semilla": {
+    "dk5_main_61": [
+     101,
+     200,
+     50.5,
+     0
+    ],
+    "dk5_main_62": [
+     99,
+     200,
+     49.5,
+     0
+    ]
+   }
+  },
+  "umbral": "≥ 65 %"
+ },
+ "P2": {
+  "rama_sin_regla": {
+   "exitos": 200,
+   "episodios": 400,
+   "tasa": 50.0,
+   "cortados": 0,
+   "por_semilla": {
+    "dk5_rama_sin_regla_61": [
+     101,
+     200,
+     50.5,
+     0
+    ],
+    "dk5_rama_sin_regla_62": [
+     99,
+     200,
+     49.5,
+     0
+    ]
+   },
+   "cumple": true
+  },
+  "umbral": "≤ 58 %"
+ },
+ "P3": {
+  "tareas": {
+   "31|con|MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-FourRooms-v0": [
+    74.0,
+    72.0,
+    -2.0
+   ],
+   "31|sin|MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-FourRooms-v0": [
+    54.0,
+    62.0,
+    8.0
+   ],
+   "31|con|MiniGrid-DoorKey-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-DoorKey-6x6-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-DoorKey-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-Unlock-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-UnlockPickup-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-KeyCorridorS3R1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-KeyCorridorS3R2-v0": [
+    42.0,
+    38.0,
+    -4.0
+   ],
+   "31|sin|MiniGrid-DoorKey-5x5-v0": [
+    54.0,
+    74.0,
+    20.0
+   ],
+   "31|sin|MiniGrid-DoorKey-6x6-v0": [
+    86.0,
+    90.0,
+    4.0
+   ],
+   "31|sin|MiniGrid-DoorKey-8x8-v0": [
+    92.0,
+    90.0,
+    -2.0
+   ],
+   "31|sin|MiniGrid-Unlock-v0": [
+    46.0,
+    52.0,
+    6.0
+   ],
+   "31|sin|MiniGrid-UnlockPickup-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-KeyCorridorS3R1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-KeyCorridorS3R2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|con|MiniGrid-LavaGapS7-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-DistShift1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-DistShift2-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "31|con|MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-LavaGapS7-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-DistShift1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-DistShift2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "31|sin|MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "32|con|MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-FourRooms-v0": [
+    78.0,
+    80.0,
+    2.0
+   ],
+   "32|sin|MiniGrid-Empty-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-Empty-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-Empty-16x16-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-FourRooms-v0": [
+    48.0,
+    50.0,
+    2.0
+   ],
+   "32|con|MiniGrid-DoorKey-5x5-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-DoorKey-6x6-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-DoorKey-8x8-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-Unlock-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-UnlockPickup-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-KeyCorridorS3R1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-KeyCorridorS3R2-v0": [
+    36.0,
+    36.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-DoorKey-5x5-v0": [
+    54.0,
+    76.0,
+    22.0
+   ],
+   "32|sin|MiniGrid-DoorKey-6x6-v0": [
+    84.0,
+    82.0,
+    -2.0
+   ],
+   "32|sin|MiniGrid-DoorKey-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-Unlock-v0": [
+    50.0,
+    52.0,
+    2.0
+   ],
+   "32|sin|MiniGrid-UnlockPickup-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-KeyCorridorS3R1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-KeyCorridorS3R2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|con|MiniGrid-LavaGapS7-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-DistShift1-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-DistShift2-v0": [
+    100.0,
+    100.0,
+    0.0
+   ],
+   "32|con|MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-LavaGapS7-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-DistShift1-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-DistShift2-v0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-Dynamic-Obstacles-8x8-v0": [
+    90.0,
+    90.0,
+    0.0
+   ]
+  },
+  "cortados": 0,
+  "peor_por_semilla": {
+   "31": -4.0,
+   "32": -2.0
+  },
+  "doorkey8_unlock_sin": {
+   "31|sin|MiniGrid-DoorKey-8x8-v0": [
+    92.0,
+    90.0,
+    -2.0
+   ],
+   "31|sin|MiniGrid-Unlock-v0": [
+    46.0,
+    52.0,
+    6.0
+   ],
+   "32|sin|MiniGrid-DoorKey-8x8-v0": [
+    94.0,
+    94.0,
+    0.0
+   ],
+   "32|sin|MiniGrid-Unlock-v0": [
+    50.0,
+    52.0,
+    2.0
+   ]
+  },
+  "marcadas_mas_de_5pp": [],
+  "cumple": true
+ },
+ "P4": {
+  "sin_herencia": {
+   "31": {
+    "score_main": 19.86,
+    "score_rama": 19.36,
+    "ratio": 0.975,
+    "episodios": [
+     69,
+     73
+    ],
+    "logros_desaparecidos": [],
+    "dif_episodios_por_logro": {
+     "collect_coal": 2.0,
+     "collect_diamond": 0.0,
+     "collect_drink": 2.0,
+     "collect_iron": -3.0,
+     "collect_sapling": 4.0,
+     "collect_stone": 2.0,
+     "collect_wood": 4.0,
+     "defeat_skeleton": 2.0,
+     "defeat_zombie": 0.0,
+     "eat_cow": 3.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": -1.0,
+     "make_stone_sword": -2.0,
+     "make_wood_pickaxe": 4.0,
+     "make_wood_sword": 4.0,
+     "place_furnace": 1.0,
+     "place_plant": 4.0,
+     "place_stone": 2.0,
+     "place_table": 3.0,
+     "wake_up": 0.0
+    },
+    "logros_con_3_o_mas_episodios_menos": [
+     "collect_iron"
+    ],
+    "muertes_main": {
+     "zombi": 51,
+     "sed": 5,
+     "flecha": 5,
+     "hambre": 7,
+     "cortado por presupuesto": 1
+    },
+    "muertes_rama": {
+     "zombi": 53,
+     "flecha": 7,
+     "sed": 5,
+     "hambre": 7,
+     "cortado por presupuesto": 1
+    },
+    "cortados": [
+     0,
+     0
+    ],
+    "commits": [
+     "1f4a64b",
+     "18b6f03"
+    ],
+    "cumple": true
+   },
+   "32": {
+    "score_main": 24.75,
+    "score_rama": 24.82,
+    "ratio": 1.003,
+    "episodios": [
+     69,
+     69
+    ],
+    "logros_desaparecidos": [],
+    "dif_episodios_por_logro": {
+     "collect_coal": -3.0,
+     "collect_diamond": 0.0,
+     "collect_drink": -2.0,
+     "collect_iron": 0.0,
+     "collect_sapling": -1.0,
+     "collect_stone": -1.0,
+     "collect_wood": 0.0,
+     "defeat_skeleton": 2.0,
+     "defeat_zombie": 4.0,
+     "eat_cow": -2.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": 0.0,
+     "make_stone_sword": -1.0,
+     "make_wood_pickaxe": 0.0,
+     "make_wood_sword": 0.0,
+     "place_furnace": 4.0,
+     "place_plant": -1.0,
+     "place_stone": 0.0,
+     "place_table": 0.0,
+     "wake_up": 0.0
+    },
+    "logros_con_3_o_mas_episodios_menos": [
+     "collect_coal"
+    ],
+    "muertes_main": {
+     "zombi": 49,
+     "hambre": 9,
+     "sed": 5,
+     "flecha": 5,
+     "cortado por presupuesto": 1
+    },
+    "muertes_rama": {
+     "zombi": 45,
+     "hambre": 10,
+     "flecha": 7,
+     "sed": 6,
+     "cortado por presupuesto": 1
+    },
+    "cortados": [
+     0,
+     0
+    ],
+    "commits": [
+     "1f4a64b",
+     "18b6f03"
+    ],
+    "cumple": true
+   },
+   "33": {
+    "score_main": 19.92,
+    "score_rama": 19.7,
+    "ratio": 0.989,
+    "episodios": [
+     70,
+     72
+    ],
+    "logros_desaparecidos": [],
+    "dif_episodios_por_logro": {
+     "collect_coal": 2.0,
+     "collect_diamond": 0.0,
+     "collect_drink": 1.0,
+     "collect_iron": -0.0,
+     "collect_sapling": 0.0,
+     "collect_stone": 1.0,
+     "collect_wood": 2.0,
+     "defeat_skeleton": -1.0,
+     "defeat_zombie": 3.0,
+     "eat_cow": 3.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": -1.0,
+     "make_stone_sword": -1.0,
+     "make_wood_pickaxe": 2.0,
+     "make_wood_sword": 2.0,
+     "place_furnace": 2.0,
+     "place_plant": -0.0,
+     "place_stone": 1.0,
+     "place_table": 1.0,
+     "wake_up": -2.0
+    },
+    "logros_con_3_o_mas_episodios_menos": [],
+    "muertes_main": {
+     "zombi": 48,
+     "hambre": 7,
+     "esqueleto": 1,
+     "sed": 9,
+     "flecha": 4,
+     "cortado por presupuesto": 1
+    },
+    "muertes_rama": {
+     "zombi": 49,
+     "hambre": 3,
+     "esqueleto": 1,
+     "sed": 13,
+     "flecha": 5,
+     "cortado por presupuesto": 1
+    },
+    "cortados": [
+     0,
+     0
+    ],
+    "commits": [
+     "1f4a64b",
+     "18b6f03"
+    ],
+    "cumple": true
+   }
+  },
+  "cumple": true
+ },
+ "P4_con_herencia_info": {
+  "31": {
+   "score_main": 11.32,
+   "score_rama": 7.5,
+   "ratio": 0.663,
+   "episodios": [
+    66,
+    74
+   ],
+   "logros_desaparecidos": [],
+   "dif_episodios_por_logro": {
+    "collect_coal": -1.0,
+    "collect_diamond": 0.0,
+    "collect_drink": 9.0,
+    "collect_iron": 0.0,
+    "collect_sapling": 3.0,
+    "collect_stone": -8.0,
+    "collect_wood": 2.0,
+    "defeat_skeleton": 0.0,
+    "defeat_zombie": 7.0,
+    "eat_cow": 5.0,
+    "eat_plant": 0.0,
+    "make_iron_pickaxe": 0.0,
+    "make_iron_sword": 0.0,
+    "make_stone_pickaxe": -4.0,
+    "make_stone_sword": -2.0,
+    "make_wood_pickaxe": -11.0,
+    "make_wood_sword": -7.0,
+    "place_furnace": -2.0,
+    "place_plant": 3.0,
+    "place_stone": -4.0,
+    "place_table": -18.0,
+    "wake_up": -6.0
+   },
+   "logros_con_3_o_mas_episodios_menos": [
+    "collect_stone",
+    "make_stone_pickaxe",
+    "make_wood_pickaxe",
+    "make_wood_sword",
+    "place_stone",
+    "place_table",
+    "wake_up"
+   ],
+   "muertes_main": {
+    "zombi": 50,
+    "flecha": 6,
+    "sed": 4,
+    "hambre": 5,
+    "cortado por presupuesto": 1
+   },
+   "muertes_rama": {
+    "zombi": 66,
+    "flecha": 1,
+    "sed": 2,
+    "hambre": 3,
+    "desgaste": 1,
+    "cortado por presupuesto": 1
+   },
+   "cortados": [
+    0,
+    0
+   ],
+   "commits": [
+    "1f4a64b",
+    "18b6f03"
+   ],
+   "cumple": false
+  },
+  "32": {
+   "score_main": 11.5,
+   "score_rama": 11.71,
+   "ratio": 1.018,
+   "episodios": [
+    72,
+    76
+   ],
+   "logros_desaparecidos": [],
+   "dif_episodios_por_logro": {
+    "collect_coal": 3.0,
+    "collect_diamond": 0.0,
+    "collect_drink": 1.0,
+    "collect_iron": 1.0,
+    "collect_sapling": 5.0,
+    "collect_stone": 0.0,
+    "collect_wood": 1.0,
+    "defeat_skeleton": 3.0,
+    "defeat_zombie": 2.0,
+    "eat_cow": 6.0,
+    "eat_plant": 0.0,
+    "make_iron_pickaxe": 0.0,
+    "make_iron_sword": 0.0,
+    "make_stone_pickaxe": -2.0,
+    "make_stone_sword": -2.0,
+    "make_wood_pickaxe": 3.0,
+    "make_wood_sword": 0.0,
+    "place_furnace": -0.0,
+    "place_plant": 1.0,
+    "place_stone": 2.0,
+    "place_table": 6.0,
+    "wake_up": -2.0
+   },
+   "logros_con_3_o_mas_episodios_menos": [],
+   "muertes_main": {
+    "zombi": 57,
+    "sed": 3,
+    "hambre": 7,
+    "flecha": 4,
+    "cortado por presupuesto": 1
+   },
+   "muertes_rama": {
+    "zombi": 63,
+    "sed": 6,
+    "flecha": 5,
+    "lava": 1,
+    "cortado por presupuesto": 1
+   },
+   "cortados": [
+    0,
+    0
+   ],
+   "commits": [
+    "1f4a64b",
+    "18b6f03"
+   ],
+   "cumple": true
+  },
+  "33": {
+   "score_main": 6.84,
+   "score_rama": 9.94,
+   "ratio": 1.453,
+   "episodios": [
+    84,
+    74
+   ],
+   "logros_desaparecidos": [],
+   "dif_episodios_por_logro": {
+    "collect_coal": 4.0,
+    "collect_diamond": 0.0,
+    "collect_drink": 13.0,
+    "collect_iron": 0.0,
+    "collect_sapling": -4.0,
+    "collect_stone": 12.0,
+    "collect_wood": 0.0,
+    "defeat_skeleton": 5.0,
+    "defeat_zombie": -11.0,
+    "eat_cow": -8.0,
+    "eat_plant": 0.0,
+    "make_iron_pickaxe": 0.0,
+    "make_iron_sword": 0.0,
+    "make_stone_pickaxe": -0.0,
+    "make_stone_sword": -1.0,
+    "make_wood_pickaxe": 14.0,
+    "make_wood_sword": 3.0,
+    "place_furnace": 1.0,
+    "place_plant": -5.0,
+    "place_stone": 4.0,
+    "place_table": 5.0,
+    "wake_up": 7.0
+   },
+   "logros_con_3_o_mas_episodios_menos": [
+    "collect_sapling",
+    "defeat_zombie",
+    "eat_cow",
+    "place_plant"
+   ],
+   "muertes_main": {
+    "zombi": 64,
+    "hambre": 4,
+    "sed": 13,
+    "flecha": 2,
+    "cortado por presupuesto": 1
+   },
+   "muertes_rama": {
+    "zombi": 61,
+    "flecha": 3,
+    "lava": 1,
+    "sed": 6,
+    "hambre": 2,
+    "cortado por presupuesto": 1
+   },
+   "cortados": [
+    0,
+    0
+   ],
+   "commits": [
+    "1f4a64b",
+    "18b6f03"
+   ],
+   "cumple": true
+  }
+ }
+}

@@ -1,0 +1,4 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --entorno MiniGrid-DoorKey-5x5-v0 --episodios 200 --semilla 61 --plazo-logico 40 --quiet --sin-manual --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/p1/dk5_main_61.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_main)
+MiniGrid-DoorKey-5x5-v0: éxito 50.5 % (101/200, IC 95 % [43.6, 57.4]), recompensa media 0.249, pasos medios 194.73 (en éxitos 140.554), latidos medios 88.465, causas {'meta': 101, 'tiempo': 99}, latidos cortados 0, 2.86 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/p1/dk5_main_61.json.gz
