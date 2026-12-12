@@ -21,7 +21,9 @@ semilla por episodio). ``--plazo-logico OPS``: guillotina lógica (la misma vida
 Semillas (``docs/PROTOCOLO_MINIGRID.md``, apartado 3): 31 y 32 de desarrollo, 41 y 42 de validación (43 y 44 cuando se
 gasten; 51–52 gastadas; 59–60 disponibles). Las 3000 a 3009 (bloque ``g5``) ya están gastadas (G5 bloques A y B) y se
 rechazan siempre, incluso con ``--semilla-reservada g5``. Las 3100 a 3109 (bloque ``linaje``) están reservadas y solo
-se ejecutan con ``--semilla-reservada linaje``, que queda escrita en el JSON (``semilla_reservada: "linaje"``). Las de
+se ejecutan con ``--semilla-reservada linaje``, que queda escrita en el JSON (``semilla_reservada: "linaje"``); las
+3110 a 3119 (bloque ``linaje_3110``, la siguiente evaluación reservada del linaje), igual con
+``--semilla-reservada linaje_3110``. Las de
 validación ya gastadas (41, 42, 51 y 52; ``docs/PUERTAS_CONDUCTA.md``, apartado 5) se rechazan salvo con
 ``--semilla-gastada``. Las tareas reservadas del apartado 4 (``TAREAS_RESERVADAS``) solo se ejecutan con
 ``--reservada``.
@@ -98,6 +100,7 @@ EQUILIBRADO = {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, 
 BLOQUES_RESERVADOS = {
     "g5": range(3000, 3010),
     "linaje": range(3100, 3110),
+    "linaje_3110": range(3110, 3120),   # segunda evaluación reservada del linaje (HOJA_DE_RUTA: fin de la fase 1)
 }
 BLOQUES_RESERVADOS_GASTADOS = ("g5",)   # A y B ya medidos (docs/PUERTAS_CONDUCTA.md, apartado 5)
 RESERVADAS = tuple(s for r in BLOQUES_RESERVADOS.values() for s in r)
@@ -344,7 +347,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="Admite una semilla de validación ya gastada (41, 42, 51 y 52), que no vuelve a decidir: "
                              "ver docs/PUERTAS_CONDUCTA.md, apartado 5")
     parser.add_argument("--semilla-reservada", choices=tuple(BLOQUES_RESERVADOS.keys()), default=None,
-                        help="Abre un bloque de semillas reservadas: g5 (3000–3009, ya gastado) o linaje (3100–3109); "
+                        help="Abre un bloque de semillas reservadas: g5 (3000–3009, ya gastado), linaje (3100–3109) o "
+                             "linaje_3110 (3110–3119); "
                              "queda en el JSON")
     parser.add_argument("--manual-ablacion", choices=MODOS_ABLACION, default=None,
                         help="G5, curva de ablación (PROTOCOLO_G5.md, 3.1): 50 (corte semántico) o falso (P02 invertido)")
