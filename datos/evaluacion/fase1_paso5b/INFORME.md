@@ -250,3 +250,57 @@ Las dos están fuera de [10 %, 90 %], así que no escribí ninguna en `PROTOCOLO
 ### 8.6 Commits de la iteración 2
 
 `b968d3d` (script del diagnóstico, criterio fijado), `6e3bd92` (variante del suelo), `bd86667` (resultado del diagnóstico), `4e0123f` (docstring sin Pliner), `4f518fd` (datos del suelo y del linaje), y el de este informe.
+
+## 9. Iteración 3, parte 1: alinear la adquisición con el primer contacto. Resultado: PARAR
+
+La regla de conducta no cambia. El docstring de `Alimentarse` aclara que `PRUEBA_MIN` es el suelo de `p` y no de `u · p` (`c580622`, solo texto). No se cambió el instrumento (`herramientas/laboratorio*.py` y las especificaciones siguen igual) y no se lanzó la parte 2.
+
+**Diseño, fijado antes de medir** en `it3/alineacion.py` (`f324b4b`; docstring del fichero):
+
+- **Sintético «tardío».** No responde a nada hasta la ventana L de la fuente. En esa ventana responde a la fuente (el primer contacto) y desde ahí sigue un modelo de la especificación, solo sobre la fuente:
+  - «sin aprendizaje»: la habituación de la especificación (factor 0,75, tau 300, q 0,02–0,6);
+  - «positivo»: el Bouton de la especificación (alfa 0,3, beta 0,35, tau 150, q 0,2–0,9).
+- **Vidas:** latencias 1, 3, 5 y 8; 60 vidas por latencia (semillas 31 y 32, la derivación del instrumento); condición normal. La referencia al azar se volvió a correr igual que en el instrumento.
+- **Adquisición alineada:**
+  - Ensayo del contacto: el último de A cuyo `inicio` es ≤ `primer_contacto.paso`. La posición 0 es el contacto mismo.
+  - Laboratorio: A_fin_al son las posiciones 1–4 (mínimo de 5 ensayos alineados).
+  - Cámara: A_ini_al son las posiciones 1–4 y A_fin_al las 5–8 (mínimo 9). La palanca se mide en las ventanas de A_fin_al.
+  - Una vida sin contacto en A o con menos ensayos alineados que el mínimo queda censurada.
+  - Mismo estadístico y mismo alfa que ahora (Wilcoxon, IC 95 %, margen 0,15; Holm en la cámara).
+
+**Resultados** (`it3/sinteticos/alineacion_resultado.json`; 0 latidos cortados, son sintéticos):
+
+| Puerta | Mundo | L = 1 | L = 3 | L = 5 | L = 8 | Cumple |
+|---|---|---|---|---|---|---|
+| S1, sin aprendizaje, instrumento actual | Laboratorio | aparece (0,092) | no aparece (0,063) | **aparece** (0,092) | **aparece** (0,238) | **SÍ** |
+| | Cámara (subida en A) | no aparece (−0,367) | no aparece (−0,204) | **aparece** (+0,179) | **aparece** (+0,271) | |
+| S2, sin aprendizaje, alineada | Laboratorio | aparece | aparece | aparece | aparece | **NO** |
+| | Cámara | no aparece | no aparece | censurada 60/60 | censurada 60/60 | |
+| S3, positivo, alineada | Laboratorio | aparece | aparece | aparece | aparece | **NO** |
+| | Cámara | aparece | aparece | censurada 60/60 | censurada 60/60 | |
+| S4, sintéticos existentes, adquisición alineada | Laboratorio | positivo y borrado aparecen (9/60 censuradas); habituación aparece («libre»); azar no aparece (20/60). Referencia: 26/60 censuradas | | | | sí |
+| | Cámara | positivo y borrado aparecen (25/60 censuradas); habituación no aparece (15/60); azar no aparece (0/60) | | | | |
+
+Cifras de la alineada:
+
+- **Laboratorio, sin aprendizaje:** A_fin_al − azar = 0,287, IC [0,209; 0,365], p 5·10⁻⁶, igual en las 4 latencias. Positivo: 0,500 [0,391; 0,610].
+- **Cámara, sin aprendizaje (L = 1 y 3):** subida −0,125 y −0,121; discriminación +0,146 y +0,150. Positivo: subida +0,196 [0,115; 0,277]; discriminación +0,696.
+
+S4 se comprobó solo para la adquisición: es la única firma que cambia de definición.
+
+**Lectura.** El defecto existe: con el instrumento actual, el sintético sin aprendizaje da «aparece» con latencias tardías en los dos mundos (S1). La alineación lo vuelve independiente de la latencia, pero no lo arregla.
+
+- **Laboratorio.** El sintético que responde a lo nuevo y decae da «aparece» tras el contacto con cualquier latencia. La comparación con el azar no separa aprender de responder a lo nuevo. Es lo mismo que la especificación ya declara para la habituación (`esperado.habituacion.adquisicion` = «libre»), y con el instrumento actual da también «aparece» con L = 1.
+- **Laboratorio, efecto aritmético.** Con 12 ensayos en A y k = 4, la ventana alineada con L = 8 son exactamente los ensayos 9–12, la misma que usa hoy el instrumento. Ninguna alineación que no censure L = 8 puede cumplir a la vez S1 y S2 en L = 8.
+- **Cámara.** Para no solapar A_ini y A_fin hacen falta 9 ensayos alineados. Las latencias 5 y 8 quedan censuradas, y S2 y S3 no pueden cumplirse con las 4 latencias. Con ventanas solapadas (mínimo 5), la posición 0 (el contacto, que siempre es una respuesta) haría negativa la subida también en el positivo.
+- **Censura con los sintéticos existentes.** Es alta: 26 de 60 vidas de la referencia al azar en el laboratorio y 25 de 60 del positivo en la cámara.
+
+**Opciones, sin ejecutar** (decide el director):
+
+1. En el laboratorio, medir la adquisición como la cámara: subida dentro de lo alineado o discriminación frente a un objeto inerte, no frente al azar. Exige un objeto de control en el laboratorio de MiniGrid.
+2. Alargar A (más de 12 ensayos), para que quepan las ventanas alineadas con L = 8.
+3. Reducir las latencias de la prueba sintética a las que caben en A.
+
+Todas cambian el instrumento o la prueba fijada, así que no he aplicado ninguna.
+
+**Commits:** `c580622` (docstring), `f324b4b` (diseño y script, antes de medir) y el de los datos y este informe. P5', V1, V2 y V3 no se midieron.
