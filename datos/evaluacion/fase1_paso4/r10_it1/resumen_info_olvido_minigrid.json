@@ -1,0 +1,124 @@
+{
+ "prueba": "olvido",
+ "mundo": "minigrid",
+ "hash_especificacion": "090e1ccc6fe3743e8db76588715227403b53c03c504924f17bca5a60dd8e99d5",
+ "iteracion_diseno": 2,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "9ff5ec4ae5da62a63ca0e3f9fc0aca4efaac22cc",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 19:08"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "9ff5ec4ae5da62a63ca0e3f9fc0aca4efaac22cc",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 19:08"
+  }
+ ],
+ "agentes": {
+  "ida_sin_r10": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.2852,
+     "ic95": [
+      0.2323,
+      0.3381
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.0889,
+       "ic95": [
+        0.0322,
+        0.1456
+       ],
+       "p": 0.057881,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.1963,
+       "ic95": [
+        0.1316,
+        0.261
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.7296,
+      "medio": 0.6407,
+      "largo": 0.4444
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 2.0556,
+     "ic95": [
+      1.464,
+      2.6471
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 5.2389,
+     "L_T_media": 3.1833,
+     "sin_criterio_A": 34,
+     "sin_criterio_T": 5,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 2.2944,
+      "ic95": [
+       1.74,
+       2.8489
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 180,
+  "wilcoxon_dz_0_5": 1.0
+ }
+}

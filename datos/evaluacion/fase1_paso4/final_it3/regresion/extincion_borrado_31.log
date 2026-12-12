@@ -1,0 +1,3 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --prueba extincion --agente borrado --semilla 31 --plazo-logico 40 --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/paso4/it4f/regresion/extincion_borrado_31.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/ida-p4)
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/paso4/it4f/regresion/extincion_borrado_31.json.gz

@@ -1,0 +1,12 @@
+8 trabajos, 3 en paralelo, datos en C:/Users/aline/Documents/diego/IdA/tmp/paso4/it3
+22:37:55 olvido_positivo_31: rc=0 240s
+22:37:55 olvido_sin_olvido_31: rc=0 241s
+22:37:55 olvido_borrado_31: rc=0 241s
+22:41:46 olvido_sin_olvido_32: rc=0 231s
+22:41:47 olvido_positivo_32: rc=0 232s
+22:41:48 olvido_azar_31: rc=0 234s
+22:45:34 olvido_borrado_32: rc=0 228s
+22:45:37 olvido_azar_32: rc=0 230s
+FIN OK
+
+[exited with code 0]

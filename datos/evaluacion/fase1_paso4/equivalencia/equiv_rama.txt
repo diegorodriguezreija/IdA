@@ -1,0 +1,72 @@
+constantes.s3.demostradas.ic_95[0]: 1.1147 → 0.9374
+constantes.s3.demostradas.ic_95[1]: 2.171 → 1.9197
+constantes.s3.demostradas.media: 1.6429 → 1.4286
+por_episodio[1].constantes.s3.demostradas: 2 → 1
+por_episodio[10].constantes.s3.demostradas: 3 → 1
+atribucion.pares.ninguna->ninguna: 8 → 7
+atribucion.pares.zombi->zombi: 44 → 46
+causas_muerte.hambre: 1 → <no presente en actual>
+causas_muerte.zombi: 11 → 12
+constantes.core.amplitud_agotada.ic_95[0]: 30.1925 → 31.1134
+constantes.core.amplitud_agotada.ic_95[1]: 45.7852 → 47.3362
+constantes.core.amplitud_agotada.media: 37.9889 → 39.2248
+constantes.core.uso_plazo.ic_95[0]: 0.4456 → 0.4481
+constantes.core.uso_plazo.ic_95[1]: 0.4685 → 0.4721
+constantes.core.uso_plazo.media: 0.4571 → 0.4601
+constantes.s1.confort.ic_95[0]: -0.0784 → -0.0974
+constantes.s1.confort.ic_95[1]: 0.2419 → 0.3002
+constantes.s1.confort.media: 0.0817 → 0.1014
+constantes.s1.dano_100.ic_95[0]: 38.6093 → 45.7107
+constantes.s1.dano_100.ic_95[1]: 59.8508 → 60.0822
+constantes.s1.dano_100.media: 49.2301 → 52.8964
+constantes.s1.deficit_max.ic_95[0]: 33.4689 → 37.2652
+constantes.s1.deficit_max.ic_95[1]: 49.0731 → 48.9786
+constantes.s1.deficit_max.media: 41.271 → 43.1219
+constantes.s2.rpe_medio.ic_95[0]: 1.0372 → 0.8884
+atribucion.credito_medio.esqueleto: <no presente en base> → 0.5164
+atribucion.credito_medio.flecha: 0.25 → 0.1667
+atribucion.credito_medio.zombi: 1.0 → 0.9737
+atribucion.pares.esqueleto->esqueleto: <no presente en base> → 2
+atribucion.pares.flecha->flecha: 2 → 1
+atribucion.pares.flecha->ninguna: 2 → 4
+atribucion.pares.flecha->zombi: <no presente en base> → 1
+atribucion.pares.ninguna->ninguna: 21 → 17
+atribucion.pares.zombi->ninguna: <no presente en base> → 1
+atribucion.pares.zombi->zombi: 32 → 37
+causas_creidas.desgaste: <no presente en base> → 1
+causas_creidas.flecha: <no presente en base> → 1
+causas_creidas.hambre: 2 → 1
+causas_creidas.sed: 3 → 2
+causas_creidas.zombi: 4 → 6
+causas_muerte.flecha: <no presente en base> → 2
+causas_muerte.sed: 3 → 1
+causas_muerte.zombi: 5 → 7
+constantes.core.amplitud_agotada.ic_95[0]: 27.2994 → 25.691
+constantes.core.amplitud_agotada.ic_95[1]: 38.1242 → 39.1421
+: longitud 10 → 12
+[0].previos[0].confianza: 0.494 → 0.495
+[0].previos[2].confianza: 0.494 → 0.499
+[0].previos[7].confianza: 0.494 → 0.498
+[0].proposiciones[1].confianza: 0.778 → 0.779
+[0].proposiciones[2].confianza: 0.776 → 0.783
+[1].linea_base: {'hambre': 0.0, 'sed': 0.0, 'cansancio': 0.0, 'salud': 0.0094, 'cobijo': 0.6513} → <no presente en actual>
+[1].peligros.dano.flecha: {'n': 2, 'media': 0.0} → <no presente en actual>
+[1].peligros.dano.zombi.media: 24.442 → 33.33
+[1].peligros.dano.zombi.n: 5 → 3
+[1].peligros.dano_golpe.zombi.n: 7 → 5
+[1].peligros.derribos.zombi: longitud 3 → 2
+[1].peligros.emision: longitud 8 → 6
+[1].peligros.emision[1].esperado: 0.1429 → 0.2629
+[1].peligros.emision[1].junto: 2 → 3
+[1].peligros.emision[1].n: 2 → 3
+[1].peligros.emision[2].esperado: 0.3587 → 0.5587
+[1].peligros.emision[2].junto: 0 → 1
+[1].peligros.emision[2].n: 3 → 5
+[1].peligros.emision[5].esperado: 0.3594 → 0.2794
+minimo: semilla 2, latido 64: decisión 'COGER' -> 'MOVER' | semilla 3, latido 386: decisión 'COGER' -> 'ESPERAR'
+archivos: semilla 1, latido 20: decisión 'COGER' -> 'ESPERAR' | semilla 2, latido 144: objetivo 'Bosque' -> 'Llanura'
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA
+rc equiv 1

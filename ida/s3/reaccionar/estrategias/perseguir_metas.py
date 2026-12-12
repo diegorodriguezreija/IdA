@@ -17,7 +17,7 @@ from ida.s3.comun import (
     ir_por_el_mapa,
 )
 from ida.s3.comun import SABER
-from ida.s3.interpretar.requisito import Requisitos, cargando, por_probar
+from ida.s3.interpretar.requisito import Requisitos, cargando, por_probar, temida
 from ida.sistemas.motivacion import calma
 from ida.sistemas.piezas import al_alcance, lugares, mejor
 
@@ -542,6 +542,8 @@ class PerseguirMetas(ConPropuestas):
         else:             # lo que hay delante, sea lo que sea (como el balbuceo de 5.2 c)
             candidatas = [(str(d["id"]), str(d["clase"]))] if d is not None else []
         for pieza_id, clase in candidatas:     # M6-1b: lo que no se sabe, según la memoria (con lo que se lleva)
+            if temida(ctx, clase):              # F1-10: lo que se teme no se prueba
+                continue
             for verbo in verbos:
                 if ctx.memoria.incertidumbre(verbo, clase, contexto) > 0.0:
                     return verbo, pieza_id, clase
@@ -599,7 +601,8 @@ class PerseguirMetas(ConPropuestas):
         if self._prueba is None:
             return False
         verbo, clase, contexto = self._prueba
-        return cargando(ctx) == contexto and ctx.memoria.incertidumbre(verbo, clase, contexto) > 0.0
+        return (cargando(ctx) == contexto and ctx.memoria.incertidumbre(verbo, clase, contexto) > 0.0
+                and not temida(ctx, clase))   # F1-10: si en mitad de la prueba se llega a temer, se deja
 
     def _jugar(self, ctx: Contexto) -> None:
         """M6b: el balbuceo de curiosidad. Una prueba es un acto que dura: cada ``CADA_EXPLORACION`` latidos, si no hay

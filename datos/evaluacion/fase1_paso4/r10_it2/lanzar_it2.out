@@ -1,0 +1,12 @@
+8 trabajos, 3 en paralelo, datos en C:/Users/aline/Documents/diego/IdA/tmp/paso4/ida2
+20:11:29 olvido_ida_32: rc=0 1399s
+20:11:32 olvido_ida_sin_r10_31: rc=0 1403s
+20:11:34 olvido_ida_31: rc=0 1404s
+20:19:40 camara_olvido_ida_31: rc=0 488s
+20:19:42 camara_olvido_ida_sin_r10_31: rc=0 488s
+20:27:48 camara_olvido_ida_sin_r10_32: rc=0 486s
+20:27:49 camara_olvido_ida_32: rc=0 489s
+20:34:17 olvido_ida_sin_r10_32: rc=0 1368s
+FIN OK
+
+[exited with code 0]

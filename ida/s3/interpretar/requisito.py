@@ -14,6 +14,7 @@ from typing import Any, Dict, Hashable, List, Optional, Set, Tuple, cast
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria import Memoria, Seccion
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.mundo import SIN_ESPACIO, Cuerpo, Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza, acotar
@@ -488,17 +489,24 @@ def cargando(ctx: Contexto) -> Optional[str]:
     return str(llevado) if llevado else None
 
 
+def temida(ctx: Contexto, clase: str) -> bool:
+    """F1-10 (``Proposicion.MIEDO_PREPARADO``): lo que la memoria cree peligroso (``Memoria.peligrosa``, el mismo criterio
+    con que el primer contacto de Alimentarse no prueba lo peligroso) no se prueba por curiosidad, venga de lo vivido, de
+    lo heredado o del manual. El miedo inhibe la aproximación exploratoria (Öhman y Mineka, 2001)."""
+    return Proposicion.MIEDO_PREPARADO and bool(clase) and ctx.memoria.peligrosa(clase)
+
+
 def a_la_vista(ctx: Contexto) -> List[Tuple[Verbo, str]]:
     """M6b: los pares (verbo, clase) que se podrían probar sobre las cosas a la vista: lo de delante primero y después
     por cercanía, con los verbos cuyo efecto aprende la sección (``Requisitos.VERBOS_INCERTIDUMBRE``) que el mundo admite y
-    el cuerpo sabe hacer sobre una cosa (``Motor.actua_sobre_cosa``)."""
+    el cuerpo sabe hacer sobre una cosa (``Motor.actua_sobre_cosa``). F1-10: sin lo que se teme (``temida``)."""
     cuerpo = getattr(ctx, "cuerpo", None)
     motor = cuerpo.motor() if cuerpo is not None else None
     verbos = [v for v in Requisitos.VERBOS_INCERTIDUMBRE if v in ctx.verbos and (motor is None or motor.actua_sobre_cosa(v))]
     d = delante(ctx)
     clases = [str(d["clase"])] if d is not None else []
     clases += [p.clase for p in sorted(_cosas(ctx), key=lambda q: (-q.rasgo("proximidad"), q.id))]
-    return [(v, c) for c in dict.fromkeys(clases) for v in verbos]
+    return [(v, c) for c in dict.fromkeys(clases) if not temida(ctx, c) for v in verbos]
 
 
 def por_probar(ctx: Contexto) -> List[Tuple[Verbo, str]]:

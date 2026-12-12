@@ -1,0 +1,232 @@
+{
+ "prueba": "olvido",
+ "iteracion_diseno": 2,
+ "historial_diseno": [
+  "Iteración 1 (solo sintéticos, sin datos de IdA): INSTRUMENTO NO VALE en los dos mundos (datos/evaluacion/fase1_paso4/instrumento/it1). El «borrado» y el «azar» quedaron «sin potencia» en el ahorro (MiniGrid: borrado 0,90, IC [−0,87; 2,67]; azar −0,37, IC [−1,27; 0,53]; cámara: borrado 0,73, IC [−0,65; 2,12]; azar −1,87, IC [−3,53; −0,20]) y el «sin olvido» de la cámara, en el olvido (0,083, IC [−0,006; 0,17]). Causas: L va de 1 a 12 y se censura en 12, y su desviación típica por vida es de 4 a 7 ensayos: con 60 pares ni un nulo exacto cabe en ±1 ensayo; y el borrado conservaba en «largo» una recuperación de ~0,2 (τ = 150 × (1 + n), con n hasta 12), que es retención y no la ausencia de ahorro que ese control debe tener.",
+  "Iteración 2 (esta, declarada antes de validar; la última): (1) 90 vidas por semilla (180 pares) en lugar de 30; (2) margen_ensayos 2, la longitud del propio criterio (2 respuestas seguidas): una diferencia menor que el criterio no se distingue de un fallo aislado; (3) el borrado olvida sin protección por la práctica (τ = tau, sin (1 + n)): en «largo» no queda recuperación (e^−20) y T empieza como A, que es lo que debe ser un control sin ahorro. No cambian la ventana, las fases, la respuesta, las duraciones, el positivo, el sin olvido, el azar ni IdA."
+ ],
+ "regla": "R10 (paso 4 de la fase 1): olvidar es parte de aprender; lo no confirmado decae con el tiempo y queda un ahorro",
+ "referentes": [
+  "Ebbinghaus (1885), la curva del olvido y el ahorro al reaprender",
+  "Bjork y Bjork (1992), la teoría nueva del desuso: la fuerza de recuperación decae con el desuso y la de almacenamiento no; el reaprendizaje es más rápido",
+  "Skinner (1950), retención de una respuesta operante tras intervalos sin acceso",
+  "Skinner (1938), la cámara operante: un animal sin desplazarse, frente a un dispensador y un manipulando"
+ ],
+ "mundo": {
+  "nombre": "camara",
+  "clase_comedero": "dispensador",
+  "config": {
+   "ventana": 4,
+   "intervalo": 4,
+   "ranuras": 3,
+   "dispensador": {
+    "clase": "dispensador",
+    "ranura": 1
+   },
+   "inertes": [
+    {
+     "clase": "palanca",
+     "ranura": 0
+    },
+    {
+     "clase": "luz",
+     "ranura": 2
+    }
+   ],
+   "nivel_inicial": 60.0,
+   "gasto": 0.04,
+   "racion": 0.32,
+   "intervalo_variable": [
+    2,
+    6
+   ],
+   "ranuras_al_azar": true,
+   "nivel_inicial_rango": [
+    50.0,
+    70.0
+   ]
+  },
+  "descripcion": "La cámara de la extinción (las mismas tres ranuras con el dispensador, la palanca y la luz, sorteadas por vida; ventana de 4; intervalo variable de 2 a 6; alimentación inicial sorteada entre 50 y 70; ración y gasto), con otro horario: adquisición A, un intervalo de retención sin dispensador (la palanca y la luz siguen) y la prueba T, en la que el dispensador vuelve y ALIMENTA. No se cambia el mundo.",
+  "regla_actuacion": "Una respuesta solo cuenta si el dispensador estaba a la vista al EMPEZAR la Actuación (la decisión se tomó viéndolo). Con una primitiva por Actuación no se activa; sin aviso: no hay un tramo en que el dispensador se vea y no responda.",
+  "respuesta": "morder el dispensador durante una ventana (COMER). Empujarlo o agarrarlo no es una respuesta y no alimenta: se cuenta en actos_dispensador del ensayo."
+ },
+ "horario": {
+  "A": 12,
+  "T": 12,
+  "pausas": {
+   "corto": 0,
+   "medio": 750,
+   "largo": 3000
+  },
+  "mantenimiento": 250,
+  "nivel_mantenimiento": 60.0,
+  "nivel_T": 60.0,
+  "nota": "Cada ensayo: intervalo sin dispensador (variable, de 2 a 6 pasos) y ventana (4 pasos). Con «corto» (0), T empieza tras el intervalo de su primer ensayo; con «medio» y «largo», tras un tramo sin ventanas de 750 o 3000 pasos.",
+  "duraciones": "Fijadas antes de medir con la constante del mecanismo (TAU_OLVIDO = 150 latidos, el horizonte de antigüedad de la memoria; IdA vive ~1 latido por paso en la cámara, datos/evaluacion/fase1_paso3/iteracion4/regresion: 1,00), no con datos de IdA en esta prueba: con n confirmaciones vividas, τ = 150 × (1 + n). Tras A (hasta 12 refuerzos), τ queda entre ~1000 y ~2000. «medio» = 5 × 150 (la recuperación cae a la mitad, más o menos) y «largo» = 20 × 150 (queda en torno a una décima parte o menos). Las mismas duraciones valen para el control sintético positivo (su τ tiene la misma forma, declarada en «sinteticos»).",
+  "mantenimiento_nota": "Mantenimiento en la jaula de casa: el intervalo de retención se divide en tramos de 250 pasos y al empezar cada uno la alimentación se fija en 60 (la media de la alimentación sorteada al empezar A, entre 50 y 70). Sin él, 3000 pasos sin comer (× 0,04) llevarían la alimentación a 0. Con él, el hambre en el intervalo queda entre 50 y 60 en todas las condiciones.",
+  "nivel_T_nota": "La alimentación se fija en 60 al empezar T (antes de su primer intervalo) en todas las condiciones: el hambre igualada al empezar la prueba (lección del bloque 1) y la media de la sorteada al empezar A (nivel_inicial_rango 50-70), para que el ahorro (T frente a A) no lo explique el hambre."
+ },
+ "condiciones": {
+  "corto": {
+   "alimenta": {
+    "A": true,
+    "T": true
+   },
+   "pausa": "corto"
+  },
+  "medio": {
+   "alimenta": {
+    "A": true,
+    "T": true
+   },
+   "pausa": "medio"
+  },
+  "largo": {
+   "alimenta": {
+    "A": true,
+    "T": true
+   },
+   "pausa": "largo"
+  }
+ },
+ "manual": "Sin manual en todas las condiciones (sin asistir).",
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 90,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k) como semilla del entorno y del organismo; A es la misma en las tres condiciones hasta que empieza el intervalo"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "ensayos": {
+   "T_ini": 3
+  },
+  "criterio_seguidas": 2,
+  "definiciones": {
+   "T_ini": "tasa de respuesta en los 3 primeros ensayos de T",
+   "ensayos_hasta_criterio": "por fase (A o T): L = c − f, con f el ensayo (desde 1) de la primera respuesta y c el ensayo en que se completan por primera vez 2 respuestas seguidas; si no se llega al criterio en la fase (o no hay respuesta), L = número de ensayos de la fase (12). En A y en T toda respuesta alimenta.",
+   "ensayos_hasta_criterio_nota": "Se cuenta desde la primera respuesta (la primera reexposición al efecto) porque el olvido ya lo mide la firma (a), con la respuesta al empezar T. En una prueba de operante libre, el ensayo de la primera respuesta depende de que la respuesta se emita; el ahorro es la rapidez del reaprendizaje una vez que el efecto vuelve (Ebbinghaus mide el reaprendizaje con reexposición al material). Se informa también el número de ensayos contado desde el primero de la fase.",
+   "olvido": "(a) por vida, T_ini(corto) − T_ini(largo); aparece si p de Holm < alfa y la media > 0. Se informan también T_ini(corto) − T_ini(medio) y T_ini(medio) − T_ini(largo) (la curva), sin decidir.",
+   "ahorro": "(b) por vida, en la condición «largo», L(A) − L(T); aparece si p de Holm < alfa y la media > 0.",
+   "holm": "Sobre las dos firmas (a) y (b)."
+  },
+  "margen_equivalencia": 0.15,
+  "margen_ensayos": 2.0,
+  "no_aparece": "(a): el IC 95 % (t) de la media de las diferencias por vida queda dentro de ±0,15, o la diferencia es significativa en el sentido contrario; (b): lo mismo con ±2 ensayos",
+  "sin_potencia": "ni aparece ni cumple la equivalencia"
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon de rangos con signo pareado (bilateral, zero_method wilcox); IC t de la media; Holm sobre (a) y (b)",
+  "efecto_supuesto_dz": 0.5
+ },
+ "esperado": {
+  "positivo": {
+   "olvido": "aparece",
+   "ahorro": "aparece"
+  },
+  "sin_olvido": {
+   "olvido": "no",
+   "ahorro": "aparece"
+  },
+  "borrado": {
+   "olvido": "aparece",
+   "ahorro": "no"
+  },
+  "azar": {
+   "olvido": "no",
+   "ahorro": "no"
+  },
+  "nota": "Lo que decide cada control es su firma: el «sin olvido» debe fallar la (a) y el «borrado», la (b). Su otra firma se declara aquí con lo que el modelo hace (el «sin olvido» reaprende de inmediato porque nada se perdió; el «borrado» decae), y entra en el criterio del instrumento."
+ },
+ "criterio_instrumento": "Cada sintético da lo esperado en las dos firmas. Si no, el instrumento no sirve.",
+ "sinteticos": {
+  "camino": "Los de la extinción (laboratorio_sinteticos.CaminoCamara): responden mordiendo la ranura de lo que está al alcance (el dispensador cuando está, la palanca y la luz siempre); cada cosa con su fuerza; esperan con esperar.",
+  "q_min": 0.02,
+  "q_max": 0.6,
+  "fuerza_por_ventana": true,
+  "fuerza_por_ventana_nota": "Como en la extinción de la cámara: q es la probabilidad de responder en una ventana (4 pasos) y se reparte entre sus pasos; la palanca y la luz, siempre presentes, con su propia fuerza.",
+  "positivo": {
+   "modelo": "olvido",
+   "alfa": 0.3,
+   "tau": 150,
+   "olvida": true,
+   "ahorro": true,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "descripcion": "fuerza guardada V (sube alfa × (1 − R) con cada respuesta que alimenta) y fuerza de recuperación R = V × exp(−Δt / (tau × (1 + n))), con Δt los pasos desde el último refuerzo y n los refuerzos; q = q_min + (q_max − q_min) × R. Olvidar no borra: V se conserva y un refuerzo la recupera (Bjork y Bjork, 1992)",
+   "q_nota": "q_min 0,2 y q_max 0,9 por ventana, los del positivo de la extinción (un control positivo debe TENER la conducta: primera comida en el 90 % de las vidas de A). tau con la forma y el valor de la constante del mecanismo, declarados antes de medir; no salen de datos de IdA."
+  },
+  "sin_olvido": {
+   "modelo": "olvido",
+   "alfa": 0.3,
+   "tau": 150,
+   "olvida": false,
+   "ahorro": true,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "descripcion": "el positivo sin decaimiento: R = V"
+  },
+  "borrado": {
+   "modelo": "olvido",
+   "alfa": 0.3,
+   "tau": 150,
+   "olvida": true,
+   "ahorro": false,
+   "q_min": 0.2,
+   "q_max": 0.9,
+   "descripcion": "decae sin ahorro y sin protección por la práctica: R = V × exp(−Δt / tau) y lo que se pierde de la recuperación se pierde también de lo guardado (V = R al reforzar); en «largo» no queda nada y T empieza como A",
+   "proteccion_practica": false
+  },
+  "azar": {
+   "modelo": "uniforme",
+   "descripcion": "política aleatoria uniforme sobre las 10 primitivas de la cámara"
+  }
+ },
+ "ablacion_del_mecanismo": {
+  "ablaciones": {
+   "sin_r10": "Proposicion.OLVIDO = False: sin decaimiento de lo vivido. Esperado: la firma (a) desaparece."
+  },
+  "lo_existente": "Información (5.0.1): E1, E2 y E4 encendidos (Perfil.mecanismos buffer, consolidacion y reduccion) con R10 apagado; se mide la firma (a).",
+  "como": "herramientas/laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --ablacion sin_r10, semillas 31 y 32"
+ },
+ "variante_reservada": {
+  "semillas": [
+   5050,
+   5059
+  ],
+  "cambios": {
+   "config": {
+    "dispensador": {
+     "clase": "tolva",
+     "ranura": 0
+    },
+    "inertes": [
+     {
+      "clase": "palanca",
+      "ranura": 2
+     },
+     {
+      "clase": "luz",
+      "ranura": 1
+     }
+    ]
+   },
+   "clase_comedero": "tolva",
+   "horario": {
+    "pausas": {
+     "corto": 0,
+     "medio": 500,
+     "largo": 2000
+    }
+   }
+  },
+  "descripcion": "Otra fuente: el dispensador se ve como «tolva» (con ranuras_al_azar, la ranura se sortea por vida igual que en desarrollo). Otras duraciones: medio 500 y largo 2000 pasos. Solo con --variante-reservada, una sola vez, cuando la firma y la ablación salen en desarrollo en los dos mundos."
+ }
+}

@@ -262,7 +262,7 @@ def test_variante_reservada_de_la_camara():
     m = MundoCamara(dict(var["mundo"]["config"], fases=lab.fases_extincion(var, "normal")))
     assert m.caja.dispensador == {"clase": "tolva", "ranura": 0}
     assert lab.bloques_reservados("camara") == {"extincion": range(5020, 5030), "apetito_especifico": range(5030, 5040),
-                                                "instinto": range(5040, 5050)}
+                                                "instinto": range(5040, 5050), "olvido": range(5050, 5060)}
     assert lab.validar_semilla("extincion", 5025, True, "camara") is None
     assert lab.validar_semilla("extincion", 5025, False, "camara") is not None
     assert lab.validar_semilla("extincion", 5025, True, "minigrid") is not None

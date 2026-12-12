@@ -215,14 +215,25 @@ class Alimentarse(Definicion):
             return []                       # neofobia: con comida conocida a la vista, lo nuevo no se prueba
         nuevas = sorted((o for o in objetos(ctx) if al_alcance(o) and not comestible(o) and o.rasgo("agente") < 0.5
                          and o.rasgo("peligro") < 0.3 and not ctx.memoria.peligrosa(o.clase)
-                         and not ctx.memoria.probada(o.clase, Relacion.NUTRITIVO, necesidad=impulso)
                          and not self._se_cree_comida(ctx, o)
-                         and not self.rechaza(ctx, o)),
+                         and not self.rechaza(ctx, o)
+                         and self._nueva(ctx, o, impulso)),
                         key=lambda o: o.id)
         if not nuevas:
             return []
         p = self._prob_probar(ctx, impulso)          # 3c-b: explorar o explotar, una vez por encuentro con cada cosa
         return [o for o in nuevas if self._sorteo(ctx, ("probar", o.id), p)]
+
+    def _nueva(self, ctx: Contexto, o: Pieza, impulso: Optional[str] = None) -> bool:
+        """Si ``o`` cuenta como no probada en este encuentro. Lo no probado en esta vida, siempre. R10, iteración 2 (paso
+        4): lo probado cuyo recuerdo se ha perdido vuelve a ser nuevo con la probabilidad de no recordarlo, un sorteo por
+        encuentro: la recuperación espontánea de lo habituado (Thompson y Spencer, 1966; Rankin y colaboradores, 2009). Sin
+        olvido, lo probado se recuerda entero y no se sortea (la conducta de antes)."""
+        recordado = ctx.memoria.recuerdo_probada(o.clase, Relacion.NUTRITIVO, ctx.latido, necesidad=impulso)
+        if recordado <= 0.0:
+            return True
+        clave: Hashable = ("olvidado", impulso, o.clase) if impulso is not None else ("olvidado", o.clase)
+        return self._sorteo(ctx, clave, 1.0 - recordado)
 
     @staticmethod
     def _se_cree_comida(ctx: Contexto, o: Pieza) -> bool:

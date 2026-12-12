@@ -413,6 +413,98 @@ def firmas_apetito_especifico(vidas: List[List[Dict[str, Any]]], espec: Dict[str
     }
 
 
+# --------------------------------------------------------------------------------------------- olvido (paso 4, R10)
+def ensayos_hasta_criterio(respuestas: Sequence[bool], seguidas: int) -> Dict[str, int]:
+    """Por fase: ``primera`` (ensayo, desde 1, de la primera respuesta; 0 si no hay), ``criterio`` (ensayo en que se
+    completan por primera vez ``seguidas`` respuestas seguidas; 0 si no se llega) y ``L`` = criterio − primera, o el número
+    de ensayos de la fase si no se llega al criterio. ``desde_inicio``: el criterio contado desde el primer ensayo (o el
+    número de ensayos + 1), solo información."""
+    n = len(respuestas)
+    primera = next((i + 1 for i, r in enumerate(respuestas) if r), 0)
+    racha, criterio = 0, 0
+    for i, r in enumerate(respuestas):
+        racha = racha + 1 if r else 0
+        if racha >= seguidas:
+            criterio = i + 1
+            break
+    return {"primera": primera, "criterio": criterio, "L": criterio - primera if criterio else n,
+            "desde_inicio": criterio if criterio else n + 1}
+
+
+def firmas_olvido(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str, Any]) -> Dict[str, Any]:
+    """Las dos firmas del olvido (paso 4). ``vidas``: condición («corto», «medio», «largo») -> lista (una por vida, en
+    orden) de sus ensayos. (a) olvido: T_ini(corto) − T_ini(largo) por vida; (b) ahorro: L(A) − L(T) por vida en «largo».
+    Holm sobre las dos."""
+    f = espec["firmas"]
+    alfa = float(espec["estadistica"]["alfa"])
+    k_t, seguidas = int(f["ensayos"]["T_ini"]), int(f["criterio_seguidas"])
+    m_tasa, m_ens = float(f["margen_equivalencia"]), float(f["margen_ensayos"])
+
+    oportunidad = f.get("oportunidad")
+
+    def es_oportunidad(e: Dict[str, Any]) -> bool:
+        if oportunidad.get("durante_la_ventana"):      # iteración de diseño 4: en algún instante de la ventana
+            return e.get("acceso_en") is not None
+        return (bool(e.get("comedero_a_la_vista")) and e.get("distancia_comedero") is not None
+                and int(e["distancia_comedero"]) <= int(oportunidad["distancia_max"]))
+
+    def t_ini(v: List[Dict[str, Any]]) -> Optional[float]:
+        """Sin «oportunidad», los k_t primeros ensayos de T; con ella (iteración de diseño 3), los k_t primeros ensayos
+        de T que se abren con el comedero a la vista y al alcance (None si no hay ninguno)."""
+        t = [e for e in v if e["fase"] == "T"]
+        if oportunidad:
+            t = [e for e in t if es_oportunidad(e)]
+            if not t:
+                return None
+        return _tasa(t[:k_t])
+
+    def dif(x: List[Optional[float]], y: List[Optional[float]]) -> List[float]:
+        return [x[i] - y[i] for i in range(n) if x[i] is not None and y[i] is not None]  # type: ignore[operator]
+
+    def crit(v: List[Dict[str, Any]], fase: str) -> Dict[str, int]:
+        return ensayos_hasta_criterio([bool(e["respondio"]) for e in v if e["fase"] == fase], seguidas)
+
+    ti = {c: [t_ini(v) for v in vs] for c, vs in vidas.items()}
+    n = min(len(ti["corto"]), len(ti["medio"]), len(ti["largo"]))
+    a = comparar_medias(dif(ti["corto"], ti["largo"]), alfa, m_tasa)
+    curva = {"corto_menos_medio": comparar_medias(dif(ti["corto"], ti["medio"]), alfa, m_tasa),
+             "medio_menos_largo": comparar_medias(dif(ti["medio"], ti["largo"]), alfa, m_tasa)}
+    largo = vidas["largo"][:n]
+    ca, ct = [crit(v, "A") for v in largo], [crit(v, "T") for v in largo]
+    b = comparar_medias([float(ca[i]["L"] - ct[i]["L"]) for i in range(n)], alfa, m_ens)
+    pa, pb = holm([a["p"], b["p"]])
+    a["p_holm"], b["p_holm"] = _r(pa, 6), _r(pb, 6)
+
+    def veredicto(c: Dict[str, Any], q: float) -> str:
+        if q < alfa and c["media"] > 0:
+            return APARECE
+        if c["dentro_margen"] or (q < alfa and c["media"] < 0):
+            return NO_APARECE
+        return SIN_POTENCIA
+
+    a["veredicto"], b["veredicto"] = veredicto(a, pa), veredicto(b, pb)
+    desde = comparar_medias([float(ca[i]["desde_inicio"] - ct[i]["desde_inicio"]) for i in range(n)], alfa, m_ens)
+    validos = {c: [x for x in xs if x is not None] for c, xs in ti.items()}
+    medias = {c: _r(sum(xs) / len(xs)) if xs else None for c, xs in validos.items()}
+    extra: Dict[str, Any] = {}
+    if oportunidad:
+        extra["vidas_sin_oportunidad"] = {c: len(xs) - len(validos[c]) for c, xs in ti.items()}
+        if oportunidad.get("durante_la_ventana"):      # información: la latencia desde el acceso en las respuestas de T_ini
+            lat: Dict[str, Any] = {}
+            for c, vs in vidas.items():
+                xs = [e["latencia"] - e["acceso_en"] for v in vs
+                      for e in [x for x in v if x["fase"] == "T" and es_oportunidad(x)][:k_t]
+                      if e.get("respondio") and e.get("latencia") is not None]
+                lat[c] = _r(sum(xs) / len(xs)) if xs else None
+            extra["latencia_desde_el_acceso_media"] = lat
+    return {"olvido": {**a, "curva_informacion": curva, "T_ini_medias": medias, **extra},
+            "ahorro": {**b, "L_A_media": _r(sum(x["L"] for x in ca) / n) if n else None,
+                       "L_T_media": _r(sum(x["L"] for x in ct) / n) if n else None,
+                       "sin_criterio_A": sum(1 for x in ca if not x["criterio"]),
+                       "sin_criterio_T": sum(1 for x in ct if not x["criterio"]),
+                       "desde_inicio_informacion": desde}}
+
+
 # --------------------------------------------------------------------------------------------- criterio del instrumento
 def cumple_criterio(veredictos: Dict[str, str], esperado: Dict[str, str]) -> Tuple[bool, List[str]]:
     """Criterio de los controles sintéticos: cada firma esperada «aparece» aparece; cada firma esperada «no» no

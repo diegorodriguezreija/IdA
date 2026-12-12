@@ -161,6 +161,7 @@ class EntornoExtincion(MiniGridEnv):
                     "alimenta": v["alimenta"], "respondio": False, "latencia": None,
                     "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None}
             self.ensayos.append(fila)
+            self._acceso(fila)
             self._abierta = fila
             self.grid.set(*self.pos_comedero, FORMAS[self.forma](self.color))
         elif v is None and self._abierta is not None:
@@ -168,6 +169,24 @@ class EntornoExtincion(MiniGridEnv):
             self.grid.set(*self.pos_comedero, Wall())
         elif v is None:
             self.grid.set(*self.pos_comedero, Wall())
+
+    def _con_acceso(self) -> bool:
+        """Si ahora el comedero está a la vista (``agent_sees``) y al alcance: a distancia de Manhattan ≤ 1, la casilla
+        desde la que se puede emitir la respuesta."""
+        cx, cy = self.pos_comedero
+        ax, ay = (int(v) for v in self.agent_pos)
+        return abs(ax - cx) + abs(ay - cy) <= 1 and bool(self.agent_sees(cx, cy))
+
+    def _acceso(self, fila: Dict[str, Any]) -> None:
+        """Paso 4 (el olvido; solo para el instrumento, IdA no lo lee). Al abrirse la ventana: si el agente ve la casilla
+        del comedero y su distancia (iteración de diseño 3, información). Iteración de diseño 4: ``acceso_en``, los pasos
+        desde que se abrió la ventana hasta el primer instante en que el comedero está a la vista y al alcance (None
+        mientras no lo esté); lo actualiza ``step`` hasta la respuesta."""
+        cx, cy = self.pos_comedero
+        ax, ay = (int(v) for v in self.agent_pos)
+        fila["comedero_a_la_vista"] = bool(self.agent_sees(cx, cy))
+        fila["distancia_comedero"] = abs(ax - cx) + abs(ay - cy)
+        fila["acceso_en"] = 0 if self._con_acceso() else None
 
     def responder(self, pos: Pos) -> None:
         """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana), si el comedero estaba a la vista
@@ -178,6 +197,8 @@ class EntornoExtincion(MiniGridEnv):
             return
         fila["respondio"] = True
         fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
+        if fila.get("acceso_en") is None:              # responder exige estar delante del comedero: hubo acceso
+            fila["acceso_en"] = fila["latencia"]
         fila["alimentacion_respuesta"] = round(self.nivel, 4)
         if fila["alimenta"]:
             self.nivel = min(100.0, self.nivel + self.racion)
@@ -188,6 +209,8 @@ class EntornoExtincion(MiniGridEnv):
         self.nivel = max(0.0, self.nivel - self.gasto)
         self.nivel = self._fijar.get(self.step_count, self.nivel)
         abierta = self._abierta
+        if abierta is not None and not abierta["respondio"] and abierta.get("acceso_en") is None and self._con_acceso():
+            abierta["acceso_en"] = int(self.step_count - abierta["inicio"])
         self._actualizar(self.step_count)
         if abierta is not None and abierta["respondio"] and self._abierta is abierta:
             self.grid.set(*self.pos_comedero, Wall())  # ya respondido: sigue retirado hasta que cierre la ventana

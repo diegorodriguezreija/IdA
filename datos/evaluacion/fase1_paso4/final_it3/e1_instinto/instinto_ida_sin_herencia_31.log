@@ -1,0 +1,3 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 31 --legados C:/Users/aline/Documents/diego/IdA/tmp/ida-p4/datos/evaluacion/fase1_paso3/iteracion4/lab_legados/legados_contraste_31.json --plazo-logico 40 --ablacion sin_herencia --quiet --salida C:/Users/aline/Documents/diego/IdA/tmp/paso4/it4f/e1_instinto/instinto_ida_sin_herencia_31.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/ida-p4)
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/paso4/it4f/e1_instinto/instinto_ida_sin_herencia_31.json.gz

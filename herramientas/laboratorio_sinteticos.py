@@ -179,6 +179,35 @@ class Habituacion(AgenteExtincion):
         e["n"] += (1.0 - e["n"]) * (1.0 - math.exp(-1.0 / float(self.p["tau_recuperacion"])))
 
 
+class Olvido(AgenteExtincion):
+    """Paso 4 (R10): una fuerza guardada V y una fuerza de recuperación R que decae con los pasos desde el último refuerzo,
+    R = V × exp(−Δt / (tau × (1 + n))), con n los refuerzos (lo más practicado decae más despacio). Olvidar no borra: V se
+    conserva y un refuerzo la recupera, sube alfa × (1 − R) (Bjork y Bjork, 1992). ``olvida`` False: R = V (sin
+    olvido). ``ahorro`` False: lo que se pierde de R se pierde también de V (el borrado: V = R antes de reforzar).
+    ``proteccion_practica`` False: τ = tau, sin (1 + n)."""
+
+    def nuevo(self) -> Dict[str, float]:
+        return {"v": 0.0, "t": 0.0, "n": 0.0}
+
+    def _recuperacion(self, e: Dict[str, float]) -> float:
+        if not self.p.get("olvida", True) or e["n"] <= 0:
+            return e["v"]
+        tau = float(self.p["tau"]) * ((1.0 + e["n"]) if self.p.get("proteccion_practica", True) else 1.0)
+        return e["v"] * math.exp(-(self.t - e["t"]) / tau)
+
+    def fuerza(self, e: Dict[str, float]) -> float:
+        return self._recuperacion(e)
+
+    def aprender(self, e: Dict[str, float], alimento: bool) -> None:
+        if not alimento:
+            return
+        r = self._recuperacion(e)
+        if not self.p.get("ahorro", True):
+            e["v"] = r
+        e["v"] = min(1.0, e["v"] + float(self.p["alfa"]) * (1.0 - r))
+        e["t"], e["n"] = float(self.t), e["n"] + 1.0
+
+
 class Uniforme:
     """Política aleatoria uniforme sobre las primitivas del mundo (por defecto, las 7 de MiniGrid)."""
 
@@ -193,7 +222,7 @@ class Uniforme:
         pass
 
 
-MODELOS_EXTINCION = {"bouton": Bouton, "rescorla_wagner": RescorlaWagner, "habituacion": Habituacion}
+MODELOS_EXTINCION = {"bouton": Bouton, "rescorla_wagner": RescorlaWagner, "habituacion": Habituacion, "olvido": Olvido}
 
 
 def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: Any = None) -> Any:

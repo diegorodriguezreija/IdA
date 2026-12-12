@@ -1,0 +1,884 @@
+{
+ "prueba": "olvido",
+ "mundo": "camara",
+ "hash_especificacion": "7ec009856fc4b5239146146868683ea9b2e9038d728a7d3739c18494d7e16a22",
+ "iteracion_diseno": 2,
+ "semillas": [
+  5050,
+  5051,
+  5052,
+  5053,
+  5054,
+  5055,
+  5056,
+  5057,
+  5058,
+  5059
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "azar",
+   "semilla": 5050,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5051,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:42"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5052,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5053,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5054,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5055,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5056,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5057,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5058,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "azar",
+   "semilla": 5059,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5050,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5051,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:42"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5052,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5053,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5054,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5055,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:53"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5056,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5057,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5058,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 5059,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5050,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5051,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5052,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:42"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5053,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5054,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5055,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5056,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5057,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5058,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "ida",
+   "semilla": 5059,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5050,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5051,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5052,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5053,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5054,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5055,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:53"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5056,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5057,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5058,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:59"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 5059,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5050,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:41"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5051,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:42"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5052,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5053,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:47"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5054,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:48"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5055,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:53"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5056,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5057,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 00:54"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5058,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 5059,
+   "asistida": false,
+   "commit": "0c20838b2541b11948ca13a12d85e72942b766b7",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 01:00"
+  }
+ ],
+ "agentes": {
+  "azar": {
+   "firmas": {
+    "olvido": {
+     "n": 900,
+     "media": 0.0081,
+     "ic95": [
+      -0.0175,
+      0.0338
+     ],
+     "p": 0.489872,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 0.843768,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 900,
+       "media": 0.0041,
+       "ic95": [
+        -0.0217,
+        0.0298
+       ],
+       "p": 0.810578,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "media": 0.0041,
+       "ic95": [
+        -0.022,
+        0.0301
+       ],
+       "p": 0.737741,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.3507,
+      "medio": 0.3467,
+      "largo": 0.3426
+     }
+    },
+    "ahorro": {
+     "n": 900,
+     "media": -0.2,
+     "ic95": [
+      -0.6372,
+      0.2372
+     ],
+     "p": 0.421884,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.843768,
+     "veredicto": "no aparece",
+     "L_A_media": 6.0722,
+     "L_T_media": 6.2722,
+     "sin_criterio_A": 291,
+     "sin_criterio_T": 303,
+     "desde_inicio_informacion": {
+      "n": 900,
+      "media": -0.1789,
+      "ic95": [
+       -0.5664,
+       0.2087
+      ],
+      "p": 0.354473,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "no aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8437,
+    "medio": 59.8437,
+    "largo": 59.8437
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.0357,
+    "medio": 60.0357,
+    "largo": 60.0357
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "borrado": {
+   "firmas": {
+    "olvido": {
+     "n": 900,
+     "media": 0.3622,
+     "ic95": [
+      0.3339,
+      0.3905
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 900,
+       "media": 0.3389,
+       "ic95": [
+        0.3101,
+        0.3676
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "media": 0.0233,
+       "ic95": [
+        -0.0027,
+        0.0493
+       ],
+       "p": 0.117588,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.5885,
+      "medio": 0.2496,
+      "largo": 0.2263
+     }
+    },
+    "ahorro": {
+     "n": 900,
+     "media": -0.2489,
+     "ic95": [
+      -0.6652,
+      0.1674
+     ],
+     "p": 0.239297,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.239297,
+     "veredicto": "no aparece",
+     "L_A_media": 5.7222,
+     "L_T_media": 5.9711,
+     "sin_criterio_A": 263,
+     "sin_criterio_T": 283,
+     "desde_inicio_informacion": {
+      "n": 900,
+      "media": -0.1422,
+      "ic95": [
+       -0.4931,
+       0.2086
+      ],
+      "p": 0.393785,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "no aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8437,
+    "medio": 59.8437,
+    "largo": 59.8437
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.0357,
+    "medio": 60.0357,
+    "largo": 60.0357
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "ida": {
+   "firmas": {
+    "olvido": {
+     "n": 900,
+     "media": 0.053,
+     "ic95": [
+      0.0429,
+      0.063
+     ],
+     "p": 0.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 900,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "media": 0.053,
+       "ic95": [
+        0.0429,
+        0.063
+       ],
+       "p": 0.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 1.0,
+      "medio": 1.0,
+      "largo": 0.947
+     }
+    },
+    "ahorro": {
+     "n": 900,
+     "media": 1.8133,
+     "ic95": [
+      1.6703,
+      1.9564
+     ],
+     "p": 0.0,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 2.8133,
+     "L_T_media": 1.0,
+     "sin_criterio_A": 1,
+     "sin_criterio_T": 0,
+     "desde_inicio_informacion": {
+      "n": 900,
+      "media": 1.6544,
+      "ic95": [
+       1.5113,
+       1.7975
+      ],
+      "p": 0.0,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8437,
+    "medio": 59.8437,
+    "largo": 59.8437
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.0357,
+    "medio": 60.0357,
+    "largo": 60.0357
+   }
+  },
+  "positivo": {
+   "firmas": {
+    "olvido": {
+     "n": 900,
+     "media": 0.2963,
+     "ic95": [
+      0.2648,
+      0.3278
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 900,
+       "media": 0.1048,
+       "ic95": [
+        0.0774,
+        0.1323
+       ],
+       "p": 0.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "media": 0.1915,
+       "ic95": [
+        0.1592,
+        0.2237
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.697,
+      "medio": 0.5922,
+      "largo": 0.4007
+     }
+    },
+    "ahorro": {
+     "n": 900,
+     "media": 3.3289,
+     "ic95": [
+      3.0379,
+      3.6199
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 5.5289,
+     "L_T_media": 2.2,
+     "sin_criterio_A": 239,
+     "sin_criterio_T": 53,
+     "desde_inicio_informacion": {
+      "n": 900,
+      "media": 3.0078,
+      "ic95": [
+       2.7435,
+       3.272
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8437,
+    "medio": 59.8437,
+    "largo": 59.8437
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.0357,
+    "medio": 60.0357,
+    "largo": 60.0357
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "sin_olvido": {
+   "firmas": {
+    "olvido": {
+     "n": 900,
+     "media": -0.01,
+     "ic95": [
+      -0.0337,
+      0.0137
+     ],
+     "p": 0.419741,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 0.419741,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 900,
+       "media": 0.0022,
+       "ic95": [
+        -0.0209,
+        0.0254
+       ],
+       "p": 0.638252,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "media": -0.0122,
+       "ic95": [
+        -0.0355,
+        0.0111
+       ],
+       "p": 0.370617,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.7041,
+      "medio": 0.7019,
+      "largo": 0.7141
+     }
+    },
+    "ahorro": {
+     "n": 900,
+     "media": 3.4189,
+     "ic95": [
+      3.1379,
+      3.6998
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 5.4422,
+     "L_T_media": 2.0233,
+     "sin_criterio_A": 232,
+     "sin_criterio_T": 19,
+     "desde_inicio_informacion": {
+      "n": 900,
+      "media": 4.7022,
+      "ic95": [
+       4.467,
+       4.9375
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.8437,
+    "medio": 59.8437,
+    "largo": 59.8437
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 60.0357,
+    "medio": 60.0357,
+    "largo": 60.0357
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  }
+ },
+ "instrumento_valido": true,
+ "potencia": {
+  "vidas_por_condicion": 900,
+  "wilcoxon_dz_0_5": 1.0
+ }
+}

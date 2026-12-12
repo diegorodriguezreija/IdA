@@ -168,7 +168,11 @@ def test_herencia_entra_como_hipotesis_y_necesita_experiencia_propia():
     assert not hijo.demostrada("baya", Relacion.NUTRITIVO, 100)
     hijo.aprender(Verbo.COMER, "baya", {"alimentacion": 20.0}, None, None, True, 101)
     hijo.aprender(Verbo.COMER, "baya", {"alimentacion": 20.0}, None, None, True, 102)
-    assert hijo.demostrada("baya", Relacion.NUTRITIVO, 140)
+    assert hijo.demostrada("baya", Relacion.NUTRITIVO, 102)
+    # R10 (paso 4): sin volver a confirmarse, lo vivido se recupera peor con el tiempo; lo guardado sigue demostrado
+    p = hijo.proposicion("baya", Relacion.NUTRITIVO)
+    assert p is not None and p.confianza_en(140) < p.confianza_en(102)
+    assert p.estado(140, recuperada=False) == EstadoSaber.DEMOSTRADA
 
 
 def test_memoria_apagada_no_aprende():

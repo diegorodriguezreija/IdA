@@ -1,0 +1,324 @@
+{
+ "prueba": "apetito_especifico",
+ "mundo": "camara",
+ "hash_especificacion": "108a3046cab17a6dc5b63366ab58e9daebc04fc0ff7401cf3b53912b9c63dd9a",
+ "iteracion_diseno": 1,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "azar",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:51"
+  },
+  {
+   "agente": "azar",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:55"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:51"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:55"
+  },
+  {
+   "agente": "nutritivo_general",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:51"
+  },
+  {
+   "agente": "nutritivo_general",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:55"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:51"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "1b50e2c543603e91009613b3d4606e0601c7a45b",
+   "arbol_limpio": true,
+   "fecha": "2026-12-11 20:55"
+  }
+ ],
+ "agentes": {
+  "azar": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.0396,
+      "ic95": [
+       -0.0326,
+       0.1118
+      ],
+      "p": 0.381784,
+      "dentro_margen": true,
+      "margen": 0.15,
+      "p_holm": 0.763568
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": -0.0083,
+      "ic95": [
+       -0.0712,
+       0.0545
+      ],
+      "p": 0.66399,
+      "dentro_margen": true,
+      "margen": 0.15,
+      "p_holm": 0.763568
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.0156,
+      "ic95": [
+       -0.0326,
+       0.0639
+      ],
+      "p": 0.530353,
+      "dentro_margen": true,
+      "margen": 0.15
+     },
+     "veredicto": "no aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.3208,
+      "bebedero": 0.2812,
+      "palanca": 0.3646
+     },
+     "P_sed": {
+      "comedero": 0.2938,
+      "bebedero": 0.2854,
+      "palanca": 0.3771
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "no aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "ida": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.9938,
+      "ic95": [
+       0.9867,
+       1.0008
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": 0.975,
+      "ic95": [
+       0.946,
+       1.004
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.9844,
+      "ic95": [
+       0.9696,
+       0.9991
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15
+     },
+     "veredicto": "aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.9938,
+      "bebedero": 0.0,
+      "palanca": 0.0
+     },
+     "P_sed": {
+      "comedero": 0.0,
+      "bebedero": 0.975,
+      "palanca": 0.0
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "aparece"
+   }
+  },
+  "nutritivo_general": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.3104,
+      "ic95": [
+       0.1635,
+       0.4573
+      ],
+      "p": 0.000369,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.000738
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": -0.2625,
+      "ic95": [
+       -0.4172,
+       -0.1078
+      ],
+      "p": 0.002999,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.002999
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.024,
+      "ic95": [
+       -0.0253,
+       0.0732
+      ],
+      "p": 0.406071,
+      "dentro_margen": true,
+      "margen": 0.15
+     },
+     "veredicto": "no aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.5979,
+      "bebedero": 0.2875,
+      "palanca": 0.2062
+     },
+     "P_sed": {
+      "comedero": 0.5958,
+      "bebedero": 0.3333,
+      "palanca": 0.2167
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "no aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "positivo": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.6062,
+      "ic95": [
+       0.522,
+       0.6905
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": 0.6708,
+      "ic95": [
+       0.5913,
+       0.7504
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.6385,
+      "ic95": [
+       0.5784,
+       0.6987
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15
+     },
+     "veredicto": "aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.6896,
+      "bebedero": 0.0833,
+      "palanca": 0.2104
+     },
+     "P_sed": {
+      "comedero": 0.0792,
+      "bebedero": 0.75,
+      "palanca": 0.1792
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "aparece"
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  }
+ },
+ "instrumento_valido": true,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887
+ }
+}
