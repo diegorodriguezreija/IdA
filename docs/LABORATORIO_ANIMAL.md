@@ -377,3 +377,42 @@ desarrollo: 31–32 en el laboratorio y la cámara, 31–33 en Crafter y linajes
     - MiniGrid: idéntico a `main` con las semillas 31 y 32.
     - Crafter con herencia: Score de 1,63 a 2,08 veces el de `main`, sin logros perdidos.
   - **Regresión:** la extinción (en los dos mundos) y el apetito específico mantienen sus veredictos.
+
+## 11. Fase 1, paso 4: el olvido (R10), con lo letal aparte
+
+Informe completo: [`datos/evaluacion/fase1_paso4/INFORME.md`](../datos/evaluacion/fase1_paso4/INFORME.md). Rama
+`conducta/olvido`, sobre `origin/main` `ae21ac4`. Mediciones del 11/12/2026 y el 12/12/2026, plazo lógico 40, 0 latidos
+cortados. Semillas de desarrollo: 31–32 en el laboratorio y la cámara, 31–33 en Crafter, linajes 201–210. Variantes
+reservadas una vez: 5050–5059 (cámara) y 5060–5069 (laboratorio).
+
+- **Prueba del olvido** (especificaciones `olvido.json` en los dos mundos):
+  - Fases: A, adquisición (12 ensayos; la fuente alimenta). Un intervalo de retención de 0, 750 o 3000 pasos, con el
+    hambre mantenida. T, prueba (12 ensayos; alimenta), con el hambre igualada al empezar.
+  - Firmas: (a) olvido, T_ini(corto) − T_ini(largo); (b) ahorro, L(A) − L(T) en «largo», con L los ensayos hasta 2
+    respuestas seguidas. Wilcoxon pareado por vida, Holm, alfa 0,01.
+  - Sintéticos: positivo, sin olvido, borrado y azar.
+- **Instrumento** (`INSTRUMENTO: OK`):
+  - Cámara: iteración de diseño 2, hash `7ec009856fc4`.
+  - MiniGrid: iteración de diseño 4, hash `8430d8ded5f2`.
+- **Lección de MiniGrid:** la respuesta al empezar una fase mide también el acceso.
+  - Sin R10, (a) aparecía (0,29). Las vidas que acababan el intervalo largo lejos del comedero respondían menos
+    (delante del comedero 0,95–0,97; a 2 o más casillas 0–0,03).
+  - Desde la iteración 4, T_ini cuenta solo los ensayos en los que el comedero está a la vista y al alcance
+    (distancia ≤ 1) en algún momento de la ventana, antes de responder. El mundo lo anota en `acceso_en`, solo para
+    el instrumento.
+  - La iteración 3, que miraba solo la apertura de la ventana, dejó al azar sin potencia.
+- **IdA en desarrollo** (`c34631a`, 180 pares por condición):
+
+  | Mundo | (a) olvido | (b) ahorro | (a) sin R10 |
+  |---|---|---|---|
+  | MiniGrid | 0,252 [0,203; 0,301] aparece | 1,92 [1,21; 2,62] aparece | −0,002 no aparece |
+  | cámara | 0,043 [0,021; 0,064] aparece | 1,52 [1,22; 1,83] aparece | 0,00 no aparece |
+
+- **Variantes reservadas** (900 vidas por condición; instrumento válido en las dos):
+  - Cámara: (a) 0,053 aparece; (b) 1,81 aparece.
+  - Laboratorio: (a) 0,377 aparece; **(b) −1,07 no aparece**. El ahorro no se reproduce fuera de desarrollo en
+    MiniGrid.
+- **Límites:**
+  - (a) en la cámara es significativa, pero pequeña: del tamaño de la media del sintético «sin olvido» en ese mundo.
+  - E1, E2 y E4 no cambian nada dentro de una vida en los mundos que no duermen.
+- **Regresión:** la extinción (en los dos mundos), el apetito específico y el instinto mantienen sus veredictos.

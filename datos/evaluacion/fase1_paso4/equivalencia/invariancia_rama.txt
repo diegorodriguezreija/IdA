@@ -1,0 +1,6 @@
+minimo: semilla 2, latido 64: decisión 'COGER' -> 'MOVER' | semilla 3, latido 386: decisión 'COGER' -> 'ESPERAR'
+archivos: semilla 1, latido 20: decisión 'COGER' -> 'ESPERAR' | semilla 2, latido 144: objetivo 'Bosque' -> 'Llanura'
+crafter: OK
+ajedrez: OK
+snake: OK
+rc inv 1
