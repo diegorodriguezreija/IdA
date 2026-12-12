@@ -75,9 +75,9 @@ class Alimentarse(Definicion):
     una cosa nueva en un encuentro se multiplica por la urgencia ``u`` de la necesidad a la que sirve (la intensidad del
     impulso, o ``Soma.hambre()``): ``u · p``, con ``p`` la de 3c-b (1 sin fuente conocida). La fuerza de una respuesta
     apetitiva es el producto del impulso por lo aprendido (D × H, Hull, 1943); el valor de incentivo de lo que podría
-    ser comida depende del estado fisiológico (Toates, 1986; Berridge, 2004), y el hambre aumenta la disposición a probar
-    alimentos nuevos (Pliner, Eng y Krishnan, 1995). Con la necesidad apenas activa casi no se prueba lo nuevo y domina
-    la exploración y la manipulación de los objetos, que no dependen de una privación (Harlow, 1950; Berlyne, 1960).
+    ser comida depende del estado fisiológico (Toates, 1986; Berridge, 2004). Con la necesidad apenas activa casi no se
+    prueba lo nuevo y domina la exploración y la manipulación de los objetos, que no dependen de una privación
+    (Harlow, 1950; Berlyne, 1960).
     Sin parámetros nuevos; ningún rasgo del arquetipo lo modula. Su ablación, ``INCENTIVO`` = False.
 
     **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
