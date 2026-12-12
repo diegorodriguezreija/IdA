@@ -71,6 +71,15 @@ class Alimentarse(Definicion):
       basal: un animal saciado o con hambre mínima no interrumpe la exploración ni la persecución de una meta (Barnett,
       1958; Rozin, 1976).
 
+    **Paso 5b (F1-8): la prueba de lo nuevo crece con la privación (motivación de incentivo).** La probabilidad de probar
+    una cosa nueva en un encuentro se multiplica por la urgencia ``u`` de la necesidad a la que sirve (la intensidad del
+    impulso, o ``Soma.hambre()``): ``u · p``, con ``p`` la de 3c-b (1 sin fuente conocida). La fuerza de una respuesta
+    apetitiva es el producto del impulso por lo aprendido (D × H, Hull, 1943); el valor de incentivo de lo que podría
+    ser comida depende del estado fisiológico (Toates, 1986; Berridge, 2004), y el hambre aumenta la disposición a probar
+    alimentos nuevos (Pliner, Eng y Krishnan, 1995). Con la necesidad apenas activa casi no se prueba lo nuevo y domina
+    la exploración y la manipulación de los objetos, que no dependen de una privación (Harlow, 1950; Berlyne, 1960).
+    Sin parámetros nuevos; ningún rasgo del arquetipo lo modula. Su ablación, ``INCENTIVO`` = False.
+
     **Por necesidad** (paso 0b; B6, D15): si en el latido hay piezas ``Apetencia``, cada impulso al que sirve solo
     considera comestible lo que satisface **su** necesidad (``Apetencia``: satisface ≥ ``SATISFACE_MIN``),
     elige entre ello por el deseo (aliestesia) y su arousal sale de la intensidad del impulso de origen,
@@ -84,6 +93,7 @@ class Alimentarse(Definicion):
     rasgo = "nutritivo"
     prioridad = 10
     PRIMER_CONTACTO = True   # fase 1, bloque 1, principio 0 (False: ablación)
+    INCENTIVO = True         # paso 5b (F1-8): la prueba de lo nuevo, por la urgencia de la necesidad (False: ablación)
     # 3c-b: lo que nunca baja la prueba de lo nuevo. ε = 0,1, la exploración de referencia de una política ε-voraz (Sutton
     # y Barto, 2018, 2.3): explotar casi siempre sin dejar de muestrear. Fijado antes de medir.
     PRUEBA_MIN = 0.1
@@ -139,14 +149,16 @@ class Alimentarse(Definicion):
         return sorted(fuentes)
 
     def _prob_probar(self, ctx: Contexto, impulso: Optional[str]) -> float:
-        """3c-b: la probabilidad de probar lo nuevo en un encuentro (1 sin fuente conocida)."""
+        """3c-b: la probabilidad de probar lo nuevo en un encuentro (1 sin fuente conocida). Paso 5b: por la urgencia
+        de la necesidad (motivación de incentivo, ``INCENTIVO``)."""
+        u = self._intensidad(ctx, impulso) if impulso and self._por_necesidad(ctx) else ctx.soma.hambre()
+        incentivo = acotar(u) if self.INCENTIVO else 1.0
         fuentes = self._fuentes(ctx, impulso)
         if not fuentes:
-            return 1.0
-        u = self._intensidad(ctx, impulso) if impulso and self._por_necesidad(ctx) else ctx.soma.hambre()
+            return incentivo
         a_la_vista = [o for o in objetos(ctx) if o.clase in fuentes]
         disponible = max([o.rasgo("proximidad") * (1.0 - o.rasgo("peligro")) for o in a_la_vista], default=0.0)
-        return probabilidad_de_probar(u, disponible, self.PRUEBA_MIN)
+        return incentivo * probabilidad_de_probar(u, disponible, self.PRUEBA_MIN)
 
     def rechaza(self, ctx: Contexto, o: Pieza) -> bool:
         """Criterio de elección del objeto. Un mundo puede ampliarlo con una estrategia propia."""

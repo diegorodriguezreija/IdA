@@ -21,9 +21,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 @pytest.fixture(autouse=True)
 def _interruptores():
     """Las ablaciones cambian atributos de clase: cada test vuelve a dejarlos como estaban."""
-    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO)
+    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO,
+               Alimentarse.INCENTIVO)
     yield
-    Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO = previos
+    (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO,
+     Alimentarse.INCENTIVO) = previos
 
 
 def _sin_olvido() -> None:
@@ -363,3 +365,21 @@ def test_saciado_no_hay_primer_contacto():
     )
     assert ctx_hambre.soma.hambre() > 0.0
     assert a.elegible(ctx_hambre, "hambre", 0.4)           # type: ignore[arg-type]
+
+
+def test_la_prueba_de_lo_nuevo_crece_con_la_privacion():
+    """Paso 5b (F1-8): sin fuente conocida, la probabilidad de probar lo nuevo en un encuentro es la urgencia de la
+    necesidad (motivación de incentivo); con ``INCENTIVO`` apagado (ablación), 1 como antes."""
+    from ida.nucleo.soma import Soma
+
+    a = Alimentarse()
+    onda = SimpleNamespace(ev=lambda canal: {}, ei=lambda canal: {}, ef=lambda canal: {})
+    probs = []
+    for alimentacion in (69.0, 60.0, 35.0, 0.0):
+        ctx = SimpleNamespace(latido=1, memoria=Memoria(), onda=onda, soma=Soma(alimentacion=alimentacion))
+        probs.append(a._prob_probar(ctx, None))                     # type: ignore[arg-type]
+        assert probs[-1] == pytest.approx(ctx.soma.hambre())
+    assert probs == sorted(probs) and probs[0] < 0.05 and probs[-1] == 1.0
+    Alimentarse.INCENTIVO = False
+    ctx = SimpleNamespace(latido=1, memoria=Memoria(), onda=onda, soma=Soma(alimentacion=69.0))
+    assert a._prob_probar(ctx, None) == 1.0                          # type: ignore[arg-type]
