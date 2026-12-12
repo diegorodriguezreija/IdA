@@ -1,0 +1,4 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18/datos/evaluacion/fase1_paso5b/it2/variante_suelo.py C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18 evaluar_minigrid.py --entorno MiniGrid-DoorKey-5x5-v0 --episodios 200 --semilla 32 --plazo-logico 40 --quiet --sin-manual --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/suelo_dk5/dk5_suelo_32.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_f18)
+MiniGrid-DoorKey-5x5-v0: éxito 61.5 % (123/200, IC 95 % [54.6, 68.0]), recompensa media 0.315, pasos medios 179.54 (en éxitos 135.431), latidos medios 83.515, causas {'meta': 123, 'tiempo': 77}, latidos cortados 0, 3.15 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/suelo_dk5/dk5_suelo_32.json.gz

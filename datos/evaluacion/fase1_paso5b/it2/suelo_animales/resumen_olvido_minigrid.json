@@ -1,0 +1,720 @@
+{
+ "prueba": "olvido",
+ "mundo": "minigrid",
+ "hash_especificacion": "8430d8ded5f2b191b8dbb19d28b2720399d31c78e90e48f12b1da14fe8391ad1",
+ "iteracion_diseno": 4,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "azar",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 20:57"
+  },
+  {
+   "agente": "azar",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 21:20"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 20:53"
+  },
+  {
+   "agente": "borrado",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 21:16"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "bd86667c54f6ae312a29f61d06cb00e698516a36",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 23:24"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "bd86667c54f6ae312a29f61d06cb00e698516a36",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 23:25"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "bd86667c54f6ae312a29f61d06cb00e698516a36",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 23:24"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "bd86667c54f6ae312a29f61d06cb00e698516a36",
+   "arbol_limpio": true,
+   "fecha": "2026-12-12 23:48"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 20:45"
+  },
+  {
+   "agente": "positivo",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 21:08"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 20:49"
+  },
+  {
+   "agente": "sin_olvido",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "18b6f03272ed41e4bd72ca54773e53be7564f712",
+   "arbol_limpio": false,
+   "fecha": "2026-12-12 21:12"
+  }
+ ],
+ "agentes": {
+  "azar": {
+   "firmas": {
+    "olvido": {
+     "n": 129,
+     "media": 0.0181,
+     "ic95": [
+      -0.0586,
+      0.0948
+     ],
+     "p": 0.698631,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 0.698631,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 126,
+       "media": 0.0119,
+       "ic95": [
+        -0.0573,
+        0.0811
+       ],
+       "p": 0.718966,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 127,
+       "media": 0.0026,
+       "ic95": [
+        -0.0669,
+        0.0722
+       ],
+       "p": 0.851956,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.2,
+      "medio": 0.1779,
+      "largo": 0.1966
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 30,
+      "medio": 32,
+      "largo": 24
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 2.9571,
+      "medio": 2.8125,
+      "largo": 3.6081
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": -0.2111,
+     "ic95": [
+      -0.7757,
+      0.3535
+     ],
+     "p": 0.319311,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.638622,
+     "veredicto": "no aparece",
+     "L_A_media": 11.1278,
+     "L_T_media": 11.3389,
+     "sin_criterio_A": 165,
+     "sin_criterio_T": 168,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": -0.0111,
+      "ic95": [
+       -0.432,
+       0.4098
+      ],
+      "p": 0.942761,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "no aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "borrado": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.2815,
+     "ic95": [
+      0.2373,
+      0.3257
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.2796,
+       "ic95": [
+        0.2353,
+        0.324
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.0019,
+       "ic95": [
+        -0.0018,
+        0.0055
+       ],
+       "p": 0.317311,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.5056,
+      "medio": 0.2259,
+      "largo": 0.2241
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 5.5128,
+      "medio": 6.2049,
+      "largo": 6.157
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": -0.0556,
+     "ic95": [
+      -1.0768,
+      0.9657
+     ],
+     "p": 0.869439,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.869439,
+     "veredicto": "no aparece",
+     "L_A_media": 5.9333,
+     "L_T_media": 5.9889,
+     "sin_criterio_A": 55,
+     "sin_criterio_T": 60,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": -0.1278,
+      "ic95": [
+       -0.9761,
+       0.7205
+      ],
+      "p": 0.789545,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "no aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "ida": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.2093,
+     "ic95": [
+      0.1564,
+      0.2621
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.0593,
+       "ic95": [
+        0.0318,
+        0.0868
+       ],
+       "p": 5.4e-05,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.15,
+       "ic95": [
+        0.0951,
+        0.2049
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.4741,
+      "medio": 0.4148,
+      "largo": 0.2648
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 0.3242,
+      "medio": 0.6473,
+      "largo": 1.2448
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 0.8611,
+     "ic95": [
+      0.2602,
+      1.462
+     ],
+     "p": 0.004483,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.004483,
+     "veredicto": "aparece",
+     "L_A_media": 8.8444,
+     "L_T_media": 7.9833,
+     "sin_criterio_A": 112,
+     "sin_criterio_T": 102,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 1.1278,
+      "ic95": [
+       0.5962,
+       1.6593
+      ],
+      "p": 3.1e-05,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   }
+  },
+  "ida_sin_r10": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": -0.0111,
+     "ic95": [
+      -0.0257,
+      0.0035
+     ],
+     "p": 0.104059,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 0.104059,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": -0.0037,
+       "ic95": [
+        -0.0127,
+        0.0053
+       ],
+       "p": 0.452966,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": -0.0074,
+       "ic95": [
+        -0.022,
+        0.0072
+       ],
+       "p": 0.343028,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.4852,
+      "medio": 0.4889,
+      "largo": 0.4963
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 0.2519,
+      "medio": 0.303,
+      "largo": 0.4179
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 0.9444,
+     "ic95": [
+      0.5185,
+      1.3704
+     ],
+     "p": 7.5e-05,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 0.00015,
+     "veredicto": "aparece",
+     "L_A_media": 8.3889,
+     "L_T_media": 7.4444,
+     "sin_criterio_A": 101,
+     "sin_criterio_T": 91,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 1.4667,
+      "ic95": [
+       1.0433,
+       1.89
+      ],
+      "p": 0.0,
+      "dentro_margen": true,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   }
+  },
+  "positivo": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.3796,
+     "ic95": [
+      0.3224,
+      0.4368
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.1648,
+       "ic95": [
+        0.1229,
+        0.2068
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.2148,
+       "ic95": [
+        0.168,
+        0.2616
+       ],
+       "p": 0.0,
+       "dentro_margen": false,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.7611,
+      "medio": 0.5963,
+      "largo": 0.3815
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 4.5523,
+      "medio": 4.9845,
+      "largo": 5.2961
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 3.2056,
+     "ic95": [
+      2.5129,
+      3.8982
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 5.25,
+     "L_T_media": 2.0444,
+     "sin_criterio_A": 40,
+     "sin_criterio_T": 11,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 2.6556,
+      "ic95": [
+       1.9915,
+       3.3196
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  },
+  "sin_olvido": {
+   "firmas": {
+    "olvido": {
+     "n": 180,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 180,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 180,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 0.7722,
+      "medio": 0.7722,
+      "largo": 0.7722
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 4.5612,
+      "medio": 4.5612,
+      "largo": 4.5612
+     }
+    },
+    "ahorro": {
+     "n": 180,
+     "media": 3.5,
+     "ic95": [
+      2.9118,
+      4.0882
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 2.0,
+     "p_holm": 0.0,
+     "veredicto": "aparece",
+     "L_A_media": 5.0389,
+     "L_T_media": 1.5389,
+     "sin_criterio_A": 37,
+     "sin_criterio_T": 2,
+     "desde_inicio_informacion": {
+      "n": 180,
+      "media": 5.1556,
+      "ic95": [
+       4.6682,
+       5.643
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "criterio_instrumento": {
+    "cumple": true,
+    "fallos": []
+   }
+  }
+ },
+ "instrumento_valido": true,
+ "potencia": {
+  "vidas_por_condicion": 180,
+  "wilcoxon_dz_0_5": 1.0
+ }
+}

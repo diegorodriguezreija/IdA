@@ -1,0 +1,4 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --entorno MiniGrid-LavaGapS6-v0 --episodios 100 --semilla 32 --plazo-logico 40 --quiet --sin-manual --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/linaje_gaps6/gaps6_sin_32.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_linaje)
+MiniGrid-LavaGapS6-v0: éxito 0.0 % (0/100, IC 95 % [0.0, 3.7]), recompensa media 0.0, pasos medios 2.15 (en éxitos None), latidos medios 1.74, causas {'lava': 100}, latidos cortados 0, 4.576 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/linaje_gaps6/gaps6_sin_32.json.gz

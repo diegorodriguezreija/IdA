@@ -1,0 +1,4 @@
+C:/Users/aline/Documents/diego/IdA/IdA/.venv/Scripts/python.exe herramientas/evaluar_minigrid.py --entorno MiniGrid-LavaCrossingS9N3-v0 --episodios 100 --semilla 32 --plazo-logico 40 --quiet --sin-manual --salida C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/linaje_s9n3/s9n3_sin_32.json
+(cwd C:/Users/aline/Documents/diego/IdA/tmp/p5b/wt_linaje)
+MiniGrid-LavaCrossingS9N3-v0: éxito 0.0 % (0/100, IC 95 % [0.0, 3.7]), recompensa media 0.0, pasos medios 3.73 (en éxitos None), latidos medios 2.46, causas {'lava': 100}, latidos cortados 0, 4.456 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:/Users/aline/Documents/diego/IdA/tmp/p5b/datos/linaje_s9n3/s9n3_sin_32.json.gz
