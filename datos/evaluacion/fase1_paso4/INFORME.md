@@ -456,5 +456,7 @@ Ninguno se ha borrado. Ninguna aserción ajena al olvido se ha relajado.
 | `0c20838` | datos: olvido con IdA, regresión y humo de MiniGrid sobre el código final |
 | `5dcfb19` | datos: variantes reservadas |
 
-**Tests:** pytest completo, `ruff check ida tests` y `mypy ida` antes del último push. El resultado va en el mensaje de
-ese commit.
+**Tests** (sobre `7ff9ef5`, 12/12/2026, sin mediciones en marcha):
+- pytest completo: 2236 passed, 1 skipped (260 s).
+- `ruff check ida tests`: limpio.
+- `mypy ida`: sin errores en 195 ficheros.
