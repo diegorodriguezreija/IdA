@@ -1,5 +1,5 @@
 {
-  "commit": "e5180e215fe102269165f80a69d05e935d1b3af5",
+  "commit": "1f4a64bf968dfd47c183484d5292674a8a288ab1",
   "arbol_limpio": true,
   "versiones": {
     "python": "3.15.2",
@@ -8,20 +8,20 @@
   },
   "contabilidad": "latidos",
   "pasos": 3000,
-  "pasos_entorno": 3113,
+  "pasos_entorno": 3111,
   "latidos": 3000,
-  "primitivas_por_latido": 1.0377,
+  "primitivas_por_latido": 1.037,
   "episodios": 13,
-  "tiempo_segundos": 58.41,
-  "ms_por_paso": 19.47,
-  "ms_por_latido": 19.47,
-  "score": 16.95,
+  "tiempo_segundos": 69.45,
+  "ms_por_paso": 23.15,
+  "ms_por_latido": 23.15,
+  "score": 18.67,
   "score_ci_95": [
-    9.46,
-    21.42
+    9.51,
+    24.17
   ],
-  "recompensa_media": 7.7077,
-  "recompensa_std": 4.3762,
+  "recompensa_media": 7.6538,
+  "recompensa_std": 4.4296,
   "tasas_logros": {
     "collect_coal": 23.08,
     "collect_diamond": 0.0,
@@ -31,9 +31,9 @@
     "collect_stone": 61.54,
     "collect_wood": 92.31,
     "defeat_skeleton": 7.69,
-    "defeat_zombie": 53.85,
+    "defeat_zombie": 46.15,
     "eat_cow": 76.92,
-    "eat_plant": 0.0,
+    "eat_plant": 7.69,
     "make_iron_pickaxe": 0.0,
     "make_iron_sword": 0.0,
     "make_stone_pickaxe": 23.08,
@@ -47,8 +47,7 @@
     "wake_up": 7.69
   },
   "causas_muerte": {
-    "zombi": 11,
-    "hambre": 1,
+    "zombi": 12,
     "cortado por presupuesto": 1
   },
   "causas_creidas": {
@@ -60,8 +59,8 @@
   "atribucion": {
     "pares": {
       "flecha->ninguna": 1,
-      "ninguna->ninguna": 8,
-      "zombi->zombi": 44
+      "ninguna->ninguna": 7,
+      "zombi->zombi": 46
     },
     "credito_medio": {
       "flecha": 0.0,
@@ -119,7 +118,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 30.8756,
-        "core.uso_plazo": 0.4177,
+        "core.uso_plazo": 0.4178,
         "s1.confort": 0.0,
         "s1.deficit_max": 41.0636,
         "s1.dano_100": 51.2033,
@@ -198,7 +197,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 29.9145,
-        "core.uso_plazo": 0.4237,
+        "core.uso_plazo": 0.4227,
         "s1.confort": 0.0,
         "s1.deficit_max": 45.5711,
         "s1.dano_100": 52.2317,
@@ -356,10 +355,10 @@
       }
     },
     {
-      "pasos": 659,
-      "pasos_entorno": 673,
-      "latidos": 659,
-      "causa_muerte": "hambre",
+      "pasos": 531,
+      "pasos_entorno": 542,
+      "latidos": 531,
+      "causa_muerte": "zombi",
       "causa_creida": "hambre",
       "vivo": false,
       "recompensa": 14.1,
@@ -368,8 +367,8 @@
         "collect_sapling",
         "collect_stone",
         "collect_wood",
-        "defeat_zombie",
         "eat_cow",
+        "eat_plant",
         "make_stone_pickaxe",
         "make_stone_sword",
         "make_wood_pickaxe",
@@ -382,19 +381,19 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 38.716,
-        "core.uso_plazo": 0.4581,
-        "s1.confort": 1.0622,
-        "s1.deficit_max": 69.0967,
-        "s1.dano_100": 25.2908,
+        "core.amplitud_agotada": 49.345,
+        "core.uso_plazo": 0.4539,
+        "s1.confort": 1.3183,
+        "s1.deficit_max": 68.2113,
+        "s1.dano_100": 23.0174,
         "s1.muerte_necesidad": true,
-        "s2.rpe_medio": 2.193,
-        "s2.rpe_tendencia": 5.7383,
-        "s2.signo_primera": 50.0,
+        "s2.rpe_medio": 0.7621,
+        "s2.rpe_tendencia": 0.7022,
+        "s2.signo_primera": 60.0,
         "s3.acierto_modelo": null,
-        "s3.acierto_requisitos": 87.0968,
+        "s3.acierto_requisitos": 86.6667,
         "s3.estrategias_completadas": null,
-        "s3.demostradas": 3,
+        "s3.demostradas": 2,
         "s3.refutadas": 0
       }
     },
@@ -539,13 +538,13 @@
       }
     },
     {
-      "pasos": 50,
-      "pasos_entorno": 50,
-      "latidos": 50,
+      "pasos": 178,
+      "pasos_entorno": 179,
+      "latidos": 178,
       "causa_muerte": null,
       "causa_creida": null,
       "vivo": true,
-      "recompensa": 4.0,
+      "recompensa": 3.3,
       "logros": [
         "collect_drink",
         "collect_sapling",
@@ -554,15 +553,15 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 44.0,
-        "core.uso_plazo": 0.4408,
+        "core.amplitud_agotada": 49.4382,
+        "core.uso_plazo": 0.4859,
         "s1.confort": 0.0,
-        "s1.deficit_max": 9.0356,
-        "s1.dano_100": 0.0,
+        "s1.deficit_max": 33.983,
+        "s1.dano_100": 49.9363,
         "s1.muerte_necesidad": false,
-        "s2.rpe_medio": 0.437,
-        "s2.rpe_tendencia": null,
-        "s2.signo_primera": 0.0,
+        "s2.rpe_medio": 0.6002,
+        "s2.rpe_tendencia": 0.4826,
+        "s2.signo_primera": 50.0,
         "s3.acierto_modelo": null,
         "s3.acierto_requisitos": 75.0,
         "s3.estrategias_completadas": null,
@@ -582,46 +581,46 @@
       "unidad": "% latidos despiertos"
     },
     "core.amplitud_agotada": {
-      "media": 37.9889,
+      "media": 39.2248,
       "ic_95": [
-        30.1925,
-        45.7852
+        31.1134,
+        47.3362
       ],
       "n": 13,
       "unidad": "% latidos despiertos"
     },
     "core.uso_plazo": {
-      "media": 0.4571,
+      "media": 0.4601,
       "ic_95": [
-        0.4456,
-        0.4685
+        0.4481,
+        0.4721
       ],
       "n": 13,
       "unidad": "% del plazo"
     },
     "s1.confort": {
-      "media": 0.0817,
+      "media": 0.1014,
       "ic_95": [
-        -0.0784,
-        0.2419
+        -0.0974,
+        0.3002
       ],
       "n": 13,
       "unidad": "% latidos"
     },
     "s1.deficit_max": {
-      "media": 41.271,
+      "media": 43.1219,
       "ic_95": [
-        33.4689,
-        49.0731
+        37.2652,
+        48.9786
       ],
       "n": 13,
       "unidad": "%"
     },
     "s1.dano_100": {
-      "media": 49.2301,
+      "media": 52.8964,
       "ic_95": [
-        38.6093,
-        59.8508
+        45.7107,
+        60.0822
       ],
       "n": 13,
       "unidad": "vitalidad / 100 latidos"
@@ -636,28 +635,28 @@
       "unidad": "% vidas"
     },
     "s2.rpe_medio": {
-      "media": 2.1012,
+      "media": 1.9744,
       "ic_95": [
-        1.0372,
-        3.1651
+        0.8884,
+        3.0604
       ],
       "n": 10,
       "unidad": "balance"
     },
     "s2.rpe_tendencia": {
-      "media": 1.6504,
+      "media": 1.03,
       "ic_95": [
-        -0.5363,
-        3.8371
+        -0.7148,
+        2.7748
       ],
-      "n": 9,
+      "n": 10,
       "unidad": "balance"
     },
     "s2.signo_primera": {
-      "media": 58.9744,
+      "media": 63.5897,
       "ic_95": [
-        41.3846,
-        76.5641
+        48.8602,
+        78.3192
       ],
       "n": 13,
       "unidad": "% clases"
@@ -669,10 +668,10 @@
       "unidad": "%"
     },
     "s3.acierto_requisitos": {
-      "media": 81.6782,
+      "media": 81.6424,
       "ic_95": [
-        79.0562,
-        84.3002
+        79.0454,
+        84.2393
       ],
       "n": 12,
       "unidad": "%"
@@ -687,10 +686,10 @@
       "unidad": "%"
     },
     "s3.demostradas": {
-      "media": 1.7692,
+      "media": 1.6923,
       "ic_95": [
-        1.1757,
-        2.3628
+        1.1315,
+        2.2531
       ],
       "n": 13,
       "unidad": "proposiciones"
