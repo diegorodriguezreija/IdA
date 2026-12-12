@@ -1,0 +1,1218 @@
+{
+ "laboratorio|main|ida": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1589,
+    "tasa": 0.325
+   },
+   "A_fin": {
+    "hambre_media": 0.2229,
+    "tasa": 0.6792
+   },
+   "B": {
+    "hambre_media": 0.3181,
+    "tasa": 0.4521
+   },
+   "D": {
+    "hambre_media": 0.3137,
+    "tasa": 0.4111
+   },
+   "al_responder": {
+    "n": 944,
+    "hambre_media": 0.2706,
+    "hambre_mediana": 0.2671
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.145,
+     0.1
+    ],
+    [
+     2,
+     0.155,
+     0.417
+    ],
+    [
+     3,
+     0.163,
+     0.3
+    ],
+    [
+     4,
+     0.172,
+     0.483
+    ],
+    [
+     5,
+     0.18,
+     0.6
+    ],
+    [
+     6,
+     0.188,
+     0.35
+    ],
+    [
+     7,
+     0.197,
+     0.517
+    ],
+    [
+     8,
+     0.204,
+     0.55
+    ],
+    [
+     9,
+     0.212,
+     0.733
+    ],
+    [
+     10,
+     0.219,
+     0.733
+    ],
+    [
+     11,
+     0.226,
+     0.55
+    ],
+    [
+     12,
+     0.234,
+     0.7
+    ]
+   ]
+  },
+  "correlacion_intra_A": 0.3399,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 39.5,
+   "paso_medio": 43.2,
+   "ensayo_mediano_del_contacto": 2.5,
+   "hambre_mediana_al_contacto": 0.1637,
+   "tasa_A_tras_el_contacto_media": 0.5507,
+   "vidas_con_ensayos_tras": 60
+  },
+  "adquisicion_hambre_igualada": {
+   "b_agente": 0.5457,
+   "c_hambre": -4.5905,
+   "ic99_b": [
+    0.4564,
+    0.6402
+   ],
+   "sin_ajuste_A_fin_menos_azar": 0.625,
+   "desaparece": false
+  },
+  "adquisicion_por_estratos": {
+   "diferencia_ponderada": 0.5622,
+   "cortes_hambre": [
+    0.219,
+    0.227,
+    0.235,
+    0.245
+   ],
+   "por_estrato": [
+    {
+     "estrato": 0,
+     "n_x": 106,
+     "n_azar": 6,
+     "tasa_x": 0.736,
+     "tasa_azar": 0.333
+    },
+    {
+     "estrato": 1,
+     "n_x": 53,
+     "n_azar": 56,
+     "tasa_x": 0.698,
+     "tasa_azar": 0.071
+    },
+    {
+     "estrato": 2,
+     "n_x": 55,
+     "n_azar": 24,
+     "tasa_x": 0.564,
+     "tasa_azar": 0.083
+    },
+    {
+     "estrato": 3,
+     "n_x": 26,
+     "n_azar": 63,
+     "tasa_x": 0.654,
+     "tasa_azar": 0.063
+    },
+    {
+     "estrato": 4,
+     "n_x": 0,
+     "n_azar": 91
+    }
+   ]
+  }
+ },
+ "laboratorio|main|ida_sin_r11": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1593,
+    "tasa": 0.2208
+   },
+   "A_fin": {
+    "hambre_media": 0.2374,
+    "tasa": 0.0625
+   },
+   "B": {
+    "hambre_media": 0.3395,
+    "tasa": 0.0312
+   },
+   "D": {
+    "hambre_media": 0.3137,
+    "tasa": 0.0056
+   },
+   "al_responder": {
+    "n": 113,
+    "hambre_media": 0.2159,
+    "hambre_mediana": 0.1903
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.145,
+     0.05
+    ],
+    [
+     2,
+     0.155,
+     0.4
+    ],
+    [
+     3,
+     0.164,
+     0.183
+    ],
+    [
+     4,
+     0.173,
+     0.25
+    ],
+    [
+     5,
+     0.182,
+     0.1
+    ],
+    [
+     6,
+     0.192,
+     0.067
+    ],
+    [
+     7,
+     0.202,
+     0.0
+    ],
+    [
+     8,
+     0.212,
+     0.05
+    ],
+    [
+     9,
+     0.222,
+     0.083
+    ],
+    [
+     10,
+     0.232,
+     0.05
+    ],
+    [
+     11,
+     0.242,
+     0.067
+    ],
+    [
+     12,
+     0.252,
+     0.05
+    ]
+   ]
+  },
+  "correlacion_intra_A": -0.1716,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 45.0,
+   "paso_medio": 50.0,
+   "ensayo_mediano_del_contacto": 3.0,
+   "hambre_mediana_al_contacto": 0.1646,
+   "tasa_A_tras_el_contacto_media": 0.0435,
+   "vidas_con_ensayos_tras": 59
+  },
+  "adquisicion_hambre_igualada": {
+   "b_agente": 0.003,
+   "c_hambre": -1.898,
+   "ic99_b": [
+    -0.0513,
+    0.0584
+   ],
+   "sin_ajuste_A_fin_menos_azar": 0.0083,
+   "desaparece": true
+  },
+  "adquisicion_por_estratos": {
+   "diferencia_ponderada": 0.0051,
+   "cortes_hambre": [
+    0.227,
+    0.233,
+    0.243,
+    0.249
+   ],
+   "por_estrato": [
+    {
+     "estrato": 0,
+     "n_x": 60,
+     "n_azar": 62,
+     "tasa_x": 0.083,
+     "tasa_azar": 0.097
+    },
+    {
+     "estrato": 1,
+     "n_x": 58,
+     "n_azar": 22,
+     "tasa_x": 0.034,
+     "tasa_azar": 0.091
+    },
+    {
+     "estrato": 2,
+     "n_x": 61,
+     "n_azar": 63,
+     "tasa_x": 0.082,
+     "tasa_azar": 0.063
+    },
+    {
+     "estrato": 3,
+     "n_x": 20,
+     "n_azar": 44,
+     "tasa_x": 0.0,
+     "tasa_azar": 0.023
+    },
+    {
+     "estrato": 4,
+     "n_x": 41,
+     "n_azar": 49,
+     "tasa_x": 0.073,
+     "tasa_azar": 0.0
+    }
+   ]
+  }
+ },
+ "laboratorio|rama|ida": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.16,
+    "tasa": 0.175
+   },
+   "A_fin": {
+    "hambre_media": 0.2322,
+    "tasa": 0.3333
+   },
+   "B": {
+    "hambre_media": 0.3312,
+    "tasa": 0.1948
+   },
+   "D": {
+    "hambre_media": 0.3137,
+    "tasa": 0.1333
+   },
+   "al_responder": {
+    "n": 426,
+    "hambre_media": 0.264,
+    "hambre_mediana": 0.2526
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.145,
+     0.05
+    ],
+    [
+     2,
+     0.155,
+     0.133
+    ],
+    [
+     3,
+     0.165,
+     0.1
+    ],
+    [
+     4,
+     0.175,
+     0.417
+    ],
+    [
+     5,
+     0.183,
+     0.333
+    ],
+    [
+     6,
+     0.192,
+     0.233
+    ],
+    [
+     7,
+     0.201,
+     0.233
+    ],
+    [
+     8,
+     0.21,
+     0.35
+    ],
+    [
+     9,
+     0.219,
+     0.317
+    ],
+    [
+     10,
+     0.228,
+     0.317
+    ],
+    [
+     11,
+     0.237,
+     0.383
+    ],
+    [
+     12,
+     0.245,
+     0.317
+    ]
+   ]
+  },
+  "correlacion_intra_A": 0.2039,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 63.5,
+   "paso_medio": 73.2,
+   "ensayo_mediano_del_contacto": 4.0,
+   "hambre_mediana_al_contacto": 0.1789,
+   "tasa_A_tras_el_contacto_media": 0.3119,
+   "vidas_con_ensayos_tras": 59
+  },
+  "adquisicion_hambre_igualada": {
+   "b_agente": 0.2078,
+   "c_hambre": -8.9225,
+   "ic99_b": [
+    0.1196,
+    0.3102
+   ],
+   "sin_ajuste_A_fin_menos_azar": 0.2792,
+   "desaparece": false
+  },
+  "adquisicion_por_estratos": {
+   "diferencia_ponderada": 0.2362,
+   "cortes_hambre": [
+    0.223,
+    0.233,
+    0.239,
+    0.248
+   ],
+   "por_estrato": [
+    {
+     "estrato": 0,
+     "n_x": 78,
+     "n_azar": 22,
+     "tasa_x": 0.462,
+     "tasa_azar": 0.182
+    },
+    {
+     "estrato": 1,
+     "n_x": 66,
+     "n_azar": 62,
+     "tasa_x": 0.364,
+     "tasa_azar": 0.065
+    },
+    {
+     "estrato": 2,
+     "n_x": 19,
+     "n_azar": 46,
+     "tasa_x": 0.579,
+     "tasa_azar": 0.065
+    },
+    {
+     "estrato": 3,
+     "n_x": 42,
+     "n_azar": 52,
+     "tasa_x": 0.19,
+     "tasa_azar": 0.038
+    },
+    {
+     "estrato": 4,
+     "n_x": 35,
+     "n_azar": 58,
+     "tasa_x": 0.029,
+     "tasa_azar": 0.0
+    }
+   ]
+  }
+ },
+ "laboratorio|rama|ida_sin_r11": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1602,
+    "tasa": 0.1
+   },
+   "A_fin": {
+    "hambre_media": 0.2388,
+    "tasa": 0.1083
+   },
+   "B": {
+    "hambre_media": 0.3403,
+    "tasa": 0.0281
+   },
+   "D": {
+    "hambre_media": 0.3137,
+    "tasa": 0.0
+   },
+   "al_responder": {
+    "n": 98,
+    "hambre_media": 0.2352,
+    "hambre_mediana": 0.236
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.145,
+     0.0
+    ],
+    [
+     2,
+     0.155,
+     0.133
+    ],
+    [
+     3,
+     0.165,
+     0.067
+    ],
+    [
+     4,
+     0.175,
+     0.2
+    ],
+    [
+     5,
+     0.184,
+     0.05
+    ],
+    [
+     6,
+     0.195,
+     0.133
+    ],
+    [
+     7,
+     0.204,
+     0.083
+    ],
+    [
+     8,
+     0.214,
+     0.083
+    ],
+    [
+     9,
+     0.224,
+     0.05
+    ],
+    [
+     10,
+     0.234,
+     0.133
+    ],
+    [
+     11,
+     0.244,
+     0.1
+    ],
+    [
+     12,
+     0.254,
+     0.15
+    ]
+   ]
+  },
+  "correlacion_intra_A": 0.0652,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 82.0,
+   "paso_medio": 98.3,
+   "ensayo_mediano_del_contacto": 5.0,
+   "hambre_mediana_al_contacto": 0.188,
+   "tasa_A_tras_el_contacto_media": 0.086,
+   "vidas_con_ensayos_tras": 57
+  },
+  "adquisicion_hambre_igualada": {
+   "b_agente": 0.0545,
+   "c_hambre": 0.2819,
+   "ic99_b": [
+    -0.0029,
+    0.11
+   ],
+   "sin_ajuste_A_fin_menos_azar": 0.0542,
+   "desaparece": true
+  },
+  "adquisicion_por_estratos": {
+   "diferencia_ponderada": 0.0602,
+   "cortes_hambre": [
+    0.227,
+    0.238,
+    0.243,
+    0.254
+   ],
+   "por_estrato": [
+    {
+     "estrato": 0,
+     "n_x": 60,
+     "n_azar": 62,
+     "tasa_x": 0.05,
+     "tasa_azar": 0.097
+    },
+    {
+     "estrato": 1,
+     "n_x": 60,
+     "n_azar": 60,
+     "tasa_x": 0.133,
+     "tasa_azar": 0.083
+    },
+    {
+     "estrato": 2,
+     "n_x": 46,
+     "n_azar": 25,
+     "tasa_x": 0.022,
+     "tasa_azar": 0.04
+    },
+    {
+     "estrato": 3,
+     "n_x": 65,
+     "n_azar": 61,
+     "tasa_x": 0.169,
+     "tasa_azar": 0.016
+    },
+    {
+     "estrato": 4,
+     "n_x": 9,
+     "n_azar": 32,
+     "tasa_x": 0.333,
+     "tasa_azar": 0.0
+    }
+   ]
+  }
+ },
+ "laboratorio|azar": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1598,
+    "tasa": 0.0917
+   },
+   "A_fin": {
+    "hambre_media": 0.2402,
+    "tasa": 0.0542
+   },
+   "B": {
+    "hambre_media": 0.3426,
+    "tasa": 0.0344
+   },
+   "D": {
+    "hambre_media": 0.3137,
+    "tasa": 0.0583
+   },
+   "al_responder": {
+    "n": 95,
+    "hambre_media": 0.2779,
+    "hambre_mediana": 0.2897
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.145,
+     0.15
+    ],
+    [
+     2,
+     0.155,
+     0.1
+    ],
+    [
+     3,
+     0.165,
+     0.05
+    ],
+    [
+     4,
+     0.175,
+     0.067
+    ],
+    [
+     5,
+     0.185,
+     0.033
+    ],
+    [
+     6,
+     0.195,
+     0.017
+    ],
+    [
+     7,
+     0.205,
+     0.033
+    ],
+    [
+     8,
+     0.215,
+     0.017
+    ],
+    [
+     9,
+     0.225,
+     0.1
+    ],
+    [
+     10,
+     0.235,
+     0.083
+    ],
+    [
+     11,
+     0.245,
+     0.033
+    ],
+    [
+     12,
+     0.255,
+     0.0
+    ]
+   ]
+  }
+ },
+ "camara|main|ida": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1582,
+    "tasa": 0.725
+   },
+   "A_fin": {
+    "hambre_media": 0.1625,
+    "tasa": 1.0
+   },
+   "B": {
+    "hambre_media": 0.1968,
+    "tasa": 0.3875
+   },
+   "D": {
+    "hambre_media": 0.2993,
+    "tasa": 0.5472
+   },
+   "al_responder": {
+    "n": 1208,
+    "hambre_media": 0.1939,
+    "hambre_mediana": 0.215
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.157,
+     1.0
+    ],
+    [
+     2,
+     0.157,
+     0.55
+    ],
+    [
+     3,
+     0.159,
+     0.633
+    ],
+    [
+     4,
+     0.16,
+     0.717
+    ],
+    [
+     5,
+     0.161,
+     0.9
+    ],
+    [
+     6,
+     0.162,
+     0.917
+    ],
+    [
+     7,
+     0.162,
+     0.967
+    ],
+    [
+     8,
+     0.162,
+     0.967
+    ],
+    [
+     9,
+     0.163,
+     1.0
+    ],
+    [
+     10,
+     0.163,
+     1.0
+    ],
+    [
+     11,
+     0.162,
+     1.0
+    ],
+    [
+     12,
+     0.162,
+     1.0
+    ]
+   ]
+  },
+  "correlacion_intra_A": 0.4602,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 4.0,
+   "paso_medio": 4.1,
+   "ensayo_mediano_del_contacto": 1.0,
+   "hambre_mediana_al_contacto": 0.159,
+   "tasa_A_tras_el_contacto_media": 0.8773,
+   "vidas_con_ensayos_tras": 60
+  },
+  "subida_A_hambre_igualada": {
+   "b_fin": 0.2752,
+   "c_hambre": -0.0358,
+   "ic99_b": [
+    0.2,
+    0.3532
+   ]
+  }
+ },
+ "camara|main|ida_sin_r11": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1602,
+    "tasa": 0.25
+   },
+   "A_fin": {
+    "hambre_media": 0.1952,
+    "tasa": 0.0
+   },
+   "B": {
+    "hambre_media": 0.2409,
+    "tasa": 0.0
+   },
+   "D": {
+    "hambre_media": 0.2993,
+    "tasa": 0.0
+   },
+   "al_responder": {
+    "n": 60,
+    "hambre_media": 0.1568,
+    "hambre_mediana": 0.159
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.157,
+     1.0
+    ],
+    [
+     2,
+     0.157,
+     0.0
+    ],
+    [
+     3,
+     0.161,
+     0.0
+    ],
+    [
+     4,
+     0.166,
+     0.0
+    ],
+    [
+     5,
+     0.17,
+     0.0
+    ],
+    [
+     6,
+     0.175,
+     0.0
+    ],
+    [
+     7,
+     0.179,
+     0.0
+    ],
+    [
+     8,
+     0.184,
+     0.0
+    ],
+    [
+     9,
+     0.188,
+     0.0
+    ],
+    [
+     10,
+     0.193,
+     0.0
+    ],
+    [
+     11,
+     0.197,
+     0.0
+    ],
+    [
+     12,
+     0.202,
+     0.0
+    ]
+   ]
+  },
+  "correlacion_intra_A": -0.413,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 4.0,
+   "paso_medio": 4.1,
+   "ensayo_mediano_del_contacto": 1.0,
+   "hambre_mediana_al_contacto": 0.159,
+   "tasa_A_tras_el_contacto_media": 0.0,
+   "vidas_con_ensayos_tras": 60
+  },
+  "subida_A_hambre_igualada": {
+   "b_fin": -0.2479,
+   "c_hambre": -0.0592,
+   "ic99_b": [
+    -0.2484,
+    -0.2471
+   ]
+  }
+ },
+ "camara|rama|ida": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1624,
+    "tasa": 0.2417
+   },
+   "A_fin": {
+    "hambre_media": 0.1823,
+    "tasa": 0.7167
+   },
+   "B": {
+    "hambre_media": 0.2195,
+    "tasa": 0.3052
+   },
+   "D": {
+    "hambre_media": 0.2993,
+    "tasa": 0.3778
+   },
+   "al_responder": {
+    "n": 770,
+    "hambre_media": 0.227,
+    "hambre_mediana": 0.2511
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.157,
+     0.117
+    ],
+    [
+     2,
+     0.161,
+     0.2
+    ],
+    [
+     3,
+     0.164,
+     0.3
+    ],
+    [
+     4,
+     0.168,
+     0.35
+    ],
+    [
+     5,
+     0.17,
+     0.383
+    ],
+    [
+     6,
+     0.173,
+     0.417
+    ],
+    [
+     7,
+     0.176,
+     0.533
+    ],
+    [
+     8,
+     0.178,
+     0.517
+    ],
+    [
+     9,
+     0.18,
+     0.617
+    ],
+    [
+     10,
+     0.182,
+     0.7
+    ],
+    [
+     11,
+     0.183,
+     0.75
+    ],
+    [
+     12,
+     0.184,
+     0.8
+    ]
+   ]
+  },
+  "correlacion_intra_A": 0.4746,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 4.0,
+   "paso_medio": 7.0,
+   "ensayo_mediano_del_contacto": 1.0,
+   "hambre_mediana_al_contacto": 0.1614,
+   "tasa_A_tras_el_contacto_media": 0.5122,
+   "vidas_con_ensayos_tras": 60
+  },
+  "subida_A_hambre_igualada": {
+   "b_fin": 0.4416,
+   "c_hambre": 1.6763,
+   "ic99_b": [
+    0.3151,
+    0.57
+   ]
+  }
+ },
+ "camara|rama|ida_sin_r11": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.1628,
+    "tasa": 0.1083
+   },
+   "A_fin": {
+    "hambre_media": 0.1962,
+    "tasa": 0.0458
+   },
+   "B": {
+    "hambre_media": 0.2415,
+    "tasa": 0.0073
+   },
+   "D": {
+    "hambre_media": 0.2993,
+    "tasa": 0.0
+   },
+   "al_responder": {
+    "n": 60,
+    "hambre_media": 0.1838,
+    "hambre_mediana": 0.2003
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.157,
+     0.117
+    ],
+    [
+     2,
+     0.161,
+     0.1
+    ],
+    [
+     3,
+     0.165,
+     0.133
+    ],
+    [
+     4,
+     0.169,
+     0.083
+    ],
+    [
+     5,
+     0.173,
+     0.083
+    ],
+    [
+     6,
+     0.177,
+     0.033
+    ],
+    [
+     7,
+     0.181,
+     0.083
+    ],
+    [
+     8,
+     0.185,
+     0.067
+    ],
+    [
+     9,
+     0.19,
+     0.05
+    ],
+    [
+     10,
+     0.194,
+     0.05
+    ],
+    [
+     11,
+     0.198,
+     0.033
+    ],
+    [
+     12,
+     0.203,
+     0.05
+    ]
+   ]
+  },
+  "correlacion_intra_A": -0.044,
+  "primer_contacto": {
+   "vidas": 60,
+   "con_contacto": 60,
+   "paso_mediano": 4.0,
+   "paso_medio": 7.0,
+   "ensayo_mediano_del_contacto": 1.0,
+   "hambre_mediana_al_contacto": 0.1614,
+   "tasa_A_tras_el_contacto_media": 0.0662,
+   "vidas_con_ensayos_tras": 60
+  },
+  "subida_A_hambre_igualada": {
+   "b_fin": -0.0657,
+   "c_hambre": 0.0956,
+   "ic99_b": [
+    -0.13,
+    -0.0027
+   ]
+  }
+ },
+ "camara|azar": {
+  "hambre": {
+   "A_ini": {
+    "hambre_media": 0.161,
+    "tasa": 0.3583
+   },
+   "A_fin": {
+    "hambre_media": 0.1841,
+    "tasa": 0.3333
+   },
+   "B": {
+    "hambre_media": 0.2259,
+    "tasa": 0.3646
+   },
+   "D": {
+    "hambre_media": 0.2993,
+    "tasa": 0.3278
+   },
+   "al_responder": {
+    "n": 725,
+    "hambre_media": 0.2189,
+    "hambre_mediana": 0.2376
+   },
+   "curva_A_ensayo_hambre_tasa": [
+    [
+     1,
+     0.157,
+     0.5
+    ],
+    [
+     2,
+     0.159,
+     0.267
+    ],
+    [
+     3,
+     0.162,
+     0.283
+    ],
+    [
+     4,
+     0.166,
+     0.383
+    ],
+    [
+     5,
+     0.168,
+     0.383
+    ],
+    [
+     6,
+     0.171,
+     0.35
+    ],
+    [
+     7,
+     0.174,
+     0.267
+    ],
+    [
+     8,
+     0.177,
+     0.517
+    ],
+    [
+     9,
+     0.179,
+     0.25
+    ],
+    [
+     10,
+     0.183,
+     0.417
+    ],
+    [
+     11,
+     0.185,
+     0.35
+    ],
+    [
+     12,
+     0.188,
+     0.317
+    ]
+   ]
+  }
+ },
+ "decision_2b": {
+  "desaparece": true,
+  "rama_del_arbol": "A"
+ }
+}
