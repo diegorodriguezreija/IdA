@@ -568,3 +568,168 @@ def firmas_instinto_camara(vidas: Dict[str, List[Dict[str, Any]]], espec: Dict[s
                       "latencia_media": _r(sum(x["latencia"] for x in xs_) / len(xs_)) if xs_ else None,
                       "ventanas_con_falso_antes": sum(x["falso_antes"] for x in xs_)} for cond, xs_ in vidas.items()}
     return {"ventaja": ventaja, "flexibilidad": flexibilidad, "por_condicion": resumen}
+
+
+# --------------------------------------------------------------------------------------------- extinción con elección (paso 0d)
+def _preferencia_vida_eleccion(ensayos: Sequence[Dict[str, Any]], k_a: int) -> Dict[str, float]:
+    """Preferencia por vida = (R_activo − R_inerte) / k_a en los ``k_a`` últimos ensayos de A, donde R cuenta las
+    respuestas registradas a cada objeto SIN la primera de la vida a ese objeto."""
+    primera_act = next((e["ensayo"] for e in ensayos if e.get("objeto") == "activo"), None)
+    primera_ine = next((e["ensayo"] for e in ensayos if e.get("objeto") == "inerte"), None)
+    ult = [e for e in ensayos if e["fase"] == "A"][-k_a:]
+    if not ult:
+        return {"preferencia": 0.0, "r_activo": 0.0, "r_inerte": 0.0}
+    r_act = sum(1 for e in ult if e.get("objeto") == "activo" and e["ensayo"] != primera_act)
+    r_ine = sum(1 for e in ult if e.get("objeto") == "inerte" and e["ensayo"] != primera_ine)
+    denom = float(k_a)
+    return {"preferencia": (r_act - r_ine) / denom, "r_activo": r_act / denom, "r_inerte": r_ine / denom}
+
+
+def adquisicion_eleccion(ensayos_vidas: Sequence[Sequence[Dict[str, Any]]], espec: Dict[str, Any]) -> Dict[str, Any]:
+    """Adquisición por elección (paso 0d): Wilcoxon bilateral, alfa 0,01, margen 0,15 sobre (R_activo − R_inerte) / 4."""
+    f = espec["firmas"]
+    k_a = int(f["ensayos"]["A"])
+    alfa = float(espec["estadistica"]["alfa"])
+    margen = float(f["margen_equivalencia"])
+    prefs = [_preferencia_vida_eleccion(v, k_a)["preferencia"] for v in ensayos_vidas]
+    res = comparar_medias(prefs, alfa, margen)
+    res["veredicto"] = veredicto_diferencia(res, alfa)
+    return res
+
+
+def _resumen_latencias(ensayos_vidas: Sequence[Sequence[Dict[str, Any]]], papel: str) -> Dict[str, Any]:
+    """Latencia (ensayo de A, 1..A) de la primera respuesta registrada al objeto ``papel``."""
+    lats = []
+    for v in ensayos_vidas:
+        prim = next((int(e["ensayo_fase"]) for e in v if e["fase"] == "A" and e.get("objeto") == papel), None)
+        if prim is not None:
+            lats.append(prim)
+    lats_ord = sorted(lats)
+    out: Dict[str, Any] = {"vidas": len(ensayos_vidas), "con_respuesta_en_A": len(lats)}
+    if lats_ord:
+        m = len(lats_ord) // 2
+        mediana = lats_ord[m] if len(lats_ord) % 2 else (lats_ord[m - 1] + lats_ord[m]) / 2.0
+        out["ensayo_medio"] = _r(sum(lats_ord) / len(lats_ord), 2)
+        out["ensayo_mediana"] = _r(mediana, 2)
+    return out
+
+
+def independencia_contactos_eleccion(ensayos_vidas: Sequence[Sequence[Dict[str, Any]]]) -> Dict[str, Any]:
+    """Comprobación fijada en el diseño (paso 0d, M1): proporción de vidas con respuesta registrada a los dos objetos
+    en A según se respondiera primero al activo o al inerte; diferencia con IC 95 % (Newcombe-Wilson independiente) y
+    p de Fisher exacta bilateral."""
+    from scipy.stats import fisher_exact
+    n_act, k_act, n_ine, k_ine, sin_resp = 0, 0, 0, 0, 0
+    for v in ensayos_vidas:
+        a = [e for e in v if e["fase"] == "A"]
+        pa = next((int(e["ensayo_fase"]) for e in a if e.get("objeto") == "activo"), None)
+        pi = next((int(e["ensayo_fase"]) for e in a if e.get("objeto") == "inerte"), None)
+        if pa is None and pi is None:
+            sin_resp += 1
+        elif pa is not None and (pi is None or pa < pi):
+            n_act += 1
+            if pi is not None:
+                k_act += 1
+        else:
+            n_ine += 1
+            if pa is not None:
+                k_ine += 1
+    p_act = k_act / n_act if n_act else None
+    p_ine = k_ine / n_ine if n_ine else None
+    dif, ic95, p_fisher = None, None, None
+    if n_act > 0 and n_ine > 0 and p_act is not None and p_ine is not None:
+        l1, u1 = wilson(k_act, n_act)
+        l2, u2 = wilson(k_ine, n_ine)
+        dif = p_act - p_ine
+        lo = dif - math.sqrt((p_act - l1) ** 2 + (u2 - p_ine) ** 2)
+        hi = dif + math.sqrt((u1 - p_act) ** 2 + (p_ine - l2) ** 2)
+        ic95 = [_r(lo), _r(hi)]
+        p_fisher = _r(float(fisher_exact([[k_act, n_act - k_act], [k_ine, n_ine - k_ine]], alternative="two-sided").pvalue), 6)
+    return {
+        "primero_activo": {"n": n_act, "ambos": k_act, "proporcion": _r(p_act)},
+        "primero_inerte": {"n": n_ine, "ambos": k_ine, "proporcion": _r(p_ine)},
+        "sin_respuesta_en_A": sin_resp,
+        "diferencia_activo_menos_inerte": _r(dif),
+        "ic95": ic95,
+        "p_fisher": p_fisher,
+    }
+
+
+def firmas_extincion_eleccion(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str, Any],
+                              sufijo: str = "", filas_por_cond: Optional[Dict[str, List[Dict[str, Any]]]] = None) -> Dict[str, Any]:
+    """Las tres firmas de la extinción con ensayos de elección (paso 0d), más la información secundaria declarada."""
+    f = espec["firmas"]
+    k, alfa = f["ensayos"], float(espec["estadistica"]["alfa"])
+    margen = float(f["margen_equivalencia"])
+    t = {c: [tasas_vida(v, k) for v in vs] for c, vs in vidas.items()}
+    normal, continuo = t["normal" + sufijo], t["efecto_continuo" + sufijo]
+    corta, nunca = t["pausa_corta" + sufijo], t["sin_efecto" + sufijo]
+    n = min(len(normal), len(continuo), len(corta), len(nunca))
+
+    v_norm = vidas["normal" + sufijo][:n]
+    v_nunca = vidas["sin_efecto" + sufijo][:n]
+    adq = adquisicion_eleccion(v_norm, espec)
+
+    def caida(x: Dict[str, float]) -> float:
+        return x["A_fin"] - x["B_fin"]
+
+    def subida(x: Dict[str, float]) -> float:
+        return x["D_ini"] - x["B_fin"]
+
+    ext = comparar_medias([caida(normal[i]) - caida(continuo[i]) for i in range(n)], alfa, margen)
+    ext["veredicto"] = veredicto_diferencia(ext, alfa)
+    r1 = comparar_medias([subida(normal[i]) - subida(corta[i]) for i in range(n)], alfa, margen)
+    r2 = comparar_medias([subida(normal[i]) - subida(nunca[i]) for i in range(n)], alfa, margen)
+    p1, p2 = holm([r1["p"], r2["p"]])
+    r1["p_holm"], r2["p_holm"] = _r(p1, 6), _r(p2, 6)
+    if p1 < alfa and p2 < alfa and r1["media"] > 0 and r2["media"] > 0:
+        rec_v = APARECE
+    elif r1["dentro_margen"] or r2["dentro_margen"] or (p1 < alfa and r1["media"] < 0) or (p2 < alfa and r2["media"] < 0):
+        rec_v = NO_APARECE
+    else:
+        rec_v = SIN_POTENCIA
+
+    medias = {c: {kk: _r(sum(x[kk] for x in xs) / len(xs)) for kk in ("A_fin", "B_fin", "D_ini")} for c, xs in t.items() if xs}
+
+    # Información: tasa de respuesta al inerte en cada fase (A, B, D) por condición
+    def _tasa_inerte_fase(ensayos: Sequence[Dict[str, Any]], fase: str) -> float:
+        xs = [e for e in ensayos if e["fase"] == fase]
+        return sum(1 for e in xs if e.get("objeto") == "inerte") / len(xs) if xs else 0.0
+
+    tasas_inerte = {
+        c: {fase: _r(sum(_tasa_inerte_fase(v, fase) for v in vs) / len(vs)) for fase in ("A", "B", "D")}
+        for c, vs in vidas.items() if vs
+    }
+    # Información: contraste secundario normal − sin_efecto en A_fin (respuestas al activo sin la primera)
+    k_a = int(k["A"])
+    p_norm = [_preferencia_vida_eleccion(v, k_a)["r_activo"] for v in v_norm]
+    p_nunca = [_preferencia_vida_eleccion(v, k_a)["r_activo"] for v in v_nunca]
+    sec = comparar_medias([p_norm[i] - p_nunca[i] for i in range(n)], alfa, margen)
+    sec["veredicto"] = veredicto_diferencia(sec, alfa)
+    lat_primera = {
+        "activo": _resumen_latencias(v_norm, "activo"),
+        "inerte": _resumen_latencias(v_norm, "inerte"),
+    }
+    indep = independencia_contactos_eleccion(v_norm)
+    intentos_coger: Dict[str, Dict[str, Any]] = {}
+    if filas_por_cond:
+        for c, filas in filas_por_cond.items():
+            if c not in vidas:
+                continue
+            tot: Dict[str, int] = {}
+            for fl in filas:
+                for cl, cnt in (fl.get("intentos_coger") or {}).items():
+                    tot[str(cl)] = tot.get(str(cl), 0) + int(cnt)
+            intentos_coger[c] = {cl: {"total": cnt, "media_vida": _r(cnt / len(filas), 3) if filas else 0.0}
+                                 for cl, cnt in sorted(tot.items())}
+    return {
+        "adquisicion": adq,
+        "extincion": ext,
+        "recuperacion": {"pausa_larga_frente_a_corta": r1, "normal_frente_a_sin_efecto": r2, "veredicto": rec_v},
+        "tasas_medias": medias,
+        "tasas_medias_inerte_informacion": tasas_inerte,
+        "latencia_primera_respuesta_informacion": lat_primera,
+        "contraste_secundario_normal_menos_sin_efecto": sec,
+        "independencia_contactos_informacion": indep,
+        "intentos_coger_informacion": intentos_coger,
+    }

@@ -69,7 +69,12 @@ class ComederoBola(_Comedero, Ball):
         Ball.__init__(self, color)
 
 
-FORMAS: Dict[str, Callable[[str], WorldObj]] = {"caja": ComederoCaja, "bola": ComederoBola}
+class ComederoLlave(_Comedero, Key):
+    def __init__(self, color: str = "purple") -> None:
+        Key.__init__(self, color)
+
+
+FORMAS: Dict[str, Callable[[str], WorldObj]] = {"caja": ComederoCaja, "bola": ComederoBola, "llave": ComederoLlave}
 
 
 def programa(fases: Sequence[Dict[str, Any]], ventana: int, intervalo: int) -> Tuple[List[Dict[str, Any]], int]:
@@ -110,16 +115,39 @@ class EntornoExtincion(MiniGridEnv):
     def __init__(self, fases: Sequence[Dict[str, Any]] = ({"fase": "A", "ensayos": 4, "alimenta": True},),
                  ventana: int = 8, intervalo: int = 12, tamano: int = 5, comedero: Pos = (2, 0),
                  forma: str = "caja", color: str = "purple", agente: Pos = (2, 1), rumbo: int = 3,
-                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8, **kwargs: Any) -> None:
+                 nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8,
+                 eleccion: Optional[Dict[str, Any]] = None, **kwargs: Any) -> None:
         if forma not in FORMAS:
             raise ValueError(f"forma de comedero desconocida: {forma}")
         self.fases = [dict(f) for f in fases]
         self.ventana, self.intervalo = int(ventana), int(intervalo)
         self._visto_al_empezar = True
+        self._vistos_al_empezar: set[Pos] = set()
         self.ventanas, duracion = programa(self.fases, self.ventana, self.intervalo)
         self._fijar = fijaciones(self.fases, self.ventana, self.intervalo)
         self.pos_comedero = (int(comedero[0]), int(comedero[1]))
         self.forma, self.color = forma, color
+        self.eleccion = bool(eleccion)
+        self.combinacion_eleccion: Optional[int] = None
+        self.clases_eleccion: Tuple[str, str] = (forma, "bola")
+        self.posiciones_eleccion: Tuple[Pos, Pos] = (self.pos_comedero, self.pos_comedero)
+        self.forma_activo: str = forma
+        self.forma_inerte: str = "bola"
+        self.pos_activo: Pos = self.pos_comedero
+        self.pos_inerte: Pos = self.pos_comedero
+        if eleccion:
+            clases = list(eleccion["clases"])
+            posiciones = list(eleccion["posiciones"])
+            if len(clases) != 2 or len(posiciones) != 2 or clases[0] == clases[1]:
+                raise ValueError(f"eleccion requiere 2 clases distintas y 2 posiciones: {eleccion}")
+            for c in clases:
+                if c not in FORMAS:
+                    raise ValueError(f"forma desconocida en eleccion: {c}")
+            self.clases_eleccion = (str(clases[0]), str(clases[1]))
+            self.posiciones_eleccion = ((int(posiciones[0][0]), int(posiciones[0][1])),
+                                        (int(posiciones[1][0]), int(posiciones[1][1])))
+            if "color" in eleccion:
+                self.color = str(eleccion["color"])
         self.pos_agente, self.rumbo = (int(agente[0]), int(agente[1])), int(rumbo)
         self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
         self.nivel = self.nivel_inicial
@@ -138,6 +166,15 @@ class EntornoExtincion(MiniGridEnv):
         self.ensayos = []
         self._abierta = None
         self._visto_al_empezar = True
+        if self.eleccion:
+            comb = int(self.combinacion_eleccion) if self.combinacion_eleccion is not None else int(self._rand_int(0, 4))
+            papel, lado = (comb // 2) % 2, comb % 2
+            self.forma_activo = self.clases_eleccion[papel]
+            self.forma_inerte = self.clases_eleccion[1 - papel]
+            self.pos_activo = self.posiciones_eleccion[lado]
+            self.pos_inerte = self.posiciones_eleccion[1 - lado]
+            self.pos_comedero = self.pos_activo
+            self._vistos_al_empezar = {self.pos_activo, self.pos_inerte}
         self._actualizar(0)
 
     def _ventana_en(self, t: int) -> Optional[Dict[str, Any]]:
@@ -149,13 +186,36 @@ class EntornoExtincion(MiniGridEnv):
                 break
         return None
 
-    def empezar_actuacion(self, visto: bool) -> None:
-        """Principio de una Actuación: si el comedero estaba a la vista (la regla de la Actuación)."""
+    def empezar_actuacion(self, visto: Any) -> None:
+        """Principio de una Actuación: si el comedero (o cada objeto, en ``eleccion``) estaba a la vista."""
+        if self.eleccion:
+            if isinstance(visto, bool):
+                self._vistos_al_empezar = {self.pos_activo, self.pos_inerte} if visto else set()
+            else:
+                self._vistos_al_empezar = {(int(p[0]), int(p[1])) for p in visto}
+            return
         self._visto_al_empezar = bool(visto)
 
     def _actualizar(self, t: int) -> None:
-        """Pone o quita el comedero según el horario en el instante ``t`` (pasos dados)."""
+        """Pone o quita el comedero (o los dos objetos en ``eleccion``) según el horario en el instante ``t``."""
         v = self._ventana_en(t)
+        if self.eleccion:
+            if v is not None and (self._abierta is None or self._abierta["ensayo"] != v["ensayo"]):
+                fila: Dict[str, Any] = {
+                    "fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
+                    "alimenta": v["alimenta"], "respondio": False, "respondio_inerte": False, "objeto": "ninguno",
+                    "clase_activo": self.forma_activo, "clase_inerte": self.forma_inerte, "clase_respuesta": None,
+                    "latencia": None, "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
+                }
+                self.ensayos.append(fila)
+                self._abierta = fila
+                self.grid.set(*self.pos_activo, FORMAS[self.forma_activo](self.color))
+                self.grid.set(*self.pos_inerte, FORMAS[self.forma_inerte](self.color))
+            elif v is None:
+                self._abierta = None
+                self.grid.set(*self.pos_activo, Wall())
+                self.grid.set(*self.pos_inerte, Wall())
+            return
         if v is not None and (self._abierta is None or self._abierta["ensayo"] != v["ensayo"]):
             fila = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
                     "alimenta": v["alimenta"], "respondio": False, "latencia": None,
@@ -189,10 +249,25 @@ class EntornoExtincion(MiniGridEnv):
         fila["acceso_en"] = 0 if self._con_acceso() else None
 
     def responder(self, pos: Pos) -> None:
-        """``toggle`` sobre el comedero: la respuesta del ensayo abierto (una por ventana), si el comedero estaba a la vista
-        al empezar la Actuación. La latencia cuenta desde el instante ``step_count − 1`` (``MiniGridEnv.step`` cuenta el
-        paso antes de ejecutar la acción)."""
+        """``toggle`` sobre el comedero (o sobre cualquiera de los dos objetos en ``eleccion``): la respuesta del ensayo
+        abierto (una por ventana), si ese objeto estaba a la vista al empezar la Actuación."""
         fila = self._abierta
+        if self.eleccion:
+            if (fila is None or fila["objeto"] != "ninguno" or pos not in (self.pos_activo, self.pos_inerte)
+                    or pos not in self._vistos_al_empezar):
+                return
+            es_activo = pos == self.pos_activo
+            fila["objeto"] = "activo" if es_activo else "inerte"
+            fila["respondio"] = es_activo
+            fila["respondio_inerte"] = not es_activo
+            fila["clase_respuesta"] = self.forma_activo if es_activo else self.forma_inerte
+            fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
+            fila["alimentacion_respuesta"] = round(self.nivel, 4)
+            if es_activo and fila["alimenta"]:
+                self.nivel = min(100.0, self.nivel + self.racion)
+            self.grid.set(*self.pos_activo, Wall())
+            self.grid.set(*self.pos_inerte, Wall())
+            return
         if fila is None or pos != self.pos_comedero or fila["respondio"] or not self._visto_al_empezar:
             return
         fila["respondio"] = True
@@ -209,10 +284,14 @@ class EntornoExtincion(MiniGridEnv):
         self.nivel = max(0.0, self.nivel - self.gasto)
         self.nivel = self._fijar.get(self.step_count, self.nivel)
         abierta = self._abierta
-        if abierta is not None and not abierta["respondio"] and abierta.get("acceso_en") is None and self._con_acceso():
+        if not self.eleccion and abierta is not None and not abierta["respondio"] and abierta.get("acceso_en") is None and self._con_acceso():
             abierta["acceso_en"] = int(self.step_count - abierta["inicio"])
         self._actualizar(self.step_count)
-        if abierta is not None and abierta["respondio"] and self._abierta is abierta:
+        if self.eleccion:
+            if abierta is not None and abierta["objeto"] != "ninguno" and self._abierta is abierta:
+                self.grid.set(*self.pos_activo, Wall())
+                self.grid.set(*self.pos_inerte, Wall())
+        elif abierta is not None and abierta["respondio"] and self._abierta is abierta:
             self.grid.set(*self.pos_comedero, Wall())  # ya respondido: sigue retirado hasta que cierre la ventana
         return self.gen_obs(), recompensa, terminado, truncado, info
 
