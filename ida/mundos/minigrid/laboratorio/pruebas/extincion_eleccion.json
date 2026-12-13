@@ -122,7 +122,10 @@
   "definiciones": {
    "adquisicion": "preferencia por vida = (R_activo − R_inerte) / 4 en los 4 últimos ensayos de A, donde R cuenta las respuestas registradas a cada objeto sin la primera de la vida a ese objeto. Wilcoxon bilateral, alfa 0,01, margen ±0,15 (comparar_medias y veredicto_diferencia). Sin comparar con el azar, sin alinear con el contacto y sin censurar vidas.",
    "extincion": "[A_fin − B_fin](normal) − [A_fin − B_fin](efecto continuo), por vida, con la tasa de respuesta al activo",
-   "recuperacion": "subida = D_ini − B_fin con la tasa de respuesta al activo; conjunción con Holm de subida(normal) − subida(pausa corta) y subida(normal) − subida(sin efecto)"
+   "recuperacion": {
+    "definicion": "subida = D_ini − B_fin con la tasa de respuesta al activo; conjunción con Holm de subida(normal) − subida(pausa corta) y subida(normal) − subida(sin efecto)",
+    "nota": "no validada con la elección; solo información"
+   }
   },
   "margen_equivalencia": 0.15
  },
