@@ -177,5 +177,5 @@ def test_sintetico_eleccion_pasa_por_mundo_minigrid_y_camara():
         camino = lab.camino_sintetico(m, mundo, espec)
         ag = sin.agente_extincion_eleccion("positivo", espec, random.Random(7), camino)
         pasos = sin.vida_sintetica(m, ag, 11)
-        assert pasos > 0 and len(m.diagnostico()["ensayos"]) == 36  # A=14 + B=16 + D=6
+        assert pasos > 0 and len(m.diagnostico()["ensayos"]) == 40  # A=14 + B=20 + D=6
         m.cerrar()

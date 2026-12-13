@@ -1,7 +1,7 @@
 {
  "prueba": "extincion",
  "eleccion": true,
- "iteracion_diseno": 1,
+ "iteracion_diseno": 2,
  "regla": "Paso 0d (fase 1): adquisición por elección entre un operando activo y uno inerte",
  "referentes": [
   "Skinner (1938), extinción operante y dos palancas retráctiles",
@@ -57,12 +57,13 @@
  },
  "horario": {
   "A": 14,
-  "B": 16,
+  "B": 20,
   "D": 6,
   "pausa_larga": 400,
   "pausa_corta": 0,
   "nivel_D": 50.0,
-  "justificacion_A": "Con A = 12, en la celda (8,8) el segundo contacto cae en el ensayo 9 y los 4 últimos ensayos (9–12) incluyen ese contacto (que no cuenta y cierra la ventana), dejando sin potencia a P en la cámara (simulación previa: media 0,121, p 0,017). Con A = 14, la ventana final (11–14) queda entera después de los dos contactos y P da «aparece» en 20/20 réplicas en los dos mundos."
+  "justificacion_A": "Con A = 12, en la celda (8,8) el segundo contacto cae en el ensayo 9 y los 4 últimos ensayos (9–12) incluyen ese contacto (que no cuenta y cierra la ventana), dejando sin potencia a P en la cámara (simulación previa: media 0,121, p 0,017). Con A = 14, la ventana final (11–14) queda entera después de los dos contactos y P da «aparece» en 20/20 réplicas en los dos mundos.",
+  "justificacion_B": "Iteración 2 de diseño: con dos palancas retráctiles, ~15–20 % de las ventanas de B se cierran por respuestas al inerte, de modo que con B = 16 el positivo quedaba en B_fin = 0,375 y fallaba normal − sin_efecto en la cámara (+0,018, no aparece). Alargar B a 20 (= 16 / 0,80) compensa esas ventanas cerradas por el inerte, en ambos mundos por simetría."
  },
  "condiciones": {
   "normal": {
