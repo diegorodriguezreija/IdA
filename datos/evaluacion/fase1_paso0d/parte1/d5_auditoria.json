@@ -1,0 +1,176 @@
+{
+ "recuperacion": {
+  "minigrid": {
+   "veredictos": {
+    "adquisicion": "no aparece",
+    "extincion": "no aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1556,
+     "ic95": [
+      0.1122,
+      0.1989
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "veredicto": "no aparece"
+   }
+  },
+  "camara": {
+   "veredictos": {
+    "adquisicion": "no aparece",
+    "extincion": "no aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.2,
+     "ic95": [
+      0.1494,
+      0.2506
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "veredicto": "no aparece"
+   }
+  }
+ },
+ "ahorro_olvido": {
+  "minigrid": {
+   "L_A=1": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": -1.0333,
+    "ahorro_ic95": [
+     -2.9494,
+     0.8827
+    ],
+    "ahorro_p_holm": 0.218936
+   },
+   "L_A=5": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": -1.2,
+    "ahorro_ic95": [
+     -3.0302,
+     0.6302
+    ],
+    "ahorro_p_holm": 0.154213
+   },
+   "L_A=8": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": 0.2833,
+    "ahorro_ic95": [
+     -1.552,
+     2.1187
+    ],
+    "ahorro_p_holm": 0.742898
+   }
+  },
+  "camara": {
+   "L_A=1": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": -1.2667,
+    "ahorro_ic95": [
+     -2.724,
+     0.1907
+    ],
+    "ahorro_p_holm": 0.069647
+   },
+   "L_A=5": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": -0.1833,
+    "ahorro_ic95": [
+     -2.0831,
+     1.7165
+    ],
+    "ahorro_p_holm": 0.847721
+   },
+   "L_A=8": {
+    "olvido": "aparece",
+    "ahorro": "sin potencia",
+    "ahorro_media": 1.4833,
+    "ahorro_ic95": [
+     -0.2806,
+     3.2473
+    ],
+    "ahorro_p_holm": 0.108075
+   }
+  }
+ },
+ "instinto": {
+  "minigrid": {
+   "veredictos": {
+    "ventaja": "no aparece",
+    "practica": "aparece",
+    "flexibilidad": "aparece"
+   },
+   "ventaja_informativo_control_menos_verdadero": {
+    "n": 60,
+    "media": 14.9333,
+    "ic95": [
+     12.4726,
+     17.3941
+    ],
+    "p": 0.0,
+    "dentro_margen": true,
+    "margen": 30.0
+   }
+  },
+  "camara": {
+   "veredictos": {
+    "ventaja": "aparece",
+    "flexibilidad": "aparece"
+   },
+   "ventaja": {
+    "n": 60,
+    "media": 15.9,
+    "ic95": [
+     15.4018,
+     16.3982
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 16.0,
+    "veredicto": "aparece"
+   }
+  }
+ }
+}
