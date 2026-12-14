@@ -1,0 +1,9 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 28}, "efecto_continuo": {"cuenco": 17, "pomo": 19}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+ida_sin_primer_contacto {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida_sin_r11 {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 30}, "efecto_continuo": {"cuenco": 30, "pomo": 30}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+ida_sin_r2 {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 30}, "efecto_continuo": {"cuenco": 17, "pomo": 19}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+INSTRUMENTO: NO VALE · hash 76b5021906db · cortados 0

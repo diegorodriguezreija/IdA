@@ -1,0 +1,178 @@
+{"t": "2026-12-14 12:31:10", "evento": "inicio", "total": 88, "pendientes": 88, "maximo": 3, "pid": 1332}
+{"t": "2026-12-14 12:31:10", "id": "main:leg_mg_31", "evento": "lanzado", "pid": 15792}
+{"t": "2026-12-14 12:31:10", "id": "rama:leg_mg_31", "evento": "lanzado", "pid": 12932}
+{"t": "2026-12-14 12:31:10", "id": "main:leg_cam_31", "evento": "lanzado", "pid": 8368}
+{"t": "2026-12-14 12:31:15", "id": "main:leg_cam_31", "evento": "fin", "rc": 0, "minutos": 0.1}
+{"t": "2026-12-14 12:31:15", "id": "rama:leg_cam_31", "evento": "lanzado", "pid": 880}
+{"t": "2026-12-14 12:31:20", "id": "rama:leg_cam_31", "evento": "fin", "rc": 0, "minutos": 0.1}
+{"t": "2026-12-14 12:31:20", "id": "main:leg_mg_32", "evento": "lanzado", "pid": 6192}
+{"t": "2026-12-14 12:31:35", "id": "main:leg_mg_31", "evento": "fin", "rc": 0, "minutos": 0.4}
+{"t": "2026-12-14 12:31:35", "id": "rama:leg_mg_31", "evento": "fin", "rc": 0, "minutos": 0.4}
+{"t": "2026-12-14 12:31:35", "id": "rama:leg_mg_32", "evento": "lanzado", "pid": 7252}
+{"t": "2026-12-14 12:31:35", "id": "main:leg_cam_32", "evento": "lanzado", "pid": 2628}
+{"t": "2026-12-14 12:31:40", "id": "main:leg_cam_32", "evento": "fin", "rc": 0, "minutos": 0.1}
+{"t": "2026-12-14 12:31:40", "id": "rama:leg_cam_32", "evento": "lanzado", "pid": 2044}
+{"t": "2026-12-14 12:31:45", "id": "rama:leg_cam_32", "evento": "fin", "rc": 0, "minutos": 0.1}
+{"t": "2026-12-14 12:31:45", "id": "main:minigrid_extincion_el_ida_31", "evento": "lanzado", "pid": 5452}
+{"t": "2026-12-14 12:31:55", "id": "main:leg_mg_32", "evento": "fin", "rc": 0, "minutos": 0.6}
+{"t": "2026-12-14 12:31:55", "id": "rama:minigrid_extincion_el_ida_31", "evento": "lanzado", "pid": 672}
+{"t": "2026-12-14 12:32:10", "id": "rama:leg_mg_32", "evento": "fin", "rc": 0, "minutos": 0.6}
+{"t": "2026-12-14 12:32:10", "id": "main:minigrid_extincion_el_sin_r11_31", "evento": "lanzado", "pid": 6016}
+{"t": "2026-12-14 12:39:20", "id": "main:minigrid_extincion_el_ida_31", "evento": "fin", "rc": 0, "minutos": 7.6}
+{"t": "2026-12-14 12:39:20", "id": "rama:minigrid_extincion_el_ida_31", "evento": "fin", "rc": 0, "minutos": 7.4}
+{"t": "2026-12-14 12:39:20", "id": "rama:minigrid_extincion_el_sin_r11_31", "evento": "lanzado", "pid": 776}
+{"t": "2026-12-14 12:39:20", "id": "main:minigrid_extincion_el_sin_r2_31", "evento": "lanzado", "pid": 9192}
+{"t": "2026-12-14 12:39:25", "id": "main:minigrid_extincion_el_sin_r11_31", "evento": "fin", "rc": 0, "minutos": 7.3}
+{"t": "2026-12-14 12:39:25", "id": "rama:minigrid_extincion_el_sin_r2_31", "evento": "lanzado", "pid": 20268}
+{"t": "2026-12-14 12:46:30", "id": "rama:minigrid_extincion_el_sin_r11_31", "evento": "fin", "rc": 0, "minutos": 7.2}
+{"t": "2026-12-14 12:46:30", "id": "main:minigrid_extincion_el_sin_primer_contacto_31", "evento": "lanzado", "pid": 18032}
+{"t": "2026-12-14 12:46:35", "id": "rama:minigrid_extincion_el_sin_r2_31", "evento": "fin", "rc": 0, "minutos": 7.2}
+{"t": "2026-12-14 12:46:35", "id": "rama:minigrid_extincion_el_sin_primer_contacto_31", "evento": "lanzado", "pid": 19176}
+{"t": "2026-12-14 12:46:45", "id": "main:minigrid_extincion_el_sin_r2_31", "evento": "fin", "rc": 0, "minutos": 7.4}
+{"t": "2026-12-14 12:46:45", "id": "main:camara_extincion_el_ida_31", "evento": "lanzado", "pid": 4656}
+{"t": "2026-12-14 12:47:55", "id": "main:camara_extincion_el_ida_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 12:47:55", "id": "rama:camara_extincion_el_ida_31", "evento": "lanzado", "pid": 10760}
+{"t": "2026-12-14 12:49:06", "id": "rama:camara_extincion_el_ida_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 12:49:06", "id": "main:camara_extincion_el_sin_r11_31", "evento": "lanzado", "pid": 8284}
+{"t": "2026-12-14 12:50:21", "id": "main:camara_extincion_el_sin_r11_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 12:50:21", "id": "rama:camara_extincion_el_sin_r11_31", "evento": "lanzado", "pid": 11908}
+{"t": "2026-12-14 12:51:36", "id": "rama:camara_extincion_el_sin_r11_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 12:51:36", "id": "main:camara_extincion_el_sin_r2_31", "evento": "lanzado", "pid": 760}
+{"t": "2026-12-14 12:52:51", "id": "main:camara_extincion_el_sin_r2_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 12:52:51", "id": "rama:camara_extincion_el_sin_r2_31", "evento": "lanzado", "pid": 13564}
+{"t": "2026-12-14 12:53:36", "id": "main:minigrid_extincion_el_sin_primer_contacto_31", "evento": "fin", "rc": 0, "minutos": 7.1}
+{"t": "2026-12-14 12:53:36", "id": "rama:minigrid_extincion_el_sin_primer_contacto_31", "evento": "fin", "rc": 0, "minutos": 7.0}
+{"t": "2026-12-14 12:53:36", "id": "main:camara_extincion_el_sin_primer_contacto_31", "evento": "lanzado", "pid": 19688}
+{"t": "2026-12-14 12:53:36", "id": "rama:camara_extincion_el_sin_primer_contacto_31", "evento": "lanzado", "pid": 8780}
+{"t": "2026-12-14 12:54:01", "id": "rama:camara_extincion_el_sin_r2_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 12:54:01", "id": "main:camara_apetito_especifico_ida_31", "evento": "lanzado", "pid": 14396}
+{"t": "2026-12-14 12:54:16", "id": "main:camara_apetito_especifico_ida_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 12:54:16", "id": "rama:camara_apetito_especifico_ida_31", "evento": "lanzado", "pid": 1344}
+{"t": "2026-12-14 12:54:31", "id": "rama:camara_apetito_especifico_ida_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 12:54:31", "id": "main:camara_apetito_especifico_sin_apetito_especifico_31", "evento": "lanzado", "pid": 4524}
+{"t": "2026-12-14 12:54:46", "id": "main:camara_extincion_el_sin_primer_contacto_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 12:54:46", "id": "rama:camara_extincion_el_sin_primer_contacto_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 12:54:46", "id": "main:camara_apetito_especifico_sin_apetito_especifico_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 12:54:46", "id": "rama:camara_apetito_especifico_sin_apetito_especifico_31", "evento": "lanzado", "pid": 5912}
+{"t": "2026-12-14 12:54:46", "id": "main:minigrid_olvido_ida_31", "evento": "lanzado", "pid": 17396}
+{"t": "2026-12-14 12:54:46", "id": "rama:minigrid_olvido_ida_31", "evento": "lanzado", "pid": 12624}
+{"t": "2026-12-14 12:55:01", "id": "rama:camara_apetito_especifico_sin_apetito_especifico_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 12:55:01", "id": "main:minigrid_olvido_sin_r10_31", "evento": "lanzado", "pid": 12084}
+{"t": "2026-12-14 13:21:12", "id": "rama:minigrid_olvido_ida_31", "evento": "fin", "rc": 0, "minutos": 26.4}
+{"t": "2026-12-14 13:21:12", "id": "rama:minigrid_olvido_sin_r10_31", "evento": "lanzado", "pid": 5228}
+{"t": "2026-12-14 13:21:37", "id": "main:minigrid_olvido_ida_31", "evento": "fin", "rc": 0, "minutos": 26.8}
+{"t": "2026-12-14 13:21:37", "id": "main:camara_olvido_ida_31", "evento": "lanzado", "pid": 15664}
+{"t": "2026-12-14 13:22:02", "id": "main:minigrid_olvido_sin_r10_31", "evento": "fin", "rc": 0, "minutos": 27.0}
+{"t": "2026-12-14 13:22:02", "id": "rama:camara_olvido_ida_31", "evento": "lanzado", "pid": 14444}
+{"t": "2026-12-14 13:30:37", "id": "rama:camara_olvido_ida_31", "evento": "fin", "rc": 0, "minutos": 8.6}
+{"t": "2026-12-14 13:30:37", "id": "main:camara_olvido_sin_r10_31", "evento": "lanzado", "pid": 14456}
+{"t": "2026-12-14 13:31:02", "id": "main:camara_olvido_ida_31", "evento": "fin", "rc": 0, "minutos": 9.4}
+{"t": "2026-12-14 13:31:02", "id": "rama:camara_olvido_sin_r10_31", "evento": "lanzado", "pid": 11524}
+{"t": "2026-12-14 13:39:32", "id": "rama:camara_olvido_sin_r10_31", "evento": "fin", "rc": 0, "minutos": 8.5}
+{"t": "2026-12-14 13:39:32", "id": "main:minigrid_instinto_ida_31", "evento": "lanzado", "pid": 12732}
+{"t": "2026-12-14 13:39:52", "id": "main:camara_olvido_sin_r10_31", "evento": "fin", "rc": 0, "minutos": 9.3}
+{"t": "2026-12-14 13:39:52", "id": "rama:minigrid_instinto_ida_31", "evento": "lanzado", "pid": 19016}
+{"t": "2026-12-14 13:40:27", "id": "main:minigrid_instinto_ida_31", "evento": "fin", "rc": 0, "minutos": 0.9}
+{"t": "2026-12-14 13:40:27", "id": "main:minigrid_instinto_sin_herencia_31", "evento": "lanzado", "pid": 13496}
+{"t": "2026-12-14 13:40:57", "id": "rama:minigrid_instinto_ida_31", "evento": "fin", "rc": 0, "minutos": 1.1}
+{"t": "2026-12-14 13:40:57", "id": "rama:minigrid_instinto_sin_herencia_31", "evento": "lanzado", "pid": 12640}
+{"t": "2026-12-14 13:41:42", "id": "main:minigrid_instinto_sin_herencia_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 13:41:42", "id": "main:minigrid_instinto_sin_previo_31", "evento": "lanzado", "pid": 7984}
+{"t": "2026-12-14 13:42:07", "id": "rama:minigrid_instinto_sin_herencia_31", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 13:42:07", "id": "rama:minigrid_instinto_sin_previo_31", "evento": "lanzado", "pid": 16856}
+{"t": "2026-12-14 13:42:57", "id": "main:minigrid_instinto_sin_previo_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 13:42:57", "id": "main:camara_instinto_ida_31", "evento": "lanzado", "pid": 11480}
+{"t": "2026-12-14 13:43:12", "id": "main:camara_instinto_ida_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:12", "id": "rama:camara_instinto_ida_31", "evento": "lanzado", "pid": 11684}
+{"t": "2026-12-14 13:43:27", "id": "rama:minigrid_instinto_sin_previo_31", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 13:43:27", "id": "rama:camara_instinto_ida_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:27", "id": "main:camara_instinto_sin_herencia_31", "evento": "lanzado", "pid": 16884}
+{"t": "2026-12-14 13:43:27", "id": "rama:camara_instinto_sin_herencia_31", "evento": "lanzado", "pid": 3080}
+{"t": "2026-12-14 13:43:42", "id": "main:camara_instinto_sin_herencia_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:42", "id": "rama:camara_instinto_sin_herencia_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:42", "id": "main:camara_instinto_sin_previo_31", "evento": "lanzado", "pid": 5792}
+{"t": "2026-12-14 13:43:42", "id": "rama:camara_instinto_sin_previo_31", "evento": "lanzado", "pid": 16816}
+{"t": "2026-12-14 13:43:57", "id": "main:camara_instinto_sin_previo_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:57", "id": "rama:camara_instinto_sin_previo_31", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 13:43:57", "id": "main:minigrid_extincion_el_ida_32", "evento": "lanzado", "pid": 9924}
+{"t": "2026-12-14 13:43:57", "id": "rama:minigrid_extincion_el_ida_32", "evento": "lanzado", "pid": 19180}
+{"t": "2026-12-14 13:47:37", "id": "rama:minigrid_olvido_sin_r10_31", "evento": "fin", "rc": 0, "minutos": 26.4}
+{"t": "2026-12-14 13:47:37", "id": "main:minigrid_extincion_el_sin_r11_32", "evento": "lanzado", "pid": 9240}
+{"t": "2026-12-14 13:51:12", "id": "rama:minigrid_extincion_el_ida_32", "evento": "fin", "rc": 0, "minutos": 7.3}
+{"t": "2026-12-14 13:51:13", "id": "rama:minigrid_extincion_el_sin_r11_32", "evento": "lanzado", "pid": 14744}
+{"t": "2026-12-14 13:51:28", "id": "main:minigrid_extincion_el_ida_32", "evento": "fin", "rc": 0, "minutos": 7.5}
+{"t": "2026-12-14 13:51:28", "id": "main:minigrid_extincion_el_sin_r2_32", "evento": "lanzado", "pid": 8580}
+{"t": "2026-12-14 13:54:48", "id": "main:minigrid_extincion_el_sin_r11_32", "evento": "fin", "rc": 0, "minutos": 7.2}
+{"t": "2026-12-14 13:54:48", "id": "rama:minigrid_extincion_el_sin_r2_32", "evento": "lanzado", "pid": 13520}
+{"t": "2026-12-14 13:58:23", "id": "rama:minigrid_extincion_el_sin_r11_32", "evento": "fin", "rc": 0, "minutos": 7.2}
+{"t": "2026-12-14 13:58:23", "id": "main:minigrid_extincion_el_sin_primer_contacto_32", "evento": "lanzado", "pid": 13260}
+{"t": "2026-12-14 13:58:58", "id": "main:minigrid_extincion_el_sin_r2_32", "evento": "fin", "rc": 0, "minutos": 7.5}
+{"t": "2026-12-14 13:58:58", "id": "rama:minigrid_extincion_el_sin_primer_contacto_32", "evento": "lanzado", "pid": 13240}
+{"t": "2026-12-14 14:02:03", "id": "rama:minigrid_extincion_el_sin_r2_32", "evento": "fin", "rc": 0, "minutos": 7.3}
+{"t": "2026-12-14 14:02:03", "id": "main:camara_extincion_el_ida_32", "evento": "lanzado", "pid": 15888}
+{"t": "2026-12-14 14:03:13", "id": "main:camara_extincion_el_ida_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:03:13", "id": "rama:camara_extincion_el_ida_32", "evento": "lanzado", "pid": 18968}
+{"t": "2026-12-14 14:04:23", "id": "rama:camara_extincion_el_ida_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:04:23", "id": "main:camara_extincion_el_sin_r11_32", "evento": "lanzado", "pid": 3024}
+{"t": "2026-12-14 14:05:33", "id": "main:minigrid_extincion_el_sin_primer_contacto_32", "evento": "fin", "rc": 0, "minutos": 7.2}
+{"t": "2026-12-14 14:05:33", "id": "rama:camara_extincion_el_sin_r11_32", "evento": "lanzado", "pid": 10608}
+{"t": "2026-12-14 14:05:38", "id": "main:camara_extincion_el_sin_r11_32", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 14:05:38", "id": "main:camara_extincion_el_sin_r2_32", "evento": "lanzado", "pid": 17644}
+{"t": "2026-12-14 14:06:03", "id": "rama:minigrid_extincion_el_sin_primer_contacto_32", "evento": "fin", "rc": 0, "minutos": 7.1}
+{"t": "2026-12-14 14:06:03", "id": "rama:camara_extincion_el_sin_r2_32", "evento": "lanzado", "pid": 17300}
+{"t": "2026-12-14 14:06:48", "id": "rama:camara_extincion_el_sin_r11_32", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 14:06:48", "id": "main:camara_extincion_el_sin_r2_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:06:48", "id": "main:camara_extincion_el_sin_primer_contacto_32", "evento": "lanzado", "pid": 6476}
+{"t": "2026-12-14 14:06:48", "id": "rama:camara_extincion_el_sin_primer_contacto_32", "evento": "lanzado", "pid": 12528}
+{"t": "2026-12-14 14:07:18", "id": "rama:camara_extincion_el_sin_r2_32", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 14:07:18", "id": "main:camara_apetito_especifico_ida_32", "evento": "lanzado", "pid": 16480}
+{"t": "2026-12-14 14:07:33", "id": "main:camara_apetito_especifico_ida_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:07:34", "id": "rama:camara_apetito_especifico_ida_32", "evento": "lanzado", "pid": 1476}
+{"t": "2026-12-14 14:07:49", "id": "rama:camara_apetito_especifico_ida_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:07:49", "id": "main:camara_apetito_especifico_sin_apetito_especifico_32", "evento": "lanzado", "pid": 14328}
+{"t": "2026-12-14 14:07:59", "id": "main:camara_extincion_el_sin_primer_contacto_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:07:59", "id": "rama:camara_extincion_el_sin_primer_contacto_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:07:59", "id": "main:camara_apetito_especifico_sin_apetito_especifico_32", "evento": "fin", "rc": 0, "minutos": 0.2}
+{"t": "2026-12-14 14:07:59", "id": "rama:camara_apetito_especifico_sin_apetito_especifico_32", "evento": "lanzado", "pid": 10036}
+{"t": "2026-12-14 14:07:59", "id": "main:minigrid_olvido_ida_32", "evento": "lanzado", "pid": 16056}
+{"t": "2026-12-14 14:07:59", "id": "rama:minigrid_olvido_ida_32", "evento": "lanzado", "pid": 18284}
+{"t": "2026-12-14 14:08:14", "id": "rama:camara_apetito_especifico_sin_apetito_especifico_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:08:14", "id": "main:minigrid_olvido_sin_r10_32", "evento": "lanzado", "pid": 1700}
+{"t": "2026-12-14 14:34:29", "id": "rama:minigrid_olvido_ida_32", "evento": "fin", "rc": 0, "minutos": 26.5}
+{"t": "2026-12-14 14:34:29", "id": "rama:minigrid_olvido_sin_r10_32", "evento": "lanzado", "pid": 2652}
+{"t": "2026-12-14 14:34:34", "id": "main:minigrid_olvido_ida_32", "evento": "fin", "rc": 0, "minutos": 26.6}
+{"t": "2026-12-14 14:34:34", "id": "main:camara_olvido_ida_32", "evento": "lanzado", "pid": 2456}
+{"t": "2026-12-14 14:34:49", "id": "main:minigrid_olvido_sin_r10_32", "evento": "fin", "rc": 0, "minutos": 26.6}
+{"t": "2026-12-14 14:34:49", "id": "rama:camara_olvido_ida_32", "evento": "lanzado", "pid": 7492}
+{"t": "2026-12-14 14:43:24", "id": "rama:camara_olvido_ida_32", "evento": "fin", "rc": 0, "minutos": 8.6}
+{"t": "2026-12-14 14:43:24", "id": "main:camara_olvido_sin_r10_32", "evento": "lanzado", "pid": 11908}
+{"t": "2026-12-14 14:43:49", "id": "main:camara_olvido_ida_32", "evento": "fin", "rc": 0, "minutos": 9.3}
+{"t": "2026-12-14 14:43:49", "id": "rama:camara_olvido_sin_r10_32", "evento": "lanzado", "pid": 6924}
+{"t": "2026-12-14 14:52:20", "id": "rama:camara_olvido_sin_r10_32", "evento": "fin", "rc": 0, "minutos": 8.5}
+{"t": "2026-12-14 14:52:20", "id": "main:minigrid_instinto_ida_32", "evento": "lanzado", "pid": 6696}
+{"t": "2026-12-14 14:52:40", "id": "main:camara_olvido_sin_r10_32", "evento": "fin", "rc": 0, "minutos": 9.3}
+{"t": "2026-12-14 14:52:40", "id": "rama:minigrid_instinto_ida_32", "evento": "lanzado", "pid": 17084}
+{"t": "2026-12-14 14:53:15", "id": "main:minigrid_instinto_ida_32", "evento": "fin", "rc": 0, "minutos": 0.9}
+{"t": "2026-12-14 14:53:15", "id": "main:minigrid_instinto_sin_herencia_32", "evento": "lanzado", "pid": 5264}
+{"t": "2026-12-14 14:53:45", "id": "rama:minigrid_instinto_ida_32", "evento": "fin", "rc": 0, "minutos": 1.1}
+{"t": "2026-12-14 14:53:45", "id": "rama:minigrid_instinto_sin_herencia_32", "evento": "lanzado", "pid": 12308}
+{"t": "2026-12-14 14:54:25", "id": "main:minigrid_instinto_sin_herencia_32", "evento": "fin", "rc": 0, "minutos": 1.2}
+{"t": "2026-12-14 14:54:25", "id": "main:minigrid_instinto_sin_previo_32", "evento": "lanzado", "pid": 19336}
+{"t": "2026-12-14 14:54:50", "id": "rama:minigrid_instinto_sin_herencia_32", "evento": "fin", "rc": 0, "minutos": 1.1}
+{"t": "2026-12-14 14:54:50", "id": "rama:minigrid_instinto_sin_previo_32", "evento": "lanzado", "pid": 10944}
+{"t": "2026-12-14 14:55:40", "id": "main:minigrid_instinto_sin_previo_32", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 14:55:40", "id": "main:camara_instinto_ida_32", "evento": "lanzado", "pid": 12368}
+{"t": "2026-12-14 14:55:55", "id": "main:camara_instinto_ida_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:55:55", "id": "rama:camara_instinto_ida_32", "evento": "lanzado", "pid": 19572}
+{"t": "2026-12-14 14:56:10", "id": "rama:minigrid_instinto_sin_previo_32", "evento": "fin", "rc": 0, "minutos": 1.3}
+{"t": "2026-12-14 14:56:10", "id": "rama:camara_instinto_ida_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:56:10", "id": "main:camara_instinto_sin_herencia_32", "evento": "lanzado", "pid": 20408}
+{"t": "2026-12-14 14:56:10", "id": "rama:camara_instinto_sin_herencia_32", "evento": "lanzado", "pid": 9784}
+{"t": "2026-12-14 14:56:25", "id": "main:camara_instinto_sin_herencia_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:56:25", "id": "rama:camara_instinto_sin_herencia_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:56:25", "id": "main:camara_instinto_sin_previo_32", "evento": "lanzado", "pid": 8568}
+{"t": "2026-12-14 14:56:25", "id": "rama:camara_instinto_sin_previo_32", "evento": "lanzado", "pid": 17128}
+{"t": "2026-12-14 14:56:40", "id": "main:camara_instinto_sin_previo_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 14:56:40", "id": "rama:camara_instinto_sin_previo_32", "evento": "fin", "rc": 0, "minutos": 0.3}
+{"t": "2026-12-14 15:00:35", "id": "rama:minigrid_olvido_sin_r10_32", "evento": "fin", "rc": 0, "minutos": 26.1}
+{"t": "2026-12-14 15:00:40", "evento": "terminado", "hechos": 88, "fallidos": []}

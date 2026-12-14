@@ -1,0 +1,9 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 24, "caja": 28, "pared": 28}, "efecto_continuo": {"bola": 15, "caja": 23, "pared": 28}, "pausa_corta": {"bola": 24, "caja": 27, "pared": 28}, "sin_efecto": {"bola": 24, "caja": 27, "pared": 28}}
+ida_sin_primer_contacto {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida_sin_r11 {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 26, "caja": 23, "pared": 42}, "efecto_continuo": {"bola": 26, "caja": 22, "pared": 42}, "pausa_corta": {"bola": 26, "caja": 22, "pared": 42}, "sin_efecto": {"bola": 27, "caja": 24, "pared": 42}}
+ida_sin_r2 {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 24, "caja": 28, "pared": 28}, "efecto_continuo": {"bola": 15, "caja": 23, "pared": 28}, "pausa_corta": {"bola": 25, "caja": 27, "pared": 28}, "sin_efecto": {"bola": 24, "caja": 27, "pared": 28}}
+INSTRUMENTO: NO VALE · hash 86de368811fc · cortados 0

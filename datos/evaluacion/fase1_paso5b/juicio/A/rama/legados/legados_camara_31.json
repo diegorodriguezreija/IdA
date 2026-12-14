@@ -1,0 +1,66 @@
+{
+ "semilla": 31,
+ "donante": 1002,
+ "mundo": "camara",
+ "intentos": [
+  {
+   "donante": 1001,
+   "semilla": 31001094,
+   "respuestas": 1,
+   "afirma_medio": false,
+   "latidos_cortados": 0
+  },
+  {
+   "donante": 1002,
+   "semilla": 31001095,
+   "respuestas": 11,
+   "afirma_medio": true,
+   "latidos_cortados": 0
+  }
+ ],
+ "verdadero": {
+  "proposiciones": [
+   {
+    "sujeto": "dispensador",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.885,
+    "peso": 5.5
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "dispensador",
+    "n": 11,
+    "media": 0.14
+   }
+  ]
+ },
+ "falso": {
+  "proposiciones": [
+   {
+    "sujeto": "palanca",
+    "relacion": "NUTRITIVO",
+    "confianza": 0.885,
+    "peso": 5.5
+   }
+  ],
+  "registros": [
+   {
+    "verbo": "COMER",
+    "clase": "palanca",
+    "n": 11,
+    "media": 0.14
+   }
+  ]
+ },
+ "hash_especificacion": "3b484e3fbca3aa0838562592c1501cf92ace6e6a36f2c10784c6b4112ea43d6d",
+ "variante_reservada": false,
+ "commit": "f97ed496b994fe1b6f773354a4b360882230b3d8",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.1",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ }
+}

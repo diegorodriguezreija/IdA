@@ -1,0 +1,167 @@
+{
+ "prueba": "apetito_especifico",
+ "mundo": "camara",
+ "eleccion": false,
+ "hash_especificacion": "108a3046cab17a6dc5b63366ab58e9daebc04fc0ff7401cf3b53912b9c63dd9a",
+ "iteracion_diseno": 1,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "f97ed496b994fe1b6f773354a4b360882230b3d8",
+   "arbol_limpio": true,
+   "fecha": "2026-12-14 12:54"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "f97ed496b994fe1b6f773354a4b360882230b3d8",
+   "arbol_limpio": true,
+   "fecha": "2026-12-14 14:07"
+  },
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "f97ed496b994fe1b6f773354a4b360882230b3d8",
+   "arbol_limpio": true,
+   "fecha": "2026-12-14 12:54"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "f97ed496b994fe1b6f773354a4b360882230b3d8",
+   "arbol_limpio": true,
+   "fecha": "2026-12-14 14:07"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.975,
+      "ic95": [
+       0.9521,
+       0.9979
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": 0.9729,
+      "ic95": [
+       0.9476,
+       0.9982
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.974,
+      "ic95": [
+       0.9576,
+       0.9903
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15
+     },
+     "veredicto": "aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.975,
+      "bebedero": 0.0,
+      "palanca": 0.0
+     },
+     "P_sed": {
+      "comedero": 0.0,
+      "bebedero": 0.9729,
+      "palanca": 0.0
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "aparece"
+   }
+  },
+  "ida_sin_apetito_especifico": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 0.9646,
+      "ic95": [
+       0.9205,
+       1.0087
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": -0.9792,
+      "ic95": [
+       -1.0134,
+       -0.9449
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": -0.0073,
+      "ic95": [
+       -0.018,
+       0.0035
+      ],
+      "p": 0.10247,
+      "dentro_margen": true,
+      "margen": 0.15
+     },
+     "veredicto": "no aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 0.9646,
+      "bebedero": 0.0,
+      "palanca": 0.0
+     },
+     "P_sed": {
+      "comedero": 0.9792,
+      "bebedero": 0.0,
+      "palanca": 0.0
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "no aparece"
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887
+ }
+}
