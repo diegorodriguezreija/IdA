@@ -102,7 +102,8 @@ class Caja:
                  intervalo_variable: Optional[Sequence[int]] = None, ranuras_al_azar: bool = False,
                  nivel_inicial_rango: Optional[Sequence[float]] = None,
                  fuentes: Optional[Sequence[Dict[str, Any]]] = None,
-                 necesidades: Optional[Sequence[Dict[str, Any]]] = None) -> None:
+                 necesidades: Optional[Sequence[Dict[str, Any]]] = None,
+                 eleccion: Optional[Dict[str, Any]] = None) -> None:
         self.fases = [dict(f) for f in fases]
         self.ventana, self.intervalo = int(ventana), int(intervalo)
         self.intervalo_variable = (int(intervalo_variable[0]), int(intervalo_variable[1])) if intervalo_variable else None
@@ -112,23 +113,40 @@ class Caja:
                 raise ValueError(f"intervalo_variable {self.intervalo_variable}: debe tener la media de intervalo ({self.intervalo})")
         self.ranuras_al_azar = bool(ranuras_al_azar)
         self.nivel_inicial_rango = (float(nivel_inicial_rango[0]), float(nivel_inicial_rango[1])) if nivel_inicial_rango else None
-        self.fuentes: List[Dict[str, Any]] = ([dict(x) for x in fuentes] if fuentes is not None else
-                                              [dict(dispensador or {"clase": "dispensador", "ranura": 1})])
-        self.dispensador = dict(self.fuentes[0])
-        self.necesidades: Optional[List[Dict[str, Any]]] = [dict(x) for x in necesidades] if necesidades is not None else None
+        self.eleccion = bool(eleccion)
+        self.combinacion_eleccion: Optional[int] = None
+        self.clases_eleccion: Tuple[str, str] = ("cuenco", "pomo")
+        self.clase_activo: str = "cuenco"
+        self.clase_inerte: str = "pomo"
+        self.fuentes: List[Dict[str, Any]] = []
+        self.necesidades: Optional[List[Dict[str, Any]]] = None
         self._constante_de: Dict[str, str] = {}
-        if self.necesidades is not None:
-            por_nombre = {str(n["nombre"]): str(n["constante"]) for n in self.necesidades}
-            for f in self.fuentes:
-                nec = str(f.get("necesidad", ""))
-                if nec in por_nombre:
-                    self._constante_de[str(f["clase"])] = por_nombre[nec]
-        self.inertes = [dict(o) for o in (inertes if inertes is not None else
-                                          ({"clase": "palanca", "ranura": 0}, {"clase": "luz", "ranura": 2}))]
-        self.ranuras = int(ranuras)
-        ocupadas = [int(f["ranura"]) for f in self.fuentes] + [int(o["ranura"]) for o in self.inertes]
-        if len(set(ocupadas)) != len(ocupadas) or not all(0 <= r < self.ranuras for r in ocupadas):
-            raise ValueError(f"ranuras repetidas o fuera de 0..{self.ranuras - 1}: {ocupadas}")
+        self.inertes: List[Dict[str, Any]] = []
+        if eleccion:
+            clases = list(eleccion["clases"])
+            if len(clases) != 2 or clases[0] == clases[1]:
+                raise ValueError(f"eleccion requiere 2 clases distintas: {eleccion}")
+            self.clases_eleccion = (str(clases[0]), str(clases[1]))
+            self.fuentes = [{"clase": self.clases_eleccion[0], "ranura": 0}]
+            self.dispensador = dict(self.fuentes[0])
+            self.ranuras = 2
+        else:
+            self.fuentes = ([dict(x) for x in fuentes] if fuentes is not None else
+                            [dict(dispensador or {"clase": "dispensador", "ranura": 1})])
+            self.dispensador = dict(self.fuentes[0])
+            self.necesidades = [dict(x) for x in necesidades] if necesidades is not None else None
+            if self.necesidades is not None:
+                por_nombre = {str(n["nombre"]): str(n["constante"]) for n in self.necesidades}
+                for f in self.fuentes:
+                    nec = str(f.get("necesidad", ""))
+                    if nec in por_nombre:
+                        self._constante_de[str(f["clase"])] = por_nombre[nec]
+            self.inertes = [dict(o) for o in (inertes if inertes is not None else
+                                              ({"clase": "palanca", "ranura": 0}, {"clase": "luz", "ranura": 2}))]
+            self.ranuras = int(ranuras)
+            ocupadas = [int(f["ranura"]) for f in self.fuentes] + [int(o["ranura"]) for o in self.inertes]
+            if len(set(ocupadas)) != len(ocupadas) or not all(0 <= r < self.ranuras for r in ocupadas):
+                raise ValueError(f"ranuras repetidas o fuera de 0..{self.ranuras - 1}: {ocupadas}")
         self.nivel_inicial, self.gasto, self.racion = float(nivel_inicial), float(gasto), float(racion)
         self.nivel: float = self.nivel_inicial
         self.niveles: Dict[str, float] = {}
@@ -151,20 +169,33 @@ class Caja:
     def reiniciar(self, semilla: Optional[int] = None) -> None:
         """Una vida nueva. Con ``semilla``, sortea su horario, su disposición y su alimentación inicial (ver el módulo)."""
         intervalos: Optional[List[int]] = None
-        self.disposicion = {str(f["clase"]): int(f["ranura"]) for f in self.fuentes}
-        self.disposicion.update({str(o["clase"]): int(o["ranura"]) for o in self.inertes})
         inicial = self.nivel_inicial
-        if semilla is not None:
-            rng = random.Random(semilla)
-            if self.intervalo_variable is not None:
+        if self.eleccion:
+            rng = random.Random(semilla) if semilla is not None else None
+            if rng is not None and self.intervalo_variable is not None:
                 intervalos = [rng.randint(*self.intervalo_variable) for _ in range(ensayos_totales(self.fases))]
-            if self.ranuras_al_azar:
-                clases = list(self.disposicion)
-                sitios = [self.disposicion[c] for c in clases]
-                rng.shuffle(sitios)
-                self.disposicion = dict(zip(clases, sitios, strict=True))
-            if self.nivel_inicial_rango is not None:
+            comb = int(self.combinacion_eleccion) if self.combinacion_eleccion is not None else (
+                rng.randrange(4) if rng is not None else 0)
+            papel, lado = (comb // 2) % 2, comb % 2
+            self.clase_activo = self.clases_eleccion[papel]
+            self.clase_inerte = self.clases_eleccion[1 - papel]
+            self.disposicion = {self.clase_activo: lado, self.clase_inerte: 1 - lado}
+            if rng is not None and self.nivel_inicial_rango is not None:
                 inicial = round(rng.uniform(*self.nivel_inicial_rango), 4)
+        else:
+            self.disposicion = {str(f["clase"]): int(f["ranura"]) for f in self.fuentes}
+            self.disposicion.update({str(o["clase"]): int(o["ranura"]) for o in self.inertes})
+            if semilla is not None:
+                rng = random.Random(semilla)
+                if self.intervalo_variable is not None:
+                    intervalos = [rng.randint(*self.intervalo_variable) for _ in range(ensayos_totales(self.fases))]
+                if self.ranuras_al_azar:
+                    clases = list(self.disposicion)
+                    sitios = [self.disposicion[c] for c in clases]
+                    rng.shuffle(sitios)
+                    self.disposicion = dict(zip(clases, sitios, strict=True))
+                if self.nivel_inicial_rango is not None:
+                    inicial = round(rng.uniform(*self.nivel_inicial_rango), 4)
         self.intervalos = intervalos
         self.ventanas, self.duracion = programa(self.fases, self.ventana, self.intervalo, intervalos)
         self._fijar = fijaciones(self.fases, self.ventana, self.intervalo, intervalos)
@@ -183,6 +214,8 @@ class Caja:
         self._presente = False
         self._visto_al_empezar = False
         self.hitos: Dict[str, Any] = {"primer_contacto": None, "actos": {}}
+        if self.eleccion:
+            self.hitos["primer_contacto_objetos"] = {"activo": None, "inerte": None}
         self._actualizar()
 
     # --- horario --------------------------------------------------------------
@@ -195,16 +228,25 @@ class Caja:
         return None
 
     def _actualizar(self) -> None:
-        """Pone o quita las fuentes según el horario en el instante ``t`` (pasos dados)."""
+        """Pone o quita las fuentes (o los dos objetos en ``eleccion``) según el horario en el instante ``t``."""
         v = self._ventana_en(self.pasos)
         if v is not None and (self._abierta is None or self._abierta["ensayo"] != v["ensayo"]):
-            fila: Dict[str, Any] = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
-                                    "alimenta": v["alimenta"], "respondio": False, "fuente": None, "latencia": None,
-                                    "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
-                                    "actos_dispensador": 0, "actos_control": 0,
-                                    "respuestas_inertes": {str(o["clase"]): False for o in self.inertes}}
-            if self.niveles:
-                fila["niveles_inicio"] = {k: round(val, 4) for k, val in self.niveles.items()}
+            if self.eleccion:
+                fila: Dict[str, Any] = {
+                    "fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
+                    "alimenta": v["alimenta"], "respondio": False, "respondio_inerte": False, "objeto": "ninguno",
+                    "clase_activo": self.clase_activo, "clase_inerte": self.clase_inerte, "clase_respuesta": None,
+                    "latencia": None, "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
+                    "actos_activo": 0, "actos_inerte": 0,
+                }
+            else:
+                fila = {"fase": v["fase"], "ensayo": v["ensayo"], "ensayo_fase": v["ensayo_fase"], "inicio": v["inicio"],
+                        "alimenta": v["alimenta"], "respondio": False, "fuente": None, "latencia": None,
+                        "alimentacion_inicio": round(self.nivel, 4), "alimentacion_respuesta": None,
+                        "actos_dispensador": 0, "actos_control": 0,
+                        "respuestas_inertes": {str(o["clase"]): False for o in self.inertes}}
+                if self.niveles:
+                    fila["niveles_inicio"] = {k: round(val, 4) for k, val in self.niveles.items()}
             self.ensayos.append(fila)
             self._abierta = fila
             self._presente = True
@@ -218,6 +260,13 @@ class Caja:
     # --- lo que hay -----------------------------------------------------------
     def en_ranura(self, r: int) -> Optional[str]:
         """La clase de lo que hay en la ranura ``r`` ahora, o None."""
+        if self.eleccion:
+            if not self._presente:
+                return None
+            for clase, sitio in self.disposicion.items():
+                if sitio == r:
+                    return clase
+            return None
         if self._presente:
             for f in self.fuentes:
                 if self.disposicion[str(f["clase"])] == r:
@@ -257,7 +306,8 @@ class Caja:
         self._aplicar_fijacion(self.pasos)
         abierta = self._abierta
         self._actualizar()
-        if abierta is not None and abierta["respondio"] and self._abierta is abierta:
+        cerrada = abierta is not None and (abierta["objeto"] != "ninguno" if self.eleccion else abierta["respondio"])
+        if cerrada and self._abierta is abierta:
             self._presente = False        # ya respondido: sigue retirado hasta que cierre la ventana
         return despues
 
@@ -266,6 +316,30 @@ class Caja:
         if clase is None:
             return
         fila = self._abierta
+        if self.eleccion:
+            if self._presente:
+                es_activo = clase == self.clase_activo
+                papel = "activo" if es_activo else "inerte"
+                hito = {"paso": self.pasos, "nivel": round(self.nivel, 4), "acto": acto, "clase": clase}
+                if self.hitos["primer_contacto_objetos"][papel] is None:
+                    self.hitos["primer_contacto_objetos"][papel] = hito
+                if self.hitos["primer_contacto"] is None:
+                    self.hitos["primer_contacto"] = dict(hito)
+                if fila is not None:
+                    fila["actos_activo" if es_activo else "actos_inerte"] += 1
+                    if acto == RESPUESTA and fila["objeto"] == "ninguno" and self._visto_al_empezar:
+                        fila["objeto"] = papel
+                        fila["respondio"] = es_activo
+                        fila["respondio_inerte"] = not es_activo
+                        fila["clase_respuesta"] = clase
+                        fila["latencia"] = int(self.pasos - fila["inicio"])
+                        fila["alimentacion_respuesta"] = round(self.nivel, 4)
+                        if es_activo and fila["alimenta"]:
+                            self.nivel = min(100.0, self.nivel + self.racion)
+                        self._presente = False    # ambos retirados hasta la ventana siguiente
+            clave = f"{acto} {clase}"
+            self.hitos["actos"][clave] = self.hitos["actos"].get(clave, 0) + 1
+            return
         es_fuente = any(str(f["clase"]) == clase for f in self.fuentes)
         if es_fuente and self._presente:
             if self.hitos["primer_contacto"] is None:

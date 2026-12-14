@@ -1,0 +1,268 @@
+{
+ "camara": {
+  "n_replicas": 20,
+  "agentes": {
+   "positivo": {
+    "adquisicion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "aparece",
+     "cumplen": 19,
+     "fraccion": 0.95,
+     "desglose": {
+      "aparece": 19,
+      "no aparece": 0,
+      "sin potencia": 1
+     }
+    }
+   },
+   "borrado": {
+    "adquisicion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   },
+   "habituacion": {
+    "adquisicion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   },
+   "azar": {
+    "adquisicion": {
+     "esperado": "no aparece",
+     "cumplen": 10,
+     "fraccion": 0.5,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 10,
+      "sin potencia": 10
+     }
+    },
+    "extincion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   }
+  }
+ },
+ "minigrid": {
+  "n_replicas": 20,
+  "agentes": {
+   "positivo": {
+    "adquisicion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "aparece",
+     "cumplen": 11,
+     "fraccion": 0.55,
+     "desglose": {
+      "aparece": 11,
+      "no aparece": 0,
+      "sin potencia": 9
+     }
+    }
+   },
+   "borrado": {
+    "adquisicion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 20,
+      "no aparece": 0,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   },
+   "habituacion": {
+    "adquisicion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   },
+   "azar": {
+    "adquisicion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "extincion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    },
+    "recuperacion": {
+     "esperado": "no aparece",
+     "cumplen": 20,
+     "fraccion": 1.0,
+     "desglose": {
+      "aparece": 0,
+      "no aparece": 20,
+      "sin potencia": 0
+     }
+    }
+   }
+  }
+ }
+}

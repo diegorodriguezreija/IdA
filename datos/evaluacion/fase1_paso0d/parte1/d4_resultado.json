@@ -1,0 +1,42 @@
+{
+ "pruebas_apagada": {
+  "minigrid_extincion": true,
+  "camara_extincion": true,
+  "camara_apetito_especifico": true,
+  "minigrid_olvido": true,
+  "camara_olvido": true,
+  "minigrid_instinto": true,
+  "camara_instinto": true
+ },
+ "bit_a_bit_main": {
+  "minigrid": {
+   "ida_31": true,
+   "ida_32": true,
+   "positivo_31": true,
+   "positivo_32": true,
+   "borrado_31": true,
+   "borrado_32": true,
+   "habituacion_31": true,
+   "habituacion_32": true,
+   "azar_31": true,
+   "azar_32": true,
+   "referencia_azar_31": true,
+   "referencia_azar_32": true
+  },
+  "camara": {
+   "ida_31": true,
+   "ida_32": true,
+   "positivo_31": true,
+   "positivo_32": true,
+   "borrado_31": true,
+   "borrado_32": true,
+   "habituacion_31": true,
+   "habituacion_32": true,
+   "azar_31": true,
+   "azar_32": true,
+   "referencia_azar_31": true,
+   "referencia_azar_32": true
+  }
+ },
+ "bit_a_bit_ok": true
+}

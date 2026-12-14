@@ -46,7 +46,7 @@ También se comprueba R7 (bloqueo) con su prueba; si falla, entra en esta fase.
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
 - Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**.
 - MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **61–62** (no se midió en el paso 1); fin de fase **85–88**; evaluación reservada del linaje **3110–3119** y una tarea no vista, fijadas antes de medir.
-- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009 e instinto 5010–5019; cámara operante, extinción 5020–5029.
+- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009, instinto 5010–5019, olvido 5060–5069 y extinción con elección **5070–5079**; cámara operante, extinción 5020–5029, apetito específico 5030–5039, instinto 5040–5049, olvido 5050–5059 y extinción con elección **5080–5089**.
 
 ## Hito de decisión (fijado el 10/12/2026, para el 17/12/2026)
 

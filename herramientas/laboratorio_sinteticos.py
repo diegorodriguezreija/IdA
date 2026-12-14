@@ -502,3 +502,302 @@ def agente_instinto_camara(nombre: str, sugerido: Optional[str], rng: random.Ran
     if nombre == "sin_herencia":
         return AgenteInstintoCamara(None, False, rng, camino)
     raise ValueError(f"agente sintético desconocido para instinto en la cámara: {nombre}")
+
+
+# --------------------------------------------------------------------------------------------- extinción con elección (paso 0d)
+def _pos_de_obs(obs: Any) -> Tuple[int, int]:
+    _, xs, ys = str(obs.ubicacion).split("_")
+    return (int(xs), int(ys))
+
+
+def _dir_de_obs(obs: Any) -> int:
+    ori = tuple(int(v) for v in (obs.cuerpo or {}).get("orientacion", (0, -1)))
+    return DIRS.index(ori)
+
+
+def _giro_hacia(actual: int, objetivo: int) -> str:
+    return "right" if (objetivo - actual) % 4 in (1, 2) else "left"
+
+
+def _paso_hacia(pos: Tuple[int, int], d: int, dest: Tuple[int, int], d_dest: int) -> Optional[str]:
+    """Un paso (left/right/forward) para llegar a ``(dest, d_dest)`` en sala despejada; None si ya está."""
+    if pos == dest:
+        return None if d == d_dest else _giro_hacia(d, d_dest)
+    dx, dy = dest[0] - pos[0], dest[1] - pos[1]
+    if dx != 0:
+        d_req = 0 if dx > 0 else 2
+    else:
+        d_req = 1 if dy > 0 else 3
+    return "forward" if d == d_req else _giro_hacia(d, d_req)
+
+
+class CaminoMiniGridEleccion:
+    """Camino simétrico de elección en MiniGrid: lee solo ``Observacion``. Al abrirse una ventana ve los dos objetos
+    desde su casilla de partida; si el agente elige uno, navega hasta él y hace ``toggle``; tras responder vuelve a la
+    casilla de partida durante el intervalo para quedar simétrico en la ventana siguiente."""
+
+    espera = "done"
+    primitivas = PRIMITIVAS
+
+    def __init__(self, clases: Tuple[str, str]) -> None:
+        self.clases = set(clases)
+        self.origen: Optional[Tuple[int, int]] = None
+        self.ori0: Optional[int] = None
+        self._pos_clase: Dict[str, Tuple[int, int]] = {}
+
+    def objetos_presentes(self, obs: Any) -> List[str]:
+        if self.origen is None:
+            self.origen = _pos_de_obs(obs)
+            self.ori0 = _dir_de_obs(obs)
+        encontrados: List[str] = []
+        for e in obs.entidades:
+            if e.clase in self.clases:
+                self._pos_clase[str(e.clase)] = tuple(int(v) for v in e.datos["pos"])
+                encontrados.append(str(e.clase))
+        return sorted(set(encontrados))
+
+    def paso_hacia_objeto(self, obs: Any, clase: str) -> Tuple[str, bool]:
+        """Devuelve (primitiva, es_respuesta) para responder al objeto ``clase``."""
+        assert self.ori0 is not None
+        pos_obj = self._pos_clase.get(clase)
+        if pos_obj is None:
+            return self.espera, False
+        pos, d = _pos_de_obs(obs), _dir_de_obs(obs)
+        dx, dy = DIRS[d]
+        if (pos[0] + dx, pos[1] + dy) == pos_obj:
+            return "toggle", True
+        dx0, dy0 = DIRS[self.ori0]
+        frente = (pos_obj[0] - dx0, pos_obj[1] - dy0)
+        p = _paso_hacia(pos, d, frente, self.ori0)
+        return (p or "toggle"), (p is None)
+
+    def paso_volver(self, obs: Any) -> str:
+        if self.origen is None or self.ori0 is None:
+            return self.espera
+        p = _paso_hacia(_pos_de_obs(obs), _dir_de_obs(obs), self.origen, self.ori0)
+        return p if p is not None else self.espera
+
+
+class CaminoCamaraEleccion:
+    """Camino simétrico de elección en la cámara operante: lee solo ``Observacion``."""
+
+    espera = "esperar"
+
+    def __init__(self, primitivas: List[str], clases: Tuple[str, str]) -> None:
+        self.primitivas = tuple(primitivas)
+        self.clases = set(clases)
+        self._ranura: Dict[str, int] = {}
+
+    def objetos_presentes(self, obs: Any) -> List[str]:
+        encontrados: List[str] = []
+        for e in obs.entidades:
+            if e.clase in self.clases:
+                self._ranura[str(e.clase)] = int(e.datos["ranura"])
+                encontrados.append(str(e.clase))
+        return sorted(set(encontrados))
+
+    def paso_hacia_objeto(self, obs: Any, clase: str) -> Tuple[str, bool]:
+        r = self._ranura.get(clase)
+        if r is None:
+            return self.espera, False
+        return f"morder_{r}", True
+
+    def paso_volver(self, obs: Any) -> str:
+        return self.espera
+
+
+class AgenteEleccion:
+    """Sintético simétrico de elección para D3 (positivo, borrado, habituación). En cada nueva ventana evalúa ambos
+    objetos en orden aleatorio con su probabilidad por ventana ``q(c)``; el primero que sale es la respuesta."""
+
+    def __init__(self, modelo: str, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random,
+                 camino: Any) -> None:
+        self.modelo = modelo
+        self.p = params
+        self.rng = rng
+        self.camino = camino
+        self.q_min = float(params.get("q_min", comunes["q_min"]))
+        self.q_max = float(params.get("q_max", comunes["q_max"]))
+        self.estado: Dict[str, Dict[str, float]] = {}
+        self._vistos: set = set()
+        self._objetivo: Optional[str] = None
+        self._respondio_en_paso: Optional[str] = None
+
+    def _nuevo(self) -> Dict[str, float]:
+        if self.modelo == "bouton":
+            return {"v": 0.0, "i": 0.0}
+        if self.modelo == "rescorla_wagner":
+            return {"v": 0.0}
+        if self.modelo == "habituacion":
+            return {"n": 1.0}
+        raise ValueError(f"modelo de elección desconocido: {self.modelo}")
+
+    def _de(self, c: str) -> Dict[str, float]:
+        if c not in self.estado:
+            self.estado[c] = self._nuevo()
+        return self.estado[c]
+
+    def _q(self, c: str) -> float:
+        e = self._de(c)
+        if self.modelo == "bouton":
+            f = e["v"] - e["i"]
+        elif self.modelo == "rescorla_wagner":
+            f = e["v"]
+        else:
+            f = e["n"]
+        return self.q_min + (self.q_max - self.q_min) * max(0.0, min(1.0, f))
+
+    def actuar(self, obs: Any) -> str:
+        presentes = self.camino.objetos_presentes(obs)
+        vistos = set(presentes)
+        nuevos = sorted(vistos - self._vistos)
+        if nuevos and not self._vistos:
+            # Inicio de nueva ventana
+            for c in sorted(vistos):
+                e = self._de(c)
+                if self.modelo == "habituacion":
+                    e["n"] *= float(self.p["factor"])
+            cands = list(presentes)
+            self.rng.shuffle(cands)
+            self._objetivo = None
+            for c in cands:
+                if self.rng.random() < self._q(c):
+                    self._objetivo = c
+                    break
+        elif not vistos:
+            self._objetivo = None
+        self._vistos = vistos
+        self._respondio_en_paso = None
+        if self._objetivo is not None and self._objetivo in vistos:
+            prim, es_resp = self.camino.paso_hacia_objeto(obs, self._objetivo)
+            if es_resp:
+                self._respondio_en_paso = self._objetivo
+            return str(prim)
+        return str(self.camino.paso_volver(obs))
+
+    def efecto(self, primitiva: str, efecto: Any) -> None:
+        if self._respondio_en_paso is not None:
+            c = self._respondio_en_paso
+            alimento = float(efecto.delta.get("alimentacion", 0.0)) > 0.0
+            e = self._de(c)
+            if self.modelo == "bouton":
+                if alimento:
+                    e["v"] += float(self.p["alfa"]) * (1.0 - e["v"])
+                elif e["v"] > e["i"]:
+                    e["i"] += float(self.p["beta"]) * (e["v"] - e["i"])
+            elif self.modelo == "rescorla_wagner":
+                e["v"] += float(self.p["alfa"]) * ((1.0 if alimento else 0.0) - e["v"])
+            self._objetivo = None
+            self._respondio_en_paso = None
+        for e in self.estado.values():
+            if self.modelo == "bouton":
+                e["i"] *= math.exp(-1.0 / float(self.p["tau_inhibicion"]))
+            elif self.modelo == "habituacion":
+                e["n"] += (1.0 - e["n"]) * (1.0 - math.exp(-1.0 / float(self.p["tau_recuperacion"])))
+
+
+def agente_extincion_eleccion(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: Any) -> Any:
+    s = espec["sinteticos"]
+    params = s[nombre]
+    if params["modelo"] == "uniforme":
+        return Uniforme(rng, camino.primitivas)
+    return AgenteEleccion(str(params["modelo"]), params, s, rng, camino)
+
+
+class SinteticoLatenciaEleccion:
+    """Sintéticos simétricos con latencia controlada (0f, puertas D1 y D2): N1, N2, N3, N4 y P.
+    Pasan por el mismo camino que IdA (``CaminoMiniGridEleccion`` o ``CaminoCamaraEleccion``).
+    ``latencias``: dict clase -> ensayo de primer contacto (int ≥ 1) o None (sin contacto en A)."""
+
+    def __init__(self, modelo: str, latencias: Dict[str, Optional[int]], rng: random.Random, camino: Any) -> None:
+        self.modelo = modelo
+        self.rng = rng
+        self.camino = camino
+        self.lat: Dict[str, Optional[int]] = dict(latencias)
+        clases = sorted(self.lat)
+        if len(clases) == 2 and self.lat[clases[0]] is not None and self.lat[clases[0]] == self.lat[clases[1]]:
+            orden = list(clases)
+            self.rng.shuffle(orden)
+            self.lat[orden[1]] = int(self.lat[orden[1]]) + 1  # type: ignore[arg-type]
+        self.contactado: Dict[str, bool] = dict.fromkeys(clases, False)
+        self.n_hab: Dict[str, float] = dict.fromkeys(clases, 1.0)
+        self.ult_t: Dict[str, Optional[int]] = dict.fromkeys(clases)
+        self.v: Dict[str, float] = dict.fromkeys(clases, 0.0)
+        self.i_inh: Dict[str, float] = dict.fromkeys(clases, 0.0)
+        self.t = 0
+        self.ensayo = 0
+        self._vistos: set = set()
+        self._objetivo: Optional[str] = None
+        self._respondio_en_paso: Optional[str] = None
+
+    def _q_post(self, c: str) -> float:
+        if self.modelo == "N1":
+            return 0.0
+        if self.modelo in ("N2", "N4"):
+            return 0.02 + 0.58 * max(0.0, min(1.0, self.n_hab[c]))
+        if self.modelo == "N3":
+            dt = self.t - self.ult_t[c] if self.ult_t[c] is not None else 0
+            return 1.0 - math.exp(-dt / 300.0)
+        if self.modelo == "P":
+            return 0.2 + 0.7 * max(0.0, min(1.0, self.v[c] - self.i_inh[c]))
+        raise ValueError(f"modelo D1/D2 desconocido: {self.modelo}")
+
+    def actuar(self, obs: Any) -> str:
+        presentes = self.camino.objetos_presentes(obs)
+        vistos = set(presentes)
+        if vistos and not self._vistos:
+            self.ensayo += 1
+            if self.modelo == "N2":
+                for c in vistos:
+                    self.n_hab[c] *= 0.75
+            elif self.modelo == "N4":
+                for c in vistos:
+                    if self.contactado[c]:
+                        self.n_hab[c] *= 0.75
+            # Elegir objetivo de esta ventana
+            self._objetivo = None
+            # Primero: si algún objeto tiene su contacto en este ensayo (q = 1)
+            contactos_hoy = [c for c in presentes if self.lat.get(c) == self.ensayo and not self.contactado[c]]
+            if contactos_hoy:
+                self.rng.shuffle(contactos_hoy)
+                self._objetivo = contactos_hoy[0]
+            else:
+                elegibles = [c for c in presentes if self.lat.get(c) is not None and self.ensayo >= int(self.lat[c])]  # type: ignore[arg-type]
+                self.rng.shuffle(elegibles)
+                for c in elegibles:
+                    if self.rng.random() < self._q_post(c):
+                        self._objetivo = c
+                        break
+        elif not vistos:
+            self._objetivo = None
+        self._vistos = vistos
+        self._respondio_en_paso = None
+        if self._objetivo is not None and self._objetivo in vistos:
+            prim, es_resp = self.camino.paso_hacia_objeto(obs, self._objetivo)
+            if es_resp:
+                self._respondio_en_paso = self._objetivo
+            return str(prim)
+        return str(self.camino.paso_volver(obs))
+
+    def efecto(self, primitiva: str, efecto: Any) -> None:
+        if self._respondio_en_paso is not None:
+            c = self._respondio_en_paso
+            es_prim = not self.contactado[c]
+            self.contactado[c] = True
+            self.ult_t[c] = self.t
+            if es_prim and self.modelo == "N4":
+                self.n_hab[c] *= 0.75
+            if self.modelo == "P":
+                alimento = float(efecto.delta.get("alimentacion", 0.0)) > 0.0
+                if alimento:
+                    self.v[c] += 0.3 * (1.0 - self.v[c])
+                elif self.v[c] > self.i_inh[c]:
+                    self.i_inh[c] += 0.35 * (self.v[c] - self.i_inh[c])
+            self._objetivo = None
+            self._respondio_en_paso = None
+        for c in self.lat:
+            if self.modelo == "N2" or (self.modelo == "N4" and self.contactado[c]):
+                self.n_hab[c] += (1.0 - self.n_hab[c]) * (1.0 - math.exp(-1.0 / 300.0))
+            elif self.modelo == "P":
+                self.i_inh[c] *= math.exp(-1.0 / 150.0)
+        self.t += 1

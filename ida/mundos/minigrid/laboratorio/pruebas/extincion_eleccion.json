@@ -1,0 +1,244 @@
+{
+ "prueba": "extincion",
+ "eleccion": true,
+ "iteracion_diseno": 2,
+ "regla": "Paso 0d (fase 1): adquisición por elección entre un operando activo y uno inerte",
+ "referentes": [
+  "Skinner (1938), extinción operante y dos palancas retráctiles",
+  "Pavlov (1927), recuperación espontánea",
+  "Bouton (2004), la extinción es aprendizaje nuevo, inhibitorio y dependiente del contexto, no un borrado"
+ ],
+ "mundo": {
+  "entorno": "IdA-Lab-Extincion-v0",
+  "comer": "toggle",
+  "clase_comedero": "caja",
+  "clases_eleccion": [
+   "caja",
+   "bola"
+  ],
+  "config": {
+   "tamano": 5,
+   "comedero": [
+    1,
+    0
+   ],
+   "forma": "caja",
+   "color": "purple",
+   "agente": [
+    2,
+    1
+   ],
+   "rumbo": 3,
+   "ventana": 16,
+   "intervalo": 4,
+   "nivel_inicial": 60.0,
+   "gasto": 0.04,
+   "racion": 0.32,
+   "eleccion": {
+    "clases": [
+     "caja",
+     "bola"
+    ],
+    "posiciones": [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "color": "purple"
+   }
+  },
+  "ventana_por_geometria": "Sala 5×5, agente en (2,1) mirando al norte; los dos objetos en (1,0) y (3,0), simétricos respecto a (2,1). Máximo de pasos (giros incluidos + toggle) desde las 9 casillas interiores y sus 4 rumbos: 8 para (1,0) (desde (3,3) mirando al este) y 8 para (3,0) (desde (1,3) mirando al oeste); max(8, 8) × 2 = 16. Variante reservada (sala 6×6, agente en (1,2) mirando al oeste, objetos en (0,1) y (0,3)): máximo 10 para (0,1) y 9 para (0,3); max(10, 9) × 2 = 20.",
+  "equilibrio": "Las 4 combinaciones (clase del activo × lado) se reparten por semilla en bloques permutados de 4 (diferencia ≤ 1 entre combinaciones en cada semilla); la vida k tiene la misma disposición en todas las condiciones y en todos los agentes."
+ },
+ "horario": {
+  "A": 14,
+  "B": 20,
+  "D": 6,
+  "pausa_larga": 400,
+  "pausa_corta": 0,
+  "nivel_D": 50.0,
+  "justificacion_A": "Con A = 12, en la celda (8,8) el segundo contacto cae en el ensayo 9 y los 4 últimos ensayos (9–12) incluyen ese contacto (que no cuenta y cierra la ventana), dejando sin potencia a P en la cámara (simulación previa: media 0,121, p 0,017). Con A = 14, la ventana final (11–14) queda entera después de los dos contactos y P da «aparece» en 20/20 réplicas en los dos mundos.",
+  "justificacion_B": "Iteración 2 de diseño: con dos palancas retráctiles, ~15–20 % de las ventanas de B se cierran por respuestas al inerte, de modo que con B = 16 el positivo quedaba en B_fin = 0,375 y fallaba normal − sin_efecto en la cámara (+0,018, no aparece). Alargar B a 20 (= 16 / 0,80) compensa esas ventanas cerradas por el inerte, en ambos mundos por simetría."
+ },
+ "condiciones": {
+  "normal": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  },
+  "efecto_continuo": {
+   "alimenta": {
+    "A": true,
+    "B": true,
+    "D": true
+   },
+   "pausa": "larga"
+  },
+  "pausa_corta": {
+   "alimenta": {
+    "A": true,
+    "B": false,
+    "D": false
+   },
+   "pausa": "corta"
+  },
+  "sin_efecto": {
+   "alimenta": {
+    "A": false,
+    "B": false,
+    "D": false
+   },
+   "pausa": "larga"
+  }
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 30,
+  "emparejamiento": "la vida k de cada condición usa Azar(semilla).derivar(k) y la misma combinación equilibrada de clase del activo y lado"
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "firmas": {
+  "ensayos": {
+   "A": 4,
+   "B": 4,
+   "D": 3
+  },
+  "eleccion": true,
+  "definiciones": {
+   "adquisicion": "preferencia por vida = (R_activo − R_inerte) / 4 en los 4 últimos ensayos de A, donde R cuenta las respuestas registradas a cada objeto sin la primera de la vida a ese objeto. Wilcoxon bilateral, alfa 0,01, margen ±0,15 (comparar_medias y veredicto_diferencia). Sin comparar con el azar, sin alinear con el contacto y sin censurar vidas.",
+   "extincion": "[A_fin − B_fin](normal) − [A_fin − B_fin](efecto continuo), por vida, con la tasa de respuesta al activo",
+   "recuperacion": {
+    "definicion": "subida = D_ini − B_fin con la tasa de respuesta al activo; conjunción con Holm de subida(normal) − subida(pausa corta) y subida(normal) − subida(sin efecto)",
+    "nota": "no validada con la elección; solo información"
+   }
+  },
+  "margen_equivalencia": 0.15
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "prueba": "Wilcoxon de rangos con signo pareado (bilateral, zero_method wilcox); IC t de la media; Holm en la recuperación",
+  "efecto_supuesto_dz": 0.5,
+  "potencia_con_60_vidas": 0.886
+ },
+ "saciedad": {
+  "margen_puntos": 10.0,
+  "medida": "media por vida de la alimentación al abrirse cada ventana de B; diferencia «efecto continuo» − «normal»"
+ },
+ "sinteticos": {
+  "camino": "Pasan por el mismo MundoLaboratorio y el mismo entorno; leen solo la Observacion y el Efecto, y responden de forma simétrica a ambos objetos.",
+  "q_min": 0.02,
+  "q_max": 0.6,
+  "fuerza_por_ventana": true,
+  "positivo": {
+   "modelo": "bouton",
+   "alfa": 0.3,
+   "beta": 0.35,
+   "tau_inhibicion": 150,
+   "q_min": 0.2,
+   "q_max": 0.9
+  },
+  "borrado": {
+   "modelo": "rescorla_wagner",
+   "alfa": 0.3,
+   "q_min": 0.2,
+   "q_max": 0.9
+  },
+  "habituacion": {
+   "modelo": "habituacion",
+   "factor": 0.75,
+   "tau_recuperacion": 300
+  },
+  "azar": {
+   "modelo": "uniforme"
+  },
+  "celdas_d1_d2": {
+   "simetricas": [[1, 1], [3, 3], [5, 5], [8, 8], [10, 10], [12, 12]],
+   "asimetricas": [[1, 8], [8, 1], [1, 12], [12, 1], [1, null], [null, 1]],
+   "motivo_mezcla_d1": "La puerta D1 pregunta por la población con el reparto equilibrado de 0d; antes de la primera respuesta ningún agente distingue los objetos, así que el orden del primer contacto es simétrico y las celdas asimétricas se juzgan sobre la mezcla con su inversa (60 + 60 = 120 vidas) para los cuatro nulos (N1–N4)."
+  }
+ },
+ "esperado": {
+  "positivo": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "aparece"
+  },
+  "borrado": {
+   "adquisicion": "aparece",
+   "extincion": "aparece",
+   "recuperacion": "no"
+  },
+  "habituacion": {
+   "adquisicion": "no",
+   "extincion": "no",
+   "recuperacion": "no"
+  },
+  "azar": {
+   "adquisicion": "no",
+   "extincion": "no",
+   "recuperacion": "no"
+  }
+ },
+ "variante_reservada": {
+  "semillas": [
+   5070,
+   5079
+  ],
+  "cambios": {
+   "config": {
+    "tamano": 6,
+    "comedero": [
+     0,
+     1
+    ],
+    "forma": "llave",
+    "agente": [
+     1,
+     2
+    ],
+    "rumbo": 2,
+    "ventana": 20,
+    "eleccion": {
+     "clases": [
+      "llave",
+      "bola"
+     ],
+     "posiciones": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "color": "purple"
+    }
+   },
+   "clases_eleccion": [
+    "llave",
+    "bola"
+   ],
+   "horario": {
+    "pausa_larga": 300
+   }
+  },
+  "descripcion": "Sala 6×6, pared oeste ((0,1) y (0,3)), agente en (1,2) mirando al oeste, clases «llave» (ComederoLlave, no cogible) y «bola» con papeles y lados alternados por vida, ventana 20 por regla geométrica, pausa larga 300. Comprobado en el código que ningún camino de IdA en extinción distingue llave, caja ni bola."
+ }
+}
