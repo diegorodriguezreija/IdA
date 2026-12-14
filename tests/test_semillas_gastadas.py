@@ -94,6 +94,27 @@ def test_minigrid_linaje_admitida_con_su_bandera(semilla: int, minigrid_sin_medi
     assert minigrid_sin_medir == [semilla]
 
 
+@pytest.mark.parametrize("semilla", [3110, 3115, 3119])
+@pytest.mark.parametrize("extra", [[], ["--semilla-gastada"], ["--semilla-reservada", "linaje"]])
+def test_minigrid_linaje_3110_rechazada_sin_su_bandera(
+    semilla: int, extra: List[str], minigrid_sin_medir: List[int]
+) -> None:
+    """Paso 5b, tarea 4a: el bloque 3110–3119 solo se abre con ``--semilla-reservada linaje_3110``."""
+    with pytest.raises(SystemExit) as e:
+        evm.main(["--semilla", str(semilla), "--episodios", "1", "--quiet", "--entorno", "MiniGrid-Empty-5x5-v0", *extra])
+    assert e.value.code == 2
+    assert minigrid_sin_medir == []
+
+
+def test_minigrid_linaje_3110_no_abre_otras_semillas(minigrid_sin_medir: List[int]) -> None:
+    for semilla in (3100, 3120, 31):
+        with pytest.raises(SystemExit) as e:
+            evm.main(["--semilla", str(semilla), "--episodios", "1", "--quiet", "--entorno", "MiniGrid-Empty-5x5-v0",
+                      "--semilla-reservada", "linaje_3110"])
+        assert e.value.code == 2
+    assert minigrid_sin_medir == []
+
+
 def test_minigrid_lavacrossings9n2_rechazada_como_reservada(minigrid_sin_medir: List[int], capsys: Any) -> None:
     with pytest.raises(SystemExit) as e:
         evm.main(["--semilla", "31", "--episodios", "1", "--quiet", "--entorno", "MiniGrid-LavaCrossingS9N2-v0"])

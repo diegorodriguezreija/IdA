@@ -60,6 +60,24 @@ def test_lee_los_dos_formatos_y_la_ruta_sin_gz(tmp_path):
     assert leer_json(str(disfrazado)) == DATOS
 
 
+def test_con_json_y_json_gz_se_lee_el_mas_reciente(tmp_path):
+    """Si conviven un ``.json`` viejo y el ``.json.gz`` que escribe la herramienta, se lee el más reciente, no siempre el
+    ``.json`` (el caso de regenerar las referencias de equivalencia sobre las de siempre)."""
+    ruta = str(tmp_path / "base.json")
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump({"version": "vieja"}, f)
+    real = escribir_episodios(ruta, {"version": "nueva"}, aviso=False)
+    os.utime(ruta, (1_000_000, 1_000_000))
+    os.utime(real, (2_000_000, 2_000_000))
+    assert ruta_existente(ruta) == real
+    assert leer_json(ruta) == {"version": "nueva"}
+    os.utime(ruta, (3_000_000, 3_000_000))                            # el .json reescrito después: manda el .json
+    assert ruta_existente(ruta) == ruta
+    assert leer_json(ruta) == {"version": "vieja"}
+    os.utime(ruta, (2_000_000, 2_000_000))                            # misma fecha: el .gz, lo que escriben las herramientas
+    assert ruta_existente(ruta) == real
+
+
 def test_jsonl_comprimido_y_nombre_base(tmp_path):
     ruta = tmp_path / "p.jsonl.gz"
     with gzip.open(ruta, "wt", encoding="utf-8") as f:

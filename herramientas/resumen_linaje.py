@@ -18,6 +18,13 @@ control y semilla), comprueba la integridad y aplica el protocolo tal como está
 
 Uso:
     python herramientas/resumen_linaje.py datos/evaluacion/minigrid/linaje/reservada [--json resumen.json]
+    python herramientas/resumen_linaje.py DIR --bloque 3110 --commit HASH [--json resumen.json]
+
+El bloque es un parámetro (``--bloque``, la primera de sus 10 semillas): por defecto 3100 (``3100–3109``, la evaluación
+de ``COMMIT_MEDIDO``); con ``--bloque 3110``, ``3110–3119``. La cabecera de cada JSON debe llevar el bloque reservado
+con el que la abrió ``evaluar_minigrid.py`` (``BLOQUES``: ``linaje`` para 3100, ``linaje_3110`` para 3110) y el commit
+medido (``--commit``, obligatorio fuera del bloque 3100). Las tareas (``TAREAS``) son las del protocolo de 3100–3109:
+si el protocolo fija otra tarea no vista para el bloque nuevo, se cambian aquí antes de medir.
 """
 
 import argparse
@@ -27,8 +34,17 @@ import math
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-COMMIT_MEDIDO = "9ded71e1d8b9a9eb321b513a0876302c26096e10"
-SEMILLAS = tuple(range(3100, 3110))
+COMMIT_MEDIDO = "9ded71e1d8b9a9eb321b513a0876302c26096e10"   # el commit medido en el bloque 3100–3109
+N_SEMILLAS = 10
+BLOQUES = {3100: "linaje", 3110: "linaje_3110"}   # primera semilla → bloque de ``evaluar_minigrid.BLOQUES_RESERVADOS``
+SEMILLAS = tuple(range(3100, 3100 + N_SEMILLAS))
+
+
+def semillas_del_bloque(inicio: int) -> Tuple[int, ...]:
+    """Las 10 semillas del bloque que empieza en ``inicio`` (uno de ``BLOQUES``)."""
+    if inicio not in BLOQUES:
+        raise ValueError(f"bloque desconocido: {inicio} (conocidos: {sorted(BLOQUES)})")
+    return tuple(range(inicio, inicio + N_SEMILLAS))
 G = 20
 TAREAS = {
     "c1": ("MiniGrid-LavaCrossingS9N2-v0", "MiniGrid-LavaGapS7-v0", "MiniGrid-DistShift1-v0", "MiniGrid-FourRooms-v0",
@@ -94,19 +110,21 @@ def contraste(d: Sequence[int]) -> Dict[str, Any]:
     return {"n_no_descartados": n, "estadistico": float(r.statistic), "p": float(r.pvalue), "metodo": metodo_scipy(d)}
 
 
-def cargar(directorio: str) -> Tuple[Dict[Tuple[str, str, str, int], List[Dict[str, Any]]],
-                                     Dict[Tuple[str, str, str, int], Dict[str, Any]], List[str]]:
-    """Filas por (condición, brazo, tarea, semilla), legado final y problemas de integridad."""
+def cargar(directorio: str, semillas: Sequence[int] = SEMILLAS, commit: str = COMMIT_MEDIDO,
+           bloque: str = "linaje") -> Tuple[Dict[Tuple[str, str, str, int], List[Dict[str, Any]]],
+                                            Dict[Tuple[str, str, str, int], Dict[str, Any]], List[str]]:
+    """Filas por (condición, brazo, tarea, semilla), legado final y problemas de integridad. ``semillas``, ``commit`` y
+    ``bloque``: los del bloque que se resume (por defecto, 3100–3109)."""
     filas: Dict[Tuple[str, str, str, int], List[Dict[str, Any]]] = {}
     legados: Dict[Tuple[str, str, str, int], Dict[str, Any]] = {}
     problemas: List[str] = []
     for c, tareas in TAREAS.items():
-        for s in SEMILLAS:
+        for s in semillas:
             for b in ("her", "ctl"):
                 d = leer(os.path.join(directorio, f"{c}_{b}_{s}.json"))
                 cab = (d.get("commit"), d.get("semilla_reservada"), d.get("semilla"), d.get("generaciones"),
                        d.get("plazo_logico"), d.get("configuracion"), d.get("herencia"), d.get("herencia_control"))
-                esperada = (COMMIT_MEDIDO, "linaje", s, G, 40.0, CONFIGURACION[c], b == "her", b == "ctl")
+                esperada = (commit, bloque, s, G, 40.0, CONFIGURACION[c], b == "her", b == "ctl")
                 if cab != esperada:
                     problemas.append(f"{c}_{b}_{s}: cabecera {cab} ≠ {esperada}")
                 if [e["entorno"] for e in d["entornos"]] != list(tareas):
@@ -135,28 +153,29 @@ def _cuenta(f: List[Dict[str, Any]], g0: int, g1: int, campo: str) -> int:
     return sum(1 for x in f if g0 <= x["generacion"] <= g1 and x["causa_fin"] == "lava")
 
 
-def resumir(directorio: str) -> Dict[str, Any]:
-    filas, legados, problemas = cargar(directorio)
+def resumir(directorio: str, semillas: Sequence[int] = SEMILLAS, commit: str = COMMIT_MEDIDO,
+            bloque: str = "linaje") -> Dict[str, Any]:
+    filas, legados, problemas = cargar(directorio, semillas, commit, bloque)
     if problemas:
         return {"integridad": problemas}
     tareas_res: Dict[str, Dict[str, Any]] = {}
     for c, tareas in TAREAS.items():
         for t in tareas:
             E = [_cuenta(filas[(c, "her", t, s)], 2, G, "exito") - _cuenta(filas[(c, "ctl", t, s)], 2, G, "exito")
-                 for s in SEMILLAS]
+                 for s in semillas]
             L = [_cuenta(filas[(c, "ctl", t, s)], 2, G, "lava") - _cuenta(filas[(c, "her", t, s)], 2, G, "lava")
-                 for s in SEMILLAS]
+                 for s in semillas]
             tramos: Dict[str, Any] = {}
             for nombre, g0, g1 in TRAMOS:
-                n = len(SEMILLAS) * (g1 - g0 + 1)
+                n = len(semillas) * (g1 - g0 + 1)
                 for b in ("her", "ctl"):
-                    ex = sum(_cuenta(filas[(c, b, t, s)], g0, g1, "exito") for s in SEMILLAS)
-                    lv = sum(_cuenta(filas[(c, b, t, s)], g0, g1, "lava") for s in SEMILLAS)
+                    ex = sum(_cuenta(filas[(c, b, t, s)], g0, g1, "exito") for s in semillas)
+                    lv = sum(_cuenta(filas[(c, b, t, s)], g0, g1, "lava") for s in semillas)
                     tramos[f"{nombre}/{b}"] = {"n": n, "exitos": ex, "ic_exito": wilson(ex, n), "lava": lv,
                                                "ic_lava": wilson(lv, n)}
-            lava_her_11_20 = sum(_cuenta(filas[(c, "her", t, s)], 11, G, "lava") for s in SEMILLAS)
+            lava_her_11_20 = sum(_cuenta(filas[(c, "her", t, s)], 11, G, "lava") for s in semillas)
             props: Dict[str, Dict[str, Any]] = {}
-            for s in SEMILLAS:
+            for s in semillas:
                 leg = legados[(c, "her", t, s)]
                 for p in list(leg.get("proposiciones", [])) + list(leg.get("previos", [])):
                     clave = f"{p.get('sujeto')} {p.get('relacion')}"
@@ -171,7 +190,7 @@ def resumir(directorio: str) -> Dict[str, Any]:
             tareas_res[f"{c}|{t}"] = {"E": E, "L": L, "E_total": sum(E), "L_total": sum(L),
                                       "contraste_E": contraste(E), "contraste_L": contraste(L), "tramos": tramos,
                                       "lava_her_11_20": lava_her_11_20,
-                                      "ic_lava_her_11_20": wilson(lava_her_11_20, len(SEMILLAS) * 10),
+                                      "ic_lava_her_11_20": wilson(lava_her_11_20, len(semillas) * 10),
                                       "legado_final": dict(sorted(props.items()))}
 
     def familia(clave: str, c: str, tareas: Sequence[str], minimo: int, wilson_requerido: bool) -> Dict[str, Any]:
@@ -205,8 +224,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Resumen de la evaluación reservada del linaje (PROTOCOLO_LINAJE.md)")
     parser.add_argument("directorio")
     parser.add_argument("--json", default=None, help="Escribe el resumen completo en este JSON")
+    parser.add_argument("--bloque", type=int, default=SEMILLAS[0], choices=sorted(BLOQUES),
+                        help="Primera semilla del bloque reservado (3100: 3100–3109; 3110: 3110–3119)")
+    parser.add_argument("--commit", default=None,
+                        help="Commit medido que deben llevar las cabeceras (por defecto, COMMIT_MEDIDO, solo en 3100)")
     args = parser.parse_args(argv)
-    res = resumir(args.directorio)
+    if args.commit is None and args.bloque != SEMILLAS[0]:
+        parser.error(f"--bloque {args.bloque} necesita --commit (el commit medido en ese bloque)")
+    res = resumir(args.directorio, semillas_del_bloque(args.bloque), args.commit or COMMIT_MEDIDO, BLOQUES[args.bloque])
+    print(f"Bloque {args.bloque}–{args.bloque + N_SEMILLAS - 1} ({BLOQUES[args.bloque]})")
     if res["integridad"]:
         print("INTEGRIDAD: FALLA")
         for p in res["integridad"]:
