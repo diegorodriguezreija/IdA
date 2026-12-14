@@ -36,7 +36,14 @@ Notación: **Entrada → Salida** (tipos de pieza). «—» en la entrada signif
 | `Saliencia` | G | `Exterocepcion` → `Exterocepcion` (arousal) | La saliencia: lo más fuerte entre peligro, nutritivo y novedad. Decide qué entra antes en la atención |
 
 ### Fase 4 · Aprender del efecto de la acción anterior
-No son Componentes en orden de etapa, sino ganchos `aprender` llamados por fases (D6): «cuerpo» (`ModeloDirecto`, `MapaLocal`), «efecto» (`Apetencia`, `Requisito`) y «general». Además, el Core aprende proposiciones, la sorpresa y la curiosidad (sección 3).
+No son Componentes en orden de etapa, sino ganchos `aprender` llamados por fases (D6): «vista» (`Localizacion`), «cuerpo» (`ModeloDirecto`, `MapaLocal`), «efecto» (`Apetencia`, `Requisito`) y «general». Además, el Core aprende proposiciones, la sorpresa y la curiosidad (sección 3). Fuera del latido, en `Organismo.vivir`, la fase «descanso» (`Consolidacion`) corre al dormirse y al final de la vida.
+
+**Core · Memoria** (`CORE.Memoria`, fase 2, paso 0): Componentes del Core que solo aprenden. Viven fuera de los módulos, como `Regulacion`, en todos los mundos: no pagan atención, no cuentan operaciones del plazo lógico y no los corta la guillotina. `Memoria` sigue siendo el almacén; ellos deciden cuándo y con qué se la llama.
+
+| Componente | Clase | Fase (D6) | Qué hace |
+|---|---|---|---|
+| `Localizacion` | G | «vista»: en `_aprender`, con experiencia, tras registrar la transición y antes de la fase «cuerpo» | La memoria de lo visto (B1): anota en `Memoria.donde` lo que está al alcance, lo que se ve lejos (si el cuerpo sabe dónde está) y lo obtenido tras un éxito de COGER, COMER o USAR |
+| `Consolidacion` | G | «descanso»: al dormirse (antes de `al_dormir`) y al final de la vida | Al dormirse, con experiencia: `Memoria.consolidar` (olvido, registros, lugares, búfer y replay; con E4, la reducción nocturna) y, con E2, `consolidar_dia`. En los mundos sin sueño, `consolidar_dia` al final de la vida |
 
 ### Fase 5 · Cognición · S1 (supervivencia)
 | Etapa | Componente | Clase | Entrada → Salida | Qué hace |
@@ -136,15 +143,15 @@ Sí, hay bastantes, y casi todos tienen buenas razones para estar donde están, 
 
 | Dónde | Mecanismo |
 |---|---|
-| `ida/core/latido.py` | Aprender del efecto: proposiciones, sorpresa y RPE (`_aprender`); memoria de dónde está cada cosa, cerca y lejos (B1); atribución del daño por contigüidad (L1); aprender del final del episodio (L3) y de la muerte; contraste de expectativas (F1, apagado); **curiosidad** de M6 (`_curiosidad`); **dopamina tónica** de la frustración (`soma.aprender_ritmo`); sueño y despertar (`_dormir`); indicadores; memoria rápida; búfer diurno; **formación de episodios** (`_episodio`); sueño ineludible por agotamiento |
+| `ida/core/latido.py` | Aprender del efecto: proposiciones, sorpresa y RPE (`_aprender`); atribución del daño por contigüidad (L1); aprender del final del episodio (L3) y de la muerte; contraste de expectativas (F1, apagado); **curiosidad** de M6 (`_curiosidad`); **dopamina tónica** de la frustración (`soma.aprender_ritmo`); sueño y despertar (`_dormir`); indicadores; memoria rápida; búfer diurno; **formación de episodios** (`_episodio`); sueño ineludible por agotamiento |
 | `ida/nucleo/soma.py` | Metabolismo, química (estrés, placer, dopamina), afecto, curiosidad y ritmo esperado |
-| `ida/nucleo/memoria/` | Aprendizaje de proposiciones (confirmar y refutar), manual como autoridad, herencia y legado, **incertidumbre única** (M6-1) y reapertura, olvido y consolidación al dormir, mecanismos E y F |
+| `ida/nucleo/memoria/` | Aprendizaje de proposiciones (confirmar y refutar), manual como autoridad, herencia y legado, **incertidumbre única** (M6-1) y reapertura, olvido y consolidación al dormir (el almacén; desde la fase 2, paso 0, quien decide cuándo es `Consolidacion`), mecanismos E y F |
 | `ida/sistemas/estrategia.py` | Ciclo de vida de las estrategias: progreso, agotamiento, frustración, gracia y enfriamiento |
 | `ida/core/actuar/tribunal.py` | La decisión, el plus de continuidad |
 | `ida/cuerpos/cuadricula/` | Motor (sinergias y juicio de éxito), odometría, frontera, rutas que evitan el peligro (G4a), mirar al girar |
 | `ida/nucleo/linaje.py`, `ida/historico.py` | Arquetipo, linaje y retención de generaciones |
 
-Lo más relevante para el diseño: **la curiosidad, la dopamina tónica, la atribución y la formación de episodios viven en el Core, no en Componentes**. Así no compiten ni se ven en el mapa como piezas, y es difícil cambiarlos por mundo o activarlos por línea. Para la Fase 2 (memoria), la formación de episodios y la consolidación deberían pasar a Componentes con dueño, como ya se hizo con Requisito o Apetencia.
+Lo más relevante para el diseño: **la curiosidad, la dopamina tónica, la atribución y la formación de episodios viven en el Core, no en Componentes**. Así no compiten ni se ven en el mapa como piezas, y es difícil cambiarlos por mundo o activarlos por línea. Para la Fase 2 (memoria), la formación de episodios y la consolidación deberían pasar a Componentes con dueño, como ya se hizo con Requisito o Apetencia. El sueño con la consolidación y la memoria de lo visto ya pasaron, sin cambiar la conducta, a `Consolidacion` y `Localizacion` (`CORE.Memoria`; fase 2, paso 0).
 
 ## 4. Configuración y parametrización, además de `Perfil`
 
