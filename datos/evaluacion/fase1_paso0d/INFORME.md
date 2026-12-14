@@ -114,7 +114,7 @@ Datos: `parte1/d3_it2/resumen_{minigrid,camara}.json` (semillas 31 y 32, 60 vida
 
 - **7/7 pruebas existentes con opción apagada:** `INSTRUMENTO: OK` en `minigrid_extincion`, `camara_extincion`, `camara_apetito_especifico`, `minigrid_olvido`, `camara_olvido`, `minigrid_instinto` y `camara_instinto`.
 - **Comparación bit-a-bit contra `origin/main` (`1f4a64b`):** en extinción (opción apagada), semillas 31 y 32, `ida`, `positivo`, `borrado`, `habituacion`, `azar` y `referencia_azar`, en MiniGrid y cámara: **24/24 hashes de ensayos por vida idénticos**.
-- **`herramientas/equivalencia.py`:** sobre `origin/main` (`1f4a64b`) falla únicamente porque `origin/main` todavía conserva en `datos/equivalencia/` las referencias de `b241091` (anteriores al paso 4, `conducta/olvido`). Comprobado en un worktree temporal frente a las referencias de `main 1f4a64b` (`3243e4d`, rama `datos/referencias-paso4`, sin tocar `datos/equivalencia/`): **`EQUIVALENCIA: OK`** (`31`, `32`, `31h`, `31h legado` idénticos; `minimo`, `archivos`, `crafter`, `ajedrez`, `snake` OK).
+- **`herramientas/equivalencia.py`:** sobre `origin/main` (`1f4a64b`) fallaba únicamente porque `origin/main` todavía conservaba en `datos/equivalencia/` las referencias de `b241091` (anteriores al paso 4, `conducta/olvido`). Comprobado entonces en un worktree temporal frente a las referencias de `main 1f4a64b` (`3243e4d`, rama `datos/referencias-paso4`, sin tocar `datos/equivalencia/`): **`EQUIVALENCIA: OK`** (`31`, `32`, `31h`, `31h legado` idénticos; `minimo`, `archivos`, `crafter`, `ajedrez`, `snake` OK). Tras fusionar `origin/main` (con el PR #32, merge `56298f2`), `herramientas/equivalencia.py` da **`EQUIVALENCIA: OK`** directamente contra las referencias de `main`, sin worktree (`31`, `32`, `31h`, `31h legado` idénticos; `minimo`, `archivos`, `crafter`, `ajedrez`, `snake` OK).
 
 ### 2.4 D5: auditoría (solo información; `parte1/d5_auditoria.json`)
 
@@ -212,7 +212,7 @@ Semillas `5070–5079` (MiniGrid: 6×6 pared oeste, `llave`/`bola`, ventana 20, 
 
 1. **D1 sobre mezclas simétricas para los cuatro nulos (N1–N4):** autorizada antes del commit de diseño tras demostrar que una celda asimétrica suelta como `(1, —)` obliga por construcción a `R_inerte = 0` y no representa la población equilibrada de 0d. Tabla celda a celda declarada arriba como información.
 2. **Excepción a D3 en la recuperación del laboratorio:** autorizada tras la 2.ª iteración (`1a8f815`, `B = 20`); anotada en `extincion_eleccion.json` (`22972ef`). La caracterización de 20 réplicas confirma potencia `0,95` en la cámara (`19/20`) y `0,55` en el laboratorio (`11/20`).
-3. **Referencias de `equivalencia.py` en `origin/main`:** `origin/main` (`1f4a64b`) aún no tiene fusionada `datos/referencias-paso4` (`3243e4d`). Sin tocar `datos/equivalencia/`, se comprobó `EQUIVALENCIA: OK` contra las referencias de `3243e4d` en un worktree temporal.
+3. **Referencias de `equivalencia.py` en `origin/main`:** inicialmente `origin/main` (`1f4a64b`) aún no tenía fusionada `datos/referencias-paso4` (`3243e4d`), por lo que sin tocar `datos/equivalencia/` se comprobó `EQUIVALENCIA: OK` contra las referencias de `3243e4d` en un worktree temporal. Tras fusionar `origin/main` (con el PR #32, merge `56298f2`), `equivalencia.py` da `EQUIVALENCIA: OK` contra las referencias de `main`, sin worktree.
 
 ---
 
@@ -221,5 +221,6 @@ Semillas `5070–5079` (MiniGrid: 6×6 pared oeste, `llave`/`bola`, ventana 20, 
 - `ff12255`: diseño de adquisición por elección en laboratorio y cámara (paso 0d, parte 0).
 - `1a8f815`: iteración 2 de diseño de elección (`B = 20` para compensar cierres por el inerte).
 - `22972ef`: excepción a D3 en `extincion_eleccion.json` del laboratorio (recuperación solo información).
-- Commit final de datos e informe (`datos/evaluacion/fase1_paso0d/`).
+- `2cc392a`: commit final de datos e informe (`datos/evaluacion/fase1_paso0d/`).
+- `56298f2`: merge de `origin/main` (con el PR #32) en `mundo/adquisicion-eleccion`.
 - **Enlace para el PR (sin merge):** https://github.com/diegorodriguezreija/IdA/pull/new/mundo/adquisicion-eleccion
