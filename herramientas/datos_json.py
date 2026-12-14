@@ -6,7 +6,8 @@
   bytes. ``escribir_episodios`` añade ``.gz`` a una ruta que acaba en ``.json`` y devuelve la ruta escrita.
 - Los resúmenes (``.md`` y JSON de resumen) siguen sin comprimir: no pasan por aquí.
 - ``leer_json`` lee los dos formatos: reconoce gzip por sus dos primeros bytes (no por la extensión) y, si la ruta pedida
-  no existe pero sí ``ruta + ".gz"``, lee esa. Así las herramientas que leen siguen aceptando las rutas de siempre.
+  no existe pero sí ``ruta + ".gz"``, lee esa; si existen las dos, la más reciente (``ruta_existente``). Así las
+  herramientas que leen siguen aceptando las rutas de siempre.
 
 Los ficheros que ya existen no se comprimen ni se mueven.
 """
@@ -22,11 +23,16 @@ NIVEL = 9
 
 
 def ruta_existente(ruta: str) -> str:
-    """La ruta que hay en disco: ``ruta`` si existe; si no, ``ruta + ".gz"`` si existe; si no, ``ruta`` (y abrirla dará
-    el error de siempre)."""
-    if not os.path.exists(ruta) and os.path.exists(ruta + ".gz"):
-        return ruta + ".gz"
-    return ruta
+    """La ruta que hay en disco. Si solo existe ``ruta`` o solo ``ruta + ".gz"``, esa. Si existen las dos (un ``.json``
+    viejo sin comprimir y el ``.json.gz`` que acaba de escribir ``escribir_episodios``), la modificada más tarde; si
+    tienen la misma fecha, el ``.gz``, que es lo que escriben las herramientas. Si no existe ninguna, ``ruta`` (y abrirla
+    dará el error de siempre)."""
+    comprimida = ruta + ".gz"
+    if not os.path.exists(comprimida):
+        return ruta
+    if not os.path.exists(ruta):
+        return comprimida
+    return ruta if os.path.getmtime(ruta) > os.path.getmtime(comprimida) else comprimida
 
 
 def es_gzip(ruta: str) -> bool:

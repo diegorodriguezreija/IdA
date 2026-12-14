@@ -8,7 +8,7 @@
 
 - **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,74 % por semilla (20,80 % con todos los episodios); MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
 - **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control.
-- **Ahora:** fase 1, paso 3 (la herencia como previo que se desvanece, R3 y R4), en la rama `conducta/herencia-previo`. El hito de decisión se cumplió el 10/12/2026 (sección «Hito de decisión»).
+- **Ahora:** cierre de la fase 1. Hechos y en `main` los pasos 0 a 4 y el paso 0d (el instrumento de adquisición por elección). Falta el juicio de la regla 5b (F1-8), una sola vez, y el informe de cierre.
 
 ## Parada de diseño
 
@@ -33,20 +33,29 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 | 1b | **La ley del efecto:** lo que produjo un efecto valioso tiende a repetirse. Parte del sesgo de la experiencia que ya aplica el Tribunal (`Memoria.sesgo`), que hoy no genera conducta. Antes, F1 (expectativas) y E1. Se diseña junto con R2 | R11 | Adquisición del comedero, sin asistir | **Hecho** (bloque 1, `3b9e478`) |
 | 2 | **Extinción como aprendizaje nuevo:** un fallo cuenta como evidencia en contra, sin borrar lo aprendido. Antes, E5 | R2 | Extinción y recuperación espontánea en la condición sin asistir (la asistida es la extinción de una creencia dicha y no sirve de puerta) | **Hecho** (bloque 1, `3b9e478`) |
 | 1c | **Cada relación sabe qué necesidad satisface:** hoy NUTRITIVO no distingue el hambre de la sed (en Crafter, casi el 9 % de los pasos son beber con la sed llena). Después del hito | — | Por fijar | **Hecho** (`39090d0`). La premisa era en parte falsa (PENDIENTES, F1-4) |
-| 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | Pendiente |
-| 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | Pendiente |
-| 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Pendiente |
+| 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | **Hecho** (`e5180e2`) |
+| 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | **Hecho** (`1f4a64b`) |
+| 0d | **La adquisición por elección:** un operando activo y uno inerte que aparecen y se retiran juntos; la adquisición se mide por las respuestas repetidas, sin la primera a cada objeto. Instrumento, sin cambio de conducta | — | Nulos simétricos y positivo con latencias controladas; IdA y sus ablaciones; variantes reservadas | **Hecho** (`9db91d8`; informe `datos/evaluacion/fase1_paso0d/`) |
+| 5b | **La regla del primer contacto (F1-8):** la probabilidad de probar lo nuevo se multiplica por la urgencia de la necesidad | — | Las pruebas animales con el instrumento de 0d; MiniGrid 89–92 y Crafter 125–131 frente a `5048a0e` | Pendiente: se juzga una sola vez (ver «Decisiones del autor sobre el cierre») |
+| 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Medido el 12/12/2026 (rama `evaluacion/cierre-fase1`): cumple todo salvo DoorKey-5x5 sin manual (F1-8). Falta el juicio de la regla 5b y el informe final |
 
 **Bloque 1 (modo rápido):** 0c, la cámara operante, 1b y 2 van en un solo encargo. R11 guarda qué necesidad subió con cada efecto, para no cerrar el paso 1c.
 
-También se comprueba R7 (bloqueo) con su prueba; si falla, entra en esta fase.
+R7 (bloqueo) se aplaza a la fase 3 (decisión del autor, 14/12/2026): la prueba de Kamin necesita estímulos compuestos, que no tiene ninguno de los dos mundos, y encaja con la predicción (F1) y la dopamina.
 
 **Referencia del control de la fase 1:** el último commit de `main` antes del paso 1 (el primero que cambia la conducta): **5048a0e** (fusión de `mundo/laboratorio-0b`).
 
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
-- Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**.
-- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **61–62** (no se midió en el paso 1); fin de fase **85–88**; evaluación reservada del linaje **3110–3119** y una tarea no vista, fijadas antes de medir.
-- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009 e instinto 5010–5019; cámara operante, extinción 5020–5029.
+- Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**; validación de la regla 5b **125–131**.
+- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **61–62** (no se midió en el paso 1); fin de fase **85–88**; validación de la regla 5b **89–92**; evaluación reservada del linaje **3110–3119**, aplazada a la fase 4.
+- Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009, instinto 5010–5019, olvido 5060–5069 y extinción con elección **5070–5079**; cámara operante, extinción 5020–5029, apetito específico 5030–5039, instinto 5040–5049, olvido 5050–5059 y extinción con elección **5080–5089**.
+
+## Decisiones del autor sobre el cierre (13 y 14/12/2026)
+
+- **El linaje sale del cierre y va a la fase 4** (13/12/2026, PR #33). Las dos tareas no vistas candidatas (LavaCrossingS9N3 y LavaGapS6) dan 0 % sin manual y entre el 98,5 % y el 100 % con manual: no cumplen el criterio [10 %, 90 %] fijado antes de medir. El bloque 3110–3119 sigue sin usar.
+- **R7 se aplaza a la fase 3** (ver arriba).
+- **Juicio de la regla 5b, fijado antes de medir:** una sola vez, con el instrumento de 0d. Pasa si la rama mantiene en las pruebas animales los mismos veredictos que `main` y cada firma que en `main` da «aparece» conserva al menos el 50 % de su magnitud (umbral fijado el 13/12 conociendo las cifras del instrumento antiguo, entre el 45 % y el 72 %), y si en MiniGrid 89–92 ninguna tarea es INFERIOR frente a `5048a0e`. La ventaja del instinto de la cámara no cuenta como prueba (F1-12). Si DoorKey-5x5 sin manual sale NO CONCLUYENTE o INFERIOR, o si la regla no pasa limpia, no se fusiona y la fase se cierra con F1-8 como excepción.
+- **Limitaciones que dirá el informe de cierre:** R3 y R4 quedan validadas en un solo mundo, el laboratorio, porque la ventaja del instinto de la cámara tiene un falso positivo (F1-12); la recuperación espontánea, solo en la cámara (F1-14).
 
 ## Hito de decisión (fijado el 10/12/2026, para el 17/12/2026)
 
@@ -56,6 +65,8 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 - Si no se cumple, ni con la libertad del modo rápido: se replantea el enfoque, no solo el método. Lo decide el autor.
 
 **Resultado (10/12/2026): cumplido.** En el laboratorio de MiniGrid y en la cámara operante, con el mismo código, IdA sin asistir adquiere (0,625 y discriminación 1,0) y extingue (0,379 y 0,654); sin R11 o sin el primer contacto desaparecen las firmas. En la cámara aparece además la recuperación espontánea (0,372 · 0,299), que desaparece sin R2 mientras la extinción sigue (la disociación de Bouton). Las variantes reservadas (5000–5009 y 5020–5029) pasan. Límite: demuestra independencia del mundo, del espacio y del cuerpo, no de la tarea. Informe: `datos/evaluacion/fase1_bloque1/`.
+
+**Revisión (14/12/2026).** La adquisición del laboratorio (frente al azar) y la discriminación de la cámara no separaban aprender de responder a lo nuevo: la primera ya era «libre» para el control de habituación, y la segunda dependía de que la palanca estuviera siempre y el dispensador solo en las ventanas. Lo demostrado el 10/12 era la conducta sensible al efecto (el contraste de extinción y su ablación). El paso 0d midió la adquisición por elección, con nulos simétricos: IdA adquiere en los dos mundos (+0,55 y +0,99; variantes reservadas 5070–5079 y 5080–5089: +0,46 y +1,00), y la firma desaparece sin R11 y sin el primer contacto. El hito queda cumplido con un instrumento válido. Informe: `datos/evaluacion/fase1_paso0d/`.
 
 ## Ramas aparcadas (sin fusionar)
 

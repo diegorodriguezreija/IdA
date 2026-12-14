@@ -93,6 +93,10 @@ class MundoCamara(Mundo):
     def opciones(cls) -> List[Dict[str, Any]]:
         return copy.deepcopy(OPCIONES)
 
+    def fijar_combinacion(self, combinacion: Optional[int]) -> None:
+        """Fija la combinación equilibrada (0..3) para el siguiente ``reiniciar`` en modo ``eleccion``."""
+        self.caja.combinacion_eleccion = combinacion
+
     # --- ciclo de vida -------------------------------------------------------
     def reiniciar(self, semilla: Optional[int]) -> None:
         """Con semilla, la caja sortea el horario (intervalo variable), la disposición de las ranuras y la alimentación
@@ -164,10 +168,18 @@ class MundoCamara(Mundo):
     # --- diagnóstico, solo para medir ----------------------------------------
     def diagnostico(self) -> Dict[str, Any]:
         caja = self.caja
-        return {"pasos": caja.pasos, "max_pasos": caja.duracion, "causa_fin": "tiempo" if caja.terminado() else None,
-                "ensayos": copy.deepcopy(caja.ensayos), "primer_contacto": copy.deepcopy(caja.hitos["primer_contacto"]),
-                "actos": dict(sorted(caja.hitos["actos"].items())), "disposicion": dict(caja.disposicion),
-                "nivel_al_nacer": caja.nivel_al_nacer}
+        d: Dict[str, Any] = {
+            "pasos": caja.pasos, "max_pasos": caja.duracion, "causa_fin": "tiempo" if caja.terminado() else None,
+            "ensayos": copy.deepcopy(caja.ensayos), "primer_contacto": copy.deepcopy(caja.hitos["primer_contacto"]),
+            "actos": dict(sorted(caja.hitos["actos"].items())), "disposicion": dict(caja.disposicion),
+            "nivel_al_nacer": caja.nivel_al_nacer,
+        }
+        if caja.eleccion:
+            d["primer_contacto_objetos"] = copy.deepcopy(caja.hitos.get("primer_contacto_objetos"))
+            d["clase_activo"] = caja.clase_activo
+            d["clase_inerte"] = caja.clase_inerte
+            d["intentos_coger"] = {c: caja.hitos["actos"].get(f"agarrar {c}", 0) for c in caja.clases_eleccion}
+        return d
 
     def puntuacion(self) -> Dict[str, Any]:
         e = self.caja.ensayos

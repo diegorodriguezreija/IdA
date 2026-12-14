@@ -55,6 +55,10 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | F1-7 | **Con hambre, no hay respuesta:** en el laboratorio, `S1:seguir_en_movimiento:hambre` gana el 96,8 % de los latidos; el balbuceo de curiosidad no ocurre con hambre | Paso 0 |
 | F1-8 | **El primer contacto frente a la curiosidad.** DoorKey-5x5 sin manual baja de 74-76 % a 54 % (−20 / −22 pp, semillas 31 y 32): con poca hambre, probar lo nuevo compite con el balbuceo que lleva a coger la llave. Excepción aprobada por el autor (10/12/2026); que no empeore. Tratarlo cuando se vuelva a tocar el primer contacto | Bloque 1 |
 | F1-9 | **S3 persigue el agua como meta con la sed llena** (`perseguir_metas:progresar`): quedan 5 785 COMER agua con la sed al 100 en Crafter (semillas 31-33, 20 000 pasos) | Paso 1c |
+| F1-10 | **Corregido (paso 4, `1f4a64b`).** Lo letal ni decae ni se vuelve a probar: el balbuceo de curiosidad tocaba la lava sin efecto y atenuaba el miedo heredado (informe del paso 4, etapa 1) | Paso 4 |
+| F1-12 | **La ventaja del instinto de la cámara da un falso «aparece»** si el grupo de control explora más despacio (D5 del paso 0d: +15,9 pasos, IC 95 % [15,40; 16,40], p = 0,0). Con esta firma, R3 y R4 quedan validadas solo en el laboratorio. Revisar si hace falta una condición sin medio, como en MiniGrid, o un control de la velocidad de exploración | Paso 0d |
+| F1-13 | **El ahorro tras el olvido, con su nulo correcto** (aprende sin ahorro, primer contacto en los ensayos 1, 5 y 8), da «sin potencia» en los 6 casos, no «no aparece»: L(A) incluye la espera hasta el primer contacto y L(T) no. Revisar la varianza o el margen del ahorro | Paso 0d |
+| F1-14 | **La recuperación espontánea del laboratorio, sin validar con la elección:** el positivo da «aparece» en 11 de 20 réplicas de 60 vidas. IdA da «no aparece» con 300 vidas en la variante, pero el instrumento no permite concluir. Por ahora, la recuperación solo se demuestra en la cámara | Paso 0d |
 
 ## Mediciones y validación
 

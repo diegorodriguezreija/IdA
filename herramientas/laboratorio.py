@@ -78,12 +78,25 @@ def hash_json(datos: Any) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
-def leer_espec(prueba: str, mundo: str = "minigrid") -> Dict[str, Any]:
+def leer_espec(prueba: str, mundo: str = "minigrid", eleccion: bool = False) -> Dict[str, Any]:
     carpeta, pruebas, _, _ = MUNDOS_LAB[mundo]
     if prueba not in pruebas:
         raise ValueError(f"prueba desconocida en «{mundo}»: {prueba}")
-    with open(os.path.join(carpeta, f"{prueba}.json"), encoding="utf-8") as f:
+    nombre = f"{prueba}_eleccion.json" if (eleccion and prueba == "extincion") else f"{prueba}.json"
+    with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
         return dict(json.load(f))
+
+
+def combinacion_eleccion(semilla: int, k: int) -> int:
+    """Combinación equilibrada (0..3) para la vida ``k`` (desde 1) de ``semilla``: bloques permutados de [0, 1, 2, 3],
+    de modo que la diferencia entre las 4 combinaciones en cualquier prefijo de una semilla es ≤ 1, y la vida ``k``
+    tiene la misma disposición en todas las condiciones y agentes."""
+    bloque = (int(k) - 1) // 4
+    pos = (int(k) - 1) % 4
+    rng = random.Random(int(semilla) * 1_000_003 + bloque)
+    perm = [0, 1, 2, 3]
+    rng.shuffle(perm)
+    return perm[pos]
 
 
 def leer_manual_asistido(espec: Dict[str, Any], mundo: str = "minigrid") -> Dict[str, Any]:
@@ -96,7 +109,7 @@ def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
     e = copy.deepcopy(espec)
     cambios = e["variante_reservada"]["cambios"]
     e["mundo"]["config"].update(cambios.get("config", {}))
-    for clave in ("clase_comedero", "fuente_hambre", "fuente_sed", "control_inerte"):
+    for clave in ("clase_comedero", "clases_eleccion", "fuente_hambre", "fuente_sed", "control_inerte"):
         if clave in cambios:
             e["mundo"][clave] = cambios[clave]
     if "horario" in cambios:
@@ -122,15 +135,31 @@ def todos_los_bloques() -> Dict[Tuple[str, str], range]:
     return {(m, p): r for m in MUNDOS_LAB for p, r in bloques_reservados(m).items()}
 
 
-def validar_semilla(prueba: str, semilla: int, variante: bool, mundo: str = "minigrid") -> Optional[str]:
+def bloques_reservados_eleccion() -> Dict[str, range]:
+    """Mundo -> bloque de semillas reservadas de extinción con elección."""
+    salida: Dict[str, range] = {}
+    for m in MUNDOS_LAB:
+        e = leer_espec("extincion", m, eleccion=True)
+        s0, s1 = e["variante_reservada"]["semillas"]
+        salida[m] = range(int(s0), int(s1) + 1)
+    return salida
+
+
+def validar_semilla(prueba: str, semilla: int, variante: bool, mundo: str = "minigrid",
+                    eleccion: bool = False) -> Optional[str]:
     """None si la semilla vale; si no, el motivo. Un bloque reservado solo vale con su mundo, su prueba y la variante."""
     if semilla in GASTADAS or any(semilla in r for r in BLOQUES_RESERVADOS.values()):
         return f"la semilla {semilla} está gastada o reservada para MiniGrid (evaluar_minigrid.py)"
     for (m, p), r in todos_los_bloques().items():
-        if semilla in r and not (variante and p == prueba and m == mundo):
+        if semilla in r and not (variante and not eleccion and p == prueba and m == mundo):
             return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «{p}» en «{m}»: solo con "
                     f"--variante-reservada, --mundo {m} y --prueba {p}")
-    propio = todos_los_bloques().get((mundo, prueba))
+    for m, r in bloques_reservados_eleccion().items():
+        if semilla in r and not (variante and eleccion and prueba == "extincion" and m == mundo):
+            return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «extincion» con --eleccion "
+                    f"en «{m}»: solo con --eleccion --variante-reservada y --mundo {m}")
+    propio = (bloques_reservados_eleccion().get(mundo) if (eleccion and prueba == "extincion")
+              else todos_los_bloques().get((mundo, prueba)))
     if variante and (propio is None or semilla not in propio):
         return (f"--variante-reservada solo vale con las semillas {propio.start} a {propio.stop - 1}" if propio is not None
                 else f"«{prueba}» no tiene variante reservada en «{mundo}»")
@@ -234,8 +263,14 @@ def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
     m.perfil = dataclasses.replace(m.perfil, **cambios)
 
 
-def camino_sintetico(m: Any, mundo: str) -> Any:
+def camino_sintetico(m: Any, mundo: str, espec: Optional[Dict[str, Any]] = None) -> Any:
     """Por dónde pasan los sintéticos en cada mundo (``laboratorio_sinteticos``)."""
+    if espec and espec.get("eleccion"):
+        clases = tuple(str(c) for c in espec["mundo"]["clases_eleccion"])
+        assert len(clases) == 2
+        if mundo == "camara":
+            return sin.CaminoCamaraEleccion(m.primitivas(), (clases[0], clases[1]))
+        return sin.CaminoMiniGridEleccion((clases[0], clases[1]))
     return sin.CaminoCamara(m.primitivas()) if mundo == "camara" else sin.CaminoMiniGrid()
 
 
@@ -367,34 +402,50 @@ def ejecutar_extincion(espec: Dict[str, Any], agente: str, semilla: int, vidas: 
     manual = leer_manual_asistido(espec, mundo) if asistida else None
     linaje = MUNDOS_LAB[mundo][3]
     resultado: Dict[str, Any] = {}
+    es_eleccion = bool(espec.get("eleccion"))
     for cond in condiciones_extincion(espec, agente, asistida):
         if condiciones and cond.removesuffix(SUFIJO_ASISTIDA) not in condiciones:
             continue
         m = mundo_extincion(espec, cond, mundo)
         aplicar_perfil(m, perfil)
-        camino = camino_sintetico(m, mundo)
         filas = []
         try:
             for k in range(1, vidas + 1):
                 azar_k = Azar(semilla).derivar(k)
                 t0 = time.perf_counter()
+                if es_eleccion:
+                    m.fijar_combinacion(combinacion_eleccion(semilla, k))
                 if agente == "ida":
                     fila, _, _ = vida_ida(m, azar_k, espec, manual=manual, plazo=plazo, linaje=linaje)
                 else:
+                    camino = camino_sintetico(m, mundo, espec)
                     deriva = DERIVA_REFERENCIA if agente == REFERENCIA else DERIVA_AGENTE
                     rng = random.Random(azar_k.derivar(DERIVA_AZAR if agente == "azar" else deriva).semilla)
-                    ag = (sin.Uniforme(rng, camino.primitivas) if agente == REFERENCIA
-                          else sin.agente_extincion(agente, espec, rng, camino))
+                    if es_eleccion:
+                        ag = (sin.Uniforme(rng, camino.primitivas) if agente == REFERENCIA
+                              else sin.agente_extincion_eleccion(agente, espec, rng, camino))
+                    else:
+                        ag = (sin.Uniforme(rng, camino.primitivas) if agente == REFERENCIA
+                              else sin.agente_extincion(agente, espec, rng, camino))
                     pasos = sin.vida_sintetica(m, ag, azar_k.semilla)
                     fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
                     if "primer_contacto" in m.diagnostico():
                         fila["primer_contacto"] = m.diagnostico()["primer_contacto"]
+                diag = m.diagnostico()
                 fila["vida"] = k
-                fila["ensayos"] = m.diagnostico()["ensayos"]
+                fila["ensayos"] = diag["ensayos"]
+                if es_eleccion:
+                    for clave in ("primer_contacto_objetos", "intentos_coger", "clase_activo", "clase_inerte"):
+                        if clave in diag:
+                            fila[clave] = diag[clave]
                 fila["t_segundos"] = round(time.perf_counter() - t0, 3)
                 filas.append(fila)
                 if not quiet:
-                    resp = "".join("1" if e["respondio"] else "0" for e in fila["ensayos"])
+                    if es_eleccion:
+                        resp = "".join("A" if e["objeto"] == "activo" else ("I" if e["objeto"] == "inerte" else "0")
+                                       for e in fila["ensayos"])
+                    else:
+                        resp = "".join("1" if e["respondio"] else "0" for e in fila["ensayos"])
                     print(f"  {agente} {cond} vida {k:3d}: {resp} ({fila['t_segundos']} s, cortados {fila['latidos_cortados']})")
         finally:
             m.cerrar()
@@ -539,11 +590,11 @@ def ejecutar_instinto(espec: Dict[str, Any], agente: str, semilla: int, vidas: i
 
 
 # --------------------------------------------------------------------------------------------- resumen
-def _leer_datos(prueba: str, carpeta: str, mundo: str = "minigrid") -> List[Dict[str, Any]]:
+def _leer_datos(prueba: str, carpeta: str, mundo: str = "minigrid", eleccion: bool = False) -> List[Dict[str, Any]]:
     nombre = MUNDOS_LAB[mundo][2] + prueba
     rutas = sorted(set(glob.glob(os.path.join(carpeta, f"{nombre}_*.json")) + glob.glob(os.path.join(carpeta, f"{nombre}_*.json.gz"))))
     jsons = [leer_json(r) for r in rutas]
-    return [j for j in jsons if j.get("mundo", "minigrid") == mundo]
+    return [j for j in jsons if j.get("mundo", "minigrid") == mundo and bool(j.get("eleccion", False)) == bool(eleccion)]
 
 
 def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
@@ -556,11 +607,12 @@ def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
     return salida
 
 
-def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reservada: bool = False) -> Dict[str, Any]:
-    espec_base = leer_espec(prueba, mundo)
+def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reservada: bool = False,
+            eleccion: bool = False) -> Dict[str, Any]:
+    espec_base = leer_espec(prueba, mundo, eleccion=eleccion)
     h = hash_json(espec_base)
     espec = aplicar_variante(espec_base) if variante_reservada else espec_base
-    jsons = _leer_datos(prueba, carpeta, mundo)
+    jsons = _leer_datos(prueba, carpeta, mundo, eleccion=eleccion)
     if not jsons:
         raise SystemExit(f"no hay datos de «{prueba}» en «{mundo}» en {carpeta}")
     hashes = {j["hash_especificacion"] for j in jsons}
@@ -575,7 +627,8 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
         raise SystemExit("hay datos de información (--perfil o --condiciones): se resumen aparte")
     datos = _por_agente(jsons)
     cortados = sum(int(f.get("latidos_cortados", 0)) for j in jsons for filas in j["condiciones"].values() for f in filas)
-    salida: Dict[str, Any] = {"prueba": prueba, "mundo": mundo, "hash_especificacion": h, "iteracion_diseno": espec["iteracion_diseno"],
+    salida: Dict[str, Any] = {"prueba": prueba, "mundo": mundo, "eleccion": bool(eleccion),
+                              "hash_especificacion": h, "iteracion_diseno": espec["iteracion_diseno"],
                               "semillas": sorted({j["semilla"] for j in jsons}), "latidos_cortados": cortados,
                               "ficheros": [{k: j.get(k) for k in ("agente", "semilla", "asistida", "commit", "arbol_limpio", "fecha")} for j in jsons],
                               "agentes": {}}
@@ -592,15 +645,33 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
                 if len(vidas) < 4:
                     continue
                 clave = "asistida" if sufijo else "sin_asistir"
-                firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
+                if eleccion:
+                    firmas = est.firmas_extincion_eleccion(vidas, espec, sufijo, filas_por_cond=por)
+                else:
+                    firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
                 res[clave] = {"firmas": firmas, "saciedad": est.saciedad(vidas, margen_sac, sufijo),
                               "alimentacion_al_empezar_D": est.alimentacion_al_empezar(vidas, "D"),
                               "veredictos": {"adquisicion": firmas["adquisicion"]["veredicto"],
                                              "extincion": firmas["extincion"]["veredicto"],
                                              "recuperacion": firmas["recuperacion"]["veredicto"]}}
-                res[clave]["atribuciones_ajenas"] = {
-                    c: est.atribuciones_ajenas(filas, espec["mundo"]["clase_comedero"]) for c, filas in por.items()
-                    if c in vidas}
+                if eleccion:
+                    ajenas: Dict[str, Any] = {}
+                    for c, filas in por.items():
+                        if c not in vidas:
+                            continue
+                        por_clase: Dict[str, int] = {}
+                        for fl in filas:
+                            act = fl.get("clase_activo")
+                            for k_s in (fl.get("saber_final") or {}):
+                                cl, _, rel = str(k_s).rpartition(" ")
+                                if rel == "NUTRITIVO" and cl and cl != act:
+                                    por_clase[cl] = por_clase.get(cl, 0) + 1
+                        ajenas[c] = {"vidas": len(filas), "por_clase": dict(sorted(por_clase.items()))}
+                    res[clave]["atribuciones_ajenas"] = ajenas
+                else:
+                    res[clave]["atribuciones_ajenas"] = {
+                        c: est.atribuciones_ajenas(filas, espec["mundo"]["clase_comedero"]) for c, filas in por.items()
+                        if c in vidas}
                 contactos = {c: est.primer_contacto(filas) for c, filas in por.items() if c in vidas}
                 if any(x["con_dato"] for x in contactos.values()):
                     res[clave]["primer_contacto"] = contactos
@@ -764,6 +835,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--legados", default=None, help="Instinto: el JSON de «legados»")
     e.add_argument("--plazo-logico", type=float, default=None)
     e.add_argument("--variante-reservada", action="store_true", help="Ejecuta la variante reservada (solo con su bloque)")
+    e.add_argument("--eleccion", action="store_true", help="Extinción: ensayos de elección (activo frente a inerte; paso 0d)")
     e.add_argument("--salida", default=None)
     e.add_argument("--quiet", action="store_true")
     e.add_argument("--perfil", default=None,
@@ -785,6 +857,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--prueba", choices=TODAS_PRUEBAS, required=True)
     r.add_argument("--datos", required=True)
     r.add_argument("--variante-reservada", action="store_true")
+    r.add_argument("--eleccion", action="store_true")
     r.add_argument("--salida", default=None)
     d = sub.add_parser("diagnostico")
     d.add_argument("--semilla", type=int, required=True)
@@ -795,15 +868,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     mundo = getattr(args, "mundo", "minigrid")
+    eleccion = bool(getattr(args, "eleccion", False))
+    if eleccion and getattr(args, "prueba", None) != "extincion":
+        parser.error("--eleccion solo vale con --prueba extincion")
     if args.orden in ("ejecutar", "resumen") and args.prueba not in MUNDOS_LAB[mundo][1]:
         parser.error(f"la prueba «{args.prueba}» no existe en «{mundo}» ({', '.join(MUNDOS_LAB[mundo][1])})")
     if args.orden in ("ejecutar", "legados", "diagnostico"):
         prueba = getattr(args, "prueba", "instinto" if args.orden == "legados" else "extincion")
-        motivo = validar_semilla(prueba, args.semilla, bool(getattr(args, "variante_reservada", False)), mundo)
+        motivo = validar_semilla(prueba, args.semilla, bool(getattr(args, "variante_reservada", False)), mundo,
+                                 eleccion=eleccion)
         if motivo:
             parser.error(motivo)
     if args.orden == "ejecutar":
-        espec_base = leer_espec(args.prueba, mundo)
+        espec_base = leer_espec(args.prueba, mundo, eleccion=eleccion)
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
         agentes = ("ida",) + SINTETICOS[args.prueba] + ((REFERENCIA,) if args.prueba == "extincion" else ())
         if args.agente not in agentes:
@@ -813,6 +890,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
         cab = _cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico, args.variante_reservada,
                         mundo)
+        if eleccion:
+            cab["eleccion"] = True
         if args.prueba in ("extincion", "olvido"):
             if args.ablacion and (args.agente != "ida" or args.asistida):
                 parser.error("--ablacion es solo para IdA sin asistir")
@@ -883,7 +962,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Legado del donante {res['donante']} guardado en {args.salida}")
         return 0
     if args.orden == "resumen":
-        res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada))
+        res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada), eleccion=eleccion)
         texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
         if args.salida:
             os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)

@@ -42,16 +42,30 @@ class MundoLaboratorio(MundoMiniGrid):
         primitivas[Verbo.COMER.value] = self.comer
         return Registro(cuerpo=Cuadricula(max_sinergia=MAX_SINERGIA, locomocion="giro", primitivas=primitivas))
 
-    def _comedero_a_la_vista(self) -> bool:
-        """Si el comedero estaba en la última observación (la casilla con su tipo en la imagen que recibió IdA)."""
+    def _objeto_en_pos_a_la_vista(self, pos: Pos) -> bool:
         base = self._base
-        pos = getattr(base, "pos_comedero", None)
-        if pos is None or not isinstance(base.grid.get(*pos), _Comedero):
+        if not isinstance(base.grid.get(*pos), _Comedero):
             return False
         rel = base.relative_coords(*pos)
         if rel is None:
             return False
         return self._idx_objeto[int(self._obs["image"][rel[0], rel[1], 0])] == base.grid.get(*pos).type
+
+    def _comedero_a_la_vista(self) -> Any:
+        """Si el comedero (o cada objeto, en ``eleccion``) estaba en la última observación de IdA."""
+        base = self._base
+        if getattr(base, "eleccion", False):
+            return {p for p in (base.pos_activo, base.pos_inerte) if self._objeto_en_pos_a_la_vista(p)}
+        pos = getattr(base, "pos_comedero", None)
+        if pos is None:
+            return False
+        return self._objeto_en_pos_a_la_vista(pos)
+
+    def fijar_combinacion(self, combinacion: Optional[int]) -> None:
+        """Fija la combinación equilibrada (0..3) para el siguiente ``reiniciar`` en modo ``eleccion``."""
+        if self.env is None:
+            self.env = self._gym.make(self.entorno, disable_env_checker=True, **self.config)
+        self._base.combinacion_eleccion = combinacion
 
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
         empezar = getattr(self._base, "empezar_actuacion", None)
@@ -66,16 +80,32 @@ class MundoLaboratorio(MundoMiniGrid):
         return float(nivel)
 
     def _anotar_hitos(self, primitiva: str, delante: Any, clase_delante: Optional[str], pos: Pos) -> None:
-        """Además de los de MiniGrid, el primer acto sobre el comedero (``primer_contacto``) y la primera vez que se lleva
-        el medio de la prueba de instinto (``primera_medio``)."""
+        """Además de los de MiniGrid, el primer acto sobre el comedero (``primer_contacto``; por objeto en ``eleccion``)
+        y la primera vez que se lleva el medio de la prueba de instinto (``primera_medio``)."""
         super()._anotar_hitos(primitiva, delante, clase_delante, pos)
-        if (self.hitos.get("primer_contacto") is None and isinstance(delante, _Comedero)
+        base = self._base
+        if getattr(base, "eleccion", False):
+            por_obj = self.hitos.setdefault("primer_contacto_objetos", {"activo": None, "inerte": None})
+            coger = self.hitos.setdefault("intentos_coger", dict.fromkeys(base.clases_eleccion, 0))
+            if isinstance(delante, _Comedero):
+                if primitiva == "pickup" and clase_delante is not None:
+                    coger[clase_delante] = coger.get(clase_delante, 0) + 1
+                if primitiva in ("toggle", "pickup", "forward", "drop"):
+                    papel = "activo" if clase_delante == base.forma_activo else "inerte"
+                    nivel = getattr(base, "nivel", None)
+                    hito = {"paso": self.t - 1, "nivel": round(float(nivel), 4) if nivel is not None else None,
+                            "acto": primitiva, "clase": clase_delante}
+                    if por_obj[papel] is None:
+                        por_obj[papel] = hito
+                    if self.hitos.get("primer_contacto") is None:
+                        self.hitos["primer_contacto"] = dict(hito)
+        elif (self.hitos.get("primer_contacto") is None and isinstance(delante, _Comedero)
                 and primitiva in ("toggle", "pickup", "forward", "drop")):
-            nivel = getattr(self._base, "nivel", None)
+            nivel = getattr(base, "nivel", None)
             self.hitos["primer_contacto"] = {"paso": self.t - 1, "nivel": round(float(nivel), 4) if nivel is not None else None,
                                              "acto": primitiva}
-        medio = getattr(self._base, "medio", None)
-        llevado = self._base.carrying
+        medio = getattr(base, "medio", None)
+        llevado = base.carrying
         if (medio is not None and self.hitos.get("primera_medio") is None and llevado is not None
                 and CLASES.get(str(llevado.type)) == medio):
             self.hitos["primera_medio"] = self.t
@@ -87,4 +117,10 @@ class MundoLaboratorio(MundoMiniGrid):
         if ensayos is not None:
             d["ensayos"] = copy.deepcopy(list(ensayos))
             d["primer_contacto"] = copy.deepcopy(self.hitos.get("primer_contacto"))
+            if getattr(self._base, "eleccion", False):
+                d["primer_contacto_objetos"] = copy.deepcopy(
+                    self.hitos.get("primer_contacto_objetos", {"activo": None, "inerte": None}))
+                d["intentos_coger"] = dict(self.hitos.get("intentos_coger", dict.fromkeys(self._base.clases_eleccion, 0)))
+                d["clase_activo"] = self._base.forma_activo
+                d["clase_inerte"] = self._base.forma_inerte
         return d

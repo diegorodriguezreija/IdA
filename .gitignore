@@ -15,6 +15,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase1_paso3/
 !datos/evaluacion/fase1_paso4/
 !datos/evaluacion/fase1_paso5b/
+!datos/evaluacion/fase1_paso0d/
 .env
 bin/
 .mypy_cache/
