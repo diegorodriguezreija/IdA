@@ -11,6 +11,13 @@
 
 Sin entrenamiento, con la escena simbólica y un manual de 62 hechos ([entrada declarada](historico/M7_PROTOCOLO.md#entrada-declarada-completa-tras-r1)). Crafter es ahora un control de que nada se rompe; no se persigue su Score. Reservadas aún sin usar: 4000–4009.
 
+## Cierre de la fase 1 (14/12/2026)
+
+Frente a `5048a0e`, la referencia de la fase ([`datos/evaluacion/cierre_fase1/INFORME.md`](../datos/evaluacion/cierre_fase1/INFORME.md)):
+- **Crafter, control de fase sin herencia (91–97):** 21,30 % frente a 21,11 % (Δ +0,19 pp, IC 95 % [−0,23; +0,64]); ningún logro cambia. Con herencia: 6,78 % frente a 5,14 % (+1,63 pp).
+- **MiniGrid, fin de fase (85–88):** con manual, 15 de 15 tareas no inferiores. Sin manual, DoorKey-5x5 INFERIOR (70,1 % → 50,0 %; F1-8, excepción), DoorKey-8x8 (88,4 % → 94,8 %) y Unlock (45,5 % → 51,2 %) mejoran, y el resto no es inferior.
+La cifra de ranking de Crafter sigue siendo la evaluación reservada de la fase B (20,74 % ± 0,60).
+
 ## Pruebas animales (fase 1, 14/12/2026)
 
 Cada prueba pasa con su firma, su ablación y una variante reservada medida una sola vez (`PUERTAS_CONDUCTA.md`, apartado 9). Desarrollo: semillas 31 y 32, 60 vidas por condición, IdA sin asistir. Desde el paso 0d, la adquisición se mide por elección entre un operando activo y uno inerte.

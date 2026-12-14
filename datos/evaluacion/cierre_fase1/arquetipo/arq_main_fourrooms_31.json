@@ -1,0 +1,394 @@
+{
+ "mundo": "minigrid",
+ "semilla": 31,
+ "plazo_logico": 40.0,
+ "entorno": "MiniGrid-FourRooms-v0",
+ "episodios": 20,
+ "sin_manual": false,
+ "commit": "1f4a64bf968dfd47c183484d5292674a8a288ab1",
+ "arbol_limpio": true,
+ "versiones": {
+  "python": "3.15.2",
+  "crafter": "1.8.3",
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.4"
+ },
+ "referencia": "Equilibrado",
+ "arquetipos": {
+  "Equilibrado": {
+   "apertura": 0.5,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.5,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.6
+  },
+  "Osado": {
+   "apertura": 0.85,
+   "responsabilidad": 0.5,
+   "neuroticismo": 0.2,
+   "extraversion": 0.8,
+   "umbral_miedo": 0.4
+  },
+  "Prudente": {
+   "apertura": 0.25,
+   "responsabilidad": 0.7,
+   "neuroticismo": 0.75,
+   "extraversion": 0.3,
+   "umbral_miedo": 0.75
+  },
+  "Reactivo": {
+   "apertura": 0.5,
+   "responsabilidad": 0.2,
+   "neuroticismo": 0.8,
+   "extraversion": 0.5,
+   "umbral_miedo": 0.5
+  }
+ },
+ "siempre": {
+  "Osado": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 6,
+   "primera_divergencia_por_episodio": [
+    null,
+    4,
+    21,
+    24,
+    24,
+    null,
+    23,
+    19,
+    24,
+    4,
+    23,
+    null,
+    24,
+    18,
+    23,
+    null,
+    25,
+    26,
+    null,
+    null
+   ],
+   "primera_divergencia_global": [
+    2,
+    4
+   ],
+   "mediana_primera_divergencia": 23.0,
+   "latidos_por_episodio": [
+    9,
+    8,
+    28,
+    45,
+    32,
+    20,
+    66,
+    39,
+    70,
+    15,
+    45,
+    5,
+    61,
+    22,
+    32,
+    3,
+    65,
+    52,
+    4,
+    29
+   ]
+  },
+  "Prudente": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 17,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    18,
+    null,
+    2,
+    null,
+    null,
+    3,
+    null
+   ],
+   "primera_divergencia_global": [
+    14,
+    18
+   ],
+   "mediana_primera_divergencia": 3,
+   "latidos_por_episodio": [
+    9,
+    10,
+    31,
+    52,
+    46,
+    20,
+    64,
+    48,
+    66,
+    9,
+    57,
+    5,
+    63,
+    22,
+    54,
+    15,
+    61,
+    62,
+    20,
+    29
+   ]
+  },
+  "Reactivo": {
+   "episodios_comparados": 20,
+   "episodios_identicos": 20,
+   "primera_divergencia_por_episodio": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "primera_divergencia_global": null,
+   "mediana_primera_divergencia": null,
+   "latidos_por_episodio": [
+    9,
+    10,
+    31,
+    52,
+    46,
+    20,
+    64,
+    48,
+    66,
+    9,
+    57,
+    5,
+    63,
+    35,
+    54,
+    3,
+    61,
+    62,
+    4,
+    29
+   ]
+  }
+ },
+ "episodios_referencia": [
+  {
+   "episodio": 1,
+   "semilla": 31000094,
+   "exito": true,
+   "pasos": 15,
+   "latidos": 9,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 2,
+   "semilla": 31000095,
+   "exito": true,
+   "pasos": 16,
+   "latidos": 10,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 3,
+   "semilla": 31000096,
+   "exito": true,
+   "pasos": 45,
+   "latidos": 31,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 4,
+   "semilla": 31000097,
+   "exito": true,
+   "pasos": 82,
+   "latidos": 52,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 5,
+   "semilla": 31000098,
+   "exito": true,
+   "pasos": 64,
+   "latidos": 46,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 6,
+   "semilla": 31000099,
+   "exito": true,
+   "pasos": 30,
+   "latidos": 20,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 7,
+   "semilla": 31000100,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 64,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 8,
+   "semilla": 31000101,
+   "exito": true,
+   "pasos": 79,
+   "latidos": 48,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 9,
+   "semilla": 31000102,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 66,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 10,
+   "semilla": 31000103,
+   "exito": true,
+   "pasos": 14,
+   "latidos": 9,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 11,
+   "semilla": 31000104,
+   "exito": true,
+   "pasos": 91,
+   "latidos": 57,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 12,
+   "semilla": 31000105,
+   "exito": true,
+   "pasos": 7,
+   "latidos": 5,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 13,
+   "semilla": 31000106,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 63,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 14,
+   "semilla": 31000107,
+   "exito": true,
+   "pasos": 58,
+   "latidos": 35,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 15,
+   "semilla": 31000108,
+   "exito": true,
+   "pasos": 76,
+   "latidos": 54,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 16,
+   "semilla": 31000109,
+   "exito": true,
+   "pasos": 3,
+   "latidos": 3,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 17,
+   "semilla": 31000110,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 61,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 18,
+   "semilla": 31000111,
+   "exito": false,
+   "pasos": 100,
+   "latidos": 62,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 19,
+   "semilla": 31000112,
+   "exito": true,
+   "pasos": 6,
+   "latidos": 4,
+   "latidos_cortados": 0
+  },
+  {
+   "episodio": 20,
+   "semilla": 31000113,
+   "exito": true,
+   "pasos": 45,
+   "latidos": 29,
+   "latidos_cortados": 0
+  }
+ ],
+ "latidos_cortados": {
+  "Equilibrado": 0,
+  "Osado": 0,
+  "Prudente": 0,
+  "Reactivo": 0,
+  "Equilibrado con copias": 0
+ },
+ "contrafactual": {
+  "latidos": 728,
+  "comprobacion_b": true,
+  "por_arquetipo": {
+   "Osado": {
+    "distintos": 15,
+    "fraccion": 0.0206
+   },
+   "Prudente": {
+    "distintos": 35,
+    "fraccion": 0.0481
+   },
+   "Reactivo": {
+    "distintos": 0,
+    "fraccion": 0.0
+   }
+  }
+ },
+ "t_segundos": 56.0
+}
