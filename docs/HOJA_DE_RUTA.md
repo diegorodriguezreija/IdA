@@ -7,8 +7,8 @@
 ## Dónde estamos
 
 - **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,74 % por semilla (20,80 % con todos los episodios); MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
-- **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control.
-- **Ahora:** cierre de la fase 1. Hechos y en `main` los pasos 0 a 4 y el paso 0d (el instrumento de adquisición por elección). Falta el juicio de la regla 5b (F1-8), una sola vez, y el informe de cierre.
+- **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control; la fase 1, el modelo de conocimiento (R11, R2, el apetito específico, R3 y R4, R10 y el instrumento de adquisición por elección), cerrada el 14/12/2026.
+- **Ahora:** la fase 1 está cerrada (14/12/2026), con F1-8 como excepción ([`datos/evaluacion/cierre_fase1/INFORME.md`](../datos/evaluacion/cierre_fase1/INFORME.md), sección 6). Siguiente: preparar la fase 2 (la memoria), según [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md).
 
 ## Parada de diseño
 
@@ -36,8 +36,8 @@ Pasos del modelo ligero de puertas ([`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md)
 | 3 | **Herencia como previo que se desvanece**, desde la rama `conducta/linaje-l2c` (parte A) más la atenuación de lo heredado sin demostrar. Antes, explicar el cambio de `s3.estrategias_completadas` en 31h | R3, R4 | Instinto y superstición; linajes en DoorKey y Unlock | **Hecho** (`e5180e2`) |
 | 4 | **El olvido:** decaimiento continuo y descanso por mundo. Antes, E1, E2 y E4 | R10 | Curva del olvido | **Hecho** (`1f4a64b`) |
 | 0d | **La adquisición por elección:** un operando activo y uno inerte que aparecen y se retiran juntos; la adquisición se mide por las respuestas repetidas, sin la primera a cada objeto. Instrumento, sin cambio de conducta | — | Nulos simétricos y positivo con latencias controladas; IdA y sus ablaciones; variantes reservadas | **Hecho** (`9db91d8`; informe `datos/evaluacion/fase1_paso0d/`) |
-| 5b | **La regla del primer contacto (F1-8):** la probabilidad de probar lo nuevo se multiplica por la urgencia de la necesidad | — | Las pruebas animales con el instrumento de 0d; MiniGrid 89–92 y Crafter 125–131 frente a `5048a0e` | Pendiente: se juzga una sola vez (ver «Decisiones del autor sobre el cierre») |
-| 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | Medido el 12/12/2026 (rama `evaluacion/cierre-fase1`): cumple todo salvo DoorKey-5x5 sin manual (F1-8). Falta el juicio de la regla 5b y el informe final |
+| 5b | **La regla del primer contacto (F1-8):** la probabilidad de probar lo nuevo se multiplica por la urgencia de la necesidad | — | Las pruebas animales con el instrumento de 0d; MiniGrid 89–92 y Crafter 125–131 frente a `5048a0e` | **No pasa** (juicio del 14/12/2026: fallan A1 y A2 en las pruebas animales; rama aparcada). F1-8 queda como excepción |
+| 5 | **Cierre de la fase:** MiniGrid de fin de fase, control de Crafter, sensibilidad al arquetipo y evaluación reservada nueva del linaje | — | Apartado 8.3 de PUERTAS | **Cerrada** (14/12/2026), con F1-8 como excepción (informe de cierre, sección 6) |
 
 **Bloque 1 (modo rápido):** 0c, la cámara operante, 1b y 2 van en un solo encargo. R11 guarda qué necesidad subió con cada efecto, para no cerrar el paso 1c.
 
@@ -46,8 +46,8 @@ R7 (bloqueo) se aplaza a la fase 3 (decisión del autor, 14/12/2026): la prueba 
 **Referencia del control de la fase 1:** el último commit de `main` antes del paso 1 (el primero que cambia la conducta): **5048a0e** (fusión de `mundo/laboratorio-0b`).
 
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
-- Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**; validación de la regla 5b **125–131**.
-- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **61–62** (no se midió en el paso 1); fin de fase **85–88**; validación de la regla 5b **89–92**; evaluación reservada del linaje **3110–3119**, aplazada a la fase 4.
+- Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**; **125–131** sin usar (la regla 5b no llegó a medirse ahí).
+- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **63–64** (61–62, gastadas en la validación del paso 5b); fin de fase **85–88**; **89–92** sin usar (la regla 5b no llegó a medirse ahí); evaluación reservada del linaje **3110–3119**, aplazada a la fase 4.
 - Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009, instinto 5010–5019, olvido 5060–5069 y extinción con elección **5070–5079**; cámara operante, extinción 5020–5029, apetito específico 5030–5039, instinto 5040–5049, olvido 5050–5059 y extinción con elección **5080–5089**.
 
 ## Decisiones del autor sobre el cierre (13 y 14/12/2026)
@@ -78,6 +78,7 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 | `conducta/meta-m2` | M2 (arreglo del coste de M) | La premisa de frustración era falsa; parado | Fase 3 (R8) |
 | G4b | Resolutor de MemoryEnv | Es un resolutor de tarea, no un mecanismo general | No se fusiona; referencia para la fase 2 |
 | `conducta/frontera-plan` | 5b (la frontera cede ante un plan) | Idéntica a `main` en S3R2; Crafter no cumple D17 | No se retoma |
+| `conducta/f1-8-primer-contacto` | 5b (la prueba de lo nuevo crece con la privación, F1-8) | No pasó su juicio (14/12/2026): en el laboratorio, la adquisición conserva el 38 % de su magnitud y la flexibilidad del instinto se invierte (+0,40 → −0,25); cambian cuatro veredictos | Fase 3: el primer contacto como probabilidad por unidad de tiempo que crece con la urgencia |
 
 ## En paralelo (baratos, sin bloquear)
 
