@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 75 · **en su destino:** 75 · **pendientes:** 0
+**Total:** 76 · **en su destino:** 76 · **pendientes:** 0
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -25,6 +25,12 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Saliencia` | componente | general | ✓ |  | D5 | ida/s1/sentir/saliencia.py; antes dentro de Exterocepcion, que ahora emite con arousal 0 |
 | `Amenaza` ✱ | componente | opcional (crafter) | ✓ |  | D5 | ida/s1/sentir/amenaza.py: aprende y estima el peligro en las piezas Exterocepcion (sustituyó a ida/core/peligro.py y a _peligro_aprendido); dueño de la sección «peligros» de la Memoria, que se construye con Perfil.escala (D7, A7b); atribuye la causa de cada daño cuando el mundo no la da, repartiendo el crédito entre lo percibido junto a uno según el daño que espera de cada clase (B7, D4) |
 | `Valoracion` | componente | general | ✓ |  | D5 | ida/s1/sentir/valoracion.py (B12, antes ValoracionCrafter de Crafter): nutritivo y recurso de las cosas con lo que cree la memoria (proposiciones NUTRITIVO y UTIL, del manual y de la experiencia); con espacio del cuerpo, nutritivo (gradiente) y novedad de los lugares, con su memoria de visitas y la cuenta de primitivas del Motor. No toca los rasgos que el mundo declara hechos. Parámetros: VALOR_NUTRITIVO y VALOR_RECURSO (0,6), OLVIDO_NOVEDAD (50), PELIGRO_LUGAR (0,8; G4a) y Escala.alcance_gradiente. PELIGRO_LUGAR: dueño Valoracion; peligro mínimo que anota en un lugar ocupado por una clase que la memoria cree peligrosa (Memoria.peligrosa) si el mundo no declara peligro; razón: el mismo valor que PELIGRO_PREVIO de Amenaza (0,8, peligro del previo del manual a salud completa, que fija la escala), para que un lugar peligroso pese lo mismo que una cosa peligrosa sin daño medido; no se ajustó a ninguna semilla |
+
+## 4 · Core · Memoria (solo aprende: no paga atención, también dormido y entre latidos)
+
+| Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
+|---|---|---|---|---|---|---|
+| `Consolidacion` ✱ | componente | general | ✓ |  | D6 | Fase «descanso» (ida/core/memoria/consolidacion.py), antes en Organismo.vivir (fase 2, paso 0): al dormirse, Memoria.consolidar y, con E2, consolidar_dia; en los mundos sin sueño, consolidar_dia al final de la vida |
 
 ## 5 · Regulación de la Onda (Core)
 

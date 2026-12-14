@@ -81,6 +81,18 @@ analogo = { es = "Sistemas de activación y de sueño-vigilia: locus coeruleus (
 descripcion = { es = "Fija con reglas instantáneas el plazo de cada latido, cuántas piezas caben en la atención (amplitud) y cuánto arousal se puede repartir (potencia), según el cansancio, el sueño y el peligro.", en = "Uses instant rules to set each heartbeat's deadline, how many pieces fit in attention (amplitude) and how much arousal can be handed out (power), from tiredness, sleep and danger." }
 
 [[componente]]
+nombre = "Consolidacion"
+tipo = "componente"
+clase = "general"
+destino = "CORE.Memoria"
+hoy = "CORE.Memoria"
+decision = "D6"
+aprende = true
+nota = "Fase «descanso» (ida/core/memoria/consolidacion.py), antes en Organismo.vivir (fase 2, paso 0): al dormirse, Memoria.consolidar y, con E2, consolidar_dia; en los mundos sin sueño, consolidar_dia al final de la vida"
+analogo = { es = "Consolidación durante el sueño: la repetición hipocampal de lo vivido (Wilson y McNaughton) y la poda de lo poco usado (homeostasis sináptica, Tononi y Cirelli)", en = "Consolidation during sleep: hippocampal replay of what was lived (Wilson and McNaughton) and pruning of what was little used (synaptic homeostasis, Tononi and Cirelli)" }
+descripcion = { es = "Al dormirse, repasa lo vivido: olvida lo que no se usó ni se demostró y repite las trayectorias recientes; en los mundos sin sueño, lo hace al final de la vida.", en = "When it falls asleep, it goes over what it lived: it forgets what was neither used nor proven and replays recent paths; in worlds without sleep, it does so at the end of life." }
+
+[[componente]]
 nombre = "Tribunal"
 tipo = "componente"
 clase = "general"

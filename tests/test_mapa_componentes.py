@@ -61,6 +61,7 @@ def _montado(mundo: Any) -> Montado:
     for modulo, ubicacion in ((org.sentir, "CORE.Sentir"), (org.actuar, "CORE.Actuar")):
         hay |= {("componente", ubicacion, type(c).__name__) for c in modulo.componentes}
     hay.add(("componente", "CORE.Regulacion", type(org.regulacion).__name__))
+    hay |= {("componente", "CORE.Memoria", type(c).__name__) for c in org.memoria_core}
     hay |= {("componente", "S1.Sentir", type(c).__name__) for c in org.preatencion.componentes}
     for sistema in org.sistemas:
         for modulo in sistema.modulos:

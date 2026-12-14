@@ -34,14 +34,16 @@ CLASES = {"general", "opcional", "cuerpo", "mundo"}
 PASOS = {"R0", "A1", "A2", "A3", "A4", "A5", "A5a", "A5b", "A6", "A7", "A8", "B1", "B2", "B3", "B4"}
 MODULOS = ("Sentir", "Interpretar", "Reaccionar", "Actuar")
 UBICACIONES = (
-    ["CORE.Sentir", "CORE.Regulacion", "CORE.Actuar"]
+    ["CORE.Sentir", "CORE.Memoria", "CORE.Regulacion", "CORE.Actuar"]
     + [f"{s}.{m}" for s in ("S1", "S2", "S3") for m in MODULOS]
 )
-# Orden del latido para el documento (D1): Core · Sentir, preatención, regulación, S1, S2, S3, Core · Actuar.
-ORDEN = ["CORE.Sentir", "PREATENCION", "CORE.Regulacion"] + [f"{s}.{m}" for s in ("S1", "S2", "S3") for m in MODULOS] + ["CORE.Actuar", "cuerpo"]
+# Orden del latido para el documento (D1): Core · Sentir, preatención, memoria del Core, regulación, S1, S2, S3, Core · Actuar.
+ORDEN = (["CORE.Sentir", "PREATENCION", "CORE.Memoria", "CORE.Regulacion"] + [f"{s}.{m}" for s in ("S1", "S2", "S3") for m in MODULOS]
+         + ["CORE.Actuar", "cuerpo"])
 TITULOS = {
     "CORE.Sentir": "2 · Core · Sentir (en bruto)",
     "PREATENCION": "3 · Preatención (S1 · Sentir, no paga atención, también dormido)",
+    "CORE.Memoria": "4 · Core · Memoria (solo aprende: no paga atención, también dormido y entre latidos)",
     "CORE.Regulacion": "5 · Regulación de la Onda (Core)",
     "CORE.Actuar": "7 · Core · Actuar",
     "cuerpo": "Bibliotecas de los cuerpos",

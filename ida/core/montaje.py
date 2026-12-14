@@ -1,7 +1,7 @@
 """Montaje del Organismo al nacer: lo que ocurre una sola vez, no en cada latido (C3).
 
 En este orden, el mismo que tenía ``Organismo.__init__``:
-1. Core: verbos del mundo, Regulación (D12), Tribunal, Sentir y Actuar con su capa motora (D9).
+1. Core: verbos del mundo, Regulación (D12), Memoria del Core (D6, D7), Tribunal, Sentir y Actuar con su capa motora (D9).
 2. Opcionales (D3, D15): se quitan los generales con ``opcional`` que el mundo no nombra.
 3. Cuerpo (D10): sus Componentes, antes que los del mundo, con las reglas de ``añade`` y la fase de plasticidad
    «cuerpo» (D6).
@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any, List, Optional, Set, Tuple
 
 from ida.core.actuar.actuador import Actuador
 from ida.core.actuar.tribunal import Tribunal
+from ida.core.memoria.consolidacion import Consolidacion
 from ida.core.regulacion import Regulacion
 from ida.core.sentir.ambiente import Ambiente
 from ida.core.sentir.exterocepcion import Exterocepcion
@@ -42,7 +43,7 @@ SISTEMAS_VALIDOS_ESTRATEGIAS = {"S1", "S2", "S3"}
 
 def montar(org: "Organismo") -> None:
     """Monta el Organismo que nace según el registro de su mundo (D3). Deja en ``org``: ``verbos``, ``regulacion``,
-    ``tribunal``, ``sentir``, ``actuar``, ``cuerpo``, ``componentes_cuerpo``, ``preatencion`` y ``registrados``, y
+    ``memoria_core``, ``tribunal``, ``sentir``, ``actuar``, ``cuerpo``, ``componentes_cuerpo``, ``preatencion`` y ``registrados``, y
     registra en ``org.memoria`` las secciones de sus dueños."""
     mundo = org.mundo
     verbos_mundo = sorted(set(mundo.verbos()), key=lambda v: v.value)
@@ -52,6 +53,11 @@ def montar(org: "Organismo") -> None:
 
     org.regulacion = Regulacion()       # CORE.Regulacion (D12): fija frecuencia, amplitud y potencia de cada latido
     org.regulacion.sistema = "CORE"
+    # CORE.Memoria (D6, D7): los Componentes del Core que solo aprenden, fuera de los módulos (exentos de atención y de la
+    # guillotina), en todos los mundos; el Core los llama en su fase de plasticidad
+    org.memoria_core = [Consolidacion()]
+    for c in org.memoria_core:
+        c.sistema = "CORE"
     org.tribunal = Tribunal()
     org.sentir = Modulo("Sentir", [Interocepcion(), Propiocepcion(), Exterocepcion(), Ambiente()], exento=True)
     # Montaje declarado por el registro del mundo (D3)
