@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 76 · **en su destino:** 76 · **pendientes:** 0
+**Total:** 77 · **en su destino:** 77 · **pendientes:** 0
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -30,6 +30,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 
 | Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
 |---|---|---|---|---|---|---|
+| `Localizacion` ✱ | componente | general | ✓ |  | D6 | Fase «vista» (ida/core/memoria/localizacion.py), antes en Organismo._aprender (paso 4, B1; fase 2, paso 0): Memoria.registrar_donde con lo que está al alcance, lo que se ve lejos y lo obtenido tras un éxito |
 | `Consolidacion` ✱ | componente | general | ✓ |  | D6 | Fase «descanso» (ida/core/memoria/consolidacion.py), antes en Organismo.vivir (fase 2, paso 0): al dormirse, Memoria.consolidar y, con E2, consolidar_dia; en los mundos sin sueño, consolidar_dia al final de la vida |
 
 ## 5 · Regulación de la Onda (Core)

@@ -6,14 +6,15 @@ Orden de un latido:
 3. Core · Sentir (exento de peaje). Después, la preatención de S1 (D5): exenta, también dormido (``Amenaza``
    aprende y estima el peligro en las piezas; ``Saliencia`` pone el arousal).
 4. Plasticidad (D6), un solo gancho ``aprender`` por fases (``Componente.fase_plasticidad``): dentro de
-   ``_aprender``, los del cuerpo y los dueños de lo que se aprende del efecto; el Core aprende del efecto de la acción
-   anterior (el cuarteto ``ei → ef``); después, la fase general.
+   ``_aprender``, la memoria de lo visto (fase «vista»), los del cuerpo y los dueños de lo que se aprende del efecto; el
+   Core aprende del efecto de la acción anterior (el cuarteto ``ei → ef``); después, la fase general.
 5. S1 → S2 → S3, con un único fondo de amplitud y potencia gastado en ese orden. La guillotina
    solo salta por plazo; si salta, se pasa directamente al paso 6.
    (Dormido: parálisis; solo sueño y vigilancia de alarmas.)
 6. Traza de elegibilidad (``marcar_elegibilidad`` de todo lo montado). Core · Actuar (exento): Tribunal → actuador
    del mundo → ``ef["Accion"]``.
 7. Indicadores, memoria rápida (K piezas de mayor arousal) y episodio.
+Fuera del latido (``vivir``), la fase «descanso» (D6): al dormirse y al final de la vida (``Consolidacion``).
 """
 
 import time
@@ -269,24 +270,9 @@ class Organismo:
             if self._ubicacion_previa and self._ubicacion_previa != ubicacion:
                 self.memoria.registrar_transicion(self._ubicacion_previa, ubicacion, ctx.latido)
             self._ubicacion_previa = ubicacion
-            # Memoria de lo visto (paso 4, B1; memoria de la posición de los objetos): lo que está al alcance, aquí; lo
-            # que se ve lejos, donde el cuerpo sabe que está (``Cuerpo.ubicacion_de``), la instancia más próxima de cada
-            # clase. Lo que está al alcance manda sobre lo lejano de su clase. Sin cuerpo que lo sepa, como antes.
-            cerca: Set[str] = set()
-            lejos: Dict[str, Tuple[float, str]] = {}
-            for e in ctx.onda.ev("Exterocepcion").values():
-                if e.rasgo("lugar") >= 0.5:
-                    continue
-                if e.rasgo("proximidad") >= 0.9:
-                    self.memoria.registrar_donde(e.clase, ubicacion, ctx.latido)
-                    cerca.add(e.clase)
-                    continue
-                donde = ctx.espacio.ubicacion_de(e, ubicacion)
-                if donde and e.rasgo("proximidad") > lejos.get(e.clase, (-1.0, ""))[0]:
-                    lejos[e.clase] = (e.rasgo("proximidad"), donde)
-            for clase, (_, donde) in lejos.items():
-                if clase not in cerca:
-                    self.memoria.registrar_donde(clase, donde, ctx.latido)
+        if self.con_experiencia:
+            for comp in self._aprenden("vista"):   # D6, fase «vista» (Localizacion): la memoria de lo visto (B1)
+                comp.aprender(ctx)
         previa = ctx.onda.ei("Accion").get("Accion")
         if self.con_experiencia and self.memoria.activa:
             for comp in self._aprenden("cuerpo"):   # D6, fase «cuerpo» (D10; cuadrícula: ModeloDirecto, MapaLocal)
@@ -294,10 +280,6 @@ class Organismo:
         if previa is None or not self.con_experiencia:
             return
         c = previa.carga
-        if bool(c.get("exito")) and ubicacion and c["verbo"] in (Verbo.COGER, Verbo.COMER, Verbo.USAR):
-            clase_obj = c.get("obtenido") or c.get("clase") or ""
-            if clase_obj:
-                self.memoria.registrar_donde(clase_obj, ubicacion, ctx.latido)
         verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa_creida(c, ctx.onda, "atribucion")
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)

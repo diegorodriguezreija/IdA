@@ -81,6 +81,18 @@ analogo = { es = "Sistemas de activación y de sueño-vigilia: locus coeruleus (
 descripcion = { es = "Fija con reglas instantáneas el plazo de cada latido, cuántas piezas caben en la atención (amplitud) y cuánto arousal se puede repartir (potencia), según el cansancio, el sueño y el peligro.", en = "Uses instant rules to set each heartbeat's deadline, how many pieces fit in attention (amplitude) and how much arousal can be handed out (power), from tiredness, sleep and danger." }
 
 [[componente]]
+nombre = "Localizacion"
+tipo = "componente"
+clase = "general"
+destino = "CORE.Memoria"
+hoy = "CORE.Memoria"
+decision = "D6"
+aprende = true
+nota = "Fase «vista» (ida/core/memoria/localizacion.py), antes en Organismo._aprender (paso 4, B1; fase 2, paso 0): Memoria.registrar_donde con lo que está al alcance, lo que se ve lejos y lo obtenido tras un éxito"
+analogo = { es = "Memoria de la posición de los objetos: la corteza perirrinal y parahipocampal con el hipocampo ligan cada objeto al lugar donde se vio", en = "Object-location memory: perirhinal and parahippocampal cortex with the hippocampus bind each object to the place where it was seen" }
+descripcion = { es = "Recuerda dónde vio cada cosa por última vez: lo que tiene al alcance, lo que ve a lo lejos y lo que acaba de conseguir.", en = "Remembers where it last saw each thing: what is within reach, what it sees far away and what it has just obtained." }
+
+[[componente]]
 nombre = "Consolidacion"
 tipo = "componente"
 clase = "general"

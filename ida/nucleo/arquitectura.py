@@ -27,7 +27,7 @@ from ida.nucleo.vocabulario import Verbo
 
 ETAPAS = ("Sentir", "Interpretar", "Reaccionar", "Actuar")
 BARRIDOS = ("reactiva", "activa", "proactiva")
-FASES_PLASTICIDAD = ("cuerpo", "efecto", "general", "descanso")   # D6: en qué punto aprende cada Componente
+FASES_PLASTICIDAD = ("vista", "cuerpo", "efecto", "general", "descanso")   # D6: en qué punto aprende cada Componente
 
 
 SIN_EXPECTATIVA = (Verbo.ACECHAR, Verbo.ESPERAR, Verbo.LEER)   # acciones sin efecto propio que predecir
@@ -133,6 +133,8 @@ class Componente:
 
     # Plasticidad (D6): un único gancho, ``aprender``, que el Core llama en el paso «aprender» de cada latido según la fase
     # que declara el Componente (``FASES_PLASTICIDAD``), en el orden de ``Organismo.montados``:
+    # - «vista»: dentro de ``Organismo._aprender``, con experiencia, tras registrar la transición entre ubicaciones y antes
+    #   de la fase «cuerpo». Hoy: ``Localizacion`` (``CORE.Memoria``), la memoria de lo visto.
     # - «cuerpo»: lo de un cuerpo (D10; el montaje se la pone a todo lo que aporta el cuerpo). Dentro de
     #   ``Organismo._aprender``, con experiencia y memoria activa, antes de aprender del efecto.
     # - «efecto»: el dueño de lo que se aprende del efecto de la acción anterior (D7). Dentro de ``Organismo._aprender``,
