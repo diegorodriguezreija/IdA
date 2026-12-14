@@ -331,6 +331,8 @@ Informes completos: [`datos/evaluacion/fase1_bloque1/it3/INFORME.md`](../datos/e
   - MiniGrid (niveles 1–3, 50 episodios, semillas 31 y 32): 29 de 30 tareas pasan en ambas semillas (`KeyCorridorS3R1` con manual `100 %`, `Dynamic-Obstacles-8x8` `94 %` y `90 %`, idéntico a `main`).
   - **Excepción `MiniGrid-DoorKey-5x5-v0` sin manual:** aprobada por el autor el 10/12/2026: −20/−22 pp, primer contacto frente a curiosidad; pendiente F1-8.
 
+> **Revisión (14/12/2026):** la adquisición de esta sección no separaba aprender de responder a lo nuevo. Ver la sección 12.
+
 ## 9. Fase 1, paso 1c: prueba del apetito específico (cámara operante)
 
 Informe completo: [`datos/evaluacion/fase1_paso1c/INFORME.md`](../datos/evaluacion/fase1_paso1c/INFORME.md). Especificación: [`ida/mundos/camara/pruebas/apetito_especifico.json`](../ida/mundos/camara/pruebas/apetito_especifico.json) (hash `108a3046cab1…`). Medido el 10/12/2026 sobre `conducta/apetito-especifico` (`363099b`), plazo lógico 40 y 0 latidos cortados.
@@ -416,3 +418,14 @@ reservadas una vez: 5050–5059 (cámara) y 5060–5069 (laboratorio).
   - (a) en la cámara es significativa, pero pequeña: del tamaño de la media del sintético «sin olvido» en ese mundo.
   - E1, E2 y E4 no cambian nada dentro de una vida en los mundos que no duermen.
 - **Regresión:** la extinción (en los dos mundos), el apetito específico y el instinto mantienen sus veredictos.
+
+## 12. Fase 1, paso 0d: la adquisición por elección (los dos mundos)
+
+Informe: [`datos/evaluacion/fase1_paso0d/INFORME.md`](../datos/evaluacion/fase1_paso0d/INFORME.md). Especificaciones: `extincion_eleccion.json` en los dos mundos (opción `--eleccion`, apagada por defecto).
+
+- **Por qué:** la adquisición frente al azar (laboratorio) y la subida dentro de A (cámara) confundían el aprendizaje con la respuesta a lo nuevo y con la latencia del primer contacto (paso 5b, iteración 3). La discriminación de la cámara comparaba un dispensador que aparece en las ventanas con una palanca que está siempre.
+- **El aparato:** un operando activo y uno inerte aparecen y se retiran juntos; la primera respuesta a cualquiera de los dos retira a ambos (dos palancas retráctiles). Clases distintas (en MiniGrid la clase es solo el tipo), con los papeles alternados y el lado sorteado por vida, en bloques equilibrados. A = 14 y B = 20 con la opción encendida.
+- **La medida:** preferencia por vida = (respuestas al activo − respuestas al inerte) / 4 en los 4 últimos ensayos de A, sin contar la primera respuesta a cada objeto, que no puede ser aprendida. Sin comparar con el azar, sin alinear con el contacto y sin censurar vidas.
+- **Validación:** cuatro nulos simétricos (probador de una vez, habituación por exposición, probador con olvido y habituación por contacto) dan «no aparece» en todas las celdas, y el positivo da «aparece» con latencias de hasta 8 ensayos. Las celdas asimétricas se juzgan mezcladas con su inversa. La recuperación del laboratorio queda sin validar con la elección (potencia 0,55; F1-14).
+- **IdA (`main`):** adquiere (+0,55 laboratorio, +0,99 cámara) y extingue (+0,37 y +0,70); sin R11 y sin el primer contacto, la adquisición desaparece; sin R2, desaparece la recuperación de la cámara y quedan la adquisición y la extinción. Variantes reservadas (5070–5079 y 5080–5089, 300 vidas): las mismas puertas.
+- **Auditoría de otras firmas (D5):** la ventaja del instinto de la cámara da un falso «aparece» con un control que explora más despacio (F1-12); el ahorro, con su nulo correcto, da «sin potencia» (F1-13).
