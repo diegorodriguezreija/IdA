@@ -8,7 +8,7 @@
 
 - **Cifras vigentes:** [`RESULTADOS_VIGENTES.md`](RESULTADOS_VIGENTES.md). Crafter, evaluación reservada 20,74 % por semilla (20,80 % con todos los episodios); MiniGrid, evaluación reservada de G5; linaje, evaluación reservada (aprende a evitar la lava, corrige el hecho falso y transfiere; la herencia empeora DoorKey y Unlock).
 - **Hecho y en `main`:** fase B de MiniGrid (G1–G3, frustración, exploración y M6), G4a, G5, el linaje (L1, L2 y L3), T (lo demostrado manda sobre el manual) y la herencia de control; la fase 1, el modelo de conocimiento (R11, R2, el apetito específico, R3 y R4, R10 y el instrumento de adquisición por elección), cerrada el 14/12/2026.
-- **Ahora:** la fase 1 está cerrada (14/12/2026), con F1-8 como excepción ([`datos/evaluacion/cierre_fase1/INFORME.md`](../datos/evaluacion/cierre_fase1/INFORME.md), sección 6). Siguiente: preparar la fase 2 (la memoria), según [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md).
+- **Ahora:** fase 2 (la memoria), paso 0: el sueño, la consolidación y la memoria de lo visto, a Componentes, sin cambio de conducta. La fase 1 se cerró el 14/12/2026, con F1-8 como excepción ([`datos/evaluacion/cierre_fase1/INFORME.md`](../datos/evaluacion/cierre_fase1/INFORME.md), sección 6).
 
 ## Parada de diseño
 
@@ -67,6 +67,61 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 **Resultado (10/12/2026): cumplido.** En el laboratorio de MiniGrid y en la cámara operante, con el mismo código, IdA sin asistir adquiere (0,625 y discriminación 1,0) y extingue (0,379 y 0,654); sin R11 o sin el primer contacto desaparecen las firmas. En la cámara aparece además la recuperación espontánea (0,372 · 0,299), que desaparece sin R2 mientras la extinción sigue (la disociación de Bouton). Las variantes reservadas (5000–5009 y 5020–5029) pasan. Límite: demuestra independencia del mundo, del espacio y del cuerpo, no de la tarea. Informe: `datos/evaluacion/fase1_bloque1/`.
 
 **Revisión (14/12/2026).** La adquisición del laboratorio (frente al azar) y la discriminación de la cámara no separaban aprender de responder a lo nuevo: la primera ya era «libre» para el control de habituación, y la segunda dependía de que la palanca estuviera siempre y el dispensador solo en las ventanas. Lo demostrado el 10/12 era la conducta sensible al efecto (el contraste de extinción y su ablación). El paso 0d midió la adquisición por elección, con nulos simétricos: IdA adquiere en los dos mundos (+0,55 y +0,99; variantes reservadas 5070–5079 y 5080–5089: +0,46 y +1,00), y la firma desaparece sin R11 y sin el primer contacto. El hito queda cumplido con un instrumento válido. Informe: `datos/evaluacion/fase1_paso0d/`.
+
+## Fase 2 · La memoria (plan aprobado por el autor el 14/12/2026)
+
+Objetivo ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), sección 5): memoria de trabajo con capacidad limitada, memoria episódica y consolidación por relevancia, diseñadas para decidir qué pasa al legado. **Prueba central: la respuesta demorada** (Hunter, 1913; Funahashi, Bruce y Goldman-Rakic, 1989), en los dos mundos. La igualación demorada pasa a la fase 3: exige una regla condicional (elegir según la muestra), y R11 aprende un valor por verbo y clase, sin contexto (`alimentarse.py:126`).
+
+**Punto de partida (código, 14/12/2026).** IdA recuerda un solo lugar por clase, el último visto, sin decaimiento (`Lugares.registrar_donde`, llamado desde `core/latido.py`). En la cámara no recuerda la ranura: la ubicación es constante. Lo que construye la fase se justifica por su función (recordar más de una posición de la misma clase, y el «dónde» en un mundo sin espacio), no por imitar una curva: no se fabrica un decaimiento para que la curva de demora baje.
+
+**Dos clases de «dónde».** Dónde está algo ahora: memoria de trabajo, de capacidad limitada, que se queda vieja pronto y se desplaza por lo que pasa durante la espera. Dónde suele haber algo: conocimiento de lugares consolidado con la experiencia (la parcela de forrajeo, no la presa concreta). La consolidación por relevancia (paso 4) es el paso de lo primero a lo segundo, y decide qué pasa al legado: heredar dónde suele haber algo tiene sentido; heredar dónde estaba la vaca de ayer, no. `registrar_donde` no es ninguna de las dos: la memoria de trabajo del paso 2 lo absorbe o lo sustituye. No se arregla con una lista de casillas por clase.
+
+| # | Qué | Prueba | Estado |
+|---|---|---|---|
+| 0 | El sueño y la consolidación (`Memoria.consolidar` y `consolidar_dia`, llamados desde `vivir`) y la memoria de lo visto (`registrar_donde`, en `latir`), a Componentes. Sin cambio de conducta (HOJA_MEDIO_PLAZO, 5.0.2) | Equivalencia idéntica; registros del laboratorio idénticos a los de `main` | Pendiente |
+| 0b | Instrumentos, sin cambio de conducta: la respuesta demorada en los dos mundos (en la cámara, el cuerpo entrega la ranura como «dónde», preferiblemente por `Cuerpo.ubicacion_de`, como la cuadrícula; D22); nulos sintéticos (sin memoria, y uno con un lugar por clase como IdA hoy) y un positivo; el arreglo de la firma del ahorro (F1-13); la recuperación del laboratorio con la elección (F1-14), si es barata. Línea base de IdA. En Crafter, con datos de `main`: la potencia de la duración de la vida, cuántas vidas llegan al límite de pasos y las medidas de diagnóstico | Puertas del instrumento | Pendiente |
+| 1 | Lo apagado (E1, E5 y E6): cada uno se enciende y se juzga con estas pruebas; el informe dice por qué servía o no | Respuesta demorada, ahorro | Pendiente |
+| 2 | La memoria de trabajo: almacenes de lo activo indexados por la pieza que los evocó (idea g), válidos para cualquier pieza; capacidad limitada y desplazamiento | **Hito**; en Crafter, la medida del aprovechamiento | Pendiente |
+| 3 | La memoria episódica: qué, dónde y cuándo (en la cámara, «dónde» es la ranura) | Por fijar en su diseño | Pendiente |
+| 4 | La consolidación por relevancia (ideas d e i), en vigilia y en el sueño: de dónde está algo a dónde suele haber algo, y qué pasa al legado | Disociación entre demora corta y larga (McGaugh) | Pendiente |
+| 5 | Cierre de la fase | MiniGrid 89–92; Crafter 125–131; regresión de las pruebas animales de las dos fases; MemoryS7 como información | Pendiente |
+
+**La respuesta demorada (lo concreta el paso 0b):**
+- Las demoras y las cargas se intercalan al azar dentro de cada vida, no en bloques, para que el hambre y la práctica no se confundan con la demora.
+- Todas las cubiertas son de la misma clase, porque R11 aprende por clase. Las posiciones correctas se reparten de forma uniforme.
+- En el laboratorio, durante la espera, IdA vuelve a una posición y un rumbo fijos, contra la mediación conductual que encontró Hunter. Las posiciones quedan a la misma distancia del punto de partida, o la distancia se registra.
+- Interferencia proactiva: entre los errores, la proporción que va a la posición del ensayo anterior, frente a la esperada si los errores se repartieran al azar entre las posiciones equivocadas.
+- Los nulos validan el instrumento; el hito se juzga frente a IdA de `main`, con vidas pareadas.
+
+**Hito de decisión de la fase 2 (fijado el 14/12/2026).** IdA, sin asistir y con el mismo código, en la respuesta demorada de los dos mundos:
+- (a) acierta con carga 1 y demora 0;
+- (b) con carga de 2 o más posiciones de la misma clase, recuerda más posiciones que IdA de `main` con vidas pareadas, por encima de un umbral fijado en el paso 0b con sintéticos;
+- (c) la capacidad limitada se ve: a partir de cierta carga, el acierto desciende. El límite lo fija el diseño, justificado por el coste y por la selección de lo relevante, no la prueba;
+- (d) lo cumple el mecanismo general de la fase (almacenes de lo activo indexados por la pieza que los evocó, idea g), válido para cualquier pieza; no vale un parche de la memoria de lugares;
+- (e) la firma desaparece con la ablación de la memoria de trabajo;
+- (f) pasa la variante reservada.
+
+La curva de demora y la interferencia proactiva se informan; cuentan como firma si salen de la función (el desplazamiento), no si se fabrican. Si el hito no se cumple con libertad de diseño, se replantea el enfoque, y lo decide el autor.
+
+**Dónde se demuestra y dónde se aprovecha.**
+- Se demuestra en las pruebas animales de los dos mundos, con firma, ablación y variante reservada.
+- Se aprovecha en Crafter: el mecanismo debe funcionar allí y mejorar la supervivencia o la Score. La puerta, como siempre, es el control sin herencia no inferior. Medida principal del aprovechamiento: la duración de la vida en pasos, con la Score como no inferioridad, con su potencia (y su análisis, si hay techo) fijados en el paso 0b antes de medir el mecanismo. La ablación también en Crafter: si la mejora no desaparece sin el mecanismo, no se debe a él.
+- Diagnóstico en Crafter, para ver el mecanismo funcionando y no solo su efecto: el recorrido para beber o comer con sed o hambre; el tiempo con sed o hambre altas; las veces que va directo a un recurso recordado frente a buscar; y las veces que vuelve a una mesa o un horno ya construido en vez de construir otro.
+- Con herencia, como información (F1-11).
+- MiniGrid y el ajedrez comprueban que no se empeora.
+- Es un mecanismo general y bioinspirado, no diseñado para Crafter: que funcione en Crafter es una consecuencia, no el criterio de diseño. Los hechos del motor de Crafter (cómo reaparecen las criaturas, el radio en que se actualiza el mundo) sirven para interpretar lo que se mida, nunca como conocimiento previo de IdA.
+
+**Método (lecciones de la fase 1):**
+- Instrumento antes que mecanismo, con nulos que imiten a IdA sin el mecanismo.
+- Cada prueba explica por qué no confunde con memoria la novedad, la latencia del primer contacto, el horario de presentación y el hambre como reloj de MiniGrid.
+- Elección con contrabalanceo por vida, no comparación con el azar.
+- Criterios con cifras, y margen y potencia comprobados antes con sintéticos.
+- Montable en los dos mundos antes de fijar la prueba.
+- Variantes reservadas desde el bloque 5090, escaneado antes.
+- Toda puerta de la fase incluye la regresión de las pruebas de la fase 1 con umbral fijado.
+- Dos iteraciones como máximo; después entra el revisor.
+
+**Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid 63–64; bloque de Crafter por paso 122–124; variantes reservadas desde 5090; fin de fase, MiniGrid 89–92 y Crafter 125–131.
 
 ## Ramas aparcadas (sin fusionar)
 
