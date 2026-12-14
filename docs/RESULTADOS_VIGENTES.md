@@ -11,19 +11,19 @@
 
 Sin entrenamiento, con la escena simbólica y un manual de 62 hechos ([entrada declarada](historico/M7_PROTOCOLO.md#entrada-declarada-completa-tras-r1)). Crafter es ahora un control de que nada se rompe; no se persigue su Score. Reservadas aún sin usar: 4000–4009.
 
-## Pruebas animales (fase 1, 10/12/2026)
+## Pruebas animales (fase 1, 14/12/2026)
 
-Cada prueba pasa con su firma, su ablación y una variante reservada medida una sola vez (`PUERTAS_CONDUCTA.md`, apartado 9). Desarrollo: semillas 31 y 32, 60 vidas por condición, IdA sin asistir.
+Cada prueba pasa con su firma, su ablación y una variante reservada medida una sola vez (`PUERTAS_CONDUCTA.md`, apartado 9). Desarrollo: semillas 31 y 32, 60 vidas por condición, IdA sin asistir. Desde el paso 0d, la adquisición se mide por elección entre un operando activo y uno inerte.
 
 | Prueba | Laboratorio de MiniGrid | Cámara operante | Informe |
 |---|---|---|---|
-| Adquisición (R11) | 0,625 | discriminación 1,0 · subida 0,267 | `datos/evaluacion/fase1_bloque1/` |
-| Extinción (R2) | 0,379 | 0,654 | ídem |
-| Recuperación espontánea (R2) | no se ve (techo de la prueba) | 0,372 · 0,299; sin R2 desaparece | ídem |
+| Adquisición (R11), por elección | +0,55 (variante 5070–5079: +0,46) | +0,99 (variante 5080–5089: +1,00) | `datos/evaluacion/fase1_paso0d/` |
+| Extinción (R2), con la elección | +0,37 (variante +0,29) | +0,70 (variante +0,67) | ídem |
+| Recuperación espontánea (R2) | sin validar con la elección (F1-14) | 0,31 · 0,38 (variante 0,31 · 0,34); sin R2 desaparece | ídem |
 | Apetito específico (paso 1c) | — (una sola necesidad) | preferencia +0,996 (hambre) y +0,981 (sed) | `datos/evaluacion/fase1_paso1c/` |
-| Variantes reservadas | 5000–5009: pasa | 5020–5029 y 5030–5039: pasan | ídem |
+| Instinto (paso 3) y olvido (paso 4) | mantienen veredictos y ablaciones en el cierre (12/12) | ídem; la ventaja del instinto tiene un falso positivo (F1-12) | `datos/evaluacion/fase1_paso3/`, `datos/evaluacion/fase1_paso4/` y la rama `evaluacion/cierre-fase1` |
 
-Límite: demuestran independencia del mundo, del espacio y del cuerpo, no de la tarea.
+Las cifras del 10/12 con el aparato antiguo (adquisición 0,625; discriminación 1,0) siguen en `datos/evaluacion/fase1_bloque1/`; aquel instrumento no separaba aprender de responder a lo nuevo. Límite: demuestran independencia del mundo, del espacio y del cuerpo, no de la tarea.
 
 ## MiniGrid · evaluación reservada de G5 (semillas 3000–3009, 1000 episodios por tarea)
 
