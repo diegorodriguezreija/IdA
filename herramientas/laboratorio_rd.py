@@ -205,11 +205,21 @@ def _veredictos(r: Dict[str, Any]) -> Dict[str, Any]:
             "c_carga": kr["c_carga"]["veredicto"], "c_demora": kr["c_demora"]["veredicto"], "pi": r["pi"]["veredicto"]}
 
 
-def resumir(carpeta: str, mundo: str, variante: bool = False) -> Dict[str, Any]:
+def resumir(carpeta: str, mundo: str, variante: bool = False, minimo: Optional[int] = None,
+            n_replicas: Optional[int] = None) -> Dict[str, Any]:
+    """Las medidas de cada agente y, con réplicas, la puerta R2. Criterio de R2: la tasa de réplicas con el veredicto
+    esperado dentro de ``margen_tasas`` (0,10) de la simulación; con ``minimo`` (decisión del autor del 15/12/2026 para
+    el laboratorio: 5 réplicas), al menos ``minimo`` réplicas con el veredicto esperado. Con ``n_replicas``, entran
+    exactamente las réplicas 0 a n_replicas − 1; los ficheros de otras réplicas no entran y se listan aparte."""
     espec_base = leer_espec(mundo)
     espec = aplicar_variante(espec_base) if variante else espec_base
     h = lab.hash_json(espec_base)
     jsons = [j for j in _leer(carpeta, mundo) if bool(j.get("variante_reservada")) == bool(variante)]
+    fuera = []
+    if n_replicas is not None:
+        fuera = sorted(f"{j['agente']} r{j['replica']} s{j['semilla']}" for j in jsons
+                       if j.get("replica") is not None and not 0 <= int(j["replica"]) < n_replicas)
+        jsons = [j for j in jsons if j.get("replica") is None or 0 <= int(j["replica"]) < n_replicas]
     if not jsons:
         raise SystemExit(f"no hay datos de «{PRUEBA}» en «{mundo}» en {carpeta}")
     if {j["hash_especificacion"] for j in jsons} != {h}:
@@ -230,7 +240,8 @@ def resumir(carpeta: str, mundo: str, variante: bool = False) -> Dict[str, Any]:
         return [est.rd_vida(f["ensayos"], dl) for s in sorted(d) for f in sorted(d[s], key=lambda x: x["vida"])]
 
     salida: Dict[str, Any] = {"prueba": PRUEBA, "mundo": mundo, "hash_especificacion": h, "variante_reservada": variante,
-                              "latidos_cortados": cortados, "agentes": {}, "replicas": {}}
+                              "latidos_cortados": cortados, "agentes": {}, "replicas": {},
+                              "ficheros_medidos_no_usados": fuera}
     replicas = sorted({r for (_, r) in por})
     agentes = sorted({a for (a, _) in por if a != rd.BASE_RD})
     for r in replicas:
@@ -265,16 +276,23 @@ def resumir(carpeta: str, mundo: str, variante: bool = False) -> Dict[str, Any]:
                 for clave in ("b_pasa", "c_aparece", "c_no_aparece", "pi_aparece") if a in esperado[clave]}
             tasas[a] = t
         puertas = esperado["puertas"]
-        reglas = {"nulos_b_no_pasa": ("b_pasa", lambda x: x <= margen),
-                  "nulos_c_no_aparece": ("c_no_aparece", lambda x: x >= 1 - margen),
-                  "capacidad_b_pasa": ("b_pasa", lambda x: x >= 1 - margen),
-                  "capacidad_c_aparece": ("c_aparece", lambda x: x >= 1 - margen),
-                  "perfecta_c_no_aparece": ("c_no_aparece", lambda x: x >= 1 - margen),
-                  "decaimiento_c_no_aparece": ("c_no_aparece", lambda x: x >= 1 - margen)}
+        reglas = {"nulos_b_no_pasa": ("b_pasa", False), "nulos_c_no_aparece": ("c_no_aparece", True),
+                  "capacidad_b_pasa": ("b_pasa", True), "capacidad_c_aparece": ("c_aparece", True),
+                  "perfecta_c_no_aparece": ("c_no_aparece", True), "decaimiento_c_no_aparece": ("c_no_aparece", True)}
+
+        def cumple(a: str, clave: str, positivo: bool) -> bool:
+            t, n = tasas[a][clave], tasas[a]["n"]
+            if minimo is not None:            # réplicas con el veredicto esperado
+                return round((t if positivo else 1 - t) * n) >= minimo
+            return t >= 1 - margen if positivo else t <= margen
+
         r2 = {}
         for nombre, lista_ag in puertas.items():
-            clave, ok = reglas[nombre]
-            r2[nombre] = {a: {"tasa": tasas[a][clave], "cumple": ok(tasas[a][clave])} for a in lista_ag if a in tasas}
+            clave, positivo = reglas[nombre]
+            r2[nombre] = {a: {"tasa": tasas[a][clave], "n": tasas[a]["n"], "cumple": cumple(a, clave, positivo)}
+                          for a in lista_ag if a in tasas}
+        salida["criterio_r2"] = (f"al menos {minimo} de {max(t['n'] for t in tasas.values())} réplicas" if minimo
+                                 is not None else f"tasa a ±{margen} de la simulación")
         salida["tasas_por_replicas"] = tasas
         salida["r2"] = r2
         salida["r2_cumple"] = all(x["cumple"] for d in r2.values() for x in d.values()) and all(
@@ -301,6 +319,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--datos", required=True)
     r.add_argument("--variante-reservada", action="store_true")
     r.add_argument("--salida", default=None)
+    r.add_argument("--minimo-replicas", type=int, default=None,
+                   help="R2: réplicas mínimas con el veredicto esperado (laboratorio: 4 de 5, decisión del autor)")
+    r.add_argument("--replicas", type=int, default=None,
+                   help="R2: entran exactamente las réplicas 0 a N − 1 (laboratorio: 5)")
     args = parser.parse_args(argv)
     if args.orden == "ejecutar":
         motivo = validar_semilla(args.semilla, bool(args.variante_reservada), args.mundo)
@@ -323,7 +345,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.salida:
             print(f"Guardado en {escribir_episodios(args.salida, cab, ensure_ascii=False, indent=None, default=str)}")
         return 0
-    res = resumir(args.datos, args.mundo, bool(args.variante_reservada))
+    res = resumir(args.datos, args.mundo, bool(args.variante_reservada), args.minimo_replicas,
+                  args.replicas)
     texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
     if args.salida:
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)

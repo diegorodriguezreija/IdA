@@ -1,8 +1,8 @@
 """Lanzador de la respuesta demorada (fase 2, paso 0b, parte 1): R2 (sintéticos en el aparato) y B1 (IdA de main).
 
-Uso: python lanzar_rd.py <raiz_repo> <carpeta_salida> <r2|b1> [procesos] [mundos separados por comas]
+Uso: python lanzar_rd.py <raiz_repo> <carpeta_salida> <r2|b1> [procesos] [mundos separados por comas] [réplicas]
 
-- r2: para cada mundo, réplica r = 0..19, semilla 31 y 32 y agente (la base y los 15 sintéticos de la especificación),
+- r2: para cada mundo, réplica r = 0..réplicas − 1 (20 por defecto; el laboratorio, 5 por decisión del autor), semilla 31 y 32 y agente (la base y los 15 sintéticos de la especificación),
   60 vidas: ``laboratorio_rd.py ejecutar --replica r``. 120 vidas por réplica y agente.
 - b1: IdA y la base pareada, semillas 31 y 32, 60 vidas cada una (120 por mundo), plazo lógico 40.
 Como mucho ``procesos`` (3) a la vez. Un fichero que ya existe no se repite. Registro en ``_lanzador.log``.
@@ -22,7 +22,7 @@ MUNDOS = sys.argv[5].split(",") if len(sys.argv) > 5 else ["camara", "minigrid"]
 SEMILLAS = (31, 32)
 VIDAS = "60"
 PLAZO = "40"
-REPLICAS = 20
+REPLICAS = int(sys.argv[6]) if len(sys.argv) > 6 else 20
 os.makedirs(SALIDA, exist_ok=True)
 log_lock = threading.Lock()
 
