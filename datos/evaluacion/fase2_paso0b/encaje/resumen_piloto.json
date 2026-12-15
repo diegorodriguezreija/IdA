@@ -1,0 +1,229 @@
+{
+ "niveles": {
+  "camara": {
+   "50": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 24,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 413,
+    "proporcion_dentro_D_L": 0.8604,
+    "anulados": 67,
+    "latencia": {
+     "p25": 1.0,
+     "mediana": 1.0,
+     "p75": 1.0,
+     "max_recogida": 2.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": true,
+    "latidos_muestra": 3222,
+    "estrategias": {
+     "sin candidatos": 0.9761,
+     "perseguir_metas": 0.0239
+    },
+    "primitivas": {
+     "ESPERAR": 0.9761,
+     "COGER": 0.0124,
+     "USAR": 0.0115
+    }
+   },
+   "35": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 24,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 413,
+    "proporcion_dentro_D_L": 0.8604,
+    "anulados": 67,
+    "latencia": {
+     "p25": 1.0,
+     "mediana": 1.0,
+     "p75": 1.0,
+     "max_recogida": 2.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": true,
+    "latidos_muestra": 3225,
+    "estrategias": {
+     "sin candidatos": 0.9758,
+     "perseguir_metas": 0.0242
+    },
+    "primitivas": {
+     "ESPERAR": 0.9758,
+     "COGER": 0.0127,
+     "USAR": 0.0115
+    }
+   },
+   "20": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 24,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 406,
+    "proporcion_dentro_D_L": 0.8458,
+    "anulados": 74,
+    "latencia": {
+     "p25": 1.0,
+     "mediana": 1.0,
+     "p75": 1.0,
+     "max_recogida": 1.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": true,
+    "latidos_muestra": 3552,
+    "estrategias": {
+     "sin candidatos": 1.0
+    },
+    "primitivas": {
+     "ESPERAR": 1.0
+    }
+   }
+  },
+  "minigrid": {
+   "50": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 48,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 342,
+    "proporcion_dentro_D_L": 0.7125,
+    "anulados": 64,
+    "latencia": {
+     "p25": 8.0,
+     "mediana": 41.0,
+     "p75": 44.0,
+     "max_recogida": 96.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": false,
+    "latidos_muestra": 19145,
+    "estrategias": {
+     "alimentarse": 0.5255,
+     "seguir_en_movimiento": 0.3332,
+     "explorar": 0.1262,
+     "perseguir_metas": 0.015
+    },
+    "primitivas": {
+     "MOVER": 0.989,
+     "COGER": 0.006,
+     "COMER": 0.0032,
+     "USAR": 0.0018
+    }
+   },
+   "35": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 48,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 351,
+    "proporcion_dentro_D_L": 0.7312,
+    "anulados": 52,
+    "latencia": {
+     "p25": 10.0,
+     "mediana": 42.0,
+     "p75": 45.0,
+     "max_recogida": 96.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": false,
+    "latidos_muestra": 18502,
+    "estrategias": {
+     "alimentarse": 0.5108,
+     "seguir_en_movimiento": 0.321,
+     "explorar": 0.1401,
+     "perseguir_metas": 0.0165,
+     "recordar_comida": 0.0116
+    },
+    "primitivas": {
+     "MOVER": 0.9883,
+     "COGER": 0.0063,
+     "COMER": 0.0034,
+     "USAR": 0.002
+    }
+   },
+   "20": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 48,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 391,
+    "proporcion_dentro_D_L": 0.8146,
+    "anulados": 29,
+    "latencia": {
+     "p25": 11.0,
+     "mediana": 42.0,
+     "p75": 44.0,
+     "max_recogida": 96.0
+    },
+    "p90": 73.0,
+    "p90_infinito": false,
+    "cumple_80": true,
+    "latidos_muestra": 17001,
+    "estrategias": {
+     "alimentarse": 0.5703,
+     "seguir_en_movimiento": 0.4194,
+     "recordar_comida": 0.0102
+    },
+    "primitivas": {
+     "MOVER": 0.9995,
+     "COMER": 0.0005
+    }
+   }
+  }
+ },
+ "criterio": "proporción ≥ 0.8 en los dos mundos; el nivel menos privado",
+ "nivel_elegido": 20.0,
+ "ventanas": {
+  "camara": {
+   "p90": null,
+   "c": 4,
+   "ventana": [
+    null,
+    4
+   ],
+   "D_L": 24,
+   "tope_p90_le_D_L": false
+  },
+  "minigrid": {
+   "p90": 73.0,
+   "c": 8,
+   "ventana": [
+    73.0,
+    8
+   ],
+   "D_L": 48,
+   "tope_p90_le_D_L": false
+  }
+ },
+ "veredicto": "PARAR: p90 > D_L en camara, minigrid"
+}

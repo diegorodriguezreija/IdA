@@ -1,0 +1,412 @@
+{
+ "camara": {
+  "50": {
+   "D_L": 24,
+   "p90_con_anulados_infinitos": null,
+   "p90_solo_recogidas": 1.0,
+   "anulados_por_ensayo_previo": [
+    0,
+    30,
+    19,
+    12,
+    4,
+    2,
+    0,
+    0
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 41,
+     "anulados": 10,
+     "mediana": 1.0
+    },
+    "1": {
+     "recogidas": 52,
+     "anulados": 4,
+     "mediana": 1.0
+    },
+    "2": {
+     "recogidas": 50,
+     "anulados": 6,
+     "mediana": 1.0
+    },
+    "3": {
+     "recogidas": 43,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "4": {
+     "recogidas": 44,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "5": {
+     "recogidas": 45,
+     "anulados": 9,
+     "mediana": 1.0
+    },
+    "6": {
+     "recogidas": 47,
+     "anulados": 7,
+     "mediana": 1.0
+    },
+    "7": {
+     "recogidas": 47,
+     "anulados": 6,
+     "mediana": 1.0
+    },
+    "8": {
+     "recogidas": 44,
+     "anulados": 9,
+     "mediana": 1.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 3216,
+   "primitivas_en_anulados": {
+    "COGER": 34,
+    "ESPERAR": 3145,
+    "USAR": 37
+   }
+  },
+  "35": {
+   "D_L": 24,
+   "p90_con_anulados_infinitos": null,
+   "p90_solo_recogidas": 1.0,
+   "anulados_por_ensayo_previo": [
+    0,
+    30,
+    19,
+    12,
+    4,
+    2,
+    0,
+    0
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 41,
+     "anulados": 10,
+     "mediana": 1.0
+    },
+    "1": {
+     "recogidas": 52,
+     "anulados": 4,
+     "mediana": 1.0
+    },
+    "2": {
+     "recogidas": 50,
+     "anulados": 6,
+     "mediana": 1.0
+    },
+    "3": {
+     "recogidas": 43,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "4": {
+     "recogidas": 44,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "5": {
+     "recogidas": 45,
+     "anulados": 9,
+     "mediana": 1.0
+    },
+    "6": {
+     "recogidas": 47,
+     "anulados": 7,
+     "mediana": 1.0
+    },
+    "7": {
+     "recogidas": 47,
+     "anulados": 6,
+     "mediana": 1.0
+    },
+    "8": {
+     "recogidas": 44,
+     "anulados": 9,
+     "mediana": 1.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 3216,
+   "primitivas_en_anulados": {
+    "ESPERAR": 3147,
+    "USAR": 37,
+    "COGER": 32
+   }
+  },
+  "20": {
+   "D_L": 24,
+   "p90_con_anulados_infinitos": null,
+   "p90_solo_recogidas": 1.0,
+   "anulados_por_ensayo_previo": [
+    0,
+    30,
+    24,
+    13,
+    5,
+    2,
+    0,
+    0
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 39,
+     "anulados": 12,
+     "mediana": 1.0
+    },
+    "1": {
+     "recogidas": 49,
+     "anulados": 7,
+     "mediana": 1.0
+    },
+    "2": {
+     "recogidas": 50,
+     "anulados": 6,
+     "mediana": 1.0
+    },
+    "3": {
+     "recogidas": 44,
+     "anulados": 7,
+     "mediana": 1.0
+    },
+    "4": {
+     "recogidas": 44,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "5": {
+     "recogidas": 46,
+     "anulados": 8,
+     "mediana": 1.0
+    },
+    "6": {
+     "recogidas": 47,
+     "anulados": 7,
+     "mediana": 1.0
+    },
+    "7": {
+     "recogidas": 43,
+     "anulados": 10,
+     "mediana": 1.0
+    },
+    "8": {
+     "recogidas": 44,
+     "anulados": 9,
+     "mediana": 1.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 3552,
+   "primitivas_en_anulados": {
+    "ESPERAR": 3552
+   }
+  }
+ },
+ "minigrid": {
+  "50": {
+   "D_L": 48,
+   "p90_con_anulados_infinitos": null,
+   "p90_solo_recogidas": 65.0,
+   "anulados_por_ensayo_previo": [
+    1,
+    15,
+    12,
+    8,
+    6,
+    8,
+    5,
+    9
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 48,
+     "anulados": 3,
+     "mediana": 5.0
+    },
+    "1": {
+     "recogidas": 49,
+     "anulados": 7,
+     "mediana": 42.0
+    },
+    "2": {
+     "recogidas": 53,
+     "anulados": 3,
+     "mediana": 42.0
+    },
+    "3": {
+     "recogidas": 33,
+     "anulados": 18,
+     "mediana": 48.0
+    },
+    "4": {
+     "recogidas": 49,
+     "anulados": 3,
+     "mediana": 4.0
+    },
+    "5": {
+     "recogidas": 39,
+     "anulados": 15,
+     "mediana": 43.0
+    },
+    "6": {
+     "recogidas": 48,
+     "anulados": 6,
+     "mediana": 42.0
+    },
+    "7": {
+     "recogidas": 48,
+     "anulados": 5,
+     "mediana": 42.0
+    },
+    "8": {
+     "recogidas": 49,
+     "anulados": 4,
+     "mediana": 7.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 5631,
+   "primitivas_en_anulados": {
+    "MOVER": 5600,
+    "USAR": 11,
+    "COGER": 15,
+    "COMER": 5
+   }
+  },
+  "35": {
+   "D_L": 48,
+   "p90_con_anulados_infinitos": null,
+   "p90_solo_recogidas": 67.0,
+   "anulados_por_ensayo_previo": [
+    0,
+    12,
+    15,
+    8,
+    4,
+    4,
+    5,
+    4
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 48,
+     "anulados": 3,
+     "mediana": 5.0
+    },
+    "1": {
+     "recogidas": 50,
+     "anulados": 6,
+     "mediana": 42.0
+    },
+    "2": {
+     "recogidas": 52,
+     "anulados": 4,
+     "mediana": 42.0
+    },
+    "3": {
+     "recogidas": 40,
+     "anulados": 11,
+     "mediana": 46.0
+    },
+    "4": {
+     "recogidas": 50,
+     "anulados": 2,
+     "mediana": 4.0
+    },
+    "5": {
+     "recogidas": 41,
+     "anulados": 13,
+     "mediana": 43.0
+    },
+    "6": {
+     "recogidas": 49,
+     "anulados": 5,
+     "mediana": 43.0
+    },
+    "7": {
+     "recogidas": 47,
+     "anulados": 6,
+     "mediana": 42.0
+    },
+    "8": {
+     "recogidas": 51,
+     "anulados": 2,
+     "mediana": 10.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 4492,
+   "primitivas_en_anulados": {
+    "MOVER": 4469,
+    "USAR": 8,
+    "COGER": 10,
+    "COMER": 5
+   }
+  },
+  "20": {
+   "D_L": 48,
+   "p90_con_anulados_infinitos": 73.0,
+   "p90_solo_recogidas": 54.0,
+   "anulados_por_ensayo_previo": [
+    0,
+    9,
+    10,
+    4,
+    1,
+    1,
+    1,
+    3
+   ],
+   "por_posicion": {
+    "0": {
+     "recogidas": 51,
+     "anulados": 0,
+     "mediana": 5.0
+    },
+    "1": {
+     "recogidas": 52,
+     "anulados": 4,
+     "mediana": 42.0
+    },
+    "2": {
+     "recogidas": 53,
+     "anulados": 3,
+     "mediana": 42.0
+    },
+    "3": {
+     "recogidas": 42,
+     "anulados": 9,
+     "mediana": 44.0
+    },
+    "4": {
+     "recogidas": 52,
+     "anulados": 0,
+     "mediana": 4.0
+    },
+    "5": {
+     "recogidas": 48,
+     "anulados": 6,
+     "mediana": 44.0
+    },
+    "6": {
+     "recogidas": 50,
+     "anulados": 4,
+     "mediana": 43.0
+    },
+    "7": {
+     "recogidas": 50,
+     "anulados": 3,
+     "mediana": 42.0
+    },
+    "8": {
+     "recogidas": 53,
+     "anulados": 0,
+     "mediana": 5.0
+    }
+   },
+   "latidos_de_muestra_en_anulados": 2673,
+   "primitivas_en_anulados": {
+    "MOVER": 2673
+   }
+  }
+ }
+}

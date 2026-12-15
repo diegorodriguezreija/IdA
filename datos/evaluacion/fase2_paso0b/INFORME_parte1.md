@@ -1,6 +1,6 @@
 # Fase 2, paso 0b, implementación (parte 1): el aparato de la respuesta demorada
 
-> Encargo 14 del 15/12/2026. Rama `mundo/respuesta-demorada`, desde `origin/main` (`db8e8d1`). Diseño v2 (`463eb2e`), aprobado con las condiciones 0a–0h (`66638e9`). Es un instrumento: sin cambio de conducta de IdA. Implementación: Opus. **Resultado: el aparato pasa sus puertas (R0, R1 y R2), pero la parte 3 se PARA en B1.** IdA de `main` anula más del 20 % de los ensayos en todas las celdas de los dos mundos, y en el laboratorio omite más del 40 % en 5 de las 6 celdas. El aparato no es utilizable tal cual por IdA: decide el autor. B2 (M_A y M_O) no se ha calculado. Sin merge.
+> Encargo 14 del 15/12/2026. Rama `mundo/respuesta-demorada`, desde `origin/main` (`db8e8d1`). Diseño v2 (`463eb2e`), aprobado con las condiciones 0a–0h (`66638e9`). Es un instrumento: sin cambio de conducta de IdA. Implementación: Opus. **Resultado: el aparato pasa sus puertas (R0, R1 y R2), pero la parte 3 se PARA en B1.** IdA de `main` anula más del 20 % de los ensayos en todas las celdas de los dos mundos, y en el laboratorio omite más del 40 % en 5 de las 6 celdas. El aparato no es utilizable tal cual por IdA: decide el autor. B2 (M_A y M_O) no se ha calculado. Sin merge. **Ajuste de encaje (§8, decisión del autor):** el piloto elige una alimentación de 20, pero p90 > D_L en los dos mundos: PARADA en el tope, sin ventanas nuevas ni puntos 3 y 4.
 
 ## 0. Commits
 
@@ -233,3 +233,111 @@ Hay 480 ensayos por celda. Las omisiones se cuentan sobre los ensayos no anulado
 | R2 cámara | 640 | unos 6 min |
 | R2 laboratorio | 160 de 60 vidas (unos 87 s cada una) | relanzamiento de 13:30 a 14:35 (65 min) más el lanzamiento cancelado, 3 procesos |
 | B1 | 8 | de 14:43 a 14:50 (IdA: 46 s por cada 60 vidas en la cámara y unos 345 s en el laboratorio) |
+
+## 8. Ajuste de encaje (decisión del autor del 15/12/2026): PARADA en el tope de p90
+
+> Reglas: `DISENO.md`, sección «Ajuste de encaje (15/12/2026)» (`7de217d`), escritas antes de medir. Corrección de la definición de la latencia (`eb31282`), también antes de medir. Código del piloto: `f2954fa`. **Resultado:**
+> - El nivel elegido es una alimentación de **20**, el único que cumple el 80 % en los dos mundos.
+> - Con ese nivel, **p90 > D_L en los dos mundos** (laboratorio 73 > 48; cámara, p90 infinito con un 15,4 % de anulados), así que se **PARA** en el punto 2d, sin fijar ventanas.
+> - No se han hecho los puntos 3 (sintéticos), 4 (B1 de nuevo) ni B2. Las especificaciones no cambian.
+> - Decide el autor.
+
+### 8.1 Commits
+
+| Commit | Qué |
+|---|---|
+| `7de217d` | La sección «Ajuste de encaje (15/12/2026)» en `DISENO.md`, antes de medir |
+| `eb31282` | Corrección antes de medir: la latencia de recogida cuenta el paso del COMER (campo `latencia` + 1) |
+| `f2954fa` | El piloto en `herramientas/laboratorio_rd.py` (`--piloto NIVEL` y la orden `piloto`) y sus tests |
+| (este) | Datos del piloto, diagnóstico e informe |
+
+**Corrección de la latencia.**
+- Una prueba de funcionamiento del código, con 2 vidas por mundo que no cuentan en ningún resultado, mostró que el campo `latencia` empieza en 0.
+- Una ventana de v pasos admite las recogidas con `latencia` ≤ v − 1. Por eso la latencia que se compara con D_L y con la ventana es `latencia` + 1.
+- Sin la corrección, p90 podría salir 0 en la cámara, y la ventana k × 0 + 4 no dejaría recoger 6 W.
+
+### 8.2 El piloto
+
+**Órdenes:**
+- Ejecución: `laboratorio_rd.py ejecutar --mundo {camara,minigrid} --agente ida --semilla {31,32} --vidas 30 --plazo-logico 40 --piloto {50,35,20}`.
+- Resumen: `laboratorio_rd.py piloto --datos <carpeta>`.
+
+**Condiciones:**
+- IdA de `main`, que la rama no cambia (R0), sobre el árbol `f2954fa` limpio.
+- Solo los 8 ensayos previos, con una ventana de muestra de 2 × D_L (96 pasos en el laboratorio y 48 en la cámara).
+- 60 vidas y 480 ensayos previos por nivel y mundo, con 0 latidos cortados en las 12 órdenes.
+
+**Fecha y tiempo:** 15/12/2026, de 20:42 a 20:45. Cada nivel tardó unos 50 s, con 3 procesos.
+
+**Recogida por nivel.** La latencia está en pasos (campo + 1), la proporción es la de previos recogidos con latencia ≤ D_L, y el criterio pide al menos 0,80 en los dos mundos. La columna p90 lleva primero el valor con los anulados como infinito (la regla fijada) y, entre paréntesis, el valor solo con las recogidas.
+
+| Mundo (D_L) | Alimentación | Proporción ≤ D_L | Anulados | Latencia p25 · mediana · p75 · máx. | p90 (solo recogidas) | ≥ 0,80 |
+|---|---|---|---|---|---|---|
+| Cámara (24) | 50 | 0,860 | 67 (14,0 %) | 1 · 1 · 1 · 2 | ∞ (1) | sí |
+| Cámara (24) | 35 | 0,860 | 67 (14,0 %) | 1 · 1 · 1 · 2 | ∞ (1) | sí |
+| Cámara (24) | 20 | 0,846 | 74 (15,4 %) | 1 · 1 · 1 · 1 | ∞ (1) | sí |
+| Laboratorio (48) | 50 | 0,713 | 64 (13,3 %) | 8 · 41 · 44 · 96 | ∞ (65) | no |
+| Laboratorio (48) | 35 | 0,731 | 52 (10,8 %) | 10 · 42 · 45 · 96 | ∞ (67) | no |
+| Laboratorio (48) | 20 | 0,815 | 29 (6,0 %) | 11 · 42 · 44 · 96 | **73** (54) | sí |
+
+**Regla aplicada:**
+- **2b.** El nivel menos privado que cumple en los dos mundos es **20**: el 50 y el 35 no llegan al 80 % en el laboratorio.
+- **2d.**
+  - Con el nivel 20, p90 vale 73 en el laboratorio, por encima de D_L = 48. En la cámara es infinito, porque los anulados (15,4 %) superan el 10 %; contando solo las recogidas sería 1.
+  - El tope p90 ≤ D_L no se cumple: **PARAR**.
+  - En el laboratorio la parada no depende de cómo se traten los anulados: contando solo las recogidas, p90 = 54 > 48. En la cámara sí depende.
+  - Como la regla pide el mismo nivel para los dos mundos, la parada se mantiene con cualquiera de las dos lecturas.
+- No se fijan ventanas. Las especificaciones `respuesta_demorada.json` no cambian (iteración 1).
+
+### 8.3 Diagnóstico (2c)
+
+**Estrategias y primitivas ganadoras** en los latidos de la muestra de los previos. Son los latidos con la W presente antes de recogerla. El latido de la recogida casi nunca entra, porque el aparato cierra la muestra en ese mismo paso.
+
+| Mundo | Alimentación | Latidos | Estrategia ganadora | Primitiva |
+|---|---|---|---|---|
+| Cámara | 50 | 3222 | sin candidatos 97,6 % · perseguir_metas 2,4 % | ESPERAR 97,6 % · COGER 1,2 % · USAR 1,2 % |
+| Cámara | 35 | 3225 | sin candidatos 97,6 % · perseguir_metas 2,4 % | ESPERAR 97,6 % · COGER 1,3 % · USAR 1,2 % |
+| Cámara | 20 | 3552 | sin candidatos 100 % | ESPERAR 100 % |
+| Laboratorio | 50 | 19 145 | alimentarse 52,6 % · seguir_en_movimiento 33,3 % · explorar 12,6 % · perseguir_metas 1,5 % | MOVER 98,9 % · COGER 0,6 % · COMER 0,3 % · USAR 0,2 % |
+| Laboratorio | 35 | 18 502 | alimentarse 51,1 % · seguir_en_movimiento 32,1 % · explorar 14,0 % · perseguir_metas 1,7 % · recordar_comida 1,2 % | MOVER 98,8 % · COGER 0,6 % · COMER 0,3 % · USAR 0,2 % |
+| Laboratorio | 20 | 17 001 | alimentarse 57,0 % · seguir_en_movimiento 41,9 % · recordar_comida 1,0 % | MOVER 99,95 % · COMER 0,05 % |
+
+**Cámara: dónde caen los anulados** (`encaje/diagnostico_piloto.json`).
+
+| Alimentación | Anulados por ensayo previo (1.º … 8.º) | Latidos de muestra en los anulados |
+|---|---|---|
+| 50 | 0 · 30 · 19 · 12 · 4 · 2 · 0 · 0 | 3216 (48 por anulado): ESPERAR 3145, COGER 34, USAR 37 |
+| 20 | 0 · 30 · 24 · 13 · 5 · 2 · 0 · 0 | 3552 (48 por anulado): ESPERAR 3552 |
+
+- Cuando la cámara recoge, lo hace en el primer paso: la latencia es 1 en los tres niveles.
+- Los anulados se concentran en los ensayos 2 a 5. En cada uno, los 48 pasos de la ventana son latidos sin ninguna propuesta en el Tribunal («sin candidatos»).
+- Con más hambre hay más anulados, no menos: 67 con la alimentación en 50 y 74 en 20.
+
+**Laboratorio: la latencia por posición cebada.** Todas las posiciones están a distancia de Manhattan 4 del inicio. Las posiciones 0, 4 y 8 quedan en línea recta desde él (oeste, norte y este); las demás, en diagonal (`ida/mundos/minigrid/laboratorio/respuesta_demorada.py:57`).
+
+| Alimentación | p0 | p1 | p2 | p3 | p4 | p5 | p6 | p7 | p8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 50: mediana (anulados) | 5 (3) | 42 (7) | 42 (3) | 48 (18) | 4 (3) | 43 (15) | 42 (6) | 42 (5) | 7 (4) |
+| 20: mediana (anulados) | 5 (0) | 42 (4) | 42 (3) | 44 (9) | 4 (0) | 44 (6) | 43 (4) | 42 (3) | 5 (0) |
+
+- Las tres posiciones en línea recta se recogen en una mediana de 4 a 7 pasos. Las seis diagonales, en 42 a 48, en los tres niveles.
+- Bajar la alimentación de 50 a 20 reduce los anulados (de 64 a 29), pero no cambia la mediana de las diagonales.
+
+**Lectura (de los datos; la causa no se ha verificado con una traza ni en el código del Tribunal):**
+- **Laboratorio.** La latencia larga depende de la posición y no del hambre. Encaja más con un problema de navegación hacia las posiciones diagonales que con la falta de motivación: alimentarse gana más de la mitad de los latidos en los tres niveles.
+- **Cámara.** Los anulados no responden al hambre. Son ensayos en los que, durante toda la ventana, ninguna estrategia propone nada, sobre todo en los primeros ensayos tras la primera recogida.
+- No se ha cambiado nada para que pase. Según la decisión del autor, no hay más iteraciones de encaje. Las salidas que nombra el autor son posiciones más cercanas en el laboratorio, o juzgar el hito solo en la cámara como limitación escrita. Esta segunda no resolvería el tope de la cámara con la regla de p90 fijada.
+
+### 8.4 Datos
+
+- **En el repositorio**, en `datos/evaluacion/fase2_paso0b/encaje/`:
+  - `resumen_piloto.json`, la salida de la orden `piloto`;
+  - `diagnostico_piloto.py` y `diagnostico_piloto.json`, con los anulados por ensayo, la latencia por posición y p90 con y sin anulados;
+  - `piloto_lanzador.log`;
+  - `piloto/`, con los 12 ficheros del piloto (150 KB).
+- **Comprobaciones antes del push:**
+  - pytest completo: 2321 passed, 1 warning, en 303 s;
+  - `ruff check ida tests`: «All checks passed!»;
+  - `mypy ida`: «Success: no issues found in 201 source files».
+- **D20:** `git diff --stat origin/main -- ida/nucleo ida/core ida/sistemas ida/s1 ida/s2 ida/s3` sale vacío.
+- **D18:** 0 Componentes, 0 estrategias, 0 piezas y 0 parámetros de IdA nuevos. Solo son nuevos los parámetros del piloto, que es instrumento: los niveles, el criterio del 80 % y c.
