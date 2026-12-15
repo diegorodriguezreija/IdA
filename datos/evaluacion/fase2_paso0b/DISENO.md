@@ -123,6 +123,53 @@ El autor aprueba el diseño v2 (`463eb2e`) con estas condiciones. Se escriben aq
 
 ---
 
+## Ajuste de encaje (15/12/2026)
+
+Decisión del autor sobre la parada de B1 (`INFORME_parte1.md`, §4). Se escribe aquí antes de medir nada. Donde contradice el texto de abajo, manda esta sección. Es la única iteración de encaje entre el aparato e IdA: si B1 vuelve a parar, no se ajusta nada más y decide el autor.
+
+**Lo que no cambia.** El instrumento queda aceptado: R0, R1 y R2 cumplen. No se tocan K_R, las puertas, los márgenes ni los sintéticos.
+
+**Causa probable de la parada.** El aparato fija el hambre en un nivel bajo (alimentación 50). Los laboratorios calibran la privación por la conducta: la mínima con la que el animal trabaja de forma fiable en la fase que no exige memoria.
+
+**1. Piloto.**
+- Solo los 8 ensayos previos (carga 1, demora 0, sin respuesta): el horario de la vida sin bloques.
+- IdA de `main`, que la rama no cambia (R0). Semillas 31 y 32, 30 vidas cada una (60 por nivel y mundo), con la vida k en `Azar(s).derivar(k)`, como en B1. Plazo lógico 40 y 0 latidos cortados.
+- Ventana de muestra del piloto: 2 × D_L, para poder medir la latencia completa. Son 96 pasos en el laboratorio y 48 en la cámara. Se escribe `ventana` = (0, 2·D_L), porque la ventana es a·k + b y k = 1.
+- Rejilla de alimentación, fijada al empezar el ensayo y la respuesta: 50, 35 y 20, medidos en ese orden. Se mide un nivel en los dos mundos antes de pasar al siguiente. La rejilla se para en el primer nivel que cumple el criterio en los dos mundos, porque los niveles menos privados ya medidos no lo cumplieron.
+
+**2. Criterio.**
+- Se elige el nivel menos privado con el que, en los dos mundos, al menos el 80 % de los ensayos previos se recogen con una latencia ≤ D_L.
+- Es el mismo nivel para los dos mundos.
+- Si ningún nivel lo consigue: PARAR. El problema no es la motivación.
+- Definiciones del implementador, fijadas antes de medir:
+  - La **latencia de recogida** es el campo `latencia` de la recogida: los pasos desde que se abre la muestra (en el laboratorio, al acabar el traslado al inicio) hasta el COMER que recoge la W.
+  - La **proporción** se calcula sobre todos los ensayos previos del nivel y el mundo (480). Un ensayo anulado (sin recogida en 2 × D_L) cuenta como no recogido.
+
+**3. Diagnóstico, en cada nivel medido y en los dos mundos.**
+- Qué estrategias ganan los latidos de la muestra de los previos: la proporción de latidos por estrategia ganadora (el nombre de la estrategia de origen de la Acción) y por primitiva (el verbo de la Acción).
+- La distribución de la latencia de recogida: cuartiles, p90, máximo y anulados.
+- Solo se lee la Onda, para el registro; el organismo no cambia. Sirve para distinguir la falta de hambre de un problema de navegación o de competencia con la curiosidad.
+
+**4. Ventanas, con el nivel elegido.**
+- La ventana de muestra y la de respuesta son k × p90 + c, con c = 8 en el laboratorio y c = 4 en la cámara. Se escribe `ventana` = (p90, c).
+- p90 es la latencia de recogida del percentil 90 del piloto en ese nivel y ese mundo. Definición del implementador, fijada antes de medir: es el percentil de rango más próximo (el valor en la posición ⌈0,9·n⌉ de las n latencias ordenadas) sobre los 480 ensayos previos, con los anulados como latencia infinita.
+- Tope: si p90 > D_L, PARAR, porque la muestra pesaría más que la demora y C_demora perdería sentido.
+- Las ventanas valen igual para los sintéticos y, en el paso 2, para la rama.
+- El nivel elegido, p90 y las ventanas se escriben en el informe, con un commit, antes de comprobar los sintéticos.
+- La especificación `respuesta_demorada.json` de cada mundo pasa a `iteracion_diseno` 2, con el `nivel_fijado` y la `ventana` nuevos y una entrada en `historial_diseno`. Su hash cambia: los datos de R0–R2 y B1 son de la iteración 1.
+
+**5. Comprobación del instrumento con el aparato ajustado.**
+- 5 réplicas (r = 0…4, con las semillas de réplica de R2) de `sin_memoria`, `capacidad_2`, `perfecta`, `decaimiento` y `motiv_nulo`, en los dos mundos, con su base pareada y 60 vidas por semilla, como en R2.
+- Puerta: cada sintético da su veredicto esperado de §3.3 en al menos 4 de 5 réplicas. Son las puertas de R2 que le tocan: (b) no pasa y (c) no aparece en los nulos; (b) pasa y (c) aparece en `capacidad_2`; (c) no aparece en `perfecta` y en `decaimiento`.
+- Si no la cumple: PARAR.
+
+**6. B1 de nuevo, con el aparato ajustado.**
+- Las mismas reglas de parada: anulados ≤ 20 % y omisiones ≤ 40 % en cada celda.
+- Si cumple, se calculan M_A y M_O (B2) con la regla de §3.3 y se escriben en un commit antes de que exista ninguna rama con mecanismo.
+- Si vuelve a parar, se PARA sin ajustar nada más. No hay más iteraciones de encaje, y decide el autor. Las salidas posibles son posiciones más cercanas en el laboratorio, o la decisión expresa de juzgar el hito solo en la cámara, como limitación escrita.
+
+---
+
 ## 1. Cómo respondería IdA de `main` hoy
 
 ### 1.1 Qué se guarda del «dónde»
