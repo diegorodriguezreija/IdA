@@ -44,7 +44,10 @@ CLAVES_NUEVAS_P0: Set[str] = {"contabilidad", "pasos_entorno", "latidos", "primi
 CLAVES_NUEVAS_O22: Set[str] = {"constantes"}
 # M7: Reward de Crafter por episodio y su media/std global (solo diagnóstico, no entra en el organismo).
 CLAVES_NUEVAS_M7: Set[str] = {"recompensa", "recompensa_media", "recompensa_std"}
-CLAVES_NUEVAS: Set[str] = CLAVES_NUEVAS_P0 | CLAVES_NUEVAS_O22 | CLAVES_NUEVAS_M7
+# Fase 2, paso 0b (C1): los diagnósticos del aprovechamiento de §6.4 (arriba y por episodio) y la vivencia por episodio.
+# Solo leen; se comparan solo si la base las tiene, como las anteriores.
+CLAVES_NUEVAS_C1: Set[str] = {"diagnosticos", "vivencia", "fraccion_hambre"}
+CLAVES_NUEVAS: Set[str] = CLAVES_NUEVAS_P0 | CLAVES_NUEVAS_O22 | CLAVES_NUEVAS_M7 | CLAVES_NUEVAS_C1
 
 
 def argumentos_contabilidad(raiz_arbol: str) -> List[str]:
