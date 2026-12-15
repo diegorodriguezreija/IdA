@@ -68,6 +68,22 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 
 **Revisión (14/12/2026).** La adquisición del laboratorio (frente al azar) y la discriminación de la cámara no separaban aprender de responder a lo nuevo: la primera ya era «libre» para el control de habituación, y la segunda dependía de que la palanca estuviera siempre y el dispensador solo en las ventanas. Lo demostrado el 10/12 era la conducta sensible al efecto (el contraste de extinción y su ablación). El paso 0d midió la adquisición por elección, con nulos simétricos: IdA adquiere en los dos mundos (+0,55 y +0,99; variantes reservadas 5070–5079 y 5080–5089: +0,46 y +1,00), y la firma desaparece sin R11 y sin el primer contacto. El hito queda cumplido con un instrumento válido. Informe: `datos/evaluacion/fase1_paso0d/`.
 
+## Punto de control (15/12/2026)
+
+**Lo que se persigue.** Reunir, como mecanismos generales, los que en la biología hacen florecer la inteligencia de los mamíferos; las cifras solo comprueban que un mecanismo funciona. Secuencia ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), sección 5): fase 1, el modelo de conocimiento (**cerrada** el 14/12/2026); fase 2, la memoria (**en curso**); fase 3, la anticipación; fase 4, individuos y linajes; después, los informantes.
+
+**Lo que dejó la fase 1.** Validados con firma, ablación y variante reservada: R11 (adquiere en los dos mundos, medido por elección), R2 (extingue en los dos mundos; la recuperación espontánea, solo en la cámara), el apetito específico, R3 y R4 (solo en el laboratorio, por F1-12) y R10 (el olvido con ahorro). Abierto: F1-8 (a la fase 3), F1-11 (a la fase 4), F1-12 (por decidir), F1-13 y F1-14 (a la fase 2, paso 0b), R7 (a la fase 3) y el linaje 3110–3119 (a la fase 4).
+
+**Dónde está la fase 2.** Paso 0, hecho (PR #38). Paso 0b: diseño aprobado (v2, con condiciones); la implementación de la respuesta demorada, en curso; el ahorro v2, F1-14 y la línea base de Crafter, pendientes y antes del paso 2. Después: lo apagado (paso 1), la memoria de trabajo con el hito (paso 2), la memoria episódica (paso 3), la consolidación por relevancia (paso 4) y el cierre (paso 5).
+
+**Próximos puntos de control:** el informe de la implementación del paso 0b (si IdA de `main` puede hacer la prueba y si la validación en el mundo reproduce las simulaciones); el cierre del paso 0b; el paso 1 (si E1, E5 o E6 ya dan algo de memoria de trabajo); y el hito de la fase 2.
+
+**Riesgos principales:** que IdA de `main` no pueda usar el aparato; que el efecto en Crafter quede por debajo de lo detectable (el 71 % de las muertes son por zombis); y que una memoria de trabajo general sea cara por latido en los mundos rápidos.
+
+**Decisiones del autor (15/12/2026):**
+- **Instrumento y mecanismo.** Desde el paso 1 de la fase 2, ningún paso de conducta abre un instrumento nuevo salvo que lo exija su hito: se reutilizan los que hay. Si un paso necesita uno, va en un paso propio y acotado (un diseño con parada y una implementación). Cada cierre de fase informa de cuántos pasos fueron de instrumento y cuántos de mecanismo. El esfuerzo principal del proyecto son los mecanismos.
+- **Constantes del organismo en un registro único.** Antes de la fase 3, un paso de limpieza sin cambio de conducta (equivalencia como puerta) reúne en un solo sitio las constantes del organismo, cada una con su nombre, su valor, su Componente y su razón biológica. Son iguales en todos los mundos. Lo propio de cada mundo sigue en su Perfil (nicho y cuerpo), y un umbral cognitivo solo puede variar por mundo si se justifica como adaptación de nicho (D22) y queda declarado en el Perfil. El registro es también el sitio donde el arquetipo modulará los rasgos (HOJA_MEDIO_PLAZO, 5.0, punto 4), y la fase 3 convertirá parte de esas constantes en dependientes del estado.
+
 ## Fase 2 · La memoria (plan aprobado por el autor el 14/12/2026)
 
 Objetivo ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), sección 5): memoria de trabajo con capacidad limitada, memoria episódica y consolidación por relevancia, diseñadas para decidir qué pasa al legado. **Prueba central: la respuesta demorada** (Hunter, 1913; Funahashi, Bruce y Goldman-Rakic, 1989), en los dos mundos. La igualación demorada pasa a la fase 3: exige una regla condicional (elegir según la muestra), y R11 aprende un valor por verbo y clase, sin contexto (`alimentarse.py:126`).
