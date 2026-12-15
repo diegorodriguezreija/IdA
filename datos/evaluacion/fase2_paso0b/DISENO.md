@@ -142,7 +142,10 @@ Decisión del autor sobre la parada de B1 (`INFORME_parte1.md`, §4). Se escribe
 - Es el mismo nivel para los dos mundos.
 - Si ningún nivel lo consigue: PARAR. El problema no es la motivación.
 - Definiciones del implementador, fijadas antes de medir:
-  - La **latencia de recogida** es el campo `latencia` de la recogida: los pasos desde que se abre la muestra (en el laboratorio, al acabar el traslado al inicio) hasta el COMER que recoge la W.
+  - La **latencia de recogida** son los pasos desde que se abre la muestra (en el laboratorio, al acabar el traslado al inicio) hasta el COMER que recoge la W, contando el paso de ese COMER: el campo `latencia` + 1.
+    - Corrección antes de medir. Una prueba de funcionamiento del código (2 vidas por mundo, que no cuentan) mostró que el campo `latencia` empieza en 0: una recogida en el primer paso de la muestra vale 0.
+    - Una ventana de v pasos admite las recogidas con `latencia` ≤ v − 1, así que la latencia que se compara con una ventana es `latencia` + 1.
+    - Con el campo tal cual, p90 podría ser 0 en la cámara, y la ventana k × 0 + 4 no dejaría recoger 6 W.
   - La **proporción** se calcula sobre todos los ensayos previos del nivel y el mundo (480). Un ensayo anulado (sin recogida en 2 × D_L) cuenta como no recogido.
 
 **3. Diagnóstico, en cada nivel medido y en los dos mundos.**
