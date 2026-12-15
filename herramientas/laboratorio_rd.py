@@ -9,6 +9,11 @@ sus resúmenes; reutiliza su vida de IdA (``vida_ida``), su cabecera y su valida
   como semilla del aparato; con ``--replica r`` (solo sintéticos y base; parte 2, R2), s es la semilla de la réplica,
   ``Azar(semilla).derivar(1000000 + r).semilla``. Los sintéticos usan la derivación 7 de la vida y la base pareada
   (``sin_memoria``) la 8, como ``laboratorio.py``.
+- ``ejecutar ... --piloto NIVEL``: el piloto del ajuste de encaje (diseño, «Ajuste de encaje (15/12/2026)»): solo
+  los ensayos previos (sin bloques), con la alimentación fijada en NIVEL y una ventana de muestra de 2 × D_L.
+- ``piloto --datos CARPETA [--salida F]``: el resumen del piloto por mundo y nivel (proporción recogida con latencia
+  ≤ D_L, distribución de la latencia, p90 y estrategias y primitivas ganadoras en la muestra) y el nivel que elige el
+  criterio, con sus ventanas k × p90 + c.
 - ``resumen --mundo M --datos CARPETA [--salida F]``: las medidas de §3.2 (``laboratorio_estadistica.rd_resumen``) de
   cada agente frente a la base pareada (mismas semillas, vidas y réplica), y las tasas de veredictos por réplica frente a
   las de la simulación (``esperado``).
@@ -53,6 +58,21 @@ def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
     e["mundo"]["config"].update(cambios.get("config", {}))
     if "clase_w" in cambios:
         e["mundo"]["clase_w"] = cambios["clase_w"]
+    return e
+
+
+PILOTO_C = {"minigrid": 8, "camara": 4}       # la c de las ventanas k × p90 + c (ajuste de encaje, punto 2d)
+PILOTO_CRITERIO = 0.8                           # proporción mínima de previos recogidos con latencia ≤ D_L
+
+
+def espec_piloto(espec: Dict[str, Any], nivel: float) -> Dict[str, Any]:
+    """La especificación del piloto del ajuste de encaje: solo los ensayos previos (sin bloques), la alimentación
+    fijada en ``nivel`` y una ventana de muestra de 2 × D_L (``ventana`` = (0, 2·D_L): a·k + b con k = 1)."""
+    e = copy.deepcopy(espec)
+    cfg = e["mundo"]["config"]
+    cfg["nivel_fijado"] = float(nivel)
+    cfg["bloques"] = 0
+    cfg["ventana"] = [0, 2 * int(cfg["demora_larga"])]
     return e
 
 
@@ -116,6 +136,22 @@ def valor_w(memoria: Any, clase: str) -> float:
                 if p.sujeto == clase and p.relacion.name == "NUTRITIVO"), default=0.0)
 
 
+def ganadora(onda: Any) -> Tuple[str, str]:
+    """(estrategia, primitiva) de la Acción del latido: el nombre de su estrategia de origen y su verbo. Solo lee la
+    Onda (diagnóstico del ajuste de encaje)."""
+    a = onda.ef("Accion").get("Accion")
+    if a is None:
+        return "sin acción", "—"
+    c = a.carga
+    verbo = str(getattr(c.get("verbo"), "value", c.get("verbo")))
+    if str(c.get("motivo", "")) == "sin candidatos":
+        return "sin candidatos", verbo
+    est_id = (c.get("origen") or {}).get("estrategia", "")
+    e = onda.estrategias.get(est_id) if est_id else None
+    nombre = e.carga.get("nombre") if e is not None else (str(est_id).split(":")[0] if est_id else str(c.get("sistema", "?")))
+    return str(nombre), verbo
+
+
 def semilla_replica(semilla: int, replica: Optional[int]) -> int:
     from ida.nucleo.azar import Azar
     if replica is None:
@@ -144,6 +180,11 @@ def ejecutar(espec: Dict[str, Any], mundo: str, agente: str, semilla: int, vidas
                     if fila is None:
                         return
                     memoria = o.memoria
+                    if proto.fase == "muestra":
+                        nombre, verbo = ganadora(onda)
+                        lm = fila.setdefault("latidos_muestra", {"estrategia": {}, "primitiva": {}})
+                        lm["estrategia"][nombre] = lm["estrategia"].get(nombre, 0) + 1
+                        lm["primitiva"][verbo] = lm["primitiva"].get(verbo, 0) + 1
                     if fila.get("inicio_respuesta") is not None and fila.get("valor_W") is None and proto.fase == "respuesta":
                         fila["valor_W"] = round(valor_w(memoria, clase), 4)
                     if mundo == "minigrid":
@@ -300,6 +341,97 @@ def resumir(carpeta: str, mundo: str, variante: bool = False, minimo: Optional[i
     return salida
 
 
+# --------------------------------------------------------------------------------------------- piloto (ajuste de encaje)
+def p90_rango(latencias: List[float]) -> float:
+    """El percentil 90 de rango más próximo: el valor en la posición ⌈0,9·n⌉ de las latencias ordenadas (los anulados,
+    como infinito)."""
+    xs = sorted(latencias)
+    if not xs:
+        return float("inf")
+    i = -(-9 * len(xs) // 10)          # ⌈0,9·n⌉ en enteros
+    return xs[i - 1]
+
+
+def _cuantil(xs: List[float], q: float) -> Optional[float]:
+    finitos = sorted(x for x in xs if x != float("inf"))
+    if not finitos:
+        return None
+    return finitos[min(len(finitos) - 1, int(q * len(finitos)))]
+
+
+def resumir_piloto(carpeta: str) -> Dict[str, Any]:
+    """Por mundo y nivel (latencia de recogida = el campo ``latencia`` + 1, el paso del COMER incluido; diseño, «Ajuste de
+    encaje»): proporción de los previos recogidos con latencia ≤ D_L, distribución de la latencia, p90 (de
+    rango, anulados = ∞), y la proporción de latidos de la muestra por estrategia ganadora y por primitiva. Después, el
+    criterio: el nivel menos privado (la alimentación más alta) con el que los dos mundos llegan al 80 %; y sus ventanas
+    k × p90 + c, con el tope p90 ≤ D_L."""
+    rutas = sorted(set(glob.glob(os.path.join(carpeta, "piloto_*.json")) + glob.glob(os.path.join(carpeta, "piloto_*.json.gz"))))
+    por: Dict[Tuple[str, float], List[Dict[str, Any]]] = {}
+    for r in rutas:
+        j = leer_json(r)
+        mundo = str(j.get("mundo", "minigrid"))
+        if j.get("hash_especificacion") != lab.hash_json(leer_espec(mundo)):
+            raise SystemExit(f"{r}: no es de la especificación actual")
+        por.setdefault((mundo, float(j["piloto"]["nivel"])), []).append(j)
+    niveles: Dict[str, Dict[str, Any]] = {}
+    for (mundo, nivel), js in sorted(por.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
+        dl = int(leer_espec(mundo)["mundo"]["config"]["demora_larga"])
+        lat: List[float] = []
+        estr: Dict[str, int] = {}
+        prim: Dict[str, int] = {}
+        cortados = vidas = 0
+        semillas = sorted({int(j["semilla"]) for j in js})
+        for j in js:
+            for f in j["vidas_filas"]:
+                vidas += 1
+                cortados += int(f.get("latidos_cortados", 0))
+                for e in f["ensayos"]:
+                    if not e["previo"]:
+                        continue
+                    lat.append(float(e["recogidas"][0]["latencia"]) + 1.0 if e["recogidas"] else float("inf"))  # + 1: el paso del COMER
+                    lm = e.get("latidos_muestra") or {}
+                    for k, v in lm.get("estrategia", {}).items():
+                        estr[k] = estr.get(k, 0) + int(v)
+                    for k, v in lm.get("primitiva", {}).items():
+                        prim[k] = prim.get(k, 0) + int(v)
+        n = len(lat)
+        dentro = sum(1 for x in lat if x <= dl)
+        tot_e, tot_p = sum(estr.values()) or 1, sum(prim.values()) or 1
+        p90 = p90_rango(lat)
+        niveles.setdefault(mundo, {})[str(int(nivel))] = {
+            "semillas": semillas, "vidas": vidas, "latidos_cortados": cortados, "D_L": dl, "ensayos_previos": n,
+            "recogidos_dentro_D_L": dentro, "proporcion_dentro_D_L": round(dentro / n, 4) if n else None,
+            "anulados": sum(1 for x in lat if x == float("inf")),
+            "latencia": {"p25": _cuantil(lat, 0.25), "mediana": _cuantil(lat, 0.5), "p75": _cuantil(lat, 0.75),
+                         "max_recogida": max((x for x in lat if x != float("inf")), default=None)},
+            "p90": None if p90 == float("inf") else p90, "p90_infinito": p90 == float("inf"),
+            "cumple_80": n > 0 and dentro / n >= PILOTO_CRITERIO,
+            "latidos_muestra": tot_e,
+            "estrategias": {k: round(v / tot_e, 4) for k, v in sorted(estr.items(), key=lambda kv: -kv[1])},
+            "primitivas": {k: round(v / tot_p, 4) for k, v in sorted(prim.items(), key=lambda kv: -kv[1])},
+        }
+    mundos = sorted(niveles)
+    comunes = sorted({nv for m in mundos for nv in niveles[m]}, key=lambda x: -float(x))
+    elegido = next((nv for nv in comunes if len(mundos) == 2 and all(niveles[m].get(nv, {}).get("cumple_80") for m in mundos)), None)
+    salida: Dict[str, Any] = {"niveles": niveles, "criterio": f"proporción ≥ {PILOTO_CRITERIO} en los dos mundos; el nivel "
+                              "menos privado", "nivel_elegido": None if elegido is None else float(elegido)}
+    if elegido is None:
+        salida["veredicto"] = "PARAR: ningún nivel medido cumple el criterio en los dos mundos"
+        return salida
+    ventanas = {}
+    parar = []
+    for m in mundos:
+        x = niveles[m][elegido]
+        if x["p90"] is None or x["p90"] > x["D_L"]:
+            parar.append(m)
+        ventanas[m] = {"p90": x["p90"], "c": PILOTO_C[m], "ventana": [x["p90"], PILOTO_C[m]],
+                       "D_L": x["D_L"], "tope_p90_le_D_L": x["p90"] is not None and x["p90"] <= x["D_L"]}
+    salida["ventanas"] = ventanas
+    salida["veredicto"] = (f"PARAR: p90 > D_L en {', '.join(parar)}" if parar else
+                           f"nivel {elegido}; ventanas k × p90 + c")
+    return salida
+
+
 # --------------------------------------------------------------------------------------------- CLI
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Respuesta demorada (fase 2, paso 0b): lanzador y resumen")
@@ -314,6 +446,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--variante-reservada", action="store_true")
     e.add_argument("--salida", default=None)
     e.add_argument("--quiet", action="store_true")
+    e.add_argument("--piloto", type=float, default=None,
+                   help="Piloto del ajuste de encaje: solo los previos, alimentación fijada en este nivel, ventana 2 × D_L")
+    pi = sub.add_parser("piloto")
+    pi.add_argument("--datos", required=True)
+    pi.add_argument("--salida", default=None)
     r = sub.add_parser("resumen")
     r.add_argument("--mundo", choices=tuple(CARPETAS), required=True)
     r.add_argument("--datos", required=True)
@@ -330,6 +467,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             parser.error(motivo)
         espec_base = leer_espec(args.mundo)
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
+        if args.piloto is not None:
+            if args.variante_reservada or args.replica is not None:
+                parser.error("--piloto no va con --variante-reservada ni con --replica")
+            espec = espec_piloto(espec, args.piloto)
         agentes = ("ida", rd.BASE_RD) + tuple(espec["sinteticos"]["agentes"])
         if args.agente not in agentes:
             parser.error(f"agente desconocido: {args.agente} ({', '.join(agentes)})")
@@ -340,10 +481,25 @@ def main(argv: Optional[List[str]] = None) -> int:
                             args.variante_reservada, args.mundo)
         cab["mundo"] = args.mundo
         cab["replica"] = args.replica
+        if args.piloto is not None:
+            cab["piloto"] = {"nivel": float(args.piloto), "bloques": 0, "ventana": espec["mundo"]["config"]["ventana"]}
         cab["vidas_filas"] = ejecutar(espec, args.mundo, args.agente, args.semilla, vidas, args.plazo_logico,
                                       args.replica, args.quiet)
         if args.salida:
             print(f"Guardado en {escribir_episodios(args.salida, cab, ensure_ascii=False, indent=None, default=str)}")
+        return 0
+    if args.orden == "piloto":
+        res_p = resumir_piloto(args.datos)
+        texto = json.dumps(res_p, ensure_ascii=False, indent=1, default=str)
+        if args.salida:
+            os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
+            with open(args.salida, "w", encoding="utf-8") as f:
+                f.write(texto)
+        for m, nv in res_p["niveles"].items():
+            for nivel, x in nv.items():
+                print(f"{m} {nivel}: ≤D_L {x['proporcion_dentro_D_L']} p90 {x['p90']} anulados {x['anulados']}/"
+                      f"{x['ensayos_previos']} cortados {x['latidos_cortados']}")
+        print(res_p["veredicto"])
         return 0
     res = resumir(args.datos, args.mundo, bool(args.variante_reservada), args.minimo_replicas,
                   args.replicas)

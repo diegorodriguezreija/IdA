@@ -440,3 +440,64 @@ def test_variante_reservada_de_la_especificacion() -> None:
     cam_v = lrd.aplicar_variante(lrd.leer_espec("camara"))
     assert cam_v["mundo"]["clase_w"] == "plato" and cam_v["mundo"]["config"]["orden_inverso"] is True
     assert cam_v["mundo"]["config"]["demora_larga"] == 32
+
+
+# --------------------------------------------------------------------------------------------- piloto (ajuste de encaje)
+def test_p90_de_rango_con_anulados_infinitos() -> None:
+    import laboratorio_rd as lrd
+    assert lrd.p90_rango([float(x) for x in range(1, 11)]) == 9.0        # ⌈0,9·10⌉ = 9.º
+    assert lrd.p90_rango([1.0] * 9 + [float("inf")]) == 1.0
+    assert lrd.p90_rango([1.0] * 8 + [float("inf")] * 2) == float("inf")
+    assert lrd.p90_rango([]) == float("inf")
+
+
+def test_espec_piloto_solo_previos_nivel_y_ventana() -> None:
+    import laboratorio_rd as lrd
+    for mundo in ("camara", "minigrid"):
+        base = lrd.leer_espec(mundo)
+        e = lrd.espec_piloto(base, 35)
+        cfg = e["mundo"]["config"]
+        assert cfg["bloques"] == 0 and cfg["nivel_fijado"] == 35.0
+        assert cfg["ventana"] == [0, 2 * int(cfg["demora_larga"])]
+        assert base["mundo"]["config"]["bloques"] == 4                     # la especificación no cambia
+
+
+def test_piloto_solo_ocho_previos_con_ventana_larga() -> None:
+    import laboratorio_rd as lrd
+    cfg = lrd.espec_piloto(lrd.leer_espec("camara"), 20)["mundo"]["config"]
+    p = Protocolo(n=9, demora_larga=cfg["demora_larga"], ventana=cfg["ventana"], intervalo=cfg["intervalo"],
+                  previos=cfg["previos"], bloques=cfg["bloques"], nivel_fijado=cfg["nivel_fijado"])
+    p.reiniciar(3)
+    assert len(p.plan) == 8 and all(x["previo"] for x in p.plan)
+    assert p.ventana(1) == 48 and p.nivel == 20.0
+
+
+def test_resumen_del_piloto_elige_el_nivel_menos_privado(tmp_path: Any) -> None:
+    import json
+
+    import laboratorio as lab
+    import laboratorio_rd as lrd
+
+    def fichero(mundo: str, nivel: float, latencias: List[Any]) -> None:
+        ensayos = [{"previo": True, "recogidas": [] if x is None else [{"latencia": x}],
+                    "latidos_muestra": {"estrategia": {"alimentarse": 2}, "primitiva": {"COMER": 1, "MOVER": 1}}}
+                   for x in latencias]
+        j = {"mundo": mundo, "semilla": 31, "hash_especificacion": lab.hash_json(lrd.leer_espec(mundo)),
+             "piloto": {"nivel": nivel}, "vidas_filas": [{"latidos_cortados": 0, "ensayos": ensayos}]}
+        (tmp_path / f"piloto_{mundo}_{int(nivel)}_31.json").write_text(json.dumps(j), encoding="utf-8")
+
+    fichero("camara", 50, [0] * 7 + [None] * 3)            # 70 %: no cumple
+    fichero("minigrid", 50, [10] * 10)
+    fichero("camara", 35, [0] * 9 + [30])                  # 90 % ≤ 24 (latencia + 1)
+    fichero("minigrid", 35, [10] * 8 + [47, 60])           # 47 + 1 = 48 ≤ D_L: 90 %
+    fichero("camara", 20, [0] * 10)
+    fichero("minigrid", 20, [0] * 10)
+    r = lrd.resumir_piloto(str(tmp_path))
+    assert r["nivel_elegido"] == 35.0
+    assert r["niveles"]["camara"]["50"]["cumple_80"] is False
+    assert r["niveles"]["minigrid"]["35"]["proporcion_dentro_D_L"] == 0.9
+    assert r["ventanas"]["camara"]["ventana"] == [1.0, 4]
+    assert r["ventanas"]["minigrid"]["ventana"] == [48.0, 8]       # p90 = 9.º de 10 = 47 + 1
+    assert r["ventanas"]["minigrid"]["tope_p90_le_D_L"] is True
+    assert r["niveles"]["camara"]["20"]["estrategias"] == {"alimentarse": 1.0}
+    assert r["veredicto"].startswith("nivel 35")
