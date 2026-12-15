@@ -9,6 +9,10 @@ de la fase «cuerpo». Con la ubicación propia conocida:
 - tras un éxito de COGER, COMER o USAR en el latido anterior, lo obtenido (o la clase sobre la que se actuó), aquí.
 Los lugares (rasgo «lugar») no se anotan.
 
+Orden: hasta la fase 2, paso 0, lo obtenido tras un éxito se anotaba después de la fase «cuerpo»; ahora, con todo lo
+demás, antes de ella (una sola fase por Componente). Eso solo es equivalente mientras ningún Componente de cuerpo (fase
+«cuerpo») lea o escriba ``Memoria.donde``. Si alguno llega a hacerlo, este orden cambia la conducta y hay que revisarlo.
+
 Biología: la memoria de la posición de los objetos (corteza perirrinal y parahipocampal con el hipocampo; Postma y
 colaboradores, 2008). Rasgo del arquetipo que la modula: ninguno (paso sin cambio de conducta).
 """
