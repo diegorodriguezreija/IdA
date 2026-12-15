@@ -816,3 +816,49 @@ def firmas_olvido_s(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[st
     return {"olvido": a, "ahorro": b, "ahorro_L_informacion": base["ahorro"],
             "excluidas": excluidas_ahorro_s(vidas, h)}
 
+
+# --------------------------------------------------------------------------------------------- F1-14 (fase 2, paso 0b)
+def recuperacion_eleccion_acceso(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str, Any],
+                                 sufijo: str = "") -> Dict[str, Any]:
+    """La recuperación de la extinción con elección con D_ini filtrado por el acceso al activo (F1-14): D_ini es la tasa
+    de respuesta al activo en los ``k["D"]`` primeros ensayos de D con ``acceso_en_activo`` (el activo a la vista y al
+    alcance en algún instante de la ventana, antes de responder), como la «oportunidad» del olvido en el modo de una
+    opción. Una vida sin ensayos de D con acceso no entra en el par. B_fin, las dos comparaciones y Holm, sin cambios."""
+    f = espec["firmas"]
+    k, alfa = f["ensayos"], float(espec["estadistica"]["alfa"])
+    margen = float(f["margen_equivalencia"])
+
+    def subida(v: List[Dict[str, Any]]) -> Optional[float]:
+        b = [e for e in v if e["fase"] == "B"][-int(k["B"]):]
+        d = [e for e in v if e["fase"] == "D" and e.get("acceso_en_activo") is not None][:int(k["D"])]
+        return None if not d else _tasa(d) - _tasa(b)
+
+    s = {c: [subida(v) for v in vidas[c + sufijo]] for c in ("normal", "pausa_corta", "sin_efecto")}
+    n = min(len(xs) for xs in s.values())
+
+    def dif(x: List[Optional[float]], y: List[Optional[float]]) -> List[float]:
+        return [x[i] - y[i] for i in range(n) if x[i] is not None and y[i] is not None]  # type: ignore[operator]
+
+    def comparar(d: List[float]) -> Dict[str, Any]:
+        return comparar_medias(d, alfa, margen) if d else {"n": 0, "media": None, "ic95": [None, None], "p": 1.0,
+                                                           "dentro_margen": False, "margen": margen}
+
+    r1 = comparar(dif(s["normal"], s["pausa_corta"]))
+    r2 = comparar(dif(s["normal"], s["sin_efecto"]))
+    p1, p2 = holm([float(r1["p"]), float(r2["p"])])
+    r1["p_holm"], r2["p_holm"] = _r(p1, 6), _r(p2, 6)
+    if r1["media"] is None or r2["media"] is None:
+        rec_v = SIN_POTENCIA
+    elif p1 < alfa and p2 < alfa and r1["media"] > 0 and r2["media"] > 0:
+        rec_v = APARECE
+    elif r1["dentro_margen"] or r2["dentro_margen"] or (p1 < alfa and r1["media"] < 0) or (p2 < alfa and r2["media"] < 0):
+        rec_v = NO_APARECE
+    else:
+        rec_v = SIN_POTENCIA
+    sin_acceso = {c: sum(1 for x in xs if x is None) for c, xs in s.items()}
+    d_acc = {c: [sum(1 for e in v if e["fase"] == "D" and e.get("acceso_en_activo") is not None) for v in vidas[c + sufijo]]
+             for c in s}
+    return {"pausa_larga_frente_a_corta": r1, "normal_frente_a_sin_efecto": r2, "veredicto": rec_v,
+            "vidas_sin_acceso_en_D": sin_acceso,
+            "ensayos_D_con_acceso_medios": {c: _r(sum(xs) / len(xs)) if xs else None for c, xs in d_acc.items()},
+            "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"}

@@ -116,7 +116,7 @@ class EntornoExtincion(MiniGridEnv):
                  ventana: int = 8, intervalo: int = 12, tamano: int = 5, comedero: Pos = (2, 0),
                  forma: str = "caja", color: str = "purple", agente: Pos = (2, 1), rumbo: int = 3,
                  nivel_inicial: float = 60.0, gasto: float = 0.04, racion: float = 0.8,
-                 eleccion: Optional[Dict[str, Any]] = None, **kwargs: Any) -> None:
+                 eleccion: Optional[Dict[str, Any]] = None, acceso_por_objeto: bool = False, **kwargs: Any) -> None:
         if forma not in FORMAS:
             raise ValueError(f"forma de comedero desconocida: {forma}")
         self.fases = [dict(f) for f in fases]
@@ -128,6 +128,9 @@ class EntornoExtincion(MiniGridEnv):
         self.pos_comedero = (int(comedero[0]), int(comedero[1]))
         self.forma, self.color = forma, color
         self.eleccion = bool(eleccion)
+        # Fase 2, paso 0b (F1-14; solo para el instrumento, IdA no lo lee): en ``eleccion``, ``acceso_en_activo`` y
+        # ``acceso_en_inerte`` por ensayo, como ``acceso_en`` en el modo de una opción. Apagado, los registros no cambian.
+        self.acceso_por_objeto = bool(acceso_por_objeto) and self.eleccion
         self.combinacion_eleccion: Optional[int] = None
         self.clases_eleccion: Tuple[str, str] = (forma, "bola")
         self.posiciones_eleccion: Tuple[Pos, Pos] = (self.pos_comedero, self.pos_comedero)
@@ -211,6 +214,9 @@ class EntornoExtincion(MiniGridEnv):
                 self._abierta = fila
                 self.grid.set(*self.pos_activo, FORMAS[self.forma_activo](self.color))
                 self.grid.set(*self.pos_inerte, FORMAS[self.forma_inerte](self.color))
+                if self.acceso_por_objeto:
+                    for papel, pos in (("activo", self.pos_activo), ("inerte", self.pos_inerte)):
+                        fila[f"acceso_en_{papel}"] = 0 if self._con_acceso_a(pos) else None
             elif v is None:
                 self._abierta = None
                 self.grid.set(*self.pos_activo, Wall())
@@ -234,6 +240,12 @@ class EntornoExtincion(MiniGridEnv):
         """Si ahora el comedero está a la vista (``agent_sees``) y al alcance: a distancia de Manhattan ≤ 1, la casilla
         desde la que se puede emitir la respuesta."""
         cx, cy = self.pos_comedero
+        ax, ay = (int(v) for v in self.agent_pos)
+        return abs(ax - cx) + abs(ay - cy) <= 1 and bool(self.agent_sees(cx, cy))
+
+    def _con_acceso_a(self, pos: Pos) -> bool:
+        """Como ``_con_acceso``, para la casilla ``pos`` (cada objeto en ``eleccion``)."""
+        cx, cy = pos
         ax, ay = (int(v) for v in self.agent_pos)
         return abs(ax - cx) + abs(ay - cy) <= 1 and bool(self.agent_sees(cx, cy))
 
@@ -263,6 +275,9 @@ class EntornoExtincion(MiniGridEnv):
             fila["clase_respuesta"] = self.forma_activo if es_activo else self.forma_inerte
             fila["latencia"] = int(self.step_count - 1 - fila["inicio"])
             fila["alimentacion_respuesta"] = round(self.nivel, 4)
+            clave = f"acceso_en_{fila['objeto']}"
+            if self.acceso_por_objeto and fila.get(clave) is None:   # responder exige estar delante: hubo acceso
+                fila[clave] = fila["latencia"]
             if es_activo and fila["alimenta"]:
                 self.nivel = min(100.0, self.nivel + self.racion)
             self.grid.set(*self.pos_activo, Wall())
@@ -286,6 +301,10 @@ class EntornoExtincion(MiniGridEnv):
         abierta = self._abierta
         if not self.eleccion and abierta is not None and not abierta["respondio"] and abierta.get("acceso_en") is None and self._con_acceso():
             abierta["acceso_en"] = int(self.step_count - abierta["inicio"])
+        if self.acceso_por_objeto and abierta is not None and abierta["objeto"] == "ninguno":
+            for papel, pos in (("activo", self.pos_activo), ("inerte", self.pos_inerte)):
+                if abierta.get(f"acceso_en_{papel}") is None and self._con_acceso_a(pos):
+                    abierta[f"acceso_en_{papel}"] = int(self.step_count - abierta["inicio"])
         self._actualizar(self.step_count)
         if self.eleccion:
             if abierta is not None and abierta["objeto"] != "ninguno" and self._abierta is abierta:

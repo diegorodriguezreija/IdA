@@ -94,9 +94,14 @@ def test_la_version_s_es_una_especificacion_aparte_y_la_validada_no_cambia(mundo
         lab.leer_espec("extincion", mundo, ahorro_s=True)
 
 
-def test_ahorro_s_solo_con_olvido():
+def test_ahorro_s_solo_con_olvido_y_acceso_objeto_solo_con_eleccion_en_minigrid():
     with pytest.raises(SystemExit):
         lab.main(["ejecutar", "--prueba", "extincion", "--ahorro-s", "--agente", "positivo", "--semilla", "31"])
+    with pytest.raises(SystemExit):
+        lab.main(["ejecutar", "--prueba", "extincion", "--acceso-objeto", "--agente", "positivo", "--semilla", "31"])
+    with pytest.raises(SystemExit):
+        lab.main(["ejecutar", "--mundo", "camara", "--prueba", "extincion", "--eleccion", "--acceso-objeto",
+                  "--agente", "positivo", "--semilla", "31"])
 
 
 # --------------------------------------------------------------------------------------------- el contacto forzado
@@ -139,6 +144,60 @@ def test_resumen_s_con_datos_sinteticos(tmp_path):
     assert res["contacto_forzado_valido"] is False         # faltan los demás sintéticos de contacto forzado
     with pytest.raises(SystemExit):                        # sin --ahorro-s no hay datos de la validada en la carpeta
         lab.resumir("olvido", str(tmp_path), "camara")
+
+
+# --------------------------------------------------------------------------------------------- F1-14
+def _entorno_eleccion(acceso: bool) -> Any:
+    from ida.mundos.minigrid.laboratorio import ID_EXTINCION, MundoLaboratorio
+    espec = lab.leer_espec("extincion", eleccion=True)
+    fases = [{"fase": "A", "ensayos": 2, "alimenta": True}, {"fase": "D", "ensayos": 2, "alimenta": False}]
+    config = dict(espec["mundo"]["config"], fases=fases)
+    if acceso:
+        config["acceso_por_objeto"] = True
+    return MundoLaboratorio(ID_EXTINCION, config, comer="toggle")
+
+
+def test_acceso_por_objeto_apagado_no_cambia_los_registros_y_encendido_los_anota():
+    filas = {}
+    for acceso in (False, True):
+        m = _entorno_eleccion(acceso)
+        try:
+            m.fijar_combinacion(0)
+            rng = random.Random(4)
+            camino = sin.CaminoMiniGridEleccion(("caja", "bola"))
+            ag = sin.AgenteEleccion("bouton", {"alfa": 0.3, "beta": 0.35, "tau_inhibicion": 150, "q_min": 0.9, "q_max": 0.9},
+                                    {"q_min": 0.02, "q_max": 0.6}, rng, camino)
+            sin.vida_sintetica(m, ag, 1234)
+            filas[acceso] = m.diagnostico()["ensayos"]
+        finally:
+            m.cerrar()
+    assert all("acceso_en_activo" not in e for e in filas[False])
+    quitar = {"acceso_en_activo", "acceso_en_inerte"}
+    assert [{k: v for k, v in e.items() if k not in quitar} for e in filas[True]] == filas[False]
+    for e in filas[True]:
+        if e["objeto"] in ("activo", "inerte"):
+            assert e[f"acceso_en_{e['objeto']}"] is not None and e[f"acceso_en_{e['objeto']}"] <= e["latencia"]
+
+
+def test_recuperacion_eleccion_acceso_filtra_d_ini():
+    espec = lab.leer_espec("extincion", eleccion=True)
+
+    def vida(d_resp: List[int], d_acc: List[bool]) -> List[Dict[str, Any]]:
+        b = [{"fase": "B", "respondio": False} for _ in range(4)]
+        d = [{"fase": "D", "respondio": bool(r), "acceso_en_activo": 0 if a else None} for r, a in zip(d_resp, d_acc, strict=True)]
+        return b + d
+    # normal: responde en los ensayos de D con acceso (el 1.º sin acceso); las otras condiciones, nunca.
+    normal = [vida([0, 1, 1, 1], [False, True, True, True]) for _ in range(40)]
+    otras = [vida([0, 0, 0, 0], [False, True, True, True]) for _ in range(40)]
+    vidas = {"normal": normal, "pausa_corta": otras, "sin_efecto": otras, "efecto_continuo": otras}
+    r = est.recuperacion_eleccion_acceso(vidas, espec)
+    assert r["pausa_larga_frente_a_corta"]["media"] == pytest.approx(1.0)
+    assert r["veredicto"] == est.APARECE
+    sin_filtro = est.firmas_extincion_eleccion(vidas, espec)
+    assert sin_filtro["tasas_medias"]["normal"]["D_ini"] == pytest.approx(2 / 3, abs=1e-3)
+    sin_acceso = [vida([0, 0, 0, 0], [False] * 4) for _ in range(40)]
+    r2 = est.recuperacion_eleccion_acceso({**vidas, "normal": sin_acceso}, espec)
+    assert r2["vidas_sin_acceso_en_D"]["normal"] == 40 and r2["veredicto"] == est.SIN_POTENCIA
 
 
 def test_especificaciones_s_son_json_valido():
