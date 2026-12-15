@@ -208,6 +208,37 @@ class Olvido(AgenteExtincion):
         e["t"], e["n"] = float(self.t), e["n"] + 1.0
 
 
+
+class OlvidoContactoForzado(Olvido):
+    """Fase 2, paso 0b (F1-13): ``Olvido`` con el primer contacto de A forzado en el ensayo ``latencia`` (el nulo de D5
+    del paso 0d, reconstruido de ``simulaciones/sim_ahorro.py``). Cada aparición del comedero abre un ensayo; en los
+    ensayos anteriores a ``latencia`` no responde al comedero, en el ensayo ``latencia`` responde con certeza hasta su
+    primera respuesta al comedero y después sigue su modelo. Lo demás (la palanca y la luz de la cámara), con su fuerza."""
+
+    def __init__(self, params: Dict[str, Any], comunes: Dict[str, Any], rng: random.Random, clase: str,
+                 camino: Any = None, pasos_por_ventana: int = 1, latencia: int = 1) -> None:
+        super().__init__(params, comunes, rng, clase, camino, pasos_por_ventana)
+        self.latencia = int(latencia)
+        self.ensayo_comedero = 0
+        self.contactado = False
+
+    def actuar(self, obs: Any) -> str:
+        objetos = self.camino.objetos(obs, self.clase)
+        if any(c == self.clase for c, _ in objetos) and self.clase not in self._vistos:
+            self.ensayo_comedero += 1
+        return super().actuar(obs)
+
+    def q(self, clase: str) -> float:
+        if clase == self.clase and not self.contactado:
+            return 1.0 if self.ensayo_comedero >= self.latencia else 0.0
+        return super().q(clase)
+
+    def aprender(self, e: Dict[str, float], alimento: bool) -> None:
+        if e is self.estado.get(self.clase):
+            self.contactado = True
+        super().aprender(e, alimento)
+
+
 class Uniforme:
     """Política aleatoria uniforme sobre las primitivas del mundo (por defecto, las 7 de MiniGrid)."""
 
@@ -234,6 +265,20 @@ def agente_extincion(nombre: str, espec: Dict[str, Any], rng: random.Random, cam
         return Uniforme(rng, camino.primitivas)
     n = int(espec["mundo"]["config"]["ventana"]) if s.get("fuerza_por_ventana") else 1
     return MODELOS_EXTINCION[params["modelo"]](params, s, rng, espec["mundo"]["clase_comedero"], camino, n)
+
+
+
+def agente_olvido_contacto(nombre: str, espec: Dict[str, Any], rng: random.Random, camino: Any = None) -> Any:
+    """«<modelo>_contacto_<L_A>» de la versión S de la especificación de olvido (``contacto_forzado``)."""
+    modelo, _, lat = nombre.rpartition("_contacto_")
+    cf = espec.get("contacto_forzado") or {}
+    if modelo not in cf.get("modelos", ()) or not lat.isdigit() or int(lat) not in cf.get("latencias", ()):
+        raise ValueError(f"sintético de contacto forzado desconocido: {nombre}")
+    s = espec["sinteticos"]
+    params = s[modelo]
+    camino = camino if camino is not None else CaminoMiniGrid()
+    n = int(espec["mundo"]["config"]["ventana"]) if s.get("fuerza_por_ventana") else 1
+    return OlvidoContactoForzado(params, s, rng, espec["mundo"]["clase_comedero"], camino, n, latencia=int(lat))
 
 
 def vida_sintetica(m: Any, agente: Any, semilla: int) -> int:

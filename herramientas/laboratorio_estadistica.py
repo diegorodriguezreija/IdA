@@ -733,3 +733,86 @@ def firmas_extincion_eleccion(vidas: Dict[str, List[List[Dict[str, Any]]]], espe
         "independencia_contactos_informacion": indep,
         "intentos_coger_informacion": intentos_coger,
     }
+
+
+# --------------------------------------------------------------------------------------------- ahorro S (fase 2, paso 0b, F1-13)
+def tasa_tras_primera(respuestas: Sequence[bool], h: int) -> Optional[float]:
+    """s(fase): la tasa de respuesta en los ``h`` ensayos que siguen a la primera respuesta de la fase. None si no hay
+    respuesta o si después de la primera no quedan ``h`` ensayos (la vida se excluye de S)."""
+    primera = next((i for i, r in enumerate(respuestas) if r), None)
+    if primera is None:
+        return None
+    siguientes = list(respuestas[primera + 1:primera + 1 + h])
+    return sum(1 for r in siguientes if r) / h if len(siguientes) == h else None
+
+
+def _s_vida(v: Sequence[Dict[str, Any]], h: int) -> Optional[float]:
+    """S de una vida: s(T) − s(A); None si alguna de las dos no existe."""
+    s_a = tasa_tras_primera([bool(e["respondio"]) for e in v if e["fase"] == "A"], h)
+    s_t = tasa_tras_primera([bool(e["respondio"]) for e in v if e["fase"] == "T"], h)
+    return None if s_a is None or s_t is None else s_t - s_a
+
+
+def excluidas_ahorro_s(vidas: Dict[str, List[List[Dict[str, Any]]]], h: int, referencia: str = "largo") -> Dict[str, Any]:
+    """Vidas excluidas de S por condición: proporción con su IC 95 % de Wilson y, frente a ``referencia``, la diferencia
+    pareada (las condiciones comparten la vida k) con el IC de Newcombe (1998b, método 10) y la p exacta de McNemar."""
+    excl = {c: [_s_vida(v, h) is None for v in vs] for c, vs in vidas.items()}
+    por: Dict[str, Any] = {}
+    for c, xs in excl.items():
+        if not xs:
+            continue
+        k = sum(xs)
+        lo, hi = wilson(k, len(xs))
+        por[c] = {"vidas": len(xs), "excluidas": k, "proporcion": _r(k / len(xs)), "ic95": [_r(lo), _r(hi)]}
+    frente: Dict[str, Any] = {}
+    ref = excl.get(referencia, [])
+    for c, xs in excl.items():
+        if c == referencia or not xs or not ref:
+            continue
+        n = min(len(xs), len(ref))
+        a, b, cc, d = tabla_pareada(xs[:n], ref[:n])
+        dif, lo, hi = newcombe_pareadas(a, b, cc, d)
+        frente[f"{c}_menos_{referencia}"] = {"n": n, "diferencia": _r(dif), "ic95": [_r(lo), _r(hi)],
+                                            "p_mcnemar": _r(mcnemar_exacto(b, cc), 6),
+                                            "dentro_005": lo >= -0.05 and hi <= 0.05}
+    return {"por_condicion": por, "frente_a_" + referencia: frente}
+
+
+def firmas_olvido_s(vidas: Dict[str, List[List[Dict[str, Any]]]], espec: Dict[str, Any]) -> Dict[str, Any]:
+    """Las dos firmas del olvido con la medida S del ahorro (versión nueva de la especificación, ``medida_ahorro`` «S»).
+    (a) olvido: la de ``firmas_olvido``, sin cambios; (b) ahorro: S = s(T) − s(A) por vida en «largo», sin las vidas
+    excluidas; Holm sobre (a) y (b). L(A) − L(T) queda como información."""
+    if espec.get("medida_ahorro") != "S":
+        raise ValueError("firmas_olvido_s es de la especificación con medida_ahorro «S»")
+    base = firmas_olvido(vidas, espec)
+    alfa = float(espec["estadistica"]["alfa"])
+    cfg = espec["firmas"]["ahorro_S"]
+    h, margen = int(cfg["H"]), float(cfg["margen"])
+    s_largo = [_s_vida(v, h) for v in vidas["largo"]]
+    validos = [x for x in s_largo if x is not None]
+    a = {k: v for k, v in base["olvido"].items() if k not in ("p_holm", "veredicto")}
+    b = comparar_medias(validos, alfa, margen) if validos else {"n": 0, "media": None, "ic95": [None, None], "p": 1.0,
+                                                               "dentro_margen": False, "margen": margen}
+    pa, pb = holm([float(a["p"]), float(b["p"])])
+    a["p_holm"], b["p_holm"] = _r(pa, 6), _r(pb, 6)
+
+    def veredicto(c: Dict[str, Any], q: float) -> str:
+        if c.get("media") is None:
+            return SIN_POTENCIA
+        if q < alfa and c["media"] > 0:
+            return APARECE
+        if c["dentro_margen"] or (q < alfa and c["media"] < 0):
+            return NO_APARECE
+        return SIN_POTENCIA
+
+    a["veredicto"], b["veredicto"] = veredicto(a, pa), veredicto(b, pb)
+    medias_s: Dict[str, Optional[float]] = {}
+    for fase in ("A", "T"):
+        xs = [tasa_tras_primera([bool(e["respondio"]) for e in v if e["fase"] == fase], h) for v in vidas["largo"]]
+        ys = [x for x in xs if x is not None]
+        medias_s[fase] = _r(sum(ys) / len(ys)) if ys else None
+    b.update({"medida": "S", "H": h, "vidas_largo": len(s_largo), "excluidas_largo": len(s_largo) - len(validos),
+              "s_medias_largo": medias_s})
+    return {"olvido": a, "ahorro": b, "ahorro_L_informacion": base["ahorro"],
+            "excluidas": excluidas_ahorro_s(vidas, h)}
+
