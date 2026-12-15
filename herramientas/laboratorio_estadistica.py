@@ -733,3 +733,237 @@ def firmas_extincion_eleccion(vidas: Dict[str, List[List[Dict[str, Any]]]], espe
         "independencia_contactos_informacion": indep,
         "intentos_coger_informacion": intentos_coger,
     }
+
+
+# --------------------------------------------------------------------------------------------- respuesta demorada
+# Fase 2, paso 0b (``datos/evaluacion/fase2_paso0b/DISENO.md``, §3.2 y condiciones 0a–0h). Las filas son las del
+# protocolo común (``ida.mundos.respuesta_demorada.Protocolo``): una por ensayo, con ``previo``, ``k``, ``d``,
+# ``cebadas``, ``previas``, ``recogidas``, ``anulado``, ``elecciones``, ``m``, ``H``, ``R``, ``censurada``, ``omision``,
+# ``demora_efectiva``.
+RD_N = 9
+RD_U = 1.25                 # umbral de (b) (§3.2 y §3.4)
+RD_MARGEN_A = 0.15          # (a)
+RD_MARGEN_B = 0.25          # margen de equivalencia de (b) (el de la simulación; (b) solo se juzga «pasa»)
+RD_MARGEN_C = 0.10          # cada contraste de (c)
+RD_MARGEN_PI = 0.10
+RD_MAX_CENSURADAS = 0.10    # condición 0b: una celda con más no cuenta para el hito
+RD_MAX_ANULADOS = 0.20      # §3.2: una celda con más no cuenta para el hito
+RD_CARGAS = (1, 2, 4, 6)
+
+
+def rd_celdas(demora_larga: int) -> List[Tuple[int, int]]:
+    return [(1, 0), (1, 4), (1, int(demora_larga)), (2, 4), (4, 4), (6, 4)]
+
+
+def rd_k(H: int, m: int, k: int, n: int = RD_N) -> float:
+    """La K de la revisión: k · (H/m − k/N) / (1 − k/N)."""
+    return k * (H / m - k / n) / (1 - k / n)
+
+
+def rd_kr(R: int, k: int, n: int = RD_N) -> float:
+    """K_R, la medida principal: (R·(N − k + 1) − k) / (N − k), con R los aciertos antes del primer error."""
+    return (R * (n - k + 1) - k) / (n - k)
+
+
+def _media(xs: Sequence[float]) -> Optional[float]:
+    return sum(xs) / len(xs) if xs else None
+
+
+def rd_vida(ensayos: Sequence[Dict[str, Any]], demora_larga: int, n: int = RD_N) -> Dict[str, Any]:
+    """Las medidas de una vida (§3.2): por celda, K̄ y K̄_R de los ensayos válidos (muestra completa y m ≥ 1); K_med
+    (media de K̄(k, 4) en k ∈ {2, 4, 6}); (a) K̄(1, 0); C_carga y C_demora en K/k; la interferencia proactiva
+    (O − E)/errores; anulaciones, omisiones y rachas censuradas por celda; m por carga; demora efectiva y duración de la
+    muestra por carga; el acierto por orden de recogida con carga 6; y el orden de las elecciones (0e)."""
+    celdas = rd_celdas(demora_larga)
+    pr = [e for e in ensayos if not e["previo"]]
+    val = [e for e in pr if not e["anulado"] and (e.get("m") or 0) >= 1]
+    out: Dict[str, Any] = {}
+    for med in ("K", "KR"):
+        por: Dict[Tuple[int, int], List[float]] = {}
+        for e in val:
+            k = int(e["k"])
+            x = rd_k(int(e["H"]), int(e["m"]), k, n) if med == "K" else rd_kr(int(e["R"]), k, n)
+            por.setdefault((k, int(e["d"])), []).append(x)
+        kk = {c: sum(v) / len(v) for c, v in por.items()}
+        norm = {c: x / c[0] for c, x in kk.items()}          # K/k: la memoria perfecta da 1 en todas las cargas
+        kmed = [kk.get((k, 4)) for k in (2, 4, 6)]
+        out[med] = {
+            "celdas": {f"{c[0]},{c[1]}": kk.get(c) for c in celdas},
+            "med": sum(x for x in kmed if x is not None) / 3 if None not in kmed else None,
+            "a": kk.get((1, 0)),
+        }
+        n44, n64 = norm.get((4, 4)), norm.get((6, 4))
+        n14, n24, n1l = norm.get((1, 4)), norm.get((2, 4)), norm.get((1, int(demora_larga)))
+        alto = (n44 + n64) / 2 if n44 is not None and n64 is not None else None
+        out[med]["c_carga"] = (n14 + n24) / 2 - alto if alto is not None and n14 is not None and n24 is not None else None
+        out[med]["c_demora"] = n1l - alto if alto is not None and n1l is not None else None
+    o_pi = 0
+    e_pi = 0.0
+    errores = 0
+    for e in val:
+        cebadas, previas = set(e["cebadas"]), set(e.get("previas") or [])
+        elegidas: set = set()
+        for x in e["elecciones"]:
+            p = int(x["pos"])
+            if not x["acierto"]:
+                malas = [q for q in range(n) if q not in elegidas and q not in cebadas]
+                e_pi += sum(1 for q in malas if q in previas) / len(malas) if malas else 0.0
+                o_pi += p in previas
+                errores += 1
+            elegidas.add(p)
+    out["pi"] = (o_pi - e_pi) / errores if errores else None
+    out["errores"] = errores
+
+    def de_celda(c: Tuple[int, int]) -> List[Dict[str, Any]]:
+        return [e for e in pr if (int(e["k"]), int(e["d"])) == c]
+
+    out["celdas"] = {}
+    for c in celdas:
+        es = de_celda(c)
+        no_anul = [e for e in es if not e["anulado"]]
+        validos = [e for e in no_anul if (e.get("m") or 0) >= 1]
+        out["celdas"][f"{c[0]},{c[1]}"] = {
+            "ensayos": len(es), "anulados": sum(1 for e in es if e["anulado"]),
+            "no_anulados": len(no_anul), "omisiones": sum(1 for e in no_anul if e.get("omision")),
+            "validos": len(validos), "censuradas": sum(1 for e in validos if e.get("censurada")),
+        }
+    out["m"] = {str(k): [int(e["m"]) for e in val if int(e["k"]) == k] for k in RD_CARGAS}
+    out["dem_ef"] = {str(k): [sum(e["demora_efectiva"].values()) / len(e["demora_efectiva"])
+                              for e in val if int(e["k"]) == k and int(e["d"]) == 4 and e.get("demora_efectiva")]
+                     for k in RD_CARGAS}
+    out["dem_ef_1_DL"] = [sum(e["demora_efectiva"].values()) / len(e["demora_efectiva"]) for e in val
+                          if (int(e["k"]), int(e["d"])) == (1, int(demora_larga)) and e.get("demora_efectiva")]
+    out["lat_primera_k1"] = [int(e["elecciones"][0]["latencia"]) for e in val if int(e["k"]) == 1]
+    out["dur_muestra"] = {str(k): [e["dur_muestra"] for e in pr if int(e["k"]) == k and not e["anulado"]]
+                          for k in RD_CARGAS}
+    orden6 = []
+    for e in val:
+        if int(e["k"]) == 6:
+            elegidas_e = {int(x["pos"]) for x in e["elecciones"]}
+            orden6.append([int(r["pos"]) in elegidas_e for r in e["recogidas"]])
+    out["orden6"] = orden6
+    out["primera_cebada"] = {str(k): [bool(e["elecciones"][0]["acierto"]) for e in val if int(e["k"]) == k]
+                             for k in RD_CARGAS}
+    out["posicion_primer_acierto"] = {
+        str(k): [next(j + 1 for j, x in enumerate(e["elecciones"]) if x["acierto"]) for e in val
+                 if int(e["k"]) == k and any(x["acierto"] for x in e["elecciones"])] for k in RD_CARGAS}
+    out["valor_W"] = [e.get("valor_W") for e in pr if e.get("valor_W") is not None]
+    return out
+
+
+def _cmp_rd(d: Sequence[float], alfa: float, margen: float) -> Dict[str, Any]:
+    """``comparar_medias`` con su veredicto; sin datos suficientes (menos de 2 vidas), «sin datos»."""
+    d = [float(x) for x in d]
+    if len(d) < 2:
+        return {"n": len(d), "media": _r(_media(d)), "veredicto": "sin datos"}
+    c = comparar_medias(d, alfa, margen)
+    c["veredicto"] = veredicto_diferencia(c, alfa)
+    return c
+
+
+def _tasa_celdas(vidas: Sequence[Dict[str, Any]], celda: str, num: str, den: str) -> Optional[float]:
+    a = sum(v["celdas"][celda][num] for v in vidas)
+    b = sum(v["celdas"][celda][den] for v in vidas)
+    return a / b if b else None
+
+
+def rd_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[str, Any]]], demora_larga: int,
+               alfa: float = 0.01, umbral: float = RD_U) -> Dict[str, Any]:
+    """Las medidas de §3.2 de un agente sobre sus vidas (``rd_vida``), con la base pareada por vida (la vida i del
+    agente y de la base tienen la misma semilla del aparato) para (a) y (b).
+
+    - (a): K̄(1, 0) del agente menos el de la base, margen 0,15.
+    - (b): ΔK_med = K_med(agente) − K_med(base); pasa si Wilcoxon sobre (ΔK − U) da p < α con media > 0.
+    - (c): C_carga y C_demora (K/k), margen 0,10 cada uno; aparece si aparecen los dos; «no aparece» si alguno no
+      aparece; si no, «sin potencia». Regla de interpretación: la demora efectiva media de las cargas 4 y 6 (D = 4) ≤
+      D_L + la latencia media de la primera elección con carga 1.
+    - PI: (O − E)/errores por vida, margen 0,10.
+    - Anulaciones, omisiones y rachas censuradas por celda; una celda con más del 20 % de anulados o del 10 % de
+      censuradas no cuenta para el hito (0b).
+    Se calcula con K_R (principal) y con K (secundaria)."""
+    celdas = [f"{k},{d}" for k, d in rd_celdas(demora_larga)]
+    res: Dict[str, Any] = {"vidas": len(vidas), "umbral_b": umbral}
+    for med in ("KR", "K"):
+        r: Dict[str, Any] = {}
+        r["K_med"] = _r(_media([v[med]["med"] for v in vidas if v[med]["med"] is not None]))
+        r["celdas"] = {c: _r(_media([v[med]["celdas"][c] for v in vidas if v[med]["celdas"][c] is not None]))
+                       for c in celdas}
+        r["sin_datos_por_celda"] = {c: sum(1 for v in vidas if v[med]["celdas"][c] is None) for c in celdas}
+        if base is not None:
+            pares_a = [(x[med]["a"], y[med]["a"]) for x, y in zip(vidas, base, strict=True)
+                       if x[med]["a"] is not None and y[med]["a"] is not None]
+            r["a"] = _cmp_rd([x - y for x, y in pares_a], alfa, RD_MARGEN_A)
+            pares_b = [(x[med]["med"], y[med]["med"]) for x, y in zip(vidas, base, strict=True)
+                       if x[med]["med"] is not None and y[med]["med"] is not None]
+            db = [x - y for x, y in pares_b]
+            cb = _cmp_rd([x - umbral for x in db], alfa, RD_MARGEN_B)
+            r["b"] = {"delta_media": _r(_media(db)), "n": len(db), "p_menos_U": cb.get("p"),
+                      "media_menos_U": cb.get("media"),
+                      "pasa": bool(cb.get("p") is not None and cb["p"] < alfa and (cb.get("media") or 0) > 0)}
+        cc = _cmp_rd([v[med]["c_carga"] for v in vidas if v[med]["c_carga"] is not None], alfa, RD_MARGEN_C)
+        cd = _cmp_rd([v[med]["c_demora"] for v in vidas if v[med]["c_demora"] is not None], alfa, RD_MARGEN_C)
+        vs = (cc["veredicto"], cd["veredicto"])
+        r["c_carga"], r["c_demora"] = cc, cd
+        r["c"] = APARECE if vs == (APARECE, APARECE) else (NO_APARECE if NO_APARECE in vs else SIN_POTENCIA)
+        res[med] = r
+    dem46 = [x for v in vidas for k in ("4", "6") for x in v["dem_ef"][k]]
+    lat1 = [x for v in vidas for x in v["lat_primera_k1"]]
+    dm, lm = _media(dem46), _media(lat1)
+    res["regla_demora_efectiva"] = {
+        "demora_efectiva_cargas_4_6": _r(dm), "latencia_primera_carga_1": _r(lm), "demora_larga": demora_larga,
+        "dem_ef_1_DL_informacion": _r(_media([x for v in vidas for x in v["dem_ef_1_DL"]])),
+        "interpretable": bool(dm is not None and lm is not None and dm <= demora_larga + lm)}
+    res["pi"] = _cmp_rd([v["pi"] for v in vidas if v["pi"] is not None], alfa, RD_MARGEN_PI)
+    tasas: Dict[str, Any] = {}
+    for c in celdas:
+        ta = _tasa_celdas(vidas, c, "anulados", "ensayos")
+        to = _tasa_celdas(vidas, c, "omisiones", "no_anulados")
+        tc = _tasa_celdas(vidas, c, "censuradas", "validos")
+        t = {"anulados": _r(ta), "omisiones": _r(to), "censuradas": _r(tc),
+             "ensayos": sum(v["celdas"][c]["ensayos"] for v in vidas),
+             "cuenta_para_hito": bool((ta or 0.0) <= RD_MAX_ANULADOS and (tc or 0.0) <= RD_MAX_CENSURADAS)}
+        if base is not None:
+            ba, bo = _tasa_celdas(base, c, "anulados", "ensayos"), _tasa_celdas(base, c, "omisiones", "no_anulados")
+            t["dif_anulados_base"] = _r((ta or 0.0) - (ba or 0.0))
+            t["dif_omisiones_base"] = _r((to or 0.0) - (bo or 0.0))
+        tasas[c] = t
+    res["tasas_por_celda"] = tasas
+    if base is not None:
+        res["max_dif_anulados_base"] = _r(max(abs(t["dif_anulados_base"]) for t in tasas.values()))
+        res["max_dif_omisiones_base"] = _r(max(abs(t["dif_omisiones_base"]) for t in tasas.values()))
+    res["m_por_carga"] = {k: {str(m): sum(1 for v in vidas for x in v["m"][k] if x == m) for m in range(1, int(k) + 1)}
+                          for k in map(str, RD_CARGAS)}
+    res["demora_efectiva_por_carga"] = {k: _r(_media([x for v in vidas for x in v["dem_ef"][k]])) for k in map(str, RD_CARGAS)}
+    res["duracion_muestra_por_carga"] = {k: _r(_media([x for v in vidas for x in v["dur_muestra"][k]]))
+                                         for k in map(str, RD_CARGAS)}
+    o6 = [f for v in vidas for f in v["orden6"] if len(f) == 6]
+    res["acierto_por_orden_recogida_carga6"] = [_r(sum(f[j] for f in o6) / len(o6), 3) if o6 else None for j in range(6)]
+    res["primera_eleccion_cebada"] = {k: _r(_media([float(x) for v in vidas for x in v["primera_cebada"][k]]), 3)
+                                      for k in map(str, RD_CARGAS)}
+    res["posicion_primer_acierto"] = {k: _r(_media([float(x) for v in vidas for x in v["posicion_primer_acierto"][k]]), 3)
+                                      for k in map(str, RD_CARGAS)}
+    vw = [x for v in vidas for x in v["valor_W"]]
+    res["valor_W"] = {"n": len(vw), "media": _r(_media(vw))}
+    return res
+
+
+def rd_margen_tasas(tasas: Dict[str, float], ensayos: Dict[str, int], replicas: int = 100, semilla: int = 0,
+                    cuantil: float = 0.99) -> float:
+    """Condición 0f: el margen M_A (o M_O) es el percentil 99 de la mayor diferencia por celda entre dos agentes con la
+    misma tasa (la de ``main``) y el mismo número de ensayos por celda (``ensayos``), en ``replicas`` réplicas. Cada
+    ensayo de cada agente es un Bernoulli independiente con la tasa de su celda."""
+    import random as _random
+    rng = _random.Random(semilla)
+    maximos = []
+    for _ in range(replicas):
+        mayor = 0.0
+        for c, p in tasas.items():
+            n = int(ensayos[c])
+            if n == 0:
+                continue
+            a = sum(1 for _ in range(n) if rng.random() < p) / n
+            b = sum(1 for _ in range(n) if rng.random() < p) / n
+            mayor = max(mayor, abs(a - b))
+        maximos.append(mayor)
+    maximos.sort()
+    return maximos[min(len(maximos) - 1, int(math.ceil(cuantil * len(maximos))) - 1)]

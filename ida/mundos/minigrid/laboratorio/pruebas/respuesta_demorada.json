@@ -1,0 +1,190 @@
+{
+ "prueba": "respuesta_demorada",
+ "iteracion_diseno": 1,
+ "regla": "Fase 2, paso 0b: respuesta demorada con recogida forzada (win-stay) en un semidiamante de 9 posiciones",
+ "diseno": "datos/evaluacion/fase2_paso0b/DISENO.md (v2, 463eb2e, con las condiciones 0a-0h de 66638e9)",
+ "referentes": [
+  "Olton y Samuelson (1976), laberinto radial: fase forzada (autores, año y procedimiento verificados por fuentes secundarias; título y revista sin verificar, condición 0g)",
+  "Olton y Schlosberg (1978), win-shift frente a win-stay en ratas jóvenes (J. Comp. Physiol. Psychol., 92(4), 609-618)",
+  "Dunnett (1985), igualación demorada a la posición con palancas retráctiles (precedente, no el diseño)"
+ ],
+ "mundo": {
+  "entorno": "IdA-Lab-RespuestaDemorada-v0",
+  "comer": "toggle",
+  "clase_w": "caja",
+  "config": {
+   "forma": "caja",
+   "color": "purple",
+   "reflejado": false,
+   "demora_larga": 48,
+   "ventana": [
+    12,
+    8
+   ],
+   "intervalo": 4,
+   "previos": 8,
+   "bloques": 4,
+   "racion": 0.32,
+   "gasto": 0.04,
+   "nivel_fijado": 50.0,
+   "cota_traslado": 12,
+   "agent_view_size": 9
+  },
+  "geometria": "Sala 11×7; inicio (5,5) mirando al norte; posiciones (5+dx, 5−(4−|dx|)), dx = −4…4; interior de 16 casillas a distancia < 4 del inicio; todo lo demás es pared. Reubicación por traslado pasivo de una casilla por Actuación (nota del implementador, 0bis)."
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 60,
+  "emparejamiento": "la vida k usa Azar(semilla).derivar(k) como semilla del aparato (el mismo horario y las mismas posiciones para todos los agentes); el sintético usa su derivación 7 y la base pareada (sin_memoria) la 8"
+ },
+ "replicas": {
+  "n": 20,
+  "derivacion": "réplica r (0..19) de la semilla s: Azar(Azar(s).derivar(1000000 + r).semilla); su vida k, .derivar(k). Fijada antes de medir (parte 2, R2)."
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "medida_principal": "K_R",
+  "medida_secundaria": "K",
+  "umbral_b": 1.25,
+  "margen_a": 0.15,
+  "margen_c": 0.1,
+  "margen_pi": 0.1,
+  "max_anulados_celda": 0.2,
+  "max_censuradas_celda": 0.1,
+  "prueba": "Wilcoxon de rangos con signo (bilateral, zero_method wilcox) por vida; IC t de la media"
+ },
+ "sinteticos": {
+  "agentes": [
+   "sin_memoria",
+   "busqueda",
+   "busqueda_rotatoria",
+   "un_lugar",
+   "interferencia",
+   "perfecta",
+   "perfecta_lapsos",
+   "decaimiento",
+   "capacidad_2",
+   "capacidad_4",
+   "motiv_nulo",
+   "motiv_cap2",
+   "motiv_cap4",
+   "ruido_cap2",
+   "ruido_cap4"
+  ],
+  "base": "base",
+  "tau_decaimiento": 60.0,
+  "criterio": "cercania",
+  "p_fallo": 0.01,
+  "omision": 0.05
+ },
+ "esperado": {
+  "nota": "Tasas de §3.3 (100 réplicas × 120 vidas, sim_rd2.py, K_R): fracción de réplicas con cada veredicto. Las puertas de R2 (parte 2) son las marcadas en «puertas»; el resto se informa. Margen: 10 puntos.",
+  "margen_tasas": 0.1,
+  "b_pasa": {
+   "sin_memoria": 0.0,
+   "busqueda": 0.0,
+   "busqueda_rotatoria": 0.0,
+   "un_lugar": 0.0,
+   "interferencia": 0.0,
+   "perfecta": 1.0,
+   "perfecta_lapsos": 1.0,
+   "decaimiento": 1.0,
+   "capacidad_2": 1.0,
+   "capacidad_4": 1.0,
+   "motiv_nulo": 0.0,
+   "motiv_cap2": 1.0,
+   "motiv_cap4": 1.0,
+   "ruido_cap2": null,
+   "ruido_cap4": 1.0
+  },
+  "c_aparece": {
+   "sin_memoria": 0.0,
+   "busqueda": 0.0,
+   "busqueda_rotatoria": 0.0,
+   "un_lugar": 1.0,
+   "interferencia": 0.0,
+   "perfecta": 0.0,
+   "perfecta_lapsos": 0.01,
+   "decaimiento": 0.0,
+   "capacidad_2": 1.0,
+   "capacidad_4": 1.0,
+   "motiv_nulo": 0.0,
+   "motiv_cap2": 1.0,
+   "motiv_cap4": 1.0,
+   "ruido_cap2": 1.0,
+   "ruido_cap4": 1.0
+  },
+  "c_no_aparece": {
+   "sin_memoria": 1.0,
+   "busqueda": 1.0,
+   "busqueda_rotatoria": 1.0,
+   "interferencia": 1.0,
+   "perfecta": 1.0,
+   "perfecta_lapsos": 0.99,
+   "decaimiento": 1.0,
+   "motiv_nulo": 1.0
+  },
+  "pi_aparece": {
+   "interferencia": 1.0,
+   "decaimiento": 1.0
+  },
+  "puertas": {
+   "nulos_b_no_pasa": [
+    "sin_memoria",
+    "busqueda",
+    "busqueda_rotatoria",
+    "interferencia",
+    "motiv_nulo"
+   ],
+   "nulos_c_no_aparece": [
+    "sin_memoria",
+    "busqueda",
+    "busqueda_rotatoria",
+    "interferencia",
+    "motiv_nulo"
+   ],
+   "capacidad_b_pasa": [
+    "capacidad_2",
+    "capacidad_4",
+    "motiv_cap2",
+    "motiv_cap4"
+   ],
+   "capacidad_c_aparece": [
+    "capacidad_2",
+    "capacidad_4",
+    "motiv_cap2",
+    "motiv_cap4"
+   ],
+   "perfecta_c_no_aparece": [
+    "perfecta",
+    "perfecta_lapsos"
+   ],
+   "decaimiento_c_no_aparece": [
+    "decaimiento"
+   ]
+  }
+ },
+ "variante_reservada": {
+  "semillas": [
+   5090,
+   5099
+  ],
+  "cambios": {
+   "config": {
+    "forma": "bola",
+    "reflejado": true,
+    "demora_larga": 56
+   },
+   "clase_w": "bola"
+  },
+  "descripcion": "W = «bola», semidiamante reflejado (inicio arriba, mirando al sur), D_L = 56 (DISENO.md §2.7)."
+ }
+}
