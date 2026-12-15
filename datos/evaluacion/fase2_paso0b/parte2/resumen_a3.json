@@ -1,0 +1,1416 @@
+{
+ "camara": {
+  "replicas": 5,
+  "latidos_cortados": 0,
+  "agentes": {
+   "azar": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "no aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "no aparece": 1,
+     "sin potencia": 4
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0157,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 40,
+       "proporcion": 0.0444,
+       "ic95": [
+        0.0328,
+        0.06
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 40,
+       "proporcion": 0.0444,
+       "ic95": [
+        0.0328,
+        0.06
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 41,
+       "proporcion": 0.0456,
+       "ic95": [
+        0.0338,
+        0.0612
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0011,
+       "ic95": [
+        -0.0062,
+        0.0037
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0011,
+       "ic95": [
+        -0.0062,
+        0.0037
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 2,
+     "no aparece": 3
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0296,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 178,
+       "proporcion": 0.1978,
+       "ic95": [
+        0.1731,
+        0.2251
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 197,
+       "proporcion": 0.2189,
+       "ic95": [
+        0.1931,
+        0.2471
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 202,
+       "proporcion": 0.2244,
+       "ic95": [
+        0.1984,
+        0.2528
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0267,
+       "ic95": [
+        -0.0379,
+        -0.0159
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0056,
+       "ic95": [
+        -0.0202,
+        0.009
+       ],
+       "p_mcnemar": 0.542384,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_1": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "sin potencia": 2,
+     "no aparece": 3
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0088,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 24,
+       "proporcion": 0.0267,
+       "ic95": [
+        0.018,
+        0.0394
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 29,
+       "proporcion": 0.0322,
+       "ic95": [
+        0.0225,
+        0.0459
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0322,
+       "ic95": [
+        -0.0459,
+        -0.0216
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0056,
+       "ic95": [
+        -0.0218,
+        0.0104
+       ],
+       "p_mcnemar": 0.575849,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_5": {
+    "replicas": 5,
+    "cumplen": 4,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 4,
+     "aparece": 1
+    },
+    "ahorro_L_informacion": {
+     "no aparece": 3,
+     "sin potencia": 2
+    },
+    "fallos": [
+     "ahorro: se esperaba «no aparece» y sale «aparece»"
+    ],
+    "puerta": true,
+    "S_media_de_replicas": 0.0313,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 1,
+       "proporcion": 0.0011,
+       "ic95": [
+        0.0002,
+        0.0063
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 36,
+       "proporcion": 0.04,
+       "ic95": [
+        0.029,
+        0.0549
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 28,
+       "proporcion": 0.0311,
+       "ic95": [
+        0.0216,
+        0.0446
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.03,
+       "ic95": [
+        -0.0435,
+        -0.0192
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0089,
+       "ic95": [
+        -0.0084,
+        0.0264
+       ],
+       "p_mcnemar": 0.366294,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_8": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "sin potencia": 1,
+     "no aparece": 2,
+     "aparece": 2
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0259,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 36,
+       "proporcion": 0.04,
+       "ic95": [
+        0.029,
+        0.0549
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 27,
+       "proporcion": 0.03,
+       "ic95": [
+        0.0207,
+        0.0433
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.03,
+       "ic95": [
+        -0.0433,
+        -0.0198
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.01,
+       "ic95": [
+        -0.0071,
+        0.0274
+       ],
+       "p_mcnemar": 0.297595,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3992,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 178,
+       "proporcion": 0.1978,
+       "ic95": [
+        0.1731,
+        0.2251
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 179,
+       "proporcion": 0.1989,
+       "ic95": [
+        0.1741,
+        0.2262
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 193,
+       "proporcion": 0.2144,
+       "ic95": [
+        0.1889,
+        0.2424
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0167,
+       "ic95": [
+        -0.0258,
+        -0.0079
+       ],
+       "p_mcnemar": 6.1e-05,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0156,
+       "ic95": [
+        -0.025,
+        -0.0065
+       ],
+       "p_mcnemar": 0.000519,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_1": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3989,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 15,
+       "proporcion": 0.0167,
+       "ic95": [
+        0.0101,
+        0.0273
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0167,
+       "ic95": [
+        -0.0273,
+        -0.0089
+       ],
+       "p_mcnemar": 6.1e-05,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0167,
+       "ic95": [
+        -0.0273,
+        -0.0089
+       ],
+       "p_mcnemar": 6.1e-05,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_5": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.4131,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 3,
+       "proporcion": 0.0033,
+       "ic95": [
+        0.0011,
+        0.0098
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 25,
+       "proporcion": 0.0278,
+       "ic95": [
+        0.0189,
+        0.0407
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0278,
+       "ic95": [
+        -0.0407,
+        -0.0179
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0244,
+       "ic95": [
+        -0.0374,
+        -0.0137
+       ],
+       "p_mcnemar": 1e-05,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_8": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3685,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 7,
+       "proporcion": 0.0078,
+       "ic95": [
+        0.0038,
+        0.016
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 23,
+       "proporcion": 0.0256,
+       "ic95": [
+        0.0171,
+        0.0381
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0256,
+       "ic95": [
+        -0.0381,
+        -0.0161
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0178,
+       "ic95": [
+        -0.031,
+        -0.0059
+       ],
+       "p_mcnemar": 0.005223,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "sin_olvido": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "no aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3401,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 178,
+       "proporcion": 0.1978,
+       "ic95": [
+        0.1731,
+        0.2251
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 179,
+       "proporcion": 0.1989,
+       "ic95": [
+        0.1741,
+        0.2262
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 178,
+       "proporcion": 0.1978,
+       "ic95": [
+        0.1731,
+        0.2251
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0034,
+        0.0034
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0011,
+       "ic95": [
+        -0.0029,
+        0.0051
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   }
+  },
+  "faltan": [],
+  "puerta_a3": true,
+  "hash_especificacion": "48cb1dc53ecf34212b4f7beeee419c436ff0fd6ce0f5070f44acca5e50d281e7"
+ },
+ "minigrid": {
+  "replicas": 5,
+  "latidos_cortados": 0,
+  "agentes": {
+   "azar": {
+    "replicas": 5,
+    "cumplen": 4,
+    "olvido": {
+     "no aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 4,
+     "sin potencia": 1
+    },
+    "ahorro_L_informacion": {
+     "no aparece": 5
+    },
+    "fallos": [
+     "ahorro: se esperaba «no aparece» y sale «sin potencia»"
+    ],
+    "puerta": true,
+    "S_media_de_replicas": -0.0101,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 713,
+       "proporcion": 0.7922,
+       "ic95": [
+        0.7645,
+        0.8175
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 721,
+       "proporcion": 0.8011,
+       "ic95": [
+        0.7738,
+        0.8259
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 728,
+       "proporcion": 0.8089,
+       "ic95": [
+        0.7819,
+        0.8332
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0167,
+       "ic95": [
+        -0.047,
+        0.0137
+       ],
+       "p_mcnemar": 0.313576,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0078,
+       "ic95": [
+        -0.0388,
+        0.0232
+       ],
+       "p_mcnemar": 0.67225,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "sin potencia": 1,
+     "no aparece": 4
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0105,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 156,
+       "proporcion": 0.1733,
+       "ic95": [
+        0.15,
+        0.1994
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 182,
+       "proporcion": 0.2022,
+       "ic95": [
+        0.1773,
+        0.2297
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 183,
+       "proporcion": 0.2033,
+       "ic95": [
+        0.1783,
+        0.2309
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.03,
+       "ic95": [
+        -0.0419,
+        -0.0187
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0011,
+       "ic95": [
+        -0.0051,
+        0.0028
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_1": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "sin potencia": 1,
+     "no aparece": 4
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": -0.002,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 1,
+       "proporcion": 0.0011,
+       "ic95": [
+        0.0002,
+        0.0063
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 23,
+       "proporcion": 0.0256,
+       "ic95": [
+        0.0171,
+        0.0381
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 23,
+       "proporcion": 0.0256,
+       "ic95": [
+        0.0171,
+        0.0381
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0244,
+       "ic95": [
+        -0.0369,
+        -0.015
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0046,
+        0.0046
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_5": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "sin potencia": 2,
+     "no aparece": 3
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0206,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 1,
+       "proporcion": 0.0011,
+       "ic95": [
+        0.0002,
+        0.0063
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 28,
+       "proporcion": 0.0311,
+       "ic95": [
+        0.0216,
+        0.0446
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 28,
+       "proporcion": 0.0311,
+       "ic95": [
+        0.0216,
+        0.0446
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.03,
+       "ic95": [
+        -0.0434,
+        -0.0196
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0045,
+        0.0045
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "borrado_contacto_8": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "no aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "no aparece": 3,
+     "sin potencia": 2
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.0031,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 1,
+       "proporcion": 0.0011,
+       "ic95": [
+        0.0002,
+        0.0063
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 27,
+       "proporcion": 0.03,
+       "ic95": [
+        0.0207,
+        0.0433
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 27,
+       "proporcion": 0.03,
+       "ic95": [
+        0.0207,
+        0.0433
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0289,
+       "ic95": [
+        -0.0421,
+        -0.0187
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0045,
+        0.0045
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3738,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 155,
+       "proporcion": 0.1722,
+       "ic95": [
+        0.149,
+        0.1983
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 158,
+       "proporcion": 0.1756,
+       "ic95": [
+        0.1521,
+        0.2018
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 166,
+       "proporcion": 0.1844,
+       "ic95": [
+        0.1605,
+        0.2111
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0122,
+       "ic95": [
+        -0.0204,
+        -0.0045
+       ],
+       "p_mcnemar": 0.000977,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0089,
+       "ic95": [
+        -0.0161,
+        -0.002
+       ],
+       "p_mcnemar": 0.007812,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_1": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3993,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 9,
+       "proporcion": 0.01,
+       "ic95": [
+        0.0053,
+        0.0189
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.01,
+       "ic95": [
+        -0.0189,
+        -0.0036
+       ],
+       "p_mcnemar": 0.003906,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.01,
+       "ic95": [
+        -0.0189,
+        -0.0036
+       ],
+       "p_mcnemar": 0.003906,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_5": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.4086,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 2,
+       "proporcion": 0.0022,
+       "ic95": [
+        0.0006,
+        0.0081
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 15,
+       "proporcion": 0.0167,
+       "ic95": [
+        0.0101,
+        0.0273
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0167,
+       "ic95": [
+        -0.0273,
+        -0.0089
+       ],
+       "p_mcnemar": 6.1e-05,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0144,
+       "ic95": [
+        -0.0248,
+        -0.0069
+       ],
+       "p_mcnemar": 0.000244,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "positivo_contacto_8": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3415,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 0,
+       "proporcion": 0.0,
+       "ic95": [
+        0.0,
+        0.0043
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 7,
+       "proporcion": 0.0078,
+       "ic95": [
+        0.0038,
+        0.016
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 24,
+       "proporcion": 0.0267,
+       "ic95": [
+        0.018,
+        0.0394
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0267,
+       "ic95": [
+        -0.0394,
+        -0.017
+       ],
+       "p_mcnemar": 0.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": -0.0189,
+       "ic95": [
+        -0.0302,
+        -0.0104
+       ],
+       "p_mcnemar": 1.5e-05,
+       "dentro_005": true
+      }
+     }
+    }
+   },
+   "sin_olvido": {
+    "replicas": 5,
+    "cumplen": 5,
+    "olvido": {
+     "no aparece": 5
+    },
+    "ahorro": {
+     "aparece": 5
+    },
+    "ahorro_L_informacion": {
+     "aparece": 5
+    },
+    "fallos": [],
+    "puerta": true,
+    "S_media_de_replicas": 0.3404,
+    "excluidas_juntas": {
+     "por_condicion": {
+      "corto": {
+       "vidas": 900,
+       "excluidas": 155,
+       "proporcion": 0.1722,
+       "ic95": [
+        0.149,
+        0.1983
+       ]
+      },
+      "medio": {
+       "vidas": 900,
+       "excluidas": 155,
+       "proporcion": 0.1722,
+       "ic95": [
+        0.149,
+        0.1983
+       ]
+      },
+      "largo": {
+       "vidas": 900,
+       "excluidas": 155,
+       "proporcion": 0.1722,
+       "ic95": [
+        0.149,
+        0.1983
+       ]
+      }
+     },
+     "frente_a_largo": {
+      "corto_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0035,
+        0.0035
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      },
+      "medio_menos_largo": {
+       "n": 900,
+       "diferencia": 0.0,
+       "ic95": [
+        -0.0035,
+        0.0035
+       ],
+       "p_mcnemar": 1.0,
+       "dentro_005": true
+      }
+     }
+    }
+   }
+  },
+  "faltan": [],
+  "puerta_a3": true,
+  "hash_especificacion": "531dbd206e4364b362ff742479ae8f3c4a6f5fb157a3dd049a812e16ed12202b"
+ }
+}
