@@ -6,14 +6,15 @@ Orden de un latido:
 3. Core · Sentir (exento de peaje). Después, la preatención de S1 (D5): exenta, también dormido (``Amenaza``
    aprende y estima el peligro en las piezas; ``Saliencia`` pone el arousal).
 4. Plasticidad (D6), un solo gancho ``aprender`` por fases (``Componente.fase_plasticidad``): dentro de
-   ``_aprender``, los del cuerpo y los dueños de lo que se aprende del efecto; el Core aprende del efecto de la acción
-   anterior (el cuarteto ``ei → ef``); después, la fase general.
+   ``_aprender``, la memoria de lo visto (fase «vista»), los del cuerpo y los dueños de lo que se aprende del efecto; el
+   Core aprende del efecto de la acción anterior (el cuarteto ``ei → ef``); después, la fase general.
 5. S1 → S2 → S3, con un único fondo de amplitud y potencia gastado en ese orden. La guillotina
    solo salta por plazo; si salta, se pasa directamente al paso 6.
    (Dormido: parálisis; solo sueño y vigilancia de alarmas.)
 6. Traza de elegibilidad (``marcar_elegibilidad`` de todo lo montado). Core · Actuar (exento): Tribunal → actuador
    del mundo → ``ef["Accion"]``.
 7. Indicadores, memoria rápida (K piezas de mayor arousal) y episodio.
+Fuera del latido (``vivir``), la fase «descanso» (D6): al dormirse y al final de la vida (``Consolidacion``).
 """
 
 import time
@@ -40,6 +41,7 @@ class Organismo:
     # Lo que deja el montaje al nacer (``ida/core/montaje.py``, C3)
     verbos: Set[Verbo]
     regulacion: Regulacion          # CORE.Regulacion (D12): fija frecuencia, amplitud y potencia de cada latido
+    memoria_core: List[Componente]  # CORE.Memoria (D6, D7): Componentes del Core que solo aprenden, fuera de los módulos
     tribunal: Tribunal
     sentir: Modulo
     actuar: Modulo
@@ -85,6 +87,7 @@ class Organismo:
         self._saber_previo: Optional[int] = None     # M6-2: lo que sabía la memoria en el latido anterior
         self.al_dormir: Optional[Callable[["Organismo"], Any]] = None   # callback opcional (persistencia)
         self._corto_plazo: deque[Any] = deque(maxlen=max(0, self.perfil.corto_plazo))
+        self._ctx: Optional[Contexto] = None   # el contexto del último latido (fase «descanso», D6)
 
     @property
     def corto_plazo(self) -> Tuple[Any, ...]:
@@ -127,6 +130,7 @@ class Organismo:
             corto_plazo=tuple(self._corto_plazo),
         )
         onda.fases.append(("percibir", t_percibir, t_percibido))
+        self._ctx = ctx
 
         # 3. Sentir
         with onda.fase("sentir"):
@@ -216,9 +220,9 @@ class Organismo:
         ctx.onda.proponer("Accion", p, autor=AutorCore("Accion"))
 
     def montados(self) -> List[Componente]:
-        """Todos los Componentes montados, en orden determinista: Core (Sentir, Regulación, Actuar), preatención y S1,
-        S2 y S3 por módulos."""
-        return [*self.sentir.componentes, self.regulacion, *self.actuar.componentes, *self.preatencion.componentes,
+        """Todos los Componentes montados, en orden determinista: Core (Sentir, Regulación, Memoria, Actuar), preatención
+        y S1, S2 y S3 por módulos."""
+        return [*self.sentir.componentes, self.regulacion, *self.memoria_core, *self.actuar.componentes, *self.preatencion.componentes,
                 *(c for s in self.sistemas for m in s.modulos for c in m.componentes)]
 
     def _aprenden(self, fase: str) -> List[Componente]:
@@ -230,6 +234,18 @@ class Organismo:
         de ``montados``. Las fases «cuerpo» y «efecto» corren antes, dentro de ``_aprender``."""
         for c in self._aprenden("general"):
             c.aprender(ctx)
+
+    def _descanso(self, momento: str) -> None:
+        """Plasticidad (D6), fase «descanso», fuera del latido: «dormir» (tras el latido en que el soma pasa a dormido) o
+        «final» (al terminar la vida). Con el contexto del último latido y el momento en ``ctx.extra["descanso"]``; sin
+        ningún latido vivido no hay contexto ni nada que consolidar (el búfer diurno y el día solo se llenan latiendo)."""
+        ctx = self._ctx
+        if ctx is None:
+            return
+        ctx.extra["descanso"] = momento
+        for c in self._aprenden("descanso"):
+            c.aprender(ctx)
+        ctx.extra.pop("descanso", None)
 
     def _curiosidad(self, ctx: Contexto) -> None:
         """M6-2: el saber nuevo de este latido (lo que sube ``Memoria.saber_conocido``, más las sorpresas) mueve la
@@ -254,24 +270,9 @@ class Organismo:
             if self._ubicacion_previa and self._ubicacion_previa != ubicacion:
                 self.memoria.registrar_transicion(self._ubicacion_previa, ubicacion, ctx.latido)
             self._ubicacion_previa = ubicacion
-            # Memoria de lo visto (paso 4, B1; memoria de la posición de los objetos): lo que está al alcance, aquí; lo
-            # que se ve lejos, donde el cuerpo sabe que está (``Cuerpo.ubicacion_de``), la instancia más próxima de cada
-            # clase. Lo que está al alcance manda sobre lo lejano de su clase. Sin cuerpo que lo sepa, como antes.
-            cerca: Set[str] = set()
-            lejos: Dict[str, Tuple[float, str]] = {}
-            for e in ctx.onda.ev("Exterocepcion").values():
-                if e.rasgo("lugar") >= 0.5:
-                    continue
-                if e.rasgo("proximidad") >= 0.9:
-                    self.memoria.registrar_donde(e.clase, ubicacion, ctx.latido)
-                    cerca.add(e.clase)
-                    continue
-                donde = ctx.espacio.ubicacion_de(e, ubicacion)
-                if donde and e.rasgo("proximidad") > lejos.get(e.clase, (-1.0, ""))[0]:
-                    lejos[e.clase] = (e.rasgo("proximidad"), donde)
-            for clase, (_, donde) in lejos.items():
-                if clase not in cerca:
-                    self.memoria.registrar_donde(clase, donde, ctx.latido)
+        if self.con_experiencia:
+            for comp in self._aprenden("vista"):   # D6, fase «vista» (Localizacion): la memoria de lo visto (B1)
+                comp.aprender(ctx)
         previa = ctx.onda.ei("Accion").get("Accion")
         if self.con_experiencia and self.memoria.activa:
             for comp in self._aprenden("cuerpo"):   # D6, fase «cuerpo» (D10; cuadrícula: ModeloDirecto, MapaLocal)
@@ -279,10 +280,6 @@ class Organismo:
         if previa is None or not self.con_experiencia:
             return
         c = previa.carga
-        if bool(c.get("exito")) and ubicacion and c["verbo"] in (Verbo.COGER, Verbo.COMER, Verbo.USAR):
-            clase_obj = c.get("obtenido") or c.get("clase") or ""
-            if clase_obj:
-                self.memoria.registrar_donde(clase_obj, ubicacion, ctx.latido)
         verbo, causa = (c["verbo"] if c["verbo"] not in (Verbo.ACECHAR, Verbo.LEER) else None), self._causa_creida(c, ctx.onda, "atribucion")
         for comp in self._aprenden("efecto"):   # D6, fase «efecto»: los dueños de lo que se aprende del efecto (D7; Apetencia:
             comp.aprender(ctx)                  # aliestesia; Requisito: requisitos, intentos y metas)
@@ -470,10 +467,7 @@ class Organismo:
             estaba_dormido = self.soma.dormido
             onda = self.latir()
             if self.soma.dormido and not estaba_dormido:
-                if self.con_experiencia:
-                    self.memoria.consolidar(self.ciclo, reduccion=self.perfil.mecanismos.reduccion)
-                    if self.perfil.mecanismos.consolidacion:
-                        self.memoria.consolidar_dia(self.ciclo)
+                self._descanso("dormir")   # D6, fase «descanso» (Consolidacion): olvido y consolidación al dormirse
                 if self.al_dormir:
                     self.al_dormir(self)
             if al_latir:
@@ -496,8 +490,7 @@ class Organismo:
                 restante = self.perfil.frecuencia_ms / 1000.0 - (time.perf_counter() - t0)
                 if restante > 0:
                     time.sleep(restante)
-        if self.con_experiencia and self.perfil.mecanismos.consolidacion and not self.perfil.duerme:
-            self.memoria.consolidar_dia(self.ciclo)   # mundos sin sueño: al final de la vida o de la partida
+        self._descanso("final")   # D6, fase «descanso» (Consolidacion): en los mundos sin sueño, al final de la vida
         return self.ciclo
 
     @staticmethod

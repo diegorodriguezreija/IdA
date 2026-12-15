@@ -32,7 +32,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -192,7 +192,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -356,7 +356,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -539,7 +539,7 @@ flowchart TB
     PREATENCION_Amenaza["Amenaza ✱"]:::opcional
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -719,7 +719,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>ModeloDirecto · MapaLocal · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · ModeloDirecto · MapaLocal · Requisito"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general

@@ -27,7 +27,7 @@ from ida.nucleo.vocabulario import Verbo
 
 ETAPAS = ("Sentir", "Interpretar", "Reaccionar", "Actuar")
 BARRIDOS = ("reactiva", "activa", "proactiva")
-FASES_PLASTICIDAD = ("cuerpo", "efecto", "general")   # D6: en qué punto del paso «aprender» aprende cada Componente
+FASES_PLASTICIDAD = ("vista", "cuerpo", "efecto", "general", "descanso")   # D6: en qué punto aprende cada Componente
 
 
 SIN_EXPECTATIVA = (Verbo.ACECHAR, Verbo.ESPERAR, Verbo.LEER)   # acciones sin efecto propio que predecir
@@ -133,11 +133,16 @@ class Componente:
 
     # Plasticidad (D6): un único gancho, ``aprender``, que el Core llama en el paso «aprender» de cada latido según la fase
     # que declara el Componente (``FASES_PLASTICIDAD``), en el orden de ``Organismo.montados``:
+    # - «vista»: dentro de ``Organismo._aprender``, con experiencia, tras registrar la transición entre ubicaciones y antes
+    #   de la fase «cuerpo». Hoy: ``Localizacion`` (``CORE.Memoria``), la memoria de lo visto.
     # - «cuerpo»: lo de un cuerpo (D10; el montaje se la pone a todo lo que aporta el cuerpo). Dentro de
     #   ``Organismo._aprender``, con experiencia y memoria activa, antes de aprender del efecto.
     # - «efecto»: el dueño de lo que se aprende del efecto de la acción anterior (D7). Dentro de ``Organismo._aprender``,
     #   solo si hubo acción y con experiencia, antes de que el Core aprenda sus proposiciones.
     # - «general»: después de ``Organismo._aprender`` y ``_contrastar``, en cada latido (también dormido).
+    # - «descanso»: fuera del latido, en ``Organismo.vivir``: al dormirse (tras el latido en que el soma pasa a dormido,
+    #   antes de ``al_dormir``) y al final de la vida, con el contexto del último latido y el momento en
+    #   ``ctx.extra["descanso"]`` («dormir» o «final»). Hoy: ``Consolidacion`` (``CORE.Memoria``).
     # Por defecto no aprende nada.
     fase_plasticidad: str = "general"
 
