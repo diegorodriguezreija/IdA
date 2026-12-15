@@ -121,7 +121,7 @@ La curva de demora y la interferencia proactiva se informan; cuentan como firma 
 - Toda puerta de la fase incluye la regresión de las pruebas de la fase 1 con umbral fijado.
 - Dos iteraciones como máximo; después entra el revisor.
 
-**Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid 63–64; bloque de Crafter por paso 122–124; variantes reservadas desde 5090; fin de fase, MiniGrid 89–92 y Crafter 125–131.
+**Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid 63–64; bloque de Crafter por paso 122–124; variantes reservadas de la respuesta demorada, laboratorio de MiniGrid **5090–5099** y cámara **5100–5109** (escaneadas en el paso 0b el 15/12/2026: no aparecían en el código, la documentación, los tests ni las ramas remotas; se usan una sola vez); fin de fase, MiniGrid 89–92 y Crafter 125–131.
 
 ## Ramas aparcadas (sin fusionar)
 

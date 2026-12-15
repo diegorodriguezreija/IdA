@@ -1,0 +1,93 @@
+mundo lab {'s': 6, 'r': 6, 'D_L': 48, 'intervalo': 4, 'tau_d': 60.0}; lento 2.0; réplicas 100; vidas 120; N 9; celdas [(1, 0), (1, 4), (1, 48), (2, 4), (4, 4), (6, 4)]; U 1.25; P_FALLO 0.01; O0 0.05
+margen de anulaciones M_A (p99 de la mayor diferencia por celda, sin_memoria frente a la base): 0.031; de omisiones M_O: 0.049
+
+sin_memoria
+  K : K_med +0.00 | (b) ΔK -0.00 pasa 0/100 | (a) {'no': 100} | C_carga -0.004 {'no': 100} | C_demora -0.002 {'no': 100} | (c) {'no': 100}
+  KR: K_med -0.00 | (b) ΔK -0.00 pasa 0/100 | (a) {'no': 100} | C_carga -0.002 {'no': 100} | C_demora +0.000 {'no': 100} | (c) {'no': 100}
+  PI -0.000 {'no': 100} | anul 0.025 (máx Δ celda p99 0.031) | omis 0.050 (máx Δ celda p99 0.049)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.67 0.67 0.67 0.67 0.67 0.67
+
+busqueda
+  K : K_med +0.01 | (b) ΔK -0.00 pasa 0/100 | (a) {'no': 100} | C_carga -0.002 {'no': 100} | C_demora -0.001 {'no': 100} | (c) {'no': 100}
+  KR: K_med +0.01 | (b) ΔK +0.01 pasa 0/100 | (a) {'no': 100} | C_carga -0.002 {'no': 100} | C_demora -0.001 {'no': 100} | (c) {'no': 100}
+  PI +0.002 {'no': 98, 'ap': 2} | anul 0.024 (máx Δ celda p99 0.035) | omis 0.050 (máx Δ celda p99 0.042)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.67 0.67 0.66 0.67 0.67 0.67
+
+busqueda_rotatoria
+  K : K_med +0.01 | (b) ΔK +0.00 pasa 0/100 | (a) {'no': 99, 'ap': 1} | C_carga -0.002 {'no': 100} | C_demora -0.003 {'no': 100} | (c) {'no': 100}
+  KR: K_med -0.00 | (b) ΔK +0.00 pasa 0/100 | (a) {'no': 99, 'ap': 1} | C_carga -0.001 {'no': 100} | C_demora -0.000 {'no': 99, 'sp': 1} | (c) {'no': 100}
+  PI +0.001 {'no': 100} | anul 0.025 (máx Δ celda p99 0.033) | omis 0.050 (máx Δ celda p99 0.040)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.67 0.67 0.67 0.67 0.67 0.67
+
+un_lugar
+  K : K_med +0.63 | (b) ΔK +0.62 pasa 0/100 | (a) {'ap': 100} | C_carga +0.608 {'ap': 100} | C_demora +0.889 {'ap': 100} | (c) {'ap': 100}
+  KR: K_med +1.00 | (b) ΔK +1.00 pasa 0/100 | (a) {'ap': 100} | C_carga +0.541 {'ap': 100} | C_demora +0.792 {'ap': 100} | (c) {'ap': 100}
+  PI +0.001 {'no': 100} | anul 0.024 (máx Δ celda p99 0.037) | omis 0.051 (máx Δ celda p99 0.042)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.63 0.62 0.63 0.63 0.62 1.00
+
+interferencia
+  K : K_med +0.00 | (b) ΔK -0.01 pasa 0/100 | (a) {'no': 100} | C_carga -0.000 {'no': 100} | C_demora -0.001 {'no': 99, 'ap': 1} | (c) {'no': 100}
+  KR: K_med +0.00 | (b) ΔK +0.00 pasa 0/100 | (a) {'no': 100} | C_carga +0.000 {'no': 100} | C_demora -0.001 {'no': 99, 'ap': 1} | (c) {'no': 100}
+  PI +0.416 {'ap': 100} | anul 0.025 (máx Δ celda p99 0.040) | omis 0.051 (máx Δ celda p99 0.042)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.67 0.67 0.66 0.66 0.67 0.67
+
+perfecta
+  K : K_med +4.00 | (b) ΔK +3.99 pasa 100/100 | (a) {'ap': 100} | C_carga +0.000 {'no': 100} | C_demora +0.000 {'no': 100} | (c) {'no': 100}
+  KR: K_med +4.00 | (b) ΔK +4.00 pasa 100/100 | (a) {'ap': 100} | C_carga +0.000 {'no': 100} | C_demora +0.000 {'no': 100} | (c) {'no': 100}
+  PI +0.000 {'no': 100} | anul 0.024 (máx Δ celda p99 0.031) | omis 0.050 (máx Δ celda p99 0.042)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 1.00 1.00 1.00 1.00 1.00 1.00
+
+perfecta_lapsos
+  K : K_med +3.32 | (b) ΔK +3.32 pasa 100/100 | (a) {'ap': 100} | C_carga +0.067 {'ap': 99, 'no': 1} | C_demora +0.077 {'ap': 95, 'no': 5} | (c) {'ap': 94, 'no': 6}
+  KR: K_med +3.60 | (b) ΔK +3.60 pasa 100/100 | (a) {'ap': 100} | C_carga -0.001 {'no': 99, 'ap': 1} | C_demora +0.003 {'no': 98, 'ap': 2} | (c) {'no': 99, 'ap': 1}
+  PI +0.002 {'no': 100} | anul 0.024 (máx Δ celda p99 0.031) | omis 0.049 (máx Δ celda p99 0.044)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.93 0.93 0.93 0.93 0.93 0.93
+
+decaimiento
+  K : K_med +1.52 | (b) ΔK +1.51 pasa 95/100 | (a) {'ap': 100} | C_carga +0.343 {'ap': 100} | C_demora -0.008 {'no': 87, 'sp': 12, 'ap': 1} | (c) {'no': 87, 'sp': 12, 'ap': 1}
+  KR: K_med +2.12 | (b) ΔK +2.12 pasa 100/100 | (a) {'ap': 100} | C_carga +0.193 {'ap': 100} | C_demora -0.174 {'no': 100} | (c) {'no': 100}
+  PI +0.138 {'ap': 100} | anul 0.025 (máx Δ celda p99 0.033) | omis 0.050 (máx Δ celda p99 0.045)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.64 0.68 0.71 0.76 0.82 0.89
+
+capacidad_2
+  K : K_med +1.43 | (b) ΔK +1.42 pasa 58/100 | (a) {'ap': 100} | C_carga +0.751 {'ap': 100} | C_demora +0.751 {'ap': 100} | (c) {'ap': 100}
+  KR: K_med +2.00 | (b) ΔK +2.00 pasa 100/100 | (a) {'ap': 100} | C_carga +0.584 {'ap': 100} | C_demora +0.584 {'ap': 100} | (c) {'ap': 100}
+  PI -0.002 {'ap': 1, 'no': 99} | anul 0.024 (máx Δ celda p99 0.035) | omis 0.050 (máx Δ celda p99 0.043)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.57 0.57 0.57 0.57 1.00 1.00
+
+capacidad_4
+  K : K_med +2.80 | (b) ΔK +2.79 pasa 100/100 | (a) {'ap': 100} | C_carga +0.301 {'ap': 100} | C_demora +0.301 {'ap': 100} | (c) {'ap': 100}
+  KR: K_med +3.33 | (b) ΔK +3.33 pasa 100/100 | (a) {'ap': 100} | C_carga +0.167 {'ap': 100} | C_demora +0.167 {'ap': 100} | (c) {'ap': 100}
+  PI -0.002 {'no': 100} | anul 0.025 (máx Δ celda p99 0.033) | omis 0.050 (máx Δ celda p99 0.042)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:6.00 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.40 0.40 1.00 1.00 1.00 1.00
+
+motiv_nulo
+  K : K_med -1.00 | (b) ΔK -1.01 pasa 0/100 | (a) {'no': 100} | C_carga +0.249 {'ap': 100} | C_demora +0.276 {'ap': 100} | (c) {'ap': 100}
+  KR: K_med +0.00 | (b) ΔK +0.01 pasa 0/100 | (a) {'no': 100} | C_carga +0.001 {'no': 100} | C_demora +0.001 {'sp': 6, 'no': 94} | (c) {'no': 100}
+  PI -0.000 {'no': 100} | anul 0.158 (máx Δ celda p99 0.317) | omis 0.278 (máx Δ celda p99 0.329)
+  m medio por carga 1:1.00 2:1.67 4:2.82 6:4.37 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.46 0.46 0.47 0.46 0.46 0.47
+
+motiv_cap2
+  K : K_med +1.46 | (b) ΔK +1.45 pasa 73/100 | (a) {'ap': 100} | C_carga +0.738 {'ap': 100} | C_demora +0.738 {'ap': 100} | (c) {'ap': 100} | frente a motiv_nulo ΔK +2.46 {'pasa': 100}
+  KR: K_med +2.00 | (b) ΔK +2.00 pasa 100/100 | (a) {'ap': 100} | C_carga +0.585 {'ap': 100} | C_demora +0.585 {'ap': 100} | (c) {'ap': 100} | frente a motiv_nulo ΔK +1.99 {'pasa': 100}
+  PI +0.001 {'no': 100} | anul 0.087 (máx Δ celda p99 0.148) | omis 0.164 (máx Δ celda p99 0.196)
+  m medio por carga 1:1.00 2:2.00 4:3.80 6:5.26 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.45 0.45 0.45 0.45 1.00 1.00
+
+motiv_cap4
+  K : K_med +2.84 | (b) ΔK +2.84 pasa 100/100 | (a) {'ap': 100} | C_carga +0.289 {'ap': 100} | C_demora +0.289 {'ap': 100} | (c) {'ap': 100} | frente a motiv_nulo ΔK +3.85 {'pasa': 100}
+  KR: K_med +3.33 | (b) ΔK +3.34 pasa 100/100 | (a) {'ap': 100} | C_carga +0.166 {'ap': 100} | C_demora +0.166 {'ap': 100} | (c) {'ap': 100} | frente a motiv_nulo ΔK +3.33 {'pasa': 100}
+  PI +0.001 {'no': 98, 'ap': 2} | anul 0.054 (máx Δ celda p99 0.094) | omis 0.107 (máx Δ celda p99 0.112)
+  m medio por carga 1:1.00 2:2.00 4:4.00 6:5.85 | demora efectiva (D=4) 1:16.0 2:22.0 4:34.0 6:46.0 | muestra 1:12.0 2:24.0 4:48.0 6:72.0
+  carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.36 0.36 1.00 1.00 1.00 1.00
