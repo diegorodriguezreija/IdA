@@ -41,6 +41,11 @@ Constantes por sistema (O22, ``ida/telemetria/constantes.py``). Cada episodio gu
 ``por_episodio`` y en ``--parcial``) y el JSON da la media por episodio de cada una con su IC 95 % (``constantes``).
 Solo leen: no cambian la vida. ``--sin-constantes`` no las calcula (para medir su coste).
 
+Diagnósticos del aprovechamiento (fase 2, paso 0b, §6.4 de ``datos/evaluacion/fase2_paso0b/DISENO.md``). Solo leen
+(no cambian la vida); explican el mecanismo pero no sustituyen a la medida (la duración de la vida y la Score). Cada
+episodio guarda ``diagnosticos``, ``vivencia`` y ``fraccion_hambre`` en ``por_episodio``, y el JSON da su agregado
+(``diagnosticos``). ``--sin-diagnosticos`` no los calcula. Ver ``DiagnosticosCrafter``.
+
 Uso:
     python herramientas/evaluar_crafter.py --pasos 10000 --semilla 31
     python herramientas/evaluar_crafter.py --verificar-determinismo 2000 --semilla 31 --sin-herencia --sin-estrategias-propias
@@ -52,6 +57,7 @@ Uso:
 
 import argparse
 import math
+import re
 import os
 import random
 import shutil
@@ -120,6 +126,217 @@ def _anotar_atribucion(atribucion: Dict[str, Any], diagnostico: str, reparto: An
     atribucion["credito"][diagnostico] = (s + acierto, n + 1)
 
 
+# --------------------------------------------------------------------------------------------- diagnósticos (§6.4)
+NECESIDADES_DIAG = ("hambre", "sed")       # las de ``Perfil.necesidades`` de Crafter que se diagnostican
+UMBRAL_ALTA = 0.5                          # déficit (Necesidad.deficit) desde el que la necesidad es «alta»
+MOTIVOS_RECORDADOS = (                     # los motivos de una ida a un recurso recordado (§6.4, diagnóstico 3)
+    ("recordado", re.compile(r"volver a (.+?) \(recordado\)")),        # ida/s3/comun.py (acercarse_a_clase)
+    ("mapa", re.compile(r"volver a (.+?) \(mapa, \d+ pasos\)")),        # ida/s3/comun.py (por el mapa)
+    ("orientacion", re.compile(r"orientación: recordar (.+)$")),           # ida/s2/reaccionar/estrategias/recordar_comida.py
+)
+VENTANA_CONSUMO = 5                        # latidos tras una ida en los que su consumo todavía cuenta
+CONSTRUIDOS = {"table": "mesa", "furnace": "horno"}
+LOGRO_CONSTRUIDO = {"mesa": "place_table", "horno": "place_furnace"}
+VISTA_RX, VISTA_RY = 4, 3                  # la vista de Crafter de día (9 × 7 casillas del mapa): lejos = fuera de ella
+
+
+def _media(xs: List[float]) -> Optional[float]:
+    return round(sum(xs) / len(xs), 3) if xs else None
+
+
+def _mediana(xs: List[float]) -> Optional[float]:
+    return round(float(statistics.median(xs)), 3) if xs else None
+
+
+class DiagnosticosCrafter:
+    """Los cuatro diagnósticos de §6.4 de una vida. Solo leen: la Interocepción y la pieza ``Accion`` de cada latido (lo
+    que IdA ya registra) y, para interpretar, la posición del jugador y las mesas y hornos del mapa del motor.
+
+    1. **Recorrido para beber o comer** (por necesidad: hambre con la constante «comida», sed con «agua»). Una búsqueda
+       empieza en el primer latido con déficit > 0 que no es de consumo y acaba en el siguiente consumo (la constante
+       sube). Se guardan los pasos del entorno y las casillas recorridas de cada búsqueda; las abiertas al morir, aparte.
+    2. **Tiempo con sed o hambre altas**: % de latidos y de pasos del entorno con déficit ≥ ``UMBRAL_ALTA``.
+    3. **Idas directas a un recurso recordado**: tramos de latidos seguidos cuya acción lleva uno de los motivos de
+       ``MOTIVOS_RECORDADOS`` hacia la misma clase; acaba en consumo si en el tramo o en los ``VENTANA_CONSUMO`` latidos
+       siguientes hay una acción que no es MOVER sobre esa clase con efecto (delta, algo obtenido o un logro).
+    4. **Vueltas a una mesa o un horno ya construidos**: el jugador vuelve a quedar junto (distancia de Chebyshev ≤ 1, la
+       de fabricar) a una mesa o un horno después de haberlos tenido todos fuera de la vista de día; con uso si en la
+       vuelta hay un USAR con efecto."""
+
+    def __init__(self, org: Any, m: Any) -> None:
+        self.m = m
+        self.nec = {n.nombre: n for n in org.perfil.necesidades if n.nombre in NECESIDADES_DIAG}
+        self.latidos = 0
+        self.pasos_ant = int(m.t)
+        self.pos_ant = self._pos()
+        self.previo: Dict[str, Optional[float]] = dict.fromkeys(self.nec)
+        self.busqueda: Dict[str, Optional[List[int]]] = dict.fromkeys(self.nec)   # [pasos, casillas]
+        self.busquedas: Dict[str, List[List[int]]] = {n: [] for n in self.nec}
+        self.alta_latidos = dict.fromkeys(self.nec, 0)
+        self.alta_pasos = dict.fromkeys(self.nec, 0)
+        self.pasos_total = 0
+        self.ida: Optional[Dict[str, Any]] = None
+        self.idas: List[Dict[str, Any]] = []
+        self.cerca: Dict[str, bool] = dict.fromkeys(CONSTRUIDOS.values(), False)
+        self.lejos: Dict[str, bool] = dict.fromkeys(CONSTRUIDOS.values(), False)
+        self.vuelta: Dict[str, bool] = dict.fromkeys(CONSTRUIDOS.values(), False)
+        self.vueltas = dict.fromkeys(CONSTRUIDOS.values(), 0)
+        self.vueltas_uso = dict.fromkeys(CONSTRUIDOS.values(), 0)
+
+    def _pos(self) -> Tuple[int, int]:
+        p = self.m.jugador.pos
+        return int(p[0]), int(p[1])
+
+    def _construidos(self, pos: Tuple[int, int]) -> Dict[str, Tuple[bool, bool]]:
+        """Por clase (mesa, horno): (alguno junto, alguno en la vista de día)."""
+        w = self.m.env._world
+        salida = dict.fromkeys(CONSTRUIDOS.values(), (False, False))
+        px, py = pos
+        for x in range(px - VISTA_RX, px + VISTA_RX + 1):
+            for y in range(py - VISTA_RY, py + VISTA_RY + 1):
+                if not (0 <= x < w.area[0] and 0 <= y < w.area[1]):
+                    continue
+                c = CONSTRUIDOS.get(str(w[(x, y)][0]))
+                if c is not None:
+                    junto = max(abs(x - px), abs(y - py)) <= 1
+                    salida[c] = (salida[c][0] or junto, True)
+        return salida
+
+    def latir(self, org: Any, onda: Any) -> None:
+        self.latidos += 1
+        pasos = int(self.m.t) - self.pasos_ant
+        self.pasos_ant = int(self.m.t)
+        self.pasos_total += pasos
+        pos = self._pos()
+        movido = int(pos != self.pos_ant)
+        self.pos_ant = pos
+        valores = {n: float(pz.carga["valor"]) for n, pz in onda.ev("Interocepcion").items()
+                   if isinstance(pz.carga.get("valor"), (int, float))}
+        for nombre, nec in self.nec.items():
+            d = nec.deficit(valores)
+            v = min((valores[c] for c in nec.constantes if c in valores), default=None)
+            sube = v is not None and self.previo[nombre] is not None and v > float(self.previo[nombre])  # type: ignore[arg-type]
+            self.previo[nombre] = v
+            b = self.busqueda[nombre]
+            if b is not None:
+                b[0] += pasos
+                b[1] += movido
+                if sube:
+                    self.busquedas[nombre].append(b)
+                    self.busqueda[nombre] = None
+            elif d is not None and d > 0.0 and not sube:
+                self.busqueda[nombre] = [0, 0]
+            if d is not None and d >= UMBRAL_ALTA:
+                self.alta_latidos[nombre] += 1
+                self.alta_pasos[nombre] += pasos
+        a = onda.reactiva.ef.get("Accion", {}).get("Accion")
+        self._idas(a, pasos)
+        self._vueltas(a, pos)
+
+    def _idas(self, a: Any, pasos: int) -> None:
+        motivo = str(a.carga.get("motivo", "")) if a is not None else ""
+        hallado = None
+        for tipo, rx in MOTIVOS_RECORDADOS:
+            r = rx.search(motivo)
+            if r:
+                hallado = (tipo, r.group(1).strip())
+                break
+        ida = self.ida
+        if hallado is not None and ida is not None and ida["clase"] == hallado[1] and ida["tras"] == 0:
+            ida["latidos"] += 1
+            ida["pasos"] += pasos
+            ida["tipos"].add(hallado[0])
+            return
+        if ida is not None and a is not None and not ida["consumo"]:
+            verbo = getattr(a.carga.get("verbo"), "value", str(a.carga.get("verbo", "")))
+            efecto = bool(a.carga.get("delta")) or bool(a.carga.get("obtenido")) or str(a.carga.get("mensaje", "")).startswith("logro")
+            if verbo != "MOVER" and a.carga.get("clase") == ida["clase"] and efecto:
+                ida["consumo"] = True
+        if ida is not None:
+            if hallado is not None or ida["consumo"] or ida["tras"] >= VENTANA_CONSUMO:
+                self.idas.append(ida)
+                self.ida = None
+            else:
+                ida["tras"] += 1
+        if hallado is not None and self.ida is None:
+            self.ida = {"clase": hallado[1], "tipos": {hallado[0]}, "latidos": 1, "pasos": pasos, "consumo": False, "tras": 0}
+
+    def _vueltas(self, a: Any, pos: Tuple[int, int]) -> None:
+        if not any(k in self.m.logros() for k in ("place_table", "place_furnace")):
+            return
+        estado = self._construidos(pos)
+        uso = a is not None and getattr(a.carga.get("verbo"), "value", "") == "USAR" and (
+            bool(a.carga.get("obtenido")) or str(a.carga.get("mensaje", "")).startswith("logro"))
+        for c, (junto, a_la_vista) in estado.items():
+            if junto and not self.cerca[c] and self.lejos[c]:
+                self.vueltas[c] += 1
+                self.vuelta[c] = True
+                self.lejos[c] = False
+            if junto and self.vuelta[c] and uso:
+                self.vueltas_uso[c] += 1
+                self.vuelta[c] = False
+            if not junto:
+                self.vuelta[c] = False
+            if not a_la_vista:
+                self.lejos[c] = True
+            self.cerca[c] = junto
+
+    def cerrar(self) -> Dict[str, Any]:
+        if self.ida is not None:
+            self.idas.append(self.ida)
+            self.ida = None
+        rec = {n: {"busquedas": len(bs), "pasos": [b[0] for b in bs], "casillas": [b[1] for b in bs],
+                   "abierta_al_final": self.busqueda[n] is not None} for n, bs in self.busquedas.items()}
+        alta = {n: {"latidos_pct": round(100.0 * self.alta_latidos[n] / self.latidos, 2) if self.latidos else None,
+                    "pasos_pct": round(100.0 * self.alta_pasos[n] / self.pasos_total, 2) if self.pasos_total else None}
+                for n in self.nec}
+        idas: Dict[str, Dict[str, Any]] = {}
+        for i in self.idas:
+            x = idas.setdefault(i["clase"], {"idas": 0, "con_consumo": 0, "pasos": [], "por_tipo": {}})
+            x["idas"] += 1
+            x["con_consumo"] += int(i["consumo"])
+            x["pasos"].append(i["pasos"])
+            for t in sorted(i["tipos"]):
+                x["por_tipo"][t] = x["por_tipo"].get(t, 0) + 1
+        return {"recorrido": rec, "necesidad_alta": alta, "idas_recordadas": dict(sorted(idas.items())),
+                "vueltas_construidos": {c: {"vueltas": self.vueltas[c], "con_uso": self.vueltas_uso[c]} for c in self.vueltas}}
+
+
+def agregar_diagnosticos(eps: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Agregado de los diagnósticos por episodio (solo los episodios con ``diagnosticos``)."""
+    eps = [e for e in eps if e.get("diagnosticos")]
+    if not eps:
+        return {}
+    rec: Dict[str, Any] = {}
+    for n in NECESIDADES_DIAG:
+        pasos = [x for e in eps for x in e["diagnosticos"]["recorrido"].get(n, {}).get("pasos", [])]
+        cas = [x for e in eps for x in e["diagnosticos"]["recorrido"].get(n, {}).get("casillas", [])]
+        rec[n] = {"busquedas": len(pasos), "pasos_media": _media(pasos), "pasos_mediana": _mediana(pasos),
+                  "casillas_media": _media(cas), "casillas_mediana": _mediana(cas),
+                  "abiertas_al_final": sum(1 for e in eps if e["diagnosticos"]["recorrido"].get(n, {}).get("abierta_al_final"))}
+    alta = {n: {k: _media([e["diagnosticos"]["necesidad_alta"][n][k] for e in eps
+                            if e["diagnosticos"]["necesidad_alta"].get(n, {}).get(k) is not None])
+                for k in ("latidos_pct", "pasos_pct")} for n in NECESIDADES_DIAG}
+    idas: Dict[str, Any] = {}
+    for e in eps:
+        for c, x in e["diagnosticos"]["idas_recordadas"].items():
+            y = idas.setdefault(c, {"idas": 0, "con_consumo": 0, "pasos": [], "por_tipo": {}})
+            y["idas"] += x["idas"]
+            y["con_consumo"] += x["con_consumo"]
+            y["pasos"].extend(x["pasos"])
+            for t, k in x["por_tipo"].items():
+                y["por_tipo"][t] = y["por_tipo"].get(t, 0) + k
+    for y in idas.values():
+        y["pasos_media"] = _media(y.pop("pasos"))
+    vueltas = {c: {"vueltas": sum(e["diagnosticos"]["vueltas_construidos"][c]["vueltas"] for e in eps),
+                   "con_uso": sum(e["diagnosticos"]["vueltas_construidos"][c]["con_uso"] for e in eps),
+                   "episodios_con_construido": sum(1 for e in eps if LOGRO_CONSTRUIDO[c] in e.get("logros", ()))}
+               for c in CONSTRUIDOS.values()}
+    return {"episodios": len(eps), "recorrido": rec, "necesidad_alta_media_por_episodio": alta,
+            "idas_recordadas": dict(sorted(idas.items())), "vueltas_construidos": vueltas,
+            "umbral_alta": UMBRAL_ALTA, "ventana_consumo": VENTANA_CONSUMO}
+
+
 def calcular_crafter_score(tasas_exito: Dict[str, float]) -> float:
     """Calcula Crafter Score = exp(mean(ln(1 + s_i))) - 1 con s_i en %."""
     if not tasas_exito:
@@ -181,6 +398,7 @@ def evaluar(
     piezas_de_mundo: bool = True,
     parcial: Optional[str] = None,
     constantes: bool = True,
+    diagnosticos: bool = True,
 ) -> Dict[str, Any]:
     """``traza``: si se da, se le añade (episodio, latido, verbo, objetivo) de cada acción ejecutada.
     ``plazo_logico``: operaciones por ms de plazo (guillotina lógica); ``None`` = plazo de reloj.
@@ -274,11 +492,15 @@ def evaluar(
             estado: Dict[str, Any] = {"pendiente": None, "onda": None}
             atribucion_ep: Dict[str, Any] = {"pares": {}, "credito": {}}
             const_ep = Constantes(org) if constantes else None
+            diag_ep = DiagnosticosCrafter(org, m) if diagnosticos else None
 
             def anotar(o: Any, onda: Any, ep: int = g + 1, estado: Dict[str, Any] = estado,
-                       atribucion_ep: Dict[str, Any] = atribucion_ep, const_ep: Optional[Constantes] = const_ep) -> None:
+                       atribucion_ep: Dict[str, Any] = atribucion_ep, const_ep: Optional[Constantes] = const_ep,
+                       diag_ep: Optional[DiagnosticosCrafter] = diag_ep) -> None:
                 if const_ep is not None:
                     const_ep.latir(o, onda)
+                if diag_ep is not None:
+                    diag_ep.latir(o, onda)
                 a = onda.reactiva.ef.get("Accion", {}).get("Accion")
                 if traza is not None:
                     traza.append((ep, o.ciclo, str(getattr(a.carga.get("verbo"), "value", "")) if a else "",
@@ -344,6 +566,10 @@ def evaluar(
             }
             if const_ep is not None:
                 ep_info["constantes"] = const_ep.cerrar(org)     # después de vivir: incluye lo aprendido al morir
+            if diag_ep is not None:                              # fase 2, paso 0b (§6.4): solo leen
+                ep_info["diagnosticos"] = diag_ep.cerrar()
+                ep_info["vivencia"] = {k: round(v, 6) for k, v in vivencia.items()}
+                ep_info["fraccion_hambre"] = round(vivencia["fraccion_hambre"], 6)
             episodios.append(ep_info)
 
             if f_parcial is not None:
@@ -449,10 +675,14 @@ def evaluar(
         "por_episodio": [{"pasos": ep["pasos"], "pasos_entorno": ep["pasos_entorno"], "latidos": ep["latidos"],
                           "causa_muerte": ep["causa_muerte"], "causa_creida": ep["causa_creida"], "vivo": ep["vivo"],
                           "recompensa": ep["recompensa"], "logros": sorted(ep["logros"]),
-                          **({"constantes": ep["constantes"]} if "constantes" in ep else {})} for ep in episodios],
+                          **({"constantes": ep["constantes"]} if "constantes" in ep else {}),
+                          **({k: ep[k] for k in ("diagnosticos", "vivencia", "fraccion_hambre")} if "diagnosticos" in ep else {})}
+                         for ep in episodios],
     }
     if constantes:
         res["constantes"] = resumir([ep["constantes"] for ep in episodios])
+    if diagnosticos:
+        res["diagnosticos"] = agregar_diagnosticos([{**ep, "logros": sorted(ep["logros"])} for ep in episodios])
     return res
 
 
@@ -566,6 +796,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="Guillotina lógica: OPS operaciones (llamadas a control_vital) por ms de plazo, en vez de reloj")
     parser.add_argument("--sin-constantes", action="store_true",
                         help="No calcula las constantes por sistema (O22); para medir su coste")
+    parser.add_argument("--sin-diagnosticos", action="store_true",
+                        help="No calcula los diagnósticos del aprovechamiento (fase 2, paso 0b, §6.4)")
     parser.add_argument("--verificar-determinismo", type=int, default=None, metavar="N",
                         help="Ejecuta dos veces los primeros N pasos con la misma configuración y falla si las decisiones difieren")
     parser.add_argument("--semilla-gastada", action="store_true",
@@ -595,6 +827,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         piezas_de_mundo=not args.sin_piezas_de_mundo,
         parcial=args.parcial,
         constantes=not args.sin_constantes,
+        diagnosticos=not args.sin_diagnosticos,
     )
     imprimir_informe(res)
     if args.salida:
