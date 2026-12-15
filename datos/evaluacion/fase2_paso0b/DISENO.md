@@ -59,6 +59,70 @@ Numerados como los puntos de la revisión de la v1.
 
 ---
 
+## 0bis. Condiciones de la aprobación (15/12/2026)
+
+El autor aprueba el diseño v2 (`463eb2e`) con estas condiciones. Se escriben aquí antes de escribir código; donde contradicen el texto de abajo, mandan ellas.
+
+**0a. Ventanas, fijadas con la aritmética de un agente el doble de lento.**
+- En la simulación, una elección cuesta r = 6 pasos en el laboratorio y r = 2 en la cámara (§3.1).
+- Un agente el doble de lento (r = 12 y r = 4) necesita, para las k = 6 elecciones, 6 × 12 = 72 pasos en el laboratorio y 6 × 4 = 24 en la cámara.
+
+| | Laboratorio | Cámara |
+|---|---|---|
+| Ventana de respuesta | **12k + 8** pasos (k = 6: 80 ≥ 72) | **4k + 4** pasos (k = 6: 28 ≥ 24) |
+| Ventana de muestra (misma regla, para no anular más a un agente lento: s = 12 y s = 4) | **12k + 8** | **4k + 4** |
+
+- En el laboratorio, la ventana cuenta desde que el agente queda en el inicio, mirando al norte (§2.2).
+- **Vida, como mucho:**
+  - Laboratorio: por bloque, intervalos 24 + muestras Σ(12k + 8) = 228 + demoras 64 + respuestas 228 + traslados al inicio (≤ 12 pasos cada uno, 2 por ensayo: ≤ 144), es decir, 688. Por vida, 4 × 688 + 8 previos × (4 + 20 + 12) = **3040 pasos**.
+  - Cámara: por bloque, intervalos ≤ 36 + 84 + 40 + 84 = 244. Por vida, 4 × 244 + 8 × (6 + 8) = **1088 pasos**.
+- Lo típico es bastante menos, porque las ventanas se cierran al completarse la muestra o la respuesta.
+
+**0b. Rachas censuradas.** Una celda con más del 10 % de rachas censuradas (parada tras un acierto o fin de ventana) **no cuenta para el hito**, como las celdas con más del 20 % de ensayos anulados.
+
+**0c. Riesgo 2 de §7.1, corregido.** Un agente que recuerda pero elige con ruido da un K_R menor que su memoria. `main` no recuerda las posiciones (§1.5, §1.7), así que el sesgo solo afecta a la rama: es conservador y **endurece el hito**. No es un sesgo igual para la rama y para `main`, como decía §7.1.
+
+**0d. Sintético nuevo: capacidad con elección por otro criterio** (`ruido_cap2`, `ruido_cap4` en `simulaciones/sim_rd2.py`).
+- Es capacidad c (2 y 4) que, mientras le queda algo recordado por elegir, elige con probabilidad 0,3 por otro criterio:
+  - en el laboratorio, por cercanía: la posición del semidiamante más próxima a la última elegida, y la primera, desde el inicio equidistante, al azar;
+  - en la cámara, por el orden de las piezas: la ranura de menor índice.
+- Agotado lo recordado, elige al azar.
+- Simulación (100 réplicas × 120 vidas, mismo comando que §3.3 con `RD_AGENTES=sin_memoria,capacidad_2,capacidad_4,ruido_cap2,ruido_cap4`; salidas `v2_0d_camara_v120.txt` y `v2_0d_lab_v120.txt`):
+
+| Sintético | K_R medio (cámara / laboratorio) | (b) pasa | C_carga | C_demora | (c) |
+|---|---|---|---|---|---|
+| capacidad_2 | 2,00 / 2,00 | 100/100 | +0,584 | +0,584 | ap 100 |
+| **ruido_cap2** | **1,37 / 1,38** | **38/100 / 39/100** | +0,363 | +0,402 | ap 100 |
+| capacidad_4 | 3,33 / 3,33 | 100/100 | +0,167 | +0,167 | ap 100 |
+| **ruido_cap4** | **1,97 / 1,96** | 100/100 | +0,183 | +0,220 | ap 100 |
+
+- **Lectura:**
+  - Con un 30 % de elecciones por otro criterio, K_R cae un 31 % con c = 2 y un 41 % con c = 4. Con c = 2, (b) deja de pasar en unas 6 de cada 10 réplicas; con c = 4 sigue pasando.
+  - (c) sigue apareciendo en todos.
+  - Es el tamaño del sesgo conservador de 0c. La K de la revisión cae menos con c = 4 (2,08 frente a 2,80) y da el mismo resultado de (b) con c = 2 (0 de 100).
+
+**0e. Orden de las elecciones de IdA.** En la línea base se informa, en los ensayos con algún acierto, si las primeras elecciones son posiciones de la muestra: la proporción de ensayos cuya 1.ª elección es una posición cebada, por carga, y la posición del primer acierto dentro de la respuesta.
+
+**0f. Márgenes M_A y M_O.**
+- El procedimiento queda fijado: el percentil 99 de la mayor diferencia por celda entre dos sintéticos con la tasa de anulación y de omisión de `main`, con 120 vidas y 100 réplicas.
+- Las tasas de `main` y los márgenes resultantes se escriben en un commit al terminar la parte 3 de la implementación, antes de que existan datos de ninguna rama con mecanismo (paso 2).
+
+**0g. Cita de Olton y Samuelson (1976).** La referencia probable es «Remembrance of places passed: spatial memory in rats», *Journal of Experimental Psychology: Animal Behavior Processes*, 2, 97–116. La búsqueda del 15/12/2026 no encontró ninguna fuente que la confirme: **queda como no verificada** (título, revista, volumen y páginas). Autores, año y procedimiento siguen verificados por fuentes secundarias (§1.4).
+
+**0h. Semillas 5090–5109.**
+- Siguen anotadas en `docs/HOJA_DE_RUTA.md` (línea 124).
+- Escaneo del 15/12/2026, con la expresión `(^|[^0-9.])(509[0-9]|510[0-9])([^0-9.]|$)`, sin contar este diseño ni la hoja de ruta:
+  - En el código, los documentos y los tests de esta rama y de todas las ramas remotas, todas las coincidencias son ajenas a las semillas: un hash de commit (`08c5095`), contadores de pasos de registros de Crafter (`5100/100000`, `5107/20000`), un decimal (`0,5108`) y el límite superior exclusivo de `range(5080, 5090)` en `tests/test_laboratorio_eleccion.py:158`.
+  - En los campos `semilla`, `semilla_base` y `semillas` de las cabeceras de los 2974 JSON de `datos/`, ninguna.
+- **Libres.**
+
+**Nota del implementador (no es una condición de la aprobación; para la revisión del informe de la parte 1).**
+- La reubicación instantánea del laboratorio (§2.2) haría fallar R1 por construcción. `Core._aprender` registra una transición cada vez que cambia la ubicación (`ida/core/latido.py:271-273`), y `registrar_transicion` no mira la distancia (`ida/nucleo/memoria/lugares.py:66-75`). Un salto al inicio desde una casilla no vecina crea, por tanto, una arista no contigua.
+- **Implementación:** el aparato hace la reubicación como un **traslado pasivo de una casilla por Actuación** por el interior, hasta el inicio, y después un giro pasivo hacia el norte. Mientras dura el traslado, el agente no se mueve por sí mismo. Cada casilla se transduce a la odometría como un desplazamiento pasivo (D22). Así, cada observación consecutiva difiere en una casilla como mucho.
+- Es la misma reubicación de §2.2, hecha de forma contigua. R1 lo comprueba.
+
+---
+
 ## 1. Cómo respondería IdA de `main` hoy
 
 ### 1.1 Qué se guarda del «dónde»
@@ -127,7 +191,7 @@ En el laboratorio, W es una subclase de `_Comedero` (`ida/mundos/minigrid/labora
 - **Dunnett, S. B. (1985).** Comparative effects of cholinergic drugs and lesions of nucleus basalis or fimbria-fornix on delayed matching in rats. *Psychopharmacology*, 87, 357–363.
   - Verificada la referencia. Que este trabajo y los siguientes de Dunnett establecieran el DMTP con palancas retráctiles consta en fuentes que lo citan, no en el artículo, que no he leído.
   - Se cita solo como precedente de la igualación a la posición, que **ya no** es el diseño de este documento.
-- **Olton y Samuelson (1976), el laberinto radial:** autores, año y procedimiento verificados por fuentes secundarias. **Título y revista sin verificar.**
+- **Olton y Samuelson (1976), el laberinto radial:** autores, año y procedimiento verificados por fuentes secundarias. **Título y revista sin verificar.** La referencia probable («Remembrance of places passed: spatial memory in rats», *J. Exp. Psychol.: Anim. Behav. Process.*, 2, 97–116) tampoco se pudo verificar (condición 0g).
 
 ### 1.5 Carga ≥2
 
@@ -580,7 +644,7 @@ Los hechos del motor de Crafter solo se usan para interpretar.
 ### 7.1 Riesgos
 
 1. **Racha censurada.** K_R supone que las paradas vienen tras un error. Si IdA se para tras un acierto, o si se acaba la ventana, R queda truncada y K_R sesgada a la baja. Se registra la proporción de rachas censuradas por versión y carga; si pasa del 10 % en alguna celda, se informa y K_R de esa celda se marca.
-2. **K_R supone que lo recordado se elige primero.** Un agente que recuerda pero elige con ruido da un K_R menor que su memoria. Es un sesgo conservador, igual para la rama y para `main`.
+2. **K_R supone que lo recordado se elige primero.** Un agente que recuerda pero elige con ruido da un K_R menor que su memoria. Corregido por la condición 0c: `main` no recuerda, así que el sesgo solo afecta a la rama y endurece el hito; su tamaño, en 0d.
 3. **Reubicación:** regla de parada (§2.2).
 4. **Márgenes M_A y M_O dependientes de la tasa de base:** regla de recálculo antes de abrir los datos de la rama (§3.3).
 5. **La validación en el mundo** puede no reproducir las tasas del nivel de ensayo (§3.5).

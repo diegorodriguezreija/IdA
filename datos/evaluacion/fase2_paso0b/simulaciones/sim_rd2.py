@@ -23,8 +23,8 @@ comparar_medias = lambda d, a, m: _cmp(d, a, m)
 N = 9
 ALFA = 0.01
 MUNDOS = {   # s: pasos por recogida; r: pasos por elección; D_L: demora larga; tau_d: decaimiento del sintético
-    "camara": {"s": 2, "r": 2, "D_L": 24, "intervalo": 4, "tau_d": 15.0},
-    "lab": {"s": 6, "r": 6, "D_L": 48, "intervalo": 4, "tau_d": 60.0},
+    "camara": {"s": 2, "r": 2, "D_L": 24, "intervalo": 4, "tau_d": 15.0, "criterio": "orden"},
+    "lab": {"s": 6, "r": 6, "D_L": 48, "intervalo": 4, "tau_d": 60.0, "criterio": "cercania"},
 }
 P_FALLO = 0.01       # probabilidad de no recoger una posición de la muestra (igual para todos los agentes)
 O0 = 0.05            # omisión de base al empezar la respuesta (igual para todos)
@@ -127,6 +127,35 @@ class Decaimiento(SinMemoria):
     def recordadas(self, t):
         vivos = [(tp, p) for p, tp in self.mem.items() if self.rng.random() < math.exp(-(t - tp) / self.tau)]
         return [p for tp, p in sorted(vivos, reverse=True)]
+
+
+class CapacidadRuido(Capacidad):
+    """Condición 0d de la aprobación: capacidad c que, antes de agotar lo que recuerda, intercala con probabilidad
+    ``p`` elecciones por otro criterio: por cercanía (laboratorio: las posiciones son los índices del semidiamante, y la
+    más cercana a la última elegida es la de índice más próximo; la primera, desde el inicio equidistante, al azar) o por
+    el orden de las piezas (cámara: la ranura de menor índice). Agotado lo recordado, el resto al azar."""
+    def __init__(self, rng, c, p, criterio):
+        super().__init__(rng, c); self.p, self.criterio = p, criterio
+
+    def orden(self, t):
+        rec = list(reversed(self.alm))
+        disp = list(range(N)); seq = []; ultima = None
+        while disp:
+            pend = [x for x in rec if x in disp]
+            if pend and self.rng.random() >= self.p:
+                x = pend[0]
+            elif pend:
+                if self.criterio == "orden":
+                    x = min(disp)
+                elif ultima is None:
+                    x = self.rng.choice(disp)
+                else:
+                    dmin = min(abs(y - ultima) for y in disp)
+                    x = self.rng.choice([y for y in disp if abs(y - ultima) == dmin])
+            else:
+                x = self.rng.choice(disp)
+            seq.append(x); disp.remove(x); ultima = x
+        return seq
 
 
 class Motivado:
@@ -251,6 +280,8 @@ def agentes(mundo):
         "motiv_nulo": lambda r: Motivado(SinMemoria(r)),
         "motiv_cap2": lambda r: Motivado(Capacidad(r, 2)),
         "motiv_cap4": lambda r: Motivado(Capacidad(r, 4)),
+        "ruido_cap2": lambda r: CapacidadRuido(r, 2, 0.3, mundo["criterio"]),
+        "ruido_cap4": lambda r: CapacidadRuido(r, 4, 0.3, mundo["criterio"]),
     }
 
 
@@ -294,6 +325,8 @@ if __name__ == "__main__":
     lento = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
     U = float(os.environ.get("RD_U", 1.25))
     AG = list(agentes(mundo))
+    if os.environ.get("RD_AGENTES"):
+        AG = [a for a in AG if a in os.environ["RD_AGENTES"].split(",")]
     res = {a: {"b": {"K": 0, "KR": 0}, "bm": {"K": [], "KR": []}, "a": {"K": {}, "KR": {}},
                "cc": {"K": {}, "KR": {}}, "cd": {"K": {}, "KR": {}}, "c": {"K": {}, "KR": {}},
                "ccm": {"K": [], "KR": []}, "cdm": {"K": [], "KR": []}, "kmed": {"K": [], "KR": []},
@@ -302,7 +335,7 @@ if __name__ == "__main__":
                "frente_mot": {"K": {}, "KR": {}}, "frente_motm": {"K": [], "KR": []}} for a in AG}
     for rep in range(R):
         sem = 1000 + rep
-        datos = {a: lote(a, V, sem, mundo, lento, i) for i, a in enumerate(AG)}
+        TODOS = list(agentes(mundo)); datos = {a: lote(a, V, sem, mundo, lento, TODOS.index(a)) for a in AG}
         # la base pareada usa el mismo programa que los agentes: se recalcula con la semilla del programa
         base = [medidas(vida(SinMemoria(random.Random(77 * 100000 + rep * 1000 + i)),
                              random.Random(sem * 100000 + i), mundo, lento), mundo) for i in range(V)]
