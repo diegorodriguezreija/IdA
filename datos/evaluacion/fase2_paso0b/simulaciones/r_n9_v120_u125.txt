@@ -1,0 +1,10 @@
+cargas [2, 4, 6]; réplicas 100, vidas 120, omisión 0.0, N 9, celdas [(1, 0), (1, 4), (1, 24), (2, 4), (4, 4), (6, 4)], reps 4, umbral (b) 1.25
+sin_memoria          K_med -0.28 | (b) ΔK +0.01 pasa 0/100 | (a) {'no': 99, 'aparece': 1} | carga +0.103 {'sinpot': 82, 'aparece': 15, 'no': 3} | PI -0.000 {'no': 100}
+busqueda             K_med -0.29 | (b) ΔK -0.01 pasa 0/100 | (a) {'no': 100} | carga +0.109 {'sinpot': 83, 'aparece': 16, 'no': 1} | PI +0.002 {'no': 99, 'aparece': 1}
+busqueda_rotatoria   K_med -0.28 | (b) ΔK +0.01 pasa 0/100 | (a) {'no': 100} | carga +0.101 {'sinpot': 91, 'no': 1, 'aparece': 8} | PI -0.001 {'no': 100}
+un_lugar             K_med 0.73 | (b) ΔK +1.02 pasa 0/100 | (a) {'aparece': 100} | carga +0.693 {'aparece': 100} | PI -0.001 {'no': 100}
+interferencia        K_med -0.30 | (b) ΔK -0.01 pasa 0/100 | (a) {'no': 99, 'aparece': 1} | carga +0.104 {'sinpot': 82, 'aparece': 17, 'no': 1} | PI +0.394 {'aparece': 100}
+perfecta             K_med 4.00 | (b) ΔK +4.28 pasa 100/100 | (a) {'aparece': 100} | carga +0.000 {'no': 100} | PI +0.000 {'no': 100}
+perfecta_lapsos      K_med 3.65 | (b) ΔK +3.93 pasa 100/100 | (a) {'aparece': 100} | carga -0.008 {'no': 100} | PI -0.001 {'no': 100}
+capacidad_2          K_med 1.52 | (b) ΔK +1.81 pasa 97/100 | (a) {'aparece': 100} | carga +0.668 {'aparece': 100} | PI +0.044 {'aparece': 100}
+capacidad_4          K_med 2.82 | (b) ΔK +3.11 pasa 100/100 | (a) {'aparece': 100} | carga +0.308 {'aparece': 100} | PI +0.109 {'aparece': 100}
