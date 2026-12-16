@@ -1,0 +1,33 @@
+cam_elec_ida_32 laboratorio ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 32
+cam_elec_sinr11_31 laboratorio ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 31
+cam_elec_sinr11_32 laboratorio ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 32
+cam_elec_sinr2_31 laboratorio ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31
+cam_elec_sinr2_32 laboratorio ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32
+cam_ext_ida_31 laboratorio ejecutar --mundo camara --prueba extincion --agente ida --semilla 31
+cam_ext_ida_32 laboratorio ejecutar --mundo camara --prueba extincion --agente ida --semilla 32
+cam_olv_ida_31 laboratorio ejecutar --mundo camara --prueba olvido --agente ida --semilla 31
+cam_olv_ida_32 laboratorio ejecutar --mundo camara --prueba olvido --agente ida --semilla 32
+cam_ape_ida_31 laboratorio ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 31
+cam_ape_ida_32 laboratorio ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 32
+cam_ins_ida_31 laboratorio ejecutar --mundo camara --prueba instinto --agente ida --semilla 31 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_31.json
+cam_ins_ida_32 laboratorio ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_32.json
+mg_elec_ida_31 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --vidas 5
+mg_elec_ida_32 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --vidas 5
+mg_elec_sinr11_31 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 31 --vidas 5
+mg_elec_sinr11_32 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 32 --vidas 5
+mg_elec_sinr2_31 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31 --vidas 5
+mg_elec_sinr2_32 laboratorio ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32 --vidas 5
+mg_ext_ida_31 laboratorio ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 31 --vidas 5
+mg_ext_ida_32 laboratorio ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 32 --vidas 5
+mg_olv_ida_31 laboratorio ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 31 --vidas 5
+mg_olv_ida_32 laboratorio ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 32 --vidas 5
+mg_ins_ida_31 laboratorio ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 31 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_31.json
+mg_ins_ida_32 laboratorio ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 32 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_32.json
+tareas_n1_con minigrid --nivel 1 --episodios 10 --semilla 31
+tareas_n1_sin minigrid --nivel 1 --episodios 10 --semilla 31 --sin-manual
+tareas_n2_con minigrid --nivel 2 --episodios 10 --semilla 31
+tareas_n2_sin minigrid --nivel 2 --episodios 10 --semilla 31 --sin-manual
+tareas_n3_con minigrid --nivel 3 --episodios 10 --semilla 31
+tareas_n3_sin minigrid --nivel 3 --episodios 10 --semilla 31 --sin-manual
+doorkey5_sin minigrid --entorno MiniGrid-DoorKey-5x5-v0 --episodios 50 --semilla 31 --sin-manual
+crafter_31 crafter --pasos 1000 --semilla 31 --sin-herencia
