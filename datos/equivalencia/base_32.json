@@ -1,8 +1,8 @@
 {
-  "commit": "1f4a64bf968dfd47c183484d5292674a8a288ab1",
+  "commit": "20c329fe3d2944551a1026f5e2e97dd18ec9ca48",
   "arbol_limpio": true,
   "versiones": {
-    "python": "3.15.2",
+    "python": "3.15.1",
     "numpy": "2.5.4",
     "crafter": "1.8.3"
   },
@@ -12,9 +12,9 @@
   "latidos": 3000,
   "primitivas_por_latido": 1.037,
   "episodios": 13,
-  "tiempo_segundos": 69.45,
-  "ms_por_paso": 23.15,
-  "ms_por_latido": 23.15,
+  "tiempo_segundos": 62.98,
+  "ms_por_paso": 20.99,
+  "ms_por_latido": 20.99,
   "score": 18.67,
   "score_ci_95": [
     9.51,
@@ -131,7 +131,137 @@
         "s3.estrategias_completadas": 100.0,
         "s3.demostradas": 2,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              18
+            ],
+            "casillas": [
+              8
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 1,
+            "pasos": [
+              25
+            ],
+            "casillas": [
+              14
+            ],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 25.81,
+            "pasos_pct": 25.75
+          },
+          "sed": {
+            "latidos_pct": 25.35,
+            "pasos_pct": 25.32
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 3,
+            "con_consumo": 2,
+            "pasos": [
+              1,
+              1,
+              2
+            ],
+            "por_tipo": {
+              "mapa": 3
+            }
+          },
+          "arbol": {
+            "idas": 9,
+            "con_consumo": 7,
+            "pasos": [
+              1,
+              1,
+              4,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 9
+            }
+          },
+          "carbon": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "hierro": {
+            "idas": 4,
+            "con_consumo": 0,
+            "pasos": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 4
+            }
+          },
+          "mesa": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "piedra": {
+            "idas": 5,
+            "con_consumo": 3,
+            "pasos": [
+              1,
+              1,
+              15,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "recordado": 3,
+              "mapa": 3
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 3,
+            "con_uso": 2
+          },
+          "horno": {
+            "vueltas": 1,
+            "con_uso": 1
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.248848,
+        "fraccion_calma": 0.004608,
+        "fraccion_hambre": 0.082949
+      },
+      "fraccion_hambre": 0.082949
     },
     {
       "pasos": 177,
@@ -167,7 +297,99 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 3,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 28.25,
+            "pasos_pct": 28.18
+          },
+          "sed": {
+            "latidos_pct": 41.81,
+            "pasos_pct": 41.99
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 12,
+            "con_consumo": 5,
+            "pasos": [
+              2,
+              3,
+              1,
+              1,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              6
+            ],
+            "por_tipo": {
+              "mapa": 12
+            }
+          },
+          "mesa": {
+            "idas": 3,
+            "con_consumo": 0,
+            "pasos": [
+              4,
+              1,
+              4
+            ],
+            "por_tipo": {
+              "mapa": 3
+            }
+          },
+          "piedra": {
+            "idas": 6,
+            "con_consumo": 5,
+            "pasos": [
+              1,
+              5,
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 6
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 0,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 2,
+            "con_uso": 1
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.384181,
+        "fraccion_calma": 0.033898,
+        "fraccion_hambre": 0.19774
+      },
+      "fraccion_hambre": 0.19774
     },
     {
       "pasos": 234,
@@ -210,7 +432,142 @@
         "s3.estrategias_completadas": 100.0,
         "s3.demostradas": 3,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 2,
+            "pasos": [
+              32,
+              61
+            ],
+            "casillas": [
+              10,
+              51
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 3,
+            "pasos": [
+              45,
+              1,
+              4
+            ],
+            "casillas": [
+              14,
+              1,
+              3
+            ],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          },
+          "sed": {
+            "latidos_pct": 5.56,
+            "pasos_pct": 5.16
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 11,
+            "con_consumo": 7,
+            "pasos": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              3,
+              5,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 11
+            }
+          },
+          "carbon": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              3
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "hierba": {
+            "idas": 13,
+            "con_consumo": 1,
+            "pasos": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 13
+            }
+          },
+          "mesa": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              3
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "piedra": {
+            "idas": 6,
+            "con_consumo": 6,
+            "pasos": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              3
+            ],
+            "por_tipo": {
+              "mapa": 6
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 2,
+            "con_uso": 2
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.192308,
+        "fraccion_calma": 0.128205,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     },
     {
       "pasos": 257,
@@ -241,7 +598,89 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 0,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              6
+            ],
+            "casillas": [
+              2
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 1,
+            "pasos": [
+              1
+            ],
+            "casillas": [
+              1
+            ],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 37.35,
+            "pasos_pct": 37.84
+          },
+          "sed": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 11,
+            "con_consumo": 1,
+            "pasos": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 11
+            }
+          },
+          "arbol": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 0,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.07393,
+        "fraccion_calma": 0.038911,
+        "fraccion_hambre": 0.178988
+      },
+      "fraccion_hambre": 0.178988
     },
     {
       "pasos": 166,
@@ -282,7 +721,119 @@
         "s3.estrategias_completadas": 100.0,
         "s3.demostradas": 2,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              53
+            ],
+            "casillas": [
+              17
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 4,
+            "pasos": [
+              12,
+              18,
+              1,
+              19
+            ],
+            "casillas": [
+              7,
+              7,
+              1,
+              18
+            ],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          },
+          "sed": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 8,
+            "con_consumo": 7,
+            "pasos": [
+              1,
+              2,
+              2,
+              1,
+              1,
+              2,
+              5,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 8
+            }
+          },
+          "mesa": {
+            "idas": 3,
+            "con_consumo": 0,
+            "pasos": [
+              1,
+              1,
+              8
+            ],
+            "por_tipo": {
+              "mapa": 3
+            }
+          },
+          "piedra": {
+            "idas": 15,
+            "con_consumo": 6,
+            "pasos": [
+              3,
+              1,
+              1,
+              2,
+              1,
+              6,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "por_tipo": {
+              "mapa": 6,
+              "recordado": 9
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 2,
+            "con_uso": 1
+          },
+          "horno": {
+            "vueltas": 2,
+            "con_uso": 1
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.228916,
+        "fraccion_calma": 0.036145,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     },
     {
       "pasos": 165,
@@ -321,7 +872,121 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 2,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              7
+            ],
+            "casillas": [
+              2
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 2,
+            "pasos": [
+              11,
+              95
+            ],
+            "casillas": [
+              6,
+              63
+            ],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 8.48,
+            "pasos_pct": 8.43
+          },
+          "sed": {
+            "latidos_pct": 5.45,
+            "pasos_pct": 6.18
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 5,
+            "con_consumo": 4,
+            "pasos": [
+              5,
+              3,
+              2,
+              1,
+              5
+            ],
+            "por_tipo": {
+              "mapa": 5
+            }
+          },
+          "carbon": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "mesa": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "piedra": {
+            "idas": 17,
+            "con_consumo": 3,
+            "pasos": [
+              10,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5
+            ],
+            "por_tipo": {
+              "mapa": 17
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.163636,
+        "fraccion_calma": 0.012121,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     },
     {
       "pasos": 240,
@@ -352,7 +1017,142 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 1,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              215
+            ],
+            "casillas": [
+              204
+            ],
+            "abierta_al_final": false
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 45.83,
+            "pasos_pct": 45.87
+          },
+          "sed": {
+            "latidos_pct": 56.67,
+            "pasos_pct": 56.61
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 57,
+            "con_consumo": 3,
+            "pasos": [
+              4,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 57
+            }
+          },
+          "mesa": {
+            "idas": 2,
+            "con_consumo": 0,
+            "pasos": [
+              3,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 2
+            }
+          },
+          "vaca": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "orientacion": 1
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.358333,
+        "fraccion_calma": 0.0,
+        "fraccion_hambre": 0.391667
+      },
+      "fraccion_hambre": 0.391667
     },
     {
       "pasos": 531,
@@ -395,7 +1195,158 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 2,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 2,
+            "pasos": [
+              25,
+              317
+            ],
+            "casillas": [
+              8,
+              104
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 15,
+            "pasos": [
+              3,
+              10,
+              5,
+              1,
+              21,
+              140,
+              15,
+              1,
+              1,
+              9,
+              5,
+              1,
+              3,
+              3,
+              16
+            ],
+            "casillas": [
+              2,
+              5,
+              3,
+              0,
+              16,
+              37,
+              13,
+              0,
+              0,
+              5,
+              3,
+              1,
+              1,
+              1,
+              15
+            ],
+            "abierta_al_final": false
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 63.47,
+            "pasos_pct": 62.92
+          },
+          "sed": {
+            "latidos_pct": 5.46,
+            "pasos_pct": 5.35
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 11,
+            "con_consumo": 1,
+            "pasos": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1
+            ],
+            "por_tipo": {
+              "orientacion": 11
+            }
+          },
+          "arbol": {
+            "idas": 5,
+            "con_consumo": 5,
+            "pasos": [
+              2,
+              2,
+              3,
+              3,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 5
+            }
+          },
+          "hierba": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              2
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "mesa": {
+            "idas": 3,
+            "con_consumo": 0,
+            "pasos": [
+              1,
+              10,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 3
+            }
+          },
+          "piedra": {
+            "idas": 4,
+            "con_consumo": 4,
+            "pasos": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 4
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 1
+          },
+          "horno": {
+            "vueltas": 2,
+            "con_uso": 1
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.06403,
+        "fraccion_calma": 0.011299,
+        "fraccion_hambre": 0.46516
+      },
+      "fraccion_hambre": 0.46516
     },
     {
       "pasos": 172,
@@ -434,7 +1385,97 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 3,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              59
+            ],
+            "casillas": [
+              34
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          },
+          "sed": {
+            "latidos_pct": 42.44,
+            "pasos_pct": 41.99
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 6,
+            "con_consumo": 3,
+            "pasos": [
+              2,
+              1,
+              2,
+              1,
+              7,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 5,
+              "recordado": 2
+            }
+          },
+          "carbon": {
+            "idas": 3,
+            "con_consumo": 1,
+            "pasos": [
+              3,
+              1,
+              3
+            ],
+            "por_tipo": {
+              "mapa": 3
+            }
+          },
+          "piedra": {
+            "idas": 5,
+            "con_consumo": 5,
+            "pasos": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "por_tipo": {
+              "mapa": 5
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 1,
+            "con_uso": 1
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.459302,
+        "fraccion_calma": 0.005814,
+        "fraccion_hambre": 0.203488
+      },
+      "fraccion_hambre": 0.203488
     },
     {
       "pasos": 253,
@@ -466,7 +1507,93 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 1,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 1,
+            "pasos": [
+              67
+            ],
+            "casillas": [
+              4
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 14.62,
+            "pasos_pct": 14.34
+          },
+          "sed": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 4,
+            "con_consumo": 1,
+            "pasos": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 4
+            }
+          },
+          "arbol": {
+            "idas": 6,
+            "con_consumo": 3,
+            "pasos": [
+              1,
+              1,
+              2,
+              3,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 6
+            }
+          },
+          "mesa": {
+            "idas": 1,
+            "con_consumo": 0,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 0,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.142292,
+        "fraccion_calma": 0.118577,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     },
     {
       "pasos": 228,
@@ -499,7 +1626,78 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 1,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 2,
+            "pasos": [
+              38,
+              32
+            ],
+            "casillas": [
+              3,
+              4
+            ],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          },
+          "sed": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 2,
+            "con_consumo": 1,
+            "pasos": [
+              3,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 2
+            }
+          },
+          "arbol": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              1
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 0,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.20614,
+        "fraccion_calma": 0.004386,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     },
     {
       "pasos": 182,
@@ -535,7 +1733,83 @@
         "s3.estrategias_completadas": 100.0,
         "s3.demostradas": 2,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 30.77,
+            "pasos_pct": 30.85
+          },
+          "sed": {
+            "latidos_pct": 43.41,
+            "pasos_pct": 44.15
+          }
+        },
+        "idas_recordadas": {
+          "arbol": {
+            "idas": 10,
+            "con_consumo": 5,
+            "pasos": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              1,
+              1,
+              3,
+              3,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 10
+            }
+          },
+          "piedra": {
+            "idas": 4,
+            "con_consumo": 2,
+            "pasos": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "por_tipo": {
+              "mapa": 4
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 1,
+            "con_uso": 1
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.587912,
+        "fraccion_calma": 0.016484,
+        "fraccion_hambre": 0.225275
+      },
+      "fraccion_hambre": 0.225275
     },
     {
       "pasos": 178,
@@ -567,7 +1841,71 @@
         "s3.estrategias_completadas": null,
         "s3.demostradas": 0,
         "s3.refutadas": 0
-      }
+      },
+      "diagnosticos": {
+        "recorrido": {
+          "hambre": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          },
+          "sed": {
+            "busquedas": 0,
+            "pasos": [],
+            "casillas": [],
+            "abierta_al_final": true
+          }
+        },
+        "necesidad_alta": {
+          "hambre": {
+            "latidos_pct": 26.97,
+            "pasos_pct": 27.37
+          },
+          "sed": {
+            "latidos_pct": 0.0,
+            "pasos_pct": 0.0
+          }
+        },
+        "idas_recordadas": {
+          "agua": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              3
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          },
+          "arbol": {
+            "idas": 1,
+            "con_consumo": 1,
+            "pasos": [
+              3
+            ],
+            "por_tipo": {
+              "mapa": 1
+            }
+          }
+        },
+        "vueltas_construidos": {
+          "mesa": {
+            "vueltas": 0,
+            "con_uso": 0
+          },
+          "horno": {
+            "vueltas": 0,
+            "con_uso": 0
+          }
+        }
+      },
+      "vivencia": {
+        "fraccion_miedo": 0.224719,
+        "fraccion_calma": 0.0,
+        "fraccion_hambre": 0.0
+      },
+      "fraccion_hambre": 0.0
     }
   ],
   "constantes": {
@@ -703,5 +2041,119 @@
       "n": 13,
       "unidad": "proposiciones"
     }
+  },
+  "diagnosticos": {
+    "episodios": 13,
+    "recorrido": {
+      "hambre": {
+        "busquedas": 13,
+        "pasos_media": 71.538,
+        "pasos_mediana": 38.0,
+        "casillas_media": 34.692,
+        "casillas_mediana": 8.0,
+        "abiertas_al_final": 12
+      },
+      "sed": {
+        "busquedas": 26,
+        "pasos_media": 17.923,
+        "pasos_mediana": 7.0,
+        "casillas_media": 9.115,
+        "casillas_mediana": 4.0,
+        "abiertas_al_final": 12
+      }
+    },
+    "necesidad_alta_media_por_episodio": {
+      "hambre": {
+        "latidos_pct": 21.658,
+        "pasos_pct": 21.658
+      },
+      "sed": {
+        "latidos_pct": 17.396,
+        "pasos_pct": 17.442
+      }
+    },
+    "idas_recordadas": {
+      "agua": {
+        "idas": 32,
+        "con_consumo": 7,
+        "por_tipo": {
+          "mapa": 21,
+          "orientacion": 11
+        },
+        "pasos_media": 1.281
+      },
+      "arbol": {
+        "idas": 132,
+        "con_consumo": 51,
+        "por_tipo": {
+          "mapa": 131,
+          "recordado": 2
+        },
+        "pasos_media": 1.53
+      },
+      "carbon": {
+        "idas": 6,
+        "con_consumo": 3,
+        "por_tipo": {
+          "mapa": 6
+        },
+        "pasos_media": 2.0
+      },
+      "hierba": {
+        "idas": 14,
+        "con_consumo": 2,
+        "por_tipo": {
+          "mapa": 14
+        },
+        "pasos_media": 1.071
+      },
+      "hierro": {
+        "idas": 4,
+        "con_consumo": 0,
+        "por_tipo": {
+          "mapa": 4
+        },
+        "pasos_media": 1.25
+      },
+      "mesa": {
+        "idas": 15,
+        "con_consumo": 0,
+        "por_tipo": {
+          "mapa": 15
+        },
+        "pasos_media": 2.733
+      },
+      "piedra": {
+        "idas": 62,
+        "con_consumo": 34,
+        "por_tipo": {
+          "recordado": 12,
+          "mapa": 51
+        },
+        "pasos_media": 1.823
+      },
+      "vaca": {
+        "idas": 1,
+        "con_consumo": 0,
+        "por_tipo": {
+          "orientacion": 1
+        },
+        "pasos_media": 1.0
+      }
+    },
+    "vueltas_construidos": {
+      "mesa": {
+        "vueltas": 11,
+        "con_uso": 5,
+        "episodios_con_construido": 10
+      },
+      "horno": {
+        "vueltas": 10,
+        "con_uso": 7,
+        "episodios_con_construido": 6
+      }
+    },
+    "umbral_alta": 0.5,
+    "ventana_consumo": 5
   }
 }
