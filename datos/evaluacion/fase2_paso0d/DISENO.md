@@ -1,8 +1,9 @@
-# Fase 2, paso 0d: las decisiones por encuentro, a una tasa por latido. Diseño (iteración 2, segunda parada)
+# Fase 2, paso 0d: las decisiones por encuentro, a una tasa por latido. Diseño (iteración 2, aprobado)
 
 > Encargo 20, 16/12/2026. Rama `conducta/tasa-por-latido`, desde `main` `d528a08`.
 > - **Iteración 1** (`f16c70d`): la tasa continua con conservación de la propensión. Se paró en D6 y quedó descartada por la respuesta del director (apartado 11).
 > - **Iteración 2** (este documento): «el no caduca» (renovación), con las decisiones del director del 16/12/2026.
+> - **Aprobación (16/12/2026):** el director aprueba el diseño con cinco decisiones, escritas aquí antes de medir y marcadas **[APROBADO 16/12]**: la resolución de los conflictos de P2c, la liberación por plazo, P2a en el laboratorio, el olvido del laboratorio entero en P3 y P4 como comprobación de identidad.
 > - Este documento no toca `ida/`.
 > - **Ejecuciones:** la simulación a nivel de ensayo (`sim_ensayo.py`) y el inventario de encuentros con un trazador de solo lectura sobre el código de `main` (`traza_encuentros.py`, apartado 6.3).
 
@@ -12,7 +13,7 @@
   - Con x constante: P(sin respuesta en un encuentro continuo de D latidos) = (1 − x)^⌈D/τ⌉.
 - **Escala (D4):** τ = `Perfil.latidos_por_episodio` = 6. Es la cota superior de la unidad de experiencia y un compromiso declarado para conservar la identidad con `main`.
 - **Identidad (D2.5):** en los encuentros de τ latidos o menos, el número y el orden de las extracciones de `ctx.azar` son los de `main`, y la conducta también. Se demuestra con el código.
-  - **Una condición:** la liberación del «sí» por el Tribunal tiene que respetar el mismo plazo **[PROPUESTA, D2.3]**.
+  - **Una condición:** la liberación del «sí» por el Tribunal respeta el mismo plazo **[APROBADO 16/12, D2.3]**.
 - **Puertas:** P2 se sustituye por P2a (el vacío de la elección no empeora), P2b (tests del mecanismo) y P2c (el beneficio, en el piloto de la cámara con el aparato de la respuesta demorada, antes de fusionar).
 - **Motivo de esta parada (P2c):** la combinación de ramas para P2c tiene **conflictos fuera de los ficheros del aparato**: `.gitignore`, `docs/HOJA_DE_RUTA.md` y `herramientas/laboratorio_estadistica.py`.
   - Los tres son de adyacencia: los dos lados añaden en el mismo punto, sin tocar lo del otro.
@@ -69,11 +70,11 @@ Para cada clave, en cada consulta:
 - **Consumar:** al comer, la cosa se retira (en la cámara), o pasa a creerse comestible y el hábito deja de consultarse (`alimentarse.py:118`: el hábito solo se consulta si `comestible(o)` es falso). El encuentro termina por el paso 2.
 - **Perder la cosa de vista:** la clave deja de consultarse.
 
-### 2.3. Liberación por el Tribunal **[PROPUESTA para conservar la identidad]**
+### 2.3. Liberación por el Tribunal **[APROBADO 16/12]**
 
 - **La comprobación.** En cada latido del encuentro posterior al sorteo (`ctx.latido > t_sorteo`), se mira la `Accion` ejecutada en el latido anterior, `ctx.onda.ei("Accion")`, el mismo dato que usan `Estrategia.reactiva` (`ida/sistemas/estrategia.py:63-65`) y el Tribunal (`ida/core/actuar/tribunal.py:94-99`).
 - **Cuándo se suelta.** Si su `origen.estrategia` no está vacío y no es una pieza de esta estrategia, el «sí» queda **soltado**. Las piezas propias tienen el id `"{sistema}:alimentarse:{impulso}"` (`ida/nucleo/estrategia.py:216`). Un ESPERAR «sin candidatos» tiene el origen vacío y no suelta nada.
-- **[PROPUESTA] Un «sí» soltado se vuelve a sortear cuando se cumple su plazo** (`t_sorteo + τ`), o enseguida si el plazo ya se cumplió. Es decir:
+- **[APROBADO 16/12] Un «sí» soltado se vuelve a sortear cuando se cumple su plazo de τ latidos, no en el latido siguiente.** El motivo es conservar la identidad con `main` en los encuentros cortos (2.5). Se vuelve a sortear (`t_sorteo + τ`), o enseguida si el plazo ya se cumplió. Es decir:
   - en un encuentro largo, al volver tras huir, se empieza de nuevo, como pide la decisión 2;
   - en los primeros τ latidos no se vuelve a sortear.
 - **Por qué no la versión literal** (sortear en el latido siguiente a la liberación): esa versión rompería la identidad con `main` en los encuentros cortos en los que el Tribunal ejecuta otra estrategia mientras el «sí» sigue en pie. En `main`, ese «sí» se mantiene todo el encuentro.
@@ -264,10 +265,12 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 - **Si alguno pasa:** se mide con 60 vidas (semillas 31 y 32). Puerta: vacío de la rama ≤ vacío de `main` + 5 pp.
 - **Aplicado:**
   - **Cámara: se cumple por identidad.** En 6.3, D máximo es 4 en 60 vidas por condición. La identidad se confirma además en la medición de P3 (la elección de la cámara, idéntica a `rama2`).
-  - **Laboratorio de MiniGrid [PROPUESTA: la regla se extiende a este mundo]:** hay encuentros largos de hábito (6.3), así que se mide. Condición «normal», 60 vidas, rama y `main` en la misma ejecución.
-    - Con un trazador de solo lectura, copia de `traza_eleccion_camara.py` del 0b generalizada al laboratorio, que lee `_encuentros` y los ensayos.
-    - La rama se traza en la misma ejecución de P3.
-    - `main` (`--condiciones normal`) se traza aparte.
+  - **Laboratorio de MiniGrid [APROBADO 16/12]:** hay encuentros largos de hábito (6.3), así que se mide. **Puerta: vacío de la rama ≤ vacío de `main` + 5 pp.**
+    - Muestra: las mismas 60 vidas de la elección del laboratorio de P3, condición «normal», sin vidas extra. Rama y `main` en la misma ejecución.
+    - Trazador de solo lectura `traza_p2a.py`. Envuelve `laboratorio.vida_ida` para añadir un `al_latir` que lee la ventana abierta y la confianza del activo, y `_sorteo`, que lee las decisiones del hábito sin cambiarlas.
+    - **Definición en la traza** (la del 0b, generalizada):
+      - el universo son las ventanas de la fase A con al menos una comida previa del activo y una confianza del activo < 0,5 en su primer latido con algún objeto de la elección a la vista;
+      - **vacío** es la proporción de esas ventanas en las que el hábito del activo se consultó y no dio «sí» en ningún latido. En el 0b, un sorteo sin consulta en el primer latido no contaba como «no»; aquí tampoco.
 - **Definición del vacío** (`analiza_eleccion_camara.py` del 0b), condición «normal», fase A:
   - **universo:** las ventanas con al menos una comida previa del activo y una confianza de NUTRITIVO del activo < 0,5 en su primer latido;
   - **vacío:** la proporción en la que, en ningún latido de la ventana, la decisión del hábito sobre la clase del activo es «sí». En `main`, 84/201 en la cámara.
@@ -276,7 +279,7 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 1. el «no» se vuelve a sortear a los τ latidos, y no antes;
 2. un reencuentro tras un hueco sortea como en `main`, sin heredar el plazo;
 3. el «sí» persiste hasta consumar o hasta perder la cosa de vista;
-4. si el Tribunal ejecuta otra estrategia, el compromiso se suelta y el «sí» se vuelve a sortear al cumplirse su plazo (2.3);
+4. si el Tribunal ejecuta otra estrategia, el compromiso se suelta y el «sí» se vuelve a sortear al cumplirse su plazo de τ latidos, no en el latido siguiente (2.3, aprobado);
 5. con el interruptor apagado, el sorteo es el de `main`: misma secuencia de decisiones y de extracciones que el código de `main`, en una secuencia de consultas con huecos;
 6. identidad en los encuentros de τ latidos o menos: con el interruptor encendido y apagado, misma secuencia de decisiones y de extracciones;
 7. una sola extracción por clave y latido aunque se consulte varias veces.
@@ -284,7 +287,8 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 **P2c. El beneficio, ANTES de fusionar.** La puerta y su previsión quedan escritas aquí antes de medir.
 - **Dónde:**
   - en `F:\code\tmp\fase2_paso0d\p2c\`, dos worktrees de medición aparte, sin commit ni push: la rama (con la implementación) + `origin/mundo/respuesta-demorada`, y `main` + `origin/mundo/respuesta-demorada`, como contraste en la misma ejecución;
-  - resolución de los conflictos, plan del apartado 8.
+  - resolución de los conflictos, plan del apartado 8 **[APROBADO 16/12]**. Solo en el worktree de medición, sin commit ni push. El parche de la resolución se guarda en `datos/evaluacion/fase2_paso0d/`.
+  - Al terminar, `git worktree remove` sin `--force`. Si no se deja borrar, se informa.
 - **Qué:** solo el piloto de los ensayos previos, con las reglas del 0b:
   - `herramientas/laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla {31,32} --vidas 30 --plazo-logico 40 --piloto 20`, y `laboratorio_rd.py piloto --datos <carpeta>`;
   - la alimentación en 20 y τ = 6 congelado (el aparato no cambia `latidos_por_episodio`).
@@ -299,30 +303,27 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 - **Puerta:** mismos veredictos que `main`; cada firma que en `main` da «aparece» conserva al menos el 50 % de su magnitud; 60 vidas por celda.
 - **Fuera de la puerta:** la ventaja del instinto de la cámara (F1-12) solo se informa.
 - **Línea base de `main`:** los datos de `datos/evaluacion/fase2_paso0c/iteracion2/rama2/`, de código de conducta igual a `main` (`ce92040`, fusionado en `20c329f`).
-  - Lo que no esté allí se mide con `main` en la misma ejecución. Es el caso del olvido del laboratorio de MiniGrid, si entra.
+  - **[APROBADO 16/12] En las cuatro pruebas del laboratorio que entran, `main` se mide en la misma ejecución**, en un worktree de `origin/main` (`F:\code\tmp\fase2_paso0d\wt_main`, sin commits). `rama2/` queda como referencia histórica.
 - **Las pruebas sin encuentros largos en el inventario no entran**, pero se comprueba su identidad: 10 vidas, las mismas semillas de desarrollo, `main` frente a la rama, trayectorias idénticas (`compara_identico.py` del 0c). Es la regla de la decisión 6 aplicada a todas.
 
 **Lo que entra, según 6.3** (60 vidas por celda, semillas 31 y 32):
 
 | Prueba | Agentes | Por qué | Línea base de `main` |
 |---|---|---|---|
-| Laboratorio, extinción con elección (adquisición, extinción, recuperación) | `ida`, `sin_r2` | Encuentros largos de hábito | `rama2/` |
+| Laboratorio, extinción con elección (adquisición, extinción, recuperación) | `ida`, `sin_r2` | Encuentros largos de hábito | En la misma ejecución |
 | Laboratorio, extinción clásica | `ida` | Encuentros largos de hábito | En la misma ejecución (no está en `rama2/`) |
-| Laboratorio, olvido (R10) | `ida` | **[PROPUESTA] Entra entero.** En 10 vidas, D máximo = 6 = τ, en el límite: más vidas pueden dar D = 7. Cabe en el presupuesto (apartado 9) | En la misma ejecución |
+| Laboratorio, olvido (R10) | `ida` | **[APROBADO 16/12] Entra entero.** En 10 vidas, D máximo = 6 = τ, en el límite | En la misma ejecución |
 
 **Identidad, 10 vidas** (lives 1–5 de 31 y de 32, rama frente a `main` medidos en la misma ejecución):
 - cámara: elección (`ida`, `sin_r11`, `sin_r2`), extinción clásica, olvido, apetito específico e instinto (con los legados de `rama2/`);
 - laboratorio: elección `sin_r11` e instinto (con los legados de `rama2/`).
 - Cualquier diferencia para el paso y se diagnostica.
 
-**P4.** DoorKey-5x5 sin manual, no inferior a `main`.
-- Semillas 65–66, una sola vez, 1400 episodios por semilla (2800 pares), margen −5 pp, `resumen_minigrid.py pareada`. Aprobado (decisión 10).
-- Potencia: `n = (1,96 + 1,75)² · d / 0,05²` (`herramientas/resumen_minigrid.py:24`), con p = 0,54 de `main` y d = 2p(1 − p).
-- INFERIOR o NO CONCLUYENTE: el paso no pasa.
-- **Previsión desde el inventario:** DoorKey-5x5 sin manual no hace ninguna consulta con 0 < x < 1 (6.3, 50 episodios), así que se espera **idéntico** a `main`.
-  - Se mide tal como está aprobado.
-  - **Pregunta para el autor:** si prefiere, sustituirla por una comprobación de identidad (más barata), con esta lectura como motivo.
-- **Antes de medir se comprueba** que las semillas por episodio de 65 y 66 no entren en ningún bloque reservado.
+**P4. DoorKey-5x5 sin manual: comprobación de identidad [APROBADO 16/12; sustituye a la P4 de 65–66].**
+- **Motivo:** en el inventario (6.3), DoorKey-5x5 sin manual no hace ninguna consulta con 0 < x < 1.
+- **Medida:** semilla de desarrollo 31, 200 episodios, `main` frente a la rama, plazo lógico 40. `compara_identico.py` del 0c: trayectorias y resultados idénticos episodio a episodio.
+- **Si es idéntico:** P4 se cumple (idéntico implica no inferior) y la pareja 65–66 queda sin gastar.
+- **Si aparece una sola diferencia:** se PARA y se informa. Entonces se aplica la P4 original (65–66, −5 pp, 1400 episodios por semilla, potencia `(1,96 + 1,75)² · d / 0,05²` con d = 2p(1 − p) y p = 0,54), con aprobación.
 
 **P5. Control de humo.**
 - **MiniGrid**, semilla 31 (PUERTAS 8.4): las 15 tareas, con y sin manual, 50 episodios; ninguna INFERIOR. Línea base: `rama2/mg_n{1,2,3}_{con,sin}_31.json.gz`.
@@ -334,7 +335,7 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 - pytest nunca a la vez;
 - para cancelar, primero el lanzador.
 
-Se para en el primer fallo, en el orden P1, P2b, P2a, P3, P4, P5, P2c.
+Se para en el primer fallo, en el orden de trabajo del director (16/12): P2b (con pytest, ruff y mypy), P1, P3 y P2a, las identidades (P4 incluida), P5 y P2c.
 
 ## 8. Plan de P2c: los ficheros del aparato y la combinación de ramas (comprobado sin medir)
 
@@ -362,7 +363,7 @@ Se para en el primer fallo, en el orden P1, P2b, P2a, P3, P4, P5, P2c.
 | `herramientas/laboratorio.py`, `ida/mundos/minigrid/laboratorio/entornos.py` | No (combinación automática) | Cambiados por las dos ramas | Ninguna |
 
 - **Los tres conflictos están fuera de los ficheros propios del aparato**, así que, por la regla del director, **se para y se dice**. Todos son de adyacencia y se resuelven sin cambiar ninguna línea de ninguno de los dos lados.
-- **[PROPUESTA] El procedimiento de P2c:**
+- **[APROBADO 16/12] El procedimiento de P2c:**
   1. `git worktree add --detach` de cada base;
   2. `git merge --no-commit --no-ff origin/mundo/respuesta-demorada`;
   3. la resolución de la tabla, guardando la resolución en un parche junto a los datos;
@@ -373,24 +374,22 @@ Se para en el primer fallo, en el orden P1, P2b, P2a, P3, P4, P5, P2c.
 
 ## 9. Tiempo estimado (reloj, 3 procesos como máximo, plazo lógico 40)
 
-Con los `t_segundos` por vida de las mismas órdenes en `main` (`suma_tiempos.py` sobre `rama2/` y `main/` del 0c) y con lo medido en el inventario (6.3).
+Con los `t_segundos` por vida de las mismas órdenes en `main` (`suma_tiempos.py` sobre `rama2/` y `main/` del 0c) y con lo medido en el inventario (6.3). Actualizado con las decisiones del 16/12.
 
 | Puerta | Qué | CPU |
 |---|---|---|
-| P1 | `equivalencia.py` (sola) | 4 min |
-| P2b | `pytest` de `test_ley_del_efecto.py` (sola) | 1 min |
-| P2a | Laboratorio, elección «normal», `main` trazado (la rama sale de P3) | 5 min |
-| P3 | Laboratorio, elección `ida` y `sin_r2` (rama) | 34 min |
-| P3 | Laboratorio, extinción clásica (rama y `main`) | 28 min |
-| P3 | Laboratorio, olvido (rama y `main`) | 116 min |
+| P1 | `equivalencia.py` con el interruptor apagado y, como información, encendido (sola) | 8 min |
+| P2b | `pytest` completo (solo) | ≈ 5 min |
+| P3 y P2a | Laboratorio, elección `ida` y `sin_r2`, rama y `main` | 68 min |
+| P3 | Laboratorio, extinción clásica, rama y `main` | 28 min |
+| P3 | Laboratorio, olvido, rama y `main` | 116 min |
 | P3 | Identidad, 10 vidas (cámara y laboratorio, rama y `main`) | 16 min |
-| P4 | DoorKey-5x5, 2800 episodios × 2 | 28 min |
-| P5 | MiniGrid 31 (15 tareas con y sin manual, 50 episodios) y Crafter 31 | 11 min |
-| P2c | 2 worktrees: combinación, `pytest tests/test_respuesta_demorada.py` (solo), piloto de la cámara y del laboratorio con la semilla 31 y 32 y traza de la cámara | ≈ 15 min (más ≈ 4 min de pytest) |
-| **Total** | | **≈ 258 min de CPU** |
+| P4 | Identidad, DoorKey-5x5 sin manual, 200 episodios × 2 | 2 min |
+| P5 | MiniGrid 31 (15 tareas con y sin manual, 50 episodios) y Crafter 31 (rama y `main`, para la información) | 13 min |
+| P2c | 2 worktrees: combinación, `pytest tests/test_respuesta_demorada.py` (solo), piloto de la cámara y del laboratorio y traza de la cámara | ≈ 15 min (más ≈ 4 min de pytest) |
+| **Total** | | **≈ 275 min de CPU** |
 
-- **Reloj con 3 procesos:** unos 258 / 3 ≈ 86 min de las partes en paralelo, más unos 10 min de las que van solas (P1, pytest). **≈ 1 h 40 min**, por debajo de las 2 h.
-- **Sin el olvido del laboratorio entero** (solo su identidad, 10 vidas, unos 20 min): ≈ 162 min de CPU, unos 1 h 5 min de reloj.
+- **Reloj con 3 procesos:** unos 260 / 3 ≈ 87 min de las partes en paralelo, más unos 17 min de las que van solas. **≈ 1 h 45 min**, por debajo de las 2 h.
 - **El inventario de este diseño** ya consumió unos 65 min de CPU (unos 25 min de reloj). Es de solo lectura y no forma parte de las puertas.
 
 ## 10. Ficheros
@@ -400,6 +399,7 @@ Con los `t_segundos` por vida de las mismas órdenes en `main` (`suma_tiempos.py
 - `traza_encuentros.py`: el trazador de solo lectura del inventario. Envuelve `_sorteo`, llama al original y anota.
 - `analiza_encuentros.py` e `inventario.json`: el resumen del inventario.
 - `suma_tiempos.py`: la suma de los tiempos por vida.
+- `traza_p2a.py`: el trazador de solo lectura de P2a (se escribe al implementar).
 
 ## 11. Iteración de diseño 1: la tasa continua con conservación, descartada, y por qué
 
