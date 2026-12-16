@@ -96,3 +96,93 @@ Se para en el primer fallo, en este orden.
 **Información:** vaivenes por aproximación (giro solo deshecho en el latido siguiente en la misma casilla, definición de 0b) antes y después, en las tareas que entran en el modo cambiante.
 
 **Todas las mediciones:** plazo lógico 40, 0 latidos cortados en todo el lote (si alguno corta, se para), como mucho 3 procesos, datos en `F:\code\tmp\fase2_paso0c\d` y copiados al repositorio al final.
+
+## Iteración 2 (decisión del autor, 16/12/2026)
+
+> La iteración 1 (`620a308`) se para en N2: la mediana de pasos de las aproximaciones fuera del eje baja de 18 a 16 frente a una puerta de ≤ 12 (INFORME, §3). El autor decide una segunda iteración, la última, con la puerta corregida y medida en semillas nuevas. La iteración 1 queda identificable en la rama (`620a308`): si esta no cumple, el autor valorará fusionar solo aquella. Este apartado se sube antes del código.
+
+### Paso previo: atribución verificada de los vaivenes que quedan
+
+`atribucion_vaivenes.py` (solo lectura) recorre Dynamic-Obstacles-8x8 con la iteración 1 (`a4c80ae`). Envuelve `Cuadricula.ir_a_la_frontera` para anotar lo que devuelve en cada latido. De cada vaivén (definición de 0b) anota, en sus dos latidos, la estrategia ganadora (`origen.estrategia` de la `Accion`) y si el objetivo es el paso que dio `ir_a_la_frontera` en ese latido (entonces la curiosidad lo tomó de la frontera, `explorar.py:44-47`, sin pasar por `lugares(ctx)`). Con manual, plazo lógico 40, 0 latidos cortados.
+
+| Reparto de los vaivenes | 31, 50 episodios | 31, 200 | 32, 200 | 31 + 32 (400) |
+|---|---|---|---|---|
+| Curiosidad en los dos latidos, con el paso de la frontera en al menos uno | **73** | 297 | 281 | **578 (55,5 %)** |
+| Curiosidad en los dos, sin la frontera (lugar más nuevo, por `lugares`) | 5 | 19 | 22 | 41 (3,9 %) |
+| La misma estrategia, que no es la curiosidad (sobre todo `alimentarse`, y `seguir_en_movimiento`) | 20 | 85 | 61 | 146 (14,0 %) |
+| Cambio de estrategia entre los dos latidos | 31 | 133 | 143 | 276 (26,5 %) |
+| **Total** | **129** | 534 | 507 | **1041** |
+
+- La traza no cambia la vida: con la semilla 31 y 50 episodios da los mismos 129 vaivenes que la medida de la iteración 1 (INFORME, §4).
+- **Los 78 estimados eran 73 de la frontera y 5 por `lugares`.** La hipótesis se confirma.
+- En los vaivenes de la frontera, el par más frecuente es «primer latido sin el paso de la frontera, segundo con él»: 142 + 138 en 31 y 32 (200 episodios cada una). Le sigue «los dos con la frontera»: 145 + 130. Es decir: al girar, la frontera cambia, o aparece una ruta donde antes no había (en la frontera misma, `ir_a_la_frontera` devuelve None y la curiosidad elige por novedad), y el primer paso cambia de lado.
+- Los cambios de estrategia los decide el Tribunal y no son objeto de este paso.
+
+### 1. El cambio
+
+**La misma persistencia de la iteración 1, llevada al destino de la frontera, solo en el modo cambiante. Ningún otro cambio.**
+- `Cuadricula.ir_a_la_frontera(ctx)` pasa a `mapa.ir_a_la_frontera` la casilla de `paso_que_persiste(ctx)` (la de la iteración 1: locomoción por giro, mapa cambiante, MOVER previo a una casilla contigua; fuera de ese modo, None).
+- `mapa.ir_a_la_frontera` calcula su ruta como hoy. Si hay casilla que persiste, es distinta del primer paso hallado y también es primer paso de una ruta de la misma longitud mínima `d` hasta una casilla de destino, devuelve la que persiste.
+  - Con `d = 1`: si ella misma es destino.
+  - Con `d > 1`: si es transitable, no peligrosa, y desde ella se llega a un destino en `d − 1` pasos, con las mismas reglas de la búsqueda y sin volver a la casilla propia.
+  - Es la regla de la iteración 1: se mantiene mientras siga siendo un mejor paso y cede en cuanto deja de serlo.
+- La rama `al_lado` (probar lo no probado a un paso) no cambia: su orden es absoluto (`VECINAS`), así que no cambia de lado al girar.
+- **Ablación:** `Cuadricula.PERSISTIR_PASO = False` apaga las dos, porque `paso_que_persiste` devuelve None.
+- **No cambia:** la prudencia (`motor.py:153-159`), los valores, los umbrales y nada fuera del modo cambiante.
+- **D18:** 0 Componentes, 0 estrategias, 0 piezas y 0 parámetros nuevos sobre la iteración 1 (un argumento opcional en `mapa.ir_a_la_frontera`, del cuerpo, no de la base).
+
+### 2. La puerta corregida (N2'), y por qué
+
+**Motivo.** El ≤ 12 de la iteración 1 era imposible por dos razones:
+- **La línea base:** salió de 30 episodios (20). Con 400 episodios, `main` da 18.
+- **El coste de la prudencia:** no contaba el paso que cuesta cada giro en el modo cambiante. El giro va en un latido propio, y eso es lo que el paso debía conservar.
+
+La puerta pasa a medir el defecto (el vaivén) y a exigir que la eficiencia no empeore. **El 50 % se fija conociendo el 77 % observado en la iteración 1** (vaivenes por aproximación fuera del eje: 8,02 → 1,82, −77 %, en 31–32), y así se declara. No se cambia la cifra sobre los datos vistos: se mide una sola vez en semillas nuevas.
+
+**Medida, UNA sola vez:**
+- Dynamic-Obstacles-8x8, con manual, pareja de validación de MiniGrid **63 y 64**, 200 episodios por semilla (400 pares).
+- Rama frente a `main` (`893589d`), plazo lógico 40, 0 latidos cortados.
+- Con `traza_minigrid.py` y `analiza_n2.py` (eficiencia) y `evaluar_minigrid.py` con `pareada_desarrollo.py` (éxito y choques).
+- Sin manual no se mide en 63–64.
+
+**Criterios, todos:**
+1. En las aproximaciones a la meta fuera del eje (con ruta mínima conocida), **la media de vaivenes por aproximación de la rama ≤ 50 % de la de `main`**.
+2. **La mediana de pasos de esas aproximaciones (las que llegan; mediana de 0b) de la rama ≤ la de `main`.**
+3. **Éxito no inferior:** límite inferior del IC 95 % de Newcombe pareado > −5 pp (NO INFERIOR o MEJORA). NO CONCLUYENTE o INFERIOR, falla.
+4. **Choques** (`causa_fin` «otra»): límite superior del IC 95 % de Newcombe de la diferencia pareada (rama − `main`) ≤ +5 pp.
+
+### 3. La regresión de la fase 1 (N5), fijada ahora
+
+- Extinción con elección (`laboratorio.py ejecutar --prueba extincion --eleccion`), MiniGrid y cámara, semillas 31 y 32 (60 vidas).
+- Agentes: `ida`, `ida --ablacion sin_r11` e `ida --ablacion sin_r2`, en la rama y en `main`.
+- Se compara con `laboratorio.py resumen --eleccion`.
+
+**Fallan:**
+- un cambio de veredicto (adquisición, extinción o recuperación) desde «aparece» hacia «no aparece» o «sin potencia»;
+- una magnitud (la media de una firma que en `main` «aparece») por debajo del 50 % de la de `main`.
+
+**No cuentan como fallo:** los cambios hacia «aparece». Se informan, sin interpretarlos como validación de la firma.
+
+**La recuperación del laboratorio de MiniGrid sigue sin validar con la elección (F1-14).**
+
+### 4. Semillas
+
+`docs/HOJA_DE_RUTA.md`: 63–64 se gasta en este paso (solo N2'); la siguiente pareja de validación de MiniGrid libre es **65–66**.
+
+Comprobado antes:
+- Ninguna cabecera JSON de `datos/` de la rama tiene `semilla` 63–66.
+- En las ramas remotas, ningún fichero de `datos/` ni texto de `datos/` o `docs/` usa 63–66 para MiniGrid.
+- Los únicos ficheros con 63–66 en el nombre son `datos/evaluacion/cierre_b1_{ef9a,main}_6x.json`, de Crafter (`semilla_base`; control de la fase B, 61–67), que va con su propia numeración.
+
+### 5. Pendiente
+
+`docs/PENDIENTES.md`, F2-1: la marca de mapa cambiante dura toda la vida (0c), y basta un cambio para que el agente sea prudente para siempre. No se arregla en este paso.
+
+### Puertas, en este orden (se para en el primer fallo)
+
+- **N1:** como en la iteración 1 (equivalencia; las 14 tareas de MiniGrid y las pruebas animales que no entran, idénticas a `main`).
+- **N2':** el punto 2, en 63–64.
+- **N3:** control de humo de MiniGrid, 31 y 32: ninguna tarea INFERIOR.
+- **N5:** el punto 3.
+
+Como información: el reparto de los vaivenes que queden (`atribucion_vaivenes.py`, 31 y 32).

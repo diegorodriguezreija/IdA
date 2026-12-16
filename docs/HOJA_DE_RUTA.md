@@ -47,7 +47,7 @@ R7 (bloqueo) se aplaza a la fase 3 (decisión del autor, 14/12/2026): la prueba 
 
 **Semillas de la fase 1** (detalle en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md), apartados 5, 7.6 y 9):
 - Crafter: desarrollo 31–33; control de humo con la semilla 31 (PUERTAS 8.4); bloque por paso solo si el director lo pide, siguiente sin usar **122–124** (119–121, gastadas en el paso 1); control de fase **91–97**; **125–131** sin usar (la regla 5b no llegó a medirse ahí).
-- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **63–64** (61–62, gastadas en la validación del paso 5b); fin de fase **85–88**; **89–92** sin usar (la regla 5b no llegó a medirse ahí); evaluación reservada del linaje **3110–3119**, aplazada a la fase 4.
+- MiniGrid: desarrollo 31–32; control de humo con la semilla 31 (PUERTAS 8.4); pareja de validación solo si el director la pide, siguiente sin usar **65–66** (61–62, gastadas en la validación del paso 5b; 63–64, en el paso 0c de la fase 2); fin de fase **85–88**; **89–92** sin usar (la regla 5b no llegó a medirse ahí); evaluación reservada del linaje **3110–3119**, aplazada a la fase 4.
 - Pruebas animales: variantes reservadas en bloques de 10 desde la **5000**: laboratorio de MiniGrid, extinción 5000–5009, instinto 5010–5019, olvido 5060–5069 y extinción con elección **5070–5079**; cámara operante, extinción 5020–5029, apetito específico 5030–5039, instinto 5040–5049, olvido 5050–5059 y extinción con elección **5080–5089**.
 
 ## Decisiones del autor sobre el cierre (13 y 14/12/2026)
@@ -144,7 +144,7 @@ La curva de demora y la interferencia proactiva se informan; cuentan como firma 
 - Presupuesto de medición. Dentro de un paso: la potencia y los veredictos de un instrumento, con simulación a nivel de ensayo; la validación en el mundo, con 5 réplicas de los sintéticos clave (al menos 4 de 5); el mecanismo, en los dos mundos con las semillas 31 y 32 y las vidas que pida la potencia; la regresión, con equivalencia y hashes si no cambia la conducta, o solo con la extinción con elección en los dos mundos (60 vidas) si cambia; Crafter, con un control de humo. La medida completa, las variantes reservadas y la regresión de todas las pruebas, solo en el hito y en el cierre. La línea base de `main` se mide una vez y se reutiliza mientras `main` no cambie de conducta. Se para en el primer fallo; ningún paso sube las vidas después de ver un «sin potencia»; un paso no debería pasar de 1–2 horas de máquina.
 - Un agente por carpeta, siempre: cada sesión trabaja en su propia copia (worktree), y se actualiza a la última versión de su rama antes de empezar.
 
-**Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid 63–64; bloque de Crafter por paso 122–124; variantes reservadas desde 5090; fin de fase, MiniGrid 89–92 y Crafter 125–131.
+**Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid: 63–64, gastada en el paso 0c, iteración 2 (solo N2', Dynamic-Obstacles-8x8); la siguiente libre, **65–66** (comprobado en las cabeceras de `datos/` y en las ramas remotas el 16/12/2026); bloque de Crafter por paso 122–124; variantes reservadas desde 5090; fin de fase, MiniGrid 89–92 y Crafter 125–131.
 
 ## Ramas aparcadas (sin fusionar)
 

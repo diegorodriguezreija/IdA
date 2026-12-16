@@ -61,6 +61,12 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | F1-13 | **El ahorro tras el olvido, con su nulo correcto** (aprende sin ahorro, primer contacto en los ensayos 1, 5 y 8), da «sin potencia» en los 6 casos, no «no aparece»: L(A) incluye la espera hasta el primer contacto y L(T) no. Revisar la varianza o el margen del ahorro | Paso 0d |
 | F1-14 | **La recuperación espontánea del laboratorio, sin validar con la elección:** el positivo da «aparece» en 11 de 20 réplicas de 60 vidas. IdA da «no aparece» con 300 vidas en la variante, pero el instrumento no permite concluir. Por ahora, la recuperación solo se demuestra en la cámara | Paso 0d |
 
+## F2 · Hallados en la fase 2 (16/12/2026)
+
+| Punto | Qué | Origen |
+|---|---|---|
+| F2-1 | **La marca de mapa cambiante dura toda la vida.** `MapaCuadricula.dinamico` nace en falso y solo se escribe a verdadero (`ida/cuerpos/cuadricula/memoria.py:27`, `s1/interpretar/mapa_local.py:79`). Basta un cambio de una casilla para que el individuo sea prudente para siempre (con locomoción por giro, solo gira sin avanzar en la misma Actuación). En el laboratorio de MiniGrid la marca salta en el ensayo 1 y se queda en todas las vidas de extinción, elección y olvido (paso 0c, 0d: las 240, 240 y 540 vidas medidas). No se arregla en el paso 0c | Paso 0c (diseño, 0c) |
+
 ## Mediciones y validación
 
 | Qué | Detalle |
