@@ -2,19 +2,44 @@
 
 Uso: suma_tiempos.py CARPETA [CARPETA ...]
 """
-import gzip, json, glob, os, sys
-def leer(r):
-    op = gzip.open if r.endswith(".gz") else open
-    with op(r, "rt", encoding="utf-8") as f: return json.load(f)
-def ts(o, acc):
+
+import glob
+import gzip
+import json
+import os
+import sys
+from typing import Any, List
+
+
+def leer(ruta: str) -> Any:
+    abrir = gzip.open if ruta.endswith(".gz") else open
+    with abrir(ruta, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def tiempos(o: Any, acc: List[float]) -> None:
     if isinstance(o, dict):
-        if "t_segundos" in o and isinstance(o["t_segundos"], (int,float)): acc.append(o["t_segundos"])
-        for v in o.values(): ts(v, acc)
+        if isinstance(o.get("t_segundos"), (int, float)):
+            acc.append(float(o["t_segundos"]))
+        for v in o.values():
+            tiempos(v, acc)
     elif isinstance(o, list):
-        for v in o: ts(v, acc)
-for d in sys.argv[1:]:
-    for r in sorted(glob.glob(os.path.join(d, "*.json*"))):
-        try: j = leer(r)
-        except Exception as e: continue
-        acc=[]; ts(j, acc)
-        if acc: print(f"{os.path.basename(r):45s} n={len(acc):5d} suma={sum(acc)/60:7.1f} min")
+        for v in o:
+            tiempos(v, acc)
+
+
+def main() -> None:
+    for carpeta in sys.argv[1:]:
+        for ruta in sorted(glob.glob(os.path.join(carpeta, "*.json*"))):
+            try:
+                datos = leer(ruta)
+            except (OSError, ValueError):
+                continue
+            acc: List[float] = []
+            tiempos(datos, acc)
+            if acc:
+                print(f"{os.path.basename(ruta):45s} n={len(acc):5d} suma={sum(acc) / 60:7.1f} min")
+
+
+if __name__ == "__main__":
+    main()
