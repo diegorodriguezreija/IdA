@@ -21,9 +21,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 @pytest.fixture(autouse=True)
 def _interruptores():
     """Las ablaciones cambian atributos de clase: cada test vuelve a dejarlos como estaban."""
-    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO)
+    previos = (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO,
+               Alimentarse.TASA_POR_LATIDO)
     yield
-    Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO = previos
+    (Proposicion.LEY_DEL_EFECTO, Proposicion.INHIBICION, Alimentarse.PRIMER_CONTACTO, Proposicion.OLVIDO,
+     Alimentarse.TASA_POR_LATIDO) = previos
 
 
 def _sin_olvido() -> None:
@@ -261,7 +263,9 @@ def test_un_intento_sin_evidencia_tambien_deja_la_clase_probada(juicio, sin_evid
 
 # --------------------------------------------------------------------------------------------- 3a y 3c-b: por encuentro
 def test_la_decision_se_sortea_una_vez_por_encuentro():
+    """El modo de main (la ablación del paso 0d de la fase 2): una decisión por encuentro, que se mantiene."""
     from ida.nucleo.azar import Azar
+    Alimentarse.TASA_POR_LATIDO = False
     a = Alimentarse()
     ctx = SimpleNamespace(latido=1, azar=Azar(5))
     primera = [a._sorteo(SimpleNamespace(latido=t, azar=ctx.azar), "k", 0.5) for t in range(1, 30)]
