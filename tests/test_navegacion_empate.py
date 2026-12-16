@@ -119,3 +119,57 @@ def test_solo_con_locomocion_por_giro_y_casilla_contigua() -> None:
     otro_verbo = {"verbo": Verbo.COGER, "objetivo": "celda_6_5", "primitivas": ["pickup"], "exito": True}
     assert giro.paso_que_persiste(_ctx(giro, mapa, (1, 0), otro_verbo)) is None
     assert giro.paso_que_persiste(_ctx(giro, mapa, (1, 0), previa)) == "celda_6_5"
+
+
+# --- Iteración 2: la misma persistencia en el destino de la frontera (``ir_a_la_frontera``) -------------------------
+
+def _sala(ys: range = range(-2, 3)) -> MapaCuadricula:
+    """Casillas vacías vistas en x de −2 a 2 y en ``ys``; lo de fuera, sin ver (frontera en los bordes)."""
+    mapa = MapaCuadricula()
+    for x in range(-2, 3):
+        for y in ys:
+            mapa.casillas[(x, y)] = "vacio"
+    mapa.paso_libre["vacio"] = 1
+    mapa.pisadas.add("vacio")
+    return mapa
+
+
+def _ctx_frontera(mapa: MapaCuadricula, cuerpo: Cuadricula, previa: Optional[Dict[str, Any]]) -> Any:
+    anterior = {"Accion": {"Accion": Pieza(id="Accion", tipo="Accion", carga=previa)}} if previa else None
+    onda = Onda(2, 50, 100.0, ef_anterior=anterior)
+    onda.percibir("Propiocepcion", Pieza(id="yo", tipo="Propiocepcion", carga={
+        "ubicacion": "celda_0_0", "cuerpo": {"orientacion": (1, 0)}}))
+    for p in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        onda.percibir("Exterocepcion", Pieza(id=f"celda_{p[0]}_{p[1]}", tipo="Exterocepcion", carga={
+            "clase": "vacio", "rasgos": {"lugar": 1.0, "proximidad": 1.0}, "datos": {"pos": p}}))
+    memoria = SimpleNamespace(tiene_seccion=lambda n: n == "cuadricula", seccion=lambda n: mapa,
+                              peligrosa=lambda clase: False)
+    return SimpleNamespace(onda=onda, memoria=memoria, con_experiencia=True, ubicacion=lambda: "celda_0_0",
+                           espacio=cuerpo, cuerpo=cuerpo)
+
+
+def test_frontera_la_casilla_que_persiste_gana_si_es_primer_paso_de_una_ruta_minima() -> None:
+    from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera
+    ctx = _ctx_frontera(_sala(), Cuadricula(), None)
+    assert ir_a_la_frontera(ctx) == ((1, 0), 2)                    # sin persistencia: el orden de VECINAS
+    assert ir_a_la_frontera(ctx, (0, 1)) == ((0, 1), 2)            # empata en longitud: se mantiene
+    assert ir_a_la_frontera(ctx, (5, 5)) == ((1, 0), 2)            # no contigua: no cuenta
+
+
+def test_frontera_cede_si_deja_de_ser_un_mejor_paso() -> None:
+    from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera
+    ctx = _ctx_frontera(_sala(range(-2, 4)), Cuadricula(), None)   # por el sur, la frontera queda a 3 pasos
+    assert ir_a_la_frontera(ctx, (0, 1)) == ((1, 0), 2)
+
+
+def test_frontera_solo_en_el_modo_cambiante_y_con_ablacion(monkeypatch: pytest.MonkeyPatch) -> None:
+    previa = {"verbo": Verbo.MOVER, "objetivo": "celda_0_1", "primitivas": ["right"], "exito": True}
+    giro = Cuadricula(max_sinergia=3, locomocion="giro", primitivas=GIRO)
+    cambiante = _sala()
+    cambiante.dinamico = True
+    assert giro.ir_a_la_frontera(_ctx_frontera(cambiante, giro, previa)) == "celda_0_1"
+    assert giro.ir_a_la_frontera(_ctx_frontera(_sala(), giro, previa)) == "celda_1_0"          # mapa quieto
+    directa = Cuadricula()
+    assert directa.ir_a_la_frontera(_ctx_frontera(cambiante, directa, previa)) == "celda_1_0"  # sin giro
+    monkeypatch.setattr(Cuadricula, "PERSISTIR_PASO", False)
+    assert giro.ir_a_la_frontera(_ctx_frontera(cambiante, giro, previa)) == "celda_1_0"        # ablación

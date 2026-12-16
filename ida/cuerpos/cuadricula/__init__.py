@@ -154,7 +154,8 @@ class Cuadricula(Cuerpo):
     def ir_a_la_frontera(self, ctx: Contexto) -> Optional[str]:
         """Paso 4 (B2): el id del lugar a la vista (pieza ``Exterocepcion`` con rasgo ``lugar``) que inicia la ruta hacia la
         frontera de lo visto (``mapa.ir_a_la_frontera``), o None."""
-        ruta = ir_a_la_frontera(ctx)
+        sigue = self.paso_que_persiste(ctx)   # paso 0c, iteración 2: solo en el modo cambiante
+        ruta = ir_a_la_frontera(ctx, pos_de(sigue) if sigue is not None else None)
         if ruta is None:
             return None
         primero = ruta[0]
