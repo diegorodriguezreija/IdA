@@ -1,0 +1,383 @@
+{
+ "replicas": 5,
+ "recuperacion_aparece": 0,
+ "recuperacion_sin_filtro_aparece": 1,
+ "f1_14_resuelto": false,
+ "por_replica": [
+  {
+   "replica": "r0",
+   "latidos_cortados": 0,
+   "veredictos": {
+    "adquisicion": "aparece",
+    "extincion": "aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 59,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 46,
+     "media": -0.1957,
+     "ic95": [
+      -0.2706,
+      -0.1207
+     ],
+     "p": 2.6e-05,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 5.2e-05
+    },
+    "veredicto": "no aparece",
+    "vidas_sin_acceso_en_D": {
+     "normal": 0,
+     "pausa_corta": 1,
+     "sin_efecto": 14
+    },
+    "ensayos_D_con_acceso_medios": {
+     "normal": 3.2167,
+     "pausa_corta": 2.7,
+     "sin_efecto": 1.1667
+    },
+    "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"
+   },
+   "recuperacion_sin_filtro_veredicto": "sin potencia",
+   "recuperacion_sin_filtro": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1111,
+     "ic95": [
+      0.0593,
+      0.1629
+     ],
+     "p": 0.000327,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.000654
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.1347,
+     "ic95": [
+      0.0374,
+      0.2321
+     ],
+     "p": 0.021016,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.021016
+    },
+    "veredicto": "sin potencia"
+   }
+  },
+  {
+   "replica": "r1",
+   "latidos_cortados": 0,
+   "veredictos": {
+    "adquisicion": "aparece",
+    "extincion": "aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 58,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 45,
+     "media": -0.2667,
+     "ic95": [
+      -0.3489,
+      -0.1844
+     ],
+     "p": 4e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 8e-06
+    },
+    "veredicto": "no aparece",
+    "vidas_sin_acceso_en_D": {
+     "normal": 2,
+     "pausa_corta": 2,
+     "sin_efecto": 15
+    },
+    "ensayos_D_con_acceso_medios": {
+     "normal": 3.1833,
+     "pausa_corta": 2.4667,
+     "sin_efecto": 1.0833
+    },
+    "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"
+   },
+   "recuperacion_sin_filtro_veredicto": "aparece",
+   "recuperacion_sin_filtro": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1944,
+     "ic95": [
+      0.1389,
+      0.25
+     ],
+     "p": 1e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 2e-06
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.1722,
+     "ic95": [
+      0.0714,
+      0.273
+     ],
+     "p": 0.004927,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.004927
+    },
+    "veredicto": "aparece"
+   }
+  },
+  {
+   "replica": "r2",
+   "latidos_cortados": 0,
+   "veredictos": {
+    "adquisicion": "aparece",
+    "extincion": "aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 58,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 41,
+     "media": -0.2622,
+     "ic95": [
+      -0.343,
+      -0.1814
+     ],
+     "p": 6e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 1.2e-05
+    },
+    "veredicto": "no aparece",
+    "vidas_sin_acceso_en_D": {
+     "normal": 1,
+     "pausa_corta": 2,
+     "sin_efecto": 19
+    },
+    "ensayos_D_con_acceso_medios": {
+     "normal": 3.1667,
+     "pausa_corta": 2.4,
+     "sin_efecto": 1.1333
+    },
+    "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"
+   },
+   "recuperacion_sin_filtro_veredicto": "sin potencia",
+   "recuperacion_sin_filtro": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1722,
+     "ic95": [
+      0.1185,
+      0.226
+     ],
+     "p": 2e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 4e-06
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.1556,
+     "ic95": [
+      0.0345,
+      0.2767
+     ],
+     "p": 0.037794,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.037794
+    },
+    "veredicto": "sin potencia"
+   }
+  },
+  {
+   "replica": "r3",
+   "latidos_cortados": 0,
+   "veredictos": {
+    "adquisicion": "aparece",
+    "extincion": "aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 56,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 38,
+     "media": -0.2566,
+     "ic95": [
+      -0.3387,
+      -0.1744
+     ],
+     "p": 1.2e-05,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 2.4e-05
+    },
+    "veredicto": "no aparece",
+    "vidas_sin_acceso_en_D": {
+     "normal": 3,
+     "pausa_corta": 4,
+     "sin_efecto": 22
+    },
+    "ensayos_D_con_acceso_medios": {
+     "normal": 2.9,
+     "pausa_corta": 2.2833,
+     "sin_efecto": 0.8333
+    },
+    "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"
+   },
+   "recuperacion_sin_filtro_veredicto": "sin potencia",
+   "recuperacion_sin_filtro": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1889,
+     "ic95": [
+      0.1288,
+      0.249
+     ],
+     "p": 2e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 4e-06
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.1403,
+     "ic95": [
+      0.0397,
+      0.2408
+     ],
+     "p": 0.017932,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.017932
+    },
+    "veredicto": "sin potencia"
+   }
+  },
+  {
+   "replica": "r4",
+   "latidos_cortados": 0,
+   "veredictos": {
+    "adquisicion": "aparece",
+    "extincion": "aparece",
+    "recuperacion": "no aparece"
+   },
+   "recuperacion": {
+    "pausa_larga_frente_a_corta": {
+     "n": 58,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 41,
+     "media": -0.3049,
+     "ic95": [
+      -0.3721,
+      -0.2377
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.0
+    },
+    "veredicto": "no aparece",
+    "vidas_sin_acceso_en_D": {
+     "normal": 1,
+     "pausa_corta": 2,
+     "sin_efecto": 19
+    },
+    "ensayos_D_con_acceso_medios": {
+     "normal": 3.0333,
+     "pausa_corta": 2.3167,
+     "sin_efecto": 1.0833
+    },
+    "filtro": "D_ini: los k_D primeros ensayos de D con acceso_en_activo"
+   },
+   "recuperacion_sin_filtro_veredicto": "sin potencia",
+   "recuperacion_sin_filtro": {
+    "pausa_larga_frente_a_corta": {
+     "n": 60,
+     "media": 0.1778,
+     "ic95": [
+      0.1241,
+      0.2315
+     ],
+     "p": 2e-06,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 4e-06
+    },
+    "normal_frente_a_sin_efecto": {
+     "n": 60,
+     "media": 0.0931,
+     "ic95": [
+      -0.0045,
+      0.1906
+     ],
+     "p": 0.216124,
+     "dentro_margen": false,
+     "margen": 0.15,
+     "p_holm": 0.216124
+    },
+    "veredicto": "sin potencia"
+   }
+  }
+ ]
+}

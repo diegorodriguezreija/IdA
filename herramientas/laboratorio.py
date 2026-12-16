@@ -70,6 +70,7 @@ SINTETICOS = {"extincion": ("positivo", "borrado", "habituacion", "azar"),
 REFERENCIA = "referencia_azar"
 SUFIJO_ASISTIDA = "_asistida"
 DERIVA_AGENTE, DERIVA_REFERENCIA, DERIVA_AZAR = 7, 8, 9
+ESPEC_AHORRO_S = "olvido_ahorro_s.json"      # fase 2, paso 0b (F1-13): la versión de olvido con la medida S (--ahorro-s)
 
 
 # --------------------------------------------------------------------------------------------- especificaciones
@@ -78,11 +79,15 @@ def hash_json(datos: Any) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
-def leer_espec(prueba: str, mundo: str = "minigrid", eleccion: bool = False) -> Dict[str, Any]:
+def leer_espec(prueba: str, mundo: str = "minigrid", eleccion: bool = False, ahorro_s: bool = False) -> Dict[str, Any]:
     carpeta, pruebas, _, _ = MUNDOS_LAB[mundo]
     if prueba not in pruebas:
         raise ValueError(f"prueba desconocida en «{mundo}»: {prueba}")
+    if ahorro_s and prueba != "olvido":
+        raise ValueError("la versión con la medida S (ahorro_s) es solo de la prueba de olvido")
     nombre = f"{prueba}_eleccion.json" if (eleccion and prueba == "extincion") else f"{prueba}.json"
+    if ahorro_s:
+        nombre = ESPEC_AHORRO_S
     with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
         return dict(json.load(f))
 
@@ -263,6 +268,12 @@ def aplicar_perfil(m: Any, cambios: Optional[Dict[str, Any]]) -> None:
     m.perfil = dataclasses.replace(m.perfil, **cambios)
 
 
+def sinteticos_contacto_forzado(espec: Dict[str, Any]) -> Tuple[str, ...]:
+    """Los sintéticos «<modelo>_contacto_<L_A>» de la versión S de la especificación de olvido (vacío en las demás)."""
+    cf = espec.get("contacto_forzado") or {}
+    return tuple(f"{m}_contacto_{lat}" for m in cf.get("modelos", ()) for lat in cf.get("latencias", ()))
+
+
 def camino_sintetico(m: Any, mundo: str, espec: Optional[Dict[str, Any]] = None) -> Any:
     """Por dónde pasan los sintéticos en cada mundo (``laboratorio_sinteticos``)."""
     if espec and espec.get("eleccion"):
@@ -426,6 +437,8 @@ def ejecutar_extincion(espec: Dict[str, Any], agente: str, semilla: int, vidas: 
                               else sin.agente_extincion_eleccion(agente, espec, rng, camino))
                     else:
                         ag = (sin.Uniforme(rng, camino.primitivas) if agente == REFERENCIA
+                              else sin.agente_olvido_contacto(agente, espec, rng, camino)
+                              if agente in sinteticos_contacto_forzado(espec)
                               else sin.agente_extincion(agente, espec, rng, camino))
                     pasos = sin.vida_sintetica(m, ag, azar_k.semilla)
                     fila = {"semilla": azar_k.semilla, "pasos": pasos, "latidos_cortados": 0}
@@ -590,11 +603,14 @@ def ejecutar_instinto(espec: Dict[str, Any], agente: str, semilla: int, vidas: i
 
 
 # --------------------------------------------------------------------------------------------- resumen
-def _leer_datos(prueba: str, carpeta: str, mundo: str = "minigrid", eleccion: bool = False) -> List[Dict[str, Any]]:
+def _leer_datos(prueba: str, carpeta: str, mundo: str = "minigrid", eleccion: bool = False,
+                ahorro_s: bool = False, acceso_objeto: bool = False) -> List[Dict[str, Any]]:
     nombre = MUNDOS_LAB[mundo][2] + prueba
     rutas = sorted(set(glob.glob(os.path.join(carpeta, f"{nombre}_*.json")) + glob.glob(os.path.join(carpeta, f"{nombre}_*.json.gz"))))
     jsons = [leer_json(r) for r in rutas]
-    return [j for j in jsons if j.get("mundo", "minigrid") == mundo and bool(j.get("eleccion", False)) == bool(eleccion)]
+    return [j for j in jsons if j.get("mundo", "minigrid") == mundo and bool(j.get("eleccion", False)) == bool(eleccion)
+            and (j.get("medida_ahorro") == "S") == bool(ahorro_s)
+            and bool(j.get("acceso_por_objeto", False)) == bool(acceso_objeto)]
 
 
 def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
@@ -608,11 +624,11 @@ def _por_agente(jsons: List[Dict[str, Any]]) -> Dict[str, Dict[str, List[Any]]]:
 
 
 def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reservada: bool = False,
-            eleccion: bool = False) -> Dict[str, Any]:
-    espec_base = leer_espec(prueba, mundo, eleccion=eleccion)
+            eleccion: bool = False, ahorro_s: bool = False, acceso_objeto: bool = False) -> Dict[str, Any]:
+    espec_base = leer_espec(prueba, mundo, eleccion=eleccion, ahorro_s=ahorro_s)
     h = hash_json(espec_base)
     espec = aplicar_variante(espec_base) if variante_reservada else espec_base
-    jsons = _leer_datos(prueba, carpeta, mundo, eleccion=eleccion)
+    jsons = _leer_datos(prueba, carpeta, mundo, eleccion=eleccion, ahorro_s=ahorro_s, acceso_objeto=acceso_objeto)
     if not jsons:
         raise SystemExit(f"no hay datos de «{prueba}» en «{mundo}» en {carpeta}")
     hashes = {j["hash_especificacion"] for j in jsons}
@@ -647,6 +663,9 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
                 clave = "asistida" if sufijo else "sin_asistir"
                 if eleccion:
                     firmas = est.firmas_extincion_eleccion(vidas, espec, sufijo, filas_por_cond=por)
+                    if acceso_objeto:      # F1-14: D_ini filtrado por el acceso al activo; la de antes, como información
+                        firmas["recuperacion_sin_filtro_informacion"] = firmas["recuperacion"]
+                        firmas["recuperacion"] = est.recuperacion_eleccion_acceso(vidas, espec, sufijo)
                 else:
                     firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
                 res[clave] = {"firmas": firmas, "saciedad": est.saciedad(vidas, margen_sac, sufijo),
@@ -682,16 +701,24 @@ def resumir(prueba: str, carpeta: str, mundo: str = "minigrid", variante_reserva
                 res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
             salida["agentes"][agente] = res
     elif prueba == "olvido":
+        forzados = sinteticos_contacto_forzado(espec)
         for agente, por in datos.items():
             vidas = {c: [f["ensayos"] for f in filas] for c, filas in por.items()}
-            firmas = est.firmas_olvido(vidas, espec)
+            firmas = est.firmas_olvido_s(vidas, espec) if ahorro_s else est.firmas_olvido(vidas, espec)
             res = {"firmas": firmas, "veredictos": {"olvido": firmas["olvido"]["veredicto"], "ahorro": firmas["ahorro"]["veredicto"]},
                    "alimentacion_al_empezar_T": est.alimentacion_al_empezar(vidas, "T"),
                    "alimentacion_al_empezar_A": est.alimentacion_al_empezar(vidas, "A")}
-            if agente in espec["esperado"]:
-                ok, fallos = est.cumple_criterio(res["veredictos"], espec["esperado"][agente])
+            esperado = (espec["contacto_forzado"]["esperado"][agente.rpartition("_contacto_")[0]] if agente in forzados
+                        else espec["esperado"].get(agente))
+            if esperado:
+                ok, fallos = est.cumple_criterio(res["veredictos"], esperado)
                 res["criterio_instrumento"] = {"cumple": ok, "fallos": fallos}
             salida["agentes"][agente] = res
+        if ahorro_s:
+            salida["medida_ahorro"] = "S"
+            presentes = [a for a in forzados if a in salida["agentes"]]
+            salida["contacto_forzado_valido"] = bool(presentes) and set(presentes) == set(forzados) and all(
+                salida["agentes"][a]["criterio_instrumento"]["cumple"] for a in presentes)
     elif prueba == "apetito_especifico":
         for agente, por in datos.items():
             vidas_ens = [f["ensayos"] for f in por.get("normal", [])]
@@ -836,6 +863,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     e.add_argument("--plazo-logico", type=float, default=None)
     e.add_argument("--variante-reservada", action="store_true", help="Ejecuta la variante reservada (solo con su bloque)")
     e.add_argument("--eleccion", action="store_true", help="Extinción: ensayos de elección (activo frente a inerte; paso 0d)")
+    e.add_argument("--ahorro-s", action="store_true",
+                   help="Olvido: la versión de la especificación con la medida S del ahorro (fase 2, paso 0b, F1-13)")
+    e.add_argument("--acceso-objeto", action="store_true",
+                   help="Extinción con --eleccion en MiniGrid: registra acceso_en por objeto (fase 2, paso 0b, F1-14)")
     e.add_argument("--salida", default=None)
     e.add_argument("--quiet", action="store_true")
     e.add_argument("--perfil", default=None,
@@ -858,6 +889,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--datos", required=True)
     r.add_argument("--variante-reservada", action="store_true")
     r.add_argument("--eleccion", action="store_true")
+    r.add_argument("--ahorro-s", action="store_true")
+    r.add_argument("--acceso-objeto", action="store_true",
+                   help="Con --eleccion: la recuperación con D_ini filtrado por el acceso al activo (F1-14)")
     r.add_argument("--salida", default=None)
     d = sub.add_parser("diagnostico")
     d.add_argument("--semilla", type=int, required=True)
@@ -871,6 +905,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     eleccion = bool(getattr(args, "eleccion", False))
     if eleccion and getattr(args, "prueba", None) != "extincion":
         parser.error("--eleccion solo vale con --prueba extincion")
+    ahorro_s = bool(getattr(args, "ahorro_s", False))
+    if ahorro_s and getattr(args, "prueba", None) != "olvido":
+        parser.error("--ahorro-s solo vale con --prueba olvido")
+    acceso_objeto = bool(getattr(args, "acceso_objeto", False))
+    if acceso_objeto and not (eleccion and mundo == "minigrid"):
+        parser.error("--acceso-objeto solo vale con --prueba extincion --eleccion en «minigrid»")
     if args.orden in ("ejecutar", "resumen") and args.prueba not in MUNDOS_LAB[mundo][1]:
         parser.error(f"la prueba «{args.prueba}» no existe en «{mundo}» ({', '.join(MUNDOS_LAB[mundo][1])})")
     if args.orden in ("ejecutar", "legados", "diagnostico"):
@@ -880,9 +920,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         if motivo:
             parser.error(motivo)
     if args.orden == "ejecutar":
-        espec_base = leer_espec(args.prueba, mundo, eleccion=eleccion)
+        espec_base = leer_espec(args.prueba, mundo, eleccion=eleccion, ahorro_s=ahorro_s)
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
-        agentes = ("ida",) + SINTETICOS[args.prueba] + ((REFERENCIA,) if args.prueba == "extincion" else ())
+        agentes = ("ida",) + SINTETICOS[args.prueba] + ((REFERENCIA,) if args.prueba == "extincion" else ()) + \
+            sinteticos_contacto_forzado(espec)
         if args.agente not in agentes:
             parser.error(f"agente desconocido para «{args.prueba}»: {args.agente} ({', '.join(agentes)})")
         if args.asistida and (args.prueba != "extincion" or args.agente != "ida"):
@@ -892,6 +933,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                         mundo)
         if eleccion:
             cab["eleccion"] = True
+        if ahorro_s:
+            cab["medida_ahorro"] = "S"
+        if acceso_objeto:
+            cab["acceso_por_objeto"] = True
+            espec = copy.deepcopy(espec)
+            espec["mundo"]["config"]["acceso_por_objeto"] = True
         if args.prueba in ("extincion", "olvido"):
             if args.ablacion and (args.agente != "ida" or args.asistida):
                 parser.error("--ablacion es solo para IdA sin asistir")
@@ -962,7 +1009,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Legado del donante {res['donante']} guardado en {args.salida}")
         return 0
     if args.orden == "resumen":
-        res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada), eleccion=eleccion)
+        res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada), eleccion=eleccion,
+                      ahorro_s=ahorro_s, acceso_objeto=acceso_objeto)
         texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
         if args.salida:
             os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
@@ -976,6 +1024,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 if vig:
                     print(f"  atribuciones ajenas ({modo}):", json.dumps({c: x["por_clase"] for c, x in vig.items()}, ensure_ascii=False))
         print(f"INSTRUMENTO: {'OK' if res['instrumento_valido'] else 'NO VALE'} · hash {res['hash_especificacion'][:12]} · cortados {res['latidos_cortados']}")
+        if "contacto_forzado_valido" in res:
+            print(f"CONTACTO FORZADO: {'OK' if res['contacto_forzado_valido'] else 'NO VALE'}")
         return 0
     res = diagnostico(args.semilla, args.vidas, args.plazo_logico, args.quiet)
     if args.salida:

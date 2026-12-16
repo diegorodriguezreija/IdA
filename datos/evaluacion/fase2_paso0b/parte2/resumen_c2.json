@@ -1,0 +1,258 @@
+{
+ "por_semilla": {
+  "31": {
+   "pasos_entorno": 230000,
+   "episodios": 797,
+   "score": 21.45,
+   "score_ci_95": [
+    20.29,
+    22.46
+   ],
+   "latidos_cortados": 0,
+   "ms_por_paso": 19.93,
+   "tiempo_segundos": 4583.55,
+   "duracion_media": 288.8,
+   "plazo_logico": 40.0,
+   "vista": "oficial",
+   "manual": "estricto",
+   "perfil": "Equilibrado",
+   "sin_herencia": true,
+   "commit": "3175ebf33a2c915bb85fb7a2642e7ef3d3ef10e6"
+  },
+  "32": {
+   "pasos_entorno": 230000,
+   "episodios": 780,
+   "score": 21.59,
+   "score_ci_95": [
+    20.49,
+    22.73
+   ],
+   "latidos_cortados": 0,
+   "ms_por_paso": 19.85,
+   "tiempo_segundos": 4566.27,
+   "duracion_media": 293.73,
+   "plazo_logico": 40.0,
+   "vista": "oficial",
+   "manual": "estricto",
+   "perfil": "Equilibrado",
+   "sin_herencia": true,
+   "commit": "3175ebf33a2c915bb85fb7a2642e7ef3d3ef10e6"
+  },
+  "33": {
+   "pasos_entorno": 230000,
+   "episodios": 780,
+   "score": 21.36,
+   "score_ci_95": [
+    20.34,
+    22.33
+   ],
+   "latidos_cortados": 0,
+   "ms_por_paso": 19.66,
+   "tiempo_segundos": 4522.11,
+   "duracion_media": 295.18,
+   "plazo_logico": 40.0,
+   "vista": "oficial",
+   "manual": "estricto",
+   "perfil": "Equilibrado",
+   "sin_herencia": true,
+   "commit": "3175ebf33a2c915bb85fb7a2642e7ef3d3ef10e6"
+  }
+ },
+ "latidos_cortados": 0,
+ "duracion": {
+  "vidas": 2354,
+  "media": 292.54,
+  "sd": 134.96,
+  "mediana": 239.0,
+  "p10": 186.0,
+  "p25": 205.0,
+  "p75": 348.75,
+  "p90": 479.0,
+  "min": 36.0,
+  "max": 1436.0,
+  "sd_log": 0.3872
+ },
+ "censuradas": [
+  {
+   "semilla": 31,
+   "pasos_entorno": 115
+  },
+  {
+   "semilla": 32,
+   "pasos_entorno": 1187
+  },
+  {
+   "semilla": 33,
+   "pasos_entorno": 55
+  }
+ ],
+ "vidas_en_el_limite_de_10000": 0,
+ "score_juntas": {
+  "score": 21.49,
+  "ic95": [
+   20.89,
+   22.11
+  ],
+  "episodios": 2357
+ },
+ "causas_muerte": {
+  "zombi": 1634,
+  "hambre": 280,
+  "sed": 271,
+  "flecha": 160,
+  "lava": 4,
+  "cortado por presupuesto": 3,
+  "desgaste": 2,
+  "esqueleto": 2,
+  "cansancio": 1
+ },
+ "diagnosticos": {
+  "episodios": 2357,
+  "recorrido": {
+   "hambre": {
+    "busquedas": 2251,
+    "pasos_media": 59.519,
+    "pasos_mediana": 33.0,
+    "casillas_media": 33.077,
+    "casillas_mediana": 17.0,
+    "abiertas_al_final": 2334
+   },
+   "sed": {
+    "busquedas": 5846,
+    "pasos_media": 36.838,
+    "pasos_mediana": 11.0,
+    "casillas_media": 22.03,
+    "casillas_mediana": 6.0,
+    "abiertas_al_final": 2098
+   }
+  },
+  "necesidad_alta_media_por_episodio": {
+   "hambre": {
+    "latidos_pct": 30.681,
+    "pasos_pct": 30.581
+   },
+   "sed": {
+    "latidos_pct": 24.625,
+    "pasos_pct": 24.438
+   }
+  },
+  "idas_recordadas": {
+   "agua": {
+    "idas": 6165,
+    "con_consumo": 1079,
+    "por_tipo": {
+     "mapa": 2071,
+     "orientacion": 4081,
+     "recordado": 41
+    },
+    "pasos_media": 1.527
+   },
+   "arbol": {
+    "idas": 21372,
+    "con_consumo": 8894,
+    "por_tipo": {
+     "mapa": 20411,
+     "recordado": 1027
+    },
+    "pasos_media": 1.658
+   },
+   "carbon": {
+    "idas": 5237,
+    "con_consumo": 554,
+    "por_tipo": {
+     "mapa": 4783,
+     "recordado": 489
+    },
+    "pasos_media": 1.436
+   },
+   "diamante": {
+    "idas": 2,
+    "con_consumo": 1,
+    "por_tipo": {
+     "mapa": 1,
+     "recordado": 1
+    },
+    "pasos_media": 1.5
+   },
+   "hierba": {
+    "idas": 1384,
+    "con_consumo": 133,
+    "por_tipo": {
+     "mapa": 1384
+    },
+    "pasos_media": 1.189
+   },
+   "hierro": {
+    "idas": 2836,
+    "con_consumo": 160,
+    "por_tipo": {
+     "mapa": 2540,
+     "recordado": 320
+    },
+    "pasos_media": 1.493
+   },
+   "horno": {
+    "idas": 600,
+    "con_consumo": 0,
+    "por_tipo": {
+     "mapa": 510,
+     "recordado": 90
+    },
+    "pasos_media": 1.058
+   },
+   "mesa": {
+    "idas": 3523,
+    "con_consumo": 0,
+    "por_tipo": {
+     "mapa": 3365,
+     "recordado": 168
+    },
+    "pasos_media": 1.591
+   },
+   "piedra": {
+    "idas": 17678,
+    "con_consumo": 4961,
+    "por_tipo": {
+     "mapa": 17063,
+     "recordado": 717
+    },
+    "pasos_media": 1.46
+   },
+   "vaca": {
+    "idas": 2002,
+    "con_consumo": 89,
+    "por_tipo": {
+     "recordado": 1286,
+     "orientacion": 724
+    },
+    "pasos_media": 1.88
+   }
+  },
+  "vueltas_construidos": {
+   "mesa": {
+    "vueltas": 1928,
+    "con_uso": 988,
+    "episodios_con_construido": 1932
+   },
+   "horno": {
+    "vueltas": 1255,
+    "con_uso": 926,
+    "episodios_con_construido": 913
+   }
+  },
+  "umbral_alta": 0.5,
+  "ventana_consumo": 5
+ },
+ "potencia": {
+  "vidas_por_version": 2354,
+  "sd_log": 0.3872,
+  "dmd_log": 0.03947,
+  "dmd_multiplicativa_pct": 4.03,
+  "potencia": {
+   "3%": 0.493,
+   "4%": 0.794,
+   "5%": 0.95
+  },
+  "formula": "(z_0,995 + z_0,8)·sd_log·√(2/n)/√(3/π), en logaritmo; exp(·) − 1 (§6.3)"
+ }
+}
