@@ -4,7 +4,7 @@ set -u
 ARBOL=$1; ORD=$2
 PY=F:/code/IdA/.venv/Scripts/python.exe
 SONDA=F:/code/tmp/fase2_paso0c/wt_rama/datos/evaluacion/fase2_paso0c/sonda_cambiante.py
-D=F:/code/tmp/fase2_paso0c/d/$ARBOL
+D=${DSAL:-F:/code/tmp/fase2_paso0c/d/$ARBOL}
 cd F:/code/tmp/fase2_paso0c/wt_$ARBOL
 correr() {
   nombre=${1%%|*}; args=${1#*|}

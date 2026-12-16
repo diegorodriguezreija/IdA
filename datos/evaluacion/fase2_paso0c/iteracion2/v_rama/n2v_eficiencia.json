@@ -1,0 +1,75 @@
+{
+ "main": {
+  "episodios": 400,
+  "latidos_cortados": 0,
+  "causas_fin": {
+   "meta": 374,
+   "otra": 26
+  },
+  "ejes": {
+   "en el eje": {
+    "n": 108,
+    "llegan": 107,
+    "pasos_mediana_0b": 7,
+    "pasos_mediana": 7,
+    "minimo_mediana_0b": 5,
+    "pasos_p75": 11,
+    "con_vaivenes": 62,
+    "vaivenes_media": 1.81,
+    "vaivenes_mediana": 1.0,
+    "vaivenes_max": 31
+   },
+   "fuera del eje": {
+    "n": 264,
+    "llegan": 262,
+    "pasos_mediana_0b": 18,
+    "pasos_mediana": 18.0,
+    "minimo_mediana_0b": 9,
+    "pasos_p75": 27,
+    "con_vaivenes": 259,
+    "vaivenes_media": 8.09,
+    "vaivenes_mediana": 6.0,
+    "vaivenes_max": 52
+   }
+  }
+ },
+ "rama": {
+  "episodios": 400,
+  "latidos_cortados": 0,
+  "causas_fin": {
+   "meta": 377,
+   "otra": 23
+  },
+  "ejes": {
+   "en el eje": {
+    "n": 63,
+    "llegan": 63,
+    "pasos_mediana_0b": 5,
+    "pasos_mediana": 5,
+    "minimo_mediana_0b": 4,
+    "pasos_p75": 10,
+    "con_vaivenes": 23,
+    "vaivenes_media": 0.63,
+    "vaivenes_mediana": 0,
+    "vaivenes_max": 4
+   },
+   "fuera del eje": {
+    "n": 311,
+    "llegan": 311,
+    "pasos_mediana_0b": 15,
+    "pasos_mediana": 15,
+    "minimo_mediana_0b": 8,
+    "pasos_p75": 20,
+    "con_vaivenes": 195,
+    "vaivenes_media": 1.48,
+    "vaivenes_mediana": 1,
+    "vaivenes_max": 14
+   }
+  }
+ },
+ "puerta_eficiencia": {
+  "umbral": 12,
+  "rama_mediana_0b": 15,
+  "cumple": false
+ }
+}

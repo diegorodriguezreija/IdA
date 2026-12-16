@@ -1,0 +1,1250 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_rama",
+ "herramienta": [
+  "herramientas/evaluar_minigrid.py",
+  "--nivel",
+  "1",
+  "--episodios",
+  "50",
+  "--semilla",
+  "31",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/rama2/mg_n1_con_31.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "MiniGrid-Empty-5x5-v0": {
+   "vidas": 50,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 209
+  },
+  "MiniGrid-Empty-8x8-v0": {
+   "vidas": 50,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 590
+  },
+  "MiniGrid-Empty-16x16-v0": {
+   "vidas": 50,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 1500
+  },
+  "MiniGrid-FourRooms-v0": {
+   "vidas": 50,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 1846
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 5
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-5x5-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 11
+  },
+  {
+   "mundo": "MiniGrid-Empty-8x8-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 13
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-Empty-16x16-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 8
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 9
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 49
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 42
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 19
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 46
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 62
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 8
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 54
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 59
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 33
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 51
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 3
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 58
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 27
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 48
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 50
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 62
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 8
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 27
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 25
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 3
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 16
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 52
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 46
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 55
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 12
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 8
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 51
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 8
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 10
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 61
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 59
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 30
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 4
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 60
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 51
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 61
+  },
+  {
+   "mundo": "MiniGrid-FourRooms-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 23
+  }
+ ]
+}

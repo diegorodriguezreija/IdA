@@ -12,6 +12,7 @@
 | N3. MiniGrid, ninguna tarea INFERIOR | Cumple (medida antes de conocer N2; ver §3) |
 | N4. Crafter | No aplica (Crafter no entra en el modo cambiante, 0d) |
 | N5. Extinción con elección | **No se juzga:** el paso se para en N2. Hay datos, solo como información (§5) |
+| **Iteración 2 (§9):** N1, N2' (semillas 63–64), N3 y N5 | **CUMPLEN** las cuatro. N2': vaivenes fuera del eje 8,09 → 1,48 (cociente 0,183); mediana 18 → 15 |
 
 **El paso se para en N2.** La persistencia elimina la mayor parte de los vaivenes de la aproximación (media por aproximación fuera del eje: 8,02 → 1,82; máximo 65 → 12), pero la mediana de pasos solo baja de 18 a 16. El encargo pide parar y explicarlo antes de implementar otra cosa: §6. No se ha implementado nada más.
 
@@ -154,3 +155,130 @@ Ninguno nombra un mundo ni una clase de mundo. La condición del modo la pone el
 **Verificación final antes del push:** `pytest` completo: **2306 pasados**, 0 fallos (300 s); `ruff check ida tests`: sin errores; `mypy ida`: sin errores en 198 ficheros.
 
 **PR:** https://github.com/diegorodriguezreija/IdA/pull/new/conducta/navegacion-empate (rama subida; sin merge).
+
+## 9. Iteración 2
+
+> Decisión del autor tras la parada en N2: una segunda iteración, la última. Misma rama, sobre `a4c80ae`. La iteración 1 es `620a308` y sigue identificable en la historia. Todas las mediciones del 16/12/2026, con plazo lógico 40 y **0 latidos cortados** en todas (registros y resúmenes). Como mucho 3 procesos. Datos en `iteracion2/`.
+
+### 9.1 Paso previo: de dónde salen los vaivenes que quedan (verificado)
+
+`atribucion_vaivenes.py` (solo lectura) envuelve `Cuadricula.ir_a_la_frontera` y anota en cada latido de solo giro la estrategia de origen de la `Accion`. Sobre la iteración 1, Dynamic-Obstacles con manual:
+
+| | Semilla 31, 50 episodios | Semillas 31 y 32, 200 episodios cada una |
+|---|---|---|
+| Vaivenes | 129 (los mismos que en §4) | 1041 |
+| Curiosidad, paso de `ir_a_la_frontera` | 73 | 578 (55,5 %) |
+| Curiosidad, elección por `lugares` | 5 | 41 |
+| Misma estrategia, otro origen | 20 | 146 |
+| Cambio de estrategia entre los dos latidos | 31 | 276 |
+
+Los de la curiosidad salen de `ir_a_la_frontera`: 73 de los 78 que estimaba §6, punto 1. No se cumple la condición de parada. Ficheros: `iteracion2/atr_rama_31_50.json`, `atr_rama_31.json` y `atr_rama_32.json`.
+
+### 9.2 Diseño
+
+`DISENO.md`, sección «Iteración 2», subida antes del código (`b376335`). En corto:
+- **El cambio:** la misma persistencia, llevada al destino de la frontera y solo en el modo cambiante. `ir_a_la_frontera(ctx, persiste)` devuelve la casilla que persiste si es contigua, distinta del primer paso hallado y primer paso de otra ruta de la misma longitud mínima hasta un destino de la frontera. Si no, devuelve el paso de siempre. La ablación es la misma, `Cuadricula.PERSISTIR_PASO = False`, y apaga las dos persistencias.
+- **Puerta N2' corregida:** el umbral de 12 era imposible por la línea base (18 en `main` con 400 episodios, ruta mínima 9) y por el coste de la prudencia. El 50 % se fijó conociendo el 77 % de reducción observado en la iteración 1. Se mide una sola vez, en Dynamic-Obstacles-8x8 con las semillas 63 y 64, 200 episodios por semilla, rama frente a `main`. Pide cuatro cosas:
+  - una media de vaivenes por aproximación fuera del eje ≤ 50 % de la de `main`;
+  - una mediana de pasos ≤ la de `main`;
+  - éxito no inferior (margen −5 pp);
+  - choques ≤ +5 pp, con IC.
+- **N5:** extinción con elección en los dos mundos, semillas 31 y 32, 60 vidas, con los agentes `ida`, `sin_r11` y `sin_r2`. Fallan un cambio de veredicto hacia «no aparece» o «sin potencia» y una magnitud por debajo del 50 % de la de `main`. Los cambios hacia «aparece» se informan sin interpretarlos.
+- **Semillas:** 63 y 64 se gastan aquí y la siguiente pareja libre es 65–66 (`docs/HOJA_DE_RUTA.md`). **Pendiente:** fila F2-1 en `docs/PENDIENTES.md` (la marca permanente, 0c).
+
+Código en `ce92040`:
+- `ida/cuerpos/cuadricula/mapa.py`: el parámetro `persiste` y la comprobación de que la ruta es igual de corta.
+- `ida/cuerpos/cuadricula/__init__.py`: `ir_a_la_frontera` pasa la casilla de `paso_que_persiste`.
+- `tests/test_navegacion_empate.py`, 3 tests nuevos (9 en total):
+  - gana el empate de dos rutas igual de cortas;
+  - cede cuando la ruta que persiste es más larga;
+  - solo actúa en el modo cambiante, y no actúa con la ablación.
+
+Verificación tras el código: `pytest` completo, 2309 pasados; `ruff` y `mypy` sin errores (198 ficheros).
+
+### 9.3 N1. Idéntico donde no se entra: CUMPLE
+
+- `herramientas/equivalencia.py`: `31`, `32`, `31h` y `31h legado` **IDÉNTICO**; `minimo`, `archivos`, `crafter`, `ajedrez` y `snake` **OK**; **`EQUIVALENCIA: OK`** (`iteracion2/rama2/equivalencia.txt`).
+- MiniGrid: las 14 tareas que no entran, idénticas por tarea en los 8 ficheros (con y sin manual, semillas 31 y 32; `compara_identico.py`). Solo cambia Dynamic-Obstacles-8x8.
+- Laboratorio, semillas 31 y 32: **IDÉNTICO** en toda la cámara (extinción; extinción con elección con `ida`, `sin_r11` y `sin_r2`; apetito específico; olvido; instinto; legados) y en el instinto y los legados de MiniGrid.
+
+### 9.4 N2'. Dynamic-Obstacles-8x8, semillas 63 y 64: CUMPLE
+
+Con manual, 200 episodios por semilla (400 pares). Se midió una vez. Órdenes en `ord_n2v.txt` y `traza_v.sh`; datos en `iteracion2/v_main/` e `iteracion2/v_rama/`.
+
+**Eficiencia** (`traza_minigrid.py` y `analiza_n2.py`; `iteracion2/v_rama/n2v_eficiencia.json`). El campo `puerta_eficiencia` del JSON aplica todavía el umbral antiguo de 12 y no cuenta: los criterios de N2' se calculan sobre las cifras de la tabla.
+
+| Eje | Versión | Aproximaciones (llegan) | Pasos: mediana · p75 | Ruta mínima, mediana | Con vaivenes | Vaivenes por aproximación: media · mediana · máximo |
+|---|---|---|---|---|---|---|
+| Fuera del eje | `main` | 264 (262) | 18 · 27 | 9 | 259 | 8,09 · 6 · 52 |
+| Fuera del eje | rama | 311 (311) | **15** · 20 | 8 | 195 | **1,48** · 1 · 14 |
+| En el eje | `main` | 108 (107) | 7 · 11 | 5 | 62 | 1,81 · 1 · 31 |
+| En el eje | rama | 63 (63) | 5 · 10 | 4 | 23 | 0,63 · 0 · 4 |
+
+**Éxito y choques** (`pareada_desarrollo.py`; `iteracion2/v_rama/n2v_pareada.json`). Éxito: 93,5 % → 94,2 %, b = 3, c = 0, +0,75 pp [IC 95 % Newcombe −0,45; +2,11], NO INFERIOR. Choques: 6,5 % → 5,8 %, −0,75 pp [−2,11; +0,45].
+
+| Criterio | Puerta | Resultado | |
+|---|---|---|---|
+| Vaivenes por aproximación fuera del eje, rama / `main` | ≤ 0,50 | 1,48 / 8,09 = **0,183** | cumple |
+| Mediana de pasos fuera del eje | ≤ `main` (18) | **15** | cumple |
+| Éxito | no inferior, margen −5 pp | +0,75 pp [−0,45; +2,11] | cumple |
+| Choques | ≤ +5 pp, con IC | −0,75 pp, límite superior +0,45 | cumple |
+
+- Las causas de fin del trazador: `main`, 374 metas y 26 «otra»; rama, 377 y 23.
+- **Límite:** las dos versiones no tienen el mismo conjunto de aproximaciones (fuera del eje, 264 en `main` y 311 en la rama; en el eje, 108 y 63). Una aproximación cuenta desde que la meta se ve con ruta mínima conocida, y eso depende de la conducta previa. La comparación es entre poblaciones, no por pares.
+
+### 9.5 N3. MiniGrid, control de humo: CUMPLE
+
+15 tareas, con y sin manual, semillas 31 y 32, 50 episodios por semilla (`iteracion2/rama2/n3_pareada.json`). Hay 30 combinaciones de tarea y condición, y todas dan b = c = 0. Dynamic-Obstacles-8x8: 92 % → 92 % con manual y 92 % → 92 % sin manual. **Ninguna tarea INFERIOR.**
+
+### 9.6 N5. Extinción con elección: CUMPLE
+
+`laboratorio.py resumen --prueba extincion --eleccion`, semillas 31 y 32, 60 vidas por agente. Órdenes de la ablación sin R2 en `ord_n5_r2.txt`. Resúmenes en `iteracion2/n5/`; la ablación sin R2 de `main` está en `main/`.
+
+| Mundo · agente | Adquisición `main` → rama | Extinción `main` → rama | Recuperación `main` → rama |
+|---|---|---|---|
+| MiniGrid · `ida` | aparece +0,5542 → aparece +0,9167 (×1,65) | aparece +0,3708 → aparece +0,4000 (×1,08) | sin potencia → **aparece** |
+| MiniGrid · `sin_r11` | no aparece −0,0417 → no aparece −0,0500 | no aparece +0,0333 → no aparece +0,0333 | no aparece → no aparece |
+| MiniGrid · `sin_r2` | aparece +0,5542 → aparece +0,9167 | aparece +0,7042 → aparece +0,9125 | no aparece → no aparece |
+| Cámara · `ida` | 0,9917 → idéntico | 0,7042 → idéntico | aparece → idéntico |
+| Cámara · `sin_r11` | 0 → idéntico | no aparece → idéntico | no aparece → idéntico |
+| Cámara · `sin_r2` | 0,9917 → idéntico | 0,9792 → idéntico | no aparece → idéntico |
+
+- Ningún veredicto cambia hacia «no aparece» o «sin potencia». Ninguna magnitud de los efectos que aparecen en `main` baja del 50 % de la suya.
+- El único cambio de veredicto es la recuperación de `ida` en MiniGrid, de «sin potencia» a «aparece». Se informa sin interpretarlo. La recuperación del laboratorio sigue **sin validar con la elección (F1-14)**.
+
+**Nota:** Las magnitudes del laboratorio de la fase 1 eran probablemente cotas inferiores: la navegación enmascaraba parte del aprendizaje (adquisición con elección: +0,55 en main, +0,92 con la iteración 1).
+
+La iteración 2 da la misma adquisición, +0,9167, porque la extinción con elección de MiniGrid sale **IDÉNTICA** en las iteraciones 1 y 2. Se comprobó con `compara_identico.py` sobre `rama/` e `iteracion2/rama2/`, en todas las condiciones, con `ida` y `sin_r11` y las semillas 31 y 32.
+
+### 9.7 Vaivenes que quedan (información)
+
+`atribucion_vaivenes.py` sobre la iteración 2, Dynamic-Obstacles con manual, semillas 31 y 32, 200 episodios cada una (solo de desarrollo; `iteracion2/atr_rama2_31.json`, `atr_rama2_32.json`):
+
+| | Iteración 1 | Iteración 2 |
+|---|---|---|
+| Vaivenes | 1041 | 779 |
+| Curiosidad, paso de `ir_a_la_frontera` | 578 | 233 |
+| Curiosidad, elección por `lugares` | 41 | 35 |
+| Misma estrategia, otro origen | 146 | 199 |
+| Cambio de estrategia entre los dos latidos | 276 | 312 |
+
+Los cambios de estrategia los resuelve el Tribunal, y no se tocan (no negociable 4). Hay dos cosas sin diagnosticar:
+- por qué siguen 233 vaivenes de la frontera (casos en que la casilla que persiste no es primer paso de una ruta igual de corta, o deja de ser contigua);
+- por qué suben los de otro origen.
+
+### 9.8 Auditorías y commits
+
+**D20 (generalidad):** la iteración 2 solo toca `ida/cuerpos/cuadricula/`. Sobre `893589d`, en el conjunto del paso la base sigue igual que en la iteración 1: solo `ida/nucleo/mundo.py` y `ida/sistemas/piezas.py` (`git diff --stat 893589d HEAD -- ida/nucleo ida/core ida/sistemas ida/s1 ida/s2 ida/s3`). Nada nombra un mundo.
+
+**D18 (antes → después de la iteración 2):** Componentes 0 → 0; estrategias 0 → 0; piezas propias de mundo 0 → 0; parámetros nuevos 0, porque reusa `PERSISTIR_PASO`. Nuevo: un argumento opcional de `ir_a_la_frontera`. Rasgo del arquetipo que lo modula: ninguno.
+
+**Commits:**
+- `b376335`: diseño de la iteración 2 y atribución.
+- `ce92040`: el código y los 3 tests.
+- El commit de esta sección y los datos.
+- La iteración 1 es `620a308`.
+
+**Verificación final antes del push:** `pytest` completo, **2309 pasados**, 0 fallos (296 s); `ruff check ida tests`, sin errores; `mypy ida`, sin errores en 198 ficheros.
+
+**Resultado:** N1, N2', N3 y N5 cumplen. Sin merge; decide el autor.

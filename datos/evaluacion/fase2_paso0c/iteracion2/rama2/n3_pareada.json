@@ -1,0 +1,872 @@
+{
+ "referencia": [
+  "main/mg_n1_con_31.json",
+  "main/mg_n1_con_32.json",
+  "main/mg_n1_sin_31.json",
+  "main/mg_n1_sin_32.json",
+  "main/mg_n2_con_31.json",
+  "main/mg_n2_con_32.json",
+  "main/mg_n2_sin_31.json",
+  "main/mg_n2_sin_32.json",
+  "main/mg_n3_con_31.json",
+  "main/mg_n3_con_32.json",
+  "main/mg_n3_sin_31.json",
+  "main/mg_n3_sin_32.json"
+ ],
+ "nueva": [
+  "rama2/mg_n1_con_31.json",
+  "rama2/mg_n1_con_32.json",
+  "rama2/mg_n1_sin_31.json",
+  "rama2/mg_n1_sin_32.json",
+  "rama2/mg_n2_con_31.json",
+  "rama2/mg_n2_con_32.json",
+  "rama2/mg_n2_sin_31.json",
+  "rama2/mg_n2_sin_32.json",
+  "rama2/mg_n3_con_31.json",
+  "rama2/mg_n3_con_32.json",
+  "rama2/mg_n3_sin_31.json",
+  "rama2/mg_n3_sin_32.json"
+ ],
+ "filas": [
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Empty-5x5-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Empty-8x8-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Empty-16x16-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-FourRooms-v0",
+   "n": 100,
+   "exito_ref": 0.76,
+   "exito_nueva": 0.76,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.02720334137054551,
+    0.02720334137054551
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-DoorKey-5x5-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-DoorKey-6x6-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-DoorKey-8x8-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Unlock-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-UnlockPickup-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-KeyCorridorS3R1-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-KeyCorridorS3R2-v0",
+   "n": 100,
+   "exito_ref": 0.39,
+   "exito_nueva": 0.39,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.020885140136495187,
+    0.020885140136495187
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-LavaGapS7-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-DistShift1-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-DistShift2-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Dynamic-Obstacles-8x8-v0",
+   "n": 100,
+   "exito_ref": 0.92,
+   "exito_nueva": 0.92,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03654645494790946,
+    0.03654645494790947
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.08,
+    "nueva": 0.08,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.0365464549479095,
+     0.036546454947909486
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-Empty-5x5-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-Empty-8x8-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-Empty-16x16-v0",
+   "n": 100,
+   "exito_ref": 1.0,
+   "exito_nueva": 1.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600192,
+    0.03699480747600192
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-FourRooms-v0",
+   "n": 100,
+   "exito_ref": 0.51,
+   "exito_nueva": 0.51,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.019248260208966774,
+    0.019248260208966684
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-DoorKey-5x5-v0",
+   "n": 100,
+   "exito_ref": 0.54,
+   "exito_nueva": 0.54,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.019460401222822023,
+    0.019460401222822023
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-DoorKey-6x6-v0",
+   "n": 100,
+   "exito_ref": 0.85,
+   "exito_nueva": 0.85,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03225786426673937,
+    0.03225786426673938
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-DoorKey-8x8-v0",
+   "n": 100,
+   "exito_ref": 0.93,
+   "exito_nueva": 0.93,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03717763179367283,
+    0.03717763179367282
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-Unlock-v0",
+   "n": 100,
+   "exito_ref": 0.48,
+   "exito_nueva": 0.48,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.019290875045168795,
+    0.019290875045168795
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-UnlockPickup-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-KeyCorridorS3R1-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-KeyCorridorS3R2-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-LavaGapS7-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-DistShift1-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-DistShift2-v0",
+   "n": 100,
+   "exito_ref": 0.0,
+   "exito_nueva": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03699480747600191,
+    0.03699480747600191
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.0,
+    "nueva": 0.0,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.03699480747600191,
+     0.03699480747600191
+    ],
+    "cumple": true
+   }
+  },
+  {
+   "configuracion": "sin_manual",
+   "entorno": "MiniGrid-Dynamic-Obstacles-8x8-v0",
+   "n": 100,
+   "exito_ref": 0.92,
+   "exito_nueva": 0.92,
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "dif": 0.0,
+   "ic": [
+    -0.03654645494790946,
+    0.03654645494790947
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.08,
+    "nueva": 0.08,
+    "b": 0,
+    "c": 0,
+    "dif": 0.0,
+    "ic": [
+     -0.0365464549479095,
+     0.036546454947909486
+    ],
+    "cumple": true
+   }
+  }
+ ]
+}
