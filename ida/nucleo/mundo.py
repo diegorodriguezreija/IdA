@@ -106,6 +106,12 @@ class Cuerpo:
         hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
         return None
 
+    def paso_que_persiste(self, ctx: "Contexto") -> Optional[str]:
+        """Fase 2, paso 0c (persistencia de la elección): el id del lugar elegido en el latido anterior que el cuerpo pide
+        mantener mientras siga siendo un mejor paso, o None. ``lugares`` lo pone el primero, así que gana los empates y
+        pierde en cuanto otro lugar lo supera. Por defecto None: el desempate es el orden de la percepción."""
+        return None
+
 
 SIN_ESPACIO = Cuerpo()   # el espacio de un mundo sin cuerpo registrado (``Contexto.espacio``)
 

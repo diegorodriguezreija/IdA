@@ -15,7 +15,16 @@ def exterocepcion(ctx: Contexto) -> List[Pieza]:
 
 
 def lugares(ctx: Contexto) -> List[Pieza]:
-    return [p for p in exterocepcion(ctx) if p.rasgo("lugar") >= 0.5]
+    """Los lugares a la vista, en el orden de la percepción, que es el que desempata (``mejor``, ``max`` y ``min`` se
+    quedan con el primero). Fase 2, paso 0c: si el cuerpo pide mantener el paso elegido en el latido anterior
+    (``Cuerpo.paso_que_persiste``), ese lugar va el primero: gana mientras empate con el mejor y pierde en cuanto otro lo
+    supera. Ningún valor cambia."""
+    ls = [p for p in exterocepcion(ctx) if p.rasgo("lugar") >= 0.5]
+    espacio = getattr(ctx, "espacio", None)
+    persiste = espacio.paso_que_persiste(ctx) if espacio is not None and len(ls) > 1 else None
+    if persiste is not None:
+        ls.sort(key=lambda p: p.id != persiste)   # orden estable: el resto, como se percibió
+    return ls
 
 
 def objetos(ctx: Contexto) -> List[Pieza]:
