@@ -1,0 +1,207 @@
+{
+ "vidas": {
+  "MiniGrid-DoorKey-8x8-v0": {
+   "episodios": 30,
+   "vaivenes": 0,
+   "dinamico": 0,
+   "cortados": 0
+  },
+  "MiniGrid-Dynamic-Obstacles-8x8-v0": {
+   "episodios": 30,
+   "vaivenes": 174,
+   "dinamico": 29,
+   "cortados": 0
+  },
+  "MiniGrid-Empty-16x16-v0": {
+   "episodios": 30,
+   "vaivenes": 0,
+   "dinamico": 0,
+   "cortados": 0
+  },
+  "MiniGrid-FourRooms-v0": {
+   "episodios": 30,
+   "vaivenes": 0,
+   "dinamico": 0,
+   "cortados": 0
+  },
+  "MiniGrid-KeyCorridorS3R1-v0": {
+   "episodios": 30,
+   "vaivenes": 0,
+   "dinamico": 0,
+   "cortados": 0
+  },
+  "MiniGrid-Unlock-v0": {
+   "episodios": 30,
+   "vaivenes": 0,
+   "dinamico": 0,
+   "cortados": 0
+  }
+ },
+ "aproximaciones": {
+  "MiniGrid-DoorKey-8x8-v0 | llave | en el eje": {
+   "n": 23,
+   "llegan": 23,
+   "pasos_mediana": 3,
+   "minimo_mediana": 2,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-DoorKey-8x8-v0 | llave | fuera del eje": {
+   "n": 7,
+   "llegan": 7,
+   "pasos_mediana": 5,
+   "minimo_mediana": 5,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-DoorKey-8x8-v0 | meta | fuera del eje": {
+   "n": 13,
+   "llegan": 13,
+   "pasos_mediana": 19,
+   "minimo_mediana": 7,
+   "exceso_mediana": 10,
+   "cociente_mediana": 2.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-DoorKey-8x8-v0 | puerta | en el eje": {
+   "n": 9,
+   "llegan": 9,
+   "pasos_mediana": 5,
+   "minimo_mediana": 3,
+   "exceso_mediana": 1,
+   "cociente_mediana": 1.33,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-DoorKey-8x8-v0 | puerta | fuera del eje": {
+   "n": 15,
+   "llegan": 15,
+   "pasos_mediana": 9,
+   "minimo_mediana": 6,
+   "exceso_mediana": 2,
+   "cociente_mediana": 1.29,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-Dynamic-Obstacles-8x8-v0 | meta | en el eje": {
+   "n": 11,
+   "llegan": 11,
+   "pasos_mediana": 5,
+   "minimo_mediana": 5,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 3,
+   "vaivenes_max": 1,
+   "dinamico": 11
+  },
+  "MiniGrid-Dynamic-Obstacles-8x8-v0 | meta | fuera del eje": {
+   "n": 18,
+   "llegan": 18,
+   "pasos_mediana": 20,
+   "minimo_mediana": 9,
+   "exceso_mediana": 12,
+   "cociente_mediana": 2.5,
+   "con_vaivenes": 17,
+   "vaivenes_max": 14,
+   "dinamico": 18
+  },
+  "MiniGrid-Empty-16x16-v0 | meta | en el eje": {
+   "n": 30,
+   "llegan": 30,
+   "pasos_mediana": 6,
+   "minimo_mediana": 6,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-FourRooms-v0 | meta | en el eje": {
+   "n": 1,
+   "llegan": 1,
+   "pasos_mediana": 6,
+   "minimo_mediana": 6,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-FourRooms-v0 | meta | fuera del eje": {
+   "n": 23,
+   "llegan": 22,
+   "pasos_mediana": 13,
+   "minimo_mediana": 9,
+   "exceso_mediana": 4,
+   "cociente_mediana": 1.6,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-KeyCorridorS3R1-v0 | puerta | en el eje": {
+   "n": 60,
+   "llegan": 60,
+   "pasos_mediana": 16,
+   "minimo_mediana": 2,
+   "exceso_mediana": 14,
+   "cociente_mediana": 8.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-Unlock-v0 | llave | en el eje": {
+   "n": 20,
+   "llegan": 20,
+   "pasos_mediana": 3,
+   "minimo_mediana": 3,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-Unlock-v0 | llave | fuera del eje": {
+   "n": 10,
+   "llegan": 10,
+   "pasos_mediana": 5,
+   "minimo_mediana": 5,
+   "exceso_mediana": 1,
+   "cociente_mediana": 1.17,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-Unlock-v0 | puerta | en el eje": {
+   "n": 7,
+   "llegan": 7,
+   "pasos_mediana": 3,
+   "minimo_mediana": 3,
+   "exceso_mediana": 0,
+   "cociente_mediana": 1.0,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  },
+  "MiniGrid-Unlock-v0 | puerta | fuera del eje": {
+   "n": 20,
+   "llegan": 20,
+   "pasos_mediana": 9,
+   "minimo_mediana": 6,
+   "exceso_mediana": 2,
+   "cociente_mediana": 1.4,
+   "con_vaivenes": 0,
+   "vaivenes_max": 0,
+   "dinamico": 0
+  }
+ }
+}

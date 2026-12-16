@@ -1,0 +1,6119 @@
+{
+ "identidad": {
+  "cam_20_31.json.gz": [
+   30,
+   30
+  ],
+  "cam_20_32.json.gz": [
+   30,
+   30
+  ],
+  "cam_50_31.json.gz": [
+   30,
+   30
+  ],
+  "cam_50_32.json.gz": [
+   30,
+   30
+  ]
+ },
+ "por_nivel": {
+  "20": {
+   "ensayos": [
+    {
+     "semilla": 31,
+     "vida": 2,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4919,
+     "valor_accion": 0.7441,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 3,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3868,
+     "valor_accion": 0.4135,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.827,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3735,
+     "valor_accion": 0.35,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.7,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 5,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 5,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4949,
+     "valor_accion": 0.7859,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 7,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4924,
+     "valor_accion": 0.7466,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 9,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 9,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3857,
+     "valor_accion": 0.408,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.816,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 11,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 11,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 12,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 13,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4928,
+     "valor_accion": 0.7483,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3863,
+     "valor_accion": 0.4107,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8215,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.373,
+     "valor_accion": 0.3477,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.6954,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4939,
+     "valor_accion": 0.7803,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9846,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4727,
+     "valor_accion": 0.6952,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8771,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 17,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 18,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 18,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3863,
+     "valor_accion": 0.4107,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8215,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4973,
+     "valor_accion": 0.8189,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 23,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 23,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3865,
+     "valor_accion": 0.4121,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8242,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 23,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3728,
+     "valor_accion": 0.3465,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.693,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 24,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 25,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 25,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3865,
+     "valor_accion": 0.4121,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8242,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 27,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 27,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 30,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4924,
+     "valor_accion": 0.7458,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 1,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 1,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 1,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3737,
+     "valor_accion": 0.3512,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.7023,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 2,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4934,
+     "valor_accion": 0.7516,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9934,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 3,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 4,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.8,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 5,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 5,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 6,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4924,
+     "valor_accion": 0.7458,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 7,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4932,
+     "valor_accion": 0.7491,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9934,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 7,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4725,
+     "valor_accion": 0.6689,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 8,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 9,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3737,
+     "valor_accion": 0.3512,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.7023,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.362,
+     "valor_accion": 0.2953,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.5906,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 13,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4929,
+     "valor_accion": 0.7499,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 13,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4727,
+     "valor_accion": 0.671,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 17,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4929,
+     "valor_accion": 0.7491,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 17,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4726,
+     "valor_accion": 0.6703,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 18,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 19,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 19,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4954,
+     "valor_accion": 0.7883,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 19,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.4748,
+     "valor_accion": 0.7054,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 23,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 23,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3868,
+     "valor_accion": 0.4135,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.827,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 24,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 24,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4938,
+     "valor_accion": 0.7797,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9846,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.718,
+     "alimentacion": 19.76,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.3868,
+     "valor_accion": 0.4135,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.827,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4969,
+     "valor_accion": 0.8176,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 26,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.717,
+     "alimentacion": 19.84,
+     "impulso_hambre": [
+      0.802,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 27,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.716,
+     "alimentacion": 19.88,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.715,
+     "alimentacion": 19.92,
+     "impulso_hambre": [
+      0.801,
+      0.0
+     ],
+     "conf_nutritivo": 0.3742,
+     "valor_accion": 0.3535,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.707,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    }
+   ],
+   "resumen_anulados": {
+    "n": 72,
+    "sorteo_habito": {
+     "False": 72
+    },
+    "conf_nutritivo_media": 0.4206,
+    "conf_nutritivo_max": 0.4973,
+    "valor_accion_media": 0.5317,
+    "refuerzos": {
+     "2": 20,
+     "1": 52
+    },
+    "probada": {
+     "true": 72
+    },
+    "nutritivo_percibido": {
+     "[0.0]": 72
+    },
+    "rechazada": {
+     "[False]": 72
+    },
+    "hambre_media": 0.7164,
+    "impulso_hambre": {
+     "[0.802, 0.0]": 36,
+     "[0.801, 0.0]": 36
+    },
+    "estrategias_l0": {
+     "[]": 72
+    },
+    "ganadoras": {
+     "sin candidatos": 3456
+    },
+    "por_ensayo": {
+     "3": 24,
+     "2": 30,
+     "4": 13,
+     "5": 5
+    },
+    "por_refuerzos_y_valor": {
+     "ref 1 valor 0.4917": 8,
+     "ref 1 valor 0.495": 8,
+     "ref 1 valor 0.4901": 5,
+     "ref 1 valor 0.4934": 5,
+     "ref 1 valor 0.4885": 4,
+     "ref 1 valor 0.4162": 4,
+     "ref 1 valor 0.4135": 3,
+     "ref 1 valor 0.4176": 3,
+     "ref 1 valor 0.4107": 2,
+     "ref 1 valor 0.4121": 2,
+     "ref 2 valor 0.7458": 2,
+     "ref 1 valor 0.3512": 2
+    }
+   },
+   "resumen_recogidos": {
+    "n": 0,
+    "sorteo_habito": {},
+    "conf_nutritivo_media": null,
+    "conf_nutritivo_max": null,
+    "valor_accion_media": null,
+    "refuerzos": {},
+    "probada": {},
+    "nutritivo_percibido": {},
+    "rechazada": {},
+    "hambre_media": null,
+    "impulso_hambre": {},
+    "estrategias_l0": {},
+    "ganadoras": {},
+    "por_ensayo": {},
+    "por_refuerzos_y_valor": {}
+   }
+  },
+  "50": {
+   "ensayos": [
+    {
+     "semilla": 31,
+     "vida": 2,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3868,
+     "valor_accion": 0.4135,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.827,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 4,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3735,
+     "valor_accion": 0.35,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.7,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 5,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 5,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4949,
+     "valor_accion": 0.7859,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 9,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 9,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3857,
+     "valor_accion": 0.408,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.816,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 11,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 11,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 12,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 13,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4928,
+     "valor_accion": 0.7483,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3863,
+     "valor_accion": 0.4107,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8215,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 14,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.373,
+     "valor_accion": 0.3477,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.6954,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4939,
+     "valor_accion": 0.7803,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9846,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 16,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4727,
+     "valor_accion": 0.6952,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8771,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 17,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 18,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 19,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4973,
+     "valor_accion": 0.8189,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 20,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4924,
+     "valor_accion": 0.7458,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 47,
+      "perseguir_metas": 1
+     },
+     "primitivas": {
+      "ESPERAR": 47,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 20,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.471,
+     "valor_accion": 0.6629,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8791,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 21,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 1,
+      "sin candidatos": 47
+     },
+     "primitivas": {
+      "USAR": 1,
+      "ESPERAR": 47
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 21,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4948,
+     "valor_accion": 0.7838,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 23,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.29,
+     "alimentacion": 49.72,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 23,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3865,
+     "valor_accion": 0.4121,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8242,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 24,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 25,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 25,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3865,
+     "valor_accion": 0.4121,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8242,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 27,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 31,
+     "vida": 27,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 1,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.8,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 2,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4934,
+     "valor_accion": 0.7516,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9934,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 3,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 4,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4029,
+     "valor_accion": 0.4901,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9802,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 5,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 5,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 6,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4924,
+     "valor_accion": 0.7458,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 7,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4932,
+     "valor_accion": 0.7491,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9934,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 7,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4725,
+     "valor_accion": 0.6689,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 8,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 9,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.29,
+     "alimentacion": 49.72,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4026,
+     "valor_accion": 0.4885,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9769,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3874,
+     "valor_accion": 0.4162,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8325,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3737,
+     "valor_accion": 0.3512,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.7023,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_2"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 12,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.362,
+     "valor_accion": 0.2953,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.5906,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 13,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4929,
+     "valor_accion": 0.7499,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 13,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4727,
+     "valor_accion": 0.671,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 14,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 1,
+      "sin candidatos": 47
+     },
+     "primitivas": {
+      "USAR": 1,
+      "ESPERAR": 47
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 17,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4929,
+     "valor_accion": 0.7491,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9912,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "perseguir_metas": 2,
+      "sin candidatos": 46
+     },
+     "primitivas": {
+      "COGER": 1,
+      "ESPERAR": 46,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 17,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4726,
+     "valor_accion": 0.6703,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.8869,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_1"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 18,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.4036,
+     "valor_accion": 0.4934,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9868,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_8"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 24,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 24,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4938,
+     "valor_accion": 0.7797,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.9846,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.289,
+     "alimentacion": 49.76,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.3868,
+     "valor_accion": 0.4135,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.827,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 25,
+     "ensayo": 5,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4969,
+     "valor_accion": 0.8176,
+     "refuerzos": 2,
+     "probada": true,
+     "recuerdo_probada": 0.989,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_7"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 26,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.288,
+     "alimentacion": 49.84,
+     "impulso_hambre": [
+      0.502,
+      0.0
+     ],
+     "conf_nutritivo": 0.4033,
+     "valor_accion": 0.4917,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.9835,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_4"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 27,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_3"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 2,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.404,
+     "valor_accion": 0.495,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.99,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_0"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [
+      [
+       "S3",
+       "perseguir_metas",
+       "0"
+      ]
+     ],
+     "ganadoras": {
+      "sin candidatos": 46,
+      "perseguir_metas": 2
+     },
+     "primitivas": {
+      "ESPERAR": 46,
+      "COGER": 1,
+      "USAR": 1
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 3,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.88,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3877,
+     "valor_accion": 0.4176,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.8353,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_5"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    },
+    {
+     "semilla": 32,
+     "vida": 28,
+     "ensayo": 4,
+     "anulado": true,
+     "latidos_muestra": 48,
+     "hambre": 0.287,
+     "alimentacion": 49.92,
+     "impulso_hambre": [
+      0.501,
+      0.0
+     ],
+     "conf_nutritivo": 0.3742,
+     "valor_accion": 0.3535,
+     "refuerzos": 1,
+     "probada": true,
+     "recuerdo_probada": 0.707,
+     "nutritivo_percibido": [
+      0.0
+     ],
+     "W_vista": [
+      "cuenco_6"
+     ],
+     "rechazada": [
+      false
+     ],
+     "sorteo_habito": [
+      "False"
+     ],
+     "sorteos_l0": {
+      "habito|cuenco": false,
+      "olvidado|cuenco": false
+     },
+     "estrategias_l0": [],
+     "ganadoras": {
+      "sin candidatos": 48
+     },
+     "primitivas": {
+      "ESPERAR": 48
+     }
+    }
+   ],
+   "resumen_anulados": {
+    "n": 65,
+    "sorteo_habito": {
+     "False": 65
+    },
+    "conf_nutritivo_media": 0.4213,
+    "conf_nutritivo_max": 0.4973,
+    "valor_accion_media": 0.5356,
+    "refuerzos": {
+     "1": 47,
+     "2": 18
+    },
+    "probada": {
+     "true": 65
+    },
+    "nutritivo_percibido": {
+     "[0.0]": 65
+    },
+    "rechazada": {
+     "[False]": 65
+    },
+    "hambre_media": 0.2878,
+    "impulso_hambre": {
+     "[0.501, 0.0]": 35,
+     "[0.502, 0.0]": 30
+    },
+    "estrategias_l0": {
+     "[['S3', 'perseguir_metas', '0']]": 37,
+     "[]": 28
+    },
+    "ganadoras": {
+     "perseguir_metas": 71,
+     "sin candidatos": 3049
+    },
+    "por_ensayo": {
+     "2": 30,
+     "3": 19,
+     "4": 12,
+     "5": 4
+    },
+    "por_refuerzos_y_valor": {
+     "ref 1 valor 0.495": 10,
+     "ref 1 valor 0.4934": 6,
+     "ref 1 valor 0.4917": 5,
+     "ref 1 valor 0.4901": 5,
+     "ref 1 valor 0.4885": 4,
+     "ref 1 valor 0.4176": 3,
+     "ref 1 valor 0.4162": 3,
+     "ref 1 valor 0.4135": 2,
+     "ref 2 valor 0.7458": 2,
+     "ref 1 valor 0.4121": 2,
+     "ref 2 valor 0.7491": 2,
+     "ref 1 valor 0.35": 1
+    }
+   },
+   "resumen_recogidos": {
+    "n": 0,
+    "sorteo_habito": {},
+    "conf_nutritivo_media": null,
+    "conf_nutritivo_max": null,
+    "valor_accion_media": null,
+    "refuerzos": {},
+    "probada": {},
+    "nutritivo_percibido": {},
+    "rechazada": {},
+    "hambre_media": null,
+    "impulso_hambre": {},
+    "estrategias_l0": {},
+    "ganadoras": {},
+    "por_ensayo": {},
+    "por_refuerzos_y_valor": {}
+   }
+  }
+ }
+}

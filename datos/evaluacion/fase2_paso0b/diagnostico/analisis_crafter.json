@@ -1,0 +1,296 @@
+{
+ "episodios": 12,
+ "por_objetivo": {
+  "water": {
+   "tramos": 31,
+   "llegan": 19,
+   "exceso_mediana": 0,
+   "exceso_p75": 10,
+   "llegan_en_la_cota_o_menos_de_2_mas": 13,
+   "con_vaivenes_5_o_mas": 3
+  },
+  "tree": {
+   "tramos": 40,
+   "llegan": 21,
+   "exceso_mediana": 1,
+   "exceso_p75": 7,
+   "llegan_en_la_cota_o_menos_de_2_mas": 13,
+   "con_vaivenes_5_o_mas": 5
+  }
+ },
+ "tramos_con_vaivenes_5_o_mas": [
+  {
+   "objetivo": "water",
+   "latido": 15,
+   "pasos": 39,
+   "cota": 7,
+   "vaivenes": 28,
+   "llega": true,
+   "motivos": {
+    "acercarse a agua": 29,
+    "curiosidad: explorar": 5,
+    "metas: hierba ← COGER hierba": 2,
+    "metas: place_table ← USAR place_table": 1
+   },
+   "semilla": 31,
+   "episodio": 1
+  },
+  {
+   "objetivo": "tree",
+   "latido": 0,
+   "pasos": 74,
+   "cota": 3,
+   "vaivenes": 29,
+   "llega": true,
+   "motivos": {
+    "acercarse a agua": 29,
+    "curiosidad: explorar": 19,
+    "metas: hierba ← COGER hierba": 5,
+    "metas: place_table ← falta wood ← COGER arbol ← volver a arbol": 4
+   },
+   "semilla": 31,
+   "episodio": 1
+  },
+  {
+   "objetivo": "tree",
+   "latido": 160,
+   "pasos": null,
+   "cota": 3,
+   "vaivenes": 6,
+   "llega": false,
+   "motivos": {
+    "huir de zombi": 14,
+    "reflejo: sobresalto, huir": 2,
+    "huir de lava": 2
+   },
+   "semilla": 31,
+   "episodio": 5
+  },
+  {
+   "objetivo": "water",
+   "latido": 101,
+   "pasos": null,
+   "cota": 4,
+   "vaivenes": 12,
+   "llega": false,
+   "motivos": {
+    "huir de zombi": 11,
+    "metas: hierro ← COGER hierro ← volver a hierro": 5,
+    "reflejo: sobresalto, huir": 5,
+    "metas: piedra ← COGER piedra ← volver a piedra": 4
+   },
+   "semilla": 32,
+   "episodio": 1
+  },
+  {
+   "objetivo": "tree",
+   "latido": 96,
+   "pasos": null,
+   "cota": 7,
+   "vaivenes": 12,
+   "llega": false,
+   "motivos": {
+    "huir de zombi": 11,
+    "metas: piedra ← COGER piedra ← volver a piedra": 9,
+    "metas: hierro ← COGER hierro ← volver a hierro": 5,
+    "reflejo: sobresalto, huir": 5
+   },
+   "semilla": 32,
+   "episodio": 1
+  },
+  {
+   "objetivo": "water",
+   "latido": 0,
+   "pasos": 20,
+   "cota": 7,
+   "vaivenes": 5,
+   "llega": true,
+   "motivos": {
+    "huir de zombi": 8,
+    "curiosidad: explorar": 6,
+    "reflejo: sobresalto, huir": 6,
+    "metas: hierba ← COGER hierba": 1
+   },
+   "semilla": 32,
+   "episodio": 5
+  },
+  {
+   "objetivo": "tree",
+   "latido": 90,
+   "pasos": null,
+   "cota": 4,
+   "vaivenes": 18,
+   "llega": false,
+   "motivos": {
+    "metas: make_stone_sword ← falta stone ← COGER piedra ← volver a piedra": 14,
+    "acercarse a agua": 10,
+    "metas: make_stone_pickaxe ← falta cerca mesa ← volver a mesa": 6,
+    "curiosidad: explorar": 4
+   },
+   "semilla": 32,
+   "episodio": 5
+  },
+  {
+   "objetivo": "tree",
+   "latido": 63,
+   "pasos": null,
+   "cota": 6,
+   "vaivenes": 27,
+   "llega": false,
+   "motivos": {
+    "metas: place_furnace ← falta stone ← COGER piedra ← volver a piedra": 14,
+    "reflejo: sobresalto, huir": 13,
+    "acercarse a vaca": 4,
+    "metas: piedra ← COGER piedra ← volver a piedra": 3
+   },
+   "semilla": 32,
+   "episodio": 6
+  }
+ ],
+ "tres_b": [
+  {
+   "latido_primera": 54,
+   "latidos_con_objeto_a_la_vista": 33,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 31,
+   "episodio": 1
+  },
+  {
+   "latido_primera": 95,
+   "latidos_con_objeto_a_la_vista": 26,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 31,
+   "episodio": 1
+  },
+  {
+   "latido_primera": 25,
+   "latidos_con_objeto_a_la_vista": 35,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 31,
+   "episodio": 4
+  },
+  {
+   "latido_primera": 163,
+   "latidos_con_objeto_a_la_vista": 35,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 31,
+   "episodio": 4
+  },
+  {
+   "latido_primera": 30,
+   "latidos_con_objeto_a_la_vista": 6,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 31,
+   "episodio": 5
+  },
+  {
+   "latido_primera": 48,
+   "latidos_con_objeto_a_la_vista": 53,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 31,
+   "episodio": 5
+  },
+  {
+   "latido_primera": 62,
+   "latidos_con_objeto_a_la_vista": 25,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 31,
+   "episodio": 6
+  },
+  {
+   "latido_primera": 70,
+   "latidos_con_objeto_a_la_vista": 115,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 31,
+   "episodio": 6
+  },
+  {
+   "latido_primera": 38,
+   "latidos_con_objeto_a_la_vista": 24,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 32,
+   "episodio": 1
+  },
+  {
+   "latido_primera": 64,
+   "latidos_con_objeto_a_la_vista": 94,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 32,
+   "episodio": 1
+  },
+  {
+   "latido_primera": 47,
+   "latidos_con_objeto_a_la_vista": 18,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 32,
+   "episodio": 3
+  },
+  {
+   "latido_primera": 53,
+   "latidos_con_objeto_a_la_vista": 118,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 32,
+   "episodio": 3
+  },
+  {
+   "latido_primera": 31,
+   "latidos_con_objeto_a_la_vista": 0,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 32,
+   "episodio": 4
+  },
+  {
+   "latido_primera": 206,
+   "latidos_con_objeto_a_la_vista": 48,
+   "sin_candidatos": 18,
+   "necesidad": "drink",
+   "semilla": 32,
+   "episodio": 4
+  },
+  {
+   "latido_primera": 30,
+   "latidos_con_objeto_a_la_vista": 124,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 32,
+   "episodio": 5
+  },
+  {
+   "latido_primera": 71,
+   "latidos_con_objeto_a_la_vista": 5,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 32,
+   "episodio": 5
+  },
+  {
+   "latido_primera": 27,
+   "latidos_con_objeto_a_la_vista": 110,
+   "sin_candidatos": 0,
+   "necesidad": "drink",
+   "semilla": 32,
+   "episodio": 6
+  },
+  {
+   "latido_primera": 29,
+   "latidos_con_objeto_a_la_vista": 64,
+   "sin_candidatos": 0,
+   "necesidad": "food",
+   "semilla": 32,
+   "episodio": 6
+  }
+ ]
+}
