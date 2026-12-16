@@ -1,0 +1,12 @@
+mg_n1_con_31|herramientas/evaluar_minigrid.py --nivel 1 --episodios 50 --semilla 31 --plazo-logico 40 --quiet --salida @D/mg_n1_con_31.json
+mg_n1_sin_31|herramientas/evaluar_minigrid.py --nivel 1 --episodios 50 --semilla 31 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n1_sin_31.json
+mg_n2_con_31|herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --plazo-logico 40 --quiet --salida @D/mg_n2_con_31.json
+mg_n2_sin_31|herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 31 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n2_sin_31.json
+mg_n3_con_31|herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 31 --plazo-logico 40 --quiet --salida @D/mg_n3_con_31.json
+mg_n3_sin_31|herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 31 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n3_sin_31.json
+mg_n1_con_32|herramientas/evaluar_minigrid.py --nivel 1 --episodios 50 --semilla 32 --plazo-logico 40 --quiet --salida @D/mg_n1_con_32.json
+mg_n1_sin_32|herramientas/evaluar_minigrid.py --nivel 1 --episodios 50 --semilla 32 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n1_sin_32.json
+mg_n2_con_32|herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 32 --plazo-logico 40 --quiet --salida @D/mg_n2_con_32.json
+mg_n2_sin_32|herramientas/evaluar_minigrid.py --nivel 2 --episodios 50 --semilla 32 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n2_sin_32.json
+mg_n3_con_32|herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 32 --plazo-logico 40 --quiet --salida @D/mg_n3_con_32.json
+mg_n3_sin_32|herramientas/evaluar_minigrid.py --nivel 3 --episodios 50 --semilla 32 --sin-manual --plazo-logico 40 --quiet --salida @D/mg_n3_sin_32.json

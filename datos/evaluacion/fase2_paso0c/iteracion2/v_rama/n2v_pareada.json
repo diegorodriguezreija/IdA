@@ -1,0 +1,40 @@
+{
+ "referencia": [
+  "v_main/do_con_63.json",
+  "v_main/do_con_64.json"
+ ],
+ "nueva": [
+  "v_rama/do_con_63.json",
+  "v_rama/do_con_64.json"
+ ],
+ "filas": [
+  {
+   "configuracion": "manual",
+   "entorno": "MiniGrid-Dynamic-Obstacles-8x8-v0",
+   "n": 400,
+   "exito_ref": 0.935,
+   "exito_nueva": 0.9425,
+   "b": 3,
+   "c": 0,
+   "p": 0.25,
+   "dif": 0.007499999999999951,
+   "ic": [
+    -0.004483504219879409,
+    0.02109314620243561
+   ],
+   "veredicto": "NO INFERIOR",
+   "choques": {
+    "ref": 0.065,
+    "nueva": 0.0575,
+    "b": 0,
+    "c": 3,
+    "dif": -0.0075,
+    "ic": [
+     -0.0210931462024357,
+     0.004483504219879447
+    ],
+    "cumple": true
+   }
+  }
+ ]
+}

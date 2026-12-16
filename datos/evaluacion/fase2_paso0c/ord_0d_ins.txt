@@ -1,0 +1,4 @@
+lab_minigrid_ins_ida_31|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 31 --legados @D/lab_minigrid_leg_31.json --plazo-logico 40 --quiet --salida @D/lab_minigrid_ins_ida_31.json
+lab_minigrid_ins_ida_32|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 32 --legados @D/lab_minigrid_leg_32.json --plazo-logico 40 --quiet --salida @D/lab_minigrid_ins_ida_32.json
+lab_camara_ins_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 31 --legados @D/lab_camara_leg_31.json --plazo-logico 40 --quiet --salida @D/lab_camara_ins_ida_31.json
+lab_camara_ins_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --legados @D/lab_camara_leg_32.json --plazo-logico 40 --quiet --salida @D/lab_camara_ins_ida_32.json

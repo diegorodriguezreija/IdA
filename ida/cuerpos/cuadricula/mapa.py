@@ -64,7 +64,7 @@ def ir_por_el_mapa(
     return (primero, d, (x, y))
 
 
-def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
+def ir_a_la_frontera(ctx: Contexto, persiste: Optional[Tuple[int, int]] = None) -> Optional[Tuple[Tuple[int, int], int]]:
     """Paso 4 (B2, exploración hacia la frontera): la casilla siguiente hacia la casilla conocida más cercana por el mapa
     local que linda con lo no visto (una vecina que nunca se ha visto), y los pasos hasta ella. La ruta solo pasa por
     casillas de clases que se sabe transitables, como ``ir_por_el_mapa``, y con el mismo tope (``MAX_RUTA_MAPA``). None
@@ -76,7 +76,12 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
     (``Memoria.peligrosa``: por el manual o por la experiencia). La ruta llega a ella por casillas transitables y el
     último paso es entrar: el intento es la prueba, y lo que pase se aprende como el efecto de cualquier movimiento. Si
     hay una al lado, se prueba antes de mirar alrededor. Biología: exploración de objetos nuevos y aprendizaje de lo que
-    permiten (affordances; Gibson, 1979)."""
+    permiten (affordances; Gibson, 1979).
+
+    **Fase 2, paso 0c, iteración 2 (persistencia).** ``persiste``: la casilla contigua elegida en el latido anterior,
+    que el cuerpo da solo en el modo en que el motor solo gira (``Cuadricula.paso_que_persiste``). Si también es primer
+    paso de una ruta de la misma longitud mínima hasta un destino, se devuelve ella: el primer paso no cambia de lado
+    cuando, al girar, cambia la frontera. Cede en cuanto deja de ser un mejor paso. Con None, la búsqueda de siempre."""
     if not ctx.memoria.tiene_seccion("cuadricula"):
         return None
     mem = cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
@@ -126,4 +131,38 @@ def ir_a_la_frontera(ctx: Contexto) -> Optional[Tuple[Tuple[int, int], int]]:
     primero = llegada
     while previo[primero] != aqui:
         primero = previo[primero]
+    if persiste is not None and persiste != primero and abs(persiste[0] - aqui[0]) + abs(persiste[1] - aqui[1]) == 1:
+        def permitida(p: Tuple[int, int]) -> bool:
+            clase = mem.casillas.get(p)
+            return mem.transitable(clase) is True and not ctx.memoria.peligrosa(str(clase))
+
+        def destino(p: Tuple[int, int]) -> bool:
+            return probar(p) or (permitida(p) and frontera(p))
+
+        if d == 1:
+            optima = destino(persiste)
+        elif not permitida(persiste) or destino(persiste):
+            optima = False
+        else:   # desde ella, un destino en d − 1 pasos, con las mismas reglas y sin volver a la casilla propia
+            vistos, capa, optima = {aqui, persiste}, [persiste], False
+            for _ in range(d - 1):
+                nueva = []
+                for x, y in capa:
+                    for dx, dy in VECINAS:
+                        v = (x + dx, y + dy)
+                        if v in vistos:
+                            continue
+                        vistos.add(v)
+                        if destino(v):
+                            optima = True
+                            break
+                        if permitida(v):
+                            nueva.append(v)
+                    if optima:
+                        break
+                if optima:
+                    break
+                capa = nueva
+        if optima:
+            return persiste, d
     return primero, d

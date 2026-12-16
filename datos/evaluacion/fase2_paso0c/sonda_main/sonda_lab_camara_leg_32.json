@@ -1,0 +1,34 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_main",
+ "herramienta": [
+  "herramientas/laboratorio.py",
+  "legados",
+  "--mundo",
+  "camara",
+  "--semilla",
+  "32",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/main/lab_camara_leg_32.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "MundoCamara": {
+   "vidas": 1,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ ]
+}

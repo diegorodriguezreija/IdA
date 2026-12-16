@@ -18,6 +18,7 @@ from typing import Any, Dict, Hashable, List, Optional, Set, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.mundo import Cuerpo, Motor, Perfil
+from ida.nucleo.vocabulario import Verbo
 from ida.cuerpos.cuadricula.buscador import buscar_postura, mover
 from ida.cuerpos.cuadricula.geometria import (
     RADIO_PRUEBA,
@@ -60,6 +61,7 @@ class Cuadricula(Cuerpo):
     nombre = "cuadricula"
     junto: Hashable = (0, 1)
     con_espacio = True
+    PERSISTIR_PASO = True   # fase 2, paso 0c: el paso elegido persiste en los empates del modo cambiante (False: ablación)
 
     def __init__(self, max_sinergia: int = 2, radio_prueba: int = RADIO_PRUEBA, locomocion: str = "directa",
                  primitivas: Optional[Dict[str, str]] = None) -> None:
@@ -128,10 +130,32 @@ class Cuadricula(Cuerpo):
         primero, d, (x, y) = ruta
         return primero, d, f"{clase}@{x}_{y}"
 
+    def paso_que_persiste(self, ctx: Contexto) -> Optional[str]:
+        """Fase 2, paso 0c: en el modo en que el motor solo gira (locomoción por giro y mapa cambiante, ``motor.py``,
+        G4a), el lugar contiguo elegido para MOVER en el latido anterior, para que se mantenga mientras siga siendo un
+        mejor paso (``lugares``) y el empate no cambie de lado al girar. Fuera de ese modo, o con ``PERSISTIR_PASO``
+        apagado (ablación), None: el desempate es el de siempre."""
+        if not self.PERSISTIR_PASO or not self._motor.observar_al_girar:
+            return None
+        memoria = getattr(ctx, "memoria", None)
+        if memoria is None or not memoria.tiene_seccion("cuadricula") or not getattr(memoria.seccion("cuadricula"), "dinamico", False):
+            return None
+        previa = ctx.onda.ei("Accion").get("Accion")
+        if previa is None or previa.carga.get("verbo") != Verbo.MOVER:
+            return None
+        objetivo = str(previa.carga.get("objetivo") or "")
+        yo = ctx.onda.ev("Propiocepcion").get("yo")
+        aqui = pos_de(yo.carga.get("ubicacion")) if yo is not None else None
+        destino = pos_de(objetivo)
+        if aqui is None or destino is None or _manhattan(aqui, destino) != 1:
+            return None
+        return objetivo
+
     def ir_a_la_frontera(self, ctx: Contexto) -> Optional[str]:
         """Paso 4 (B2): el id del lugar a la vista (pieza ``Exterocepcion`` con rasgo ``lugar``) que inicia la ruta hacia la
         frontera de lo visto (``mapa.ir_a_la_frontera``), o None."""
-        ruta = ir_a_la_frontera(ctx)
+        sigue = self.paso_que_persiste(ctx)   # paso 0c, iteración 2: solo en el modo cambiante
+        ruta = ir_a_la_frontera(ctx, pos_de(sigue) if sigue is not None else None)
         if ruta is None:
             return None
         primero = ruta[0]

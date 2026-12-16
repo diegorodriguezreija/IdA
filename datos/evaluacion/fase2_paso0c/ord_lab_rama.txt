@@ -1,0 +1,22 @@
+lab_minigrid_elec_ida_31|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_minigrid_elec_ida_31.json
+lab_minigrid_elec_sinr11_31|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_minigrid_elec_sinr11_31.json
+lab_minigrid_leg_31|herramientas/laboratorio.py legados --mundo minigrid --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_minigrid_leg_31.json
+lab_minigrid_elec_ida_32|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_minigrid_elec_ida_32.json
+lab_minigrid_elec_sinr11_32|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_minigrid_elec_sinr11_32.json
+lab_minigrid_leg_32|herramientas/laboratorio.py legados --mundo minigrid --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_minigrid_leg_32.json
+lab_camara_elec_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_elec_ida_31.json
+lab_camara_elec_sinr11_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_elec_sinr11_31.json
+lab_camara_ext_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_ext_ida_31.json
+lab_camara_olv_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_olv_ida_31.json
+lab_camara_leg_31|herramientas/laboratorio.py legados --mundo camara --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_leg_31.json
+lab_camara_elec_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_elec_ida_32.json
+lab_camara_elec_sinr11_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r11 --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_elec_sinr11_32.json
+lab_camara_ext_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_ext_ida_32.json
+lab_camara_olv_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_olv_ida_32.json
+lab_camara_leg_32|herramientas/laboratorio.py legados --mundo camara --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_leg_32.json
+lab_camara_ape_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 31 --plazo-logico 40 --quiet --salida @D/lab_camara_ape_ida_31.json
+lab_camara_ape_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 32 --plazo-logico 40 --quiet --salida @D/lab_camara_ape_ida_32.json
+lab_minigrid_ins_ida_31|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 31 --legados F:/code/tmp/fase2_paso0c/d/main/lab_minigrid_leg_31.json --plazo-logico 40 --quiet --salida @D/lab_minigrid_ins_ida_31.json
+lab_minigrid_ins_ida_32|herramientas/laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 32 --legados F:/code/tmp/fase2_paso0c/d/main/lab_minigrid_leg_32.json --plazo-logico 40 --quiet --salida @D/lab_minigrid_ins_ida_32.json
+lab_camara_ins_ida_31|herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 31 --legados F:/code/tmp/fase2_paso0c/d/main/lab_camara_leg_31.json --plazo-logico 40 --quiet --salida @D/lab_camara_ins_ida_31.json
+lab_camara_ins_ida_32|herramientas/laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --legados F:/code/tmp/fase2_paso0c/d/main/lab_camara_leg_32.json --plazo-logico 40 --quiet --salida @D/lab_camara_ins_ida_32.json

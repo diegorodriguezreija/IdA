@@ -1,0 +1,40 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_main",
+ "herramienta": [
+  "herramientas/laboratorio.py",
+  "legados",
+  "--mundo",
+  "minigrid",
+  "--semilla",
+  "31",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/main/lab_minigrid_leg_31.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "IdA-Lab-Instinto-v0": {
+   "vidas": 2,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 264
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 190
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 74
+  }
+ ]
+}

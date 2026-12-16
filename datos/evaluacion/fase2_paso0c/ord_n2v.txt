@@ -1,0 +1,2 @@
+do_con_63|herramientas/evaluar_minigrid.py --entorno MiniGrid-Dynamic-Obstacles-8x8-v0 --episodios 200 --semilla 63 --plazo-logico 40 --quiet --salida @D/do_con_63.json
+do_con_64|herramientas/evaluar_minigrid.py --entorno MiniGrid-Dynamic-Obstacles-8x8-v0 --episodios 200 --semilla 64 --plazo-logico 40 --quiet --salida @D/do_con_64.json

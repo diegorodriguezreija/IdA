@@ -1,0 +1,666 @@
+{
+ "arbol": "F:/code/tmp/fase2_paso0c/wt_rama",
+ "entorno": "MiniGrid-Dynamic-Obstacles-8x8-v0",
+ "semilla": 31,
+ "episodios": 200,
+ "latidos": 4479,
+ "latidos_cortados": 0,
+ "vaivenes": 534,
+ "reparto": {
+  "curiosidad, frontera": 297,
+  "cambio de estrategia": 133,
+  "curiosidad, lugares": 19,
+  "misma estrategia, otra": 85
+ },
+ "pares": [
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S2:explorar:exploracion"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 145
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S2:explorar:exploracion"
+   ],
+   "frontera": [
+    false,
+    true
+   ],
+   "n": 142
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 54
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S3:perseguir_metas:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 29
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 26
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 26
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 23
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S2:explorar:exploracion"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 19
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 15
+  },
+  {
+   "estrategias": [
+    "S3:perseguir_metas:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 10
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S2:explorar:exploracion"
+   ],
+   "frontera": [
+    true,
+    false
+   ],
+   "n": 10
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    true,
+    false
+   ],
+   "n": 5
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    true,
+    false
+   ],
+   "n": 5
+  },
+  {
+   "estrategias": [
+    "S2:explorar:exploracion",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 5
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 4
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S3:perseguir_metas:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 3
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 3
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    true,
+    false
+   ],
+   "n": 2
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 2
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    false,
+    true
+   ],
+   "n": 1
+  },
+  {
+   "estrategias": [
+    "S1:alimentarse:hambre",
+    "S2:explorar:exploracion"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 1
+  },
+  {
+   "estrategias": [
+    "S3:perseguir_metas:hambre",
+    "S1:alimentarse:hambre"
+   ],
+   "frontera": [
+    true,
+    true
+   ],
+   "n": 1
+  },
+  {
+   "estrategias": [
+    "S3:perseguir_metas:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 1
+  },
+  {
+   "estrategias": [
+    "S1:seguir_en_movimiento:hambre",
+    "S1:seguir_en_movimiento:hambre"
+   ],
+   "frontera": [
+    false,
+    true
+   ],
+   "n": 1
+  },
+  {
+   "estrategias": [
+    "S3:perseguir_metas:hambre",
+    "S3:perseguir_metas:hambre"
+   ],
+   "frontera": [
+    false,
+    false
+   ],
+   "n": 1
+  }
+ ],
+ "ejemplos": [
+  {
+   "episodio": 1,
+   "latido": 1,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 1,
+   "latido": 4,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": true
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 1,
+   "latido": 5,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 1,
+   "latido": 6,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": true
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 2,
+   "latido": 1,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 2,
+   "latido": 8,
+   "a": {
+    "pos": [
+     5,
+     2
+    ],
+    "estrategia": "S1:alimentarse:hambre",
+    "motivo": "acercarse a la comida",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_5_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     5,
+     2
+    ],
+    "estrategia": "S1:seguir_en_movimiento:hambre",
+    "motivo": "sin opción mejor: seguir en movimiento",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_4_2",
+    "frontera": false
+   },
+   "clase": "cambio de estrategia"
+  },
+  {
+   "episodio": 3,
+   "latido": 1,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 3,
+   "latido": 10,
+   "a": {
+    "pos": [
+     6,
+     2
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_4_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     6,
+     2
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_5_2",
+    "frontera": false
+   },
+   "clase": "curiosidad, lugares"
+  },
+  {
+   "episodio": 4,
+   "latido": 1,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 5,
+   "latido": 1,
+   "a": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_1_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     2,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_2_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 5,
+   "latido": 5,
+   "a": {
+    "pos": [
+     3,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_2_1",
+    "frontera": true
+   },
+   "b": {
+    "pos": [
+     3,
+     1
+    ],
+    "estrategia": "S2:explorar:exploracion",
+    "motivo": "curiosidad: explorar",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_3_0",
+    "frontera": true
+   },
+   "clase": "curiosidad, frontera"
+  },
+  {
+   "episodio": 5,
+   "latido": 11,
+   "a": {
+    "pos": [
+     5,
+     2
+    ],
+    "estrategia": "S1:alimentarse:hambre",
+    "motivo": "acercarse a la comida",
+    "primitivas": [
+     "left"
+    ],
+    "objetivo": "celda_5_1",
+    "frontera": false
+   },
+   "b": {
+    "pos": [
+     5,
+     2
+    ],
+    "estrategia": "S3:perseguir_metas:hambre",
+    "motivo": "metas",
+    "primitivas": [
+     "right"
+    ],
+    "objetivo": "celda_4_2",
+    "frontera": false
+   },
+   "clase": "cambio de estrategia"
+  }
+ ]
+}

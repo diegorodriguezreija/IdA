@@ -1,0 +1,64 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_main",
+ "herramienta": [
+  "herramientas/laboratorio.py",
+  "legados",
+  "--mundo",
+  "minigrid",
+  "--semilla",
+  "32",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/main/lab_minigrid_leg_32.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "IdA-Lab-Instinto-v0": {
+   "vidas": 6,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 1019
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 185
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 200
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 192
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 192
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 191
+  },
+  {
+   "mundo": "IdA-Lab-Instinto-v0",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 59
+  }
+ ]
+}
