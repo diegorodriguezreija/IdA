@@ -1,0 +1,574 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_main",
+ "herramienta": [
+  "herramientas/laboratorio.py",
+  "ejecutar",
+  "--mundo",
+  "camara",
+  "--prueba",
+  "instinto",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--legados",
+  "F:/code/tmp/fase2_paso0c/d/main/lab_camara_leg_31.json",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/main/lab_camara_ins_ida_31.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "MundoCamara": {
+   "vidas": 90,
+   "vidas_cambiante": 0,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCamara",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ ]
+}

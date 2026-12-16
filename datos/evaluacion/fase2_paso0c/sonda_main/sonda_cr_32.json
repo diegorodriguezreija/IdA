@@ -1,0 +1,106 @@
+{
+ "raiz": "F:\\code\\tmp\\fase2_paso0c\\wt_main",
+ "herramienta": [
+  "herramientas/evaluar_crafter.py",
+  "--pasos",
+  "3000",
+  "--semilla",
+  "32",
+  "--sin-herencia",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/fase2_paso0c/d/main/cr_32.json"
+ ],
+ "codigo": 0,
+ "resumen": {
+  "MundoCrafter": {
+   "vidas": 13,
+   "vidas_cambiante": 2,
+   "vidas_solo_giro": 0,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ },
+ "vidas": [
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": 282,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": 87,
+   "solo_giro": 0,
+   "mover_giro": 0
+  },
+  {
+   "mundo": "MundoCrafter",
+   "cambiante_en_latido": null,
+   "solo_giro": 0,
+   "mover_giro": 0
+  }
+ ]
+}
