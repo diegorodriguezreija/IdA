@@ -1,5 +1,5 @@
 {
-  "commit": "20c329fe3d2944551a1026f5e2e97dd18ec9ca48",
+  "commit": "2e9e9f566b497a7e79b5c9d2da2d6273d5aa32f3",
   "arbol_limpio": true,
   "versiones": {
     "python": "3.15.1",
@@ -8,20 +8,20 @@
   },
   "contabilidad": "latidos",
   "pasos": 3000,
-  "pasos_entorno": 3101,
+  "pasos_entorno": 3100,
   "latidos": 3000,
-  "primitivas_por_latido": 1.0337,
+  "primitivas_por_latido": 1.0333,
   "episodios": 14,
-  "tiempo_segundos": 72.56,
-  "ms_por_paso": 24.19,
-  "ms_por_latido": 24.19,
-  "score": 18.19,
+  "tiempo_segundos": 66.47,
+  "ms_por_paso": 22.16,
+  "ms_por_latido": 22.16,
+  "score": 18.43,
   "score_ci_95": [
     8.92,
-    23.0
+    23.35
   ],
-  "recompensa_media": 7.1643,
-  "recompensa_std": 4.5128,
+  "recompensa_media": 7.2357,
+  "recompensa_std": 4.5872,
   "tasas_logros": {
     "collect_coal": 21.43,
     "collect_diamond": 0.0,
@@ -40,7 +40,7 @@
     "make_stone_sword": 21.43,
     "make_wood_pickaxe": 71.43,
     "make_wood_sword": 64.29,
-    "place_furnace": 21.43,
+    "place_furnace": 28.57,
     "place_plant": 50.0,
     "place_stone": 57.14,
     "place_table": 78.57,
@@ -231,13 +231,13 @@
       "fraccion_hambre": 0.0
     },
     {
-      "pasos": 334,
+      "pasos": 335,
       "pasos_entorno": 346,
-      "latidos": 334,
+      "latidos": 335,
       "causa_muerte": "sed",
       "causa_creida": "sed",
       "vivo": false,
-      "recompensa": 11.1,
+      "recompensa": 12.1,
       "logros": [
         "collect_coal",
         "collect_iron",
@@ -248,23 +248,24 @@
         "make_stone_sword",
         "make_wood_pickaxe",
         "make_wood_sword",
+        "place_furnace",
         "place_stone",
         "place_table",
         "wake_up"
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 32.3741,
-        "core.uso_plazo": 0.4761,
+        "core.amplitud_agotada": 30.8244,
+        "core.uso_plazo": 0.4708,
         "s1.confort": 0.0,
-        "s1.deficit_max": 70.125,
-        "s1.dano_100": 36.5935,
+        "s1.deficit_max": 70.2141,
+        "s1.dano_100": 36.4842,
         "s1.muerte_necesidad": true,
         "s2.rpe_medio": 1.0718,
         "s2.rpe_tendencia": 1.0272,
         "s2.signo_primera": 33.3333,
         "s3.acierto_modelo": null,
-        "s3.acierto_requisitos": 80.0,
+        "s3.acierto_requisitos": 83.3333,
         "s3.estrategias_completadas": null,
         "s3.demostradas": 1,
         "s3.refutadas": 0
@@ -286,11 +287,11 @@
         },
         "necesidad_alta": {
           "hambre": {
-            "latidos_pct": 63.47,
+            "latidos_pct": 63.58,
             "pasos_pct": 62.43
           },
           "sed": {
-            "latidos_pct": 70.96,
+            "latidos_pct": 71.04,
             "pasos_pct": 69.65
           }
         },
@@ -351,17 +352,16 @@
             }
           },
           "piedra": {
-            "idas": 5,
+            "idas": 4,
             "con_consumo": 3,
             "pasos": [
-              1,
               1,
               1,
               1,
               1
             ],
             "por_tipo": {
-              "mapa": 5
+              "mapa": 4
             }
           }
         },
@@ -371,17 +371,17 @@
             "con_uso": 0
           },
           "horno": {
-            "vueltas": 0,
-            "con_uso": 0
+            "vueltas": 1,
+            "con_uso": 1
           }
         }
       },
       "vivencia": {
-        "fraccion_miedo": 0.233533,
-        "fraccion_calma": 0.01497,
-        "fraccion_hambre": 0.58982
+        "fraccion_miedo": 0.226866,
+        "fraccion_calma": 0.014925,
+        "fraccion_hambre": 0.591045
       },
-      "fraccion_hambre": 0.58982
+      "fraccion_hambre": 0.591045
     },
     {
       "pasos": 171,
@@ -1136,7 +1136,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 31.5961,
-        "core.uso_plazo": 0.4074,
+        "core.uso_plazo": 0.4073,
         "s1.confort": 0.0,
         "s1.deficit_max": 71.5278,
         "s1.dano_100": 27.3973,
@@ -1877,9 +1877,9 @@
       "fraccion_hambre": 0.236287
     },
     {
-      "pasos": 109,
-      "pasos_entorno": 111,
-      "latidos": 109,
+      "pasos": 108,
+      "pasos_entorno": 110,
+      "latidos": 108,
       "causa_muerte": null,
       "causa_creida": null,
       "vivo": true,
@@ -1896,10 +1896,10 @@
       ],
       "constantes": {
         "core.cortados": 0.0,
-        "core.amplitud_agotada": 18.3486,
-        "core.uso_plazo": 0.3772,
+        "core.amplitud_agotada": 18.5185,
+        "core.uso_plazo": 0.3767,
         "s1.confort": 0.0,
-        "s1.deficit_max": 12.2864,
+        "s1.deficit_max": 12.2323,
         "s1.dano_100": 0.0,
         "s1.muerte_necesidad": false,
         "s2.rpe_medio": 0.2089,
@@ -1974,7 +1974,7 @@
             "con_consumo": 1,
             "pasos": [
               9,
-              8
+              7
             ],
             "por_tipo": {
               "mapa": 2
@@ -2021,19 +2021,19 @@
       "unidad": "% latidos despiertos"
     },
     "core.amplitud_agotada": {
-      "media": 37.4269,
+      "media": 37.3284,
       "ic_95": [
-        31.5383,
-        43.3156
+        31.4192,
+        43.2375
       ],
       "n": 14,
       "unidad": "% latidos despiertos"
     },
     "core.uso_plazo": {
-      "media": 0.4594,
+      "media": 0.459,
       "ic_95": [
-        0.4421,
-        0.4767
+        0.4417,
+        0.4763
       ],
       "n": 14,
       "unidad": "% del plazo"
@@ -2048,19 +2048,19 @@
       "unidad": "% latidos"
     },
     "s1.deficit_max": {
-      "media": 41.7852,
+      "media": 41.7877,
       "ic_95": [
-        33.2886,
-        50.2818
+        33.2809,
+        50.2945
       ],
       "n": 14,
       "unidad": "%"
     },
     "s1.dano_100": {
-      "media": 49.2013,
+      "media": 49.1935,
       "ic_95": [
-        39.9102,
-        58.4925
+        39.8992,
+        58.4878
       ],
       "n": 14,
       "unidad": "vitalidad / 100 latidos"
@@ -2108,10 +2108,10 @@
       "unidad": "%"
     },
     "s3.acierto_requisitos": {
-      "media": 83.19,
+      "media": 83.4464,
       "ic_95": [
-        76.731,
-        89.649
+        77.0084,
+        89.8843
       ],
       "n": 13,
       "unidad": "%"
@@ -2166,11 +2166,11 @@
     },
     "necesidad_alta_media_por_episodio": {
       "hambre": {
-        "latidos_pct": 19.325,
+        "latidos_pct": 19.333,
         "pasos_pct": 19.33
       },
       "sed": {
-        "latidos_pct": 23.726,
+        "latidos_pct": 23.731,
         "pasos_pct": 23.636
       }
     },
@@ -2228,12 +2228,12 @@
         "pasos_media": 1.333
       },
       "piedra": {
-        "idas": 70,
+        "idas": 69,
         "con_consumo": 22,
         "por_tipo": {
-          "mapa": 70
+          "mapa": 69
         },
-        "pasos_media": 1.743
+        "pasos_media": 1.739
       },
       "vaca": {
         "idas": 1,
@@ -2251,9 +2251,9 @@
         "episodios_con_construido": 11
       },
       "horno": {
-        "vueltas": 5,
-        "con_uso": 3,
-        "episodios_con_construido": 3
+        "vueltas": 6,
+        "con_uso": 4,
+        "episodios_con_construido": 4
       }
     },
     "umbral_alta": 0.5,
