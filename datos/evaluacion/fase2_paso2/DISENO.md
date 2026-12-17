@@ -222,3 +222,114 @@ con v el valor por clase que hoy da `Valoracion` (0,6 si se cree, 0 si no; `VALO
 - **Los umbrales de `RecordarComida`** (`recordar_comida.py:32,43`): se bloquea antes si una pieza recordada a la vista pasa de 0,3; es el caso en que hay comida recordada delante, y entonces no tiene sentido ir a buscarla a otro sitio.
 - **La persistencia del 0c** (`ida/sistemas/piezas.py:17-27`): solo ordena empates de lugares; la memoria cambia valores, no el orden.
 - **La seguridad:** el Tribunal no se toca. La memoria solo sube `nutritivo` y `recurso`, nunca baja `peligro`, y el gradiente sigue restando 1,5·peligro (`ida/s1/comun.py:140`; `seguir_en_movimiento.py:30`). Una entrada no se crea con un efecto de daño.
+
+*(Hasta aquí, el commit `a591653`. Lo que sigue se escribió después de ejecutar `c/sim_mt.py`; ninguna de estas cifras vuelve a la capacidad ni a D1–D4.)*
+
+### D5. Predicciones (simulación a nivel de ensayo, sin IdA)
+
+**Modelo** (`c/sim_mt.py`, sobre el aparato, las medidas y la estadística de `sim_rd2.py` del 0b): el mecanismo de D1–D4 con C = 4, desplazamiento de lo menos reciente y activación por recencia; valor V = 0,6 para la W no recordada (la clase creída; el caso v = 0 no está modelado); elección por el gradiente v·(1 − d/16) en el semidiamante del laboratorio (empates por índice) y por `mejor` con clave v en la cámara (empates por ranura). La base pareada es el mismo agente con C = 0 (la ablación), que en este modelo es la conducta de `main`: K_R,med −0,01, como B1 (−0,009 en el laboratorio). «Motivado»: el envoltorio `Motivado` de `sim_rd2.py` (el valor de W baja con cada error y sube al comer).
+
+**Órdenes** (17/12/2026; 32 s cada una, 3 procesos; 100 réplicas × 120 vidas; semillas internas 3000 + réplica):
+
+```
+IDA_HERRAMIENTAS=herramientas .venv/Scripts/python.exe datos/evaluacion/fase2_paso2/c/sim_mt.py {lab|camara} 100 120 4 {0|1}
+```
+
+Salidas: `c/mt_lab_c4.txt`, `c/mt_lab_c4_motiv.txt`, `c/mt_camara_c4.txt`, `c/mt_camara_c4_motiv.txt`.
+
+| | Laboratorio | Laboratorio, motivado | Cámara | Cámara, motivada |
+|---|---|---|---|---|
+| K_R,med rama / ablación | 2,67 / −0,01 | 2,67 / −0,01 | 3,59 / −0,01 | 3,59 / −0,01 |
+| (b) ΔK_R; pasa | +2,68; 100/100 | +2,67; 100/100 | +3,60; 100/100 | +3,60; 100/100 |
+| K_R por celda (1,0 · 1,4 · 1,D_L · 2,4 · 4,4 · 6,4) | 1,00 · 1,00 · 1,00 · 1,44 · 2,82 · 3,75 | 1,00 · 1,00 · 1,00 · 1,43 · 2,83 · 3,75 | 1,00 · 1,00 · 1,00 · 2,00 · 4,00 · 4,77 | ídem |
+| (c); C_carga; C_demora | aparece 100/100; +0,193; +0,334 | aparece 100/100; +0,192; +0,335 | aparece 100/100; **+0,102**; +0,102 | aparece 100/100; **+0,103**; +0,103 |
+| PI | +0,077, aparece 100/100 | +0,081, aparece 100/100 | +0,001, no aparece 100/100 | +0,002, no aparece 98/100 |
+| Anulados medios rama / ablación | 0,025 / 0,025 | 0,076 / 0,157 | 0,025 / 0,025 | 0,042 / 0,157 |
+| p99 de la mayor \|Δ\| por celda: anulados; omisiones | 0,000; 0,000 | **0,213; 0,235** | 0,000; 0,000 | **0,290; 0,299** |
+| Valor de W al abrir la respuesta, rama / ablación | — | 0,904 / 0,752 | — | 0,964 / 0,752 |
+| Carga 6, elegida según el orden de recogida (1.ª…6.ª) | 0,26 · 0,82 · 1 · 1 · 1 · 1 | 0,26 · 0,72 · 0,91 · 0,98 · 1 · 1 | 0,92 · 0,41 · 1 · 1 · 1 · 1 | 0,85 · 0,41 · 1 · 1 · 1 · 1 |
+
+**Lectura:**
+- **(b)** pasa con margen en los dos mundos: ΔK_R +2,7 en el laboratorio, el doble de U.
+- **La geometría cuesta** en el laboratorio: K_R(2, 4) = 1,44 y no 2, y K_R(4, 4) = 2,82 y no 4. Tras comer una W recordada, otra recordada a distancia 8 (0,9 · 0,5 = 0,45) pierde frente a una no recordada vecina a distancia 2 (0,6 · 0,875 = 0,525). Es el compromiso entre valor y distancia del gradiente, no un parámetro nuevo.
+- **(c), la capacidad visible:** en el laboratorio, C_carga +0,193 frente al margen de 0,10 (la geometría añade caída con la carga). En la cámara, **+0,102**: en el límite. El orden fijo de las ranuras recupera las 2 entradas desplazadas en la carga 6 (K_R 4,77 > 4: se recogen en orden de ranura y, agotado lo recordado, se elige otra vez en ese orden). Como la cámara es predicción secundaria, no cambia el hito; se informa como riesgo.
+- **La demora:** K_R(1, D_L) = K_R(1, 4) = 1,00 en los dos mundos. **La curva de demora sale plana**, como dijo D3; C_demora «aparece» solo por la carga.
+- **PI:** +0,08 en el laboratorio, de la función (las entradas del ensayo anterior atraen antes que las no recordadas cuando la geometría hace fallar); 0 en la cámara.
+- **El confusor motivacional** (D6): con la motivación del modelo, la rama anula y omite mucho menos que su ablación (p99 de la diferencia por celda: 0,21–0,30), muy por encima de M_A = 0,0333 y M_O = 0,049. En el laboratorio real `main` anula ≤ 4,4 % y omite ≤ 0,6 % (B1), muy por debajo del 15,7 % de la ablación motivada del modelo: el modelo exagera el riesgo, pero la regla de D6 hace falta.
+
+**Predicción secundaria de la cámara (información, decisión del autor del 17/12):** la rama se equivoca menos, devalúa menos W y anula menos. Cualitativa: menos anulados que `main` (B1: 38–41 % con cargas 1, 26 % con carga 2) y valor de W al abrir la respuesta mayor que el de `main` (0,41 en B1). En la cámara real los anulados vienen del sorteo del hábito con el valor inhibido (INFORME_B1, §4), que el modelo no reproduce; con la opción v = 0 de D4 hay además un efecto directo: una W cebada cuya ranura tiene una entrada viva es comestible sin sorteo. No doy una cifra: el modelo no es el de la cámara.
+
+### D6. M_A y la memoria: separar el beneficio del confusor motivacional (regla escrita antes de medir)
+
+1. La puerta de §3.2 del 0b no cambia: en cada celda, |rama − `main`| ≤ M_A (0,0333) en anulados y ≤ M_O (0,049) en omisiones.
+2. **Si una celda se sale**, se estratifica por el valor de W registrado (al empezar la muestra para los anulados; al abrir la respuesta para las omisiones) en tramos de 0,1, y se calcula la diferencia estandarizada: la media de las diferencias por tramo, ponderada por los ensayos de `main` en cada tramo.
+   - Si la diferencia estandarizada queda dentro del margen en esa celda, la diferencia bruta se atribuye a que la rama tiene W más valorada (se equivoca menos): se informa como beneficio de la memoria, con esa cautela escrita, y no falla la puerta.
+   - Si se sale también a igual valor de W, no lo explica la motivación: la puerta falla y se PARA.
+3. **El efecto directo de la opción v = 0** (si el autor la aprueba): se informan aparte los anulados de las muestras en las que alguna W cebada tenía una entrada viva frente a las que no.
+4. En el laboratorio, `main` anula ≤ 4,4 % y omite ≤ 0,6 %: el riesgo es pequeño.
+5. Para estratificar, el aparato debe registrar el valor de W **al empezar la muestra**; hoy solo lo registra al abrir la respuesta (`herramientas/laboratorio_rd.py:191-192`). Es un registro de solo lectura que se añade en la implementación (no cambia la conducta; se demuestra con los hashes de `ensayos`… salvo el campo nuevo, que se excluye de la comparación).
+
+### D7. Ablación
+
+- Interruptor de clase `MemoriaTrabajo.ACTIVA` (como `Alimentarse.PRIMER_CONTACTO` y `TASA_POR_LATIDO`, `alimentarse.py:86,93`). Apagado: no escribe entradas y `Valoracion` no encuentra ninguna, así que lee lo de hoy.
+- **Apagado = `main`, por identidad (regla a):** `herramientas/equivalencia.py` en `EQUIVALENCIA: OK` y hashes de los registros de la respuesta demorada (laboratorio y cámara), de la extinción con elección y de la adquisición por elección, semillas 31 y 32, 10 vidas, idénticos a `main`. Si hay identidad, (e) se cumple por construcción: la firma de la ablación es la de `main` (B1), y se declara así de antemano.
+
+### D8. Qué cambia y las puertas (fijadas antes de implementar)
+
+**Inventario de lo que cambia, por el código** (se confirma ejecutando con el arnés de equivalencia e invariancia y los hashes, regla a): cambia todo mundo que no declare `nutritivo` o `recurso` y en el que una acción tenga un efecto valioso sobre una pieza con id: MiniGrid (laboratorio y tareas: comer en el comedero, coger una llave con efecto), la cámara y Crafter. No deberían cambiar el ajedrez, archivos, mínimo y snake (declaran los rasgos): se demuestra por identidad.
+
+**Puertas del hito, en el laboratorio** (decisión del autor del 17/12):
+- (a) K̄_R(1, 0) de la rama frente a `main`, margen 0,15 (§3.2 del 0b). Predicción: 1,00 frente a 0.
+- **(b)** ΔK_R = K_R,med(rama) − K_R,med(`main`) > U = 1,25: Wilcoxon sobre (ΔK_R − 1,25), p < 0,01 con media > 0; 120 vidas (semillas 31 y 32, 60 cada una), pareadas con `main` de B1 si la clave de la regla d no cambia o si la identidad se demuestra otra vez por ejecución (como en B.4). Predicción: +2,7.
+- (c) C_carga y C_demora «aparecen» (K_R), con la regla de la demora efectiva. Predicción: +0,19 y +0,33.
+- (d) por diseño (D1, D4): el mecanismo es general y no lee la memoria de lugares; lo revisa el revisor.
+- (e) la ablación, por identidad (D7).
+- (f) la variante reservada del laboratorio (5090–5099), una sola vez, al final, con las mismas puertas (b) y (c).
+- M_A = 0,0333 y M_O = 0,049 por celda, con la regla de D6.
+- Se informan, sin ser puerta: la curva de demora (predicción: plana), la PI (predicción: +0,08), la primacía y la recencia, la distribución de m.
+
+**La cámara, predicción secundaria (información):** 120 vidas, anulados por celda y valor de W frente a B1 de la cámara (D5).
+
+**Regresión de la fase 1** (regla b): la extinción con elección en los dos mundos, 60 vidas, mismos veredictos y al menos el 50 % de cada magnitud (HOJA, presupuesto de medición). Las demás pruebas animales, por identidad si el arnés no las cambia; las que cambien, se miden con el mismo criterio.
+
+**Humo** (PUERTAS 8.4, sin relajar, regla f):
+- Crafter: `evaluar_crafter.py` sin herencia, semillas 31, 32 y 33, 20 000 pasos, plazo lógico 40; para si en alguna semilla la Score baja del 80 % de la de `main` o desaparece un logro que `main` consigue en esa semilla en 3 episodios o más. La duración de la vida (el aprovechamiento) solo en el hito.
+- MiniGrid: `evaluar_minigrid.py`, niveles 1 a 3, semilla 31, 50 episodios, con y sin manual; para si alguna tarea baja más de 20 puntos.
+
+**Tiempo estimado** (de las mediciones de este encargo y del 0d):
+
+| Medición | Base de la estimación | Estimado |
+|---|---|---|
+| Identidad de la ablación (equivalencia + hashes, 10 vidas) | B.4: 4 min 26 s para 100 vidas | ≈ 10 min |
+| Hito, laboratorio: rama, 120 vidas | 6,2–6,9 s por vida (B1, B.4) | ≈ 7 min con 2 procesos |
+| Cámara, 120 vidas | 56 s por 60 vidas (B1) | ≈ 1 min |
+| Regresión: extinción con elección, 60 vidas, dos mundos | sin cifra propia en este encargo | no verificado; ≈ 10–20 min |
+| Variante reservada del laboratorio | depende de las vidas de su especificación | no verificado; ≈ 10–20 min |
+| Humo de Crafter (6 corridas de 20 000 pasos, 3 procesos) | 0d: 7 min 47 s a 15 min 22 s por corrida | ≈ 30–45 min, de noche |
+| Humo de MiniGrid | 0d, P5 | no verificado |
+
+Total: unas 1,5–2 horas de máquina, con Crafter de noche (regla h).
+
+### D9. D18: lo nuevo y por qué
+
+| | Antes | Después | Por qué |
+|---|---|---|---|
+| Componentes | — | **+1**: `MemoriaTrabajo` (`CORE.Memoria`, fase `efecto`) | El dueño de la sección (D7). Lo existente no sirve (B.5): E1 es el búfer de la consolidación nocturna y `Localizacion` es el «dónde» por clase, que el hito (d) no admite parchear |
+| Componentes modificados | — | `Valoracion` (lee la sección) | Es donde se forma el valor de cada pieza percibida (D4) |
+| Secciones de la `Memoria` | — | +1: `activo` | D7: una sección por dueño |
+| Estrategias | — | 0 | — |
+| Piezas (tipos) | — | 0 | La evocación modifica el rasgo de la pieza percibida; `tests/test_trinquete_mundos.py` |
+| Parámetros | — | `CAPACIDAD` (= `Regulacion.AMPLITUD_ACCION`, 4: ningún número nuevo si se ata) y el interruptor `ACTIVA` (ablación) | La activación sale de C; no hay τ (D3) ni peso nuevo (el valor usa `VALOR_NUTRITIVO` y el tope 1) |
+
+- Paquetes base que tocará la implementación: `ida/nucleo/memoria/` (la sección), `ida/core/` (montar el Componente en `memoria_core`), `ida/s1/sentir/valoracion.py`. Necesita el permiso del encargo de implementación (AGENTS, no negociable 5) y una decisión nueva en `docs/DISENO_COMPONENTES.md` (D7, la sección y su dueño) para `doc-repositorio/componentes.toml` (`destino`).
+
+## E. Preguntas para el autor
+
+1. **M_O.** La regla de §3.3 deja M_O = 0,049 porque `main` omite menos que lo simulado; con las tasas de `main` saldría 0,0107. ¿Se queda 0,049 (la regla escrita) o se recalcula con las tasas de `main`?
+2. **La capacidad.** C = 4 desde el foco de D14 (Cowan, 2001; organismo de referencia, el humano). ¿Se acepta? ¿Atada a `Regulacion.AMPLITUD_ACCION` o como parámetro propio con el mismo valor?
+3. **El valor con la clase no creída (D4).** ¿La memoria también hace valiosa una pieza cuya clase no se cree nutritiva (v = 0 → a), o solo ordena entre piezas ya valoradas? Recomiendo lo primero: sin ello, el 17 % de los latidos de elección de la traza (el hábito) queda fuera.
+4. **UTIL.** ¿Entra ya la relación UTIL (COGER o USAR con efecto) o solo NUTRITIVO en este paso? UTIL hace el mecanismo más general y cambia más Crafter.
+5. **`registrar_donde`.** ¿Se queda como está en este paso y se absorbe en el paso 4, o se sustituye ya?
+6. **D7 y el mapa de Componentes.** La sección `activo` y su dueño necesitan una decisión en `docs/DISENO_COMPONENTES.md` antes de tocar `componentes.toml`.
+7. **B.3.** Fijé, antes de medir, el caso que el encargo no decía (ΔK_R ≥ 1,25 sin que (b) pase con 60 vidas: ampliar a 120). No se dio; ¿se ratifica para el hito?
+8. **La curva de demora** sale plana por diseño (sin decaimiento temporal). ¿Se acepta que la firma de la demora no aparezca, o se quiere un decaimiento con un criterio independiente (que sería un parámetro nuevo)?
