@@ -1,0 +1,3 @@
+literal {1: 'sobrevive 0.000 (231)', 2: 'sobrevive 0.000 (160)', 4: 'sobrevive 0.000 (320)', 6: 'sobrevive 0.000 (480)'} total sobrevive 0.000
+transicion {1: 'sobrevive 0.355 (231)', 2: 'sobrevive 0.131 (160)', 4: 'sobrevive 0.137 (320)', 6: 'sobrevive 0.085 (480)'} total sobrevive 0.158
+llegar {1: 'sobrevive 0.000 (231)', 2: 'sobrevive 0.550 (160)', 4: 'sobrevive 0.434 (320)', 6: 'sobrevive 0.396 (480)'} total sobrevive 0.350

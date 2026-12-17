@@ -1,0 +1,7 @@
+lab; escenario iter1+sin_distancia; réplicas 20; vidas 60; C 4; V 0.6; alcance 16.0; U 1.25
+K_R,med rama 2.954 | base C=0 -0.012 | (b) ΔK_R +2.965 pasa 20/20
+K_R por celda, rama: (1, 0): 1.00 · (1, 4): 1.00 · (1, 48): 1.00 · (2, 4): 1.83 · (4, 4): 3.49 · (6, 4): 3.55
+K_R por celda, base: (1, 0): 0.00 · (1, 4): 0.00 · (1, 48): 0.01 · (2, 4): -0.01 · (4, 4): -0.01 · (6, 4): -0.02
+(c) {'ap': 20} | C_carga +0.225 | C_demora +0.268 | PI +0.034 {'no': 17, 'ap': 3}
+anulados rama 0.000 / base 0.000 | p99 máx Δ por celda: anulados 0.004, omisiones 0.050
+respuestas con v = 0 al abrir: rama 0.046 / base 0.491
