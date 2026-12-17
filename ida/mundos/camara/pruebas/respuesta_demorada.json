@@ -1,6 +1,10 @@
 {
  "prueba": "respuesta_demorada",
- "iteracion_diseno": 1,
+ "iteracion_diseno": 2,
+ "historial_diseno": [
+  "Iteración 1 (15/12/2026, 2c780e4): nivel_fijado 50 y ventana [4, 4] (a·k + b pasos). Con ella pasaron R0, R1 y R2, y B1 se paró: IdA de main anulaba más del 20 % de los ensayos (datos/evaluacion/fase2_paso0b/INFORME_parte1.md). Los datos de R0–R2 y B1 son de esta iteración.",
+  "Iteración 2 (17/12/2026, encargo 23; ajuste de encaje, datos/evaluacion/fase2_paso0b/DISENO.md:157-162, sin medir los sintéticos ni B1): nivel_fijado 20, el nivel que eligió el piloto de P2c del paso 0d (8 previos, semillas 31 y 32, 30 vidas cada una; datos/evaluacion/fase2_paso0d/medicion/p2c/datos_rama/resumen_piloto.json), válido sobre main por identidad (datos/evaluacion/fase2_paso0b/sobre_main/). En la cámara, 476/480 previos recogidos con latencia ≤ D_L = 24 y 0 anulados. Ventana = (p90, c) con la regla «k × p90 + c» (datos/evaluacion/fase2_paso0b/DISENO.md:157-162): p90 = 7 (rango más próximo, posición ⌈0,9·480⌉ = 432 de las latencias ordenadas, latencia = campo latencia + 1, anulados como infinito; herramientas/laboratorio_rd.py:345-352) y c = 4 (herramientas/laboratorio_rd.py:64). Tope p90 ≤ D_L: 7 ≤ 24, se cumple. Ventanas: k = 1: 7·1 + 4 = 11, k = 2: 7·2 + 4 = 18, k = 4: 7·4 + 4 = 32, k = 6: 7·6 + 4 = 46 pasos. No cambian la geometría, las celdas, D_L, los sintéticos, las puertas ni IdA."
+ ],
  "regla": "Fase 2, paso 0b: respuesta demorada con recogida forzada (win-stay) en una cámara de 9 ranuras",
  "diseno": "datos/evaluacion/fase2_paso0b/DISENO.md (v2, 463eb2e, con las condiciones 0a-0h de 66638e9)",
  "referentes": [
@@ -15,7 +19,7 @@
    "orden_inverso": false,
    "demora_larga": 24,
    "ventana": [
-    4,
+    7,
     4
    ],
    "intervalo": [
@@ -26,7 +30,7 @@
    "bloques": 4,
    "racion": 0.32,
    "gasto": 0.04,
-   "nivel_fijado": 50.0
+   "nivel_fijado": 20.0
   }
  },
  "vidas": {

@@ -20,7 +20,7 @@ agente no hacen nada (``done``). Cada casilla del traslado queda en ``ultimo_tra
 odometría como desplazamiento pasivo (D22). Sin ``empezar_actuacion`` (un uso directo del entorno), el traslado avanza
 una casilla en cada paso.
 
-**El protocolo** (ensayos, hambre fijada en 50, ventanas, registro) es el común a los dos mundos
+**El protocolo** (ensayos, hambre fijada en ``nivel_fijado``, ventanas, registro) es el común a los dos mundos
 (``ida.mundos.respuesta_demorada.Protocolo``). Aquí se añade, por ensayo, el primer instante en que cada W estuvo a la
 vista y al alcance (``acceso_muestra`` y ``acceso_respuesta``: pasos desde que se abrió la ventana).
 """

@@ -8,7 +8,7 @@ avisa de cada COMER sobre una W (``elegir``) y de cada paso de tiempo (``avanzar
 **El ensayo** (fase forzada del laberinto radial; Olton y Samuelson, 1976, ver el diseño, §1.4):
 
 1. **Intervalo** sin W (``intervalo`` pasos, fijo o sorteado en [mín, máx]). Al empezar el ensayo, la alimentación se
-   fija en ``nivel_fijado`` (50), y se registra la de antes.
+   fija en ``nivel_fijado`` (el de la especificación: 50 en la iteración 1, 20 desde la 2), y se registra la de antes.
 2. **Traslado** (solo si el mundo lo pide, ``traslado``: el laboratorio): el agente vuelve al inicio, mirando al norte.
    Lo hace el mundo; el protocolo espera a que ``avanzar(en_inicio=True)``.
 3. **Muestra** (recogida forzada): k W en k de las N posiciones. Cada COMER sobre una W da la ración y retira solo esa
@@ -16,7 +16,7 @@ avisa de cada COMER sobre una W (``elegir``) y de cada paso de tiempo (``avanzar
    queden y el ensayo se **anula** (sin respuesta).
 4. **Demora** de D pasos desde la última recogida, sin W.
 5. **Traslado** al inicio (laboratorio).
-6. **Respuesta**: la alimentación se fija de nuevo en 50; W en las N posiciones (las k cebadas son las de la muestra).
+6. **Respuesta**: la alimentación se fija de nuevo en ``nivel_fijado``; W en las N posiciones (las k cebadas son las de la muestra).
    Como mucho k elecciones sin reposición: cada COMER sobre una W la retira; si es cebada (acierto) da la ración; si no
    (error), nada. Termina con la k-ésima elección o al acabar la ventana (``a·k + b`` pasos).
 

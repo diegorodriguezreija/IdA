@@ -4,7 +4,7 @@ opción ``respuesta_demorada`` de la configuración de ``MundoCamara``.
 
 Nueve ranuras; en cada posición del protocolo puede haber un operando W de clase «cuenco» («plato» en la variante
 reservada). Morder una W es el COMER del protocolo (``ida.mundos.respuesta_demorada.Protocolo``: ensayos, hambre fijada
-en 50, ventanas y registro). Lo que no está no se puede morder. La regla de la Actuación vale como en la caja: una W
+en ``nivel_fijado``, ventanas y registro). Lo que no está no se puede morder. La regla de la Actuación vale como en la caja: una W
 solo responde si estaba al empezar la Actuación. Con ``orden_inverso`` (variante reservada), la posición i del protocolo
 está en la ranura 8 − i.
 
