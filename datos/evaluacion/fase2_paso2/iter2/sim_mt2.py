@@ -74,6 +74,8 @@ C_DEF = 4
 # Tras el hito de la iteración 2 (17/12/2026): con RD_SINERGIA=1, COMER gira y come en el mismo latido, sin volver a
 # decidir (lo que hace IdA: los 1069 COMER de la respuesta de las trazas comen en su latido, 358 de ellos con la W de lado).
 SINERGIA = os.environ.get("RD_SINERGIA", "0") == "1"
+# H.13: con RD_MARCA_TRAS=1, la marca reaferente y su borrado con un latido de retraso, como en IdA.
+MARCA_TRAS = os.environ.get("RD_MARCA_TRAS", "0") == "1"
 POS = [(i - 4, -(4 - abs(i - 4))) for i in range(N)]
 CELDAS = {(x, y) for y in range(-3, 1) for x in range(-3, 4) if abs(x) + abs(y) <= 3}
 DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
@@ -142,6 +144,8 @@ class Organismo:
         self.exc, self.inh, self.t_inh, self.conf_n, self.t = 0.3, 0.0, 0, 0, 0
         self.alm = collections.OrderedDict()     # pos -> True, el más reciente al final
         self.aqui, self.mira = INICIO, NORTE
+        self._antes = (frozenset(), frozenset())
+        self._reg_prev, self._reg_now = [], []
 
     # -- la creencia (proposiciones.py)
     def neta(self):
@@ -171,6 +175,12 @@ class Organismo:
     def registrar(self, p):
         if self.c <= 0:
             return
+        if MARCA_TRAS and self.borrado == "reaf":
+            self._reg_now.append(p)     # como en IdA: el dueño registra en el latido siguiente, tras marcar
+            return
+        self._registrar(p)
+
+    def _registrar(self, p):
         self.alm.pop(p, None); self.alm[p] = False      # False: su pieza no se ha vuelto a ver desde el efecto (reafer.)
         while len(self.alm) > self.c:
             self.alm.popitem(last=False)
@@ -200,11 +210,21 @@ class Organismo:
                 if p in vista and p not in presentes:
                     self.borrar(p)
         if self.borrado == "reaf":
+            # Por defecto, el orden del código (latido.py: «aprender», fase «general», antes de la cognición): en t+1 se
+            # marca con la percepción de t+1 y la comida de t ya está registrada (registrar quita la marca, así que da
+            # igual que aquí se registre antes de marcar). RD_MARCA_TRAS=1, cota: un latido de retraso de más (marca con
+            # la percepción del latido anterior y registra la comida un latido después, tras marcar)
+            vv, pp = (self._antes if MARCA_TRAS else (vista, presentes))
             for p in list(self.alm):
-                if p in vista and p in presentes:
+                if p in vv and p in pp:
                     self.alm[p] = True                    # vuelta a ver: lo que se espere de ella ya es exafer.
-                elif p in vista and self.alm[p]:
+                elif p in vv and self.alm[p]:
                     self.borrar(p)                        # se esperaba y no está: la regla literal, sin lo reaferente
+            self._antes = (vista, frozenset(presentes))
+            if MARCA_TRAS:
+                for p in self._reg_prev:
+                    self._registrar(p)
+                self._reg_prev, self._reg_now = self._reg_now, []
         alcance = [i for i in vis if dist(self.aqui, POS[i]) == 1]
         deseables = [(i, POS[i], self.nut(i, v)) for i in vis]
         if self.lector:
