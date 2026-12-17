@@ -628,3 +628,49 @@ Paquetes base que tocará la implementación: `ida/nucleo/memoria/activo.py`, `i
 1. **La regla de borrado (H.5).** Tal como está escrita, vacía el almacén en el laboratorio: 0,000 de supervivencia en las trazas, ΔK_R 0 en la simulación. Propongo la versión reaferente: borra solo las entradas cuya pieza se ha visto desde su último efecto, y el lector solo lee esas. ¿Se acepta, o se prefiere otra?
 2. **El hambre en el lector:** `hambre() > 0` en `Valoracion`, que hoy no lee el soma. Alternativa: sin la condición, como la comida vista, que también guía a `SeguirEnMovimiento` sin hambre. ¿Cuál?
 3. **El criterio de COMER**, ¿bajo el interruptor `ACTIVA` (la ablación es `main` por identidad) o siempre encendido (regla general; cambia la extinción con elección también sin memoria)? Recomiendo el interruptor para este paso, y anotar en PENDIENTES que el criterio único vale por sí mismo.
+
+### H.11 Decisiones del director, del revisor y del autor (17/12/2026): el diseño que se implementa
+
+1. **El borrado reaferente, aprobado** (H.5). Una ausencia causada por la propia acción no borra. La regla literal se aplica solo a las entradas cuya pieza se ha vuelto a ver desde su último efecto. Fundamento: la reaferencia (von Holst y Mittelstaedt, 1950) y la copia eferente que IdA ya usa en `Anticipacion` (`docs/DISENO_COMPONENTES.md:231`).
+   - La entrada guarda una marca («su pieza se ha visto desde su último efecto») y la posición de la pieza la última vez que se vio.
+   - Registrar o refrescar la entrada pone la marca en falso.
+   - El dueño (`MemoriaTrabajo`) la pone en verdadero al ver la pieza, y borra una entrada marcada cuya posición está en el campo visual (`espacio.percibidas`) sin su pieza.
+2. **El lector, fuera de este paso.** Por D18 y por ser la última iteración, se implementa el diseño más pequeño que cumple: la comparación sola da +2,29, con (b) en 20/20 (H.5). El índice por relación sigue existiendo, sin lector. El lector va a `docs/PENDIENTES.md`, F2-5, con sus cifras y su regla.
+3. **La regla de comparación, con su propio interruptor:** `Alimentarse.GANANCIA_NETA`, encendido por defecto y no bajo `MemoriaTrabajo.ACTIVA`. Es una regla general de forrajeo (Stephens y Krebs, 1986), no memoria.
+   - **Qué hace:** se come lo que está al alcance solo si su valor neto no es menor que el del mejor destino de comida.
+   - **El descuento es el gradiente que ya existe:** v·(1 − d/alcance) (`ida/s1/sentir/valoracion.py:164`), con alcance = `perfil.escala.alcance_gradiente` (`valoracion.py:149`; D15). **No es un parámetro nuevo para D18.**
+   - **Las claves con las que se compara:**
+     - lo que está al alcance, con la de COMER (`nutritivo − peligro`, `alimentarse.py:371`), descontada por su distancia con el mismo gradiente: nutritivo·(1 − d/alcance) − peligro;
+     - el destino, con la de `_destino_comida` (`nutritivo − 1,5·peligro`, `ida/s1/comun.py:140`).
+
+     El peligro solo puede bajar el destino, y entonces se come lo cercano, como hoy.
+   - **Dónde se aplica:** en las dos ramas de `Alimentarse` (`paso`, línea 353, y la rama por necesidad, líneas 307-312).
+   - **P1 (equivalencia):** con los dos interruptores apagados, idéntico a `main`.
+   - **La ablación (e):** con la memoria apagada y la comparación encendida. Predicción: idéntica a `main` en la respuesta demorada, porque sin memoria todas las W valen lo mismo. En la simulación, la base con la comparación encendida da las mismas vidas que la base de la iteración 1 (`iter2/sim/lab_iter2-reafsin+base_comp.txt`). Se demuestra ejecutando.
+   - **Lo que la comparación cambie sin memoria** (la extinción con elección de MiniGrid, el agua y las vacas de Crafter; H.7, caso 2) es un cambio de conducta real: entra en el inventario por ejecución y en la regresión.
+4. **El alcance de lo que demuestra el hito.** Sin el lector, el hito demuestra que **la memoria de lo reciente y valioso orienta la elección entre lo que se percibe** (con capacidad, desplazamiento, borrado, firma, ablación y variante reservada). **No demuestra que IdA recuerde dónde está lo que no ve.** Así se escribe también en el INFORME y en la HOJA.
+5. **Crafter en este paso: solo el control de humo** (no empeorar). La medida del aprovechamiento (la duración de la vida y la Score con Holm) pasa al paso que añada el lector (F2-5), porque depende de recordar lo que no se ve. Escrito en la HOJA (fila 2 de la fase 2) y en F2-5 antes de medir.
+
+Lo que cambia de H.10:
+- No se modifica `Valoracion`.
+- Los Componentes modificados son `Alimentarse` (la comparación y su interruptor) y `MemoriaTrabajo` (la marca, la posición y el borrado reaferente), y la sección `activo` (la entrada con su marca y su posición).
+- Parámetros nuevos: solo el interruptor `GANANCIA_NETA`, que sirve para la ablación.
+- Preguntas de H.10: la 1, aprobada; la 2 no aplica (sin lector); la 3, con interruptor propio.
+
+**Predicciones del diseño que se implementa** (comparación más borrado reaferente, sin lector: `iter2/sim/lab_iter2-reafsin.txt`; 20 réplicas × 60 vidas; 17/12/2026; ninguna cifra vuelve al diseño):
+
+| | Predicción |
+|---|---|
+| (a) K_R(1, 0) | 1,00 frente a 0,00 |
+| **(b) ΔK_R** | **+2,29**; pasa 20/20 (≥ 1,5) |
+| K_R por celda (1,0 · 1,4 · 1,48 · 2,4 · 4,4 · 6,4) | 1,00 · 1,00 · 1,00 · 1,56 · 2,77 · 2,53 |
+| (c) | aparece 20/20; C_carga +0,333; C_demora +0,443 |
+| La curva de demora | plana (1,00 en las tres demoras) |
+| PI | +0,056; aparece en 17/20 |
+| Anulados y omisiones, rama / base | 0,000 / 0,000; p99 de la mayor diferencia por celda: 0,000 y 0,000 |
+| (e) ablación (memoria apagada, comparación encendida) | idéntica a la base de `main` |
+| Con v fija (`lab_iter2-reafsin+v_fija.txt`) | +2,29 |
+
+El borrado reaferente sin el lector no cambia el veredicto: frente a la comparación sola, +2,290 frente a +2,293, y PI +0,056 frente a +0,052. En el laboratorio, lo único que borra son las entradas de ensayos anteriores que se vieron en la respuesta y faltan en la muestra siguiente.
+
+**La cámara**, sin espacio, no cambia respecto a H.8: +3,33, C_carga +0,166.

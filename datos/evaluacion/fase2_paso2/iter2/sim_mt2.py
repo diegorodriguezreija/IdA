@@ -42,6 +42,9 @@ Contrafactuales (descomposición del hueco entre +2,68 predicho y +1,01 medido):
 siempre), ``v_fija`` (v = 0,6 siempre), ``sin_distancia`` (se elige por el valor: el gradiente sin el factor de la
 distancia, y COMER al alcance solo si es lo de más valor a la vista).
 
+Decisión del director (17/12/2026): sin lector. ``iter2-reafsin``: la comparación y el borrado reaferente, sin lector;
+``+base_comp``: la base es C = 0 con la comparación encendida (la ablación (e)), no la conducta de la iteración 1.
+
 Uso: python sim_mt2.py lab <replicas> <vidas> <escenario> [traza.json.gz ...]
      python sim_mt2.py camara <replicas> <vidas> <v_fija:0|1>
 Escenarios (lab): iter1, iter1+vista_total, iter1+v_fija, iter1+sin_distancia, iter1+vista_total+v_fija+sin_distancia,
@@ -131,7 +134,8 @@ class Organismo:
         self.sin_dist = "sin_distancia" in esc
         self.iter2 = esc.startswith("iter2")
         self.borrado = esc.split("+")[0].split("-")[1] if self.iter2 else "nulo"
-        self.lector = self.iter2 and self.borrado != "ninguno"
+        self.lector = self.iter2 and self.borrado != "ninguno" and not self.borrado.endswith("sin")
+        self.borrado = self.borrado.removesuffix("sin")   # «reafsin»: el borrado reaferente sin el lector (decisión 2)
         self.exc, self.inh, self.t_inh, self.conf_n, self.t = 0.3, 0.0, 0, 0, 0
         self.alm = collections.OrderedDict()     # pos -> True, el más reciente al final
         self.aqui, self.mira = INICIO, NORTE
@@ -192,7 +196,7 @@ class Organismo:
             for p in list(self.alm):
                 if p in vista and p not in presentes:
                     self.borrar(p)
-        if self.lector and self.borrado == "reaf":
+        if self.borrado == "reaf":
             for p in list(self.alm):
                 if p in vista and p in presentes:
                     self.alm[p] = True                    # vuelta a ver: lo que se espere de ella ya es exafer.
@@ -335,7 +339,7 @@ def trasladar(org):
         paso = (x - (x > 0) + (x < 0), y) if x != 0 else (x, y + 1)
         org.aqui = paso
         ver = org.ver()
-        if org.lector and org.borrado in ("literal", "reaf"):
+        if (org.lector and org.borrado == "literal") or org.borrado == "reaf":
             for p in list(org.alm):
                 if p in ver and (org.borrado == "literal" or org.alm[p]):
                     org.borrar(p)
@@ -377,9 +381,11 @@ def lote(nm, R_, VID, esc, rutas):
             sa = sem * 100000 + i + 7919
             if nm == "lab":
                 a = vida_lab(Organismo(random.Random(sa), C_DEF, esc), random.Random(sem * 100000 + i))
-                b = vida_lab(Organismo(random.Random(sa), 0, esc.replace("iter2", "iter1").split("+")[0].split("-")[0]
-                                       + "".join("+" + x for x in esc.split("+")[1:])),
-                             random.Random(sem * 100000 + i))
+                # la base: C = 0 con la conducta de la iteración 1 (``main``); con «+base_comp», C = 0 con la comparación
+                # encendida (la ablación (e) de la iteración 2: memoria apagada y comparación encendida)
+                esc_b = esc if "base_comp" in esc else (esc.replace("iter2", "iter1").split("+")[0].split("-")[0]
+                                                         + "".join("+" + x for x in esc.split("+")[1:]))
+                b = vida_lab(Organismo(random.Random(sa), 0, esc_b), random.Random(sem * 100000 + i))
             else:
                 import sim_mt  # noqa: E402  (la vida de la cámara de la iteración 1)
                 vf = esc == "1"
