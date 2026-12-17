@@ -1,0 +1,270 @@
+{
+ "identidad": {
+  "31": {
+   "vidas": 60,
+   "identicas": 60,
+   "cortados": 0
+  },
+  "32": {
+   "vidas": 60,
+   "identicas": 60,
+   "cortados": 0
+  }
+ },
+ "celdas": {
+  "1,0": {
+   "completa": {
+    "n": 120,
+    "conf_media": 0.315,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.3156,
+    "inhibicion_media": 0.7601,
+    "con_sorteo_habito": 120,
+    "habito_no": 115,
+    "habito_constante_en_la_ventana": 120,
+    "olvidado_sorteado": 113,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 5.5417
+   },
+   "anulado": {
+    "n": 183,
+    "conf_media": 0.2624,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.2631,
+    "inhibicion_media": 0.8065,
+    "con_sorteo_habito": 183,
+    "habito_no": 183,
+    "habito_constante_en_la_ventana": 183,
+    "olvidado_sorteado": 183,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 11.0
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 1.0
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 1.0
+   }
+  },
+  "1,4": {
+   "completa": {
+    "n": 104,
+    "conf_media": 0.3145,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.3151,
+    "inhibicion_media": 0.7705,
+    "con_sorteo_habito": 104,
+    "habito_no": 102,
+    "habito_constante_en_la_ventana": 101,
+    "olvidado_sorteado": 99,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 5.9327
+   },
+   "anulado": {
+    "n": 198,
+    "conf_media": 0.2583,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.2588,
+    "inhibicion_media": 0.8126,
+    "con_sorteo_habito": 198,
+    "habito_no": 198,
+    "habito_constante_en_la_ventana": 198,
+    "olvidado_sorteado": 198,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 11.0
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 1.0
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 1.0
+   }
+  },
+  "1,24": {
+   "completa": {
+    "n": 111,
+    "conf_media": 0.3158,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.3168,
+    "inhibicion_media": 0.7729,
+    "con_sorteo_habito": 111,
+    "habito_no": 108,
+    "habito_constante_en_la_ventana": 109,
+    "olvidado_sorteado": 106,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 5.8198
+   },
+   "anulado": {
+    "n": 195,
+    "conf_media": 0.2583,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.2579,
+    "inhibicion_media": 0.8076,
+    "con_sorteo_habito": 195,
+    "habito_no": 195,
+    "habito_constante_en_la_ventana": 195,
+    "olvidado_sorteado": 195,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 11.0
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 1.0
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 1.0
+   }
+  },
+  "2,4": {
+   "completa": {
+    "n": 356,
+    "conf_media": 0.3501,
+    "conf_menor_0_5": 0.8961,
+    "nutritivo_W_percibido_0": 0.8961,
+    "valor_comer_media": 0.361,
+    "inhibicion_media": 0.7091,
+    "con_sorteo_habito": 319,
+    "habito_no": 183,
+    "habito_constante_en_la_ventana": 155,
+    "olvidado_sorteado": 180,
+    "olvidado_si": 1,
+    "latidos_muestra_media": 5.3736
+   },
+   "anulado": {
+    "n": 124,
+    "conf_media": 0.2371,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.236,
+    "inhibicion_media": 0.8238,
+    "con_sorteo_habito": 124,
+    "habito_no": 124,
+    "habito_constante_en_la_ventana": 124,
+    "olvidado_sorteado": 124,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 17.9839
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 0.9996,
+    "alimentarse": 0.0004
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 0.9996,
+    "COMER": 0.0004
+   }
+  },
+  "4,4": {
+   "completa": {
+    "n": 451,
+    "conf_media": 0.3693,
+    "conf_menor_0_5": 0.8736,
+    "nutritivo_W_percibido_0": 0.8736,
+    "valor_comer_media": 0.3825,
+    "inhibicion_media": 0.6976,
+    "con_sorteo_habito": 394,
+    "habito_no": 264,
+    "habito_constante_en_la_ventana": 159,
+    "olvidado_sorteado": 264,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 9.7894
+   },
+   "anulado": {
+    "n": 29,
+    "conf_media": 0.2251,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.2259,
+    "inhibicion_media": 0.811,
+    "con_sorteo_habito": 29,
+    "habito_no": 29,
+    "habito_constante_en_la_ventana": 14,
+    "olvidado_sorteado": 29,
+    "olvidado_si": 1,
+    "latidos_muestra_media": 31.4828
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 0.9825,
+    "alimentarse": 0.0175
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 0.9825,
+    "COMER": 0.0175
+   }
+  },
+  "6,4": {
+   "completa": {
+    "n": 475,
+    "conf_media": 0.3583,
+    "conf_menor_0_5": 0.8758,
+    "nutritivo_W_percibido_0": 0.8758,
+    "valor_comer_media": 0.3702,
+    "inhibicion_media": 0.7024,
+    "con_sorteo_habito": 416,
+    "habito_no": 282,
+    "habito_constante_en_la_ventana": 166,
+    "olvidado_sorteado": 281,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 13.5305
+   },
+   "anulado": {
+    "n": 5,
+    "conf_media": 0.1764,
+    "conf_menor_0_5": 1.0,
+    "nutritivo_W_percibido_0": 1.0,
+    "valor_comer_media": 0.1746,
+    "inhibicion_media": 0.8641,
+    "con_sorteo_habito": 5,
+    "habito_no": 5,
+    "habito_constante_en_la_ventana": 1,
+    "olvidado_sorteado": 5,
+    "olvidado_si": 0,
+    "latidos_muestra_media": 45.2
+   },
+   "ganadoras_en_anulados": {
+    "sin candidatos": 0.9425,
+    "alimentarse": 0.0575
+   },
+   "primitivas_en_anulados": {
+    "ESPERAR": 0.9425,
+    "COMER": 0.0575
+   }
+  }
+ },
+ "ley_habito": {
+  "0.0-0.1": {
+   "encuentros": 20,
+   "p_no": 1.0,
+   "1_menos_valor_centro": 0.95
+  },
+  "0.1-0.2": {
+   "encuentros": 374,
+   "p_no": 0.936,
+   "1_menos_valor_centro": 0.85
+  },
+  "0.2-0.3": {
+   "encuentros": 779,
+   "p_no": 0.851,
+   "1_menos_valor_centro": 0.75
+  },
+  "0.3-0.4": {
+   "encuentros": 592,
+   "p_no": 0.784,
+   "1_menos_valor_centro": 0.65
+  },
+  "0.4-0.5": {
+   "encuentros": 368,
+   "p_no": 0.688,
+   "1_menos_valor_centro": 0.55
+  },
+  "0.5-0.6": {
+   "encuentros": 65,
+   "p_no": 0.585,
+   "1_menos_valor_centro": 0.45
+  }
+ }
+}
