@@ -39,3 +39,53 @@
 - **M_A = 0,0333.** Se recalcula: la tasa de `main` (0,0437 en (1, 48); 0,0292 en (1, 0)) supera la simulada (0,025). Es algo mayor que el 0,031 de §3.3.
 - **M_O = 0,049.** No se recalcula: la omisión de `main` (≤ 0,0064) no supera la simulada (0,05). Con las tasas de `main` saldría **0,0107**; se informa, no es la puerta. Que la regla deje un margen cinco veces más ancho que el que darían las tasas de `main` es una pregunta para el autor (§E).
 - Lectura de la puerta (§3.2 del 0b): |rama − `main`| ≤ M_A y ≤ M_O en cada celda. En las celdas (4, 4) y (6, 4), donde `main` no anula, la rama puede anular hasta un 3,3 % sin salirse.
+
+## B. Lo apagado (E1, E5 y E6)
+
+### B.1 La elección que hay que alcanzar
+
+En la fase de respuesta del laboratorio hay W de la misma clase («caja») en las 9 posiciones, a distancia de Manhattan 4 del inicio (proximidad 0,67, no al alcance; DISENO del 0b, §2.2). La elección entre ellas se hace así en `main` (lectura del código; el camino concreto en el laboratorio se traza en la parte C, D4):
+- **`RecordarComida` está bloqueada:** se anula si hay a la vista algo con `nutritivo` ≥ 0,3 (`ida/s2/reaccionar/estrategias/recordar_comida.py:32`). W creída nutritiva recibe `nutritivo` = 0,6 de `Valoracion` (`ida/s1/sentir/valoracion.py:62,103`).
+- **Quien elige es `Alimentarse`**, en el paso ACERCARSE (las W no están al alcance):
+  - sin necesidades distinguidas (`_por_necesidad`, `alimentarse.py`, la rama de `actuar`): `_destino_comida` (`ida/s1/comun.py:139-141`), el lugar contiguo con más `nutritivo`; `vista` (`alimentarse.py:377`) solo interviene si hay rechazados al alcance;
+  - con necesidades distinguidas: `vista = mejor(...)` sobre las W a la vista, con clave `max(deseo, valor de COMER) × proximidad − peligro` (`alimentarse.py:314-317`), y `_hacia` (`ida/s1/comun.py:121-130`).
+- **El `nutritivo` de un lugar** es el gradiente de `Valoracion`: el máximo, entre las cosas con `nutritivo` > 0,1 a las que el lugar acerca, de `nutritivo · (1 − d / alcance)` (`valoracion.py:136-146`). Con todas las W de la misma clase y el mismo `nutritivo`, gana el lugar que más acerca a la W **más próxima**, y los empates los decide el orden de la percepción (`mejor` es un `max`: `ida/sistemas/piezas.py:39-41`; `lugares`: 17-27).
+- **Ya al alcance**, COMER: `cerca = mejor(aceptables, nutritivo − peligro)` (`alimentarse.py:371`; con necesidades, 308-310): otra vez la primera en el orden de la percepción.
+- Ninguna de estas claves lee la memoria por instancia ni por posición: `Valoracion.cree` y `valor_accion` van por clase (`valoracion.py:72-77,103`; `alimentarse.py:139`).
+
+Así que, para llegar a la elección, un mecanismo tendría que cambiar alguna de estas claves de forma distinta para W iguales en distinta posición, o el orden de la percepción.
+
+### B.2 Inventario de lo apagado (lectura del código)
+
+Interruptores: `MecanismosMemoria` (`ida/nucleo/mundo.py:245-258`), todos apagados en `main`; el laboratorio no los declara (`ida/mundos/minigrid/adaptador.py:231-233`, que además tiene `duerme=False`).
+
+| | E1 `buffer` | E5 `evocacion` | E6 `repaso` |
+|---|---|---|---|
+| **Qué guarda** | Las piezas de la experiencia reactiva de los canales que no son de sensores (tipo, id, clase, sistema, arousal), puntuadas con arousal + feedback del latido; y el resumen de cada latido (verbo, clase, éxito) en el «día» (`ida/core/latido.py:408-422`; `ida/nucleo/memoria/mecanismos.py:35-48`). Ninguna posición | Nada propio: cada latido emite piezas `Recuerdo` en la Onda (`ida/s2/sentir/recuerdo.py:46-67`): por cada clase a la vista demostrada PELIGROSA; con hambre ≥ 0,35 e impulso nutritivo, por cada clase creída NUTRITIVA (confianza ≥ 0,55), con `donde` = `donde_esta(clase)`, un lugar por clase. Reconsolida: refresca `actualizada` de la proposición y la mete en el búfer diurno (`mecanismos.py:206-219`) | Nada propio: en calma, con ≥ 50 % de potencia libre y sin `Recuerdo` evocados, trae los 2 nodos más fuertes del grafo semántico de los últimos 100 latidos o, si no hay grafo, lo mejor del búfer diurno (`recuerdo.py:32-44`; `mecanismos.py:188-194`), y sube 0,02 la confianza de las hipótesis de su clase (`mecanismos.py:196-204`) |
+| **Clave** | Montículo por puntuación; el «día», por latido | `"{clase}\|{relación}"` (`ida/s2/comun.py:20-21`) | El nodo `"{tipo}:{clase}"` (`mecanismos.py:53-56`) |
+| **Capacidad** | 256 piezas; entra una nueva si supera a la peor (`mecanismos.py:32,43-46`); 1000 latidos de «día» (33) | Una por clase y relación, solo durante el latido | 2 nodos por latido |
+| **Cuándo se lee** | Solo por E2 al dormir (`consolidar_dia`, `mecanismos.py:58-86`; apagado, y el laboratorio no duerme) y por E6 como respaldo (`mecanismos.py:192-193`) | `Valor` (solo si la clase es peligrosa: `ida/s2/interpretar/valor.py:36-41`), `RecordarComida` (`recordar_comida.py:37-39`, después del bloqueo de la línea 32) y `Creencia` de S3 (las clases presentes: `ida/s3/interpretar/creencia.py:37`) | `recientes_para_repaso` lee el grafo (vacío sin E2) o el búfer diurno (vacío sin E1 ni E5) |
+| **¿Puede llegar a la elección entre W de la misma clase?** | **No, por construcción.** Nadie lo lee durante la vigilia salvo E6, y lo que guarda no lleva posición; la clave es por pieza, no por instancia a la vista | **No, por construcción.** El único «dónde» es uno por clase (`lugares.py:96-105`, el de `main`) y su único lector con efecto en la navegación, `RecordarComida`, está bloqueado con W a la vista (línea 32). `Valor` solo usa lo peligroso. Puede cambiar la conducta por otras vías: las piezas `Recuerdo` gastan potencia de la Onda, la reconsolidación refresca la confianza de NUTRITIVO de W (y con ella el sorteo del hábito y `Valoracion.cree`), y `Creencia` de S3 ve la clase como presente | **No, por construcción.** Solo, no hace nada: sin E1 ni E2, `recientes_para_repaso` devuelve una lista vacía. Con E1 (o E5, que mete lo reconsolidado en el búfer), sube la confianza de las hipótesis de una clase: el mismo cambio para todas las W |
+
+**Conclusión del inventario:** ninguno de los tres guarda la posición de una instancia ni entra en `_destino_comida`, en `Valoracion` ni en `mejor`. Ninguno puede, por construcción, hacer que IdA prefiera la W donde comió frente a otra W igual. Pero E5 y la combinación de los tres sí pueden cambiar los registros (la potencia, la confianza de W, la creencia de S3); E1 y E6 solos no deberían cambiar nada. Por la regla a, se demuestra ejecutando (B.3).
+
+### B.3 La puerta, fijada antes de ejecutar nada
+
+**Cómo se encienden** (sin cambiar código): `b/ejecutar_mecanismos.py` sustituye `m.perfil.mecanismos` en la instancia del mundo con `dataclasses.replace` tras `laboratorio_rd.crear_mundo`; el `Organismo` toma `mundo.perfil` al nacer (`ida/core/latido.py:64`). Es el precedente de `herramientas/benchmark.py:104`. Añade a cada vida un diagnóstico de solo lectura (`diag_mecanismos`: piezas `Recuerdo` evocadas y de repaso, tamaño del búfer y del día), fuera de `ensayos`. `main` se ejecuta con el mismo guion y `ninguno`.
+
+**Condiciones:** `main`, E1, E5, E6 y E1+E5+E6 (`e156`). Laboratorio, agente `ida`, especificación de la iteración 2 (la de B1), semillas 31 y 32, plazo lógico 40, 3 procesos como máximo. Datos en `F:\code\tmp\encargo27\` y copia final en `b/`.
+
+**Paso 1, identidad (regla a), 10 vidas por semilla:**
+- **`main` frente a B1** (el punto 4 del encargo): SHA-256 de `ensayos` y `pasos` vida a vida (`b/identidad.py`) frente a las vidas 1–10 de `rd_minigrid_ida_b1_{31,32}`. Si son 20 de 20 idénticas, B1 vale como `main` para el emparejamiento (regla d). Si no, `main` se mide otra vez, con las mismas vidas que las condiciones, en la misma ejecución.
+- **Cada condición frente a `main` del mismo paso:** si las 20 vidas son idénticas, el mecanismo no cambia los registros del aparato: se declara (B.2) y no se mide (su ΔK_R es 0 por identidad: no basta). Si alguna vida cambia, se mide (paso 2).
+- El diagnóstico de activación debe mostrar que el interruptor actuó: E1, búfer > 0; E5, `Recuerdo` evocados > 0. Si un interruptor no actúa, se PARA (el montaje estaría mal).
+
+**Paso 2, medida de las que cambian:** 30 vidas por semilla (60), pareadas por semilla y vida con `main` (vidas 1–30). Con `b/analiza_b.py` (`laboratorio_estadistica.rd_resumen`, la condición como agente y `main` como base): ΔK_R = K_R,med(condición) − K_R,med(`main`), con K_R,med la media de K̄_R(k, 4) para k = 2, 4, 6; (b) pasa si Wilcoxon sobre (ΔK_R − 1,25) da p < 0,01 con media > 0.
+- **ΔK_R ≥ 1,25 y (b) pasa:** lo apagado basta, provisionalmente (lo confirma el hito con 120 vidas). Se PARA y se informa.
+- **ΔK_R < 0,5:** no basta.
+- **0,5 ≤ ΔK_R < 1,25:** se amplía esa condición a 120 vidas (60 por semilla) y se juzga con (b).
+- **ΔK_R ≥ 1,25 sin que (b) pase con 60 vidas** (el encargo no lo dice; lo fijo aquí, antes de medir): como el caso anterior, se amplía a 120 y se juzga con (b).
+- Se exigen 0 latidos cortados en todo el lote. Se informan, sin juzgar, las anulaciones y omisiones por celda frente a `main` con M_A y M_O de la parte A.
+- La tabla secuencial de la regla c no está construida (HOJA, regla c: «PENDIENTE DE CONSTRUIR»): tamaño fijo, como dice el encargo.
+
+**Coste estimado:** B1 tardó 372–376 s por cada 60 vidas del laboratorio (≈ 6,2 s por vida). Paso 1: 100 vidas, ≈ 4 min con 3 procesos. Paso 2: como mucho 4 × 60 vidas, ≈ 9 min.
