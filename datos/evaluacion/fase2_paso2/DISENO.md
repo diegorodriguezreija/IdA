@@ -369,3 +369,262 @@ Total: unas 1,5–2 horas de máquina, con Crafter de noche (regla h).
 - En Crafter el agua tiene id por casilla y las vacas por objeto: una vaca que se mueve conserva su entrada. Una planta conserva el id al madurar (`adaptador.py:399-400`) y cambia de clase vista (`_clase_vista`): ahí actúa la regla b).
 
 **D5 con la regla a)** (17/12/2026; mismas órdenes con `MT_NULO_BORRA`=1, por defecto; salidas `c/mt2_*.txt`): **las cifras son las mismas que en la v1** en los cuatro casos (laboratorio: ΔK_R +2,68, (b) 100/100, C_carga +0,193, (c) 100/100, PI +0,077; cámara: ΔK_R +3,60, C_carga +0,102). La regla sí actúa: en 50 vidas del laboratorio borra 64 entradas de 392 errores. Pero borra **después** del error, y las entradas borradas son de ensayos anteriores, que solo se eligen agotadas las del ensayo actual: no cambia la racha (K_R) ni la PI contada. Ninguna predicción cambia de veredicto, así que se sigue sin parar.
+
+## G. Iteración de diseño 1: resultado y causa
+
+El diseño de C (D1–D9, con los cambios de F) se implementó (`e966a14`) y se midió (`aeacb8b`; `INFORME.md`). **El hito falló (b) en el laboratorio:** ΔK_R = +1,008 frente a U = 1,25 (K_R,med rama 1,010, `main` 0,003; predicción de D5: +2,68). Cumplieron (a) (+1,012), (c) (C_carga +0,555, C_demora +0,794) y D6. En la cámara, (b) pasó (+3,376). Se paró sin gastar la variante reservada.
+
+**La causa dada en la parada** (INFORME, §6): la rama acierta la primera elección y se equivoca en la segunda, en 948 de 950 casos en la posición vecina; D4 y D5 suponían todas las W a la vista. **La simulación de H.2 corrige esa causa:** la vista parcial no explica el hueco; lo explica el coste de la distancia (H.3). La primera parte del diagnóstico sigue en pie: la segunda elección es la vecina. Lo que cambia es el porqué: tras comer la primera W, las vecinas quedan al alcance sin andar, y `Alimentarse.paso` come lo que está al alcance antes de mirar a ningún destino (`ida/s1/reaccionar/estrategias/alimentarse.py:353-354`), aunque la W recordada se vea.
+
+## H. Iteración de diseño 2 (respuesta del director a la parada del hito, 17/12/2026)
+
+Es la última iteración (modo rápido). El aparato no cambia. Los tres cambios fuera del mecanismo de la iteración 1 (test de valoración, catálogo y citas) quedan aprobados. Lo que sigue se escribió antes de tocar `ida/`; **ninguna cifra de la simulación vuelve al diseño** (punto 5 del director): los valores del mecanismo (C = 4, la fórmula, el alcance del gradiente) son los de la iteración 1 o del código.
+
+### H.1 Lo que dicen las trazas del laboratorio (solo lectura)
+
+`iter2/traza_vista.py` (código de la iteración 1, interruptor encendido, sin cambiar nada; semillas 31 y 32, 10 vidas cada una, 17/12/2026, unos 55 s cada una, 0 latidos cortados; `iter2/datos/vista_{31,32}.json.gz`). En cada latido de los ensayos de prueba registra la fase, las cebadas, las elecciones, las W a la vista, las posiciones del semidiamante dentro de la vista (`espacio.percibidas`, `ida/cuerpos/cuadricula/__init__.py:96-100`), la casilla, la confianza de W y la Acción.
+
+- **La vista es la de MiniGrid, sin oclusión:** 8 casillas por delante y 4 a cada lado (`agent_view_size` = 9). Con la orientación del cuerpo explica las 23 120 vistas de la traza, cada una con una sola orientación posible (`sim_mt2.py`, `comprobar_vista`).
+- **Las primitivas:** COMER come la W que tiene delante y, si no, gira 90°; MOVER avanza si mira a la casilla y, si no, gira. Siguen esta regla el 96,9 % de las 20 912 transiciones de la traza con COMER o MOVER fuera de los traslados (20 254); el resto son avances o giros que no corresponden a la Acción (por ejemplo, 183 avances con la casilla de destino detrás).
+- **Lo que se ve:** media de posiciones del semidiamante a la vista: 5,2 en la muestra, 4,6 en la demora y 5,4 en la respuesta. En la demora, alguna posición cebada ya vacía está a la vista en el 100 % de los ensayos (236/236 con la semilla 31; 235/235 con la 32).
+- **La segunda elección:** tras comer la W 4 desde `celda_0_-3`, las W 3 y 5 están a distancia 1. La siguiente Acción es «comer caja» sin moverse.
+- **v cae a 0 tras un error:** un error con la confianza en 0,9186 la deja en 0,4596 (inhibición += 0,5 × 0,9186; `proposiciones.py:265-281`). Por debajo de 0,5, `Valoracion.cree` da v = 0 (`valoracion.py:82`), y lo siguiente es «comer caja (hábito)».
+
+### H.2 La simulación de D5, rehecha
+
+`iter2/sim_mt2.py` (sin IdA y sin mundos). Reutiliza el programa de ensayos, las medidas y la estadística de `sim_rd2.py` del 0b.
+
+**El modelo:**
+- **El espacio:** las 16 casillas interiores, las 9 W del semidiamante, el traslado pasivo al inicio y la ventana 26·k + 8 de la especificación de MiniGrid. Un latido es una primitiva.
+- **La vista:** la geométrica de H.1, con la orientación del cuerpo.
+- **La dinámica de v**, la de IdA:
+  - exc += 0,15·(1 − exc) por cada comida con ración;
+  - inhibición += 0,5 × neta por cada efecto nulo, o exc = 0,7·exc − 0,05 si no hay nada aprendido;
+  - decaimiento ×exp(−Δt/100) en latidos;
+  - v = 0,6 si neta ≥ 0,5, y 0 si no; previo 0,3.
+
+  El decaimiento entre un error y la confirmación siguiente cuadra con la traza contada en latidos: 0,4596 → 0,4945 en 5 latidos.
+- **La conducta de la iteración 1**, por este orden:
+  1. COMER lo que está al alcance, lo de más nutritivo; se acepta por hábito.
+  2. ACERCARSE por el gradiente: nut·(1 − d(L,q)/16), con d(L,q) < d(aquí,q).
+  3. Si no, el hábito: hacia la W más cercana.
+  4. Si no se ve ninguna W, seguir en movimiento.
+
+**Órdenes** (17/12/2026; 20 réplicas × 60 vidas pareadas con la base C = 0; semillas internas 3000 + réplica; unos 30 s cada una; salidas en `iter2/sim/`):
+
+```
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/iter2/sim_mt2.py lab 20 60 <escenario> [iter2/datos/vista_31.json.gz iter2/datos/vista_32.json.gz]
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/iter2/sim_mt2.py camara 20 60 {0|1}
+```
+
+**Validación frente a lo medido en el hito** (escenario `iter1`):
+
+| | Hito (medido, 120 vidas) | Simulación |
+|---|---|---|
+| ΔK_R | +1,008 | +1,061 |
+| K_R,med rama / base | 1,010 / 0,003 | 1,058 / −0,003 |
+| K_R por celda, rama (1,0 · 1,4 · 1,48 · 2,4 · 4,4 · 6,4) | 1 · 1 · 1 · 1,05 · 0,99 · 1,00 | 1,00 · 1,00 · 1,00 · 1,04 · 1,05 · 1,08 |
+| C_carga; C_demora | +0,555; +0,794 | +0,540; +0,779 |
+| PI | −0,006 | −0,002 |
+| Respuestas con v < 0,5 al abrir, rama | 20,5 % | 18,2 % |
+| Respuestas con v < 0,5 al abrir, base | 11,4 % (`main`) | 50,4 % |
+
+El modelo reproduce la rama. **No reproduce la confianza de `main`:** con la base, la confianza cae más que en `main`. No pesa en K_R, que es ≈ 0 en las dos. Es un límite del modelo: no sé qué parte de `main` falta en él (no verificado).
+
+### H.3 La descomposición del hueco (punto 4 del director)
+
+Contrafactuales: se quita cada causa por separado y después todas juntas. Las salidas están en `iter2/sim/lab_iter1*.txt`.
+- **La vista parcial:** se ven las 9 siempre (`vista_total`).
+- **La dinámica de v:** v = 0,6 siempre (`v_fija`).
+- **El coste de la distancia** (`sin_distancia`): se elige por el valor. El gradiente pierde el factor de la distancia y se COME lo que está al alcance solo si es lo de más valor a la vista.
+
+| Escenario | ΔK_R | (b) pasa | K_R(4,4) · K_R(6,4) | C_carga |
+|---|---|---|---|---|
+| Iteración 1 (todo) | +1,061 | 0/20 | 1,05 · 1,08 | +0,540 |
+| Sin la vista parcial | +1,049 | 0/20 | 1,05 · 1,04 | +0,544 |
+| Sin la dinámica de v | +1,053 | 0/20 | 1,05 · 1,06 | +0,541 |
+| Sin la vista parcial ni la dinámica de v | +1,042 | 0/20 | 1,05 · 1,01 | +0,545 |
+| **Sin el coste de la distancia** | **+2,965** | 20/20 | 3,49 · 3,55 | +0,225 |
+| Sin la distancia ni la vista parcial | +3,352 | 20/20 | 4,00 · 4,06 | +0,161 |
+| Sin la distancia ni la dinámica de v | +2,941 | 20/20 | 3,47 · 3,55 | +0,226 |
+| Sin las tres | +3,322 | 20/20 | 4,00 · 4,06 | +0,161 |
+
+**Lectura:**
+- **El hueco lo explica el coste de la distancia:** +1,9 de los +1,9–2,3.
+- **La dinámica de v no explica nada:** −0,01, dentro del ruido.
+- **La vista parcial solo cuenta cuando ya no se come lo vecino:** +0,39 sin la distancia; nada con ella.
+
+Por eso, **la fórmula v + (1 − v)·a no se cambia** (punto 4). La dinámica de v no explica una parte importante, y el techo tampoco: con v = 0,6 la entrada más reciente ya vale 1.
+
+El +2,68 de D5 (iteración 1) quedaba entre las dos cosas. Ese modelo no tenía la regla de comer lo que está al alcance, pero sí la distancia en el gradiente.
+
+### H.4 El lector y la regla de comparación: dónde viven y por qué
+
+**Un solo criterio para lo visto y lo recordado: el valor neto de la navegación.** El gradiente de `Valoracion` ya da a cada lugar el valor de la mejor cosa deseable a la que acerca, descontado por la distancia que queda: nut·(1 − d/alcance) (`valoracion.py:156-166`; `alcance_gradiente` del `Perfil`). Es la ganancia neta del forrajeo óptimo: cuánto vale el recurso menos lo que cuesta llegar (Stephens, D. W. y Krebs, J. R., 1986, *Foraging Theory*, Princeton University Press, Monographs in Behavior and Ecology; ISBN 0-691-08441-6, comprobado en press.princeton.edu y WorldCat el 17/12/2026). Hoy hay dos criterios:
+- la navegación compara por valor neto;
+- COMER no compara nada: come lo que está al alcance si es aceptable (`alimentarse.py:353`, y `cerca` en la rama por necesidad, `alimentarse.py:307-312`).
+
+**La propuesta, en dos cambios:**
+
+1. **COMER, con el mismo criterio** (`ida/s1/reaccionar/estrategias/alimentarse.py`):
+   - Se come lo que está al alcance (`cerca`) solo si su valor neto, `cerca.nutritivo · (1 − d(aquí, cerca)/alcance)`, no es menor que el `nutritivo` del mejor destino de comida (`_destino_comida(ctx)`, `ida/s1/comun.py:139-141`).
+   - Si no, ACERCARSE a ese destino.
+   - Sin destino (gradiente 0) o sin espacio (la cámara), como hoy, hábito incluido.
+   - Va en una función común que usan las dos ramas: `paso` (línea 353) y la rama por necesidad (líneas 307-312), donde es la condición previa a COMER `cerca`.
+   - La seguridad no se toca: `_destino_comida` ya resta 1,5·peligro y descarta los lugares con peligro ≥ 0,8, así que el peligro solo puede hacer que se coma lo cercano, como hoy.
+   - Con un solo valor por clase (todo lo creído vale 0,6, `VALOR_NUTRITIVO`), el criterio no cambia nada: un lugar vecino a distancia d ≥ 1 de lo que acerca nunca vale más que lo que está al alcance (0,6 · (1 − 1/16) frente a 0,6 · (1 − d/16)). Cambia solo cuando los valores de las piezas difieren (H.7).
+2. **El lector, en el gradiente de `Valoracion`** (`ida/s1/sentir/valoracion.py`, `_lugares`):
+   - Las entradas activas de NUTRITIVO cuya pieza **no** está en la percepción entran en `deseables`, junto a las cosas vistas, con la posición recordada de su pieza y nutritivo = v + (1 − v)·a. Es el índice por relación en el otro sentido (idea g): de NUTRITIVO a las piezas, y de ahí a su posición.
+   - La posición la guarda el dueño (`MemoriaTrabajo`) cada vez que ve la pieza (`datos["pos"]`, en el marco del espacio del cuerpo: odometría en MiniGrid, `adaptador.py:369`; `_marco` en Crafter, `adaptador.py:474`).
+   - **Con hambre:** solo si `ctx.soma.hambre()` > 0, el mismo umbral con el que `Alimentarse` prueba lo nuevo (`alimentarse.py:359`). Sin número nuevo.
+   - Así llega a la conducta por los caminos que ya leen el gradiente, sin tocarlos: `_destino_comida` (Alimentarse, ACERCARSE y el criterio de COMER) y `SeguirEnMovimiento` (`seguir_en_movimiento.py:29-30`).
+   - Es general: vale para cualquier relación del índice (`Activo.activaciones(relacion)`, `activo.py:69-73`; hoy solo se lee NUTRITIVO, decisión 4 de F) y para cualquier mundo con espacio y posiciones. Sin espacio, `_lugares` no corre (`valoracion.py:127`) y el lector no actúa: la cámara queda como en la iteración 1.
+
+**Por qué no en `RecordarComida`:**
+- Lee `Memoria.donde` (clase → ubicación, `lugares.py:96-110`) y va por la ruta del hipocampo. Darle el almacén de piezas mezclaría las dos memorias que el hito (d) pide separar.
+- Se bloquea si hay algo nutritivo a la vista (`recordar_comida.py:32`). Cambiar esa condición a «lo visto vale más que lo recordado» exigiría calcular allí el mismo valor neto que ya calcula el gradiente: serían dos sitios con el mismo criterio.
+- Con el lector en el gradiente, `RecordarComida` no cambia de código. Se ordena en el paso 4, con `registrar_donde` (decisión 5 de F).
+
+**Por qué no en el destino de comida de `Alimentarse`:** `_destino_comida` elige entre lugares por su `nutritivo`, que escribe `Valoracion`. Poner allí el lector duplicaría la cuenta del gradiente y dejaría fuera a `SeguirEnMovimiento`, que hoy sigue a la comida vista por ese mismo rasgo.
+
+**Las entradas siguen las reglas de la iteración 1:** desplazamiento (C = 4), borrado por efecto nulo, vaciado en el sueño, misma clase. Se añade la regla de borrado por ausencia de H.5.
+
+### H.5 La regla de borrado por ausencia: la escrita vacía el almacén en el laboratorio
+
+**La regla del director:** «una entrada se borra cuando la posición recordada está DENTRO DE LA VISTA y no hay ninguna pieza de esa clase en ella; acercarse no basta».
+
+**Con las trazas** (`iter2/supervivencia.py` sobre las de H.1; `iter2/supervivencia.txt`): fracción de las W comidas en la muestra cuya entrada sigue al abrir la respuesta, con cada regla de borrado por ausencia.
+
+| Regla | k = 1 | k = 2 | k = 4 | k = 6 | Total |
+|---|---|---|---|---|---|
+| **Literal** (la del director) | 0,000 | 0,000 | 0,000 | 0,000 | **0,000** (1191 W) |
+| Al volver a entrar en la vista, vacía | 0,355 | 0,131 | 0,137 | 0,085 | 0,158 |
+| Al volver al alcance tras alejarse, vacía | 0,000 | 0,550 | 0,434 | 0,396 | 0,350 |
+
+La W comida desaparece al comerla (`respuesta_demorada.py:189`) y su posición sigue a la vista en el latido siguiente. **Con la regla literal no queda nada que leer al abrir la respuesta, ni siquiera para la iteración 1.**
+
+**Con la simulación** (escenarios `iter2-*`; la regla de comparación de H.4 en todos):
+
+| Lector y borrado | ΔK_R | (b) pasa | K_R por celda (1,0 · 1,4 · 1,48 · 2,4 · 4,4 · 6,4) | (c); C_carga; C_demora | PI | Anulados rama / base |
+|---|---|---|---|---|---|---|
+| Sin lector (solo la comparación) | +2,293 | 20/20 | 1 · 1 · 1 · 1,56 · 2,72 · 2,59 | aparece 20/20; +0,335; +0,444 | +0,052 | 0,000 / 0,000 |
+| **Literal** | **0,000** | 0/20 | 0 · 0 · 0 · 0 · −0,02 · 0,01 | no aparece; +0,001; +0,001 | +0,002 | 0,000 / 0,000 |
+| Llegar y no encontrar (borra si es el destino, está al alcance y está vacía) | +0,933 | 0/20 | 1 · 1 · **0** · 1,07 · 0,93 · 0,79 | no aparece; +0,586; −0,185 | −0,023 | 0,002 / 0,000 |
+| Solo el efecto nulo (ningún borrado por ausencia) | — | 0/20 | 1 · 1 · 1 · 2 · sin datos · sin datos | — | — | **0,872** / 0,000 |
+| **Reaferente (propuesta)** | **+2,482** | **20/20** | 1 · 1 · 1 · 1,64 · 3,00 · 2,80 | aparece 20/20; +0,300; +0,391 | +0,057 | 0,000 / 0,000 |
+
+**Qué pasa con cada regla:**
+- **Sin borrar por ausencia,** el lector persevera: vuelve a donde comió durante la muestra y la ventana se agota. Anula el 87 %.
+- **Con «llegar y no encontrar»,** en la demora larga va a lo recordado, lo encuentra vacío y lo borra. Con demora 48, K_R = 0.
+- **Con la regla literal,** el almacén se vacía antes de la respuesta.
+
+**La propuesta, la regla literal sin lo reaferente:**
+- **Qué se descuenta:** que desaparezca la pieza sobre la que uno acaba de actuar es la consecuencia esperada de la propia acción, no una ausencia que haya que aprender. Es la reaferencia: el organismo separa los cambios que causa él de los que vienen de fuera (von Holst, E. y Mittelstaedt, H., 1950, «Das Reafferenzprinzip», *Naturwissenschaften* 37, 464-476; DOI 10.1007/BF00622503, comprobado en el DOI el 17/12/2026). IdA ya usa el principio: la copia eferente de `Anticipacion` (`docs/DISENO_COMPONENTES.md:231`).
+- **Qué cambia en la entrada:** cada entrada lleva una marca, «su pieza se ha visto desde su último efecto». Registrarla o refrescarla la pone en falso, porque la pieza puede haberse consumido. Ver la pieza la pone en verdadero y guarda su posición.
+- **Cuándo se borra:** solo una entrada marcada, si su posición está dentro de la vista (`espacio.percibidas`) y su pieza no está. Es la regla del director, sin lo que causó el propio organismo.
+- **Qué lee el lector:** las mismas entradas marcadas cuya pieza no está a la vista.
+- **Qué no cambia:** una entrada sin marcar sigue actuando sobre su pieza si reaparece, como en la iteración 1.
+
+En el laboratorio:
+- **En la muestra y en la demora,** lo comido no se borra ni se persigue.
+- **Al abrir la respuesta,** desde el inicio se ven las 9 W: las entradas quedan marcadas con su posición.
+- **Tras la primera elección,** las recordadas que salen de la vista atraen por su posición. La que se ve vacía (porque se eligió) es la que se acaba de comer: se refresca y queda sin marcar.
+
+En Crafter:
+- El agua no se consume: tras beber se sigue viendo, se marca y, al alejarse, el lector la lee.
+- Una vaca comida desaparece: su entrada queda sin marcar.
+- Una vaca que se ve y luego se aleja de la vista atrae por la última posición en que se vio. Se borra si esa posición vuelve a la vista sin ella.
+
+**Es una decisión del director** (pregunta 1 de H.10): la regla escrita, tal cual, deja el lector sin nada que leer en el laboratorio.
+
+### H.6 Por qué cumple el hito (d): no es una lista de lugares por clase
+
+| | Lista de lugares por clase (lo prohibido; hoy `Memoria.donde`) | El almacén con el lector |
+|---|---|---|
+| Clave | la clase (`donde[clase]`, `lugares.py:96-99`) | el id de la pieza que dio el efecto (`activo.py:33-34`, `registrar`, 38-48) |
+| Cuántas por clase | una ubicación por clase | hasta C piezas de la misma clase a la vez, cada una con su activación |
+| Capacidad | sin límite de clases | C = 4 en total, todas las relaciones juntas; la nueva desplaza a la menos reciente (`activo.py:46-47`) |
+| Peso | ninguno | por recencia, a = (C − rango)/C (`activo.py:60-73`); entra en el valor de la pieza, v + (1 − v)·a |
+| Cómo se olvida | `olvidar_donde` al llegar y no encontrar (`recordar_comida.py:48,98`) | desplazamiento, efecto nulo, sueño, otra clase con el mismo id (`memoria_trabajo.py:52-73`) y la ausencia exaferente (H.5) |
+| Qué se lee | el lugar de una clase | por relación (`activaciones(relacion)`, `activo.py:69`): lo que prometió esa relación, sea de la clase que sea; la posición es la de la pieza, no la de la clase |
+| Quién lo lee | `RecordarComida` (una ruta a un destino) | el valor de cada pieza percibida y el gradiente (`Valoracion`): compite con lo visto en el mismo criterio |
+
+Dos W de la misma clase, una recordada y otra no, valen distinto. Una lista por clase no puede distinguirlas.
+
+La posición no se guarda por la clase ni por el lugar: es un atributo de la pieza, guardado al verla, que se pierde con la pieza.
+
+El lector no tiene ningún caso del aparato: no lee la fase, el reloj ni el semidiamante.
+
+### H.7 Qué estrategias existentes cambian, y en qué casos
+
+| Estrategia o lugar | Cambia cuando | Mundos y pruebas que lo tienen |
+|---|---|---|
+| `Alimentarse`, COMER (`alimentarse.py:353` y 307-312) | un destino de comida vale más que lo que está al alcance. (1) Una pieza recordada, a la vista o fuera de ella (marcada), vale más que la del alcance. (2) Lo del alcance se come por hábito o sin creérselo (nutritivo 0), y se ve o se recuerda otra cosa creída: ahora se va a lo creído en lugar de comer lo cercano por hábito | MiniGrid: laboratorio, extinción con elección (la clase extinguida se come por hábito; con la otra a la vista, ahora se va a la otra), tareas con comida. Crafter: agua por casilla (va a la casilla recordada si vale más que la de al lado), vacas recordadas. La cámara no (sin espacio) |
+| `Valoracion`, gradiente (`valoracion.py:156-166`) | hay entradas marcadas cuya pieza no se ve, con hambre | MiniGrid, Crafter (agua, vacas que salen de la vista). No en la cámara |
+| `Alimentarse`, ACERCARSE (`_destino_comida`) y su elegibilidad (`alimentarse.py:346`) | el gradiente es > 0 por lo recordado sin nada visto: `Alimentarse` pasa a ser elegible donde antes no lo era | ídem |
+| `SeguirEnMovimiento` (`seguir_en_movimiento.py:29-30`) | ídem: deja de ir a lo nuevo y va hacia lo recordado | ídem |
+| `RecordarComida` | sin cambio de código; compite con `Alimentarse`, que ahora es elegible en casos en que no lo era | MiniGrid y Crafter, cuando hay hambre y nada a la vista |
+
+El cambio de conducta general es el que dice el director: **IdA a veces dejará comida visible y cercana por otra recordada que vale más.** En el laboratorio es lo que se busca. Fuera, cambia la extinción con elección y Crafter. Entra en el inventario por ejecución (arnés y pruebas animales de la fase 1) y en la regresión, con las puertas de D8.
+
+### H.8 Predicciones (simulación; ninguna cifra vuelve al diseño)
+
+Laboratorio, con la regla de comparación, el lector y el borrado reaferente (`iter2/sim/lab_iter2-reaf.txt`; 20 réplicas × 60 vidas):
+
+| | Predicción |
+|---|---|
+| (a) K_R(1, 0) | 1,00 frente a 0,00 |
+| **(b) ΔK_R** | **+2,48**; pasa 20/20 |
+| K_R por celda (1,0 · 1,4 · 1,48 · 2,4 · 4,4 · 6,4) | 1,00 · 1,00 · 1,00 · 1,64 · 3,00 · 2,80 |
+| (c) | aparece 20/20; C_carga +0,300; C_demora +0,391 |
+| La curva de demora | plana: K_R(1,0) = K_R(1,4) = K_R(1,48) = 1,00 |
+| PI | +0,057; aparece en 14/20 réplicas |
+| Anulados rama / base; p99 de la mayor diferencia por celda | 0,000 / 0,000; 0,004 (anulados), 0,000 (omisiones) |
+| Respuestas con v < 0,5 al abrir, rama / base | 5,9 % / 50,4 % |
+
+La predicción de ΔK_R está por encima de 1,5, así que no se dice nada en la parada por ese motivo.
+
+Con v fija, +2,47 (`lab_iter2-reaf+v_fija.txt`): la dinámica de v tampoco pesa aquí.
+
+Sin el lector (solo la regla de comparación), +2,29. El lector suma +0,19 y sube la carga 4 de 2,72 a 3,00.
+
+**Cámara** (`iter2/sim/camara_v{0,1}.txt`; sin espacio, la iteración 2 no cambia nada allí): ΔK_R +3,33, (b) 20/20; K_R por celda 1 · 1 · 1 · 2 · 4 · 4,01; (c) aparece, C_carga +0,166, C_demora +0,166; PI 0,000. Lo mismo con v fija: la cámara ordena por nutritivo y una entrada viva (a > 0) va delante de las demás con v = 0 o con v = 0,6.
+
+Lo medido en el hito de la cámara fue ΔK_R +3,376 y C_carga +0,160.
+
+**Límites del modelo:**
+- No reproduce la confianza de `main` (H.2).
+- No tiene la rama por necesidad ni la elegibilidad del Tribunal: supone que `Alimentarse` gana siempre con hambre, como en la traza.
+- No modela el olor ni `RecordarComida`, que no aparecen en la traza de la respuesta (D4).
+
+### H.9 Puertas (las de D8, con la variante reservada precisada)
+
+- (a), (b), (c), (d), (e), M_A y M_O, la regresión y el humo: como en D8 y F, sin cambios. Mismas semillas (31 y 32, 60 vidas cada una, pareadas con `main` de B1).
+- (d) la revisa el revisor con H.6.
+- **(f) La variante reservada del laboratorio (5090–5099):**
+  - Una sola vez, al final, y solo si todo lo anterior cumple.
+  - **Se juzga con (b) ΔK_R > 1,25** (Wilcoxon sobre ΔK_R − 1,25, p < 0,01, media > 0) **y con (c)** («aparecen» C_carga y C_demora, margen 0,10). No basta con que aparezca la firma.
+  - **Mismo tamaño que el hito:** 120 vidas, 12 por semilla. Se parean con `main` en las mismas semillas y vidas; `main` se ejecuta también allí, porque B1 no las tiene.
+  - **Si (b) no pasa en la variante, el hito no se cumple, aunque pase con 31 y 32.**
+- La ablación sigue siendo por identidad: con `MemoriaTrabajo.ACTIVA` apagado, `Valoracion` no encuentra entradas, el gradiente no cambia y el criterio de COMER es el de hoy, porque sin entradas los valores por clase son iguales (H.4). Se demuestra como en la iteración 1 (P1 con `EQUIVALENCIA: OK` y hashes de la respuesta demorada).
+- **Un riesgo para la identidad:** el criterio de COMER cambia la conducta sin memoria si dos clases visibles tienen distinto valor (H.7, caso 2). Para que la ablación siga siendo `main`, el criterio solo se aplica con `ACTIVA` encendido.
+
+  **Pregunta 3 de H.10:** ¿el criterio de COMER es parte del mecanismo (bajo el interruptor) o una regla general siempre encendida? Si es general, la ablación ya no es `main`, y la puerta (e) se juzga contra `main` con el criterio encendido.
+
+### H.10 D18 y las preguntas para el director
+
+| | Iteración 1 | Iteración 2 | Por qué |
+|---|---|---|---|
+| Componentes | +1 (`MemoriaTrabajo`) | +0 | El dueño guarda además la marca y la posición |
+| Componentes modificados | `Valoracion` | `Valoracion` (lector en `_lugares`), `Alimentarse` (criterio de COMER), `MemoriaTrabajo` (marca, posición, borrado por ausencia) | H.4, H.5 |
+| Secciones | +1 (`activo`) | +0 | La entrada pasa de (clase, relación, latido) a (clase, relación, latido, marca, posición) |
+| Estrategias | 0 | 0 | — |
+| Piezas | 0 | 0 | — |
+| Parámetros | `CAPACIDAD` (atada), `ACTIVA` | +0 | Alcance (`alcance_gradiente`, del `Perfil`), hambre > 0 (el umbral de `Alimentarse`) y el campo visual (`espacio.percibidas`): todo existe |
+
+Paquetes base que tocará la implementación: `ida/nucleo/memoria/activo.py`, `ida/core/memoria/memoria_trabajo.py`, `ida/s1/sentir/valoracion.py` e `ida/s1/reaccionar/estrategias/alimentarse.py`. Rasgo del arquetipo que lo modula: ninguno nuevo.
+
+**Preguntas:**
+1. **La regla de borrado (H.5).** Tal como está escrita, vacía el almacén en el laboratorio: 0,000 de supervivencia en las trazas, ΔK_R 0 en la simulación. Propongo la versión reaferente: borra solo las entradas cuya pieza se ha visto desde su último efecto, y el lector solo lee esas. ¿Se acepta, o se prefiere otra?
+2. **El hambre en el lector:** `hambre() > 0` en `Valoracion`, que hoy no lee el soma. Alternativa: sin la condición, como la comida vista, que también guía a `SeguirEnMovimiento` sin hambre. ¿Cuál?
+3. **El criterio de COMER**, ¿bajo el interruptor `ACTIVA` (la ablación es `main` por identidad) o siempre encendido (regla general; cambia la extinción con elección también sin memoria)? Recomiendo el interruptor para este paso, y anotar en PENDIENTES que el criterio único vale por sí mismo.
