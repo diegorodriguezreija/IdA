@@ -327,7 +327,8 @@ Todo lo demás del inventario es idéntico por construcción: la cámara entera,
 
 **P5. Control de humo.**
 - **MiniGrid**, semilla 31 (PUERTAS 8.4): las 15 tareas, con y sin manual, 50 episodios; ninguna INFERIOR. Línea base: `rama2/mg_n{1,2,3}_{con,sin}_31.json.gz`.
-- **Crafter**, semilla 31, 3 vidas (unos 1000 pasos): sin errores. Las cifras, como información frente a C2 (Score 21,49; 292,5 pasos de media).
+- **Crafter: el control de humo estándar de PUERTAS_CONDUCTA 8.4** [corregido el 17/12/2026]: `evaluar_crafter.py --pasos 20000 --semilla 31 --vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40`, rama y `main` en la misma ejecución. El paso se para si la Score de la rama baja del 80 % de la de `main`, o si desaparece un logro que `main` consigue en 3 episodios o más. Si queda cerca del límite, se confirma con la semilla 32 sin cambiar nada.
+  - **Nota:** el encargo lo había rebajado por error a «3 vidas (unos 1000 pasos): sin errores», que es lo que decía aquí antes. El error es del encargo y lo corrigió el director el 17/12/2026, antes de fusionar. La corrida de 1000 pasos queda como información.
 
 **En todas las mediciones:**
 - plazo lógico 40, 0 latidos cortados en todo el lote y 3 procesos como máximo;
