@@ -145,7 +145,7 @@ class Peligros(Seccion):
     dano_golpe: Dict[str, Media] = field(default_factory=dict)    # por daño atribuido, despierto
     dano_dormido: Dict[str, Media] = field(default_factory=dict)  # por daño atribuido, dormido (vulnerabilidad)
     expuestos: Dict[str, int] = field(default_factory=dict)       # latidos con una instancia de la clase a su alcance
-    eventos: Dict[str, int] = field(default_factory=dict)         # daños de la clase (o de lo que emite) en esos latidos
+    eventos: Dict[str, float] = field(default_factory=dict)         # daños de la clase (o de lo que emite) en esos latidos
     emision: Dict[Tuple[str, str], Emision] = field(default_factory=dict)
     recorridos: Dict[str, List[int]] = field(default_factory=dict)   # emisor -> distancias alcanzadas por lo que emite
     derribos: Dict[str, List[Tuple[FrozenSet[str], int]]] = field(default_factory=dict)   # clase -> (objetos llevados, golpes)
