@@ -17,6 +17,7 @@ from ida.s1.comun import (
     _hacia,
     _lugares_permitidos,
     _nutritivo,
+    _posicion,
     _rechazado,
     _yo,
 )
@@ -363,8 +364,8 @@ class Alimentarse(Definicion):
         destino = _destino_comida(ctx)
         if destino is None:
             return False
-        aqui, pos = _yo(ctx), cerca.carga.get("datos", {}).get("pos")
-        d = ctx.espacio.distancia(aqui, tuple(pos)) if aqui is not None and isinstance(pos, (list, tuple)) else None
+        aqui, pos = _yo(ctx), _posicion(ctx, cerca.id)   # la posición percibida (las piezas de ``objetos`` no la llevan)
+        d = ctx.espacio.distancia(aqui, pos) if aqui is not None and pos is not None else None
         if d is None:
             return False
         neto = cerca.rasgo("nutritivo") * (1.0 - d / ctx.perfil.escala.alcance_gradiente) - cerca.rasgo("peligro")

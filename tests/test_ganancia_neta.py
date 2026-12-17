@@ -27,6 +27,7 @@ def _ctx(lugares: Dict[Tuple[int, int], Tuple[float, float]], con_espacio: bool 
         onda.percibir("Exterocepcion", Pieza(id=f"celda_{p[0]}_{p[1]}", tipo="Exterocepcion", carga={
             "clase": "suelo", "rasgos": {"lugar": 1.0, "proximidad": 1.0, "nutritivo": nut, "peligro": pel},
             "datos": {"pos": p}}))
+    onda.percibir("Exterocepcion", _cerca(datos=True))
     cuerpo = Cuadricula(max_sinergia=3, locomocion="giro", primitivas=GIRO)
     espacio = cuerpo if con_espacio else SimpleNamespace(con_espacio=False)
     perfil = SimpleNamespace(escala=SimpleNamespace(alcance_gradiente=ALCANCE))
@@ -34,9 +35,14 @@ def _ctx(lugares: Dict[Tuple[int, int], Tuple[float, float]], con_espacio: bool 
     return SimpleNamespace(onda=onda, memoria=mem, espacio=espacio, cuerpo=cuerpo, perfil=perfil)
 
 
-def _cerca(nut: float = 0.6, peligro: float = 0.0) -> Pieza:
-    return Pieza(id="caja_5_4", tipo="Exterocepcion", carga={
-        "clase": "caja", "rasgos": {"proximidad": 1.0, "nutritivo": nut, "peligro": peligro}, "datos": {"pos": (5, 4)}})
+def _cerca(nut: float = 0.6, peligro: float = 0.0, datos: bool = False) -> Pieza:
+    """La W al alcance. Como la entregan ``objetos`` (``ida/sistemas/piezas.py``), sin ``datos``: su posición solo está en
+    la pieza de la exterocepción (``datos=True``), que ``_ctx`` percibe. Así falló la primera implementación, que leía
+    la posición de la pieza de ``objetos`` y nunca comparaba (hito de la iteración 2, 17/12/2026)."""
+    carga = {"clase": "caja", "rasgos": {"proximidad": 1.0, "nutritivo": nut, "peligro": peligro}}
+    if datos:
+        carga["datos"] = {"pos": (5, 4)}
+    return Pieza(id="caja_5_4", tipo="Exterocepcion", carga=carga)
 
 
 def _vale_mas_lejos(lugares: Dict[Tuple[int, int], Tuple[float, float]], cerca: Optional[Pieza] = None,
