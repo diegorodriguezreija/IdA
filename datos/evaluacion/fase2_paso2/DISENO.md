@@ -674,3 +674,25 @@ Lo que cambia de H.10:
 El borrado reaferente sin el lector no cambia el veredicto: frente a la comparación sola, +2,290 frente a +2,293, y PI +0,056 frente a +0,052. En el laboratorio, lo único que borra son las entradas de ensayos anteriores que se vieron en la respuesta y faltan en la muestra siguiente.
 
 **La cámara**, sin espacio, no cambia respecto a H.8: +3,33, C_carga +0,166.
+
+### H.12 Notas de la implementación (17/12/2026, antes de medir)
+
+1. **La comparación va solo en la rama sin necesidades distinguidas** (`Alimentarse.paso`), no en la rama por necesidad (`_paso_por_necesidad`). Es una desviación de H.11, punto 3 («las dos ramas»). La forma del descuento y el alcance son los aprobados.
+   - **El motivo:** el gradiente de `Valoracion` no dice qué necesidad satisface el destino. En la rama por necesidad (Crafter y la cámara con apetito específico), comparar lo que está al alcance con `_destino_comida` haría que IdA, con sed y agua al alcance, fuera hacia una comida recordada.
+   - **Además, la rama por necesidad no es coherente con la regla:** su ACERCARSE va primero a lo aceptable visible por deseo × proximidad, que es lo mismo que está al alcance, y no a `_destino_comida`.
+   - **Hacerlo bien exige** un destino por necesidad, que no existe.
+   - **Consecuencia:** la comparación no cambia la conducta de Crafter cuando hay piezas `Apetencia`, que es lo habitual; lo dirá el inventario por ejecución. Va a PENDIENTES con F2-5.
+   - El laboratorio usa la rama sin necesidades (D4: ninguna pieza `Apetencia` en la traza), así que las predicciones de H.11 no cambian.
+2. **El peligro, con la clave de cada lado** (corrige H.11, punto 3):
+   - el destino, con `nutritivo − 1,5·peligro`;
+   - lo que está al alcance, con `nutritivo·(1 − d/alcance) − peligro`.
+
+   El peligro del destino hace comer lo cercano. El peligro de lo cercano puede hacer que IdA vaya a un destino seguro que valga lo mismo, porque el peligro ya resta en la clave de COMER. En los dos casos, el peligro solo aleja de lo peligroso.
+3. **El borrado reaferente.**
+   - **Qué guarda la sección:** junto a las entradas, la marca con la posición (`Activo.vistas`).
+   - **Cuándo borra el dueño:** en su `aprender`, después de la regla b). Marca las entradas cuyas piezas ve y borra las marcadas que faltan en el campo visual del cuerpo (`espacio.percibidas`).
+   - **Sin espacio o sin campo visual,** solo marca: la cámara no borra por ausencia.
+   - **Una entrada marcada que se refresca en el mismo latido** (se acaba de comer su pieza) se borra primero y se registra después como nueva. El resultado es el mismo que el de un refresco: la más reciente y sin marca.
+4. **Tests nuevos:**
+   - `tests/test_ganancia_neta.py`: empate exacto con un solo valor por clase, lo que vale más lejos, el peligro, y sin espacio o con la regla apagada;
+   - en `tests/test_memoria_trabajo.py`: la marca de la sección, el borrado reaferente y una vida del laboratorio con la memoria apagada, idéntica con la comparación encendida y apagada (semilla 31, vida 1).
