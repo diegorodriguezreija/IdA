@@ -1,0 +1,18 @@
+cam_ext_31 --mundo camara --prueba extincion --agente ida --semilla 31 --vidas 10
+cam_elec_31 --mundo camara --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10
+cam_olv_31 --mundo camara --prueba olvido --agente ida --semilla 31 --vidas 10
+cam_ape_31 --mundo camara --prueba apetito_especifico --agente ida --semilla 31 --vidas 10
+cam_ins_31 --mundo camara --prueba instinto --agente ida --semilla 31 --vidas 10 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_31.json
+mg_ext_31 --mundo minigrid --prueba extincion --agente ida --semilla 31 --vidas 10
+mg_elec_31 --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10
+mg_olv_31 --mundo minigrid --prueba olvido --agente ida --semilla 31 --vidas 10
+mg_ins_31 --mundo minigrid --prueba instinto --agente ida --semilla 31 --vidas 10 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_31.json
+cam_ext_32 --mundo camara --prueba extincion --agente ida --semilla 32 --vidas 10
+cam_elec_32 --mundo camara --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10
+cam_olv_32 --mundo camara --prueba olvido --agente ida --semilla 32 --vidas 10
+cam_ape_32 --mundo camara --prueba apetito_especifico --agente ida --semilla 32 --vidas 10
+cam_ins_32 --mundo camara --prueba instinto --agente ida --semilla 32 --vidas 10 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_32.json
+mg_ext_32 --mundo minigrid --prueba extincion --agente ida --semilla 32 --vidas 10
+mg_elec_32 --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10
+mg_olv_32 --mundo minigrid --prueba olvido --agente ida --semilla 32 --vidas 10
+mg_ins_32 --mundo minigrid --prueba instinto --agente ida --semilla 32 --vidas 10 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_32.json

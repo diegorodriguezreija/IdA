@@ -1,0 +1,90 @@
+atribucion.pares.zombi->zombi: 44 → 43
+causas_creidas.desgaste: 1 → <no presente en actual>
+causas_creidas.zombi: 9 → 10
+constantes.core.amplitud_agotada.ic_95[0]: 31.4192 → 30.8773
+constantes.core.amplitud_agotada.ic_95[1]: 43.2375 → 42.2476
+constantes.core.amplitud_agotada.media: 37.3284 → 36.5625
+constantes.core.uso_plazo.ic_95[0]: 0.4417 → 0.4394
+constantes.core.uso_plazo.ic_95[1]: 0.4763 → 0.4741
+constantes.core.uso_plazo.media: 0.459 → 0.4568
+constantes.s1.dano_100.ic_95[0]: 39.8992 → 39.5042
+constantes.s1.dano_100.ic_95[1]: 58.4878 → 57.7825
+constantes.s1.dano_100.media: 49.1935 → 48.6433
+constantes.s1.deficit_max.ic_95[0]: 33.2809 → 33.5874
+constantes.s1.deficit_max.ic_95[1]: 50.2945 → 50.5031
+constantes.s1.deficit_max.media: 41.7877 → 42.0452
+constantes.s2.rpe_medio.ic_95[0]: 0.7697 → 0.582
+constantes.s2.rpe_medio.ic_95[1]: 3.6569 → 3.4972
+constantes.s2.rpe_medio.media: 2.2133 → 2.0396
+constantes.s2.rpe_tendencia.ic_95[0]: 0.2914 → -0.305
+constantes.s2.rpe_tendencia.ic_95[1]: 2.4984 → 1.813
+atribucion.pares.ninguna->ninguna: 7 → 23
+atribucion.pares.zombi->zombi: 48 → 26
+causas_creidas.desgaste: 2 → 1
+causas_creidas.lava: 1 → <no presente en actual>
+causas_creidas.sed: <no presente en base> → 2
+causas_creidas.zombi: 9 → 5
+causas_muerte.sed: <no presente en base> → 2
+causas_muerte.zombi: 12 → 6
+constantes.core.amplitud_agotada.ic_95[0]: 28.6661 → 30.4377
+constantes.core.amplitud_agotada.ic_95[1]: 45.1654 → 47.874
+constantes.core.amplitud_agotada.media: 36.9157 → 39.1559
+constantes.core.amplitud_agotada.n: 14 → 10
+constantes.core.cortados.n: 14 → 10
+constantes.core.uso_plazo.ic_95[0]: 0.4406 → 0.4449
+constantes.core.uso_plazo.ic_95[1]: 0.4713 → 0.472
+constantes.core.uso_plazo.media: 0.456 → 0.4585
+constantes.core.uso_plazo.n: 14 → 10
+constantes.s1.confort.ic_95[0]: -0.1101 → -0.1388
+constantes.s1.confort.ic_95[1]: 0.3394 → 0.4281
+constantes.s1.confort.media: 0.1147 → 0.1446
+atribucion.credito_medio.flecha: 0.5 → 0.6667
+atribucion.pares.flecha->flecha: 3 → 4
+atribucion.pares.ninguna->ninguna: 3 → 10
+atribucion.pares.zombi->zombi: 54 → 40
+causas_creidas.desgaste: 3 → 2
+causas_creidas.sed: 2 → 3
+causas_muerte.sed: 1 → 3
+causas_muerte.zombi: 11 → 9
+constantes.core.amplitud_agotada.ic_95[0]: 33.0177 → 33.0858
+constantes.core.amplitud_agotada.ic_95[1]: 47.1665 → 47.1548
+constantes.core.amplitud_agotada.media: 40.0921 → 40.1203
+constantes.core.uso_plazo.ic_95[0]: 0.4415 → 0.4456
+constantes.core.uso_plazo.ic_95[1]: 0.4793 → 0.4759
+constantes.core.uso_plazo.media: 0.4604 → 0.4608
+constantes.s1.confort.ic_95[0]: -0.1962 → -0.1051
+constantes.s1.confort.ic_95[1]: 0.7444 → 0.4523
+constantes.s1.confort.media: 0.2741 → 0.1736
+constantes.s1.dano_100.ic_95[0]: 52.374 → 38.8296
+constantes.s1.dano_100.ic_95[1]: 65.4413 → 58.8701
+constantes.s1.dano_100.media: 58.9076 → 48.8498
+[2].linea_base.cansancio: 0.0 → 0.0729
+[2].linea_base.cobijo: 0.9982 → 0.9998
+[2].previos: longitud 5 → 6
+[2].proposiciones[0].confianza: 0.75 → 0.812
+[2].proposiciones[0].peso: 3.5 → 4.5
+[2].registros[0].media: -0.406 → -0.397
+[2].registros[0].n: 359 → 367
+[2].registros[11].media: 5.158 → 4.012
+[2].registros[11].n: 7 → 9
+[2].satisface[0].n: 7 → 9
+[2].satisface[0].sube: 7 → 9
+[2].satisface[1].n: 7 → 9
+[2].satisface[2].n: 7 → 9
+[2].satisface[3].n: 7 → 9
+[2].satisface[4].esperado: 0.0005 → 1.9988
+[2].satisface[4].n: 7 → 9
+[2].satisface[4].sube: 0 → 2
+[3].linea_base.cobijo: 0.7941 → 0.9114
+[3].linea_base.salud: 0.0785 → 0.0027
+[3].peligros.dano.zombi.media: 23.331 → 27.775
+minimo: OK
+archivos: OK
+crafter: semilla 2, latido 97: vitales {'alimentacion': 88.89, 'descanso': 66.67, 'dopamina': 35.01, 'energia': 66.67, 'estres': 0.036, 'placer': 100.0, 'vitalidad': 100.0} -> {'alimentacion': 88.89, 'descanso': 66.67, 'dopamina': 35.01, 'energia': 66.67, 'estres': 0.111, 'placer': 100.0, 'vitalidad': 100.0}
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA
+
+real	3m46.380s
+user	0m0.015s
+sys	0m0.000s

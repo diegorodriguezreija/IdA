@@ -1,0 +1,4 @@
+rd_minigrid_mt_31 --mundo minigrid --agente ida --semilla 31 --vidas 60
+rd_minigrid_mt_32 --mundo minigrid --agente ida --semilla 32 --vidas 60
+rd_camara_mt_31 --mundo camara --agente ida --semilla 31 --vidas 60
+rd_camara_mt_32 --mundo camara --agente ida --semilla 32 --vidas 60

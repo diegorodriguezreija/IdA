@@ -1,0 +1,10 @@
+abl_rd_minigrid_31 rama apagada laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 31 --vidas 10
+abl_rd_minigrid_32 rama apagada laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 32 --vidas 10
+abl_rd_camara_31 rama apagada laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 31 --vidas 10
+abl_rd_camara_32 rama apagada laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 32 --vidas 10
+main_rd_camara_31 main directa laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 31 --vidas 10
+main_rd_camara_32 main directa laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 32 --vidas 10
+abl_cam_elec_31 rama apagada laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10
+abl_cam_elec_32 rama apagada laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10
+abl_mg_elec_31 rama apagada laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10
+abl_mg_elec_32 rama apagada laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10
