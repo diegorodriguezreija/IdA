@@ -1,0 +1,482 @@
+{
+ "p2c": "datos/evaluacion/fase2_paso0d/medicion/p2c/datos_rama",
+ "nuevo": "F:/code/tmp/encargo23/piloto",
+ "faltan_en_p2c": [],
+ "ficheros": {
+  "piloto_camara_20_31": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3f5c3ea2735804d45aba370eac3691c9a7df828a78e1bd9340d2386e0e440f6f"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "77828e023067e0c854b3c9aa805d8144e37cbd67a11a69a1ee862b6032c69024"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "73df7fdd71052c5fb4cb2f9816f3815e0afea9e930e1d299c1076fe724f3c6ad"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "84e1f2c3621bb73c864316353c68d07602263a35d60cdbbcb26f5947a583659c"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "dc8f90f87a58a4edfe477d25581c22f73d25eaeeff48889b8fa6a255a169079a"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "235c559a320b377f340b8a77736ec8b86c35ccf765cf2bcd635fae3286706229"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "06b885ec2db4c835fefd12cabcf7f0d0d7b249a9dc21e21fca909919ecaa0e04"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "62cb9bfaf472dab82de82c42cca75063d78064aa2efd5978b4f55ae92fcbe704"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "d0511e6315e2a0dac7fe822d541f45617d4af4c93ca52588c3c5267b1395f077"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "7adb93dcf27c6f74180fc7744f7f208b6b2244d9a3fc9ed2d8353202484dc33c"
+    }
+   ]
+  },
+  "piloto_camara_20_32": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "e81a38f1ea7ae2c03bb3d688f36cc4b58373dd4fbf9ecd9105ba13e4ec112d6f"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "12a63adbbcb5f526997edb2206395092fd1652262649c3e0dd93d12eb080c7cc"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "886be8cbd1e34595071c286baa35c170bb7be0b86210621c9d6b5e24a1219b3e"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "7d37a3e3894f23fd35af3613195b6265ecbeaf70ba88e8efc3da821b06ae65a0"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "eb03970074ed950415e8b8c9086760b05a9868a569158e44961c29ccb33b195e"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "40f70d85b38a4745e7dfdb6cdf117ab90e6e9b8840ac48ebe8cfccb30a57857d"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "5fde904341b2ad41f475b427395d2b5ac6a217fcdda3ed908e7c93dfec2ef3b6"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "88a24615e3ee597ffee9e7f76258590c984a6dae5cf67b580ff8fab42c438e3f"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3b332d345aa9f260cdf430bb249691806f6ccfa5549bfa21d55b7a9ab094b07b"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "a063461f13580ddf0aa7e15b23498c702aab0bebe52f12016a89910f780bcf3f"
+    }
+   ]
+  },
+  "piloto_minigrid_20_31": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "f0d08053a90a4c6c00a985ef4bdb7e0e50a4a9cc8e8ffd49369ec2f91ba70883"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "26d51edd46dda589b07538962718493702042fdbcd0ac0391ea05b68a9ae7e6b"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "406092be9a7b00017e8d0d6087cc755a6ce38b6230036361e1c2e436087d0f8a"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "29c572e3c83d62c1be75cd7bb62ff269a16854a8ba7d125d05b0b5ec90440285"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "68f20fe6fd08a92a543d602ff880c3f1c5530514f43bdaea6d9bb0852b80f7f2"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "0b61af11d17a9e0adcf78bf25943142cb984c8a4f64d06ef1d6bd19813b4e677"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "8cb568dca574dd7d2fe204304e08f7bd1bd2eba1bca962e7a6ea0277c3f3e956"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "6d43edb1af85301d9f4692e97e78ef690f854186dcc8807dcd6c8036460a5540"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "163d9df84078b479d9ccd793a012e2878c199d78a0b908876c8fd0ced4ec4871"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "d42835a2d3f2586f31b9a1265fc192dad0b06b6bae8a56e4d7d6cfaf840a36d9"
+    }
+   ]
+  },
+  "piloto_minigrid_20_32": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "1e7abacefa8c32a5291abfacda7702de069305cd75b9e9216eb4c5eee24f1de2"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3912596de081383f0a2c45cb4544c0488e4e493c3d2945fd6df126878aba6b2c"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "bec29dfa480ccf9b08c5045b48de294372d98b211547d03fc03f30c87eec7e9a"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "145eebc09173ad36bc6f77aafb91a6ce3c0433c45536b163b203d53a04f3332d"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "2b73e99f1621356a47864d2aa093e7916319e06b7e35f9971b797e42572ccbd8"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "bf6bec8d0d5e4ff3c6c66f3799dcdac3db781cf87490fb0f74ddc6a6808655d8"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "1152c00e9c7d182fb0f5b1e12c6336677a350ba0ea1da049ccd6f71d396b98e0"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "0ac612b1103bcd7e88e0ba94283a9929d99bfeb386f67bc233c879318ea3a9a8"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3ee611b8e6a0120cce5442d85dda181118759e808d9dc41df510a65d0899087a"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "213be09aa0ebbccb7ce7347db440810dce384240317c7a8d0de7d89dbfd4b55d"
+    }
+   ]
+  },
+  "traza_camara_20_31": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "7b63a41f16a957243b01c78cfaad97047588978c85aba5e4357796aa9fea8fe7"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "afa588a825377d65feeff156b1ad7f641343c1d366d1d6afe645efc6577e2d08"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "4137278fabeb7d4c06e2abe87739d2f17897dad19ecb2ddb3de24406aabf7485"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3c290a5277e3f84a0f5ead0feceffcbc16f2df0ef40947d9c7b7b0fba9efd1fb"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "ea28ea7e36998756c7328f75fe74662706f5bc60aed1f0ed88d7940abb7f514b"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "3bc6c1b0071fc068d997bcd88d23303c1e622b6810b2c193a512af341cfaeb67"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "5c08eeaa62e9efffa40c6c20c259c0abe86efce6dba7e865aa6d64e54c0230cb"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "2dbf876a40adc0edf471ddfaf76a70072b8319a74ffe13d3d725324dec8386de"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "c2637f1c311f9d3dc9d96b3fd35113258cf395e453cb06d06f22cadeea0c03f9"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "eaa899f0a6d445a32d7627efe813f912c86616a9a5661b27831435c9a52fda19"
+    }
+   ]
+  },
+  "traza_camara_20_32": {
+   "vidas_nuevo": 10,
+   "vidas_p2c": 30,
+   "identicas": 10,
+   "cabecera_igual": true,
+   "latidos_cortados": 0,
+   "filas": [
+    {
+     "vida": 1,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "9a6184ea77c252d4a81073f273ad1ec276d68b504d1f331d486f5317ba937de2"
+    },
+    {
+     "vida": 2,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "c15b17ec672a65695878289bdfb6390956461cf31ba2d589c2698f7e19ad2e51"
+    },
+    {
+     "vida": 3,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "ff59e0181e30333317261dedae2d924a15588760fcb147ebd413b922d80a12b2"
+    },
+    {
+     "vida": 4,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "fddc97dec61b2ce44cb0f02d0b8b849e20d02d640e7ed91aeb5d7acf541f16bd"
+    },
+    {
+     "vida": 5,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "06a24c39883814479249b1ee377ce02c4ab9e0710062f44b16b06ec31b796d2d"
+    },
+    {
+     "vida": 6,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "6228827e72fa0d0685d5e86ed2311a26771d2b027e68d685a9842d1a60d4f18b"
+    },
+    {
+     "vida": 7,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "c95c69204a083e73ccbe3feea6f5fba82bb2e3e7abe0a6d169cb0157653aa02b"
+    },
+    {
+     "vida": 8,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "530367a5bd931e004f50ad19d16f605c26ee3a97362e1e02928aea8baf437018"
+    },
+    {
+     "vida": 9,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "5417eca3ec19c9099624930c8f5757ed9c95aef0ef7e120bb65da7e48ca9dcfd"
+    },
+    {
+     "vida": 10,
+     "vida_igual": true,
+     "ensayos_igual": true,
+     "cortados": 0,
+     "hash_vida": "65484e703345abd563a3e5ccd0d474737c9aff1b51d190c025fee9f5733f4f2d"
+    }
+   ]
+  }
+ },
+ "todo_identico": true
+}
