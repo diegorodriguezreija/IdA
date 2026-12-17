@@ -1,0 +1,15 @@
+2026-12-17 09:07
+rama traza_camara_20_31 salida=0 segundos=2
+rama piloto_camara_20_31 salida=0 segundos=2
+rama traza_camara_20_32 salida=0 segundos=2
+rama piloto_camara_20_32 salida=0 segundos=2
+main piloto_camara_20_31 salida=0 segundos=4
+main traza_camara_20_31 salida=0 segundos=4
+rama piloto_minigrid_20_31 salida=0 segundos=16
+main piloto_camara_20_32 salida=0 segundos=4
+rama piloto_minigrid_20_32 salida=0 segundos=18
+main traza_camara_20_32 salida=0 segundos=4
+main piloto_minigrid_20_31 salida=0 segundos=17
+main piloto_minigrid_20_32 salida=0 segundos=19
+LOTE TERMINADO
+2026-12-17 09:07

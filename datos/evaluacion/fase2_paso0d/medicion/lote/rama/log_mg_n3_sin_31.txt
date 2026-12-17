@@ -1,0 +1,5 @@
+MiniGrid-LavaGapS7-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 4.4 (en éxitos None), latidos medios 2.98, causas {'lava': 50}, latidos cortados 0, 4.214 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift1-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 2.0 (en éxitos None), latidos medios 2.0, causas {'lava': 50}, latidos cortados 0, 4.275 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-DistShift2-v0: éxito 0.0 % (0/50, IC 95 % [0.0, 7.1]), recompensa media 0.0, pasos medios 2.0 (en éxitos None), latidos medios 2.0, causas {'lava': 50}, latidos cortados 0, 4.207 ms/latido, error de posición máximo 0, correcciones 0
+MiniGrid-Dynamic-Obstacles-8x8-v0: éxito 94.0 % (47/50, IC 95 % [83.8, 97.9]), recompensa media 0.792, pasos medios 25.1 (en éxitos 26.553), latidos medios 23.86, causas {'meta': 47, 'otra': 3}, latidos cortados 0, 4.854 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/fase2_paso0d/lote/rama/mg_n3_sin_31.json.gz

@@ -1,0 +1,93 @@
+{
+ "niveles": {
+  "camara": {
+   "20": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 24,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 406,
+    "proporcion_dentro_D_L": 0.8458,
+    "anulados": 74,
+    "latencia": {
+     "p25": 1.0,
+     "mediana": 1.0,
+     "p75": 1.0,
+     "max_recogida": 1.0
+    },
+    "p90": null,
+    "p90_infinito": true,
+    "cumple_80": true,
+    "latidos_muestra": 3552,
+    "estrategias": {
+     "sin candidatos": 1.0
+    },
+    "primitivas": {
+     "ESPERAR": 1.0
+    }
+   }
+  },
+  "minigrid": {
+   "20": {
+    "semillas": [
+     31,
+     32
+    ],
+    "vidas": 60,
+    "latidos_cortados": 0,
+    "D_L": 48,
+    "ensayos_previos": 480,
+    "recogidos_dentro_D_L": 466,
+    "proporcion_dentro_D_L": 0.9708,
+    "anulados": 1,
+    "latencia": {
+     "p25": 6.0,
+     "mediana": 7.0,
+     "p75": 8.0,
+     "max_recogida": 77.0
+    },
+    "p90": 27.0,
+    "p90_infinito": false,
+    "cumple_80": true,
+    "latidos_muestra": 5241,
+    "estrategias": {
+     "seguir_en_movimiento": 0.6108,
+     "alimentarse": 0.3892
+    },
+    "primitivas": {
+     "MOVER": 0.9983,
+     "COMER": 0.0017
+    }
+   }
+  }
+ },
+ "criterio": "proporción ≥ 0.8 en los dos mundos; el nivel menos privado",
+ "nivel_elegido": 20.0,
+ "ventanas": {
+  "camara": {
+   "p90": null,
+   "c": 4,
+   "ventana": [
+    null,
+    4
+   ],
+   "D_L": 24,
+   "tope_p90_le_D_L": false
+  },
+  "minigrid": {
+   "p90": 27.0,
+   "c": 8,
+   "ventana": [
+    27.0,
+    8
+   ],
+   "D_L": 48,
+   "tope_p90_le_D_L": true
+  }
+ },
+ "veredicto": "PARAR: p90 > D_L en camara"
+}

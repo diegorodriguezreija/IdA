@@ -1,0 +1,4 @@
+rama mg_ext_ref_31 lab ejecutar --mundo minigrid --prueba extincion --agente referencia_azar --semilla 31
+rama mg_ext_ref_32 lab ejecutar --mundo minigrid --prueba extincion --agente referencia_azar --semilla 32
+main mg_ext_ref_31 lab ejecutar --mundo minigrid --prueba extincion --agente referencia_azar --semilla 31
+main mg_ext_ref_32 lab ejecutar --mundo minigrid --prueba extincion --agente referencia_azar --semilla 32

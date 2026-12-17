@@ -1,0 +1,2 @@
+MiniGrid-DoorKey-5x5-v0: éxito 51.0 % (102/200, IC 95 % [44.1, 57.8]), recompensa media 0.258, pasos medios 192.495 (en éxitos 137.245), latidos medios 87.995, causas {'meta': 102, 'tiempo': 98}, latidos cortados 0, 3.246 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en F:/code/tmp/fase2_paso0d/lote/main/dk5_sin_31.json.gz

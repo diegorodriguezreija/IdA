@@ -1,0 +1,86 @@
+constantes.core.amplitud_agotada.ic_95[0]: 31.5383 → 31.4192
+constantes.core.amplitud_agotada.ic_95[1]: 43.3156 → 43.2375
+constantes.core.amplitud_agotada.media: 37.4269 → 37.3284
+constantes.core.uso_plazo.ic_95[0]: 0.4421 → 0.4417
+constantes.core.uso_plazo.ic_95[1]: 0.4767 → 0.4763
+constantes.core.uso_plazo.media: 0.4594 → 0.459
+constantes.s1.dano_100.ic_95[0]: 39.9102 → 39.8992
+constantes.s1.dano_100.ic_95[1]: 58.4925 → 58.4878
+constantes.s1.dano_100.media: 49.2013 → 49.1935
+constantes.s1.deficit_max.ic_95[0]: 33.2886 → 33.2809
+constantes.s1.deficit_max.ic_95[1]: 50.2818 → 50.2945
+constantes.s1.deficit_max.media: 41.7852 → 41.7877
+constantes.s3.acierto_requisitos.ic_95[0]: 76.731 → 77.0084
+constantes.s3.acierto_requisitos.ic_95[1]: 89.649 → 89.8843
+constantes.s3.acierto_requisitos.media: 83.19 → 83.4464
+diagnosticos.idas_recordadas.piedra.idas: 70 → 69
+diagnosticos.idas_recordadas.piedra.pasos_media: 1.743 → 1.739
+diagnosticos.idas_recordadas.piedra.por_tipo.mapa: 70 → 69
+diagnosticos.necesidad_alta_media_por_episodio.hambre.latidos_pct: 19.325 → 19.333
+diagnosticos.necesidad_alta_media_por_episodio.sed.latidos_pct: 23.726 → 23.731
+atribucion.pares.zombi->zombi: 46 → 48
+causas_creidas.desgaste: 3 → 2
+causas_creidas.lava: <no presente en base> → 1
+causas_creidas.zombi: 8 → 9
+causas_muerte.hambre: <no presente en base> → 1
+constantes.core.amplitud_agotada.ic_95[0]: 31.1134 → 28.6661
+constantes.core.amplitud_agotada.ic_95[1]: 47.3362 → 45.1654
+constantes.core.amplitud_agotada.media: 39.2248 → 36.9157
+constantes.core.amplitud_agotada.n: 13 → 14
+constantes.core.cortados.n: 13 → 14
+constantes.core.uso_plazo.ic_95[0]: 0.4481 → 0.4406
+constantes.core.uso_plazo.ic_95[1]: 0.4721 → 0.4713
+constantes.core.uso_plazo.media: 0.4601 → 0.456
+constantes.core.uso_plazo.n: 13 → 14
+constantes.s1.confort.ic_95[0]: -0.0974 → -0.1101
+constantes.s1.confort.ic_95[1]: 0.3002 → 0.3394
+constantes.s1.confort.media: 0.1014 → 0.1147
+constantes.s1.confort.n: 13 → 14
+constantes.s1.dano_100.ic_95[0]: 45.7107 → 40.3155
+constantes.s1.dano_100.ic_95[1]: 60.0822 → 60.6958
+atribucion.credito_medio.esqueleto: 0.5164 → <no presente en actual>
+atribucion.credito_medio.flecha: 0.1667 → 0.5
+atribucion.credito_medio.zombi: 0.9737 → 1.0
+atribucion.pares.esqueleto->esqueleto: 2 → <no presente en actual>
+atribucion.pares.flecha->flecha: 1 → 3
+atribucion.pares.flecha->ninguna: 4 → 2
+atribucion.pares.flecha->zombi: 1 → <no presente en actual>
+atribucion.pares.ninguna->ninguna: 17 → 3
+atribucion.pares.zombi->ninguna: 1 → <no presente en actual>
+atribucion.pares.zombi->zombi: 37 → 54
+causas_creidas.desgaste: 1 → 3
+causas_creidas.flecha: 1 → <no presente en actual>
+causas_muerte.flecha: 2 → <no presente en actual>
+causas_muerte.hambre: 1 → <no presente en actual>
+causas_muerte.zombi: 7 → 11
+constantes.core.amplitud_agotada.ic_95[0]: 25.691 → 33.0177
+constantes.core.amplitud_agotada.ic_95[1]: 39.1421 → 47.1665
+constantes.core.amplitud_agotada.media: 32.4166 → 40.0921
+constantes.core.amplitud_agotada.n: 12 → 13
+constantes.core.cortados.n: 12 → 13
+: longitud 12 → 13
+[1].peligros.tasa.esqueleto.expuestos: 4 → 5
+[1].previos: longitud 11 → 10
+[1].previos[9].confianza: 0.405 → 0.16
+[1].previos[9].relacion: 'UTIL' → 'NUTRITIVO'
+[1].previos[9].sujeto: 'pico_piedra' → 'piedra'
+[1].proposiciones: longitud 4 → 3
+[1].proposiciones[1].confianza: 0.72 → 0.831
+[1].proposiciones[1].peso: 1.5 → 3.5
+[1].proposiciones[1].relacion: 'PELIGROSO' → 'UTIL'
+[1].proposiciones[1].sujeto: 'flecha' → 'piedra'
+[1].proposiciones[2].confianza: 0.831 → 0.916
+[1].proposiciones[2].peso: 3.5 → 4.5
+[1].proposiciones[2].sujeto: 'piedra' → 'madera'
+[1].registros[0].media: -0.422 → -0.471
+[1].registros[0].n: 217 → 218
+[1].requisitos: longitud 9 → 8
+[1].requisitos[5].confianza: 0.9 → 0.72
+[1].requisitos[5].efecto.stone: -1 → <no presente en actual>
+[1].requisitos[5].efecto.stone_pickaxe: 1 → <no presente en actual>
+minimo: OK
+archivos: semilla 2, latido 123: decisión 'COGER' -> 'COMER'
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA
