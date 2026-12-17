@@ -71,6 +71,8 @@ class _Onda:
         self.previa = previa
 
     def ev(self, canal: str) -> Dict[str, Pieza]:
+        if canal == "Propiocepcion":
+            return {"yo": Pieza(id="yo", tipo="Propiocepcion", arousal=0.5, carga={"cuerpo": {}})}
         return self.vistas if canal == "Exterocepcion" else {}
 
     def ei(self, canal: str) -> Dict[str, Pieza]:
@@ -89,8 +91,15 @@ def _accion(objetivo: str, clase: str, verbo: Verbo = Verbo.COMER) -> Pieza:
 
 
 def _latido(mem: Memoria, latido: int, previa: Optional[Pieza] = None, ap: Optional[Aprendizaje] = None,
-            vistas: Optional[Dict[str, str]] = None, dormido: bool = False) -> Activo:
-    ctx = SimpleNamespace(memoria=mem, soma=SimpleNamespace(dormido=dormido), onda=_Onda(vistas or {}, previa),
+            vistas: Optional[Dict[str, str]] = None, dormido: bool = False, pos: Optional[Dict[str, Any]] = None,
+            campo: Optional[set] = None) -> Activo:
+    """Un latido del Componente. ``pos``: id -> posición de las piezas vistas; ``campo``: el campo visual del cuerpo
+    (None: un cuerpo sin espacio)."""
+    onda = _Onda(vistas or {}, previa)
+    for i, q in (pos or {}).items():
+        onda.vistas[i].carga["datos"] = {"pos": q}
+    espacio = SimpleNamespace(con_espacio=campo is not None, percibidas=lambda postura: campo)
+    ctx = SimpleNamespace(memoria=mem, soma=SimpleNamespace(dormido=dormido), onda=onda, espacio=espacio,
                           extra={} if ap is None else {"aprendizaje": ap}, latido=latido)
     MemoriaTrabajo().aprender(ctx)   # type: ignore[arg-type]
     return mem.seccion("activo")      # type: ignore[return-value]
@@ -146,6 +155,45 @@ def test_una_pieza_vista_con_otra_clase_borra_su_entrada() -> None:
     assert len(a) == 0
 
 
+def test_la_seccion_marca_lo_visto_tras_el_efecto() -> None:
+    a = Activo(4)
+    a.registrar("x_1", "caja", N, 1)
+    assert a.ausentes({(1, 0)}, set()) == []                # sin marca: su ausencia no cuenta
+    a.ver("x_1", (1, 0))
+    a.ver("x_9", (2, 0))                                    # sin entrada: no se marca
+    assert a.vistas == {"x_1": (1, 0)}
+    assert a.ausentes({(1, 0)}, {"x_1"}) == []               # está: no es una ausencia
+    assert a.ausentes({(2, 0)}, set()) == []                 # fuera del campo: no se sabe
+    assert a.ausentes({(1, 0)}, set()) == ["x_1"]
+    a.registrar("x_1", "caja", N, 2)                        # el refresco quita la marca
+    assert a.vistas == {}
+    a.ver("x_1", (1, 0))
+    for i in range(2, 6):                                   # desplazada, sin marca colgando
+        a.registrar(f"x_{i}", "caja", N, i)
+    assert "x_1" not in a.entradas and a.vistas == {}
+
+
+def test_el_borrado_reaferente() -> None:
+    """Iteración de diseño 2 (DISENO, H.5 y H.11): lo comido desaparece por la propia acción y no se borra; una entrada
+    cuya pieza se ha vuelto a ver se borra si su posición se ve vacía."""
+    mem = _memoria()
+    _latido(mem, 1, _accion("caja_1_0", "caja"), _valioso("caja"), campo={(1, 0)})   # comida: ya no se ve
+    a = _latido(mem, 2, campo={(1, 0)})
+    assert list(a.entradas) == ["caja_1_0"]                  # ausencia reaferente: no borra
+    a = _latido(mem, 3, vistas={"caja_1_0": "caja"}, pos={"caja_1_0": (1, 0)}, campo={(1, 0)})
+    assert a.vistas == {"caja_1_0": (1, 0)}                  # vuelve a verse: marcada
+    a = _latido(mem, 4, campo={(2, 0)})
+    assert list(a.entradas) == ["caja_1_0"]                  # fuera de la vista: sigue
+    a = _latido(mem, 5, campo={(1, 0), (2, 0)})
+    assert len(a) == 0                                       # se ve su sitio sin ella: borrada
+    # sin espacio, solo marca
+    mem = _memoria()
+    _latido(mem, 1, _accion("cuenco_1", "cuenco"), _valioso("cuenco"))
+    a = _latido(mem, 2, vistas={"cuenco_1": "cuenco"})
+    a = _latido(mem, 3)
+    assert list(a.entradas) == ["cuenco_1"]
+
+
 def test_apagada_no_registra(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(MemoriaTrabajo, "ACTIVA", False)
     mem = _memoria()
@@ -171,16 +219,19 @@ class _SinMemoriaTrabajo(Componente):
         return False
 
 
-def _vida_camara(al_latir: Any = None) -> Dict[str, Any]:
+def _vida_camara(al_latir: Any = None, mundo: str = "camara") -> Dict[str, Any]:
     pytest.importorskip("scipy")
+    if mundo == "minigrid":
+        pytest.importorskip("minigrid")
     import laboratorio as lab
     import laboratorio_rd as lrd
     from ida.nucleo.azar import Azar
-    espec = lrd.leer_espec("camara")
-    m = lrd.crear_mundo(espec, "camara")
+    espec = lrd.leer_espec(mundo)
+    m = lrd.crear_mundo(espec, mundo)
     try:
-        fila, org, _ = lab.vida_ida(m, Azar(31).derivar(1), espec, plazo=40, al_latir=al_latir, linaje="Camara")
-        fila["ensayos"] = lrd.protocolo_de(m, "camara").ensayos
+        fila, org, _ = lab.vida_ida(m, Azar(31).derivar(1), espec, plazo=40, al_latir=al_latir,
+                                    linaje="Camara" if mundo == "camara" else "MiniGrid")
+        fila["ensayos"] = lrd.protocolo_de(m, mundo).ensayos
         fila["org"] = org
     finally:
         m.cerrar()
@@ -224,3 +275,16 @@ def test_apagada_es_la_vida_sin_el_componente(monkeypatch: pytest.MonkeyPatch) -
     assert not sin["org"].memoria.tiene_seccion("activo")
     for clave in ("acciones", "pasos", "latidos", "ensayos"):
         assert apagada[clave] == sin[clave], clave
+
+
+def test_sin_memoria_la_ganancia_neta_no_cambia_el_laboratorio(monkeypatch: pytest.MonkeyPatch) -> None:
+    """La ablación (e) de la iteración de diseño 2 (DISENO, H.11): con la memoria apagada, la ganancia neta encendida no
+    cambia una vida del laboratorio (sin memoria todas las W valen lo mismo y nada vale más que lo que está al alcance)."""
+    from ida.s1.reaccionar.estrategias.alimentarse import Alimentarse
+    monkeypatch.setattr(MemoriaTrabajo, "ACTIVA", False)
+    encendida = _vida_camara(mundo="minigrid")
+    monkeypatch.setattr(Alimentarse, "GANANCIA_NETA", False)
+    apagada = _vida_camara(mundo="minigrid")
+    assert encendida["latidos_cortados"] == apagada["latidos_cortados"] == 0
+    for clave in ("acciones", "pasos", "latidos", "ensayos"):
+        assert encendida[clave] == apagada[clave], clave

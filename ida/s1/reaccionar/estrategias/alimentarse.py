@@ -18,6 +18,7 @@ from ida.s1.comun import (
     _lugares_permitidos,
     _nutritivo,
     _rechazado,
+    _yo,
 )
 from ida.sistemas.motivacion import apetito
 from ida.sistemas.piezas import al_alcance, mejor, objetos
@@ -91,6 +92,11 @@ class Alimentarse(Definicion):
     # dura τ = ``Perfil.latidos_por_episodio`` latidos y luego se vuelve a sortear (la propensión a responder se reparte
     # en el tiempo; Herrnstein, 1970). False: la ablación, una decisión por encuentro (la conducta anterior).
     TASA_POR_LATIDO = True
+    # Fase 2, paso 2, iteración de diseño 2 (``datos/evaluacion/fase2_paso2/DISENO.md``, H.4 y H.11): la ganancia neta del
+    # forrajeo (Stephens y Krebs, 1986). Se come lo que está al alcance solo si su valor neto no es menor que el del mejor
+    # destino de comida. El descuento es el del gradiente de ``Valoracion`` (v·(1 − d/alcance), ``valoracion.py:164``, con
+    # ``alcance_gradiente`` del ``Perfil``): ningún número nuevo. False: la ablación (comer lo que está al alcance primero).
+    GANANCIA_NETA = True
 
     # --- iteración 2: decisiones por encuentro ---------------------------------------------------
     def _sorteo(self, ctx: Contexto, clave: Hashable, p: float) -> bool:
@@ -346,11 +352,30 @@ class Alimentarse(Definicion):
         return bool(aceptables or rechazados) or _destino_comida(ctx) is not None or bool(self._habituales_a_la_vista(ctx)) \
             or (ctx.soma.hambre() > 0.0 and bool(self._por_probar(ctx, _nutritivo)))
 
+    def _vale_mas_lejos(self, ctx: Contexto, cerca: Optional[Pieza]) -> bool:
+        """La ganancia neta (``GANANCIA_NETA``): si el mejor destino de comida (``_destino_comida``, con su clave
+        ``nutritivo − 1,5·peligro``) vale más que comer ``cerca`` ya, con la clave de COMER (``nutritivo − peligro``) y el
+        ``nutritivo`` descontado por su distancia como en el gradiente de ``Valoracion``: nutritivo·(1 − d/alcance). Sin
+        espacio, sin posiciones o sin destino, False (se come como siempre). Con un solo valor por clase nunca es True:
+        un lugar no acerca a nada a menos de distancia 1, así que no vale más que lo que está al alcance."""
+        if not self.GANANCIA_NETA or cerca is None or not ctx.espacio.con_espacio:
+            return False
+        destino = _destino_comida(ctx)
+        if destino is None:
+            return False
+        aqui, pos = _yo(ctx), cerca.carga.get("datos", {}).get("pos")
+        d = ctx.espacio.distancia(aqui, tuple(pos)) if aqui is not None and isinstance(pos, (list, tuple)) else None
+        if d is None:
+            return False
+        neto = cerca.rasgo("nutritivo") * (1.0 - d / ctx.perfil.escala.alcance_gradiente) - cerca.rasgo("peligro")
+        return destino.rasgo("nutritivo") - 1.5 * destino.rasgo("peligro") > neto
+
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
         if self._por_necesidad(ctx):
             return self._paso_por_necesidad(ctx, str(estrategia.carga["impulso"]))
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
-        if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0:
+        if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0 and not self._vale_mas_lejos(
+                ctx, mejor(aceptables, lambda o: o.rasgo("nutritivo") - o.rasgo("peligro"))):
             return COMER
         if rechazados and not aceptables:
             return ACERCARSE if _aceptables_a_la_vista(ctx, self.rechaza) else BUSCAR

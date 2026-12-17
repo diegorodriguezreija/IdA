@@ -12,11 +12,16 @@ hereda y no lee el manual.
   borra y vacía).
 - Una entrada solo actúa sobre una pieza de la misma clase que la que la evocó (``activacion`` da None con otra clase;
   el dueño la borra).
+- La marca reaferente (iteración de diseño 2, ``datos/evaluacion/fase2_paso2/DISENO.md``, H.5 y H.11): una entrada queda
+  marcada, con la posición de su pieza, cuando la pieza se ve después de su último efecto (``ver``); registrarla o
+  refrescarla quita la marca, porque la pieza puede haberse consumido con la propia acción. Solo una entrada marcada se
+  borra por ausencia (``ausentes``): su posición está en el campo visual y su pieza no (la ausencia que causa la propia
+  acción no es evidencia en contra; von Holst y Mittelstaedt, 1950).
 
 Leer es libre (``Valoracion``); escribir, solo el dueño (``Memoria.seccion_propia``)."""
 
 from collections import OrderedDict
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Collection, Dict, List, Optional, Tuple
 
 from ida.nucleo.memoria.secciones import Seccion
 from ida.nucleo.vocabulario import Relacion
@@ -31,6 +36,8 @@ class Activo(Seccion):
         self.capacidad = capacidad
         # id de la pieza evocadora -> (clase, relación, latido del efecto); el orden es la recencia (la última, la más reciente)
         self.entradas: "OrderedDict[str, Tuple[str, Relacion, int]]" = OrderedDict()
+        # id -> posición de la pieza al verla tras su último efecto (la marca reaferente); sin marca, no está
+        self.vistas: Dict[str, Any] = {}
 
     def __len__(self) -> int:
         return len(self.entradas)
@@ -42,19 +49,24 @@ class Activo(Seccion):
             return None
         if id in self.entradas:
             del self.entradas[id]
+        self.vistas.pop(id, None)
         self.entradas[id] = (clase, relacion, latido)
         if len(self.entradas) > self.capacidad:
-            return self.entradas.popitem(last=False)[0]
+            sale = self.entradas.popitem(last=False)[0]
+            self.vistas.pop(sale, None)
+            return sale
         return None
 
     def borrar(self, id: str) -> bool:
         """Borra la entrada de ``id``, si la hay."""
+        self.vistas.pop(id, None)
         return self.entradas.pop(id, None) is not None
 
     def vaciar(self) -> int:
         """Vacía el almacén (el sueño) y devuelve cuántas entradas había."""
         n = len(self.entradas)
         self.entradas.clear()
+        self.vistas.clear()
         return n
 
     def activacion(self, id: str, clase: str, relacion: Relacion) -> Optional[float]:
@@ -71,6 +83,16 @@ class Activo(Seccion):
         n = len(self.entradas)
         return {id: (e[0], (self.capacidad - (n - 1 - i)) / self.capacidad)
                 for i, (id, e) in enumerate(self.entradas.items()) if e[1] == relacion}
+
+    def ver(self, id: str, pos: Any) -> None:
+        """La pieza de la entrada ``id`` se ve ahora, en ``pos`` (None si el mundo no da posiciones): queda marcada."""
+        if id in self.entradas:
+            self.vistas[id] = pos
+
+    def ausentes(self, campo: Collection[Any], vistas: Collection[str]) -> List[str]:
+        """Las entradas marcadas cuya posición está en ``campo`` (lo que el cuerpo ve ahora) y cuya pieza no está entre
+        ``vistas`` (los ids percibidos): ausencias que no causó la propia acción."""
+        return [id for id, pos in self.vistas.items() if pos is not None and pos in campo and id not in vistas]
 
     def de_otra_clase(self, vistas: Dict[str, str]) -> List[str]:
         """Los ids de las entradas cuya pieza se ve ahora (``vistas``: id -> clase) con otra clase."""
