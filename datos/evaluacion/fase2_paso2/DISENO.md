@@ -267,7 +267,7 @@ Salidas: `c/mt_lab_c4.txt`, `c/mt_lab_c4_motiv.txt`, `c/mt_camara_c4.txt`, `c/mt
    - Si se sale también a igual valor de W, no lo explica la motivación: la puerta falla y se PARA.
 3. **El efecto directo de la opción v = 0** (si el autor la aprueba): se informan aparte los anulados de las muestras en las que alguna W cebada tenía una entrada viva frente a las que no.
 4. En el laboratorio, `main` anula ≤ 4,4 % y omite ≤ 0,6 %: el riesgo es pequeño.
-5. Para estratificar, el aparato debe registrar el valor de W **al empezar la muestra**; hoy solo lo registra al abrir la respuesta (`herramientas/laboratorio_rd.py:191-192`). Es un registro de solo lectura que se añade en la implementación (no cambia la conducta; se demuestra con los hashes de `ensayos`… salvo el campo nuevo, que se excluye de la comparación).
+5. Para estratificar, el aparato debe registrar el valor de W **al empezar la muestra**; hoy solo lo registra al abrir la respuesta (`herramientas/laboratorio_rd.py:188-189`). Es un registro de solo lectura que se añade en la implementación; no cambia la conducta, y se demuestra con los hashes de `ensayos` sin el campo nuevo.
 
 ### D7. Ablación
 
