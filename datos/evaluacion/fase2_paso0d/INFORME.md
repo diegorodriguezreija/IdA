@@ -187,6 +187,32 @@ Ninguna de estas cifras se usa para fijar nada.
 
 Lo previsto (`DISENO.md`, 9): unas 1 h 45 min de reloj. Lo medido: unos 70 minutos.
 
+## 8. Comprobaciones antes de fusionar (17/12/2026)
+
+Pedidas por el director después del informe: la traza de F2-2 y el control de humo estándar de Crafter.
+
+### F2-2: la decisión del mundo de archivos que cambia con el interruptor encendido
+
+- **Orden:** `traza_f2_2.py {apagado,encendido} SALIDA.json 1 400`, de solo lectura.
+  - Ejecuta `invariancia.vida("archivos", 2)` como `equivalencia.py`: reloj congelado, mecanismos apagados, 400 latidos y el bioma en un directorio temporal.
+  - Envuelve `Alimentarse._sorteo`, `MundoArchivos._comer`, `Azar.probabilidad` y `Azar.eleccion`; cada envoltorio llama al original con los mismos argumentos.
+- **Trazas:** `medicion/f2_2/traza_{apagado,encendido}.json`. Reproducen la diferencia de la equivalencia: en el latido 123, COGER con el interruptor apagado y COMER con él encendido.
+- **Causa:** el sorteo de probar de AlimentarseConPrudencia, en un encuentro continuo de 12 latidos; un "sí" soltado por el Tribunal (latido 114) se vuelve a sortear al cumplir τ (latido 119) y sale "sí" otra vez; la extracción extra del azar compartido desplaza un desempate del Tribunal en el latido 123 (COGER → COMER sobre cristal_resonante.env, "no alimenta", sin efecto). Es la clase de cambio que predice el inventario (encuentros de más de τ latidos); el mundo de archivos no se había incluido en él.
+- **Detalle:**
+
+  | Latido | Apagado | Encendido |
+  |---|---|---|
+  | 113 | Primer sorteo de probar; sale «sí» (p = 0,997) | Igual |
+  | 114 | — | El «sí» queda soltado: el Tribunal ejecuta COGER, de otra estrategia |
+  | 119 | — | Se vuelve a sortear (`alimentarse.py:117`); sale «sí» (p = 0,963) |
+  | 121 y 122 | El desempate del Tribunal (`ida/core/actuar/tribunal.py:60`) da COGER | Igual |
+  | 123 | El desempate da COGER | El desempate da COMER |
+  | 124 | COMER | — |
+
+  - COMER muerde `Bosque/cristal_resonante.env`, un elemento ambiental que empieza por «MISTERIO VIBRACION ECO».
+  - El mundo responde «no alimenta», sin efecto sobre el cuerpo, en los dos modos.
+- **Veredicto del director:** explicado y aceptable; no se cambia el diseño. F2-2 queda «explicado» en PENDIENTES.
+
 ## 7. Órdenes y ficheros
 
 - **Lote:**
