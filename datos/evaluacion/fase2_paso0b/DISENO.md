@@ -1,5 +1,7 @@
 # Fase 2 · paso 0b · Diseño de los instrumentos (respuesta demorada, ahorro y medida de Crafter) · v2
 
+> **Nota del 17/12/2026 (encargo 23):** este documento se fusionó sobre `main` `bee7898` en la rama `mundo/respuesta-demorada-sobre-main`. Sus citas «fichero:línea» son del árbol en que se escribió (`eb31282`). Desde entonces han cambiado `herramientas/evaluar_crafter.py`, `herramientas/laboratorio_estadistica.py`, `ida/cuerpos/cuadricula/__init__.py`, `ida/cuerpos/cuadricula/mapa.py`, `ida/mundos/minigrid/laboratorio/entornos.py`, `ida/nucleo/mundo.py`, `ida/sistemas/piezas.py`: para leer esas citas, `git show eb31282:<fichero>`. El texto no se ha reescrito.
+
 Rama `mundo/respuesta-demorada`, que sale de `origin/main` `db8e8d1`. Fecha: 15/12/2026.
 
 - **Estado:** segunda versión del diseño (v1: `9ba55e9`), **para revisión** del director y del revisor y para la aprobación del autor. Es la segunda iteración de diseño: si aparece otro problema de fondo, decide el autor.

@@ -1,5 +1,7 @@
 # Fase 2, paso 0b: diagnóstico de por qué IdA de `main` no completa las muestras de la respuesta demorada
 
+> **Nota del 17/12/2026 (encargo 23):** este documento se fusionó sobre `main` `bee7898` en la rama `mundo/respuesta-demorada-sobre-main`. Sus citas «fichero:línea» son del árbol en que se escribió (`382fd1c`). Desde entonces han cambiado `ida/nucleo/mundo.py`, `ida/s1/reaccionar/estrategias/alimentarse.py`, `ida/sistemas/piezas.py`: para leer esas citas, `git show 382fd1c:<fichero>`. El texto no se ha reescrito.
+
 > Encargo del 16/12/2026. Solo trazas y lectura del código: no cambia IdA, ni el aparato, ni ninguna especificación. Rama `mundo/respuesta-demorada` (`9c0e1c6`), worktree propio `F:\code\tmp\fase2_paso0b\wt_diag`. Solo semillas de desarrollo (31 y 32 y sus derivaciones). Sin merge.
 
 ## 0. Resumen

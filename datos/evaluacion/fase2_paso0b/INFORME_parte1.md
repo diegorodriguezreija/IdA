@@ -1,5 +1,7 @@
 # Fase 2, paso 0b, implementación (parte 1): el aparato de la respuesta demorada
 
+> **Nota del 17/12/2026 (encargo 23):** este documento se fusionó sobre `main` `bee7898` en la rama `mundo/respuesta-demorada-sobre-main`. Sus citas «fichero:línea» son del árbol en que se escribió (`9c0e1c6`). Desde entonces han cambiado `ida/s1/reaccionar/estrategias/alimentarse.py`, `ida/sistemas/piezas.py`: para leer esas citas, `git show 9c0e1c6:<fichero>`. El texto no se ha reescrito.
+
 > Encargo 14 del 15/12/2026. Rama `mundo/respuesta-demorada`, desde `origin/main` (`db8e8d1`). Diseño v2 (`463eb2e`), aprobado con las condiciones 0a–0h (`66638e9`). Es un instrumento: sin cambio de conducta de IdA. Implementación: Opus. **Resultado: el aparato pasa sus puertas (R0, R1 y R2), pero la parte 3 se PARA en B1.** IdA de `main` anula más del 20 % de los ensayos en todas las celdas de los dos mundos, y en el laboratorio omite más del 40 % en 5 de las 6 celdas. El aparato no es utilizable tal cual por IdA: decide el autor. B2 (M_A y M_O) no se ha calculado. Sin merge. **Ajuste de encaje (§8, decisión del autor):** el piloto elige una alimentación de 20, pero p90 > D_L en los dos mundos: PARADA en el tope, sin ventanas nuevas ni puntos 3 y 4.
 
 ## 0. Commits
