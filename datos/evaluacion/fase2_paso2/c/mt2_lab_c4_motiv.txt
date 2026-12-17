@@ -1,0 +1,9 @@
+nulo borra True; mundo lab; C 4; motivado True; réplicas 100; vidas 120; V 0.6; alcance 16.0; U 1.25
+K_R,med rama 2.67 | ablación (≈ main) -0.01 | (b) ΔK_R +2.67 pasa 100/100
+K_R por celda, rama:     (1, 0): 1.00 · (1, 4): 1.00 · (1, 48): 1.00 · (2, 4): 1.43 · (4, 4): 2.83 · (6, 4): 3.75
+K_R por celda, ablación: (1, 0): 0.00 · (1, 4): 0.00 · (1, 48): 0.00 · (2, 4): -0.00 · (4, 4): 0.00 · (6, 4): -0.03
+(c) {'ap': 100} | C_carga +0.192 | C_demora +0.335
+PI rama +0.081 {'ap': 100} | PI ablación {'no': 98, 'ap': 2}
+anulados medios rama 0.076 / ablación 0.157 | p99 máx Δ por celda: anulados 0.213, omisiones 0.235
+valor de W al empezar la respuesta: rama 0.904 / ablación 0.752
+carga 6, elegida según el orden de recogida (1.ª…6.ª): 0.26 0.72 0.91 0.98 1.00 1.00

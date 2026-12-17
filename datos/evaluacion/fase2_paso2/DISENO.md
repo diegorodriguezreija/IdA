@@ -367,3 +367,5 @@ Total: unas 1,5–2 horas de máquina, con Crafter de noche (regla h).
 
 - 0 latidos cortados en las trazas de la respuesta demorada. Laboratorio y cámara conservan el id: la clave de D1 vale y no hay que parar.
 - En Crafter el agua tiene id por casilla y las vacas por objeto: una vaca que se mueve conserva su entrada. Una planta conserva el id al madurar (`adaptador.py:399-400`) y cambia de clase vista (`_clase_vista`): ahí actúa la regla b).
+
+**D5 con la regla a)** (17/12/2026; mismas órdenes con `MT_NULO_BORRA`=1, por defecto; salidas `c/mt2_*.txt`): **las cifras son las mismas que en la v1** en los cuatro casos (laboratorio: ΔK_R +2,68, (b) 100/100, C_carga +0,193, (c) 100/100, PI +0,077; cámara: ΔK_R +3,60, C_carga +0,102). La regla sí actúa: en 50 vidas del laboratorio borra 64 entradas de 392 errores. Pero borra **después** del error, y las entradas borradas son de ensayos anteriores, que solo se eligen agotadas las del ensayo actual: no cambia la racha (K_R) ni la PI contada. Ninguna predicción cambia de veredicto, así que se sigue sin parar.
