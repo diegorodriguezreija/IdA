@@ -1,0 +1,2 @@
+[interruptores] MemoriaTrabajo.ACTIVA=False Alimentarse.GANANCIA_NETA=True
+Guardado en F:/code/tmp/encargo27/iter2/inventario/comparacion/mg_ins_31.json.gz

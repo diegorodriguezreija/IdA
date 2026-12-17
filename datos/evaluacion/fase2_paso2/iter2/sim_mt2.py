@@ -71,6 +71,9 @@ ALCANCE = 16.0
 DESEABLE = 0.1
 TAU = 100.0
 C_DEF = 4
+# Tras el hito de la iteración 2 (17/12/2026): con RD_SINERGIA=1, COMER gira y come en el mismo latido, sin volver a
+# decidir (lo que hace IdA: los 1069 COMER de la respuesta de las trazas comen en su latido, 358 de ellos con la W de lado).
+SINERGIA = os.environ.get("RD_SINERGIA", "0") == "1"
 POS = [(i - 4, -(4 - abs(i - 4))) for i in range(N)]
 CELDAS = {(x, y) for y in range(-3, 1) for x in range(-3, 4) if abs(x) + abs(y) <= 3}
 DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
@@ -270,6 +273,9 @@ class Organismo:
     def comer(self, r):
         d = (POS[r][0] - self.aqui[0], POS[r][1] - self.aqui[1])
         if d != self.mira:
+            if SINERGIA:            # tras el hito de la iteración 2: IdA gira y come en el mismo latido (la sinergia)
+                self.mira = d
+                return r
             return self.girar(d)
         return r
 

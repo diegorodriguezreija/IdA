@@ -1,0 +1,8 @@
+rd_minigrid_mt2_31 ambos --mundo minigrid --agente ida --semilla 31 --vidas 60
+rd_minigrid_mt2_32 ambos --mundo minigrid --agente ida --semilla 32 --vidas 60
+rd_camara_mt2_31 ambos --mundo camara --agente ida --semilla 31 --vidas 60
+rd_camara_mt2_32 ambos --mundo camara --agente ida --semilla 32 --vidas 60
+rd_minigrid_abl2_31 comparacion --mundo minigrid --agente ida --semilla 31 --vidas 10
+rd_minigrid_abl2_32 comparacion --mundo minigrid --agente ida --semilla 32 --vidas 10
+rd_camara_abl2_31 comparacion --mundo camara --agente ida --semilla 31 --vidas 10
+rd_camara_abl2_32 comparacion --mundo camara --agente ida --semilla 32 --vidas 10

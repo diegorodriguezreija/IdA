@@ -1,0 +1,2 @@
+[interruptores] MemoriaTrabajo.ACTIVA=False Alimentarse.GANANCIA_NETA=True
+Guardado en F:/code/tmp/encargo27/iter2/hito/rd_minigrid_abl2_32.json.gz

@@ -1,7 +1,9 @@
 # Fase 2, paso 2 (encargo 27): la memoria de trabajo. Informe de la parada en el hito
 
 > Rama `conducta/memoria-trabajo`. 17/12/2026. Diseño: [`DISENO.md`](DISENO.md), partes C y F, aprobado con cambios por el director el 17/12/2026.
-> **Resultado: el hito falla (b) en el laboratorio** (ΔK_R = +1,008 frente a U = 1,25). Por la regla del director («parar en el primer fallo»), no se han ejecutado la variante reservada (5090–5099, sin gastar), la regresión de la fase 1 ni los controles de humo. No se ha fusionado.
+> **Iteración de diseño 2 (§8): el hito vuelve a fallar (b)** (ΔK_R = +1,005), **por un fallo de la implementación**: la comparación no actuaba nunca. Corregido en `75fee34`, sin volver a medir. Parada.
+>
+> **Iteración 1:** **Resultado: el hito falla (b) en el laboratorio** (ΔK_R = +1,008 frente a U = 1,25). Por la regla del director («parar en el primer fallo»), no se han ejecutado la variante reservada (5090–5099, sin gastar), la regresión de la fase 1 ni los controles de humo. No se ha fusionado.
 
 ## 1. Lo hecho, en el orden del encargo
 
@@ -117,3 +119,102 @@ Misma orden con `--mundo camara`; `main`: B1 de la cámara. 120 vidas; 0 latidos
 
 1. ¿Cómo sigue el paso? (b) falla en el laboratorio por la vista parcial (§6). En la cámara pasa.
 2. La variante reservada 5090–5099 sigue sin gastar.
+
+
+## 8. Iteración de diseño 2: parada en el hito (17/12/2026)
+
+Diseño: [`DISENO.md`](DISENO.md), sección H. Lo aprobado está en H.11; las notas de la implementación, en H.12.
+
+Lo implementado:
+- la ganancia neta en `Alimentarse` (`GANANCIA_NETA`), solo en la rama sin necesidades (H.12);
+- el borrado reaferente en `MemoriaTrabajo`;
+- sin lector.
+
+Commits: `ec8c937` (H.11), `ba7bcab` (HOJA y F2-5), `18dfe15` (código y tests), `a84306b` (H.12) y `75fee34` (la corrección de §8.3).
+
+**Alcance de lo que puede demostrar el hito** (decisión 4 del director). Sin el lector, el hito demuestra que la memoria de lo reciente y valioso orienta la elección entre lo que se percibe. No demuestra que IdA recuerde dónde está lo que no ve.
+
+### 8.1 Lo hecho
+
+| Paso | Qué | Resultado | Tiempo |
+|---|---|---|---|
+| 1 | Código y tests | pytest 2392 passed; ruff OK; mypy 2.5.0 OK | pytest 5 min 17 s |
+| 2 | P1, con los dos interruptores apagados en el árbol (temporal, sin commit, como en la iteración 1) | `EQUIVALENCIA: OK` (`iter2/medicion/p1/equivalencia_apagados.log`) | 3 min 56 s |
+| 3 | Inventario: arnés y pruebas animales en tres configuraciones | ver §8.2. **No vale como prueba de la comparación** (§8.3) | arnés 2 × 4 min; pruebas 14 min |
+| 4 | Hito, laboratorio, 120 vidas pareadas con B1 | **(b) falla: ΔK_R +1,005** | 5 min 25 s (lote con 5 y la ablación) |
+| 4 (e) | Ablación (memoria apagada, comparación encendida) frente a B1, 10 vidas por semilla | 10/10 idénticas en los dos mundos y las dos semillas | incluido arriba |
+| 5 | Cámara, 120 vidas (información) | como la iteración 1 (§8.2) | incluido arriba |
+| — | Diagnóstico de solo lectura | fallo de la implementación (§8.3) | unos 3 min |
+| 6–8 | Regresión, humo, variante reservada | **no ejecutados** (parada). 5090–5099 siguen sin gastar | — |
+
+**Un apunte sobre P1 y el arnés:** `herramientas/equivalencia.py` ejecuta cada mundo en un subproceso (línea 76), así que el envoltorio `iter2/medicion/interruptores.py` no llega a ellos.
+- El primer intento de P1 con el envoltorio midió en realidad la rama con los dos interruptores encendidos. Su registro se guarda con ese nombre (`equivalencia_ambos_encendidos_por_subproceso.log`).
+- P1 y el arnés de solo la comparación se repitieron cambiando el interruptor en el árbol, de forma temporal y sin commit.
+- `laboratorio.py` y `laboratorio_rd.py` corren en el proceso: allí el envoltorio sí actúa. Cada registro empieza con la línea `[interruptores] ...`.
+
+### 8.2 Resultados
+
+**Arnés** (`herramientas/equivalencia.py`, plazo lógico 40):
+- con solo la comparación: `EQUIVALENCIA: OK`;
+- con las dos encendidas: cambian Crafter 31, 32 y 31h y el humo de Crafter (semilla 2, latido 97), como en la iteración 1.
+
+**Pruebas animales de la fase 1** (`iter2/medicion/lanzar_inventario.sh`, 10 vidas por prueba y semilla, 0 latidos cortados; `main`: los datos de la iteración 1, porque `main` sigue en `38412e0`):
+- con solo la comparación, 18/18 ficheros idénticos a `main`;
+- con las dos encendidas, cambia todo salvo el instinto de MiniGrid, y es **idéntico vida a vida a la rama de la iteración 1** (18/18).
+
+**Hito en el laboratorio** (`hito/analiza_hito.py minigrid ... rd_minigrid_mt2 ... rd_minigrid_ida_b1 60`; `iter2/medicion/hito/hito_laboratorio.json`; 0 latidos cortados):
+
+| Puerta | Predicción (H.11) | Medido |
+|---|---|---|
+| (a) K̄_R(1,0) | 1,00 | +1,012, aparece |
+| **(b) ΔK_R > 1,25** | +2,29 | **+1,005 (K_R,med 1,007 frente a 0,003): falla** |
+| (c) | +0,333; +0,443 | aparece: C_carga +0,562, C_demora +0,796 |
+| (e) | idéntica a `main` | 10/10 idénticas en cada mundo y semilla |
+| D6 | — | cumple (anulados medios 0,022 frente a 0,016) |
+| Curva de demora; PI | plana; +0,056 | plana (1,0 · 1,0 · 1,0); +0,004 |
+
+**Cámara** (información; `iter2/medicion/hito/camara.json`): ΔK_R +3,376, (c) aparece (+0,160), anulados 0,033 frente a 0,255 de `main` y valor de W al abrir la respuesta 0,72 frente a 0,41. Coincide con la iteración 1: en la cámara no hay espacio y nada de la iteración 2 actúa.
+
+### 8.3 La causa: la comparación no actuaba (fallo de la implementación)
+
+- **Las vidas cambian, pero la racha no.** Las 120 vidas de la rama son distintas de las de la iteración 1 (0/60 idénticas por semilla, `inventario/identidad_rd.py`). Aun así ΔK_R es el mismo, y las pruebas animales son idénticas a la iteración 1.
+- **Lo que dice la traza** (`iter2/medicion/traza_comparacion.py`, solo lectura; semilla 31, 2 vidas, y semilla 32, 3 vidas). En las 37 elecciones erradas con algo al alcance, `_vale_mas_lejos` dio False:
+  - en 15 no había ningún destino de comida (ninguna cebada a la vista);
+  - en 22 había destino, y en dos de ellos el destino valía 0,7875, más que lo que estaba al alcance (0,6 · 15/16 = 0,5625).
+- **La causa** (`iter2/medicion/traza/depura_vml.py`): las piezas que da `objetos(ctx)` (`ida/sistemas/piezas.py`), que son las que devuelve `_al_alcance`, solo llevan `clase` y `rasgos`, sin `datos`. `_vale_mas_lejos` leía la posición de esa pieza, la distancia salía `None` y la regla devolvía False siempre. **En IdA, la comparación no actuó nunca.** Las vidas cambiaron solo por el borrado reaferente.
+- **Por qué no lo vieron los tests:** la pieza de prueba llevaba `datos`.
+- **La corrección** (`75fee34`, sin medir): la posición se lee de la exterocepción con `_posicion(ctx, id)` (`ida/s1/comun.py:114`), como hace `_hacia`. El test reproduce ahora el caso real (la pieza al alcance sin `datos`): falla con el código de `18dfe15` (2 de 4) y pasa con la corrección. pytest 2392 passed; ruff y mypy OK.
+- **Comprobación en una vida de depuración** (semilla 32, vida 1, solo lectura): la regla da True en 8 de los 48 latidos de la respuesta con algo al alcance. Antes, en 0.
+
+**Qué queda en pie y qué no:**
+- **En pie:**
+  - P1 (con los dos interruptores apagados el código nuevo no corre);
+  - la ablación (e), porque sin memoria todas las W valen lo mismo;
+  - la cámara.
+- **Hay que repetirlo con `75fee34`:** el arnés y las pruebas animales con la comparación (sola y con la memoria), y el hito. El inventario de solo la comparación (idéntico a `main`) no prueba nada, porque la regla no actuaba.
+
+### 8.4 Un segundo hallazgo: la simulación sobrestimaba la regla
+
+La traza de la vista de la iteración 1 (`iter2/datos/vista_{31,32}.json.gz`) muestra que **los 1069 COMER de la respuesta comen su W en el mismo latido**, también los 358 en que la W estaba de lado. IdA gira y come como una sola sinergia del motor, sin volver a decidir con la vista nueva.
+
+`sim_mt2.py` modelaba el giro como un latido aparte con una nueva decisión, que a menudo dejaba ver las cebadas que quedaban. Con la variable `RD_SINERGIA=1` (girar y comer en el mismo latido; `iter2/sim/sinergia_lab_*.txt`; 20 réplicas × 60 vidas):
+
+| Escenario | Sin sinergia (H.8, H.11) | Con sinergia |
+|---|---|---|
+| Iteración 1 | +1,06 | +1,08 (medido: +1,008) |
+| **Comparación y borrado reaferente, sin lector (lo implementado)** | +2,29; (b) 20/20 | **+1,51; (b) 16/20**; K_R(4,4) 1,60, K_R(6,4) 1,63; (c) aparece 20/20 |
+| Con el lector | +2,48; 20/20 | +2,50; 20/20 |
+
+- La validación de la iteración 1 no cambia: allí siempre se come lo que está al alcance, así que da igual cuándo se decide.
+- **La predicción para el código corregido baja a +1,51**, por encima de 1,5 por 0,01, y (b) pasa en 16 de 20 réplicas.
+- **Con el lector, la predicción no depende de esta suposición:** +2,50.
+- Ninguna de estas cifras vuelve al diseño. El modelo sigue sin reproducir la confianza de `main` (H.2).
+
+### 8.5 Decisión del autor
+
+El hito ha fallado en las dos iteraciones. En la segunda la causa es un fallo de la implementación, no el diseño, pero el diseño tal como se implementaría tiene ahora una predicción con margen escaso. Opciones:
+1. **Repetir con `75fee34` desde el paso 1** (tests, P1, inventario, hito), con las mismas puertas y semillas. Predicción: ΔK_R +1,51, (b) en 16/20 réplicas.
+2. **Añadir el lector (F2-5) a este paso.** Predicción: +2,50, (b) en 20/20, sin depender de la sinergia. Va contra la decisión 2 (D18).
+3. **Replantear el enfoque.** Es lo que preveía el director si el hito volvía a fallar.
+
+No se ha fusionado. La variante reservada 5090–5099 sigue sin gastar.

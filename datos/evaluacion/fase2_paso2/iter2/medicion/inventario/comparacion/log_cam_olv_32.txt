@@ -1,0 +1,2 @@
+[interruptores] MemoriaTrabajo.ACTIVA=False Alimentarse.GANANCIA_NETA=True
+Guardado en F:/code/tmp/encargo27/iter2/inventario/comparacion/cam_olv_32.json.gz
