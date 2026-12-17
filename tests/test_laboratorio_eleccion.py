@@ -179,3 +179,20 @@ def test_sintetico_eleccion_pasa_por_mundo_minigrid_y_camara():
         pasos = sin.vida_sintetica(m, ag, 11)
         assert pasos > 0 and len(m.diagnostico()["ensayos"]) == 40  # A=14 + B=20 + D=6
         m.cerrar()
+
+
+def test_eleccion_rechaza_asistida_al_leer_los_argumentos(monkeypatch, capsys):
+    """F2-3 (encargo 25): la extinción con elección no tiene condición asistida (su especificación no la declara). La
+    combinación --eleccion --asistida termina con un error claro al leer los argumentos, antes de crear el mundo."""
+    def no_llamar(*a: Any, **k: Any) -> None:
+        raise AssertionError("no debe llegar a ejecutar la prueba")
+
+    monkeypatch.setattr(lab, "ejecutar_extincion", no_llamar)
+    monkeypatch.setattr(lab, "mundo_extincion", no_llamar)
+    for mundo in ("minigrid", "camara"):
+        assert "asistida" not in lab.leer_espec("extincion", mundo, eleccion=True)
+        with pytest.raises(SystemExit) as exc:
+            lab.main(["ejecutar", "--mundo", mundo, "--prueba", "extincion", "--eleccion", "--asistida",
+                      "--agente", "ida", "--semilla", "31", "--vidas", "1"])
+        assert exc.value.code == 2
+        assert "no tiene condición asistida" in capsys.readouterr().err

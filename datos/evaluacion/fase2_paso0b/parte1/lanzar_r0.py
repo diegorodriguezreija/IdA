@@ -1,3 +1,7 @@
+# Nota del 17/12/2026 (encargo 25, F2-3): este guion genera órdenes «ida+asistida» para la extinción con elección
+# (EXT en «extincion+eleccion»), una condición que no existe (datos/evaluacion/fase2_paso0/INFORME.md:89). Terminaban
+# con KeyError: 'asistida'. No se reescribe: es registro de un paso anterior. Desde el encargo 25, laboratorio.py
+# rechaza --eleccion con --asistida con un error claro al leer los argumentos.
 """Lanzador de las pruebas animales para la puerta R0 (fase 2, paso 0b; copia del de E2 del paso 0, sin cambios en las pruebas).
 
 Uso: python lanzar_lab.py <raiz_repo> <carpeta_salida> [procesos]
