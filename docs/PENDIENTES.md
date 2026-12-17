@@ -66,6 +66,7 @@ Este documento es la lista viva de lo que queda. Cuando un punto se resuelva, se
 | Punto | Qué | Origen |
 |---|---|---|
 | F2-1 | **La marca de mapa cambiante dura toda la vida.** `MapaCuadricula.dinamico` nace en falso y solo se escribe a verdadero (`ida/cuerpos/cuadricula/memoria.py:27`, `s1/interpretar/mapa_local.py:79`). Basta un cambio de una casilla para que el individuo sea prudente para siempre (con locomoción por giro, solo gira sin avanzar en la misma Actuación). En el laboratorio de MiniGrid la marca salta en el ensayo 1 y se queda en todas las vidas de extinción, elección y olvido (paso 0c, 0d: las 240, 240 y 540 vidas medidas). No se arregla en el paso 0c | Paso 0c (diseño, 0c) |
+| F2-2 | **El mundo de archivos no estaba en el inventario de encuentros del paso 0d.** Su `AlimentarseConPrudencia` usa el mismo `_sorteo`; con `Alimentarse.TASA_POR_LATIDO` encendido, `equivalencia.py` da «archivos: semilla 2, latido 123: decisión 'COGER' -> 'COMER'». No hay puerta del paso 0d que lo cubra. Al rebasar la equivalencia tras fusionar (regla 14), mirar si la decisión nueva es correcta en ese mundo | Paso 0d (informe, 5) |
 
 ## Mediciones y validación
 
