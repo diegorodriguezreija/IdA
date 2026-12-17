@@ -89,3 +89,52 @@ Interruptores: `MecanismosMemoria` (`ida/nucleo/mundo.py:245-258`), todos apagad
 - La tabla secuencial de la regla c no está construida (HOJA, regla c: «PENDIENTE DE CONSTRUIR»): tamaño fijo, como dice el encargo.
 
 **Coste estimado:** B1 tardó 372–376 s por cada 60 vidas del laboratorio (≈ 6,2 s por vida). Paso 1: 100 vidas, ≈ 4 min con 3 procesos. Paso 2: como mucho 4 × 60 vidas, ≈ 9 min.
+
+*(Hasta aquí, el commit `022266f`, anterior a cualquier ejecución. Lo que sigue se escribió después de medir.)*
+
+### B.4 Resultado
+
+**Paso 1, identidad** (17/12/2026, de 13:20:34 a 13:25:00, 3 procesos, 10 órdenes con código 0; `b/identidad/`):
+
+```
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/b/lanzar_b.py F:/code/tmp/encargo27/identidad 10 main,e1,e5,e6,e156 3
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/b/identidad.py <referencia> <candidato> [10]
+```
+
+| Comparación | Semilla 31 | Semilla 32 | Diagnóstico de activación (20 vidas) | Conclusión |
+|---|---|---|---|---|
+| `main` de hoy frente a B1 (vidas 1–10) | 10/10 idénticas | 10/10 idénticas | — | **B1 vale como `main`** (regla d), también tras F2-3 |
+| E1 frente a `main` | 10/10 idénticas | 10/10 idénticas | búfer 256 piezas y día 1000 latidos por vida | Actúa y no cambia los registros: **no se mide** |
+| E5 frente a `main` | 0/10 | 1/10 | 7329 y 8122 `Recuerdo` evocados; búfer 256 (lo reconsolidado) | Cambia: se mide |
+| E6 frente a `main` | 10/10 idénticas | 10/10 idénticas | 0 repasos (nada que repasar, como predecía B.2) | No cambia: **no se mide** |
+| E1+E5+E6 frente a `main` | 0/10 | 0/10 | 7783 y 8125 evocados; 2029 y 2111 repasos | Cambia: se mide |
+
+- 0 latidos cortados en las 100 vidas. El interruptor de E6 actúa: en la combinación repasa.
+
+**Paso 2, medida** (13:26:19–13:33:01, 3 procesos, 4 órdenes con código 0; `b/medida/`; 60 vidas por condición, pareadas con las vidas 1–30 de cada semilla de B1):
+
+```
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/b/lanzar_b.py F:/code/tmp/encargo27/medida 30 e5,e156 3
+.venv/Scripts/python.exe datos/evaluacion/fase2_paso2/b/analiza_b.py F:/code/tmp/encargo27/medida datos/evaluacion/fase2_paso0b/sobre_main/b1/datos 30 <salida>
+```
+
+| | `main` (B1, 60 vidas) | E5 | E1+E5+E6 |
+|---|---|---|---|
+| K_R,med | −0,009 | −0,009 | −0,002 |
+| K_R por celda (1,0 · 1,4 · 1,48 · 2,4 · 4,4 · 6,4) | −0,01 · −0,01 · 0,01 · −0,02 · −0,02 · 0,01 | −0,01 · −0,01 · 0,01 · −0,02 · −0,02 · 0,01 | −0,02 · −0,01 · 0,02 · −0,01 · −0,02 · 0,02 |
+| ΔK_R frente a `main` (n = 60) | — | **0,000** | **+0,007** |
+| (b) | — | no pasa | no pasa |
+| Regla de B.3 | — | **no basta** (< 0,5) | **no basta** (< 0,5) |
+| Máx. \|Δ anulados\| por celda (M_A = 0,0333) | — | 0,0125 | 0,025 |
+| Máx. \|Δ omisiones\| por celda (M_O = 0,049) | — | 0,0002 | 0,0045 |
+| Latidos cortados | 0 | 0 | 0 |
+
+- En E5 los registros cambian (las piezas `Recuerdo`, la potencia y la confianza de W), pero K̄_R de las celdas de (b) sale igual que en `main`: la elección entre W no cambia.
+
+### B.5 Conclusión (regla 5.0): lo apagado no basta
+
+- **E1 (búfer diurno)** no servía: guarda piezas por relevancia (arousal + feedback), sin posición, y en vigilia solo lo lee E6. Encendido, no cambia ningún registro del aparato (20/20 vidas idénticas).
+- **E5 (evocación)** no servía: lo evocado es por clase (`"{clase}|{relación}"`), su único «dónde» es el de `registrar_donde` (uno por clase), y su único lector con efecto en la navegación, `RecordarComida`, está bloqueado con W a la vista (`recordar_comida.py:32`). Cambia otras cosas (potencia, confianza de W, creencia de S3), pero ΔK_R = 0,000.
+- **E6 (repaso)** no servía: sin E1 ni E2 no tiene nada que repasar; con ellos, refuerza hipótesis de una clase, igual para todas las W. Solo no cambia nada; con E1 y E5, ΔK_R = +0,007.
+- Lo que falta en los tres, y lo que la parte C tiene que añadir: **una entrada por instancia** (la pieza que evocó el recuerdo, no su clase) y **un camino desde esa entrada hasta la clave con que se elige entre piezas iguales**. Sigue la parte C.
+- Coste de la parte B: ≈ 11 min de máquina (4 min 26 s + 6 min 42 s) y 19 s de traza.

@@ -1,0 +1,133 @@
+{
+ "vidas": 60,
+ "U": 1.25,
+ "M_A": 0.0333,
+ "M_O": 0.049,
+ "main": {
+  "fuente": [
+   "rd_minigrid_ida_b1_31.json.gz",
+   "rd_minigrid_ida_b1_32.json.gz"
+  ],
+  "K_R_med": -0.0093,
+  "celdas": {
+   "1,0": -0.0125,
+   "1,4": -0.0109,
+   "1,48": 0.0141,
+   "2,4": -0.019,
+   "4,4": -0.02,
+   "6,4": 0.0111
+  }
+ },
+ "condiciones": {
+  "e5": {
+   "K_R_med": -0.0093,
+   "celdas": {
+    "1,0": -0.0109,
+    "1,4": -0.0125,
+    "1,48": 0.0109,
+    "2,4": -0.019,
+    "4,4": -0.02,
+    "6,4": 0.0111
+   },
+   "b": {
+    "delta_media": 0.0,
+    "n": 60,
+    "p_menos_U": 0.0,
+    "media_menos_U": -1.25,
+    "pasa": false
+   },
+   "regla": "no basta",
+   "cortados": 0,
+   "dif_tasas": {
+    "1,0": {
+     "anulados": 0.0125,
+     "omisiones": 0.0002
+    },
+    "1,4": {
+     "anulados": 0.0041,
+     "omisiones": 0.0001
+    },
+    "1,48": {
+     "anulados": -0.0083,
+     "omisiones": 0.0
+    },
+    "2,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    },
+    "4,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    },
+    "6,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    }
+   },
+   "fuera_M_A": [],
+   "fuera_M_O": [],
+   "diag_mecanismos": {
+    "recuerdo_evocado": 45355,
+    "recuerdo_repaso": 0,
+    "latidos_con_recuerdo": 45355,
+    "diurno": 15360,
+    "dia": 0
+   }
+  },
+  "e156": {
+   "K_R_med": -0.0024,
+   "celdas": {
+    "1,0": -0.0187,
+    "1,4": -0.0125,
+    "1,48": 0.0172,
+    "2,4": -0.0143,
+    "4,4": -0.015,
+    "6,4": 0.0222
+   },
+   "b": {
+    "delta_media": 0.007,
+    "n": 60,
+    "p_menos_U": 0.0,
+    "media_menos_U": -1.243,
+    "pasa": false
+   },
+   "regla": "no basta",
+   "cortados": 0,
+   "dif_tasas": {
+    "1,0": {
+     "anulados": 0.0125,
+     "omisiones": 0.0045
+    },
+    "1,4": {
+     "anulados": 0.025,
+     "omisiones": 0.0001
+    },
+    "1,48": {
+     "anulados": -0.0167,
+     "omisiones": 0.0
+    },
+    "2,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    },
+    "4,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    },
+    "6,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    }
+   },
+   "fuera_M_A": [],
+   "fuera_M_O": [],
+   "diag_mecanismos": {
+    "recuerdo_evocado": 47398,
+    "recuerdo_repaso": 12546,
+    "latidos_con_recuerdo": 59072,
+    "diurno": 15360,
+    "dia": 60000
+   }
+  }
+ }
+}
