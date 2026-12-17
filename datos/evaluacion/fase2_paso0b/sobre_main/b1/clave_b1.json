@@ -1,0 +1,200 @@
+{
+ "clave": "ad59a36e7684ebfe42a33760c86c08ff0ad91d0f33f39659d738aa0d82251565",
+ "contenido": {
+  "main": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+  "herramienta": {
+   "herramientas/laboratorio_rd.py": "ebef21923693a9a5c6c20023384f5864912cfcd9",
+   "herramientas/laboratorio.py": "20ccf3ca13d0e07c1fcf0060331154a87a607159",
+   "herramientas/laboratorio_estadistica.py": "efa60c64ada53032a46872e842059320644566cf",
+   "herramientas/laboratorio_sinteticos_rd.py": "6f4974f82eafd96bdc2f75f2152ccc6881d92583",
+   "herramientas/laboratorio_sinteticos.py": "5d6ff18d659f4d87f393025f5f46f1d8a5d8c673",
+   "herramientas/datos_json.py": "397c2a11f676f9b36f95efacb323e6cb0fda083e",
+   "herramientas/metadatos_ejecucion.py": "20d2b765b1159bdbd82826c82e65ba298893d6c7"
+  },
+  "opciones": [
+   {
+    "mundo": "camara",
+    "agente": "base",
+    "semilla": 31,
+    "vidas": 60,
+    "plazo_logico": null,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "camara",
+    "agente": "base",
+    "semilla": 32,
+    "vidas": 60,
+    "plazo_logico": null,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "minigrid",
+    "agente": "base",
+    "semilla": 31,
+    "vidas": 60,
+    "plazo_logico": null,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "minigrid",
+    "agente": "base",
+    "semilla": 32,
+    "vidas": 60,
+    "plazo_logico": null,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "camara",
+    "agente": "ida",
+    "semilla": 31,
+    "vidas": 60,
+    "plazo_logico": 40.0,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "camara",
+    "agente": "ida",
+    "semilla": 32,
+    "vidas": 60,
+    "plazo_logico": 40.0,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "minigrid",
+    "agente": "ida",
+    "semilla": 31,
+    "vidas": 60,
+    "plazo_logico": 40.0,
+    "variante_reservada": false,
+    "replica": null
+   },
+   {
+    "mundo": "minigrid",
+    "agente": "ida",
+    "semilla": 32,
+    "vidas": 60,
+    "plazo_logico": 40.0,
+    "variante_reservada": false,
+    "replica": null
+   }
+  ],
+  "especificacion": {
+   "camara": "31c8e25301461da30be468d07db8e4d997c2a82b416e1f131c5eb787a10a2379",
+   "minigrid": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f"
+  }
+ },
+ "ficheros": [
+  {
+   "fichero": "rd_camara_base_b1_31.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "camara",
+   "agente": "base",
+   "semilla": 31,
+   "vidas": 60,
+   "plazo_logico": null,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "31c8e25301461da30be468d07db8e4d997c2a82b416e1f131c5eb787a10a2379"
+  },
+  {
+   "fichero": "rd_camara_base_b1_32.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "camara",
+   "agente": "base",
+   "semilla": 32,
+   "vidas": 60,
+   "plazo_logico": null,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "31c8e25301461da30be468d07db8e4d997c2a82b416e1f131c5eb787a10a2379"
+  },
+  {
+   "fichero": "rd_camara_ida_b1_31.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "camara",
+   "agente": "ida",
+   "semilla": 31,
+   "vidas": 60,
+   "plazo_logico": 40.0,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "31c8e25301461da30be468d07db8e4d997c2a82b416e1f131c5eb787a10a2379"
+  },
+  {
+   "fichero": "rd_camara_ida_b1_32.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "camara",
+   "agente": "ida",
+   "semilla": 32,
+   "vidas": 60,
+   "plazo_logico": 40.0,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "31c8e25301461da30be468d07db8e4d997c2a82b416e1f131c5eb787a10a2379"
+  },
+  {
+   "fichero": "rd_minigrid_base_b1_31.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "minigrid",
+   "agente": "base",
+   "semilla": 31,
+   "vidas": 60,
+   "plazo_logico": null,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f"
+  },
+  {
+   "fichero": "rd_minigrid_base_b1_32.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "minigrid",
+   "agente": "base",
+   "semilla": 32,
+   "vidas": 60,
+   "plazo_logico": null,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f"
+  },
+  {
+   "fichero": "rd_minigrid_ida_b1_31.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "minigrid",
+   "agente": "ida",
+   "semilla": 31,
+   "vidas": 60,
+   "plazo_logico": 40.0,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f"
+  },
+  {
+   "fichero": "rd_minigrid_ida_b1_32.json.gz",
+   "commit": "c6ad37b5269bf998e02ea69603351350d4b43db6",
+   "arbol_limpio": true,
+   "mundo": "minigrid",
+   "agente": "ida",
+   "semilla": 32,
+   "vidas": 60,
+   "plazo_logico": 40.0,
+   "variante_reservada": false,
+   "replica": null,
+   "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f"
+  }
+ ],
+ "regla": "HOJA_DE_RUTA, «Reglas de medición y organización (17/12/2026)», 1d"
+}

@@ -1,0 +1,60 @@
+semilla 31 vida 1: anulados [15, 16, 18, 22, 25, 32] cortados 0
+semilla 31 vida 2: anulados [13, 21, 23, 26, 28] cortados 0
+semilla 31 vida 3: anulados [11, 14, 16, 21, 24, 25, 28, 31] cortados 0
+semilla 31 vida 4: anulados [2, 12, 14, 15, 21, 27, 29, 31, 32] cortados 0
+semilla 31 vida 5: anulados [13, 14, 16, 20, 23, 24, 28, 29, 31] cortados 0
+semilla 31 vida 6: anulados [11, 14, 17, 18, 22, 23, 26, 27, 31, 32] cortados 0
+semilla 31 vida 7: anulados [14, 18, 22] cortados 0
+semilla 31 vida 8: anulados [11, 12, 15, 20, 23, 24, 25, 29, 30, 32] cortados 0
+semilla 31 vida 9: anulados [2, 16, 17] cortados 0
+semilla 31 vida 10: anulados [10, 13, 14, 19, 21, 23, 26, 32] cortados 0
+semilla 31 vida 11: anulados [2, 11, 12, 16, 17, 18, 20, 22, 28, 31] cortados 0
+semilla 31 vida 12: anulados [16, 24, 26, 29, 30, 32] cortados 0
+semilla 31 vida 13: anulados [15, 18, 23, 25, 30] cortados 0
+semilla 31 vida 14: anulados [2, 3, 14, 16, 17, 20, 24, 26, 31] cortados 0
+semilla 31 vida 15: anulados [11, 15, 16, 20, 25, 31, 32] cortados 0
+semilla 31 vida 16: anulados [2, 3, 16, 19, 21, 26, 31] cortados 0
+semilla 31 vida 17: anulados [15, 18, 25, 27] cortados 0
+semilla 31 vida 18: anulados [11, 15, 17, 23, 26, 27] cortados 0
+semilla 31 vida 19: anulados [2, 3, 4, 11, 16, 21, 22, 23] cortados 0
+semilla 31 vida 20: anulados [13, 17, 19, 23, 27] cortados 0
+semilla 31 vida 21: anulados [17, 20, 30, 32] cortados 0
+semilla 31 vida 22: anulados [11, 16, 20, 22, 23] cortados 0
+semilla 31 vida 23: anulados [2, 12, 14, 16, 18, 24, 30, 32] cortados 0
+semilla 31 vida 24: anulados [15, 19, 20, 21, 24, 26, 29] cortados 0
+semilla 31 vida 25: anulados [2, 12, 15, 18, 20, 24, 29, 31] cortados 0
+semilla 31 vida 26: anulados [13, 15, 19, 27] cortados 0
+semilla 31 vida 27: anulados [12, 13, 15, 22, 23, 25, 26, 28, 31, 32] cortados 0
+semilla 31 vida 28: anulados [11, 12, 16, 17, 20, 24, 28, 32] cortados 0
+semilla 31 vida 29: anulados [11, 17, 21, 26, 28, 32] cortados 0
+semilla 31 vida 30: anulados [13, 20, 24, 25, 32] cortados 0
+semilla 31 vida 31: anulados [10, 15, 17, 18, 21, 22] cortados 0
+semilla 31 vida 32: anulados [2, 3, 17, 25, 26, 29, 30] cortados 0
+semilla 31 vida 33: anulados [11, 14, 17, 19, 20, 28, 30, 31] cortados 0
+semilla 31 vida 34: anulados [12, 15, 16, 18, 20, 28, 29, 32] cortados 0
+semilla 31 vida 35: anulados [2, 3, 11, 13, 18, 21, 22, 23, 26, 28, 31, 32] cortados 0
+semilla 31 vida 36: anulados [11, 15, 17, 22, 30] cortados 0
+semilla 31 vida 37: anulados [13, 17, 21, 23, 25, 28, 29] cortados 0
+semilla 31 vida 38: anulados [2, 3, 10, 12, 19, 22, 28, 29, 31] cortados 0
+semilla 31 vida 39: anulados [11, 13, 14, 26, 28] cortados 0
+semilla 31 vida 40: anulados [2, 11, 13, 15, 28, 31, 32] cortados 0
+semilla 31 vida 41: anulados [20, 24, 29, 30] cortados 0
+semilla 31 vida 42: anulados [12, 17, 20, 24, 25, 32] cortados 0
+semilla 31 vida 43: anulados [11, 12, 16, 17, 20, 24, 31] cortados 0
+semilla 31 vida 44: anulados [10, 15, 22, 23, 28, 30] cortados 0
+semilla 31 vida 45: anulados [12, 14, 15, 16, 19, 22, 23, 24, 28, 32] cortados 0
+semilla 31 vida 46: anulados [17, 18, 22, 27, 28] cortados 0
+semilla 31 vida 47: anulados [16, 22, 25] cortados 0
+semilla 31 vida 48: anulados [11, 12, 19, 20, 22] cortados 0
+semilla 31 vida 49: anulados [2, 14, 16, 18, 21, 26, 32] cortados 0
+semilla 31 vida 50: anulados [19, 27, 30] cortados 0
+semilla 31 vida 51: anulados [11, 12, 14, 25, 26, 29, 31] cortados 0
+semilla 31 vida 52: anulados [12, 17, 19, 25, 27, 31] cortados 0
+semilla 31 vida 53: anulados [11, 13, 18, 19, 20, 24, 26, 30, 32] cortados 0
+semilla 31 vida 54: anulados [11, 23, 32] cortados 0
+semilla 31 vida 55: anulados [3, 14, 20, 22] cortados 0
+semilla 31 vida 56: anulados [2, 11, 14, 16, 18, 22, 24, 30, 32] cortados 0
+semilla 31 vida 57: anulados [14, 19, 21, 28, 32] cortados 0
+semilla 31 vida 58: anulados [19, 20, 24, 26, 29, 30] cortados 0
+semilla 31 vida 59: anulados [12, 14, 16, 24] cortados 0
+semilla 31 vida 60: anulados [2, 13, 20, 26] cortados 0

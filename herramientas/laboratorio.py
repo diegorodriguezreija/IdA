@@ -922,6 +922,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     eleccion = bool(getattr(args, "eleccion", False))
     if eleccion and getattr(args, "prueba", None) != "extincion":
         parser.error("--eleccion solo vale con --prueba extincion")
+    if eleccion and bool(getattr(args, "asistida", False)):
+        parser.error("la extinción con elección no tiene condición asistida: --asistida no vale con --eleccion")
     ahorro_s = bool(getattr(args, "ahorro_s", False))
     if ahorro_s and getattr(args, "prueba", None) != "olvido":
         parser.error("--ahorro-s solo vale con --prueba olvido")
