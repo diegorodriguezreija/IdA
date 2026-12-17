@@ -1,0 +1,10 @@
+nivel 20.0 semilla 31 vida 1: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 2: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 3: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 4: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 5: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 6: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 7: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 8: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 9: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 10: anulados [] cortados 0

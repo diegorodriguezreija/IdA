@@ -42,6 +42,7 @@ Pos = Tuple[int, int]
 ID_EXTINCION = "IdA-Lab-Extincion-v0"
 ID_INSTINTO = "IdA-Lab-Instinto-v0"
 ID_INSTINTO_DONANTE = "IdA-Lab-InstintoDonante-v0"   # paso 3, etapa 1a: solo para generar legados (donantes con contraste)
+ID_RESPUESTA_DEMORADA = "IdA-Lab-RespuestaDemorada-v0"   # fase 2, paso 0b (``respuesta_demorada.py``)
 MISION_EXTINCION = "laboratorio: extincion"            # el adaptador no la reconoce: objetivo None (sin misión)
 MISION_INSTINTO = "use the key to open the door and then get to the goal"   # la de DoorKey: el adaptador la reconoce
 
@@ -451,3 +452,6 @@ def registrar_entornos() -> None:
                          (ID_INSTINTO_DONANTE, "EntornoInstintoDonante")):
         if ident not in gymnasium.registry:
             gymnasium.register(id=ident, entry_point=f"ida.mundos.minigrid.laboratorio.entornos:{clase}")
+    if ID_RESPUESTA_DEMORADA not in gymnasium.registry:   # fase 2, paso 0b: el aparato de la respuesta demorada
+        gymnasium.register(id=ID_RESPUESTA_DEMORADA,
+                           entry_point="ida.mundos.minigrid.laboratorio.respuesta_demorada:EntornoRespuestaDemorada")

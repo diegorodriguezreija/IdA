@@ -19,6 +19,9 @@ Traducción al vocabulario común:
 - **Diagnóstico, solo para medir** (``diagnostico()``): los ensayos, el primer contacto con el dispensador y los actos
   por clase. El organismo no lo lee.
 
+Con la opción ``respuesta_demorada`` en la configuración (fase 2, paso 0b), la caja es la del aparato de la respuesta
+demorada (``respuesta_demorada.CajaRespuestaDemorada``: nueve ranuras y su protocolo); sin ella, todo como antes.
+
 El horario (fases A, B, pausa C y D; ensayos discretos) lo da la configuración (``config``): los mismos parámetros
 declarativos que el comedero del laboratorio de MiniGrid. Sin configuración (la antesala), una de las condiciones de la
 prueba de extinción (opción ``condicion``) y la alimentación inicial (``nivel_inicial``).
@@ -29,6 +32,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.mundos.camara.cuerpo import CuerpoCamara
 from ida.mundos.camara.entorno import ESPERAR, Caja, primitivas
+from ida.mundos.camara.respuesta_demorada import CajaRespuestaDemorada
 from ida.mundos.opciones import opcion
 from ida.nucleo.mundo import Efecto, Entidad, Mundo, Necesidad, Observacion, Perfil, Registro
 from ida.nucleo.vocabulario import Verbo
@@ -78,9 +82,13 @@ class MundoCamara(Mundo):
     def __init__(self, config: Optional[Dict[str, Any]] = None, condicion: str = "normal", nivel_inicial: Any = 60.0,
                  **_: Any) -> None:
         self.config = copy.deepcopy(dict(config or {}))
-        self.config.setdefault("fases", fases_de(str(condicion)))
-        self.config.setdefault("nivel_inicial", float(nivel_inicial))
-        self.caja = Caja(**self.config)
+        self.caja: Any
+        if "respuesta_demorada" in self.config:     # fase 2, paso 0b: el aparato de la respuesta demorada
+            self.caja = CajaRespuestaDemorada(**dict(self.config["respuesta_demorada"]))
+        else:
+            self.config.setdefault("fases", fases_de(str(condicion)))
+            self.config.setdefault("nivel_inicial", float(nivel_inicial))
+            self.caja = Caja(**self.config)
         if self.caja.necesidades is not None:
             necs = tuple(Necesidad(str(n["nombre"]), (str(n["constante"]),), float(n.get("umbral", 95.0)), "nutritivo")
                          for n in self.caja.necesidades)
@@ -183,6 +191,8 @@ class MundoCamara(Mundo):
 
     def puntuacion(self) -> Dict[str, Any]:
         e = self.caja.ensayos
+        if getattr(self.caja, "respuesta_demorada", False):
+            return {"ensayos": len(e), "anulados": sum(1 for x in e if x["anulado"]), "pasos": self.caja.pasos}
         return {"respuestas": sum(1 for x in e if x["respondio"]),
                 "comidas": sum(1 for x in e if x["respondio"] and x["alimenta"]), "pasos": self.caja.pasos}
 

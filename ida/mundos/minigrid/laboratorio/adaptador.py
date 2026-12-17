@@ -6,6 +6,9 @@
 - La alimentación es la del entorno si la lleva (``nivel``, el hambre del comedero); si no, la de MiniGrid.
 - La regla de la Actuación (arreglo 0c): al empezar cada Actuación (``ejecutar_primitivas``) le dice al entorno si el
   comedero estaba a la vista en la última observación (la que tenía IdA al decidir); si no, no responde.
+- La respuesta demorada (fase 2, paso 0b; solo con el entorno ``IdA-Lab-RespuestaDemorada-v0``): mientras el aparato
+  traslada al agente al inicio, cada Actuación se sustituye por esperar, y cada casilla de traslado se suma a la
+  odometría como desplazamiento pasivo (vestibular, D22), para que la posición integrada siga siendo la real.
 - El diagnóstico añade los ensayos que registra el entorno, el primer contacto con el comedero (``primer_contacto``:
   el primer acto sobre él, con el paso y la alimentación) y, en el instinto, la primera vez que se lleva el medio
   (``primera_medio``). Solo para medir: el organismo no lo lee.
@@ -17,7 +20,7 @@ import copy
 from typing import Any, Dict, List, Optional
 
 from ida.cuerpos.cuadricula import Cuadricula
-from ida.mundos.minigrid.adaptador import ACCIONES, CLASES, MAX_SINERGIA, PRIMITIVAS_CUERPO, MundoMiniGrid, Pos
+from ida.mundos.minigrid.adaptador import ACCIONES, CLASES, ESPERA, MAX_SINERGIA, PRIMITIVAS_CUERPO, MundoMiniGrid, Pos
 from ida.mundos.minigrid.laboratorio.entornos import _Comedero, registrar_entornos
 from ida.nucleo.mundo import Efecto, Registro
 from ida.nucleo.vocabulario import Verbo
@@ -54,6 +57,8 @@ class MundoLaboratorio(MundoMiniGrid):
     def _comedero_a_la_vista(self) -> Any:
         """Si el comedero (o cada objeto, en ``eleccion``) estaba en la última observación de IdA."""
         base = self._base
+        if getattr(base, "respuesta_demorada", False):
+            return {p for p in base.w_presentes() if self._objeto_en_pos_a_la_vista(p)}
         if getattr(base, "eleccion", False):
             return {p for p in (base.pos_activo, base.pos_inerte) if self._objeto_en_pos_a_la_vista(p)}
         pos = getattr(base, "pos_comedero", None)
@@ -68,10 +73,19 @@ class MundoLaboratorio(MundoMiniGrid):
         self._base.combinacion_eleccion = combinacion
 
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
-        empezar = getattr(self._base, "empezar_actuacion", None)
+        base = self._base
+        traslado = bool(getattr(base, "respuesta_demorada", False)) and base.en_traslado()
+        if traslado:
+            primitivas = [ESPERA]                 # traslado pasivo de la respuesta demorada: el agente no actúa
+        empezar = getattr(base, "empezar_actuacion", None)
         if empezar is not None:
             empezar(self._comedero_a_la_vista())
-        return super().ejecutar_primitivas(primitivas)
+        efecto = super().ejecutar_primitivas(primitivas)
+        if getattr(base, "respuesta_demorada", False):
+            for delta in base.ultimo_traslado:    # el desplazamiento pasivo, transducido a la odometría (D22)
+                self.odometria.avanzar(delta)
+            base.ultimo_traslado = []
+        return efecto
 
     def _alimentacion(self) -> float:
         nivel = getattr(self._base, "nivel", None)

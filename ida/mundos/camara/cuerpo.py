@@ -15,7 +15,7 @@ cambió lo que había en la ranura; SIN EFECTO en el resto. La regla es la misma
 aquí para este cuerpo (el informe propone si debería vivir en la base).
 """
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Cuerpo, Efecto, Motor
@@ -86,3 +86,12 @@ class CuerpoCamara(Cuerpo):
 
     def motor(self) -> Optional[Motor]:
         return self._motor
+
+    def ubicacion_de(self, entidad: Any, ubicacion: str) -> Optional[str]:
+        """Fase 2, paso 0b (D22): el «dónde» de una cosa de la cámara es su ranura (``datos["ranura"]``), como
+        ``<ubicación>_ranura_<r>``, distinto de la ubicación propia (``actuador.sobre_que``). Con todo a proximidad 1,
+        ``Localizacion`` no lo llama (lo cercano se anota en la ubicación propia): la conducta no cambia."""
+        ranura = (getattr(entidad, "carga", None) or {}).get("datos", {}).get("ranura")
+        if ranura is None:
+            return None
+        return f"{ubicacion}_ranura_{int(ranura)}"

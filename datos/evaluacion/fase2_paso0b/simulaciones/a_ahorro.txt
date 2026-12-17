@@ -1,0 +1,28 @@
+T=12 H=4
+borrado   contacto A 1: L(A)−L(T) media -3.11 {'no': 50} | S media +0.003 {'sinpot': 9, 'no': 40, 'aparece': 1} | vidas sin H ensayos tras la 1.ª: 78.9 de 180
+borrado   contacto A 5: L(A)−L(T) media -2.59 {'no': 50} | S media +0.005 {'aparece': 1, 'no': 39, 'sinpot': 10} | vidas sin H ensayos tras la 1.ª: 77.4 de 180
+borrado   contacto A 8: L(A)−L(T) media -1.22 {'no': 34, 'sinpot': 16} | S media -0.000 {'no': 39, 'sinpot': 11} | vidas sin H ensayos tras la 1.ª: 77.1 de 180
+positivo  contacto A 1: L(A)−L(T) media -0.38 {'no': 50} | S media +0.493 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 78.9 de 180
+positivo  contacto A 5: L(A)−L(T) media -0.03 {'no': 48, 'sinpot': 2} | S media +0.437 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 77.4 de 180
+positivo  contacto A 8: L(A)−L(T) media +0.89 {'aparece': 11, 'no': 32, 'sinpot': 7} | S media +0.351 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 77.1 de 180
+T=16 H=4
+borrado   contacto A 1: L(A)−L(T) media -3.35 {'no': 50} | S media +0.003 {'no': 44, 'sinpot': 6} | vidas sin H ensayos tras la 1.ª: 51.4 de 180
+borrado   contacto A 5: L(A)−L(T) media -2.97 {'no': 50} | S media -0.011 {'no': 47, 'sinpot': 3} | vidas sin H ensayos tras la 1.ª: 52.0 de 180
+borrado   contacto A 8: L(A)−L(T) media -1.40 {'no': 29, 'sinpot': 21} | S media +0.001 {'no': 48, 'sinpot': 2} | vidas sin H ensayos tras la 1.ª: 50.7 de 180
+positivo  contacto A 1: L(A)−L(T) media +0.06 {'no': 49, 'aparece': 1} | S media +0.496 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 51.4 de 180
+positivo  contacto A 5: L(A)−L(T) media +0.12 {'no': 46, 'sinpot': 4} | S media +0.432 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 52.0 de 180
+positivo  contacto A 8: L(A)−L(T) media +1.23 {'sinpot': 27, 'aparece': 10, 'no': 13} | S media +0.351 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 50.7 de 180
+T=20 H=4
+borrado   contacto A 1: L(A)−L(T) media -3.09 {'no': 50} | S media +0.000 {'no': 48, 'sinpot': 2} | vidas sin H ensayos tras la 1.ª: 33.9 de 180
+borrado   contacto A 5: L(A)−L(T) media -2.50 {'no': 40, 'sinpot': 10} | S media +0.002 {'no': 49, 'sinpot': 1} | vidas sin H ensayos tras la 1.ª: 32.9 de 180
+borrado   contacto A 8: L(A)−L(T) media -1.25 {'sinpot': 40, 'no': 10} | S media -0.006 {'no': 48, 'sinpot': 2} | vidas sin H ensayos tras la 1.ª: 33.2 de 180
+positivo  contacto A 1: L(A)−L(T) media +0.62 {'aparece': 29, 'no': 20, 'sinpot': 1} | S media +0.492 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 33.9 de 180
+positivo  contacto A 5: L(A)−L(T) media +0.74 {'aparece': 31, 'no': 19} | S media +0.432 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 32.9 de 180
+positivo  contacto A 8: L(A)−L(T) media +1.64 {'aparece': 44, 'no': 2, 'sinpot': 4} | S media +0.344 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 33.2 de 180
+T=16 H=3
+borrado   contacto A 1: L(A)−L(T) media -3.35 {'no': 50} | S media +0.004 {'sinpot': 8, 'no': 41, 'aparece': 1} | vidas sin H ensayos tras la 1.ª: 45.7 de 180
+borrado   contacto A 5: L(A)−L(T) media -2.97 {'no': 50} | S media -0.010 {'no': 45, 'sinpot': 5} | vidas sin H ensayos tras la 1.ª: 46.9 de 180
+borrado   contacto A 8: L(A)−L(T) media -1.40 {'no': 29, 'sinpot': 21} | S media +0.002 {'no': 44, 'sinpot': 6} | vidas sin H ensayos tras la 1.ª: 46.0 de 180
+positivo  contacto A 1: L(A)−L(T) media +0.06 {'no': 49, 'aparece': 1} | S media +0.529 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 45.7 de 180
+positivo  contacto A 5: L(A)−L(T) media +0.12 {'no': 46, 'sinpot': 4} | S media +0.456 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 46.9 de 180
+positivo  contacto A 8: L(A)−L(T) media +1.23 {'sinpot': 27, 'aparece': 10, 'no': 13} | S media +0.365 {'aparece': 50} | vidas sin H ensayos tras la 1.ª: 46.0 de 180

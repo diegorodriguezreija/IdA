@@ -1,0 +1,2914 @@
+{
+ "prueba": "respuesta_demorada",
+ "mundo": "camara",
+ "hash_especificacion": "0a539f85d27ac28e0d489ecd35a9f24c9976ed4cbb2d1281c4f571313f3e4e2b",
+ "variante_reservada": false,
+ "latidos_cortados": 0,
+ "agentes": {},
+ "replicas": {
+  "busqueda": [
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "busqueda_rotatoria": [
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "capacidad_2": [
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "capacidad_4": [
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "decaimiento": [
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   }
+  ],
+  "interferencia": [
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "aparece"
+   }
+  ],
+  "motiv_cap2": [
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "motiv_cap4": [
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "motiv_nulo": [
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "sin potencia",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "perfecta": [
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "sin datos"
+   }
+  ],
+  "perfecta_lapsos": [
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "no aparece",
+    "a": "aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "ruido_cap2": [
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "ruido_cap4": [
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": true,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "sin_memoria": [
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "no aparece",
+    "a": "no aparece",
+    "c_carga": "no aparece",
+    "c_demora": "no aparece",
+    "pi": "no aparece"
+   }
+  ],
+  "un_lugar": [
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   },
+   {
+    "b_pasa": false,
+    "c": "aparece",
+    "a": "aparece",
+    "c_carga": "aparece",
+    "c_demora": "aparece",
+    "pi": "no aparece"
+   }
+  ]
+ },
+ "ficheros_medidos_no_usados": [],
+ "criterio_r2": "tasa a ±0.1 de la simulación",
+ "tasas_por_replicas": {
+  "busqueda": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 0.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "busqueda_rotatoria": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 0.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "capacidad_2": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "capacidad_4": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "decaimiento": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 1.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "pi_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "interferencia": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 1.0,
+   "a_aparece": 0.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "pi_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "motiv_cap2": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "motiv_cap4": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "motiv_nulo": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 0.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "perfecta": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "perfecta_lapsos": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.01,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 0.99,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "ruido_cap2": {
+   "n": 20,
+   "b_pasa": 0.25,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": null,
+     "mundo": 0.25,
+     "dentro": null
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "ruido_cap4": {
+   "n": 20,
+   "b_pasa": 1.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "sin_memoria": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 0.0,
+   "c_no_aparece": 1.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 0.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_no_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  },
+  "un_lugar": {
+   "n": 20,
+   "b_pasa": 0.0,
+   "c_aparece": 1.0,
+   "c_no_aparece": 0.0,
+   "pi_aparece": 0.0,
+   "a_aparece": 1.0,
+   "frente_a_simulacion": {
+    "b_pasa": {
+     "simulacion": 0.0,
+     "mundo": 0.0,
+     "dentro": true
+    },
+    "c_aparece": {
+     "simulacion": 1.0,
+     "mundo": 1.0,
+     "dentro": true
+    }
+   }
+  }
+ },
+ "r2": {
+  "nulos_b_no_pasa": {
+   "sin_memoria": {
+    "tasa": 0.0,
+    "n": 20,
+    "cumple": true
+   },
+   "busqueda": {
+    "tasa": 0.0,
+    "n": 20,
+    "cumple": true
+   },
+   "busqueda_rotatoria": {
+    "tasa": 0.0,
+    "n": 20,
+    "cumple": true
+   },
+   "interferencia": {
+    "tasa": 0.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_nulo": {
+    "tasa": 0.0,
+    "n": 20,
+    "cumple": true
+   }
+  },
+  "nulos_c_no_aparece": {
+   "sin_memoria": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "busqueda": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "busqueda_rotatoria": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "interferencia": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_nulo": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   }
+  },
+  "capacidad_b_pasa": {
+   "capacidad_2": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "capacidad_4": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_cap2": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_cap4": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   }
+  },
+  "capacidad_c_aparece": {
+   "capacidad_2": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "capacidad_4": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_cap2": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "motiv_cap4": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   }
+  },
+  "perfecta_c_no_aparece": {
+   "perfecta": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   },
+   "perfecta_lapsos": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   }
+  },
+  "decaimiento_c_no_aparece": {
+   "decaimiento": {
+    "tasa": 1.0,
+    "n": 20,
+    "cumple": true
+   }
+  }
+ },
+ "r2_cumple": true
+}

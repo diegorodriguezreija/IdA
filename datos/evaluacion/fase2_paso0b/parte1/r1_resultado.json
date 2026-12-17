@@ -1,0 +1,17 @@
+{
+ "semilla": 31000094,
+ "commit": "2c780e40dfdab1f6b7e61cbf0eb2ea2dfa5fa6aa",
+ "pasos": 1362,
+ "latidos": 1315,
+ "latidos_cortados": 0,
+ "aristas": 40,
+ "aristas_no_contiguas": 0,
+ "correcciones": 0,
+ "error_posicion": 0,
+ "ventanas_muestra": 32,
+ "muestra_todas_W_visibles": true,
+ "ventanas_respuesta": 5,
+ "respuesta_9_visibles": true,
+ "aristas_no_contiguas_por_ensayo": 0,
+ "correcciones_por_ensayo": 0
+}

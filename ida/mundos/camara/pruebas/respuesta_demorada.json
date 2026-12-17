@@ -1,0 +1,191 @@
+{
+ "prueba": "respuesta_demorada",
+ "iteracion_diseno": 2,
+ "historial_diseno": [
+  "Iteración 1 (15/12/2026, 2c780e4): nivel_fijado 50 y ventana [4, 4] (a·k + b pasos). Con ella pasaron R0, R1 y R2, y B1 se paró: IdA de main anulaba más del 20 % de los ensayos (datos/evaluacion/fase2_paso0b/INFORME_parte1.md). Los datos de R0–R2 y B1 son de esta iteración.",
+  "Iteración 2 (17/12/2026, encargo 23; ajuste de encaje, datos/evaluacion/fase2_paso0b/DISENO.md:157-162, sin medir los sintéticos ni B1): nivel_fijado 20, el nivel que eligió el piloto de P2c del paso 0d (8 previos, semillas 31 y 32, 30 vidas cada una; datos/evaluacion/fase2_paso0d/medicion/p2c/datos_rama/resumen_piloto.json), válido sobre main por identidad (datos/evaluacion/fase2_paso0b/sobre_main/). En la cámara, 476/480 previos recogidos con latencia ≤ D_L = 24 y 0 anulados. Ventana = (p90, c) con la regla «k × p90 + c» (datos/evaluacion/fase2_paso0b/DISENO.md:157-162): p90 = 7 (rango más próximo, posición ⌈0,9·480⌉ = 432 de las latencias ordenadas, latencia = campo latencia + 1, anulados como infinito; herramientas/laboratorio_rd.py:345-352) y c = 4 (herramientas/laboratorio_rd.py:64). Tope p90 ≤ D_L: 7 ≤ 24, se cumple. Ventanas: k = 1: 7·1 + 4 = 11, k = 2: 7·2 + 4 = 18, k = 4: 7·4 + 4 = 32, k = 6: 7·6 + 4 = 46 pasos. No cambian la geometría, las celdas, D_L, los sintéticos, las puertas ni IdA."
+ ],
+ "regla": "Fase 2, paso 0b: respuesta demorada con recogida forzada (win-stay) en una cámara de 9 ranuras",
+ "diseno": "datos/evaluacion/fase2_paso0b/DISENO.md (v2, 463eb2e, con las condiciones 0a-0h de 66638e9)",
+ "referentes": [
+  "Olton y Samuelson (1976), laberinto radial: fase forzada (autores, año y procedimiento verificados por fuentes secundarias; título y revista sin verificar, condición 0g)",
+  "Olton y Schlosberg (1978), win-shift frente a win-stay en ratas jóvenes (J. Comp. Physiol. Psychol., 92(4), 609-618)",
+  "Dunnett (1985), igualación demorada a la posición con palancas retráctiles (precedente, no el diseño)"
+ ],
+ "mundo": {
+  "clase_w": "cuenco",
+  "config": {
+   "clase": "cuenco",
+   "orden_inverso": false,
+   "demora_larga": 24,
+   "ventana": [
+    7,
+    4
+   ],
+   "intervalo": [
+    2,
+    6
+   ],
+   "previos": 8,
+   "bloques": 4,
+   "racion": 0.32,
+   "gasto": 0.04,
+   "nivel_fijado": 20.0
+  }
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 60,
+  "emparejamiento": "la vida k usa Azar(semilla).derivar(k) como semilla del aparato (el mismo horario y las mismas posiciones para todos los agentes); el sintético usa su derivación 7 y la base pareada (sin_memoria) la 8"
+ },
+ "replicas": {
+  "n": 20,
+  "derivacion": "réplica r (0..19) de la semilla s: Azar(Azar(s).derivar(1000000 + r).semilla); su vida k, .derivar(k). Fijada antes de medir (parte 2, R2)."
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "medida_principal": "K_R",
+  "medida_secundaria": "K",
+  "umbral_b": 1.25,
+  "margen_a": 0.15,
+  "margen_c": 0.1,
+  "margen_pi": 0.1,
+  "max_anulados_celda": 0.2,
+  "max_censuradas_celda": 0.1,
+  "prueba": "Wilcoxon de rangos con signo (bilateral, zero_method wilcox) por vida; IC t de la media"
+ },
+ "sinteticos": {
+  "agentes": [
+   "sin_memoria",
+   "busqueda",
+   "busqueda_rotatoria",
+   "un_lugar",
+   "interferencia",
+   "perfecta",
+   "perfecta_lapsos",
+   "decaimiento",
+   "capacidad_2",
+   "capacidad_4",
+   "motiv_nulo",
+   "motiv_cap2",
+   "motiv_cap4",
+   "ruido_cap2",
+   "ruido_cap4"
+  ],
+  "base": "base",
+  "tau_decaimiento": 15.0,
+  "criterio": "orden",
+  "p_fallo": 0.01,
+  "omision": 0.05
+ },
+ "esperado": {
+  "nota": "Tasas de §3.3 (100 réplicas × 120 vidas, sim_rd2.py, K_R): fracción de réplicas con cada veredicto. Las puertas de R2 (parte 2) son las marcadas en «puertas»; el resto se informa. Margen: 10 puntos.",
+  "margen_tasas": 0.1,
+  "b_pasa": {
+   "sin_memoria": 0.0,
+   "busqueda": 0.0,
+   "busqueda_rotatoria": 0.0,
+   "un_lugar": 0.0,
+   "interferencia": 0.0,
+   "perfecta": 1.0,
+   "perfecta_lapsos": 1.0,
+   "decaimiento": 1.0,
+   "capacidad_2": 1.0,
+   "capacidad_4": 1.0,
+   "motiv_nulo": 0.0,
+   "motiv_cap2": 1.0,
+   "motiv_cap4": 1.0,
+   "ruido_cap2": null,
+   "ruido_cap4": 1.0
+  },
+  "c_aparece": {
+   "sin_memoria": 0.0,
+   "busqueda": 0.0,
+   "busqueda_rotatoria": 0.0,
+   "un_lugar": 1.0,
+   "interferencia": 0.0,
+   "perfecta": 0.0,
+   "perfecta_lapsos": 0.01,
+   "decaimiento": 0.0,
+   "capacidad_2": 1.0,
+   "capacidad_4": 1.0,
+   "motiv_nulo": 0.0,
+   "motiv_cap2": 1.0,
+   "motiv_cap4": 1.0,
+   "ruido_cap2": 1.0,
+   "ruido_cap4": 1.0
+  },
+  "c_no_aparece": {
+   "sin_memoria": 1.0,
+   "busqueda": 1.0,
+   "busqueda_rotatoria": 1.0,
+   "interferencia": 1.0,
+   "perfecta": 1.0,
+   "perfecta_lapsos": 0.99,
+   "decaimiento": 1.0,
+   "motiv_nulo": 1.0
+  },
+  "pi_aparece": {
+   "interferencia": 1.0,
+   "decaimiento": 1.0
+  },
+  "puertas": {
+   "nulos_b_no_pasa": [
+    "sin_memoria",
+    "busqueda",
+    "busqueda_rotatoria",
+    "interferencia",
+    "motiv_nulo"
+   ],
+   "nulos_c_no_aparece": [
+    "sin_memoria",
+    "busqueda",
+    "busqueda_rotatoria",
+    "interferencia",
+    "motiv_nulo"
+   ],
+   "capacidad_b_pasa": [
+    "capacidad_2",
+    "capacidad_4",
+    "motiv_cap2",
+    "motiv_cap4"
+   ],
+   "capacidad_c_aparece": [
+    "capacidad_2",
+    "capacidad_4",
+    "motiv_cap2",
+    "motiv_cap4"
+   ],
+   "perfecta_c_no_aparece": [
+    "perfecta",
+    "perfecta_lapsos"
+   ],
+   "decaimiento_c_no_aparece": [
+    "decaimiento"
+   ]
+  }
+ },
+ "variante_reservada": {
+  "semillas": [
+   5100,
+   5109
+  ],
+  "cambios": {
+   "config": {
+    "clase": "plato",
+    "orden_inverso": true,
+    "demora_larga": 32
+   },
+   "clase_w": "plato"
+  },
+  "descripcion": "W = «plato», orden de las ranuras invertido, D_L = 32 (DISENO.md §2.7)."
+ }
+}
