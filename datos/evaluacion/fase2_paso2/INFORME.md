@@ -1,6 +1,8 @@
 # Fase 2, paso 2 (encargo 27): la memoria de trabajo. Informe de la parada en el hito
 
 > Rama `conducta/memoria-trabajo`. 17/12/2026. Diseño: [`DISENO.md`](DISENO.md), partes C y F, aprobado con cambios por el director el 17/12/2026.
+> **Con el lector (§10, 17/12/2026): el hito pasa** (ΔK_R = +2,518; (a), (c), (e) y D6 cumplen), **pero la regresión de la fase 1 falla**: cambian los veredictos de la adquisición en la extinción de la cámara y del olvido y el ahorro (MiniGrid) y del ahorro (cámara), por la memoria de trabajo de la iteración 1. Parada: sin humo, sin variante reservada (5090–5099 sin gastar) y sin el aprovechamiento en Crafter.
+>
 > **Iteración de diseño 2 (§8): el hito vuelve a fallar (b)** (ΔK_R = +1,005), **por un fallo de la implementación**: la comparación no actuaba nunca. Corregido en `75fee34`, sin volver a medir. Parada.
 >
 > **Iteración 1:** **Resultado: el hito falla (b) en el laboratorio** (ΔK_R = +1,008 frente a U = 1,25). Por la regla del director («parar en el primer fallo»), no se han ejecutado la variante reservada (5090–5099, sin gastar), la regresión de la fase 1 ni los controles de humo. No se ha fusionado.
@@ -218,3 +220,163 @@ El hito ha fallado en las dos iteraciones. En la segunda la causa es un fallo de
 3. **Replantear el enfoque.** Es lo que preveía el director si el hito volvía a fallar.
 
 No se ha fusionado. La variante reservada 5090–5099 sigue sin gastar.
+
+
+## 10. Con el lector (DISENO, H.13): el hito pasa; parada en la regresión de la fase 1 (17/12/2026)
+
+Respuesta del director a la parada de la iteración 2: se añade el lector del índice por relación (F2-5) y se mide una sola vez, parando en el primer fallo.
+
+**Resultado:**
+- el hito en el laboratorio **pasa**: (a), (b) ΔK_R +2,518, (c), (e) y D6, este tras la estratificación de su regla;
+- la **regresión de la fase 1 falla**: cambian veredictos en la extinción de la cámara (la adquisición), en el olvido de MiniGrid (el olvido y el ahorro) y en el olvido de la cámara (el ahorro).
+
+Por la orden del director, no se han ejecutado los controles de humo (8), la variante reservada (9; 5090–5099 siguen sin gastar) ni el aprovechamiento en Crafter (10). No se ha fusionado.
+
+### 10.1 Lo hecho
+
+| Paso | Qué | Resultado | Tiempo |
+|---|---|---|---|
+| — | La simulación, antes de medir: el orden de la marca reaferente | con la sinergia y el orden del código, ΔK_R **+2,54**, 20 de 20 (§10.2) | 3 corridas, unos 5 min |
+| — | Documentos antes de medir | HOJA fila 2 y F2-5, nota fechada (`bf6c9e9`); DISENO H.13 (`a427cb4`) | — |
+| 1 | El lector y sus tests (`3a59a5e`) | pytest 2398 passed; ruff OK; mypy 2.5.0 OK | pytest 5 min 14 s |
+| 2 | P1, con los dos interruptores apagados en el árbol (temporal, sin commit) | `EQUIVALENCIA: OK` (`iter3/medicion/p1/`) | unos 4 min |
+| 2 (e) | Memoria apagada y comparación encendida, frente a B1, 10 vidas por semilla | 10/10 idénticas en los dos mundos y las dos semillas (`iter3/medicion/e/`) | 67 s |
+| 3 | Contadores de solo lectura: 3 vidas por mundo del laboratorio y Crafter corto | todas las reglas actúan donde el diseño dice (§10.3) | laboratorio 1 min; Crafter 20 000 pasos, unos 9 min |
+| 4 | Inventario en tres configuraciones | §10.4 | 36 corridas, 2 procesos, unos 25 min |
+| 5 | Hito, 120 vidas pareadas con B1 | **pasa** (§10.5) | 5 min 50 s; `main` con el registro para D6, 6 min 33 s |
+| 6 | Cámara (información) | como antes: ΔK_R +3,376 | 38 s |
+| 7 | Regresión de la fase 1 | **falla** (§10.6) | 44 corridas, 3 procesos, unos 58 min de reloj (167 min de proceso) |
+| 8–10 | Humo, variante reservada, aprovechamiento en Crafter | **no ejecutados** (parada) | — |
+
+### 10.2 La simulación antes de medir: la condición de «vuelto a ver»
+
+**Qué se comprobó.** El director pidió confirmar que el simulador aplica la condición igual que el código. En el código, `Valoracion` es preatentiva y la preatención corre antes de `aprender` (`ida/core/latido.py`, pasos 3b y 4). Por eso, en el latido t+2, el gradiente lee lo que dejó el `aprender` del latido t+1:
+- las marcas, con la percepción de t+1;
+- la comida de t, registrada después de marcar.
+
+**El primer modelo del retraso estaba mal.** Marcaba con la percepción de t y registraba antes de marcar. Así marcaba la W recién comida y la borraba en el latido siguiente, y daba −0,01. No corresponde al código y se descartó (DISENO, H.13, punto 4).
+
+**Con el orden del código** (`RD_MARCA_TRAS=1`; `iter2/sim/sinergia_tras2_lab_*.txt`):
+- con el lector, **+2,54, 20 de 20**;
+- sin el lector, +1,50, 14 de 20.
+
+Commits: `9d8e2f6` y `ec1591a`.
+
+### 10.3 El lector y la comprobación de que actúa
+
+**Dónde actúa** (`3a59a5e`; DISENO, H.13, punto 5):
+- **Rama sin necesidades.** Las entradas marcadas cuya pieza no se ve entran en `deseables` del gradiente, en `Valoracion._lugares` (`ida/s1/sentir/valoracion.py`, en el bloque `if gradiente:`). Lo hacen con hambre y con el rasgo «nutritivo» sin ambigüedad entre las necesidades declaradas (`Valoracion._nutritivo_sin_ambiguedad`).
+- **Rama por necesidad.** En `Alimentarse._actuar_por_necesidad`, paso ACERCARSE, `Alimentarse._recordada` va hacia lo recordado que satisface el impulso según «satisface» (`SATISFACE_MIN`), después de lo visible y antes de `_destino_olor`. `_paso_por_necesidad` y `_elegible_por_necesidad` la tienen en cuenta.
+- **El movimiento,** con `_hacia_pos` (`ida/s1/comun.py`), separado de `_hacia` sin cambiar su resultado.
+- **La sección da lo recordado:** `Activo.recordadas` (`ida/nucleo/memoria/activo.py`).
+
+**Tests** (`tests/test_lector.py`, 6):
+- la sección;
+- la rama por necesidad: la comida con hambre, el agua con sed y nunca la comida con sed; la propuesta; sin recuerdo válido;
+- la ambigüedad de Crafter;
+- la integración con las piezas del mundo real: en una vida del laboratorio (semilla 31, vida 1), algún lugar huele a una W recordada que no se ve. Con `MemoriaTrabajo.ACTIVA` apagado, ninguno. En la sonda previa fueron 246 de 3572 lugares.
+
+**Contadores** (`iter3/medicion/contadores.py`, que envuelve los métodos sin cambiar lo que devuelven; latidos en que actúa cada regla; 0 latidos cortados):
+
+| Regla | MiniGrid, laboratorio (3 vidas) | Cámara (3 vidas) | Crafter, semilla 31, 20 000 pasos (72 episodios) |
+|---|---|---|---|
+| La comparación | 110 | 0 (sin espacio) | 0 (rama por necesidad: H.12) |
+| El lector, en el gradiente | 575 | 0 (sin espacio) | 0 (nutritivo ambiguo: H.13) |
+| El lector, en la rama por necesidad | 0 (rama sin necesidades) | 0 | **727** (857 propuestas «… (recordada)») |
+| El borrado reaferente | 219 (278 entradas) | 0 (sin campo visual) | 0 (ver abajo) |
+
+**En Crafter el borrado reaferente no actúa.** El adaptador no entrega `cuerpo["casillas"]`, así que `Cuadricula.percibidas` da None (`ida/cuerpos/cuadricula/__init__.py:96-101`). Sin campo visual solo se marca (H.12, punto 3). Lo recordado en Crafter se olvida solo por desplazamiento, efecto nulo, otra clase o sueño. Habría que tenerlo en cuenta si se mide el aprovechamiento.
+
+### 10.4 Inventario por ejecución (10 vidas por prueba y semilla, 0 latidos cortados; `iter3/medicion/inventario/`)
+
+- **Solo la comparación:** 18/18 ficheros idénticos a `main`.
+- **Las dos encendidas:** 18/18 idénticos a las dos encendidas de la iteración 2. En las pruebas de la fase 1, ni el lector ni la comparación corregida cambian nada.
+- **Las dos encendidas, frente a `main`:** cambia todo salvo el instinto de MiniGrid, como en las iteraciones 1 y 2.
+
+### 10.5 El hito en el laboratorio (`hito/analiza_hito.py`; `iter3/medicion/hito/`; 0 latidos cortados)
+
+| Puerta | Predicción (H.13) | Medido |
+|---|---|---|
+| (a) K̄_R(1,0) | 1,00 | +1,012, aparece |
+| **(b) ΔK_R > 1,25** | **+2,54** | **+2,518, p = 0,0: pasa** (K_R,med rama 2,521; `main` 0,003) |
+| (c) C_carga / C_demora | +0,29 / +0,38 | +0,283 / +0,376, aparecen |
+| (e) memoria apagada, comparación encendida | idéntica a B1 | 10/10 por semilla y mundo (§10.1) |
+| D6 | — | cumple tras la estratificación (abajo) |
+| Curva de demora (información) | — | rama 1,0 en D = 0, 4 y 48; `main` −0,01, 0,00 y 0,00 |
+| PI (información) | +0,118 | +0,059, aparece |
+
+**D6.**
+- **Primero, frente a B1:** la celda (1,48) se sale de M_A = 0,0333 en los anulados. La rama anula menos: 0,0083 frente a 0,0437, una diferencia de −0,0354. B1 no registra el valor de W al empezar la muestra, así que no se podía estratificar.
+- **Según la regla** (DISENO, D6.2, y `analiza_hito.py`), hace falta `main` medido con ese registro: la ablación por identidad, con la memoria apagada y 60 vidas por semilla (`iter3/medicion/d6/`). Es idéntica a B1 en 60 de 60 vidas en las dos semillas (`identidad_rd.py`).
+- **Con ella** (`hito_laboratorio_d6.json`), la diferencia estandarizada de la celda es −0,013, dentro de M_A, y D6 cumple. Por la regla, la diferencia bruta se atribuye a que la rama valora más la W (0,78 frente a 0,67 al abrir la respuesta), con esa cautela.
+- **D6.3:** 0 anulados en 1237 muestras con alguna W cebada con entrada viva, frente a 9 de 1643 sin ella.
+
+**Cámara** (información; `iter3/medicion/hito/camara.json`): ΔK_R +3,376, C +0,160, PI +0,017 (no aparece); anulados 0,033 frente a 0,255. Es la cifra de las iteraciones 1 y 2: en la cámara no actúa nada de lo nuevo.
+
+### 10.6 La regresión de la fase 1: falla
+
+**Cómo se midió** (`iter3/medicion/regresion/`; `lanzar.sh` y `ordenes.txt`):
+- `laboratorio.py ejecutar ... --vidas 30` por semilla (31 y 32), es decir 60 vidas por prueba, con plazo lógico 40 y 0 latidos cortados en las 44 corridas;
+- la rama en `3a59a5e` y `main` en el worktree de `38412e0`;
+- con la estructura del paso 0d: IdA, la ablación sin R2 en la elección y la referencia al azar en la extinción. La referencia se ejecutó solo en la rama y se copió a la carpeta de `main`, porque no depende del árbol;
+- las pruebas son las que cambian según el inventario. El instinto de MiniGrid no cambia, así que vale por identidad.
+
+**El criterio** (DISENO, D8, regla b): los mismos veredictos y al menos el 50 % de cada magnitud.
+
+| Prueba | Veredictos, rama / `main` | Magnitud mínima rama/`main` | |
+|---|---|---|---|
+| MiniGrid, extinción | iguales (aparecen los tres) | 0,99 | cumple |
+| MiniGrid, extinción con elección (IdA y sin R2) | iguales | 0,66 (recuperación, pausa larga frente a corta: +0,150 frente a +0,228) | cumple |
+| Cámara, extinción con elección (IdA y sin R2) | iguales | 0,94 | cumple |
+| **Cámara, extinción** | **adquisición: no aparece / aparece**; extinción y recuperación iguales | subida en A: **0,000** frente a +0,275 | **falla** |
+| **MiniGrid, olvido** | **olvido: no aparece / aparece; ahorro: no aparece / aparece** | olvido 0,000 frente a +0,233; ahorro 0,000 frente a +0,750 | **falla** |
+| **Cámara, olvido** | olvido: no aparece en las dos; **ahorro: no aparece / aparece** | ahorro 0,000 frente a +1,550 | **falla** |
+| Cámara, apetito específico | iguales (aparece) | 1,01 | cumple |
+| Cámara, instinto | iguales (ventaja no aparece; flexibilidad aparece) | 1,00 | cumple |
+
+«INSTRUMENTO: NO VALE» sale igual en la rama y en `main`: falta el lote de sintéticos, como en el paso 0d. Los veredictos se leen por firma en `res_*/*.json`.
+
+**Lo que dicen los datos** (cifras de `res_rama` y `res_main`):
+- **Cámara, extinción:**
+  - la adquisición es la conjunción de dos condiciones (`herramientas/laboratorio_estadistica.py:172-185`): responder más al dispensador que al control, y que la tasa suba a lo largo de A (A_fin − A_ini);
+  - en la rama, A_ini = A_fin = 1,0 en las 60 vidas: IdA responde al máximo desde la primera ventana de A y la tasa no puede subir. En `main`, la subida es +0,275;
+  - la discriminación frente al control es 1,0 en las dos.
+- **Olvido (los dos mundos):**
+  - T_ini en la condición «largo» es 1,0 en la rama, frente a 0,767 (MiniGrid) y 0,95 (cámara) en `main`: la rama no olvida en el intervalo largo;
+  - L_A, los ensayos hasta el criterio en la adquisición, es 1,0 en la rama, frente a 1,75 y 2,55 en `main`: sin margen para el ahorro.
+- **El origen:**
+  - en la cámara no actúan ni el lector ni la comparación (contadores a 0);
+  - con la memoria apagada, todo es idéntico a `main` (inventario, solo la comparación);
+  - con las dos encendidas, el inventario es idéntico al de la iteración 1.
+  
+  El cambio viene, pues, de la memoria de trabajo de la iteración 1 (el registro y la lectura en `Valoracion`), no de lo añadido en las iteraciones 2 y 3. La regresión no se había medido antes porque las iteraciones 1 y 2 pararon en el hito.
+
+**Interpretación (no verificada con trazas):**
+- Lo activo no decae con el tiempo (`ida/nucleo/memoria/activo.py`, docstring: «Sin decaimiento en el tiempo»). Tras la primera comida, la entrada sube el `nutritivo` de esa pieza a v + (1 − v)·a, que con a = 1 vale 1.
+- Eso daría la adquisición en un ensayo (A_ini = 1, L_A = 1).
+- También daría la retención a lo largo del intervalo largo del olvido, si en él no hay sueño, efecto nulo ni desplazamiento.
+- Una memoria de trabajo biológica decae en segundos (la actividad persistente prefrontal de Funahashi y colaboradores, 1989, que cita el propio Componente). Que retenga a lo largo del intervalo largo del olvido no es plausible.
+- No he comprobado con una traza que la entrada siga viva al empezar T en la condición «largo».
+
+### 10.7 D18 y D20
+
+- **Componentes, estrategias, piezas propias y parámetros:** ninguno nuevo; `tests/test_trinquete_mundos.py` y `tests/test_mapa_componentes.py` pasan.
+- **Lo nuevo:**
+  - un método en la sección (`recordadas`);
+  - una lectura en `Valoracion` (`recordadas` y `_nutritivo_sin_ambiguedad`);
+  - una en `Alimentarse` (`_recordada`);
+  - la separación de `_hacia_pos`.
+  
+  Reutiliza `DESEABLE`, `SATISFACE_MIN`, `alcance_gradiente` y `VALOR_NUTRITIVO`. Rasgo del arquetipo que lo modula: ninguno.
+- **D20, la auditoría de generalidad:**
+  - el código nuevo de la base (`ida/nucleo/memoria/activo.py`, `ida/s1/comun.py`, `ida/s1/sentir/valoracion.py` y `ida/s1/reaccionar/estrategias/alimentarse.py`; 77 líneas añadidas y 6 quitadas desde `75fee34`) no nombra ningún mundo;
+  - el criterio de ambigüedad lee las necesidades que declara el `Perfil`. Lo que separa Crafter de MiniGrid es lo que el mundo declara, no un nombre;
+  - `tests/test_pureza.py` pasa.
+
+### 10.8 Preguntas para el director
+
+1. **El hito pasa con el lector, pero la regresión de la fase 1 falla** por la memoria de trabajo de la iteración 1: la adquisición en un ensayo y la ausencia de olvido en el intervalo largo (§10.6). ¿Cómo sigue el paso? Decide el autor.
+   - Una vía que no he medido es que lo activo decaiga con el tiempo, como la actividad persistente que lo fundamenta. Sería un cambio del mecanismo y, por tanto, una iteración nueva.
+2. **Lo que queda sin ejecutar:** el humo, la variante reservada 5090–5099 (sin gastar) y el aprovechamiento en Crafter.
+   - Para el aprovechamiento, la línea base C2 del paso 0b ya no vale para `main`: los pasos 0c y 0d, fusionados después, cambiaron la conducta. Habría que medir `main`, la rama y la ablación (9 corridas de 230 000 pasos, una noche).
+   - En Crafter el lector actúa (727 latidos en la corrida corta), pero el borrado reaferente no, por falta de campo visual (§10.3).
