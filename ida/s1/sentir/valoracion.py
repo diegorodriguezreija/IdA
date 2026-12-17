@@ -35,7 +35,7 @@ Parámetros (D18), con dueño en este Componente salvo el alcance, que es escala
   se apaga.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Collection, Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria.activo import Activo
@@ -94,6 +94,29 @@ class Valoracion(Componente):
             return {}
         almacen = ctx.memoria.seccion("activo")
         return almacen.activaciones(Relacion.NUTRITIVO) if isinstance(almacen, Activo) and len(almacen) else {}
+
+    @classmethod
+    def recordadas(cls, ctx: Contexto, vistas: Collection[str]) -> List[Tuple[str, str, Any, float]]:
+        """El lector del índice por relación (``datos/evaluacion/fase2_paso2/DISENO.md``, H.13): lo activo de NUTRITIVO
+        cuya pieza no está entre ``vistas`` y se ha vuelto a ver desde su último efecto (la marca reaferente), como
+        (id, clase, posición recordada, nutritivo), con el ``nutritivo`` de la iteración 1: v + (1 − v)·a. Vacío sin la
+        sección o con ``MemoriaTrabajo.ACTIVA`` apagado (el dueño no registra nada)."""
+        if not ctx.memoria.tiene_seccion("activo"):
+            return []
+        almacen = ctx.memoria.seccion("activo")
+        if not isinstance(almacen, Activo) or not len(almacen):
+            return []
+        fuera = []
+        for id, (clase, a, pos) in almacen.recordadas(Relacion.NUTRITIVO, vistas).items():
+            v = cls.VALOR_NUTRITIVO if cls.cree(ctx, clase, Relacion.NUTRITIVO) else 0.0
+            fuera.append((id, clase, tuple(pos), v + (1.0 - v) * a))
+        return fuera
+
+    @staticmethod
+    def _nutritivo_sin_ambiguedad(ctx: Contexto) -> bool:
+        """Si el rasgo «nutritivo» lleva a una sola necesidad declarada (el criterio de ``Alimentarse._olor_sin_ambiguedad``):
+        un lugar que huele a «nutritivo» no dice qué necesidad satisface si lo comparten varias."""
+        return sum(1 for n in ctx.perfil.necesidades if n.rasgo == "nutritivo") == 1
 
     def reactiva(self, ctx: Contexto) -> None:
         declarados = set(ctx.perfil.rasgos_declarados)
@@ -156,6 +179,10 @@ class Valoracion(Componente):
                 if deseables is None:
                     deseables = [(q, v) for o in piezas if o.rasgo("lugar") < 0.5
                                  and (q := _pos(o)) is not None and (v := o.rasgo("nutritivo")) > DESEABLE]
+                    # el lector (H.13), rama sin necesidades: lo activo que no se ve, con la posición recordada, con hambre
+                    recordadas = self.recordadas(ctx, {o.id for o in piezas})
+                    if recordadas and ctx.soma.hambre() > 0.0 and self._nutritivo_sin_ambiguedad(ctx):
+                        deseables += [(q, v) for _, _, q, v in recordadas if v > DESEABLE]
                 valor = 0.0
                 for dpos, v in deseables:
                     d = espacio.distancia(c, dpos)

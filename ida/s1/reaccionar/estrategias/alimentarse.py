@@ -7,7 +7,7 @@ from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
-from ida.s1.interpretar.apetencia import satisface_de
+from ida.s1.interpretar.apetencia import Aliestesia, satisface_de
 from ida.s1.comun import (
     SATISFACE_MIN,
     Comestible,
@@ -15,12 +15,14 @@ from ida.s1.comun import (
     _al_alcance,
     _destino_comida,
     _hacia,
+    _hacia_pos,
     _lugares_permitidos,
     _nutritivo,
     _posicion,
     _rechazado,
     _yo,
 )
+from ida.s1.sentir.valoracion import DESEABLE, Valoracion
 from ida.sistemas.motivacion import apetito
 from ida.sistemas.piezas import al_alcance, mejor, objetos
 
@@ -228,6 +230,31 @@ class Alimentarse(Definicion):
         return _destino_comida(ctx) if self._olor_sin_ambiguedad(ctx, impulso) else None
 
     @staticmethod
+    def _recordada(ctx: Contexto, impulso: str) -> Optional[Tuple[Pieza, float, str]]:
+        """El lector (``datos/evaluacion/fase2_paso2/DISENO.md``, H.13), rama por necesidad: de lo activo que no se ve y
+        se ha vuelto a ver desde su último efecto (``Valoracion.recordadas``), lo que satisface ``impulso`` según la
+        sección «satisface» (``SATISFACE_MIN``, como lo visible; F1-4: una comida recordada no atrae con sed), el mejor
+        por nutritivo·(1 − d/alcance), como en el gradiente. Devuelve (el lugar a la vista que más acerca a su posición
+        recordada, ese valor, su clase), o None. Sin espacio, sin la sección «satisface» o sin lugar, None."""
+        if not ctx.espacio.con_espacio or not ctx.memoria.tiene_seccion("satisface"):
+            return None
+        seccion = ctx.memoria.seccion("satisface")
+        aqui = _yo(ctx)
+        if not isinstance(seccion, Aliestesia) or aqui is None:
+            return None
+        alcance = ctx.perfil.escala.alcance_gradiente
+        mejor_v, meta, clase_meta = 0.0, None, ""
+        for _, clase, pos, nut in Valoracion.recordadas(ctx, set(ctx.onda.ev("Exterocepcion"))):
+            if nut <= DESEABLE or (seccion.satisfaccion(clase) or {}).get(impulso, 0.0) < SATISFACE_MIN:
+                continue
+            d = ctx.espacio.distancia(aqui, pos)
+            v = nut * (1.0 - d / alcance) if d is not None else 0.0
+            if v > mejor_v:
+                mejor_v, meta, clase_meta = v, pos, clase
+        lugar = _hacia_pos(ctx, tuple(float(x) for x in meta)) if meta is not None else None
+        return (lugar, mejor_v, clase_meta) if lugar is not None else None
+
+    @staticmethod
     def _intensidad(ctx: Contexto, impulso: str) -> float:
         imp = ctx.onda.ef("Impulso").get(impulso)
         return float(imp.carga["intensidad"]) if imp is not None else 0.0
@@ -285,7 +312,7 @@ class Alimentarse(Definicion):
         comestible = self._comestible(ctx, impulso)
         aceptables, rechazados = _al_alcance(ctx, self.rechaza, comestible)
         return bool(aceptables or rechazados or _aceptables_a_la_vista(ctx, self.rechaza, comestible)) or \
-            self._destino_olor(ctx, impulso) is not None or (
+            self._recordada(ctx, impulso) is not None or self._destino_olor(ctx, impulso) is not None or (
                 self._intensidad(ctx, impulso) > 0.3 and bool(self._por_probar(ctx, comestible, impulso)))
 
     def _paso_por_necesidad(self, ctx: Contexto, impulso: str) -> str:
@@ -297,7 +324,7 @@ class Alimentarse(Definicion):
             return ACERCARSE
         if rechazados and not aceptables:
             return BUSCAR
-        if self._destino_olor(ctx, impulso) is not None:
+        if self._recordada(ctx, impulso) is not None or self._destino_olor(ctx, impulso) is not None:
             return ACERCARSE
         if self._intensidad(ctx, impulso) > 0.3 and self._por_probar(ctx, comestible, impulso):
             return PROBAR
@@ -329,6 +356,10 @@ class Alimentarse(Definicion):
                     s_ap = float(a.carga["satisface"].get(impulso, 0.0)) if a is not None else 0.0
                     s = max(s_ap, ctx.memoria.valor_accion(Verbo.COMER, vista.clase, ctx.latido, necesidad=impulso))
                     return Propuesta(Verbo.MOVER, lugar.id, acotar(0.25 + 0.6 * ganas * s), 0.6, f"acercarse a {vista.clase}", clase=lugar.clase)
+            recordada = self._recordada(ctx, impulso)   # el lector (H.13): lo que satisface el impulso y no se ve
+            if recordada is not None:
+                lugar, v, clase = recordada
+                return Propuesta(Verbo.MOVER, lugar.id, acotar(0.25 + 0.6 * ganas * v), 0.6, f"acercarse a {clase} (recordada)", clase=lugar.clase)
             destino = self._destino_olor(ctx, impulso)
             if destino is not None:
                 ar = acotar(0.25 + 0.6 * ganas * destino.rasgo("nutritivo"))

@@ -17,6 +17,7 @@ hereda y no lee el manual.
   refrescarla quita la marca, porque la pieza puede haberse consumido con la propia acción. Solo una entrada marcada se
   borra por ausencia (``ausentes``): su posición está en el campo visual y su pieza no (la ausencia que causa la propia
   acción no es evidencia en contra; von Holst y Mittelstaedt, 1950).
+- El lector (H.13, ``recordadas``): las entradas marcadas cuya pieza no se ve ahora, con la posición en que se vio.
 
 Leer es libre (``Valoracion``); escribir, solo el dueño (``Memoria.seccion_propia``)."""
 
@@ -93,6 +94,15 @@ class Activo(Seccion):
         """Las entradas marcadas cuya posición está en ``campo`` (lo que el cuerpo ve ahora) y cuya pieza no está entre
         ``vistas`` (los ids percibidos): ausencias que no causó la propia acción."""
         return [id for id, pos in self.vistas.items() if pos is not None and pos in campo and id not in vistas]
+
+    def recordadas(self, relacion: Relacion, vistas: Collection[str]) -> Dict[str, Tuple[str, float, Any]]:
+        """El lector del índice por relación (DISENO, H.13): id -> (clase, activación, posición recordada) de las entradas
+        de ``relacion`` marcadas con posición (su pieza se ha vuelto a ver desde su último efecto) cuya pieza no está entre
+        ``vistas`` (los ids percibidos ahora)."""
+        n = len(self.entradas)
+        return {id: (e[0], (self.capacidad - (n - 1 - i)) / self.capacidad, self.vistas[id])
+                for i, (id, e) in enumerate(self.entradas.items())
+                if e[1] == relacion and self.vistas.get(id) is not None and id not in vistas}
 
     def de_otra_clase(self, vistas: Dict[str, str]) -> List[str]:
         """Los ids de las entradas cuya pieza se ve ahora (``vistas``: id -> clase) con otra clase."""

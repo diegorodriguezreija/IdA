@@ -121,8 +121,11 @@ def _posicion(ctx: Contexto, pid: str) -> Optional[Tuple[float, ...]]:
 def _hacia(ctx: Contexto, objetivo: Pieza) -> Optional[Pieza]:
     """El lugar a la vista (no peligroso) que más acerca a ``objetivo``, si hay posiciones percibidas."""
     meta = _posicion(ctx, objetivo.id)
-    if meta is None:
-        return None
+    return _hacia_pos(ctx, meta) if meta is not None else None
+
+
+def _hacia_pos(ctx: Contexto, meta: Tuple[float, ...]) -> Optional[Pieza]:
+    """El lugar a la vista (no peligroso) que más acerca a la posición ``meta``, si hay posiciones percibidas."""
     candidatos = [(lugar, _posicion(ctx, lugar.id)) for lugar in _lugares_permitidos(ctx) if lugar.rasgo("peligro") < 0.8]
     con_pos = [(lugar, pos) for lugar, pos in candidatos if pos is not None and len(pos) == len(meta)]
     if not con_pos:
