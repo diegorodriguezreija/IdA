@@ -210,10 +210,10 @@ class Organismo:
                 if p in vista and p not in presentes:
                     self.borrar(p)
         if self.borrado == "reaf":
-            # Por defecto, el orden del código (latido.py: «aprender», fase «general», antes de la cognición): en t+1 se
-            # marca con la percepción de t+1 y la comida de t ya está registrada (registrar quita la marca, así que da
-            # igual que aquí se registre antes de marcar). RD_MARCA_TRAS=1, cota: un latido de retraso de más (marca con
-            # la percepción del latido anterior y registra la comida un latido después, tras marcar)
+            # RD_MARCA_TRAS=1, el orden del código para el gradiente (rama sin necesidades): Valoracion es preatentiva y
+            # la preatención corre ANTES de «aprender» (latido.py, pasos 3b y 4), así que en t+2 lee lo que dejó el
+            # aprender de t+1: marcas con la percepción de t+1 y la comida de t registrada tras marcar. Por defecto (0),
+            # sin ese retraso: lo que leería un lector en la cognición, después de «aprender» (la rama por necesidad)
             vv, pp = (self._antes if MARCA_TRAS else (vista, presentes))
             for p in list(self.alm):
                 if p in vv and p in pp:
