@@ -1,0 +1,10 @@
+14:43:15 inicio b1: 8 trabajos, 3 procesos, mundos ['camara', 'minigrid'], raíz F:/code/tmp/fase2_paso0b/wt_trabajo
+14:43:16 rd_camara_base_b1_31: código 0 en 1 s
+14:43:17 rd_camara_base_b1_32: código 0 en 1 s
+14:44:00 rd_camara_ida_b1_32: código 0 en 46 s
+14:44:01 rd_camara_ida_b1_31: código 0 en 46 s
+14:45:27 rd_minigrid_base_b1_31: código 0 en 87 s
+14:46:53 rd_minigrid_base_b1_32: código 0 en 86 s
+14:49:04 rd_minigrid_ida_b1_31: código 0 en 347 s
+14:49:43 rd_minigrid_ida_b1_32: código 0 en 342 s
+14:49:43 fin: 0 con error

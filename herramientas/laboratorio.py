@@ -150,11 +150,28 @@ def bloques_reservados_eleccion() -> Dict[str, range]:
     return salida
 
 
+def bloques_reservados_rd() -> Dict[str, range]:
+    """Mundo -> bloque de semillas de la variante reservada de la respuesta demorada (fase 2, paso 0b), que tiene su
+    propio lanzador (``laboratorio_rd.py``): aquí solo se protegen."""
+    salida: Dict[str, range] = {}
+    for m, (carpeta, _, _, _) in MUNDOS_LAB.items():
+        ruta = os.path.join(carpeta, "respuesta_demorada.json")
+        if os.path.exists(ruta):
+            with open(ruta, encoding="utf-8") as f:
+                s0, s1 = json.load(f)["variante_reservada"]["semillas"]
+            salida[m] = range(int(s0), int(s1) + 1)
+    return salida
+
+
 def validar_semilla(prueba: str, semilla: int, variante: bool, mundo: str = "minigrid",
                     eleccion: bool = False) -> Optional[str]:
     """None si la semilla vale; si no, el motivo. Un bloque reservado solo vale con su mundo, su prueba y la variante."""
     if semilla in GASTADAS or any(semilla in r for r in BLOQUES_RESERVADOS.values()):
         return f"la semilla {semilla} está gastada o reservada para MiniGrid (evaluar_minigrid.py)"
+    for m, r in bloques_reservados_rd().items():
+        if semilla in r:
+            return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «respuesta_demorada» en «{m}» "
+                    f"(laboratorio_rd.py)")
     for (m, p), r in todos_los_bloques().items():
         if semilla in r and not (variante and not eleccion and p == prueba and m == mundo):
             return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «{p}» en «{m}»: solo con "

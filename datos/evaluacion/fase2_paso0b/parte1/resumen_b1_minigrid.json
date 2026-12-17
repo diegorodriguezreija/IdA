@@ -1,0 +1,235 @@
+{
+ "prueba": "respuesta_demorada",
+ "mundo": "minigrid",
+ "hash_especificacion": "0a68d379d8e6c82b482962a7bf08106d2ddf2d083d8eb9e734c5b57517532eed",
+ "variante_reservada": false,
+ "latidos_cortados": 0,
+ "agentes": {
+  "ida": {
+   "vidas": 120,
+   "umbral_b": 1.25,
+   "KR": {
+    "K_med": null,
+    "celdas": {
+     "1,0": null,
+     "1,4": null,
+     "1,48": -0.125,
+     "2,4": null,
+     "4,4": -0.35,
+     "6,4": -0.0444
+    },
+    "sin_datos_por_celda": {
+     "1,0": 120,
+     "1,4": 120,
+     "1,48": 119,
+     "2,4": 120,
+     "4,4": 112,
+     "6,4": 105
+    },
+    "a": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "b": {
+     "delta_media": null,
+     "n": 0,
+     "p_menos_U": null,
+     "media_menos_U": null,
+     "pasa": false
+    },
+    "c_carga": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "c_demora": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "c": "sin potencia"
+   },
+   "K": {
+    "K_med": null,
+    "celdas": {
+     "1,0": null,
+     "1,4": null,
+     "1,48": -0.125,
+     "2,4": null,
+     "4,4": -1.4,
+     "6,4": -0.2
+    },
+    "sin_datos_por_celda": {
+     "1,0": 120,
+     "1,4": 120,
+     "1,48": 119,
+     "2,4": 120,
+     "4,4": 112,
+     "6,4": 105
+    },
+    "a": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "b": {
+     "delta_media": null,
+     "n": 0,
+     "p_menos_U": null,
+     "media_menos_U": null,
+     "pasa": false
+    },
+    "c_carga": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "c_demora": {
+     "n": 0,
+     "media": null,
+     "veredicto": "sin datos"
+    },
+    "c": "sin potencia"
+   },
+   "regla_demora_efectiva": {
+    "demora_efectiva_cargas_4_6": 69.0733,
+    "latencia_primera_carga_1": 5.0,
+    "demora_larga": 48,
+    "dem_ef_1_DL_informacion": 55.0,
+    "interpretable": false
+   },
+   "pi": {
+    "n": 18,
+    "media": -0.056,
+    "ic95": [
+     -0.1298,
+     0.0178
+    ],
+    "p": 0.243615,
+    "dentro_margen": false,
+    "margen": 0.1,
+    "veredicto": "sin potencia"
+   },
+   "tasas_por_celda": {
+    "1,0": {
+     "anulados": 0.6438,
+     "omisiones": 1.0,
+     "censuradas": null,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.6354,
+     "dif_omisiones_base": 0.9559
+    },
+    "1,4": {
+     "anulados": 0.6729,
+     "omisiones": 1.0,
+     "censuradas": null,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.6667,
+     "dif_omisiones_base": 0.9371
+    },
+    "1,48": {
+     "anulados": 0.6396,
+     "omisiones": 0.9942,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.6271,
+     "dif_omisiones_base": 0.933
+    },
+    "2,4": {
+     "anulados": 0.925,
+     "omisiones": 1.0,
+     "censuradas": null,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.9146,
+     "dif_omisiones_base": 0.9537
+    },
+    "4,4": {
+     "anulados": 0.9708,
+     "omisiones": 0.4286,
+     "censuradas": 0.125,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.9417,
+     "dif_omisiones_base": 0.3706
+    },
+    "6,4": {
+     "anulados": 0.9542,
+     "omisiones": 0.2273,
+     "censuradas": 0.2353,
+     "ensayos": 480,
+     "cuenta_para_hito": false,
+     "dif_anulados_base": 0.9062,
+     "dif_omisiones_base": 0.1857
+    }
+   },
+   "max_dif_anulados_base": 0.9417,
+   "max_dif_omisiones_base": 0.9559,
+   "m_por_carga": {
+    "1": {
+     "1": 1
+    },
+    "2": {
+     "1": 0,
+     "2": 0
+    },
+    "4": {
+     "1": 0,
+     "2": 6,
+     "3": 0,
+     "4": 2
+    },
+    "6": {
+     "1": 0,
+     "2": 5,
+     "3": 4,
+     "4": 5,
+     "5": 0,
+     "6": 3
+    }
+   },
+   "demora_efectiva_por_carga": {
+    "1": null,
+    "2": null,
+    "4": 54.75,
+    "6": 75.8137
+   },
+   "duracion_muestra_por_carga": {
+    "1": 5.1537,
+    "2": 15.5833,
+    "4": 49.5714,
+    "6": 69.5
+   },
+   "acierto_por_orden_recogida_carga6": [
+    0.471,
+    0.235,
+    0.471,
+    0.471,
+    0.235,
+    0.412
+   ],
+   "primera_eleccion_cebada": {
+    "1": 0.0,
+    "2": null,
+    "4": 0.25,
+    "6": 0.647
+   },
+   "posicion_primer_acierto": {
+    "1": null,
+    "2": null,
+    "4": 2.0,
+    "6": 1.333
+   },
+   "valor_W": {
+    "n": 573,
+    "media": 0.8714
+   }
+  }
+ },
+ "replicas": {},
+ "ficheros_medidos_no_usados": []
+}
