@@ -44,6 +44,11 @@ Las órdenes llevan plazo lógico 40 y se lanzaron con 3 procesos como máximo. 
 | P4 | DoorKey-5x5 sin manual, semilla 31, 200 episodios: identidad | Idéntico episodio a episodio (102/200) | 102/200 | Se cumple. **65–66 quedan sin gastar** |
 | P5 | Humo: MiniGrid semilla 31, 15 tareas con y sin manual, 50 episodios; Crafter semilla 31, 1000 pasos | MiniGrid idéntico a `main` en las 6 evaluaciones, así que ninguna es INFERIOR. Crafter sin errores | — | Se cumple |
 
+**Notas a la tabla** (añadidas a petición del director el 17/12/2026):
+
+1. **P4.** «Se cumplió por identidad (200 episodios de desarrollo, semilla 31), no con la medición original (65–66, 1400 episodios por semilla). La sustitución la aprobó el director en la segunda parada, antes de medir (DISENO.md, P4, [APROBADO 16/12], commit f7ee760): con resultados idénticos episodio a episodio, la no inferioridad es trivial. La pareja 65–66 queda sin gastar.»
+2. **P2a en el laboratorio.** «El vacío no baja (34/175, 19,4 %, en las dos versiones), aunque la simulación de D6 preveía que bajara en los encuentros continuos de 7 a 12 latidos. Hipótesis, sin verificar: tras renovar el «no» a los τ = 6 latidos, en ventanas de 8 a 16 latidos no queda tiempo para acercarse y comer antes de que se cierre la ventana. P2a solo exigía no empeorar, y se cumple. No se ha comprobado si las ventanas que cuentan son las mismas en los dos árboles.»
+
 ### P3 en detalle
 
 `laboratorio.py resumen`, semillas 31 y 32, 30 vidas por semilla y condición, laboratorio de MiniGrid. Magnitud = la `media` de cada firma.
