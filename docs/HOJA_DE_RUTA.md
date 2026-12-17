@@ -141,10 +141,41 @@ La curva de demora y la interferencia proactiva se informan; cuentan como firma 
 - Toda puerta de la fase incluye la regresión de las pruebas de la fase 1 con umbral fijado.
 - Dos iteraciones como máximo; después entra el revisor.
 - Antes de fijar los parámetros de un aparato, un piloto con IdA de `main` en la parte que no exige memoria (minutos de máquina). La privación se calibra por la conducta: la mínima con la que IdA trabaja de forma fiable.
-- Presupuesto de medición. Dentro de un paso: la potencia y los veredictos de un instrumento, con simulación a nivel de ensayo; la validación en el mundo, con 5 réplicas de los sintéticos clave (al menos 4 de 5); el mecanismo, en los dos mundos con las semillas 31 y 32 y las vidas que pida la potencia; la regresión, con equivalencia y hashes si no cambia la conducta, o solo con la extinción con elección en los dos mundos (60 vidas) si cambia; Crafter, con un control de humo. La medida completa, las variantes reservadas y la regresión de todas las pruebas, solo en el hito y en el cierre. La línea base de `main` se mide una vez y se reutiliza mientras `main` no cambie de conducta. Se para en el primer fallo; ningún paso sube las vidas después de ver un «sin potencia»; un paso no debería pasar de 1–2 horas de máquina.
+- Presupuesto de medición. Dentro de un paso: la potencia y los veredictos de un instrumento, con simulación a nivel de ensayo; la validación en el mundo, con 5 réplicas de los sintéticos clave (al menos 4 de 5); el mecanismo, en los dos mundos con las semillas 31 y 32 y las vidas que pida la potencia; la regresión, con equivalencia y hashes si no cambia la conducta, o solo con la extinción con elección en los dos mundos (60 vidas) si cambia; Crafter, con un control de humo. La medida completa, las variantes reservadas y la regresión de todas las pruebas, solo en el hito y en el cierre. La línea base de `main` se mide una vez y se reutiliza mientras `main` no cambie de conducta. Se para en el primer fallo; ningún paso sube las vidas después de ver un «sin potencia»; un paso no debería pasar de 1–2 horas de máquina. (Reglas operativas y organización vigente desde el 17/12/2026: ver la sección siguiente.)
 - Un agente por carpeta, siempre: cada sesión trabaja en su propia copia (worktree), y se actualiza a la última versión de su rama antes de empezar.
 
 **Semillas de la fase 2:** desarrollo 31–32 (Crafter 31–33); pareja de validación de MiniGrid: 63–64, gastada en el paso 0c, iteración 2 (solo N2', Dynamic-Obstacles-8x8); la siguiente libre, **65–66** (comprobado en las cabeceras de `datos/` y en las ramas remotas el 16/12/2026); bloque de Crafter por paso 122–124; variantes reservadas desde 5090; fin de fase, MiniGrid 89–92 y Crafter 125–131.
+
+### Reglas de medición y organización (17/12/2026, aprobado por el autor)
+
+**0. El principio.** El ahorro sale de **medir** menos y mejor, no de pensar menos. Se mantienen el diseño con parada, las revisiones y las puertas fijadas antes. Hasta el cierre de la fase, cada paso mide lo mínimo para validar su mecanismo; las mediciones extensas, en el hito y en el cierre. El paso 0d es el modelo: todas las puertas a la primera y unos 70 minutos de máquina. Objetivo: un paso típico, en 1–2 horas de máquina.
+
+**1. Reglas de medición de los pasos (hasta el cierre de la fase):**
+- **a) Identidad antes que medida.**
+  - Si un cambio no toca el camino de una prueba, no se mide: se demuestra la identidad.
+  - La identidad se demuestra **ejecutando** (hashes de las trayectorias, o el arnés de equivalencia e invariancia), no solo razonando sobre el código. Lección de F2-2 en el 0d: el inventario hecho razonando se dejó el mundo de archivos, y lo detectó la ejecución. El azar es compartido: una extracción de más cambia cosas lejanas.
+  - Una puerta que el diseño declara de antemano que se cumple por identidad no es una desviación. Solo lo es si se decide después de fijar las puertas, y entonces la aprueba el autor (el P4 del 0d se aprobó en la segunda parada, antes de medir).
+- **b) Regresión de la fase 1:** solo de lo afectado según el inventario del diseño. Las demás pruebas, por identidad (regla a).
+- **c) Medición secuencial con parada fijada antes:** etapas de 30, 60 y 120 vidas.
+  - Los límites salen de **una** tabla única: O'Brien-Fleming para parar por éxito y un límite de futilidad para parar por fracaso. Cubre los veredictos «aparece», «no aparece» (equivalencia) y de no inferioridad, y la versión por etapa de «mismos veredictos y ≥ 50 % de la magnitud».
+  - La tabla se calcula una vez, se pone en `herramientas/laboratorio_estadistica.py` y se valida por simulación antes de su primer uso.
+  - Nunca se amplía por haber visto un resultado que no gusta: solo según la regla.
+  - Estado: **PENDIENTE DE CONSTRUIR**. La construye el primer paso que la necesite, como parte de su encargo; hasta entonces, tamaño fijo.
+- **d) `main`, una vez por versión.** Los resultados de `main` se guardan y se reutilizan mientras no cambie la clave: el hash de `main`, el de la herramienta que mide, sus opciones y la especificación de la prueba.
+- **e) Crafter, mínimo en los pasos:** en cada paso que cambie la conducta de Crafter, el control de humo estándar de [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) 8.4 (modificado el 17/12/2026). Las ~2 400 vidas, solo en el hito y en el cierre.
+- **f) Control de humo:** no se puede relajar sin declararlo (en el 0d, P5 pedía «unas pocas vidas», menos que 8.4, y se corrigió antes de fusionar).
+- **g) Sintéticos:** 100 réplicas solo al validar un instrumento nuevo; en los pasos, 5 réplicas para confirmar que no se ha roto nada.
+- **h) Horario:** las mediciones largas, de noche y en lote; el día, para diseñar y revisar.
+
+**2. Organización del resto de la fase:**
+- **Pasos 1 y 2 unidos.** La pregunta de lo apagado (E1, E5 y E6) va como comprobación rápida dentro del diseño del paso 2: se enciende, se mide con el piloto y, si no basta, se escribe lo nuevo, con la conclusión escrita (regla 5.0). La puerta que decide si lo apagado basta se fija **antes** de mirar el piloto.
+- **MiniGrid grande** (`KeyCorridor` S6R3, `ObstructedMaze`, `LockedRoom`, `MultiRoom`): descartado en esta fase.
+- **Campo de forrajeo** (fuentes iguales que se agotan y se reponen, vista parcial, vidas largas): solo se decide en el paso 4, si hace falta para la consolidación. Nada nuevo hasta entonces.
+- **Análisis de muertes en Crafter** sobre la línea base C2 (zombi durmiendo, de noche, sobre hierba; tiempo en la hierba de noche): lo puede hacer un agente en paralelo, en otra carpeta; es para interpretar, no para diseñar.
+- **Revisiones:** se mantienen. Se pueden sumar arquitectos con ángulos distintos (método y estadística; biología y arquitectura). El director propone, los revisores opinan por separado y el autor aprueba.
+
+**3. Camino hasta el hito:**
+merge del 0d (tras la traza de F2-2 y el control de humo estándar de Crafter) → regenerar las referencias desde `main` → actualizar y fusionar el instrumento de la respuesta demorada sobre `main` → comprobar por ejecución que `main` da las mismas trayectorias del piloto que la combinación de ramas de P2c (unas pocas vidas por mundo, con hash). Si coinciden, el piloto de P2c vale («nivel 20» en los dos mundos) y no se repite; si no, se repite (son minutos) → B1 y B2 (la línea base de `main` y la potencia), con la pregunta abierta de los anulados de los ensayos de prueba de la cámara → el paso 2, con lo apagado dentro → el hito.
 
 ## Ramas aparcadas (sin fusionar)
 

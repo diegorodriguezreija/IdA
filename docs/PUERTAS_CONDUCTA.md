@@ -143,6 +143,8 @@ Al cerrar cada fase de la hoja a medio plazo:
    - MiniGrid: evaluar_minigrid.py, niveles 1 a 3, semilla 31, 50 episodios, con y sin manual, plazo lógico 40. El paso se para si alguna tarea baja más de 20 puntos de éxito.
 No hay D17 ni pareja de validación de MiniGrid por paso, salvo que el director la pida.
 
+> **Modificación (17/12/2026, aprobada por el autor):** el control de humo de Crafter pasa a ser `evaluar_crafter.py` sin herencia, semillas 31, 32 y 33, 20 000 pasos cada una, plazo lógico 40. El paso se para si, en alguna semilla, la Score de la rama baja del 80 % de la de `main`, o si desaparece un logro que `main` consigue en esa semilla en 3 episodios o más. Rige desde el paso siguiente al 0d; el 0d se midió con la norma anterior (semilla 31). Ver también las reglas de medición de [`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md) (17/12/2026).
+
 **Por fase:** 8.3 sin cambios. Si el cierre falla, se busca el paso responsable con git bisect (cada paso es un commit separado) y se rehace.
 
 **Las referencias (autorizado por el autor, 11/12/2026).** Después de cada fusión que cambie la conducta, el primer commit del paso siguiente regenera `datos/equivalencia/` y `datos/invariancia/referencia.json` desde un worktree limpio de `origin/main`, en serie y sin carga, con el hash de main en el mensaje, y comprueba que main da OK contra las dos. Nunca desde una rama.
