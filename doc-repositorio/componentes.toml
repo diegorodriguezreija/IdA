@@ -105,6 +105,18 @@ analogo = { es = "Consolidación durante el sueño: la repetición hipocampal de
 descripcion = { es = "Al dormirse, repasa lo vivido: olvida lo que no se usó ni se demostró y repite las trayectorias recientes; en los mundos sin sueño, lo hace al final de la vida.", en = "When it falls asleep, it goes over what it lived: it forgets what was neither used nor proven and replays recent paths; in worlds without sleep, it does so at the end of life." }
 
 [[componente]]
+nombre = "MemoriaTrabajo"
+tipo = "componente"
+clase = "general"
+destino = "CORE.Memoria"
+hoy = "CORE.Memoria"
+decision = "D7"
+aprende = true
+nota = "Fase «general» (ida/core/memoria/memoria_trabajo.py; fase 2, paso 2): dueño de la sección «activo» de la Memoria (ida/nucleo/memoria/activo.py), lo que acaba de dar un efecto valioso por el id de su pieza; capacidad Regulacion.AMPLITUD_ACCION (4), la borran un efecto nulo y el sueño. La lee Valoracion (nutritivo). Ablación: MemoriaTrabajo.ACTIVA"
+analogo = { es = "Memoria de trabajo: la actividad persistente de la corteza prefrontal que mantiene lo recién relevante durante una demora (Funahashi, Bruce y Goldman-Rakic) y sesga hacia ello la competición entre estímulos (Desimone y Duncan)", en = "Working memory: persistent prefrontal activity that holds what has just become relevant across a delay (Funahashi, Bruce and Goldman-Rakic) and biases competition between stimuli towards it (Desimone and Duncan)" }
+descripcion = { es = "Recuerda, durante un rato, qué cosas concretas acaban de alimentarlo (hasta cuatro, las más recientes), para que esas valgan más que otras iguales; las olvida si dejan de alimentarlo o al dormir.", en = "For a while, it remembers which particular things have just fed it (up to four, the most recent), so that those are worth more than identical ones; it forgets them if they stop feeding it or when it sleeps." }
+
+[[componente]]
 nombre = "Tribunal"
 tipo = "componente"
 clase = "general"

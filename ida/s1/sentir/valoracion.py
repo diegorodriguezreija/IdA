@@ -9,6 +9,10 @@ cada pieza ``Exterocepcion``, lo que el organismo valora de ella, salvo los rasg
   UTIL. «Creer» es lo mismo que para el peligro (``Memoria.peligrosa``): la proposición existe, no está refutada y su
   confianza es ≥ 0,5. La memoria junta lo que declara el manual (al nacer, por ``Memoria.aplicar_manual``) y lo que
   enseña la experiencia (comer con éxito confirma NUTRITIVO; coger o usar con éxito, UTIL). Sin memoria, nada.
+  **Lo activo** (memoria de trabajo; fase 2, paso 2): si la pieza tiene una entrada de NUTRITIVO en la sección «activo»
+  de la Memoria (su dueño es ``MemoriaTrabajo``), de su misma clase, ``nutritivo`` = v + (1 − v)·a, con v el valor por
+  clase de arriba y a la activación de la entrada (por recencia). Lo que acaba de alimentar vale más que lo igual que no;
+  con v = 0, vale a. Una entrada de otra clase no se aplica. Solo NUTRITIVO en este paso (no ``recurso``).
 - **lugares**, solo si el cuerpo da espacio (``Cuerpo.con_espacio``, D10); sin espacio no se tocan:
   - ``nutritivo``: el gradiente de aproximación a lo nutritivo a la vista. El máximo, entre las cosas con
     ``nutritivo`` > 0,1 de las que el lugar acerca, de ``nutritivo · (1 − distancia / Escala.alcance_gradiente)``;
@@ -34,6 +38,7 @@ Parámetros (D18), con dueño en este Componente salvo el alcance, que es escala
 from typing import Any, Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.activo import Activo
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
@@ -82,12 +87,21 @@ class Valoracion(Componente):
         motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
         return sum(motor.ejecutadas.values()) if motor is not None else 0
 
+    @staticmethod
+    def activas(ctx: Contexto) -> Dict[str, Tuple[str, float]]:
+        """Lo activo de NUTRITIVO (sección «activo», lectura libre, D7): id -> (clase, activación); vacío sin la sección."""
+        if not ctx.memoria.tiene_seccion("activo"):
+            return {}
+        almacen = ctx.memoria.seccion("activo")
+        return almacen.activaciones(Relacion.NUTRITIVO) if isinstance(almacen, Activo) and len(almacen) else {}
+
     def reactiva(self, ctx: Contexto) -> None:
         declarados = set(ctx.perfil.rasgos_declarados)
         piezas = list(ctx.onda.ev("Exterocepcion").values())
         lugares: List[Pieza] = []
         valorar = [r for r in ("nutritivo", "recurso") if r not in declarados]
         creencias: Dict[str, Dict[str, float]] = {}
+        activas = self.activas(ctx) if "nutritivo" in valorar else {}
         for p in piezas:
             rasgos = p.carga.get("rasgos", {})
             if rasgos.get("lugar", 0.0) >= 0.5:
@@ -104,6 +118,11 @@ class Valoracion(Componente):
                 if "recurso" in valorar:
                     valores["recurso"] = self.VALOR_RECURSO if self.cree(ctx, clase, Relacion.UTIL) else 0.0
                 creencias[clase] = valores
+            if activas:
+                entrada = activas.get(p.id)
+                if entrada is not None and entrada[0] == clase:   # regla b): solo sobre una pieza de la misma clase
+                    v = valores["nutritivo"]
+                    valores = {**valores, "nutritivo": v + (1.0 - v) * entrada[1]}
             self.modificar(ctx, p, carga={"rasgos": _ordenados(rasgos, valores, ORDEN_COSA)})
         if ctx.espacio.con_espacio:
             self._lugares(ctx, piezas, lugares, declarados)
