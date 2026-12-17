@@ -1,0 +1,9932 @@
+{
+ "modo": "encendido",
+ "latidos": [
+  [
+   1,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 79.5,
+    "descanso": 89.7,
+    "dopamina": 35.0,
+    "energia": 89.8,
+    "estres": 0.185,
+    "placer": 19.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   2,
+   "COMER",
+   "Bosque/brote_0.txt",
+   {
+    "alimentacion": 87.0,
+    "descanso": 89.4,
+    "dopamina": 35.0,
+    "energia": 90.1,
+    "estres": 0.194,
+    "placer": 34.0,
+    "vitalidad": 100.0
+   },
+   22
+  ],
+  [
+   3,
+   "COMER",
+   "Bosque/brote_1.txt",
+   {
+    "alimentacion": 94.5,
+    "descanso": 89.1,
+    "dopamina": 35.0,
+    "energia": 90.4,
+    "estres": 0.201,
+    "placer": 49.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   4,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 94.0,
+    "descanso": 88.8,
+    "dopamina": 35.0,
+    "energia": 90.2,
+    "estres": 0.141,
+    "placer": 48.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   5,
+   "COMER",
+   "Bosque/Cueva/Amanita_phalloides.brote",
+   {
+    "alimentacion": 89.5,
+    "descanso": 88.5,
+    "dopamina": 35.0,
+    "energia": 90.5,
+    "estres": 0.167,
+    "placer": 47.0,
+    "vitalidad": 90.0
+   },
+   29
+  ],
+  [
+   6,
+   "COMER",
+   "Bosque/Cueva/Atropa_belladonna.brote",
+   {
+    "alimentacion": 85.0,
+    "descanso": 88.2,
+    "dopamina": 35.0,
+    "energia": 90.8,
+    "estres": 0.185,
+    "placer": 46.0,
+    "vitalidad": 80.5
+   },
+   31
+  ],
+  [
+   7,
+   "COMER",
+   "Bosque/Cueva/Vaccinium_myrtillus.fruto",
+   {
+    "alimentacion": 92.5,
+    "descanso": 87.9,
+    "dopamina": 35.0,
+    "energia": 91.1,
+    "estres": 0.133,
+    "placer": 61.0,
+    "vitalidad": 81.0
+   },
+   33
+  ],
+  [
+   8,
+   "COMER",
+   "Bosque/Cueva/Vaccinium_myrtillus.fruto",
+   {
+    "alimentacion": 100.0,
+    "descanso": 87.6,
+    "dopamina": 35.0,
+    "energia": 91.4,
+    "estres": 0.115,
+    "placer": 76.0,
+    "vitalidad": 81.5
+   },
+   34
+  ],
+  [
+   9,
+   "COGER",
+   "Bosque/Cueva/cristal_resonante.env",
+   {
+    "alimentacion": 99.5,
+    "descanso": 87.3,
+    "dopamina": 35.0,
+    "energia": 91.7,
+    "estres": 0.148,
+    "placer": 75.0,
+    "vitalidad": 82.0
+   },
+   34
+  ],
+  [
+   10,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 98.7,
+    "descanso": 87.0,
+    "dopamina": 35.0,
+    "energia": 91.5,
+    "estres": 0.172,
+    "placer": 74.0,
+    "vitalidad": 82.5
+   },
+   28
+  ],
+  [
+   11,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 97.9,
+    "descanso": 86.7,
+    "dopamina": 35.0,
+    "energia": 91.3,
+    "estres": 0.12,
+    "placer": 73.0,
+    "vitalidad": 83.0
+   },
+   9
+  ],
+  [
+   12,
+   "MOVER",
+   "Montaña",
+   {
+    "alimentacion": 97.1,
+    "descanso": 86.4,
+    "dopamina": 35.0,
+    "energia": 91.1,
+    "estres": 0.234,
+    "placer": 72.0,
+    "vitalidad": 83.5
+   },
+   8
+  ],
+  [
+   13,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.3,
+    "descanso": 86.1,
+    "dopamina": 35.0,
+    "energia": 91.4,
+    "estres": 0.314,
+    "placer": 71.0,
+    "vitalidad": 84.0
+   },
+   17
+  ],
+  [
+   14,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 95.5,
+    "descanso": 85.8,
+    "dopamina": 35.0,
+    "energia": 91.7,
+    "estres": 0.37,
+    "placer": 70.0,
+    "vitalidad": 84.5
+   },
+   17
+  ],
+  [
+   15,
+   "COMER",
+   "Montaña/Conium_maculatum.brote",
+   {
+    "alimentacion": 90.7,
+    "descanso": 85.5,
+    "dopamina": 35.0,
+    "energia": 92.0,
+    "estres": 0.409,
+    "placer": 69.0,
+    "vitalidad": 75.0
+   },
+   17
+  ],
+  [
+   16,
+   "COMER",
+   "Montaña/brote_0.txt",
+   {
+    "alimentacion": 97.9,
+    "descanso": 85.2,
+    "dopamina": 35.0,
+    "energia": 92.3,
+    "estres": 0.293,
+    "placer": 84.0,
+    "vitalidad": 75.5
+   },
+   19
+  ],
+  [
+   17,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 97.1,
+    "descanso": 84.9,
+    "dopamina": 35.0,
+    "energia": 92.6,
+    "estres": 0.355,
+    "placer": 83.0,
+    "vitalidad": 76.0
+   },
+   11
+  ],
+  [
+   18,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.3,
+    "descanso": 84.6,
+    "dopamina": 35.0,
+    "energia": 92.9,
+    "estres": 0.399,
+    "placer": 82.0,
+    "vitalidad": 76.5
+   },
+   11
+  ],
+  [
+   19,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 95.5,
+    "descanso": 84.3,
+    "dopamina": 35.0,
+    "energia": 93.2,
+    "estres": 0.429,
+    "placer": 81.0,
+    "vitalidad": 77.0
+   },
+   11
+  ],
+  [
+   20,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 94.7,
+    "descanso": 84.0,
+    "dopamina": 35.0,
+    "energia": 93.0,
+    "estres": 0.45,
+    "placer": 80.0,
+    "vitalidad": 77.5
+   },
+   11
+  ],
+  [
+   21,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 93.9,
+    "descanso": 83.7,
+    "dopamina": 35.0,
+    "energia": 92.8,
+    "estres": 0.465,
+    "placer": 79.0,
+    "vitalidad": 78.0
+   },
+   8
+  ],
+  [
+   22,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 93.1,
+    "descanso": 83.4,
+    "dopamina": 35.0,
+    "energia": 92.6,
+    "estres": 0.394,
+    "placer": 78.0,
+    "vitalidad": 78.5
+   },
+   17
+  ],
+  [
+   23,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 92.3,
+    "descanso": 83.1,
+    "dopamina": 35.0,
+    "energia": 92.4,
+    "estres": 0.426,
+    "placer": 77.0,
+    "vitalidad": 79.0
+   },
+   8
+  ],
+  [
+   24,
+   "ATACAR",
+   "Llanura/depredador_92.exe",
+   {
+    "alimentacion": 91.5,
+    "descanso": 82.8,
+    "dopamina": 35.0,
+    "energia": 90.7,
+    "estres": 0.568,
+    "placer": 76.0,
+    "vitalidad": 79.5
+   },
+   31
+  ],
+  [
+   25,
+   "COMER",
+   "Llanura/brote_0.txt",
+   {
+    "alimentacion": 98.7,
+    "descanso": 82.5,
+    "dopamina": 35.0,
+    "energia": 91.0,
+    "estres": 0.264,
+    "placer": 91.0,
+    "vitalidad": 80.0
+   },
+   24
+  ],
+  [
+   26,
+   "MOVER",
+   "Llanura/Valle",
+   {
+    "alimentacion": 97.9,
+    "descanso": 82.2,
+    "dopamina": 35.0,
+    "energia": 90.8,
+    "estres": 0.249,
+    "placer": 90.0,
+    "vitalidad": 80.5
+   },
+   17
+  ],
+  [
+   27,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 97.1,
+    "descanso": 81.9,
+    "dopamina": 35.0,
+    "energia": 90.6,
+    "estres": 0.243,
+    "placer": 89.0,
+    "vitalidad": 81.0
+   },
+   11
+  ],
+  [
+   28,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 96.3,
+    "descanso": 81.6,
+    "dopamina": 35.0,
+    "energia": 90.4,
+    "estres": 0.235,
+    "placer": 88.0,
+    "vitalidad": 81.5
+   },
+   17
+  ],
+  [
+   29,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 95.5,
+    "descanso": 81.3,
+    "dopamina": 35.0,
+    "energia": 90.2,
+    "estres": 0.314,
+    "placer": 87.0,
+    "vitalidad": 82.0
+   },
+   8
+  ],
+  [
+   30,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 94.7,
+    "descanso": 81.0,
+    "dopamina": 35.0,
+    "energia": 90.0,
+    "estres": 0.22,
+    "placer": 86.0,
+    "vitalidad": 82.5
+   },
+   9
+  ],
+  [
+   31,
+   "COMER",
+   "Bosque/Cueva/Vaccinium_myrtillus.fruto",
+   {
+    "alimentacion": 100.0,
+    "descanso": 80.7,
+    "dopamina": 35.0,
+    "energia": 90.3,
+    "estres": 0.145,
+    "placer": 100.0,
+    "vitalidad": 83.0
+   },
+   36
+  ],
+  [
+   32,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 99.2,
+    "descanso": 80.4,
+    "dopamina": 35.0,
+    "energia": 90.1,
+    "estres": 0.17,
+    "placer": 99.0,
+    "vitalidad": 83.5
+   },
+   35
+  ],
+  [
+   33,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 98.4,
+    "descanso": 80.1,
+    "dopamina": 35.0,
+    "energia": 89.9,
+    "estres": 0.119,
+    "placer": 98.0,
+    "vitalidad": 84.0
+   },
+   9
+  ],
+  [
+   34,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 97.6,
+    "descanso": 79.8,
+    "dopamina": 35.0,
+    "energia": 90.2,
+    "estres": 0.233,
+    "placer": 97.0,
+    "vitalidad": 84.5
+   },
+   8
+  ],
+  [
+   35,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.8,
+    "descanso": 79.5,
+    "dopamina": 35.0,
+    "energia": 90.5,
+    "estres": 0.313,
+    "placer": 96.0,
+    "vitalidad": 85.0
+   },
+   8
+  ],
+  [
+   36,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.0,
+    "descanso": 79.2,
+    "dopamina": 35.0,
+    "energia": 90.8,
+    "estres": 0.369,
+    "placer": 95.0,
+    "vitalidad": 85.5
+   },
+   8
+  ],
+  [
+   37,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 95.2,
+    "descanso": 78.9,
+    "dopamina": 35.0,
+    "energia": 91.1,
+    "estres": 0.408,
+    "placer": 94.0,
+    "vitalidad": 86.0
+   },
+   8
+  ],
+  [
+   38,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 94.4,
+    "descanso": 78.6,
+    "dopamina": 35.0,
+    "energia": 90.9,
+    "estres": 0.436,
+    "placer": 93.0,
+    "vitalidad": 86.5
+   },
+   8
+  ],
+  [
+   39,
+   "COMER",
+   "Llanura/brote_1.txt",
+   {
+    "alimentacion": 100.0,
+    "descanso": 78.3,
+    "dopamina": 35.0,
+    "energia": 91.2,
+    "estres": 0.217,
+    "placer": 100.0,
+    "vitalidad": 87.0
+   },
+   17
+  ],
+  [
+   40,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 99.2,
+    "descanso": 78.0,
+    "dopamina": 35.0,
+    "energia": 91.0,
+    "estres": 0.217,
+    "placer": 99.0,
+    "vitalidad": 87.5
+   },
+   10
+  ],
+  [
+   41,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 98.4,
+    "descanso": 77.7,
+    "dopamina": 35.0,
+    "energia": 91.3,
+    "estres": 0.302,
+    "placer": 98.0,
+    "vitalidad": 88.0
+   },
+   8
+  ],
+  [
+   42,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 97.6,
+    "descanso": 77.4,
+    "dopamina": 35.0,
+    "energia": 91.6,
+    "estres": 0.361,
+    "placer": 97.0,
+    "vitalidad": 88.5
+   },
+   8
+  ],
+  [
+   43,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.8,
+    "descanso": 77.1,
+    "dopamina": 35.0,
+    "energia": 91.9,
+    "estres": 0.403,
+    "placer": 96.0,
+    "vitalidad": 89.0
+   },
+   8
+  ],
+  [
+   44,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 96.0,
+    "descanso": 76.8,
+    "dopamina": 35.0,
+    "energia": 92.2,
+    "estres": 0.432,
+    "placer": 95.0,
+    "vitalidad": 89.5
+   },
+   8
+  ],
+  [
+   45,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 95.2,
+    "descanso": 76.5,
+    "dopamina": 35.0,
+    "energia": 92.5,
+    "estres": 0.452,
+    "placer": 94.0,
+    "vitalidad": 90.0
+   },
+   8
+  ],
+  [
+   46,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 94.4,
+    "descanso": 76.2,
+    "dopamina": 35.0,
+    "energia": 92.3,
+    "estres": 0.467,
+    "placer": 93.0,
+    "vitalidad": 90.5
+   },
+   8
+  ],
+  [
+   47,
+   "COMER",
+   "Llanura/brote_2.txt",
+   {
+    "alimentacion": 100.0,
+    "descanso": 75.9,
+    "dopamina": 35.0,
+    "energia": 92.6,
+    "estres": 0.228,
+    "placer": 100.0,
+    "vitalidad": 91.0
+   },
+   10
+  ],
+  [
+   48,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 99.2,
+    "descanso": 75.6,
+    "dopamina": 35.0,
+    "energia": 92.4,
+    "estres": 0.16,
+    "placer": 99.0,
+    "vitalidad": 91.5
+   },
+   2
+  ],
+  [
+   49,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 98.4,
+    "descanso": 75.3,
+    "dopamina": 35.0,
+    "energia": 92.2,
+    "estres": 0.262,
+    "placer": 98.0,
+    "vitalidad": 92.0
+   },
+   8
+  ],
+  [
+   50,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 97.6,
+    "descanso": 75.0,
+    "dopamina": 35.0,
+    "energia": 92.0,
+    "estres": 0.183,
+    "placer": 97.0,
+    "vitalidad": 92.5
+   },
+   9
+  ],
+  [
+   51,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 96.8,
+    "descanso": 74.7,
+    "dopamina": 35.0,
+    "energia": 91.8,
+    "estres": 0.196,
+    "placer": 96.0,
+    "vitalidad": 93.0
+   },
+   35
+  ],
+  [
+   52,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 96.0,
+    "descanso": 74.4,
+    "dopamina": 35.0,
+    "energia": 91.6,
+    "estres": 0.138,
+    "placer": 95.0,
+    "vitalidad": 93.5
+   },
+   9
+  ],
+  [
+   53,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 95.2,
+    "descanso": 74.1,
+    "dopamina": 35.0,
+    "energia": 91.4,
+    "estres": 0.246,
+    "placer": 94.0,
+    "vitalidad": 94.0
+   },
+   8
+  ],
+  [
+   54,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 94.4,
+    "descanso": 73.8,
+    "dopamina": 35.0,
+    "energia": 91.2,
+    "estres": 0.172,
+    "placer": 93.0,
+    "vitalidad": 94.5
+   },
+   9
+  ],
+  [
+   55,
+   "COMER",
+   "Bosque/Cueva/brote_25.txt",
+   {
+    "alimentacion": 100.0,
+    "descanso": 73.5,
+    "dopamina": 35.0,
+    "energia": 91.5,
+    "estres": 0.129,
+    "placer": 100.0,
+    "vitalidad": 95.0
+   },
+   35
+  ],
+  [
+   56,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 99.2,
+    "descanso": 73.2,
+    "dopamina": 35.0,
+    "energia": 91.3,
+    "estres": 0.158,
+    "placer": 99.0,
+    "vitalidad": 95.5
+   },
+   27
+  ],
+  [
+   57,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 98.4,
+    "descanso": 72.9,
+    "dopamina": 35.0,
+    "energia": 91.6,
+    "estres": 0.111,
+    "placer": 98.0,
+    "vitalidad": 96.0
+   },
+   9
+  ],
+  [
+   58,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 97.6,
+    "descanso": 72.6,
+    "dopamina": 35.0,
+    "energia": 91.9,
+    "estres": 0.077,
+    "placer": 97.0,
+    "vitalidad": 96.5
+   },
+   9
+  ],
+  [
+   59,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 96.8,
+    "descanso": 72.3,
+    "dopamina": 35.0,
+    "energia": 92.2,
+    "estres": 0.054,
+    "placer": 96.0,
+    "vitalidad": 97.0
+   },
+   9
+  ],
+  [
+   60,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 96.0,
+    "descanso": 72.0,
+    "dopamina": 35.0,
+    "energia": 92.5,
+    "estres": 0.038,
+    "placer": 95.0,
+    "vitalidad": 97.5
+   },
+   9
+  ],
+  [
+   61,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 95.2,
+    "descanso": 71.7,
+    "dopamina": 35.0,
+    "energia": 92.8,
+    "estres": 0.027,
+    "placer": 94.0,
+    "vitalidad": 98.0
+   },
+   9
+  ],
+  [
+   62,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 94.4,
+    "descanso": 71.4,
+    "dopamina": 35.0,
+    "energia": 93.1,
+    "estres": 0.019,
+    "placer": 93.0,
+    "vitalidad": 98.5
+   },
+   9
+  ],
+  [
+   63,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 93.6,
+    "descanso": 71.1,
+    "dopamina": 35.0,
+    "energia": 93.4,
+    "estres": 0.013,
+    "placer": 92.0,
+    "vitalidad": 99.0
+   },
+   9
+  ],
+  [
+   64,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 92.8,
+    "descanso": 70.8,
+    "dopamina": 35.0,
+    "energia": 93.7,
+    "estres": 0.009,
+    "placer": 91.0,
+    "vitalidad": 99.5
+   },
+   9
+  ],
+  [
+   65,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 92.0,
+    "descanso": 70.5,
+    "dopamina": 35.0,
+    "energia": 94.0,
+    "estres": 0.006,
+    "placer": 90.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   66,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 91.2,
+    "descanso": 70.2,
+    "dopamina": 35.0,
+    "energia": 94.3,
+    "estres": 0.004,
+    "placer": 89.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   67,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 90.4,
+    "descanso": 69.9,
+    "dopamina": 35.0,
+    "energia": 94.6,
+    "estres": 0.003,
+    "placer": 88.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   68,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 89.6,
+    "descanso": 69.6,
+    "dopamina": 35.0,
+    "energia": 94.9,
+    "estres": 0.002,
+    "placer": 87.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   69,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 88.8,
+    "descanso": 69.3,
+    "dopamina": 35.0,
+    "energia": 95.2,
+    "estres": 0.002,
+    "placer": 86.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   70,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 88.0,
+    "descanso": 69.0,
+    "dopamina": 35.0,
+    "energia": 95.5,
+    "estres": 0.001,
+    "placer": 85.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   71,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 87.2,
+    "descanso": 68.7,
+    "dopamina": 35.0,
+    "energia": 95.8,
+    "estres": 0.001,
+    "placer": 84.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   72,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 86.4,
+    "descanso": 68.4,
+    "dopamina": 35.0,
+    "energia": 96.1,
+    "estres": 0.001,
+    "placer": 83.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   73,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 85.6,
+    "descanso": 68.1,
+    "dopamina": 35.0,
+    "energia": 96.4,
+    "estres": 0.0,
+    "placer": 82.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   74,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 84.8,
+    "descanso": 67.8,
+    "dopamina": 35.0,
+    "energia": 96.7,
+    "estres": 0.0,
+    "placer": 81.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   75,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 84.0,
+    "descanso": 67.5,
+    "dopamina": 35.0,
+    "energia": 97.0,
+    "estres": 0.0,
+    "placer": 80.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   76,
+   "COMER",
+   "Bosque/brote_75.txt",
+   {
+    "alimentacion": 91.2,
+    "descanso": 67.2,
+    "dopamina": 35.0,
+    "energia": 97.3,
+    "estres": 0.065,
+    "placer": 95.0,
+    "vitalidad": 100.0
+   },
+   17
+  ],
+  [
+   77,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 90.4,
+    "descanso": 66.9,
+    "dopamina": 35.0,
+    "energia": 97.1,
+    "estres": 0.045,
+    "placer": 94.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   78,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 89.6,
+    "descanso": 66.6,
+    "dopamina": 35.0,
+    "energia": 96.9,
+    "estres": 0.182,
+    "placer": 93.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   79,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 88.8,
+    "descanso": 66.3,
+    "dopamina": 35.0,
+    "energia": 96.7,
+    "estres": 0.127,
+    "placer": 92.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   80,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 88.0,
+    "descanso": 66.0,
+    "dopamina": 35.0,
+    "energia": 96.5,
+    "estres": 0.239,
+    "placer": 91.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   81,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 87.2,
+    "descanso": 65.7,
+    "dopamina": 35.0,
+    "energia": 96.3,
+    "estres": 0.167,
+    "placer": 90.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   82,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 86.4,
+    "descanso": 65.4,
+    "dopamina": 35.0,
+    "energia": 96.6,
+    "estres": 0.267,
+    "placer": 89.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   83,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 85.6,
+    "descanso": 65.1,
+    "dopamina": 35.0,
+    "energia": 96.9,
+    "estres": 0.337,
+    "placer": 88.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   84,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 84.8,
+    "descanso": 64.8,
+    "dopamina": 35.0,
+    "energia": 97.2,
+    "estres": 0.386,
+    "placer": 87.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   85,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 84.0,
+    "descanso": 64.5,
+    "dopamina": 35.0,
+    "energia": 97.5,
+    "estres": 0.42,
+    "placer": 86.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   86,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 83.2,
+    "descanso": 64.2,
+    "dopamina": 35.0,
+    "energia": 97.8,
+    "estres": 0.444,
+    "placer": 85.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   87,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 82.4,
+    "descanso": 63.9,
+    "dopamina": 35.0,
+    "energia": 98.1,
+    "estres": 0.461,
+    "placer": 84.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   88,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 81.6,
+    "descanso": 63.6,
+    "dopamina": 35.0,
+    "energia": 98.4,
+    "estres": 0.473,
+    "placer": 83.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   89,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 80.8,
+    "descanso": 63.3,
+    "dopamina": 35.0,
+    "energia": 98.7,
+    "estres": 0.481,
+    "placer": 82.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   90,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 80.0,
+    "descanso": 63.0,
+    "dopamina": 35.0,
+    "energia": 99.0,
+    "estres": 0.487,
+    "placer": 81.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   91,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 79.2,
+    "descanso": 62.7,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.491,
+    "placer": 80.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   92,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 78.4,
+    "descanso": 62.4,
+    "dopamina": 35.0,
+    "energia": 99.6,
+    "estres": 0.493,
+    "placer": 79.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   93,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 77.6,
+    "descanso": 62.1,
+    "dopamina": 35.0,
+    "energia": 99.9,
+    "estres": 0.495,
+    "placer": 78.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   94,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 76.8,
+    "descanso": 61.8,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.497,
+    "placer": 77.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   95,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 76.0,
+    "descanso": 61.5,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.348,
+    "placer": 76.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   96,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 75.2,
+    "descanso": 61.2,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.393,
+    "placer": 75.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   97,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 74.4,
+    "descanso": 60.9,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.275,
+    "placer": 74.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   98,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 73.6,
+    "descanso": 60.6,
+    "dopamina": 35.0,
+    "energia": 98.7,
+    "estres": 0.343,
+    "placer": 73.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   99,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 72.8,
+    "descanso": 60.3,
+    "dopamina": 35.0,
+    "energia": 99.0,
+    "estres": 0.24,
+    "placer": 72.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   100,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 72.0,
+    "descanso": 60.0,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.168,
+    "placer": 71.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   101,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 71.2,
+    "descanso": 59.7,
+    "dopamina": 35.0,
+    "energia": 99.6,
+    "estres": 0.118,
+    "placer": 70.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   102,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 70.4,
+    "descanso": 59.4,
+    "dopamina": 35.0,
+    "energia": 99.9,
+    "estres": 0.082,
+    "placer": 69.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   103,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 69.6,
+    "descanso": 59.1,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.058,
+    "placer": 68.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   104,
+   "COMER",
+   "brote_100.txt",
+   {
+    "alimentacion": 76.8,
+    "descanso": 58.8,
+    "dopamina": 35.0,
+    "energia": 99.8,
+    "estres": 0.17,
+    "placer": 83.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   105,
+   "MOVER",
+   "Montaña",
+   {
+    "alimentacion": 76.0,
+    "descanso": 58.5,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.269,
+    "placer": 82.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   106,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 75.2,
+    "descanso": 58.2,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.338,
+    "placer": 81.0,
+    "vitalidad": 100.0
+   },
+   11
+  ],
+  [
+   107,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 74.4,
+    "descanso": 57.9,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.387,
+    "placer": 80.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   108,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 73.6,
+    "descanso": 57.6,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.339,
+    "placer": 79.0,
+    "vitalidad": 100.0
+   },
+   17
+  ],
+  [
+   109,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 72.8,
+    "descanso": 57.3,
+    "dopamina": 35.0,
+    "energia": 98.7,
+    "estres": 0.387,
+    "placer": 78.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   110,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 72.0,
+    "descanso": 57.0,
+    "dopamina": 35.0,
+    "energia": 99.0,
+    "estres": 0.271,
+    "placer": 77.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   111,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 71.2,
+    "descanso": 56.7,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.19,
+    "placer": 76.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   112,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 70.4,
+    "descanso": 56.4,
+    "dopamina": 35.0,
+    "energia": 99.6,
+    "estres": 0.133,
+    "placer": 75.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   113,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 69.6,
+    "descanso": 56.1,
+    "dopamina": 35.0,
+    "energia": 99.9,
+    "estres": 0.093,
+    "placer": 74.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   114,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 68.8,
+    "descanso": 55.8,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.065,
+    "placer": 73.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   115,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 68.0,
+    "descanso": 55.5,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.046,
+    "placer": 72.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   116,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 67.2,
+    "descanso": 55.2,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.032,
+    "placer": 71.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   117,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 66.4,
+    "descanso": 54.9,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.022,
+    "placer": 70.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   118,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 65.6,
+    "descanso": 54.6,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.016,
+    "placer": 69.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   119,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 64.8,
+    "descanso": 54.3,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.011,
+    "placer": 68.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   120,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 64.0,
+    "descanso": 54.0,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.008,
+    "placer": 67.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   121,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 63.2,
+    "descanso": 53.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.005,
+    "placer": 66.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   122,
+   "COGER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 62.4,
+    "descanso": 53.4,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.004,
+    "placer": 65.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   123,
+   "COMER",
+   "Bosque/cristal_resonante.env",
+   {
+    "alimentacion": 61.6,
+    "descanso": 53.1,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.003,
+    "placer": 64.0,
+    "vitalidad": 100.0
+   },
+   9
+  ],
+  [
+   124,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 60.8,
+    "descanso": 52.8,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.002,
+    "placer": 63.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   125,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 60.0,
+    "descanso": 52.5,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.151,
+    "placer": 62.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   126,
+   "MOVER",
+   "Llanura/Valle",
+   {
+    "alimentacion": 59.2,
+    "descanso": 52.2,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.106,
+    "placer": 61.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   127,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 58.4,
+    "descanso": 51.9,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.176,
+    "placer": 60.0,
+    "vitalidad": 100.0
+   },
+   11
+  ],
+  [
+   128,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 57.6,
+    "descanso": 51.6,
+    "dopamina": 35.0,
+    "energia": 98.7,
+    "estres": 0.123,
+    "placer": 59.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   129,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 56.8,
+    "descanso": 51.3,
+    "dopamina": 35.0,
+    "energia": 98.5,
+    "estres": 0.236,
+    "placer": 58.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   130,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 56.0,
+    "descanso": 51.0,
+    "dopamina": 35.0,
+    "energia": 98.3,
+    "estres": 0.165,
+    "placer": 57.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   131,
+   "COMER",
+   "musgo_suave.env",
+   {
+    "alimentacion": 55.2,
+    "descanso": 50.7,
+    "dopamina": 35.0,
+    "energia": 98.6,
+    "estres": 0.266,
+    "placer": 56.0,
+    "vitalidad": 100.0
+   },
+   8
+  ],
+  [
+   132,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 54.4,
+    "descanso": 50.4,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.336,
+    "placer": 55.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   133,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 53.6,
+    "descanso": 50.1,
+    "dopamina": 35.0,
+    "energia": 99.2,
+    "estres": 0.385,
+    "placer": 54.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   134,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 52.8,
+    "descanso": 49.8,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.42,
+    "placer": 53.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   135,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 52.0,
+    "descanso": 49.5,
+    "dopamina": 35.0,
+    "energia": 99.8,
+    "estres": 0.444,
+    "placer": 52.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   136,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 51.2,
+    "descanso": 49.2,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.461,
+    "placer": 51.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   137,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 50.4,
+    "descanso": 48.9,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.472,
+    "placer": 50.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   138,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 49.6,
+    "descanso": 48.6,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.481,
+    "placer": 49.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   139,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 48.8,
+    "descanso": 48.3,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.486,
+    "placer": 48.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   140,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 48.0,
+    "descanso": 48.0,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.491,
+    "placer": 47.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   141,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 47.2,
+    "descanso": 47.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.493,
+    "placer": 46.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   142,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 46.4,
+    "descanso": 47.4,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.495,
+    "placer": 45.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   143,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 45.6,
+    "descanso": 47.1,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.497,
+    "placer": 44.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   144,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 44.8,
+    "descanso": 46.8,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.348,
+    "placer": 43.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   145,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 44.0,
+    "descanso": 46.5,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.393,
+    "placer": 42.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   146,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 43.2,
+    "descanso": 46.2,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.275,
+    "placer": 41.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   147,
+   "COMER",
+   "Bosque/Cueva/Vaccinium_myrtillus.fruto",
+   {
+    "alimentacion": 50.4,
+    "descanso": 45.9,
+    "dopamina": 35.0,
+    "energia": 99.2,
+    "estres": 0.342,
+    "placer": 56.0,
+    "vitalidad": 100.0
+   },
+   27
+  ],
+  [
+   148,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 49.6,
+    "descanso": 45.6,
+    "dopamina": 35.0,
+    "energia": 99.0,
+    "estres": 0.367,
+    "placer": 55.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   149,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 48.8,
+    "descanso": 45.3,
+    "dopamina": 35.0,
+    "energia": 98.8,
+    "estres": 0.257,
+    "placer": 54.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   150,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 48.0,
+    "descanso": 45.0,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.33,
+    "placer": 53.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   151,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 47.2,
+    "descanso": 44.7,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.381,
+    "placer": 52.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   152,
+   "COMER",
+   "Bosque/brote_150.txt",
+   {
+    "alimentacion": 54.4,
+    "descanso": 44.4,
+    "dopamina": 35.0,
+    "energia": 99.2,
+    "estres": 0.264,
+    "placer": 67.0,
+    "vitalidad": 100.0
+   },
+   10
+  ],
+  [
+   153,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 53.6,
+    "descanso": 44.1,
+    "dopamina": 35.0,
+    "energia": 99.0,
+    "estres": 0.185,
+    "placer": 66.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   154,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 52.8,
+    "descanso": 43.8,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.279,
+    "placer": 65.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   155,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 52.0,
+    "descanso": 43.5,
+    "dopamina": 35.0,
+    "energia": 99.6,
+    "estres": 0.345,
+    "placer": 64.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   156,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 51.2,
+    "descanso": 43.2,
+    "dopamina": 35.0,
+    "energia": 99.9,
+    "estres": 0.392,
+    "placer": 63.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   157,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 50.4,
+    "descanso": 42.9,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.424,
+    "placer": 62.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   158,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 49.6,
+    "descanso": 42.6,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.447,
+    "placer": 61.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   159,
+   "MOVER",
+   "Llanura",
+   {
+    "alimentacion": 48.8,
+    "descanso": 42.3,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.463,
+    "placer": 60.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   160,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 48.0,
+    "descanso": 42.0,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.324,
+    "placer": 59.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   161,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 47.2,
+    "descanso": 41.7,
+    "dopamina": 35.0,
+    "energia": 99.6,
+    "estres": 0.377,
+    "placer": 58.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   162,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 46.4,
+    "descanso": 41.4,
+    "dopamina": 35.0,
+    "energia": 99.9,
+    "estres": 0.414,
+    "placer": 57.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   163,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 45.6,
+    "descanso": 41.1,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.44,
+    "placer": 56.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   164,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 44.8,
+    "descanso": 40.8,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.458,
+    "placer": 55.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   165,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 44.0,
+    "descanso": 40.5,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.32,
+    "placer": 54.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   166,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 43.2,
+    "descanso": 40.2,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.371,
+    "placer": 53.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   167,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 42.4,
+    "descanso": 39.9,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.26,
+    "placer": 52.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   168,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 41.6,
+    "descanso": 39.6,
+    "dopamina": 35.0,
+    "energia": 98.7,
+    "estres": 0.333,
+    "placer": 51.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   169,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 40.8,
+    "descanso": 39.3,
+    "dopamina": 35.0,
+    "energia": 98.5,
+    "estres": 0.233,
+    "placer": 50.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   170,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 40.0,
+    "descanso": 39.0,
+    "dopamina": 35.0,
+    "energia": 98.3,
+    "estres": 0.319,
+    "placer": 49.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   171,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 39.2,
+    "descanso": 38.7,
+    "dopamina": 35.0,
+    "energia": 98.1,
+    "estres": 0.223,
+    "placer": 48.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   172,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 38.4,
+    "descanso": 38.4,
+    "dopamina": 35.0,
+    "energia": 97.9,
+    "estres": 0.317,
+    "placer": 47.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   173,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 37.6,
+    "descanso": 38.1,
+    "dopamina": 35.0,
+    "energia": 97.7,
+    "estres": 0.222,
+    "placer": 46.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   174,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 36.8,
+    "descanso": 37.8,
+    "dopamina": 35.0,
+    "energia": 97.5,
+    "estres": 0.32,
+    "placer": 45.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   175,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 36.0,
+    "descanso": 37.5,
+    "dopamina": 35.0,
+    "energia": 97.3,
+    "estres": 0.224,
+    "placer": 44.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   176,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 35.2,
+    "descanso": 37.2,
+    "dopamina": 35.0,
+    "energia": 97.1,
+    "estres": 0.327,
+    "placer": 43.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   177,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 34.4,
+    "descanso": 36.9,
+    "dopamina": 35.0,
+    "energia": 96.9,
+    "estres": 0.229,
+    "placer": 42.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   178,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 33.6,
+    "descanso": 36.6,
+    "dopamina": 35.0,
+    "energia": 96.7,
+    "estres": 0.335,
+    "placer": 41.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   179,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 32.8,
+    "descanso": 36.3,
+    "dopamina": 35.0,
+    "energia": 96.5,
+    "estres": 0.234,
+    "placer": 40.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   180,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 32.0,
+    "descanso": 36.0,
+    "dopamina": 35.0,
+    "energia": 96.3,
+    "estres": 0.343,
+    "placer": 39.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   181,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 31.2,
+    "descanso": 35.7,
+    "dopamina": 35.0,
+    "energia": 96.1,
+    "estres": 0.24,
+    "placer": 38.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   182,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 30.4,
+    "descanso": 35.4,
+    "dopamina": 35.0,
+    "energia": 95.9,
+    "estres": 0.352,
+    "placer": 37.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   183,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 29.6,
+    "descanso": 35.1,
+    "dopamina": 35.0,
+    "energia": 95.7,
+    "estres": 0.246,
+    "placer": 36.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   184,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 28.8,
+    "descanso": 34.8,
+    "dopamina": 35.0,
+    "energia": 95.5,
+    "estres": 0.361,
+    "placer": 35.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   185,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 28.0,
+    "descanso": 34.5,
+    "dopamina": 35.0,
+    "energia": 95.3,
+    "estres": 0.253,
+    "placer": 34.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   186,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 27.2,
+    "descanso": 34.2,
+    "dopamina": 35.0,
+    "energia": 95.1,
+    "estres": 0.37,
+    "placer": 33.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   187,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 26.4,
+    "descanso": 33.9,
+    "dopamina": 35.0,
+    "energia": 94.9,
+    "estres": 0.259,
+    "placer": 32.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   188,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 25.6,
+    "descanso": 33.6,
+    "dopamina": 35.0,
+    "energia": 94.7,
+    "estres": 0.379,
+    "placer": 31.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   189,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 24.8,
+    "descanso": 33.3,
+    "dopamina": 35.0,
+    "energia": 94.5,
+    "estres": 0.265,
+    "placer": 30.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   190,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 24.0,
+    "descanso": 33.0,
+    "dopamina": 35.0,
+    "energia": 94.3,
+    "estres": 0.388,
+    "placer": 29.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   191,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 23.2,
+    "descanso": 32.7,
+    "dopamina": 35.0,
+    "energia": 94.1,
+    "estres": 0.272,
+    "placer": 28.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   192,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 22.4,
+    "descanso": 32.4,
+    "dopamina": 35.0,
+    "energia": 93.9,
+    "estres": 0.398,
+    "placer": 27.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   193,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 21.6,
+    "descanso": 32.1,
+    "dopamina": 35.0,
+    "energia": 93.7,
+    "estres": 0.278,
+    "placer": 26.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   194,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 20.8,
+    "descanso": 31.8,
+    "dopamina": 35.0,
+    "energia": 93.5,
+    "estres": 0.407,
+    "placer": 25.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   195,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 20.0,
+    "descanso": 31.5,
+    "dopamina": 35.0,
+    "energia": 93.3,
+    "estres": 0.285,
+    "placer": 24.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   196,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 19.2,
+    "descanso": 31.2,
+    "dopamina": 35.0,
+    "energia": 91.8,
+    "estres": 0.416,
+    "placer": 23.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   197,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 18.4,
+    "descanso": 30.9,
+    "dopamina": 35.0,
+    "energia": 90.3,
+    "estres": 0.291,
+    "placer": 22.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   198,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 17.6,
+    "descanso": 30.6,
+    "dopamina": 35.0,
+    "energia": 88.8,
+    "estres": 0.425,
+    "placer": 21.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   199,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 16.8,
+    "descanso": 30.3,
+    "dopamina": 35.0,
+    "energia": 87.3,
+    "estres": 0.298,
+    "placer": 20.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   200,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 16.0,
+    "descanso": 30.0,
+    "dopamina": 35.0,
+    "energia": 85.8,
+    "estres": 0.434,
+    "placer": 19.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   201,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 15.2,
+    "descanso": 29.7,
+    "dopamina": 35.0,
+    "energia": 84.3,
+    "estres": 0.304,
+    "placer": 18.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   202,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 14.4,
+    "descanso": 29.4,
+    "dopamina": 35.0,
+    "energia": 82.8,
+    "estres": 0.451,
+    "placer": 17.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   203,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 13.6,
+    "descanso": 29.1,
+    "dopamina": 35.0,
+    "energia": 81.3,
+    "estres": 0.557,
+    "placer": 16.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   204,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 12.8,
+    "descanso": 28.8,
+    "dopamina": 35.0,
+    "energia": 79.8,
+    "estres": 0.635,
+    "placer": 15.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   205,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 12.0,
+    "descanso": 28.5,
+    "dopamina": 35.0,
+    "energia": 78.3,
+    "estres": 0.693,
+    "placer": 14.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   206,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 11.2,
+    "descanso": 28.2,
+    "dopamina": 35.0,
+    "energia": 76.8,
+    "estres": 0.737,
+    "placer": 13.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   207,
+   "MOVER",
+   "Bosque/Cueva",
+   {
+    "alimentacion": 10.4,
+    "descanso": 27.9,
+    "dopamina": 35.0,
+    "energia": 75.3,
+    "estres": 0.772,
+    "placer": 12.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   208,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 9.6,
+    "descanso": 27.6,
+    "dopamina": 35.0,
+    "energia": 73.8,
+    "estres": 0.799,
+    "placer": 11.0,
+    "vitalidad": 100.0
+   },
+   20
+  ],
+  [
+   209,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 8.8,
+    "descanso": 27.3,
+    "dopamina": 35.0,
+    "energia": 72.3,
+    "estres": 0.822,
+    "placer": 10.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   210,
+   "COMER",
+   "brote_200.txt",
+   {
+    "alimentacion": 16.0,
+    "descanso": 27.0,
+    "dopamina": 35.0,
+    "energia": 71.3,
+    "estres": 0.845,
+    "placer": 25.0,
+    "vitalidad": 100.0
+   },
+   10
+  ],
+  [
+   211,
+   "MOVER",
+   "Montaña",
+   {
+    "alimentacion": 15.2,
+    "descanso": 26.7,
+    "dopamina": 35.0,
+    "energia": 69.8,
+    "estres": 0.742,
+    "placer": 24.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   212,
+   "COMER",
+   "Montaña/brote_125.txt",
+   {
+    "alimentacion": 22.4,
+    "descanso": 26.4,
+    "dopamina": 35.0,
+    "energia": 68.8,
+    "estres": 0.789,
+    "placer": 39.0,
+    "vitalidad": 100.0
+   },
+   19
+  ],
+  [
+   213,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 21.6,
+    "descanso": 26.1,
+    "dopamina": 35.0,
+    "energia": 68.6,
+    "estres": 0.762,
+    "placer": 38.0,
+    "vitalidad": 100.0
+   },
+   11
+  ],
+  [
+   214,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 20.8,
+    "descanso": 25.8,
+    "dopamina": 35.0,
+    "energia": 68.4,
+    "estres": 0.683,
+    "placer": 37.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   215,
+   "COMER",
+   "Pantano/brote_175.txt",
+   {
+    "alimentacion": 28.0,
+    "descanso": 25.5,
+    "dopamina": 35.0,
+    "energia": 68.7,
+    "estres": 0.693,
+    "placer": 52.0,
+    "vitalidad": 100.0
+   },
+   25
+  ],
+  [
+   216,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 27.2,
+    "descanso": 25.2,
+    "dopamina": 35.0,
+    "energia": 68.5,
+    "estres": 0.678,
+    "placer": 51.0,
+    "vitalidad": 100.0
+   },
+   17
+  ],
+  [
+   217,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 26.4,
+    "descanso": 24.9,
+    "dopamina": 35.0,
+    "energia": 68.3,
+    "estres": 0.625,
+    "placer": 50.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   218,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 25.6,
+    "descanso": 24.6,
+    "dopamina": 35.0,
+    "energia": 68.1,
+    "estres": 0.635,
+    "placer": 49.0,
+    "vitalidad": 100.0
+   },
+   17
+  ],
+  [
+   219,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 24.8,
+    "descanso": 24.3,
+    "dopamina": 35.0,
+    "energia": 67.9,
+    "estres": 0.595,
+    "placer": 48.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   220,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 24.0,
+    "descanso": 24.0,
+    "dopamina": 35.0,
+    "energia": 67.7,
+    "estres": 0.619,
+    "placer": 47.0,
+    "vitalidad": 100.0
+   },
+   17
+  ],
+  [
+   221,
+   "DORMIR",
+   "raiz",
+   {
+    "alimentacion": 23.2,
+    "descanso": 23.7,
+    "dopamina": 35.0,
+    "energia": 68.0,
+    "estres": 0.583,
+    "placer": 46.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   222,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 27.7,
+    "dopamina": 35.0,
+    "energia": 71.0,
+    "estres": 0.558,
+    "placer": 45.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   223,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 31.7,
+    "dopamina": 35.0,
+    "energia": 74.0,
+    "estres": 0.541,
+    "placer": 44.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   224,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 35.7,
+    "dopamina": 35.0,
+    "energia": 77.0,
+    "estres": 0.529,
+    "placer": 43.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   225,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 39.7,
+    "dopamina": 35.0,
+    "energia": 80.0,
+    "estres": 0.52,
+    "placer": 42.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   226,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 43.7,
+    "dopamina": 35.0,
+    "energia": 83.0,
+    "estres": 0.514,
+    "placer": 41.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   227,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 47.7,
+    "dopamina": 35.0,
+    "energia": 86.0,
+    "estres": 0.51,
+    "placer": 40.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   228,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 51.7,
+    "dopamina": 35.0,
+    "energia": 89.0,
+    "estres": 0.507,
+    "placer": 39.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   229,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 55.7,
+    "dopamina": 35.0,
+    "energia": 92.0,
+    "estres": 0.505,
+    "placer": 38.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   230,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 59.7,
+    "dopamina": 35.0,
+    "energia": 95.0,
+    "estres": 0.503,
+    "placer": 37.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   231,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 63.7,
+    "dopamina": 35.0,
+    "energia": 98.0,
+    "estres": 0.502,
+    "placer": 36.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   232,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 67.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.502,
+    "placer": 35.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   233,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 71.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.501,
+    "placer": 34.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   234,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 75.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.501,
+    "placer": 33.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   235,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 79.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.501,
+    "placer": 32.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   236,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 83.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.5,
+    "placer": 31.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   237,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 87.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.5,
+    "placer": 30.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   238,
+   "DORMIR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 91.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.5,
+    "placer": 29.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   239,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 23.2,
+    "descanso": 95.7,
+    "dopamina": 35.0,
+    "energia": 100.0,
+    "estres": 0.5,
+    "placer": 28.0,
+    "vitalidad": 100.0
+   },
+   0
+  ],
+  [
+   240,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 22.4,
+    "descanso": 95.4,
+    "dopamina": 35.0,
+    "energia": 99.5,
+    "estres": 0.5,
+    "placer": 27.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   241,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 21.6,
+    "descanso": 95.1,
+    "dopamina": 35.0,
+    "energia": 99.3,
+    "estres": 0.56,
+    "placer": 26.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   242,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 20.8,
+    "descanso": 94.8,
+    "dopamina": 35.0,
+    "energia": 99.1,
+    "estres": 0.542,
+    "placer": 25.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   243,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 20.0,
+    "descanso": 94.5,
+    "dopamina": 35.0,
+    "energia": 98.9,
+    "estres": 0.593,
+    "placer": 24.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   244,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 19.2,
+    "descanso": 94.2,
+    "dopamina": 35.0,
+    "energia": 97.4,
+    "estres": 0.415,
+    "placer": 23.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   245,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 18.4,
+    "descanso": 93.9,
+    "dopamina": 35.0,
+    "energia": 95.9,
+    "estres": 0.51,
+    "placer": 22.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   246,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 17.6,
+    "descanso": 93.6,
+    "dopamina": 35.0,
+    "energia": 94.4,
+    "estres": 0.357,
+    "placer": 21.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   247,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 16.8,
+    "descanso": 93.3,
+    "dopamina": 35.0,
+    "energia": 92.9,
+    "estres": 0.473,
+    "placer": 20.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   248,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 16.0,
+    "descanso": 93.0,
+    "dopamina": 35.0,
+    "energia": 91.4,
+    "estres": 0.331,
+    "placer": 19.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   249,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 15.2,
+    "descanso": 92.7,
+    "dopamina": 35.0,
+    "energia": 89.9,
+    "estres": 0.46,
+    "placer": 18.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   250,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 14.4,
+    "descanso": 92.4,
+    "dopamina": 35.0,
+    "energia": 88.4,
+    "estres": 0.56,
+    "placer": 17.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   251,
+   "COMER",
+   "Pantano/brote_250.txt",
+   {
+    "alimentacion": 21.6,
+    "descanso": 92.1,
+    "dopamina": 35.0,
+    "energia": 87.4,
+    "estres": 0.662,
+    "placer": 32.0,
+    "vitalidad": 100.0
+   },
+   24
+  ],
+  [
+   252,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 20.8,
+    "descanso": 91.8,
+    "dopamina": 35.0,
+    "energia": 87.2,
+    "estres": 0.676,
+    "placer": 31.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   253,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 20.0,
+    "descanso": 91.5,
+    "dopamina": 35.0,
+    "energia": 87.0,
+    "estres": 0.473,
+    "placer": 30.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   254,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 19.2,
+    "descanso": 91.2,
+    "dopamina": 35.0,
+    "energia": 85.5,
+    "estres": 0.548,
+    "placer": 29.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   255,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 18.4,
+    "descanso": 90.9,
+    "dopamina": 35.0,
+    "energia": 84.0,
+    "estres": 0.383,
+    "placer": 28.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   256,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 17.6,
+    "descanso": 90.6,
+    "dopamina": 35.0,
+    "energia": 82.5,
+    "estres": 0.49,
+    "placer": 27.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   257,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 16.8,
+    "descanso": 90.3,
+    "dopamina": 35.0,
+    "energia": 81.0,
+    "estres": 0.343,
+    "placer": 26.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   258,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 16.0,
+    "descanso": 90.0,
+    "dopamina": 35.0,
+    "energia": 79.5,
+    "estres": 0.466,
+    "placer": 25.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   259,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 15.2,
+    "descanso": 89.7,
+    "dopamina": 35.0,
+    "energia": 78.0,
+    "estres": 0.326,
+    "placer": 24.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   260,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 14.4,
+    "descanso": 89.4,
+    "dopamina": 35.0,
+    "energia": 76.5,
+    "estres": 0.467,
+    "placer": 23.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   261,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 13.6,
+    "descanso": 89.1,
+    "dopamina": 35.0,
+    "energia": 75.0,
+    "estres": 0.568,
+    "placer": 22.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   262,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 12.8,
+    "descanso": 88.8,
+    "dopamina": 35.0,
+    "energia": 73.5,
+    "estres": 0.643,
+    "placer": 21.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   263,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 12.0,
+    "descanso": 88.5,
+    "dopamina": 35.0,
+    "energia": 72.0,
+    "estres": 0.699,
+    "placer": 20.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   264,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 11.2,
+    "descanso": 88.2,
+    "dopamina": 35.0,
+    "energia": 70.5,
+    "estres": 0.741,
+    "placer": 19.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   265,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 10.4,
+    "descanso": 87.9,
+    "dopamina": 35.0,
+    "energia": 69.0,
+    "estres": 0.774,
+    "placer": 18.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   266,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 9.6,
+    "descanso": 87.6,
+    "dopamina": 35.0,
+    "energia": 67.5,
+    "estres": 0.801,
+    "placer": 17.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   267,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 8.8,
+    "descanso": 87.3,
+    "dopamina": 35.0,
+    "energia": 66.0,
+    "estres": 0.823,
+    "placer": 16.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   268,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 8.0,
+    "descanso": 87.0,
+    "dopamina": 35.0,
+    "energia": 64.5,
+    "estres": 0.842,
+    "placer": 15.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   269,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 7.2,
+    "descanso": 86.7,
+    "dopamina": 35.0,
+    "energia": 63.0,
+    "estres": 0.858,
+    "placer": 14.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   270,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 6.4,
+    "descanso": 86.4,
+    "dopamina": 35.0,
+    "energia": 61.5,
+    "estres": 0.873,
+    "placer": 13.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   271,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 5.6,
+    "descanso": 86.1,
+    "dopamina": 35.0,
+    "energia": 60.0,
+    "estres": 0.887,
+    "placer": 12.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   272,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 4.8,
+    "descanso": 85.8,
+    "dopamina": 35.0,
+    "energia": 58.5,
+    "estres": 0.901,
+    "placer": 11.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   273,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 4.0,
+    "descanso": 85.5,
+    "dopamina": 35.0,
+    "energia": 57.0,
+    "estres": 0.913,
+    "placer": 10.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   274,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 3.2,
+    "descanso": 85.2,
+    "dopamina": 35.0,
+    "energia": 55.5,
+    "estres": 0.926,
+    "placer": 9.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   275,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 2.4,
+    "descanso": 84.9,
+    "dopamina": 35.0,
+    "energia": 54.0,
+    "estres": 0.938,
+    "placer": 8.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   276,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 1.6,
+    "descanso": 84.6,
+    "dopamina": 35.0,
+    "energia": 52.5,
+    "estres": 0.949,
+    "placer": 7.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   277,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.8,
+    "descanso": 84.3,
+    "dopamina": 35.0,
+    "energia": 51.0,
+    "estres": 0.961,
+    "placer": 6.0,
+    "vitalidad": 100.0
+   },
+   2
+  ],
+  [
+   278,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 84.0,
+    "dopamina": 35.0,
+    "energia": 49.5,
+    "estres": 0.973,
+    "placer": 5.0,
+    "vitalidad": 100.0
+   },
+   16
+  ],
+  [
+   279,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 83.7,
+    "dopamina": 35.0,
+    "energia": 48.0,
+    "estres": 0.981,
+    "placer": 4.0,
+    "vitalidad": 98.0
+   },
+   2
+  ],
+  [
+   280,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 83.4,
+    "dopamina": 35.0,
+    "energia": 46.5,
+    "estres": 0.987,
+    "placer": 3.0,
+    "vitalidad": 96.0
+   },
+   16
+  ],
+  [
+   281,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 83.1,
+    "dopamina": 35.0,
+    "energia": 45.0,
+    "estres": 0.991,
+    "placer": 2.0,
+    "vitalidad": 94.0
+   },
+   2
+  ],
+  [
+   282,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 82.8,
+    "dopamina": 35.0,
+    "energia": 43.5,
+    "estres": 0.993,
+    "placer": 1.0,
+    "vitalidad": 92.0
+   },
+   16
+  ],
+  [
+   283,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 82.5,
+    "dopamina": 35.0,
+    "energia": 42.0,
+    "estres": 0.995,
+    "placer": 0.0,
+    "vitalidad": 90.0
+   },
+   2
+  ],
+  [
+   284,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 82.2,
+    "dopamina": 35.0,
+    "energia": 40.5,
+    "estres": 0.997,
+    "placer": 0.0,
+    "vitalidad": 88.0
+   },
+   16
+  ],
+  [
+   285,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.9,
+    "dopamina": 35.0,
+    "energia": 39.0,
+    "estres": 0.998,
+    "placer": 0.0,
+    "vitalidad": 86.0
+   },
+   2
+  ],
+  [
+   286,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.6,
+    "dopamina": 35.0,
+    "energia": 37.5,
+    "estres": 0.998,
+    "placer": 0.0,
+    "vitalidad": 84.0
+   },
+   16
+  ],
+  [
+   287,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.3,
+    "dopamina": 35.0,
+    "energia": 36.0,
+    "estres": 0.999,
+    "placer": 0.0,
+    "vitalidad": 82.0
+   },
+   2
+  ],
+  [
+   288,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.0,
+    "dopamina": 35.0,
+    "energia": 34.5,
+    "estres": 0.999,
+    "placer": 0.0,
+    "vitalidad": 80.0
+   },
+   16
+  ],
+  [
+   289,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 80.7,
+    "dopamina": 35.0,
+    "energia": 33.0,
+    "estres": 0.999,
+    "placer": 0.0,
+    "vitalidad": 78.0
+   },
+   2
+  ],
+  [
+   290,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 80.4,
+    "dopamina": 35.0,
+    "energia": 31.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 76.0
+   },
+   16
+  ],
+  [
+   291,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 80.1,
+    "dopamina": 35.0,
+    "energia": 30.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 74.0
+   },
+   2
+  ],
+  [
+   292,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 79.8,
+    "dopamina": 35.0,
+    "energia": 28.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 72.0
+   },
+   16
+  ],
+  [
+   293,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 79.5,
+    "dopamina": 35.0,
+    "energia": 27.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 70.0
+   },
+   2
+  ],
+  [
+   294,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 79.2,
+    "dopamina": 35.0,
+    "energia": 25.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 68.0
+   },
+   16
+  ],
+  [
+   295,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 78.9,
+    "dopamina": 35.0,
+    "energia": 24.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 66.0
+   },
+   2
+  ],
+  [
+   296,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 78.6,
+    "dopamina": 35.0,
+    "energia": 22.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 64.0
+   },
+   16
+  ],
+  [
+   297,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 78.3,
+    "dopamina": 35.0,
+    "energia": 21.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 62.0
+   },
+   2
+  ],
+  [
+   298,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 78.0,
+    "dopamina": 35.0,
+    "energia": 19.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 60.0
+   },
+   16
+  ],
+  [
+   299,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 77.7,
+    "dopamina": 35.0,
+    "energia": 18.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 58.0
+   },
+   2
+  ],
+  [
+   300,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 77.4,
+    "dopamina": 35.0,
+    "energia": 17.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 56.0
+   },
+   2
+  ],
+  [
+   301,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.4,
+    "dopamina": 35.0,
+    "energia": 20.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 54.0
+   },
+   0
+  ],
+  [
+   302,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 81.1,
+    "dopamina": 35.0,
+    "energia": 19.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 52.0
+   },
+   2
+  ],
+  [
+   303,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 85.1,
+    "dopamina": 35.0,
+    "energia": 22.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 50.0
+   },
+   0
+  ],
+  [
+   304,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 84.8,
+    "dopamina": 35.0,
+    "energia": 21.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 48.0
+   },
+   2
+  ],
+  [
+   305,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 88.8,
+    "dopamina": 35.0,
+    "energia": 24.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 46.0
+   },
+   0
+  ],
+  [
+   306,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 88.5,
+    "dopamina": 35.0,
+    "energia": 23.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 44.0
+   },
+   2
+  ],
+  [
+   307,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 92.5,
+    "dopamina": 35.0,
+    "energia": 26.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 42.0
+   },
+   0
+  ],
+  [
+   308,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 92.2,
+    "dopamina": 35.0,
+    "energia": 24.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 40.0
+   },
+   2
+  ],
+  [
+   309,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 91.9,
+    "dopamina": 35.0,
+    "energia": 23.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 38.0
+   },
+   2
+  ],
+  [
+   310,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 91.6,
+    "dopamina": 35.0,
+    "energia": 21.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 36.0
+   },
+   16
+  ],
+  [
+   311,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 91.3,
+    "dopamina": 35.0,
+    "energia": 20.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 34.0
+   },
+   2
+  ],
+  [
+   312,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 91.0,
+    "dopamina": 35.0,
+    "energia": 18.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 32.0
+   },
+   16
+  ],
+  [
+   313,
+   "MOVER",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 90.7,
+    "dopamina": 35.0,
+    "energia": 17.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 30.0
+   },
+   2
+  ],
+  [
+   314,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 90.4,
+    "dopamina": 35.0,
+    "energia": 16.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 28.0
+   },
+   2
+  ],
+  [
+   315,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 94.4,
+    "dopamina": 35.0,
+    "energia": 19.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 26.0
+   },
+   0
+  ],
+  [
+   316,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 94.1,
+    "dopamina": 35.0,
+    "energia": 18.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 24.0
+   },
+   2
+  ],
+  [
+   317,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 98.1,
+    "dopamina": 35.0,
+    "energia": 21.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 22.0
+   },
+   0
+  ],
+  [
+   318,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 97.8,
+    "dopamina": 35.0,
+    "energia": 20.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 20.0
+   },
+   2
+  ],
+  [
+   319,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 100.0,
+    "dopamina": 35.0,
+    "energia": 23.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 18.0
+   },
+   0
+  ],
+  [
+   320,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 99.7,
+    "dopamina": 35.0,
+    "energia": 22.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 16.0
+   },
+   2
+  ],
+  [
+   321,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 100.0,
+    "dopamina": 35.0,
+    "energia": 25.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 14.0
+   },
+   0
+  ],
+  [
+   322,
+   "DORMIR",
+   "Bosque",
+   {
+    "alimentacion": 0.0,
+    "descanso": 99.7,
+    "dopamina": 35.0,
+    "energia": 24.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 12.0
+   },
+   2
+  ],
+  [
+   323,
+   "ESPERAR",
+   "",
+   {
+    "alimentacion": 0.0,
+    "descanso": 100.0,
+    "dopamina": 35.0,
+    "energia": 27.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 10.0
+   },
+   0
+  ],
+  [
+   324,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 99.7,
+    "dopamina": 35.0,
+    "energia": 25.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 8.0
+   },
+   2
+  ],
+  [
+   325,
+   "MOVER",
+   "Pantano",
+   {
+    "alimentacion": 0.0,
+    "descanso": 99.4,
+    "dopamina": 35.0,
+    "energia": 24.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 6.0
+   },
+   2
+  ],
+  [
+   326,
+   "MOVER",
+   "raiz",
+   {
+    "alimentacion": 0.0,
+    "descanso": 99.1,
+    "dopamina": 35.0,
+    "energia": 22.5,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 4.0
+   },
+   16
+  ],
+  [
+   327,
+   "MOVER",
+   "Ruinas",
+   {
+    "alimentacion": 0.0,
+    "descanso": 98.8,
+    "dopamina": 35.0,
+    "energia": 21.0,
+    "estres": 1.0,
+    "placer": 0.0,
+    "vitalidad": 2.0
+   },
+   2
+  ],
+  [
+   328,
+   "COMER",
+   "Ruinas/brote_325.txt",
+   {
+    "alimentacion": 8.0,
+    "descanso": 98.5,
+    "dopamina": 35.0,
+    "energia": 20.0,
+    "estres": 0.966,
+    "placer": 16.0,
+    "vitalidad": 0.0
+   },
+   26
+  ]
+ ],
+ "sorteos": [
+  {
+   "latido": 55,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.860496,
+   "antes": null,
+   "despues": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 55,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.860496,
+   "antes": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "despues": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 55,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.860496,
+   "antes": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "despues": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 55,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.860496,
+   "antes": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "despues": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 113,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.997143,
+   "antes": null,
+   "despues": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 113,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.997143,
+   "antes": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "despues": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 113,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.997143,
+   "antes": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "despues": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 114,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.991429,
+   "antes": [
+    113,
+    true,
+    113,
+    false
+   ],
+   "despues": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 114,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.991429,
+   "antes": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 114,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.991429,
+   "antes": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 114,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.991429,
+   "antes": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 115,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.985714,
+   "antes": [
+    114,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 115,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.985714,
+   "antes": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 115,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.985714,
+   "antes": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 115,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.985714,
+   "antes": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 116,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.98,
+   "antes": [
+    115,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 116,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.98,
+   "antes": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 116,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.98,
+   "antes": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 116,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.98,
+   "antes": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 117,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.974286,
+   "antes": [
+    116,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 117,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.974286,
+   "antes": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 117,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.974286,
+   "antes": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 117,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.974286,
+   "antes": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 118,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.968571,
+   "antes": [
+    117,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 118,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.968571,
+   "antes": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 118,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.968571,
+   "antes": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 118,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.968571,
+   "antes": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 119,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.962857,
+   "antes": [
+    118,
+    true,
+    113,
+    true
+   ],
+   "despues": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 119,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.962857,
+   "antes": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "despues": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 119,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.962857,
+   "antes": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "despues": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 119,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.962857,
+   "antes": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "despues": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 120,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.957143,
+   "antes": [
+    119,
+    true,
+    119,
+    false
+   ],
+   "despues": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 120,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.957143,
+   "antes": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 120,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.957143,
+   "antes": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 120,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.957143,
+   "antes": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 121,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.951429,
+   "antes": [
+    120,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 121,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.951429,
+   "antes": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 121,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.951429,
+   "antes": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 121,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.951429,
+   "antes": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 122,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.945714,
+   "antes": [
+    121,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 122,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.945714,
+   "antes": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 122,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.945714,
+   "antes": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 122,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.945714,
+   "antes": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 123,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.94,
+   "antes": [
+    122,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 123,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.94,
+   "antes": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 123,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.94,
+   "antes": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 123,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "Bosque/cristal_resonante.env"
+   ],
+   "p": 0.94,
+   "antes": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "despues": [
+    123,
+    true,
+    119,
+    true
+   ],
+   "decision": true
+  },
+  {
+   "latido": 125,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.928571,
+   "antes": null,
+   "despues": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 125,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.928571,
+   "antes": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "despues": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 125,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.928571,
+   "antes": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "despues": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 129,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.905714,
+   "antes": [
+    125,
+    true,
+    125,
+    false
+   ],
+   "despues": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 129,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.905714,
+   "antes": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "despues": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 129,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.905714,
+   "antes": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "despues": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 131,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.894286,
+   "antes": [
+    129,
+    true,
+    129,
+    false
+   ],
+   "despues": [
+    131,
+    true,
+    131,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 131,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.894286,
+   "antes": [
+    131,
+    true,
+    131,
+    false
+   ],
+   "despues": [
+    131,
+    true,
+    131,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 131,
+   "llamador": "_por_probar",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "probar",
+    "musgo_suave.env"
+   ],
+   "p": 0.894286,
+   "antes": [
+    131,
+    true,
+    131,
+    false
+   ],
+   "despues": [
+    131,
+    true,
+    131,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 147,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.738171,
+   "antes": [
+    55,
+    true,
+    55,
+    false
+   ],
+   "despues": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 147,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.738171,
+   "antes": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "despues": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 147,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.738171,
+   "antes": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "despues": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "decision": true
+  },
+  {
+   "latido": 147,
+   "llamador": "_habito",
+   "estrategia": "AlimentarseConPrudencia",
+   "clave": [
+    "habito",
+    "Vaccinium_myrtillus"
+   ],
+   "p": 0.738171,
+   "antes": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "despues": [
+    147,
+    true,
+    147,
+    false
+   ],
+   "decision": true
+  }
+ ],
+ "comidas": [
+  {
+   "t": 2,
+   "archivo": "Bosque\\brote_0.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 3,
+   "archivo": "Bosque\\brote_1.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 5,
+   "archivo": "Bosque\\Cueva\\Amanita_phalloides.brote",
+   "clase": "Amanita_phalloides",
+   "inicio_bocado": "ALCALOIDE_TOXICO_1024_BYTESALCAL",
+   "mensaje": "alcaloide tóxico",
+   "delta": {
+    "vitalidad": -10.0,
+    "alimentacion": -4.0
+   }
+  },
+  {
+   "t": 6,
+   "archivo": "Bosque\\Cueva\\Atropa_belladonna.brote",
+   "clase": "Atropa_belladonna",
+   "inicio_bocado": "ALCALOIDE_TOXICO_1024_BYTESALCAL",
+   "mensaje": "alcaloide tóxico",
+   "delta": {
+    "vitalidad": -10.0,
+    "alimentacion": -4.0
+   }
+  },
+  {
+   "t": 7,
+   "archivo": "Bosque\\Cueva\\Vaccinium_myrtillus.fruto",
+   "clase": "Vaccinium_myrtillus",
+   "inicio_bocado": "NUTRIENTE_PURO_1024_BYTESNUTRIEN",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 8,
+   "archivo": "Bosque\\Cueva\\Vaccinium_myrtillus.fruto",
+   "clase": "Vaccinium_myrtillus",
+   "inicio_bocado": "NTE_PURO_1024_BYTESNUTRIENTE_PUR",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 15,
+   "archivo": "Montaña\\Conium_maculatum.brote",
+   "clase": "Conium_maculatum",
+   "inicio_bocado": "ALCALOIDE_TOXICO_1024_BYTESALCAL",
+   "mensaje": "alcaloide tóxico",
+   "delta": {
+    "vitalidad": -10.0,
+    "alimentacion": -4.0
+   }
+  },
+  {
+   "t": 16,
+   "archivo": "Montaña\\brote_0.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 25,
+   "archivo": "Llanura\\brote_0.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 31,
+   "archivo": "Bosque\\Cueva\\Vaccinium_myrtillus.fruto",
+   "clase": "Vaccinium_myrtillus",
+   "inicio_bocado": "RO_1024_BYTESNUTRIENTE_PURO_1024",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 39,
+   "archivo": "Llanura\\brote_1.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 47,
+   "archivo": "Llanura\\brote_2.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 55,
+   "archivo": "Bosque\\Cueva\\brote_25.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 76,
+   "archivo": "Bosque\\brote_75.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 104,
+   "archivo": "brote_100.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 123,
+   "archivo": "Bosque\\cristal_resonante.env",
+   "clase": "cristal_resonante",
+   "inicio_bocado": "MISTERIO VIBRACION ECO",
+   "mensaje": "no alimenta",
+   "delta": {}
+  },
+  {
+   "t": 131,
+   "archivo": "musgo_suave.env",
+   "clase": "musgo_suave",
+   "inicio_bocado": "ARMONIA REFUGIO TEXTURA",
+   "mensaje": "no alimenta",
+   "delta": {}
+  },
+  {
+   "t": 147,
+   "archivo": "Bosque\\Cueva\\Vaccinium_myrtillus.fruto",
+   "clase": "Vaccinium_myrtillus",
+   "inicio_bocado": "4_BYTESNUTRIENTE_PURO_1024_BYTES",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 152,
+   "archivo": "Bosque\\brote_150.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 210,
+   "archivo": "brote_200.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 212,
+   "archivo": "Montaña\\brote_125.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 215,
+   "archivo": "Pantano\\brote_175.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 251,
+   "archivo": "Pantano\\brote_250.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  },
+  {
+   "t": 328,
+   "archivo": "Ruinas\\brote_325.txt",
+   "clase": "brote",
+   "inicio_bocado": "01010101010101010101010101010101",
+   "mensaje": "",
+   "delta": {
+    "alimentacion": 8.0
+   }
+  }
+ ],
+ "extracciones": [
+  {
+   "latido": 1,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 1,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 2,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 2,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 3,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 4,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 4,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 5,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 5,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 6,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 7,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 8,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 9,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:COGER:Bosque/Cueva/cristal_resonante."
+  },
+  {
+   "latido": 9,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 10,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 11,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 12,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 13,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 14,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 15,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 16,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 17,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 18,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 19,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 20,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 21,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 22,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 23,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 314,
+   "resultado": "False"
+  },
+  {
+   "latido": 23,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 24,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 24,
+   "metodo": "probabilidad",
+   "funcion": "_accion",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 272,
+   "resultado": "True"
+  },
+  {
+   "latido": 24,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 25,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 25,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 26,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 27,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 28,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 29,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 30,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque/Cueva', tipo='Accion', a"
+  },
+  {
+   "latido": 30,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 31,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 32,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 33,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 34,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 35,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 36,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 37,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 38,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 38,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 39,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 40,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 41,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 42,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 43,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 44,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 45,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 46,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 47,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 48,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 49,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 49,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 50,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 50,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 51,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 51,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 52,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 52,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 53,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 54,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 55,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 55,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 56,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 56,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 57,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 57,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 58,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 59,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 60,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 61,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 62,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 63,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 64,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 65,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 66,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 67,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 67,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 68,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 69,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 70,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 71,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 71,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 72,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 73,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 73,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 74,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 75,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:COGER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 75,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 75,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 76,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 77,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 77,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 78,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 79,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 80,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 80,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 81,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 82,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 83,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 84,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 85,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 86,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 87,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 88,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 89,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 90,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 91,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 92,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 93,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 94,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 95,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 96,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 96,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 97,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 98,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 99,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 100,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 100,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 101,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:COGER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 101,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 102,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:COGER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 102,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 103,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S1:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 103,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 104,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 105,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 106,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 107,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 107,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 108,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 108,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 109,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 110,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 111,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 112,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 113,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 113,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 113,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 114,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 115,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 115,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 116,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 117,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 118,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 119,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 117,
+   "resultado": "True"
+  },
+  {
+   "latido": 119,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 119,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 120,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 121,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:COGER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 121,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 122,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:COGER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 122,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 123,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S1:COMER:Bosque/cristal_resonante.env', "
+  },
+  {
+   "latido": 123,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 124,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 124,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 125,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 125,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 125,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 125,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 126,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Llanura/Valle', tipo='Accion', "
+  },
+  {
+   "latido": 126,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 127,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 127,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Llanura', tipo='Accion', arousa"
+  },
+  {
+   "latido": 127,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 128,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 129,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 129,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 129,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 130,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 131,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 131,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "True"
+  },
+  {
+   "latido": 131,
+   "metodo": "eleccion",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 166,
+   "resultado": "<ida.s3.reaccionar.estrategias.estudio.Estudio object at 0x0"
+  },
+  {
+   "latido": 131,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 132,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 133,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 134,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 135,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 136,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 137,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 138,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 139,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 140,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 141,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 142,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 143,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 144,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 145,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 146,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 147,
+   "metodo": "probabilidad",
+   "funcion": "_sorteo",
+   "fichero": "ida\\s1\\reaccionar\\estrategias\\alimentarse.py",
+   "linea": 119,
+   "resultado": "True"
+  },
+  {
+   "latido": 147,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 147,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 148,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 149,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 150,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 150,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 151,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 152,
+   "metodo": "probabilidad",
+   "funcion": "_elegir",
+   "fichero": "ida\\sistemas\\estrategia.py",
+   "linea": 165,
+   "resultado": "False"
+  },
+  {
+   "latido": 152,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 153,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 154,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 155,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 156,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 157,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 158,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 159,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 160,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 161,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 162,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 163,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 164,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 165,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 166,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 167,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 168,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 169,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 170,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 171,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 172,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 173,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 174,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 175,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 175,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 176,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 177,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 178,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 179,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 180,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 181,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 182,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 183,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 184,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 185,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 186,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 187,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 188,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 189,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 190,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 190,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 191,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 192,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 192,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 193,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 194,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 194,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 195,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 196,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 196,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 197,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 198,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 198,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 199,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 200,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 200,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 200,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 201,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 202,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:Bosque', tipo='Accion', arousal"
+  },
+  {
+   "latido": 202,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 202,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 203,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 204,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 205,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 206,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 207,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 208,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 209,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 210,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 211,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 212,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 213,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 214,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S1:MOVER:Pantano', tipo='Accion', arousa"
+  },
+  {
+   "latido": 214,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 215,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 216,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 217,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 218,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 218,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 219,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 219,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 220,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 220,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 221,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 222,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 223,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 224,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 225,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 225,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 226,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 227,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 228,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 229,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 230,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 231,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 232,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 233,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 234,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 235,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 235,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 236,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 237,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 238,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 239,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 240,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 241,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 242,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 243,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 243,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 243,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 322,
+   "resultado": "depredador_31.exe"
+  },
+  {
+   "latido": 243,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 323,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 244,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 245,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 246,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 247,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 248,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 249,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 249,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 250,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 250,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 251,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 252,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 253,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 254,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 255,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 256,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 257,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 258,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 259,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 260,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 261,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 261,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 262,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 263,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 264,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 265,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 266,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 267,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 268,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 269,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 270,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 271,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 272,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 272,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 273,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 274,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 275,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 275,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 275,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 322,
+   "resultado": "depredador_25.exe"
+  },
+  {
+   "latido": 275,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 323,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 275,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 276,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 277,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 278,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 279,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 280,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 281,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 282,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 283,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 284,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 285,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 286,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 287,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 288,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 288,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 289,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 290,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 291,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 292,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 293,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 294,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 294,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 295,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 296,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 296,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 297,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 298,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 298,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 299,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 300,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 300,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 301,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 302,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 303,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 304,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 305,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 305,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 306,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "True"
+  },
+  {
+   "latido": 306,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 319,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 306,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 322,
+   "resultado": "depredador_25.exe"
+  },
+  {
+   "latido": 306,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 323,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 307,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 308,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 309,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 310,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S3:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 310,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 311,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 312,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 313,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 314,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 315,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 316,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 317,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 318,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 319,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 320,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 321,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 322,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 323,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 324,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 325,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 325,
+   "metodo": "eleccion",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 325,
+   "resultado": "C:\\Users\\diego\\AppData\\Local\\Temp\\ida_inv_archivos_2_p79p8zu"
+  },
+  {
+   "latido": 326,
+   "metodo": "eleccion",
+   "funcion": "reactiva",
+   "fichero": "ida\\core\\actuar\\tribunal.py",
+   "linea": 60,
+   "resultado": "{'pieza': Pieza(id='S2:MOVER:raiz', tipo='Accion', arousal=0"
+  },
+  {
+   "latido": 326,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 327,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  },
+  {
+   "latido": 328,
+   "metodo": "probabilidad",
+   "funcion": "_dinamica",
+   "fichero": "ida\\mundos\\archivos\\adaptador.py",
+   "linea": 317,
+   "resultado": "False"
+  }
+ ],
+ "puntuacion": {
+  "comido": {
+   "brote": 15,
+   "Amanita_phalloides": 1,
+   "Atropa_belladonna": 1,
+   "Vaccinium_myrtillus": 4,
+   "Conium_maculatum": 1,
+   "cristal_resonante": 1,
+   "musgo_suave": 1
+  },
+  "nutritivos": 19,
+  "toxicos": 3
+ }
+}

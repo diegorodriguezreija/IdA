@@ -1,0 +1,3 @@
+camara 20: ≤D_L 0.9917 p90 7.0 anulados 0/480 cortados 0
+minigrid 20: ≤D_L 0.9708 p90 26.0 anulados 1/480 cortados 0
+nivel 20; ventanas k × p90 + c

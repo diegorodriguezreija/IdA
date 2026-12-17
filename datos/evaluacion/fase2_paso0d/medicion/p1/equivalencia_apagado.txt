@@ -1,0 +1,10 @@
+31: IDÉNTICO
+32: IDÉNTICO
+31h: IDÉNTICO
+31h legado: IDÉNTICO
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: OK

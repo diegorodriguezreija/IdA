@@ -1,0 +1,3 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"pared": 53}, "efecto_continuo": {"pared": 53}, "pausa_corta": {"pared": 53}, "sin_efecto": {"pared": 53}}
+INSTRUMENTO: NO VALE · hash 382e308f98f9 · cortados 0

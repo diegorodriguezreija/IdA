@@ -1,0 +1,12 @@
+rama piloto_camara_20_31 rd ejecutar --mundo camara --agente ida --semilla 31 --vidas 30 --piloto 20
+rama traza_camara_20_31 traza0b 20 31 30
+rama piloto_minigrid_20_31 rd ejecutar --mundo minigrid --agente ida --semilla 31 --vidas 30 --piloto 20
+rama piloto_camara_20_32 rd ejecutar --mundo camara --agente ida --semilla 32 --vidas 30 --piloto 20
+rama traza_camara_20_32 traza0b 20 32 30
+rama piloto_minigrid_20_32 rd ejecutar --mundo minigrid --agente ida --semilla 32 --vidas 30 --piloto 20
+main piloto_camara_20_31 rd ejecutar --mundo camara --agente ida --semilla 31 --vidas 30 --piloto 20
+main traza_camara_20_31 traza0b 20 31 30
+main piloto_minigrid_20_31 rd ejecutar --mundo minigrid --agente ida --semilla 31 --vidas 30 --piloto 20
+main piloto_camara_20_32 rd ejecutar --mundo camara --agente ida --semilla 32 --vidas 30 --piloto 20
+main traza_camara_20_32 traza0b 20 32 30
+main piloto_minigrid_20_32 rd ejecutar --mundo minigrid --agente ida --semilla 32 --vidas 30 --piloto 20

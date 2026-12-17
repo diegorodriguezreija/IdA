@@ -1,0 +1,1130 @@
+{
+ "cam_ape_ida_31": {
+  "vidas": 30,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 227,
+    "max_D": 4,
+    "con_no": 86,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 86,
+    "max_D": 4,
+    "con_no": 82,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 14,
+    "max_D": 4,
+    "con_no": 9,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_ape_ida_32": {
+  "vidas": 30,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 246,
+    "max_D": 4,
+    "con_no": 102,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 107,
+    "max_D": 4,
+    "con_no": 98,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 18,
+    "max_D": 4,
+    "con_no": 7,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_elec_ida_31": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1730,
+    "max_D": 4,
+    "con_no": 1145,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 1125,
+    "max_D": 4,
+    "con_no": 1043,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_elec_ida_32": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1763,
+    "max_D": 4,
+    "con_no": 1146,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 1116,
+    "max_D": 4,
+    "con_no": 1027,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_elec_sinr11_31": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "cam_elec_sinr11_32": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "cam_elec_sinr2_31": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1730,
+    "max_D": 4,
+    "con_no": 1393,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 608,
+    "max_D": 4,
+    "con_no": 586,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_elec_sinr2_32": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1757,
+    "max_D": 4,
+    "con_no": 1417,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 4,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 4,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 568,
+    "max_D": 4,
+    "con_no": 542,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_ext_ida_31": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1506,
+    "max_D": 4,
+    "con_no": 964,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 929,
+    "max_D": 4,
+    "con_no": 862,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_ext_ida_32": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1532,
+    "max_D": 4,
+    "con_no": 1005,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 981,
+    "max_D": 4,
+    "con_no": 898,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_ins_ida_31": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 203,
+    "max_D": 4,
+    "con_no": 85,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 85,
+    "max_D": 4,
+    "con_no": 83,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 62,
+    "max_D": 5,
+    "con_no": 3,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_ins_ida_32": {
+  "vidas": 90,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 206,
+    "max_D": 4,
+    "con_no": 94,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 94,
+    "max_D": 4,
+    "con_no": 86,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 63,
+    "max_D": 6,
+    "con_no": 5,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_olv_ida_31": {
+  "vidas": 270,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 945,
+    "max_D": 4,
+    "con_no": 390,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 390,
+    "max_D": 4,
+    "con_no": 315,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "cam_olv_ida_32": {
+  "vidas": 270,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 1014,
+    "max_D": 4,
+    "con_no": 474,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 474,
+    "max_D": 4,
+    "con_no": 383,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "crafter_31": {
+  "vidas": 4,
+  "por_sorteo": {
+   "probar": {
+    "encuentros": 321,
+    "max_D": 7,
+    "con_no": 109,
+    "tau6": {
+     "largos": 2,
+     "largos_no": 1,
+     "si_soltado_corto": 12,
+     "si_soltado_largo": 1,
+     "vidas_con_largos": 1
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 13,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "doorkey5_sin": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "mg_elec_ida_31": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 636,
+    "max_D": 7,
+    "con_no": 434,
+    "tau6": {
+     "largos": 7,
+     "largos_no": 7,
+     "si_soltado_corto": 5,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 7
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 5,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 179,
+    "max_D": 3,
+    "con_no": 157,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 4,
+    "max_D": 1,
+    "con_no": 0,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_elec_ida_32": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 581,
+    "max_D": 7,
+    "con_no": 381,
+    "tau6": {
+     "largos": 7,
+     "largos_no": 7,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 6
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 174,
+    "max_D": 4,
+    "con_no": 155,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 3,
+    "max_D": 1,
+    "con_no": 0,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_elec_sinr11_31": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "mg_elec_sinr11_32": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "mg_elec_sinr2_31": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 701,
+    "max_D": 7,
+    "con_no": 601,
+    "tau6": {
+     "largos": 5,
+     "largos_no": 5,
+     "si_soltado_corto": 15,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 5
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 15,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 74,
+    "max_D": 3,
+    "con_no": 68,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 4,
+    "max_D": 1,
+    "con_no": 0,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_elec_sinr2_32": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 743,
+    "max_D": 8,
+    "con_no": 656,
+    "tau6": {
+     "largos": 4,
+     "largos_no": 4,
+     "si_soltado_corto": 16,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 4
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 16,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 77,
+    "max_D": 3,
+    "con_no": 70,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "probar": {
+    "encuentros": 3,
+    "max_D": 1,
+    "con_no": 0,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_ext_ida_31": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 506,
+    "max_D": 8,
+    "con_no": 337,
+    "tau6": {
+     "largos": 13,
+     "largos_no": 13,
+     "si_soltado_corto": 10,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 7
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 10,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 198,
+    "max_D": 3,
+    "con_no": 176,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 11,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 11,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_ext_ida_32": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 487,
+    "max_D": 8,
+    "con_no": 315,
+    "tau6": {
+     "largos": 11,
+     "largos_no": 11,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 9
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 203,
+    "max_D": 3,
+    "con_no": 180,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_ins_ida_31": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "mg_ins_ida_32": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "mg_olv_ida_31": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 110,
+    "max_D": 6,
+    "con_no": 70,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 3,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 38,
+    "max_D": 2,
+    "con_no": 29,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 0,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "mg_olv_ida_32": {
+  "vidas": 15,
+  "por_sorteo": {
+   "habito": {
+    "encuentros": 92,
+    "max_D": 6,
+    "con_no": 56,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   },
+   "olvidado": {
+    "encuentros": 43,
+    "max_D": 2,
+    "con_no": 37,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 1,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "tareas_n1_con": {
+  "vidas": 6,
+  "por_sorteo": {
+   "probar": {
+    "encuentros": 13,
+    "max_D": 2,
+    "con_no": 0,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 2,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "tareas_n1_sin": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "tareas_n2_con": {
+  "vidas": 10,
+  "por_sorteo": {
+   "probar": {
+    "encuentros": 65,
+    "max_D": 2,
+    "con_no": 6,
+    "tau6": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    },
+    "tau8": {
+     "largos": 0,
+     "largos_no": 0,
+     "si_soltado_corto": 6,
+     "si_soltado_largo": 0,
+     "vidas_con_largos": 0
+    }
+   }
+  }
+ },
+ "tareas_n2_sin": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "tareas_n3_con": {
+  "vidas": 0,
+  "por_sorteo": {}
+ },
+ "tareas_n3_sin": {
+  "vidas": 0,
+  "por_sorteo": {}
+ }
+}

@@ -1,0 +1,30 @@
+nivel 20.0 semilla 31 vida 1: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 2: anulados [3] cortados 0
+nivel 20.0 semilla 31 vida 3: anulados [2] cortados 0
+nivel 20.0 semilla 31 vida 4: anulados [2, 3, 4] cortados 0
+nivel 20.0 semilla 31 vida 5: anulados [2, 4] cortados 0
+nivel 20.0 semilla 31 vida 6: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 7: anulados [3] cortados 0
+nivel 20.0 semilla 31 vida 8: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 9: anulados [2, 3] cortados 0
+nivel 20.0 semilla 31 vida 10: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 11: anulados [2, 3] cortados 0
+nivel 20.0 semilla 31 vida 12: anulados [2] cortados 0
+nivel 20.0 semilla 31 vida 13: anulados [3] cortados 0
+nivel 20.0 semilla 31 vida 14: anulados [2, 3, 4] cortados 0
+nivel 20.0 semilla 31 vida 15: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 16: anulados [2, 4, 5, 6] cortados 0
+nivel 20.0 semilla 31 vida 17: anulados [2] cortados 0
+nivel 20.0 semilla 31 vida 18: anulados [2, 3] cortados 0
+nivel 20.0 semilla 31 vida 19: anulados [2, 3, 5, 6] cortados 0
+nivel 20.0 semilla 31 vida 20: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 21: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 22: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 23: anulados [2, 3, 4] cortados 0
+nivel 20.0 semilla 31 vida 24: anulados [2] cortados 0
+nivel 20.0 semilla 31 vida 25: anulados [2, 3] cortados 0
+nivel 20.0 semilla 31 vida 26: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 27: anulados [2, 3] cortados 0
+nivel 20.0 semilla 31 vida 28: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 29: anulados [] cortados 0
+nivel 20.0 semilla 31 vida 30: anulados [3] cortados 0

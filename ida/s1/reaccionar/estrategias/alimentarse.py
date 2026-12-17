@@ -87,23 +87,48 @@ class Alimentarse(Definicion):
     # 3c-b: lo que nunca baja la prueba de lo nuevo. ε = 0,1, la exploración de referencia de una política ε-voraz (Sutton
     # y Barto, 2018, 2.3): explotar casi siempre sin dejar de muestrear. Fijado antes de medir.
     PRUEBA_MIN = 0.1
+    # Fase 2, paso 0d (el «no» caduca; datos/evaluacion/fase2_paso0d/DISENO.md): dentro de un encuentro continuo, un «no»
+    # dura τ = ``Perfil.latidos_por_episodio`` latidos y luego se vuelve a sortear (la propensión a responder se reparte
+    # en el tiempo; Herrnstein, 1970). False: la ablación, una decisión por encuentro (la conducta anterior).
+    TASA_POR_LATIDO = True
 
     # --- iteración 2: decisiones por encuentro ---------------------------------------------------
     def _sorteo(self, ctx: Contexto, clave: Hashable, p: float) -> bool:
         """Una decisión por encuentro: se sortea con probabilidad ``p`` cuando ``clave`` aparece (no estaba en el latido
-        anterior) y se mantiene mientras siga apareciendo latido a latido. Con p ≥ 1 o p ≤ 0, sin sorteo."""
+        anterior) y se mantiene mientras siga apareciendo latido a latido. Con p ≥ 1 o p ≤ 0, sin sorteo.
+
+        Fase 2, paso 0d (``TASA_POR_LATIDO``): dentro del mismo encuentro, un «no» caduca a los τ =
+        ``Perfil.latidos_por_episodio`` latidos de sortearse y se vuelve a sortear con el ``p`` de ese latido. Un «sí»
+        compromete hasta consumar o perder la cosa de vista (el encuentro termina); si el Tribunal ejecuta otra estrategia
+        (``_otra_estrategia``), queda soltado y se vuelve a sortear al cumplirse su plazo de τ latidos, no antes. Así, en
+        los encuentros de τ latidos o menos, las extracciones de ``ctx.azar`` y las decisiones son las de antes (DISENO.md,
+        2.5). Como mucho una extracción por clave y latido."""
         if p >= 1.0:
             return True
         if p <= 0.0:
             return False
-        encuentros: Dict[Hashable, Tuple[int, bool]] = self.__dict__.setdefault("_encuentros", {})
+        encuentros: Dict[Hashable, Tuple[int, bool, int, bool]] = self.__dict__.setdefault("_encuentros", {})
         previo = encuentros.get(clave)
         if previo is not None and ctx.latido - previo[0] <= 1:
-            decision = previo[1]
+            _, decision, t_sorteo, soltado = previo
+            if self.TASA_POR_LATIDO:
+                soltado = soltado or (decision and ctx.latido > t_sorteo and self._otra_estrategia(ctx))
+                if (not decision or soltado) and ctx.latido - t_sorteo >= ctx.perfil.latidos_por_episodio:
+                    decision, t_sorteo, soltado = ctx.azar.probabilidad(p), ctx.latido, False
         else:
-            decision = ctx.azar.probabilidad(p)
-        encuentros[clave] = (ctx.latido, decision)
+            decision, t_sorteo, soltado = ctx.azar.probabilidad(p), ctx.latido, False
+        encuentros[clave] = (ctx.latido, decision, t_sorteo, soltado)
         return decision
+
+    def _otra_estrategia(self, ctx: Contexto) -> bool:
+        """Paso 0d: si la acción ejecutada en el latido anterior la propuso otra estrategia (su ``origen.estrategia`` no
+        está vacío y no es una pieza ``"{sistema}:{nombre}:{impulso}"`` de esta). Un ESPERAR sin candidatos no cuenta."""
+        previa = ctx.onda.ei("Accion").get("Accion")
+        if previa is None:
+            return False
+        origen = str(previa.carga.get("origen", {}).get("estrategia", ""))
+        partes = origen.split(":")
+        return bool(origen) and not (len(partes) >= 2 and partes[1] == self.nombre)
 
     def _habito(self, ctx: Contexto, o: Pieza, impulso: Optional[str] = None) -> bool:
         """3a / paso 1c: si en este encuentro la cosa cuenta como comestible por el valor de COMER sobre su clase
