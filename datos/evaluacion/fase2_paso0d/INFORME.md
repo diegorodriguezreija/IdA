@@ -42,7 +42,9 @@ Las órdenes llevan plazo lógico 40 y se lanzaron con 3 procesos como máximo. 
 | P2c | Previos de la cámara anulados «sin candidatos», alimentación 20, 60 vidas (31 y 32). Puerta: ≤ 5 % (≤ 24/480) | **0/480 = 0,0 %** | 74/480 = 15,4 % | Se cumple |
 | P3 | Regresión de la fase 1: mismos veredictos y ≥ 50 % de cada magnitud, 60 vidas | Mismos veredictos en todo; magnitud mínima, 80 % | — | Se cumple |
 | P4 | DoorKey-5x5 sin manual, semilla 31, 200 episodios: identidad | Idéntico episodio a episodio (102/200) | 102/200 | Se cumple. **65–66 quedan sin gastar** |
-| P5 | Humo: MiniGrid semilla 31, 15 tareas con y sin manual, 50 episodios; Crafter semilla 31, 1000 pasos | MiniGrid idéntico a `main` en las 6 evaluaciones, así que ninguna es INFERIOR. Crafter sin errores | — | Se cumple |
+| P5 | Humo: MiniGrid semilla 31, 15 tareas con y sin manual, 50 episodios; Crafter, el control de humo estándar de PUERTAS_CONDUCTA 8.4 (semilla 31, 20 000 pasos; apartado 8) | MiniGrid idéntico a `main` en las 6 evaluaciones, así que ninguna es INFERIOR. Crafter: Score 20,27 frente a 19,86 de `main` (102 %); no desaparece ningún logro; 0 latidos cortados | 19,86 | Se cumple |
+
+**Corrección de P5 (17/12/2026):** el encargo había rebajado por error el control de humo de Crafter a «unas pocas vidas» (1000 pasos). El error es del encargo y lo corrigió el director. El control de humo es el estándar de 8.4, en el apartado 8. La corrida de 1000 pasos (apartado 4) queda como información.
 
 **Notas a la tabla** (añadidas a petición del director el 17/12/2026):
 
@@ -184,6 +186,8 @@ Ninguna de estas cifras se usa para fijar nada.
 | P5 (MiniGrid 50 episodios y Crafter, dos árboles) | Ídem | 10 min |
 | Lote común (las cinco filas anteriores) | 31 min (16/12) + 32 min (17/12) + 37 s (referencia) | 168 min, sin contar las órdenes cortadas |
 | P2c (piloto y trazas, dos árboles) | 1 min (09:07) | 2 min |
+| F2-2 (dos trazas del mundo de archivos) | unos segundos por traza | — |
+| Control de humo de Crafter, 20 000 pasos, dos árboles (17/12) | 7 min 47 s | 15 min 22 s |
 
 Lo previsto (`DISENO.md`, 9): unas 1 h 45 min de reloj. Lo medido: unos 70 minutos.
 
@@ -212,6 +216,53 @@ Pedidas por el director después del informe: la traza de F2-2 y el control de h
   - COMER muerde `Bosque/cristal_resonante.env`, un elemento ambiental que empieza por «MISTERIO VIBRACION ECO».
   - El mundo responde «no alimenta», sin efecto sobre el cuerpo, en los dos modos.
 - **Veredicto del director:** explicado y aceptable; no se cambia el diseño. F2-2 queda «explicado» en PENDIENTES.
+
+### Control de humo estándar de Crafter (PUERTAS_CONDUCTA 8.4)
+
+- **Comando:** `evaluar_crafter.py --pasos 20000 --semilla 31 --vista oficial --sin-herencia --manual estricto --perfil Equilibrado --plazo-logico 40` (las mismas opciones que el control de humo de los pasos anteriores; `fase1_bloque1/lanzadores/lanzar_humo.sh`).
+- **Cómo se lanzó:**
+  - rama (`779a2a2`, código igual a `aa84e6d`) y `main` (`d528a08`) en la misma ejecución, cada una en su worktree;
+  - 2 procesos; 0 latidos cortados en las dos;
+  - fecha: 17/12/2026, de 09:28:23 a 09:36:10.
+- **Datos:** `medicion/humo/{rama,main}/crafter_31.json.gz`. Lanzador: `medicion/humo/lanzar_humo.sh`.
+
+| | `main` | Rama |
+|---|---|---|
+| Score | 19,86 [16,65; 22,78] | 20,27 [17,04; 23,18] |
+| Rama / `main` | — | 102 % (límite: 80 %) |
+| Episodios | 69 | 69 |
+| Duración media de la vida | 289,9 pasos | 289,9 pasos |
+| Recompensa media | 7,88 | 8,02 |
+| Causas de muerte | zombi 51, hambre 7, sed 5, flecha 5, cortado por presupuesto 1 | zombi 51, hambre 6, sed 6, flecha 4, esqueleto 1, cortado por presupuesto 1 |
+
+**Logros, en episodios** (de 69 en cada versión):
+
+| Logro | `main` | Rama |
+|---|---|---|
+| collect_coal | 13 | 12 |
+| collect_drink | 53 | 53 |
+| collect_iron | 6 | 6 |
+| collect_sapling | 45 | 46 |
+| collect_stone | 39 | 40 |
+| collect_wood | 62 | 62 |
+| defeat_skeleton | 4 | 5 |
+| defeat_zombie | 36 | 37 |
+| eat_cow | 47 | 47 |
+| make_stone_pickaxe | 21 | 21 |
+| make_stone_sword | 19 | 19 |
+| make_wood_pickaxe | 47 | 48 |
+| make_wood_sword | 39 | 40 |
+| place_furnace | 21 | 23 |
+| place_plant | 45 | 46 |
+| place_stone | 36 | 37 |
+| place_table | 55 | 55 |
+| wake_up | 17 | 18 |
+| collect_diamond, eat_plant, make_iron_pickaxe, make_iron_sword | 0 | 0 |
+
+**Veredicto:** se cumple.
+- La Score de la rama es el 102 % de la de `main`.
+- No desaparece ningún logro de los que `main` consigue en 3 episodios o más. El que más baja es `collect_coal`, de 13 a 12.
+- No queda cerca del límite, así que no hace falta confirmar con la semilla 32. No se ajustó nada contra esta semilla.
 
 ## 7. Órdenes y ficheros
 
