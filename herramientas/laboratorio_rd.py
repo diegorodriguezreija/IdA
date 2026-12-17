@@ -40,6 +40,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from datos_json import escribir_episodios, leer_json  # noqa: E402
 import laboratorio as lab  # noqa: E402
 import laboratorio_estadistica as est  # noqa: E402
+from ida.nucleo.vocabulario import Relacion  # noqa: E402
 import laboratorio_sinteticos_rd as rd  # noqa: E402
 
 PRUEBA = "respuesta_demorada"
@@ -136,6 +137,16 @@ def valor_w(memoria: Any, clase: str) -> float:
                 if p.sujeto == clase and p.relacion.name == "NUTRITIVO"), default=0.0)
 
 
+def entrada_viva(memoria: Any, onda: Any, clase: str) -> bool:
+    """Si alguna pieza de la clase W a la vista tiene una entrada de la memoria de trabajo (sección «activo», fase 2,
+    paso 2) de su clase. Solo lee; sin la sección, False."""
+    if not memoria.tiene_seccion("activo"):
+        return False
+    activas = memoria.seccion("activo").activaciones(Relacion.NUTRITIVO)
+    return any(p.carga.get("clase") == clase and activas.get(p.id, ("",))[0] == clase
+               for p in onda.ev("Exterocepcion").values())
+
+
 def ganadora(onda: Any) -> Tuple[str, str]:
     """(estrategia, primitiva) de la Acción del latido: el nombre de su estrategia de origen y su verbo. Solo lee la
     Onda (diagnóstico del ajuste de encaje)."""
@@ -181,6 +192,12 @@ def ejecutar(espec: Dict[str, Any], mundo: str, agente: str, semilla: int, vidas
                         return
                     memoria = o.memoria
                     if proto.fase == "muestra":
+                        # Fase 2, paso 2 (DISENO, D6), solo lectura: el valor de W al empezar la muestra y si alguna W
+                        # cebada tenía una entrada viva en la memoria de trabajo (sección «activo»)
+                        if fila.get("valor_W_muestra") is None:
+                            fila["valor_W_muestra"] = round(valor_w(memoria, clase), 4)
+                        if not fila.get("entrada_viva_muestra") and entrada_viva(memoria, onda, clase):
+                            fila["entrada_viva_muestra"] = True
                         nombre, verbo = ganadora(onda)
                         lm = fila.setdefault("latidos_muestra", {"estrategia": {}, "primitiva": {}})
                         lm["estrategia"][nombre] = lm["estrategia"].get(nombre, 0) + 1
