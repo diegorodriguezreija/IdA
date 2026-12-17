@@ -333,3 +333,37 @@ Total: unas 1,5–2 horas de máquina, con Crafter de noche (regla h).
 6. **D7 y el mapa de Componentes.** La sección `activo` y su dueño necesitan una decisión en `docs/DISENO_COMPONENTES.md` antes de tocar `componentes.toml`.
 7. **B.3.** Fijé, antes de medir, el caso que el encargo no decía (ΔK_R ≥ 1,25 sin que (b) pase con 60 vidas: ampliar a 120). No se dio; ¿se ratifica para el hito?
 8. **La curva de demora** sale plana por diseño (sin decaimiento temporal). ¿Se acepta que la firma de la demora no aparezca, o se quiere un decaimiento con un criterio independiente (que sería un parámetro nuevo)?
+
+## F. Decisiones del director y del revisor (17/12/2026) y cambios al diseño, antes del código
+
+**Decisiones** (respuesta a las preguntas de §E):
+1. M_O = 0,049, por la regla escrita. M_A = 0,0333.
+2. **C = 4, atada a `Regulacion.AMPLITUD_ACCION`** (D14): una sola constante de foco con una sola razón (Cowan, 2001). Esa constante gobierna dos cosas, el foco de la etapa de Actuar y la capacidad de la memoria de trabajo: quien la cambie debe mirar las dos. Anotado en `docs/PENDIENTES.md` para el registro de constantes de antes de la fase 3.
+3. La memoria también vale con v = 0 (D4), con las reglas a) y b).
+4. **Solo NUTRITIVO en este paso.** El almacén guarda cualquier pieza con efecto valioso (hito (d)); solo lo lee la valoración de `nutritivo`.
+5. `registrar_donde` se queda; se ordena en el paso 4.
+6. D7: la sección `activo` y su dueño `MemoriaTrabajo` se escriben en `docs/DISENO_COMPONENTES.md` (aprobado por el autor el 17/12/2026); después, `componentes.toml`.
+7. La regla de ampliar a 120 vidas vale solo para lo apagado. En el hito, (b) se juzga con 120 vidas pareadas, sin ampliar.
+8. La curva de demora, plana por diseño, sin parámetro de decaimiento.
+
+**Cambio a) — qué borra una entrada, además del desplazamiento** (se añade a D1 y D3):
+- **Un efecto nulo sobre la misma pieza:** el mismo juicio que ya usa el aprendizaje del Core, `sin_valor()` (`ida/nucleo/memoria/proposiciones.py:741-747`; un COMER ejecutado sin que suba una necesidad nutritiva, también sin éxito con el objeto delante, `proposiciones.py:756-760`). Sin esta regla, durante una extinción no entraría nada nuevo y las últimas 4 piezas que dieron comida quedarían activas para siempre, con `nutritivo` ≥ a: la extinción se frenaría.
+- **El sueño vacía el almacén:** la memoria de trabajo no sobrevive al sueño. En Crafter es la única regla que quita lo valioso de hace horas. Lo que deba sobrevivir a la noche es lo consolidado (paso 4).
+
+**Cambio b) — misma clase:** una entrada solo actúa sobre una pieza de la misma clase que la que la evocó. Si con ese id aparece otra clase, la entrada no se aplica y se borra. En MiniGrid y la cámara ya pasa por construcción (el id lleva la clase); protege a cualquier mundo que asigne el id solo por lugar.
+
+**Cómo se implementa sin duplicar el juicio del efecto** (precisión de D1):
+- `Memoria.aprender` anota en su `Aprendizaje` los pares a los que aplicó `valioso()` y `sin_valor()` (hoy solo deja textos). El Core deja ese `Aprendizaje` en `ctx.extra["aprendizaje"]` (`ida/core/latido.py`, `_aprender`).
+- `MemoriaTrabajo` aprende en la **fase `general`** (D6), que corre después de `_aprender` en cada latido, también dormido (`latido.py:143-149`), en lugar de la fase `efecto` de D1: la fase `efecto` corre **antes** de que el Core juzgue (`latido.py:285-288`). Con la Acción anterior (su `objetivo`, el id de la pieza) y ese `Aprendizaje`: entrada nueva o refresco con `valioso`; borrado con `sin_valor`; con `soma.dormido`, vacía el almacén. Un Componente tiene una sola fase (D6, «un solo gancho»): vaciar en el primer latido dormido de la fase `general` es el mismo momento que la fase `descanso` «dormir», que corre tras ese latido (`latido.py:467-470`).
+- Regla b): `Valoracion` no aplica una entrada de otra clase; `MemoriaTrabajo` la borra en su `aprender` del mismo latido (escribe solo el dueño, D7).
+
+**Cambio c) — los ids, comprobados ejecutando** (`c/traza_ids.py`, solo lectura; 17/12/2026; `c/ids/`):
+
+| Mundo | Asignación (código) | Ejecución | Resultado |
+|---|---|---|---|
+| Laboratorio | `f"{clase}_{pos[0]}_{pos[1]}"`, posición en el marco de la odometría (`ida/mundos/minigrid/adaptador.py:376`) | semilla 31, 3 vidas: 328 recogidas y elecciones, cada una con el id del objetivo del COMER de ese latido | cada posición tiene un solo id y cada id una sola posición (p. ej. 0 → `caja_-4_0` … 8 → `caja_4_0`); 125 elecciones de la respuesta sobre un id comido en una muestra anterior: **la W conserva el id al reaparecer** |
+| Cámara | `f"{clase}_{r}"` (`ida/mundos/camara/adaptador.py:129`) | semilla 31, 5 vidas: 488 eventos | ranura r → `cuenco_r`, un id por ranura; 190 reapariciones con el mismo id: **conserva el id** |
+| Crafter | criaturas y plantas: `_id(obj)`, `f"{tipo}_{n}"` por identidad del objeto, al verlo por primera vez (`ida/mundos/crafter/adaptador.py:398-403`); materiales: `f"{nombre}_{fx}_{fy}"` en el marco propio (445) | `evaluar_crafter.py`, semilla 31, 3000 pasos, 14 episodios | 772 ids, **ninguno visto con más de una clase**; COMER con éxito sobre `vaca_1`…`vaca_8` (13; varios sobre la misma vaca) y sobre `agua_x_y` (21) |
+
+- 0 latidos cortados en las trazas de la respuesta demorada. Laboratorio y cámara conservan el id: la clave de D1 vale y no hay que parar.
+- En Crafter el agua tiene id por casilla y las vacas por objeto: una vaca que se mueve conserva su entrada. Una planta conserva el id al madurar (`adaptador.py:399-400`) y cambia de clase vista (`_clase_vista`): ahí actúa la regla b).

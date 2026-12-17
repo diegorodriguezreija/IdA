@@ -1,0 +1,1 @@
+{"conserva": true, "eventos": 488, "reaparecen_con_el_mismo_id": 190, "ids_W_al_abrir_respuesta": [7], "ejemplo": {"0": ["cuenco_0"], "1": ["cuenco_1"], "2": ["cuenco_2"], "3": ["cuenco_3"], "4": ["cuenco_4"], "5": ["cuenco_5"], "6": ["cuenco_6"], "7": ["cuenco_7"], "8": ["cuenco_8"]}, "cortados": 0}

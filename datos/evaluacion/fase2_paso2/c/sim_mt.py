@@ -16,6 +16,10 @@ El mecanismo, con los valores fijados en el DISENO del paso 2 (C, D1–D4) ANTES
 - La muestra se recoge con el mismo criterio con todas las W a V (las cebadas son las únicas W).
 - La ablación (C = 0) es la conducta de ``main`` en este modelo: la W más cercana, o la primera ranura.
 
+Cambio a) del director (17/12/2026): un efecto nulo (COMER sin ración) sobre una pieza borra su entrada
+(``MT_NULO_BORRA``=1, por defecto). El sueño no se modela (el laboratorio y la cámara no duermen) y la regla de la misma
+clase tampoco (en el aparato el id incluye la clase).
+
 Uso: python sim_mt.py <camara|lab> <replicas> <vidas> [C] [motivado:0|1]
 Variable: IDA_HERRAMIENTAS (carpeta herramientas/), RD_SIM (carpeta de sim_rd2.py).
 """
@@ -30,6 +34,7 @@ import sim_rd2 as s  # noqa: E402
 N = s.N
 V = 0.6
 ALCANCE = 16.0
+NULO_BORRA = os.environ.get("MT_NULO_BORRA", "1") == "1"   # cambio a): 1 (por defecto) borra; 0, la v1 de D5
 POS = [(i - 4, 4 - abs(i - 4)) for i in range(N)]   # semidiamante a distancia 4 de (0, 0)
 
 
@@ -62,6 +67,11 @@ class MemoriaTrabajo(s.SinMemoria):
                 x = max(disp, key=lambda p: (valor(p), -p))
             seq.append(x); disp.remove(x)
         return seq
+
+    def nulo(self, p):
+        """Cambio a) del director (17/12/2026): un efecto nulo sobre la pieza borra su entrada."""
+        if NULO_BORRA:
+            self.alm = [x for x in self.alm if x != p]
 
     def recogida(self, pos): return self.secuencia(pos, lambda p: V)
     def orden(self, t): return self.secuencia(range(N), self.valor)
@@ -104,6 +114,9 @@ def vida(ag, rng_prog, mundo):
                 if R is None:
                     R = H
                 ag.error()
+                base_ag = getattr(ag, "b", ag)
+                if hasattr(base_ag, "nulo"):
+                    base_ag.nulo(p)
                 if not ag.sigue_tras_error():
                     break
         if R is None:
@@ -165,7 +178,7 @@ if __name__ == "__main__":
         tot["v0"].append(f([x["v"] for fl in fb for x in fl if "v" in x]))
         o6 = [o for v in rama for o in v["orden6"]]
         tot["ord6"].append([sum(o[j] for o in o6) / len(o6) for j in range(6)] if o6 else [0] * 6)
-    print(f"mundo {nm}; C {C}; motivado {MOT}; réplicas {R_}; vidas {VID}; V {V}; alcance {ALCANCE}; U {U}")
+    print(f"nulo borra {NULO_BORRA}; mundo {nm}; C {C}; motivado {MOT}; réplicas {R_}; vidas {VID}; V {V}; alcance {ALCANCE}; U {U}")
     print(f"K_R,med rama {f(tot['kmed']):.2f} | ablación (≈ main) {f(tot['kmed0']):.2f} | (b) ΔK_R {f(tot['bm']):+.2f} "
           f"pasa {tot['b']}/{R_}")
     print("K_R por celda, rama:     " + " · ".join(f"{c}: {f(v):.2f}" for c, v in tot["celdas"].items()))
