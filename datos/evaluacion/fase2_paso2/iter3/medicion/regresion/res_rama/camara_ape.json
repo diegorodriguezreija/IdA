@@ -1,0 +1,94 @@
+{
+ "prueba": "apetito_especifico",
+ "mundo": "camara",
+ "eleccion": false,
+ "hash_especificacion": "108a3046cab17a6dc5b63366ab58e9daebc04fc0ff7401cf3b53912b9c63dd9a",
+ "iteracion_diseno": 1,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "3a59a5e53e21c7721db0c7491e806a746798842d",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 18:27"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "3a59a5e53e21c7721db0c7491e806a746798842d",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 18:42"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "firmas": {
+    "apetito_especifico": {
+     "preferencia_hambre": {
+      "n": 60,
+      "media": 1.0,
+      "ic95": [
+       1.0,
+       1.0
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_sed": {
+      "n": 60,
+      "media": 0.9875,
+      "ic95": [
+       0.9761,
+       0.9989
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "p_holm": 0.0
+     },
+     "preferencia_global_informacion": {
+      "n": 60,
+      "media": 0.9938,
+      "ic95": [
+       0.988,
+       0.9995
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 0.15
+     },
+     "veredicto": "aparece"
+    },
+    "tasas_medias": {
+     "P_hambre": {
+      "comedero": 1.0,
+      "bebedero": 0.0,
+      "palanca": 0.0
+     },
+     "P_sed": {
+      "comedero": 0.0,
+      "bebedero": 0.9875,
+      "palanca": 0.0
+     }
+    }
+   },
+   "veredictos": {
+    "apetito_especifico": "aparece"
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887
+ }
+}

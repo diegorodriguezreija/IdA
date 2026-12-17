@@ -1,0 +1,20 @@
+{
+ "comparacion": 0,
+ "lector_gradiente": 0,
+ "lector_necesidad": 727,
+ "reaferente": 0,
+ "propuestas_recordada": 857,
+ "entradas_borradas_reaferente": 0,
+ "latidos_con_recordadas": 1234,
+ "argumentos": [
+  "--semilla",
+  "31",
+  "--pasos",
+  "20000",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/encargo27/iter3/contadores/crafter_eval.json"
+ ]
+}

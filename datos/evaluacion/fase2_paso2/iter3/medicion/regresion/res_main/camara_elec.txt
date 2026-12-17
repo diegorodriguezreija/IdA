@@ -1,0 +1,5 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 30}, "efecto_continuo": {"cuenco": 27, "pomo": 26}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+ida_sin_r2 {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 30}, "efecto_continuo": {"cuenco": 27, "pomo": 26}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+INSTRUMENTO: NO VALE · hash 76b5021906db · cortados 0

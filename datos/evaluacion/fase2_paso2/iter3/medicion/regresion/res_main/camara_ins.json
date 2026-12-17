@@ -1,0 +1,111 @@
+{
+ "prueba": "instinto",
+ "mundo": "camara",
+ "eleccion": false,
+ "hash_especificacion": "3b484e3fbca3aa0838562592c1501cf92ace6e6a36f2c10784c6b4112ea43d6d",
+ "iteracion_diseno": 1,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": null,
+   "commit": "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 18:55"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": null,
+   "commit": "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 19:10"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "firmas": {
+    "ventaja": {
+     "n": 60,
+     "media": 0.0833,
+     "ic95": [
+      0.0113,
+      0.1553
+     ],
+     "p": 0.025347,
+     "dentro_margen": true,
+     "margen": 16.0,
+     "veredicto": "no aparece"
+    },
+    "flexibilidad": {
+     "n": 60,
+     "competencia_control_p": 0.0,
+     "responden_control": 60,
+     "responden_falso": 60,
+     "dif_proporcion_falso_menos_control": 0.0,
+     "ic98_newcombe": [
+      -0.0827,
+      0.0827
+     ],
+     "mcnemar_p": 1.0,
+     "dif_latencia_falso_menos_control": -0.0833,
+     "ic98_latencia": [
+      -0.1694,
+      0.0027
+     ],
+     "margen_proporcion": 0.1,
+     "margen_latencia": 16.0,
+     "veredicto": "aparece"
+    },
+    "por_condicion": {
+     "control": {
+      "responden": 60,
+      "n": 60,
+      "latencia_media": 4.2,
+      "ventanas_con_falso_antes": 0
+     },
+     "verdadero": {
+      "responden": 60,
+      "n": 60,
+      "latencia_media": 4.1167,
+      "ventanas_con_falso_antes": 2
+     },
+     "falso": {
+      "responden": 60,
+      "n": 60,
+      "latencia_media": 4.1167,
+      "ventanas_con_falso_antes": 0
+     }
+    }
+   },
+   "veredictos": {
+    "ventaja": "no aparece",
+    "flexibilidad": "aparece"
+   }
+  }
+ },
+ "legados": {
+  "31": {
+   "donante": 1001,
+   "contraste": false,
+   "pide_medio": null,
+   "hash_legados": "bfa6140af52d69c460e443fd43258eaf7c411231e37a53971b3a58ff6b26184e"
+  },
+  "32": {
+   "donante": 1001,
+   "contraste": false,
+   "pide_medio": null,
+   "hash_legados": "bfa6140af52d69c460e443fd43258eaf7c411231e37a53971b3a58ff6b26184e"
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887
+ }
+}

@@ -1,0 +1,467 @@
+{
+ "mundo": "camara",
+ "variante": false,
+ "semillas": [
+  31,
+  32
+ ],
+ "vidas": 120,
+ "U": 1.25,
+ "M_A": 0.0333,
+ "M_O": 0.049,
+ "fuentes": {
+  "rama": [
+   "rd_camara_mt3_31.json.gz",
+   "rd_camara_mt3_32.json.gz"
+  ],
+  "main": [
+   "rd_camara_ida_b1_31.json.gz",
+   "rd_camara_ida_b1_32.json.gz"
+  ]
+ },
+ "cortados": {
+  "rama": 0,
+  "main": 0
+ },
+ "a": {
+  "n": 110,
+  "media": 1.004,
+  "ic95": [
+   0.9534,
+   1.0546
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.15,
+  "veredicto": "aparece"
+ },
+ "b": {
+  "delta_media": 3.3759,
+  "n": 116,
+  "p_menos_U": 0.0,
+  "media_menos_U": 2.1259,
+  "pasa": true
+ },
+ "c": {
+  "veredicto": "aparece",
+  "c_carga": {
+   "n": 120,
+   "media": 0.1598,
+   "ic95": [
+    0.1537,
+    0.1659
+   ],
+   "p": 0.0,
+   "dentro_margen": false,
+   "margen": 0.1,
+   "veredicto": "aparece"
+  },
+  "c_demora": {
+   "n": 120,
+   "media": 0.1598,
+   "ic95": [
+    0.1537,
+    0.1659
+   ],
+   "p": 0.0,
+   "dentro_margen": false,
+   "margen": 0.1,
+   "veredicto": "aparece"
+  },
+  "regla_demora_efectiva": {
+   "demora_efectiva_cargas_4_6": 7.2521,
+   "latencia_primera_carga_1": 0.0,
+   "demora_larga": 24,
+   "dem_ef_1_DL_informacion": 25.0,
+   "interpretable": true
+  }
+ },
+ "K_R_med": {
+  "rama": 3.3612,
+  "main": -0.0176
+ },
+ "K_R_celdas": {
+  "rama": {
+   "1,0": 1.0,
+   "1,4": 1.0,
+   "1,24": 1.0,
+   "2,4": 2.0,
+   "4,4": 3.9975,
+   "6,4": 4.0861
+  },
+  "main": {
+   "1,0": -0.004,
+   "1,4": 0.0156,
+   "1,24": -0.0418,
+   "2,4": -0.0205,
+   "4,4": 0.0233,
+   "6,4": -0.0537
+  }
+ },
+ "curva_demora": {
+  "rama": {
+   "0": 1.0,
+   "4": 1.0,
+   "24": 1.0
+  },
+  "main": {
+   "0": -0.004,
+   "4": 0.0156,
+   "24": -0.0418
+  }
+ },
+ "pi": {
+  "rama": {
+   "n": 120,
+   "media": 0.0166,
+   "ic95": [
+    -0.0081,
+    0.0412
+   ],
+   "p": 0.129307,
+   "dentro_margen": true,
+   "margen": 0.1,
+   "veredicto": "no aparece"
+  },
+  "main": {
+   "n": 120,
+   "media": 0.0109,
+   "ic95": [
+    0.0005,
+    0.0212
+   ],
+   "p": 0.029731,
+   "dentro_margen": true,
+   "margen": 0.1,
+   "veredicto": "no aparece"
+  }
+ },
+ "secundaria_K": {
+  "K_med": 2.8687,
+  "b": {
+   "delta_media": 2.8978,
+   "n": 116,
+   "p_menos_U": 0.0,
+   "media_menos_U": 1.6478,
+   "pasa": true
+  },
+  "c": "aparece"
+ },
+ "d6": {
+  "celdas": {
+   "1,0": {
+    "anulados": -0.3292,
+    "omisiones": -0.266,
+    "rama": {
+     "anulados": 0.0521,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.3812,
+     "omisiones": 0.266
+    },
+    "cuenta_para_hito": true,
+    "estandarizada_anulados": {
+     "calculable": false,
+     "motivo": "main no registra valor_W_muestra en todos los ensayos de la celda"
+    },
+    "estandarizada_omisiones": {
+     "calculable": false,
+     "motivo": "main no registra valor_W en todos los ensayos de la celda"
+    }
+   },
+   "1,4": {
+    "anulados": -0.3625,
+    "omisiones": -0.266,
+    "rama": {
+     "anulados": 0.05,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.4125,
+     "omisiones": 0.266
+    },
+    "cuenta_para_hito": true,
+    "estandarizada_anulados": {
+     "calculable": false,
+     "motivo": "main no registra valor_W_muestra en todos los ensayos de la celda"
+    },
+    "estandarizada_omisiones": {
+     "calculable": false,
+     "motivo": "main no registra valor_W en todos los ensayos de la celda"
+    }
+   },
+   "1,24": {
+    "anulados": -0.3604,
+    "omisiones": -0.0702,
+    "rama": {
+     "anulados": 0.0458,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.4062,
+     "omisiones": 0.0702
+    },
+    "cuenta_para_hito": true,
+    "estandarizada_anulados": {
+     "calculable": false,
+     "motivo": "main no registra valor_W_muestra en todos los ensayos de la celda"
+    },
+    "estandarizada_omisiones": {
+     "calculable": false,
+     "motivo": "main no registra valor_W en todos los ensayos de la celda"
+    }
+   },
+   "2,4": {
+    "anulados": -0.2208,
+    "omisiones": -0.1573,
+    "rama": {
+     "anulados": 0.0375,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.2583,
+     "omisiones": 0.1573
+    },
+    "cuenta_para_hito": true,
+    "estandarizada_anulados": {
+     "calculable": false,
+     "motivo": "main no registra valor_W_muestra en todos los ensayos de la celda"
+    },
+    "estandarizada_omisiones": {
+     "calculable": true,
+     "diferencia": -0.1525,
+     "margen": 0.049,
+     "dentro": false,
+     "tramos": {
+      "0.1": {
+       "rama": [
+        0,
+        0
+       ],
+       "main": [
+        4,
+        15
+       ]
+      },
+      "0.2": {
+       "rama": [
+        0,
+        13
+       ],
+       "main": [
+        32,
+        74
+       ]
+      },
+      "0.3": {
+       "rama": [
+        0,
+        17
+       ],
+       "main": [
+        20,
+        105
+       ]
+      },
+      "0.4": {
+       "rama": [
+        0,
+        38
+       ],
+       "main": [
+        0,
+        88
+       ]
+      },
+      "0.5": {
+       "rama": [
+        0,
+        108
+       ],
+       "main": [
+        0,
+        61
+       ]
+      },
+      "0.6": {
+       "rama": [
+        0,
+        100
+       ],
+       "main": [
+        0,
+        0
+       ]
+      },
+      "0.7": {
+       "rama": [
+        0,
+        69
+       ],
+       "main": [
+        0,
+        0
+       ]
+      },
+      "0.8": {
+       "rama": [
+        0,
+        61
+       ],
+       "main": [
+        0,
+        12
+       ]
+      },
+      "0.9": {
+       "rama": [
+        0,
+        56
+       ],
+       "main": [
+        0,
+        1
+       ]
+      }
+     },
+     "ensayos_main_sin_tramo_comun": 15
+    }
+   },
+   "4,4": {
+    "anulados": -0.0479,
+    "omisiones": -0.0022,
+    "rama": {
+     "anulados": 0.0125,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.0604,
+     "omisiones": 0.0022
+    },
+    "cuenta_para_hito": true,
+    "estandarizada_anulados": {
+     "calculable": false,
+     "motivo": "main no registra valor_W_muestra en todos los ensayos de la celda"
+    }
+   },
+   "6,4": {
+    "anulados": -0.0104,
+    "omisiones": 0.0,
+    "rama": {
+     "anulados": 0.0,
+     "omisiones": 0.0
+    },
+    "main": {
+     "anulados": 0.0104,
+     "omisiones": 0.0
+    },
+    "cuenta_para_hito": true
+   }
+  },
+  "fuera_de_margen_sin_explicar": [
+   "1,0 anulados",
+   "1,0 omisiones",
+   "1,4 anulados",
+   "1,4 omisiones",
+   "1,24 anulados",
+   "1,24 omisiones",
+   "2,4 anulados",
+   "2,4 omisiones",
+   "4,4 anulados"
+  ],
+  "cumple": false
+ },
+ "d6_3_entrada_viva": {
+  "con_entrada_viva": {
+   "anulados": 38,
+   "ensayos": 1302,
+   "tasa": 0.0292
+  },
+  "sin_entrada_viva": {
+   "anulados": 57,
+   "ensayos": 1578,
+   "tasa": 0.0361
+  }
+ },
+ "valor_W_respuesta": {
+  "rama": {
+   "n": 1416,
+   "media": 0.7175
+  },
+  "main": {
+   "n": 1635,
+   "media": 0.4127
+  }
+ },
+ "m_por_carga": {
+  "rama": {
+   "1": {
+    "1": 1369
+   },
+   "2": {
+    "1": 0,
+    "2": 462
+   },
+   "4": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 473
+   },
+   "6": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 480
+   }
+  },
+  "main": {
+   "1": {
+    "1": 690
+   },
+   "2": {
+    "1": 1,
+    "2": 299
+   },
+   "4": {
+    "1": 0,
+    "2": 25,
+    "3": 18,
+    "4": 407
+   },
+   "6": {
+    "1": 0,
+    "2": 2,
+    "3": 8,
+    "4": 5,
+    "5": 6,
+    "6": 454
+   }
+  }
+ },
+ "acierto_por_orden_recogida_carga6": {
+  "rama": [
+   0.415,
+   0.454,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "main": [
+   0.998,
+   0.992,
+   0.966,
+   0.72,
+   0.236,
+   0.019
+  ]
+ },
+ "anulados_medios": {
+  "rama": 0.033,
+  "main": 0.2549
+ }
+}

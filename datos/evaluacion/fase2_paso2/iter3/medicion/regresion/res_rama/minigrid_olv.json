@@ -1,0 +1,135 @@
+{
+ "prueba": "olvido",
+ "mundo": "minigrid",
+ "eleccion": false,
+ "hash_especificacion": "8430d8ded5f2b191b8dbb19d28b2720399d31c78e90e48f12b1da14fe8391ad1",
+ "iteracion_diseno": 4,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "3a59a5e53e21c7721db0c7491e806a746798842d",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 18:24"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "3a59a5e53e21c7721db0c7491e806a746798842d",
+   "arbol_limpio": true,
+   "fecha": "2026-12-17 18:34"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "firmas": {
+    "olvido": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 0.15,
+     "p_holm": 1.0,
+     "veredicto": "no aparece",
+     "curva_informacion": {
+      "corto_menos_medio": {
+       "n": 60,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      },
+      "medio_menos_largo": {
+       "n": 60,
+       "media": 0.0,
+       "ic95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "dentro_margen": true,
+       "margen": 0.15
+      }
+     },
+     "T_ini_medias": {
+      "corto": 1.0,
+      "medio": 1.0,
+      "largo": 1.0
+     },
+     "vidas_sin_oportunidad": {
+      "corto": 0,
+      "medio": 0,
+      "largo": 0
+     },
+     "latencia_desde_el_acceso_media": {
+      "corto": 0.4722,
+      "medio": 0.3611,
+      "largo": 0.3056
+     }
+    },
+    "ahorro": {
+     "n": 60,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "dentro_margen": true,
+     "margen": 2.0,
+     "p_holm": 1.0,
+     "veredicto": "no aparece",
+     "L_A_media": 1.0,
+     "L_T_media": 1.0,
+     "sin_criterio_A": 0,
+     "sin_criterio_T": 0,
+     "desde_inicio_informacion": {
+      "n": 60,
+      "media": 1.85,
+      "ic95": [
+       1.5499,
+       2.1501
+      ],
+      "p": 0.0,
+      "dentro_margen": false,
+      "margen": 2.0
+     }
+    }
+   },
+   "veredictos": {
+    "olvido": "no aparece",
+    "ahorro": "no aparece"
+   },
+   "alimentacion_al_empezar_T": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   },
+   "alimentacion_al_empezar_A": {
+    "corto": 59.84,
+    "medio": 59.84,
+    "largo": 59.84
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 60,
+  "wilcoxon_dz_0_5": 0.887
+ }
+}

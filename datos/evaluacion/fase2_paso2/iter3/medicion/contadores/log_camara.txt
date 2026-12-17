@@ -1,0 +1,2 @@
+Guardado en F:/code/tmp/encargo27/iter3/contadores/rd_camara.json.gz
+[contadores] {"comparacion": 0, "lector_gradiente": 0, "lector_necesidad": 0, "reaferente": 0, "propuestas_recordada": 0, "entradas_borradas_reaferente": 0, "latidos_con_recordadas": 0, "argumentos": ["ejecutar", "--mundo", "camara", "--agente", "ida", "--semilla", "31", "--vidas", "3", "--plazo-logico", "40", "--quiet", "--salida", "F:/code/tmp/encargo27/iter3/contadores/rd_camara.json"]}
