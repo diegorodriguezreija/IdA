@@ -696,3 +696,82 @@ El borrado reaferente sin el lector no cambia el veredicto: frente a la comparac
 4. **Tests nuevos:**
    - `tests/test_ganancia_neta.py`: empate exacto con un solo valor por clase, lo que vale más lejos, el peligro, y sin espacio o con la regla apagada;
    - en `tests/test_memoria_trabajo.py`: la marca de la sección, el borrado reaferente y una vida del laboratorio con la memoria apagada, idéntica con la comparación encendida y apagada (semilla 31, vida 1).
+
+### H.13 El fallo de implementación, la simulación corregida y el lector (17/12/2026, antes de medir)
+
+**1. El fallo de implementación.**
+- En la medición de la iteración 2 (INFORME, §8), `_vale_mas_lejos` leía la posición de la pieza al alcance en `datos["pos"]` de las piezas de `objetos()`, que no la llevan. La regla devolvía siempre False y la comparación no actuó: (b) +1,005, la cifra de la iteración 1.
+- Corregido en `75fee34`: la posición se lee de la exterocepción (`_posicion`, `ida/s1/comun.py:114`).
+- El test nuevo (`tests/test_ganancia_neta.py`) usa piezas como las entrega el mundo: falla con el código anterior y pasa con el corregido.
+- El diseño aprobado no llegó a probarse, así que no cuenta como fallo del diseño (respuesta del director).
+
+**2. La simulación corregida: COMER gira y come en el mismo latido.**
+- Lo que suponía la simulación de H.8 y H.11: que girar hacia una W de lado ocupa un latido con una decisión nueva.
+- Lo que dicen las trazas de la medición fallida (`iter2/traza_vista.py`): los 1069 COMER de la respuesta comen su W en su latido, 358 de ellos con la W de lado. Es la sinergia de la locomoción por giro: la acción incluye el giro.
+- La corrección (`RD_SINERGIA=1` en `iter2/sim_mt2.py`) describe cómo actúa IdA. No ajusta ningún parámetro del mecanismo: alcance, capacidad, v, el 1,5 del peligro y la forma del descuento son los de H.11.
+- Aun así, se apoya en datos del laboratorio vistos después de diseñar. La garantía es la variante reservada 5090–5099, juzgada con (b) y (c) (paso 9 del orden de la medición).
+
+Predicciones con la sinergia (20 réplicas × 60 vidas):
+
+| Escenario | ΔK_R | (b) pasa |
+|---|---|---|
+| iteración 1 | +1,08 | — |
+| sin lector | +1,51 | 16 de 20 |
+| con lector | +2,50 | 20 de 20 |
+
+**3. La decisión (autor, director y revisor, 17/12/2026).**
+- Se añade el lector del índice por relación (F2-5) a este paso: es una de las dos variantes de H.11, no una iteración nueva.
+- No se mide la variante sin lector. Se mide una sola vez.
+- Se deshace el recorte del alcance: el hito vuelve a demostrar la memoria de lo reciente y valioso, también de lo que no se ve, y la medida del aprovechamiento en Crafter vuelve a este paso (HOJA, fila 2, y F2-5, nota fechada).
+- La desviación H.12 (la comparación solo en la rama sin necesidades) queda aprobada con su motivo.
+- Si (b) vuelve a fallar, no hay más iteraciones.
+
+**4. La condición de «vuelto a ver» y su equivalencia con el código.**
+
+La condición: el lector solo lee las entradas marcadas (su pieza se vio después de su último efecto; `Activo.vistas`) cuya pieza no está en la percepción actual.
+
+El orden del código importa:
+- `Valoracion` es preatentiva y la preatención corre antes de `aprender` (`ida/core/latido.py`, pasos 3b y 4).
+- Así, el gradiente del latido t+2 lee lo que dejó el `aprender` de t+1: marcas con la percepción de t+1 y la comida de t ya registrada, porque el efecto de comer en t se juzga en t+1, después de marcar (`ida/core/memoria/memoria_trabajo.py`, `aprender`: regla b), `_reaferente` y registro, en ese orden).
+
+En la simulación:
+- **Primer modelo del retraso:** marcaba con la percepción de t y registraba la comida antes de marcar. Marcaba así la W recién comida, que aún estaba en la percepción de t, y la borraba en el latido siguiente. Daba −0,01 (0 de 20) y no corresponde al código: se descartó.
+- **El modelo que reproduce el orden del código** (`RD_MARCA_TRAS=1` en el commit `ec1591a`) marca con la percepción del latido anterior y registra la comida un latido después, tras marcar.
+
+| Escenario, con la sinergia y el orden del código | ΔK_R | (b) pasa | C_carga | C_demora | PI |
+|---|---|---|---|---|---|
+| con lector (`iter2-reaf`) | **+2,54** | 20 de 20 | +0,292 | +0,380 | +0,118 |
+| sin lector (`iter2-reafsin`), no se mide | +1,50 | 14 de 20 | +0,474 | +0,664 | +0,066 |
+
+- K_R por celda, con lector: (1, 0) 0,74; (1, 4) 1,00; (1, 48) 1,00; (2, 4) 1,65; (4, 4) 3,04; (6, 4) 2,87.
+- Anulados: 0,000 en la rama y en la base. La base (C = 0) da −0,014.
+- Salidas: `iter2/sim/sinergia_tras2_lab_*.txt`.
+- **Esta es la predicción del hito.** Supera 1,5. (c) se predice con los dos contrastes positivos.
+
+**5. El lector, en las dos ramas de `Alimentarse`.** Va bajo `MemoriaTrabajo.ACTIVA`: con el interruptor apagado, el dueño no registra nada (`aprender` vuelve al principio), el almacén está vacío y el lector no tiene qué leer. La comparación conserva su propio interruptor (`Alimentarse.GANANCIA_NETA`).
+- **La sección** (`Activo.recordadas(relacion, vistas)`, nueva) da, para las entradas de `relacion` marcadas con posición cuya pieza no está entre `vistas`: el id, la clase, la activación y la posición recordada.
+- **Rama sin necesidades: el gradiente de `Valoracion._lugares`.**
+  - Las entradas recordadas entran en `deseables`, junto a las piezas vistas, con su posición recordada y `nutritivo` = v + (1 − v)·a. Su v es `VALOR_NUTRITIVO` si `cree(clase, NUTRITIVO)`, y 0 si no (la fórmula de la iteración 1).
+  - Condiciones: hambre (`ctx.soma.hambre() > 0`), el `nutritivo` sin declarar, y el rasgo «nutritivo» sin ambigüedad entre las necesidades declaradas (el criterio de `Alimentarse._olor_sin_ambiguedad`).
+  - Desde ahí llega, sin cambiar su código, a `_destino_comida` (`Alimentarse.paso` y `actuar`) y a `SeguirEnMovimiento`.
+  - En Crafter las dos necesidades declaradas comparten «nutritivo», así que el gradiente no lleva recordadas: un lugar que huele a «nutritivo» no dice si es comida o agua (el motivo de H.12).
+- **Rama por necesidad: `Alimentarse._actuar_por_necesidad`, paso ACERCARSE.**
+  - Después de lo visible (`vista`) y antes del gradiente (`_destino_olor`), entra la mejor entrada recordada que satisface el impulso, por v·(1 − d/alcance).
+  - IdA se mueve hacia ella con el lugar que más acerca a la posición recordada: `_hacia` de `ida/s1/comun.py`, separado en `_hacia_pos` sin cambiar su resultado.
+  - `_paso_por_necesidad` y `_elegible_por_necesidad` cuentan con ella, para que ACERCARSE sea elegible sin nada a la vista.
+  - Que una entrada satisface el impulso se lee en la sección «satisface» (`Aliestesia.satisfaccion(clase)`) con el mismo umbral que lo visible (`SATISFACE_MIN`). Sin la sección, o si la sección no sabe nada de la clase, no atrae.
+  - Es la lectura de F1-4: una comida recordada atrae con hambre y nunca con sed; un agua recordada, al revés. **Nota para el director:** «NUTRITIVO, con hambre» se ha leído como «lo que la clase satisface según lo aprendido». En Crafter, el agua también se guarda con NUTRITIVO, y atarla al hambre repetiría el error de F1-4.
+- **El borrado, la seguridad y el Tribunal no cambian:**
+  - el borrado, con las reglas de siempre (desplazamiento, efecto nulo, sueño, misma clase y reaferente);
+  - la seguridad: los lugares peligrosos siguen fuera de `_hacia` (peligro ≥ 0,8) y de `_destino_comida`;
+  - el Tribunal: el lector solo propone por las vías que ya existen.
+
+**6. Qué se espera en cada mundo, y la comprobación de que actúa.**
+- **En el laboratorio** manda la rama sin necesidades (no hay piezas `Apetencia`): el lector actúa por el gradiente.
+- **En la cámara** no hay espacio: el lector no actúa.
+- **En Crafter** solo puede actuar por la rama por necesidad (gradiente ambiguo).
+- Contadores de solo lectura de los latidos en que actúa cada regla nueva: la comparación, el lector (en el gradiente y en ACERCARSE por necesidad) y el borrado reaferente.
+  - Si una regla da 0 donde este apartado dice que debe actuar, PARA.
+  - Si el lector da 0 en Crafter, no se mide el aprovechamiento: se informa y decide el autor.
+
+**7. D18.** No hay Componentes, estrategias ni parámetros nuevos. Hay un método nuevo en la sección (`recordadas`), una lectura nueva en `Valoracion` y en `Alimentarse`, y la separación de `_hacia`. Rasgo del arquetipo que lo modula: ninguno.
