@@ -138,3 +138,87 @@ Interruptores: `MecanismosMemoria` (`ida/nucleo/mundo.py:245-258`), todos apagad
 - **E6 (repaso)** no servía: sin E1 ni E2 no tiene nada que repasar; con ellos, refuerza hipótesis de una clase, igual para todas las W. Solo no cambia nada; con E1 y E5, ΔK_R = +0,007.
 - Lo que falta en los tres, y lo que la parte C tiene que añadir: **una entrada por instancia** (la pieza que evocó el recuerdo, no su clase) y **un camino desde esa entrada hasta la clave con que se elige entre piezas iguales**. Sigue la parte C.
 - Coste de la parte B: ≈ 11 min de máquina (4 min 26 s + 6 min 42 s) y 19 s de traza.
+
+## C. El diseño de la memoria de trabajo (lo apagado no basta)
+
+> D1–D4 se escriben y se confirman **antes de simular**. `c/sim_mt.py` ya estaba escrito (commit `293c121`) con los valores de abajo y no se había ejecutado.
+
+### D1. Qué es, dónde vive y qué reutiliza
+
+**Qué es.** Un almacén de lo activo (VISION, §8, idea g): `[id de la pieza evocadora] → [relación evocada, datos]`. Una entrada se crea cuando una acción sobre una pieza tuvo un **efecto valioso**, con el mismo juicio con que el Core lo aprende para la clase (`valioso()`, `ida/nucleo/memoria/proposiciones.py:733-739`, llamado en 749-750 y 758: COMER que hace subir una necesidad nutritiva, u otro verbo que sacia). La entrada guarda la relación (NUTRITIVO; UTIL con el mismo criterio de «cambio observable» de COGER o USAR, `proposiciones.py:665-668`), la clase y el latido. La clave es el **id de la pieza**, no su clase ni un lugar:
+- es lo que distingue instancias iguales en los tres mundos: MiniGrid `{clase}_{x}_{y}` en el marco de la odometría (`ida/mundos/minigrid/adaptador.py:376`), la cámara `{clase}_{r}` (`ida/mundos/camara/adaptador.py:129`), Crafter un id por objeto (`ida/mundos/crafter/adaptador.py:435-450`);
+- vale para cualquier pieza que el organismo pueda actuar, sin leer `Memoria.donde` ni `MapaCuadricula`. No es un parche de la memoria de lugares (hito (d)): no guarda «dónde está una clase», guarda «esta pieza me dio esto hace poco».
+- Índice en los dos sentidos (idea g): por id (para la evocación por lo percibido) y por relación (qué piezas activas prometen NUTRITIVO), este último sin lector en este paso.
+
+**Dónde vive (D7, D6).**
+- **Sección nueva de la `Memoria`**, `activo`, con dueño el Componente **`MemoriaTrabajo`** (`CORE.Memoria`, como `Localizacion`: en todos los mundos, sin pasar por `Modulo.ejecutar`, sin coste de plazo ni guillotina; D6). Escribe solo su dueño.
+- **Fase `efecto` del gancho `aprender`** (D6): «el dueño de lo que se aprende del efecto de la acción anterior», como `Apetencia` y `Requisito`. Corre solo si hubo acción y con experiencia.
+- **Quién la lee: `Valoracion`** (S1 · Sentir, preatentivo; `ida/s1/sentir/valoracion.py`), al valorar cada cosa (98-107). Es el único sitio donde se forma un valor **por pieza percibida**, y de ahí lo toman todas las elecciones entre piezas (D4). Leer es libre (D7). Coste: lineal en lo percibido (una búsqueda por id), como pide la preatención (AGENTS).
+
+**Qué reutiliza y qué no sustituye.**
+- **`Localizacion` y `registrar_donde`** (`ida/core/memoria/localizacion.py:34-61`; `ida/nucleo/memoria/lugares.py:96-109`) se quedan como están: siguen siendo el «dónde» por clase de `RecordarComida` y de `acercarse_a_clase` (S3). Sustituirlos ahora cambiaría Crafter por un camino ajeno a la prueba. La HOJA dice que la memoria de trabajo «lo absorbe o lo sustituye»: propongo absorberlo en el paso 4 (la consolidación, de «dónde está» a «dónde suele haber»), con el índice por relación de este almacén como fuente. **Lo decide el autor** (§E).
+- **`RecordarComida`** no cambia: con W a la vista está bloqueada (`recordar_comida.py:32`) y no es el camino de la elección (D4).
+- **E1, E5 y E6** siguen apagados: B.5 dice por qué no servían. No se reutiliza el búfer diurno (E1) como almacén: su criterio es el de la consolidación nocturna (arousal + feedback, 256 piezas, sin lector en vigilia), no el de lo activo.
+- **No se crean piezas** (D18; `tests/test_trinquete_mundos.py`): la evocación modifica el rasgo de la pieza percibida, no emite piezas `Recuerdo`.
+
+**Biología.** Actividad persistente de la corteza prefrontal que mantiene durante la demora la posición recién relevante (Funahashi, Bruce y Goldman-Rakic, 1989, ya citado en la HOJA); lo que se mantiene en la memoria de trabajo sesga la competición entre estímulos a favor de lo que coincide con ello (competición sesgada: Desimone y Duncan, 1995, *Annual Review of Neuroscience*, 18, 193–222; referencia verificada el 17/12/2026; que el sesgo venga de la memoria de trabajo prefrontal consta en fuentes secundarias, no lo he leído en el artículo).
+
+**Rasgo del arquetipo que lo modula (5.0, punto 4):** ninguno en este paso. La capacidad sale de la arquitectura (D2), no de un rasgo; no hay en el arquetipo de IdA un rasgo con referente biológico claro para la amplitud de la memoria de trabajo.
+
+### D2. Capacidad limitada y desplazamiento
+
+**Capacidad C = 4, desde la arquitectura de IdA.**
+- IdA ya tiene fijado su foco en 4 elementos: `Regulacion.AMPLITUD_ACCION` = 4, aprobado en G3 (D14, 2/12/2026) con el criterio «memoria de trabajo de unos 4 elementos, Cowan, 2001». La memoria de trabajo es, en el modelo de Cowan, el foco de la atención; usar el mismo número no introduce una cifra nueva.
+- Coste: cada entrada se consulta por cada cosa percibida en cada latido (preatención lineal en lo percibido × C); la capacidad acota ese coste.
+- **Organismo de referencia: el humano** (el foco de unos 4 fragmentos). Cita verificada el 17/12/2026: Cowan, N. (2001). The magical number 4 in short-term memory: a reconsideration of mental storage capacity. *Behavioral and Brain Sciences*, 24(1), 87–114.
+- **La alternativa de la rata** (el radial de 8 brazos, Olton y Samuelson, 1976, título sin verificar, DISENO del 0b §1.4) daría C ≥ 8: por encima de la carga máxima, (c) no se vería. No la propongo.
+- Propuesta de implementación: `MemoriaTrabajo.CAPACIDAD` = `Regulacion.AMPLITUD_ACCION` (referencia, no un número nuevo). **Si deben ir atados o ser dos parámetros con el mismo valor lo decide el autor** (§E).
+
+**Comprobación aritmética frente a la carga máxima del aparato (6), antes de simular.**
+- C = 4 < 6: la condición se cumple. Con memoria perfecta dentro de la capacidad, K_R = k para k ≤ 4 y K_R ≈ 4 para k = 6 (las 2 primeras recogidas desplazadas), así que K/k(6, 4) ≈ 0,667 y K/k = 1 en las demás celdas.
+- C_carga ≈ ½(1 + 1) − ½(1 + 0,667) = **0,167**, frente a un margen de 0,10: se vería, con poco sobrante (0,067). C_demora ≈ 1 − 0,833 = **0,167**, igual.
+- La simulación `capacidad_4` del 0b (§3.3) dio C_carga +0,167, (c) «aparece» en 100 de 100 réplicas con 120 vidas. Cualquier pérdida que añada la geometría o la motivación lo acerca al margen: es el riesgo principal de (c) (D5 lo cuantifica).
+
+**Desplazamiento: sale lo menos reciente.** Una entrada se refresca (pasa a ser la más reciente) cuando su pieza vuelve a dar un efecto valioso; ver la pieza no la refresca (si no, en la respuesta, con todas las W a la vista, todas se refrescarían igual). Con el almacén lleno, una entrada nueva desplaza a la de efecto más antiguo.
+- Justificación por la selección de lo relevante: entre lo que acaba de dar un efecto valioso, lo más reciente es lo que mejor predice el presente (las fuentes se agotan o se mueven). Es la admisión por relevancia de D14 con la recencia como relevancia: a igual arousal, D14 conserva lo admitido (`ida/nucleo/onda.py:31-35`), lo que aquí daría primacía y dejaría lo viejo; por eso la relevancia es la recencia del efecto.
+- **Activación por recencia:** a = (C − rango)/C, con rango 0 la más reciente: 1; 0,75; 0,5; 0,25. Sin parámetro: sale de C.
+
+### D3. El olvido en el tiempo y la interferencia proactiva
+
+- **Sin decaimiento temporal propio** (ningún τ nuevo). Lo que se olvida, se olvida por desplazamiento (interferencia), no por el paso del tiempo. Es la elección más sobria (D18) y es la que no fabrica la curva de demora.
+- **Consecuencia, dicha antes de simular:** en el aparato no pasa nada valioso durante la demora (la reubicación no es un efecto valioso), así que la predicción es **una curva de demora plana**: K/k(1, 48) ≈ K/k(1, 4). La curva de demora se informará tal cual sale; si sale plana, es lo que predice la función.
+- **Interferencia proactiva:** las entradas de ensayos anteriores sobreviven hasta que las desplazan C efectos más recientes, con menos activación (0,25–0,75). Agotadas las entradas del ensayo actual, la elección siguiente va antes a una posición del ensayo anterior que a una no recordada. Si sale PI > 0, sale de esa función, no de una regla escrita para ello.
+
+### D4. Por dónde entra la memoria en la conducta
+
+**El camino en `main`, trazado** (`c/traza_eleccion.py`, solo lectura; semilla 31, 3 vidas, 17/12/2026, 19 s; las 3 vidas idénticas a B1; `c/traza/traza_31.json.gz`). Latidos de la fase de respuesta de los ensayos de prueba, por motivo de la Acción:
+
+| Motivo | Latidos | Estrategia y rama | Clave con que elige entre W |
+|---|---|---|---|
+| «sin opción mejor: seguir en movimiento» | 535 | `SeguirEnMovimiento` (`seguir_en_movimiento.py:29-52`) | `nutritivo − 1,5·peligro` del **lugar** (el gradiente de `Valoracion`) |
+| «acercarse a la comida» | 529 | `Alimentarse`, ACERCARSE, `_destino_comida` (`alimentarse.py:383-386`; `ida/s1/comun.py:139-141`) | `nutritivo − 1,5·peligro` del lugar |
+| «acercarse a caja (hábito)» | 211 | `Alimentarse`, ACERCARSE, `habitual` (`alimentarse.py:387-393`) | `proximidad − peligro` de la W |
+| «comer caja» | 81 | `Alimentarse`, COMER, `cerca` (`alimentarse.py:369-374`) | `nutritivo − peligro` de la W |
+| «comer caja (hábito)» | 27 | ídem, comestible por el hábito | ídem |
+
+- En ningún latido hubo piezas `Apetencia`: la rama es la de «sin necesidades distinguidas» (`_por_necesidad` falso), no la de `vista` con `max(deseo, valor)`.
+- El `nutritivo` de un lugar es el gradiente: el máximo, entre las cosas con `nutritivo` > 0,1 a las que el lugar acerca, de `nutritivo · (1 − d/16)` (`valoracion.py:136-146`). **Lee el `nutritivo` de cada W**, que hoy es 0,6 o 0 por clase (`valoracion.py:98-107`).
+
+**Dónde entra: en el valor de cada pieza percibida, en `Valoracion`** (`valoracion.py:98-107`). Para cada cosa con una entrada activa de NUTRITIVO (o UTIL) bajo su id:
+
+  nutritivo(pieza) = v + (1 − v) · a,
+
+con v el valor por clase que hoy da `Valoracion` (0,6 si se cree, 0 si no; `VALOR_NUTRITIVO`, línea 62) y a la activación de la entrada (D2). Lo mismo con `recurso` y UTIL. Sin entrada, el valor de hoy.
+- **Llega a la elección por todos los caminos de la tabla:** el gradiente de los lugares (`SeguirEnMovimiento` y `_destino_comida`: 1064 de 1383 latidos), `cerca` en COMER (108) y `vista` en la rama por necesidad (lee `nutritivo × proximidad` en la rama sin necesidad, 377). El camino del hábito (`habitual`, 238 latidos) solo se usa cuando `_destino_comida` no da nada (`alimentarse.py:383` va antes); con v = 0, una W recordada con a ≥ 0,25 da `nutritivo` > 0,1 y el gradiente la toma, así que también lo cubre.
+- **Es un criterio general,** no un caso del aparato: vale para cualquier elección entre piezas que lea su valor percibido (comer, acercarse, recoger un recurso), en cualquier mundo que no declare el rasgo hecho. No toca `mejor()` (`ida/sistemas/piezas.py:39-41`), que sigue decidiendo los empates por el orden de la percepción.
+- **Límite:** en los mundos que entregan `nutritivo` o `recurso` hechos (`Perfil.rasgos_declarados`: ajedrez, archivos, mínimo y snake), `Valoracion` no escribe esos rasgos y la memoria de trabajo no actúa. MiniGrid, la cámara y Crafter no los declaran.
+- **Por qué no basta con llegar a `RecordarComida` o a la navegación:** con W a la vista, `RecordarComida` no se activa, y la navegación por el mapa no interviene en la respuesta (no aparece en la traza). Una memoria que solo llegara ahí dejaría K_R en 0, como E5.
+
+**Opción a decidir: el valor con la clase no creída (v = 0).** Con la fórmula de arriba, una pieza recordada vale a aunque su clase no se crea nutritiva (confianza neta < 0,5): lo que acaba de alimentar atrae por sí mismo. Alternativa: solo si v > 0 (la memoria ordena, pero no hace comestible). Con la alternativa, el 17 % de los latidos de elección de la traza (el hábito: 238 de 1383) quedaría fuera de la memoria. Recomiendo la fórmula general (v = 0 incluido); **lo decide el autor** (§E). Tiene un efecto motivacional que trata D6.
+
+**Interacciones.**
+- **El sorteo del 0d** (`alimentarse.py:96-121`): sigue por clase (`("habito", clase)`) y con la misma τ; la memoria no cambia ni p ni la clave. Con v = 0 y a ≥ 0,5, la W recordada es comestible sin sorteo (`_nutritivo`: ≥ 0,3, `ida/s1/comun.py:98-99`); con a = 0,25 no (0,25 < 0,3), pero el gradiente la atrae.
+- **El valor de W y su devaluación por los errores** (R2, `proposiciones.py:741-745`): no cambian; si la rama se equivoca menos, devalúa menos (predicción secundaria de la cámara).
+- **Los umbrales de `RecordarComida`** (`recordar_comida.py:32,43`): se bloquea antes si una pieza recordada a la vista pasa de 0,3; es el caso en que hay comida recordada delante, y entonces no tiene sentido ir a buscarla a otro sitio.
+- **La persistencia del 0c** (`ida/sistemas/piezas.py:17-27`): solo ordena empates de lugares; la memoria cambia valores, no el orden.
+- **La seguridad:** el Tribunal no se toca. La memoria solo sube `nutritivo` y `recurso`, nunca baja `peligro`, y el gradiente sigue restando 1,5·peligro (`ida/s1/comun.py:140`; `seguir_en_movimiento.py:30`). Una entrada no se crea con un efecto de daño.
