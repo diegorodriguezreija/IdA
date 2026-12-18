@@ -382,9 +382,9 @@ Commits: `9d8e2f6` y `ec1591a`.
    - Para el aprovechamiento, la línea base C2 del paso 0b ya no vale para `main`: los pasos 0c y 0d, fusionados después, cambiaron la conducta. Habría que medir `main`, la rama y la ablación (9 corridas de 230 000 pasos, una noche).
    - En Crafter el lector actúa (727 latidos en la corrida corta), pero el borrado reaferente no, por falta de campo visual (§10.3).
 
-## 11. Iteración 3, «opción B» (DISENO, H.14): pasan los pasos 1 a 10 del orden; Crafter, pendiente (18/12/2026)
+## 11. Iteración 3, «opción B» (DISENO, H.14): pasan los pasos 1 a 10 del orden; Crafter, SIN MEJORA (18/12/2026)
 
-> La memoria sesga la competición entre candidatos (orden: v + (1 − v)·a) y no el valor con el que se decide responder (umbral: v); decae con τ = 150 latidos como cota superior. Se midió una sola vez, en el orden del director, parando en el primer fallo. **No ha fallado nada:** el hito pasa en el laboratorio y en la variante reservada, la regresión de la fase 1 da resúmenes idénticos a `main` y el humo cumple. **Queda el paso 11** (el aprovechamiento en Crafter, unas 4 h, de noche): el lanzador y el análisis están escritos y en commit antes de medir. Me paro aquí, en un punto limpio, por el cambio de PC del mediodía.
+> La memoria sesga la competición entre candidatos (orden: v + (1 − v)·a) y no el valor con el que se decide responder (umbral: v); decae con τ = 150 latidos como cota superior. Se midió una sola vez, en el orden del director, parando en el primer fallo. **No ha fallado nada:** el hito pasa en el laboratorio y en la variante reservada, la regresión de la fase 1 da resúmenes idénticos a `main` y el humo cumple. **Queda el paso 11** (el aprovechamiento en Crafter, unas 4 h, de noche): el lanzador y el análisis están escritos y en commit antes de medir. Me paro aquí, en un punto limpio, por el cambio de PC del mediodía. **Paso 11 (18/12/2026, PC2): SIN MEJORA en Crafter** (§11.17). La vida y la Score de la rama no se distinguen de las de `main` y las dos cumplen su no inferioridad. La atribución a la memoria no aplica.
 
 ### 11.1 Lo hecho, en el orden del encargo
 
@@ -401,7 +401,7 @@ Commits: `9d8e2f6` y `ec1591a`.
 | 8 | Regresión completa de la fase 1 (30 vidas por semilla, 60 por prueba) | **los 8 resúmenes, idénticos a `main`** (§11.6) | `opcionB/medicion/regresion` |
 | 9 | Humo (PUERTAS 8.4, modificado el 17/12/2026) | **cumple** (§11.7) | `opcionB/medicion/humo` |
 | 10 | Variante reservada 5090–5099, una sola vez | **pasa (b) y (c)** (§11.8) | `opcionB/medicion/variante` |
-| 11 | Aprovechamiento en Crafter | **sin ejecutar**: preparado (§11.9) | `opcionB/medicion/crafter` |
+| 11 | Aprovechamiento en Crafter (3 semillas × 230 000 pasos, `main` y la rama) | **SIN MEJORA** (§11.17): ninguna medida mejora ni empeora; la ablación no aplica | `opcionB/medicion/crafter` |
 
 Todas las corridas: plazo lógico 40, **0 latidos cortados** y árbol limpio. Como mucho 3 procesos. pytest no se ejecutó a la vez que ninguna medición. `main` es el worktree en `38412e0`, sin cambios desde la iteración 1. Lo que se reutiliza de `main` (B1, el inventario de la iteración 1 y la regresión de la iteración del lector) es de ese mismo commit.
 
@@ -499,7 +499,7 @@ En Crafter, el borrado reaferente no actúa, porque no hay campo visual (PENDIEN
 
 Las semillas 5090–5099 quedan gastadas.
 
-### 11.9 El aprovechamiento en Crafter (paso 11): preparado, sin ejecutar
+### 11.9 El aprovechamiento en Crafter (paso 11): lo preparado antes de medir (resultado en §11.17)
 
 - **Lanzador:** `opcionB/medicion/crafter/lanzar.sh` con `ordenes.txt`: `main` (worktree `38412e0`), la rama y la ablación (`interruptores.py 0 1`), en las semillas 31–33, 230 000 pasos, con la orden de C2 del 0b.
 - **Corrección antes de medir (18/12/2026):** el análisis seguía el DISENO del 0b (§6.1); se alinea con la HOJA (fila 2, dos medidas con Holm). No se ha ejecutado ninguna orden del paso 11.
@@ -642,3 +642,63 @@ Las semillas 5090–5099 quedan gastadas.
   - **relanzamiento:** a las 16:42:49, solo las 3 órdenes que faltaban (`tmp\encargo27\ordenes_pc2_resto.txt`, comprobado con `diff` frente a `ordenes_pc2.txt`), con `lanzar_fondo2.sh`, que escribe en `T/lanzador_2.log`. `lanzador.log` se conserva. Las ejecuciones son independientes por semilla y deterministas, y las órdenes son las mismas;
   - **fin estimado:** hacia las 18:00 (una tanda; unos 74 min por ejecución en este PC);
   - **cómo saber que ha terminado:** en `lanzador_2.log`, 3 líneas `salida=0`, `LOTE TERMINADO` y `FIN`. Al terminar hay 14 ficheros en `T`: los 13 de antes y `lanzador_2.log`.
+
+### 11.17 El aprovechamiento en Crafter (paso 11): SIN MEJORA (18/12/2026)
+
+**Comando:** `analiza_crafter.py C:/Users/aline/Documents/diego/IdA/tmp/encargo27/opcionB/crafter <salida>`, el script del commit sin cambios. La salida está en `opcionB/medicion/crafter/analisis_crafter.json` y los datos, en `opcionB/medicion/crafter/datos/`.
+- **Ejecuciones:** semillas 31–33, 230 000 pasos cada una, sin herencia, plazo lógico 40, PC2 (§11.16).
+- **`main`:** `38412e0`.
+- **La rama:** el código de `d6c496b`. Los JSON registran `06dbe58` (semilla 31) y `4d74cd4` (32 y 33) porque el evaluador guarda el HEAD al terminar, y entre medias se subieron los dos commits del §11.16. `git diff --stat d6c496b 4d74cd4` solo cambia `INFORME.md`.
+- **Todas las ejecuciones:** árbol limpio, 0 latidos cortados y ninguna vida en el límite de 10 000 pasos. Cada una tardó entre 4 382 y 4 459 s (19,1–19,4 ms por paso).
+
+**Comprobación del lote:**
+- `lanzador.log` (la primera tanda: rama 31, `main` 31 y `main` 32) y `lanzador_2.log` (el relanzamiento de las 3 restantes, §11.16) suman 6 líneas `salida=0`, una por ejecución, sin ninguna repetida;
+- cada log termina en `Guardado en …`, y cada JSON llega a 230 000 pasos;
+- hay 2 logs del lanzador porque se relanzó solo la segunda tanda, no el lote: las 3 órdenes que se habían interrumpido antes de escribir nada.
+
+**Veredicto: SIN MEJORA** (H.14.8). Las dos medidas cumplen su no inferioridad y ninguna mejora con Holm:
+
+| Medida (rama frente a `main`) | Rama | `main` | Diferencia (IC 95 %) | p bilateral | p de Holm | No inferioridad |
+|---|---|---|---|---|---|---|
+| Duración de la vida (vidas sin la última) | n = 2366; media 291,5; mediana 239,5 pasos | n = 2356; media 292,6; mediana 239,0 pasos | Hodges–Lehmann en log 0,000 (−0,0170, +0,0150), razón 1,000 (0,983–1,015) | 0,914 | 1,000 | cumple: −0,0170 ≥ log(0,96) = −0,0408 |
+| Score (bootstrap pareado y estratificado de D17) | 21,576 % | 21,503 % | Δ +0,073 pp (−0,312, +0,476); ee 0,203 | 0,720 | 1,000 | cumple: Δ ≥ −0,3 e IC inferior ≥ −1,0 |
+
+- **SIN MEJORA no es un fallo del mecanismo** (H.14.8), que ya se validó en el hito (§11.4 y §11.8). La opción B solo ordena entre candidatos, el borrado reaferente no actúa en Crafter y el cuello de botella son los zombis (fase 3).
+- **La ablación:**
+  - con SIN MEJORA, la atribución a la memoria no aplica (`atribuible_a_la_memoria`: null) y no se lanzaron las 3 ejecuciones reales de la ablación;
+  - para que el script corriera, la carpeta `ablacion/` llevaba copias byte a byte de los JSON de `main`, renombradas (§11.16). Por eso la comparación «rama frente a ablación» de `analisis_crafter.json` repite la de `main` y no cuenta;
+  - la identidad de la ablación con `main` está comprobada solo en la semilla 31 con 3 000 pasos (§11.16), no con las ejecuciones completas.
+
+**Información** (no son puertas):
+- **La duración de la vida:**
+  - razón de medias geométricas 0,997, con IC 95 % por bootstrap de 0,976 a 1,020;
+  - media geométrica: 268,9 pasos en la rama y 269,6 en `main`.
+- **La Score por semilla (%):**
+
+  | | 31 | 32 | 33 |
+  |---|---|---|---|
+  | `main` | 21,55 | 21,58 | 21,33 |
+  | rama | 21,50 | 21,61 | 21,57 |
+
+- **Los logros** (22, McNemar con Holm, `evaluar_d17_conducta`):
+  - ninguno cambia; la menor p de Holm es 0,660;
+  - las menores p sin ajustar: `place_plant` −0,76 pp (0,030), `place_furnace` −0,76 pp (0,05), `make_stone_pickaxe` −0,76 pp (0,054), `collect_sapling` −0,68 pp (0,056) y `defeat_zombie` −1,02 pp (0,063).
+- **Las causas de muerte** (`causa_muerte` de cada vida, sin la última):
+
+  | Causa | Rama | `main` |
+  |---|---|---|
+  | zombi | 69,8 % | 69,2 % |
+  | sed | 11,8 % | 11,9 % |
+  | hambre | 10,3 % | 11,4 % |
+  | flecha | 7,8 % | 7,2 % |
+  | otras (lava, esqueleto, desgaste, sin causa) | 0,3 % | 0,4 % |
+
+  Los zombis siguen siendo la causa principal, como en el 0b (71 %).
+- **La diferencia mínima detectable y la potencia**, recalculadas con la desviación medida en `main`:
+  - la desviación del logaritmo de la duración es 0,3866 en `main` (0,385 en el 0b) y 0,3831 en la rama;
+  - con el método del 0b, §6.3 (Wilcoxon con la eficiencia 3/π, α 0,01 bilateral) y n = 2361 vidas por versión (la media de las dos), la diferencia mínima detectable con potencia 0,8 es **4,0 %** (4,01 %), la misma que se preveía;
+  - potencia: 0,50 para un 3 %, 0,80 para un 4 % y 0,95 para un 5 %;
+  - la diferencia observada (razón 1,000; IC de 0,983 a 1,015) excluye efectos del 4 % en los dos sentidos.
+- **Entorno:** PC2. Python 3.15.2, crafter 1.8.3 y numpy 2.5.4; mypy 2.5.0, que instaló el autor tras el lanzamiento (al lanzar era la 2.4.1).
+- **D18:** sin cambios en Componentes, estrategias, piezas propias ni parámetros respecto a §11.10. El paso 11 solo mide.
+- **Ficheros movidos:** `test_analiza_crafter.py` pasa a `tests/test_analiza_crafter_fase2_paso2.py`, para que lo recoja la integración continua. Solo cambia la ruta del script.
