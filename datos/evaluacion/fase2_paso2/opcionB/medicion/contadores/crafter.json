@@ -1,0 +1,23 @@
+{
+ "comparacion": 0,
+ "orden_lugares": 0,
+ "destino_cambiado": 0,
+ "orden_cosa": 0,
+ "lector_gradiente": 0,
+ "lector_necesidad": 604,
+ "rc_ordena": 75,
+ "reaferente": 0,
+ "propuestas_recordada": 216,
+ "entradas_borradas_reaferente": 0,
+ "argumentos": [
+  "--semilla",
+  "31",
+  "--pasos",
+  "20000",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/encargo27/opcionB/contadores/crafter_eval.json"
+ ]
+}

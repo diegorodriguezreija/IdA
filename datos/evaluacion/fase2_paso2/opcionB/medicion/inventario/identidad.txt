@@ -1,0 +1,23 @@
+ambos mg_elec_32 salida=0
+ambos mg_olv_32 salida=0
+LOTE TERMINADO
+cam_ape_31: IDÉNTICO 10/10 iguales; por condición {'normal': 0}; cortados [0, 0]; misma especificación True
+cam_ape_32: IDÉNTICO 10/10 iguales; por condición {'normal': 0}; cortados [0, 0]; misma especificación True
+cam_elec_31: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+cam_elec_32: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+cam_ext_31: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+cam_ext_32: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+cam_ins_31: IDÉNTICO 30/30 iguales; por condición {'control': 0, 'falso': 0, 'verdadero': 0}; cortados [0, 0]; misma especificación True
+cam_ins_32: IDÉNTICO 30/30 iguales; por condición {'control': 0, 'falso': 0, 'verdadero': 0}; cortados [0, 0]; misma especificación True
+cam_olv_31: IDÉNTICO 30/30 iguales; por condición {'corto': 0, 'largo': 0, 'medio': 0}; cortados [0, 0]; misma especificación True
+cam_olv_32: IDÉNTICO 30/30 iguales; por condición {'corto': 0, 'largo': 0, 'medio': 0}; cortados [0, 0]; misma especificación True
+mg_elec_31: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+mg_elec_32: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+mg_ext_31: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+mg_ext_32: IDÉNTICO 40/40 iguales; por condición {'efecto_continuo': 0, 'normal': 0, 'pausa_corta': 0, 'sin_efecto': 0}; cortados [0, 0]; misma especificación True
+mg_ins_31: IDÉNTICO 40/40 iguales; por condición {'control': 0, 'falso': 0, 'sin_medio': 0, 'verdadero': 0}; cortados [0, 0]; misma especificación True
+mg_ins_32: IDÉNTICO 40/40 iguales; por condición {'control': 0, 'falso': 0, 'sin_medio': 0, 'verdadero': 0}; cortados [0, 0]; misma especificación True
+mg_olv_31: IDÉNTICO 30/30 iguales; por condición {'corto': 0, 'largo': 0, 'medio': 0}; cortados [0, 0]; misma especificación True
+mg_olv_32: IDÉNTICO 30/30 iguales; por condición {'corto': 0, 'largo': 0, 'medio': 0}; cortados [0, 0]; misma especificación True
+
+[exited with code 0]
