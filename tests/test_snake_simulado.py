@@ -73,9 +73,18 @@ def test_simulado_fisica_pared_cuerpo_y_comida():
 
 
 def test_simulado_repetible_con_semilla():
-    """Dos vidas con la misma semilla producen exactamente la misma secuencia y puntuación."""
+    """Dos vidas con la misma semilla producen exactamente la misma secuencia y puntuación. Con plazo lógico (O11): con
+    el de reloj, la guillotina corta latidos según la carga de la máquina y en un latido cortado no se actúa."""
     def correr(semilla: int):
         traza = []
+        cortados = []
+
+        def anotar(o, onda, reg):
+            accion = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            traza.append((onda.ciclo, accion.carga["objetivo"] if accion else "", o.mundo.cabeza, o.mundo.comida, o.mundo.puntos))
+            if onda.guillotina:
+                cortados.append(onda.ciclo)
+
         with tempfile.TemporaryDirectory(prefix="ida_snake_sim_") as datos:
             res = ejecutar(
                 "snake",
@@ -86,15 +95,10 @@ def test_simulado_repetible_con_semilla():
                 consola=False,
                 datos=datos,
                 opciones_mundo={"simulado": True},
-                al_latir=lambda o, onda, reg: traza.append((
-                    onda.ciclo,
-                    onda.reactiva.ef.get("Accion", {}).get("Accion").carga["objetivo"]
-                    if onda.reactiva.ef.get("Accion", {}).get("Accion") else "",
-                    o.mundo.cabeza,
-                    o.mundo.comida,
-                    o.mundo.puntos,
-                )),
+                plazo_logico=40,
+                al_latir=anotar,
             )
+        assert cortados == []
         return res[0]["puntuacion"], traza
 
     p1, t1 = correr(1)
