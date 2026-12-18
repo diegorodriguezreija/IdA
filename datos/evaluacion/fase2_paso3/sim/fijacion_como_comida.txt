@@ -1,0 +1,4 @@
+respuestas con alguna elección: 2730; acaban en error: 531
+  baja, igual o sube 0,04: {'en contra': 300, 'sin explicar': 3}
+  sube 0,08: {'nada o valioso': 21, 'en contra': 16, 'sin explicar': 2}
+  sube 0,12 o más: {'nada o valioso': 165, 'sin explicar': 24}
