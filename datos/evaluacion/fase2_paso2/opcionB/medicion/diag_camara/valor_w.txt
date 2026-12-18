@@ -1,0 +1,5 @@
+ensayos de prueba pareados: 2880; anulados rama 255, main 734
+- todos (2880): valor de W al abrir la muestra, rama 0.488 (n 1822), main 0.247 (n 2351); por debajo de 0.5: rama 993, main 2238; al abrir la respuesta, rama 0.595 (n 1535), main 0.413 (n 1635)
+- rama recoge, main anula (617): valor de W al abrir la muestra, rama 0.435 (n 226), main 0.190 (n 617); por debajo de 0.5: rama 153, main 617; al abrir la respuesta, rama 0.507 (n 209), main —
+- rama anula, main recoge (138): valor de W al abrir la muestra, rama 0.275 (n 138), main 0.230 (n 86); por debajo de 0.5: rama 138, main 86; al abrir la respuesta, rama —, main 0.334 (n 82)
+- los dos anulan (117): valor de W al abrir la muestra, rama 0.254 (n 117), main 0.176 (n 117); por debajo de 0.5: rama 117, main 117; al abrir la respuesta, rama —, main —

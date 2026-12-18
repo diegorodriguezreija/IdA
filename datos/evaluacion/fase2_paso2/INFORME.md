@@ -1,7 +1,7 @@
 # Fase 2, paso 2 (encargo 27): la memoria de trabajo. Informe de la parada en el hito
 
 > Rama `conducta/memoria-trabajo`. 17/12/2026. Diseño: [`DISENO.md`](DISENO.md), partes C y F, aprobado con cambios por el director el 17/12/2026.
-> **Iteración 3, «opción B» (§11, 18/12/2026): pasan los pasos 1 a 10 del orden.** El hito pasa en el laboratorio (ΔK_R = +2,467) y en la variante reservada 5090–5099 (+2,442; (c) aparece). La regresión de la fase 1 da resúmenes idénticos a `main`, y el humo cumple en Crafter y MiniGrid. **Queda el aprovechamiento en Crafter (paso 11)**, preparado y sin ejecutar. Sin merge.
+> **Iteración 3, «opción B» (§11, 18/12/2026): pasan los pasos 1 a 10 del orden.** El hito pasa en el laboratorio (ΔK_R = +2,467) y en la variante reservada 5090–5099 (+2,442; (c) aparece). La regresión de la fase 1 da resúmenes idénticos a `main`, y el humo cumple en Crafter y MiniGrid. **Queda el aprovechamiento en Crafter (paso 11)**, preparado y sin ejecutar. Los diagnósticos de solo lectura (§11.12 y §11.13): la cámara anula menos por una razón legítima (la rama se equivoca menos y conserva la creencia en W; ningún umbral lee la memoria), y C_carga sale más alto que en la simulación por las celdas de carga baja y demora corta de la simulación. Sin merge.
 > **Con el lector (§10, 17/12/2026): el hito pasa** (ΔK_R = +2,518; (a), (c), (e) y D6 cumplen), **pero la regresión de la fase 1 falla**: cambian los veredictos de la adquisición en la extinción de la cámara y del olvido y el ahorro (MiniGrid) y del ahorro (cámara), por la memoria de trabajo de la iteración 1. Parada: sin humo, sin variante reservada (5090–5099 sin gastar) y sin el aprovechamiento en Crafter.
 >
 > **Iteración de diseño 2 (§8): el hito vuelve a fallar (b)** (ΔK_R = +1,005), **por un fallo de la implementación**: la comparación no actuaba nunca. Corregido en `75fee34`, sin volver a medir. Parada.
@@ -527,3 +527,70 @@ Las semillas 5090–5099 quedan gastadas.
 
 1. **El paso 11** (el aprovechamiento en Crafter, unas 4,2 h) está preparado. ¿Se lanza esta noche desde el PC nuevo, con el worktree de `main` en `38412e0`?
 2. **La cámara:** la rama sigue anulando menos (0,089 frente a 0,255), aunque se preveía que esto desaparecería. Es información, no puerta. ¿Hace falta un diagnóstico de solo lectura antes de fusionar?
+
+### 11.12 Diagnóstico de la cámara (respuesta del director, punto 1; solo lectura): la explicación es la legítima
+
+**Pregunta:** la rama anula menos que `main` (255 frente a 734 de 2880 ensayos de prueba; en los previos, 43 frente a 43). ¿Se equivoca menos y devalúa menos W (legítimo), o algún punto de umbral lee el valor con la memoria (fallo de la opción B)?
+
+**1. `main` con el registro.** B1 no guarda el valor de W al abrir la muestra. Se midió la ablación de la cámara (`interruptores.py 0 1`, 60 vidas por semilla; `diag_camara/ordenes_ablacion.txt`), que es idéntica a B1 en 120 de 120 vidas (`identidad_rd.py`).
+
+**2. El valor de W ensayo a ensayo** (`diag_camara/valor_w.py` y `valor_w.txt`; 2880 ensayos de prueba pareados por semilla, vida y ensayo):
+
+| Ensayos | n | W al abrir la muestra: rama / `main` | Por debajo de 0,5: rama / `main` |
+|---|---|---|---|
+| todos | 2880 | 0,488 / 0,247 | 993 / 2238 |
+| la rama recoge y `main` anula | 617 | 0,435 / 0,190 | 153 de 226 / **617 de 617** |
+| la rama anula y `main` recoge | 138 | 0,275 / 0,230 | 138 / 86 |
+
+- En los 617 ensayos en que la rama recoge y `main` anula, `main` no cree nutritiva la W (confianza < 0,5). Así, `nutritivo` = 0 (`Valoracion.cree`) y la muestra pasa casi entera «sin candidatos»: 8290 latidos frente a 30 de Alimentarse (`latidos_muestra`).
+- Al abrir la respuesta, el valor de W es 0,595 en la rama y 0,413 en `main`.
+
+**3. Por qué la rama devalúa menos:** se equivoca menos en la respuesta. Son 906 errores frente a 2984, es decir 0,13 por elección frente a 0,51. Cada error es un COMER sin efecto que refuta NUTRITIVO (fase 1, paso 1). El valor de W al final de la vida es 0,48 en la rama y 0,20 en `main`. Menos errores salen del orden (la memoria elige la caja cebada), y eso protege la creencia de la que depende el umbral. Es un efecto indirecto, por la experiencia, no una lectura del valor con la memoria.
+
+**4. La traza de solo lectura** (`diag_camara/traza_umbral.py`; 10 vidas de la cámara, semilla 31; las 10, idénticas a las medidas por `identidad_rd.py`; `traza/traza.json`):
+
+- **El rasgo `nutritivo` de cada cosa es v en todos los latidos:** 9948 cosas comprobadas, 3545 con entrada en lo activo, **0 distintas** de v (`VALOR_NUTRITIVO` si `Valoracion.cree`, si no 0). Todo lo que decide si se responde lee ese rasgo: `_nutritivo` ≥ 0,3, `comestible` y `_destino_comida` > 0.
+- **Quién lee lo activo**, sin contar la propia comprobación de la traza: solo `ida/s1/comun.py:148` (el orden de `_destino_comida`) y `ida/s1/reaccionar/estrategias/alimentarse.py:423` y `:441` (las claves de `mejor` entre lo que está al alcance). Los tres son puntos de orden.
+- **Los sorteos:** 10 464 del hábito (p de 0,18 a 0,77, `valor_accion`), 36 del primer contacto (p = 1) y 3781 del olvido (p ≤ 0,09). **Ninguno lee lo activo.**
+- **El camino de COMER en la muestra:** 252 «comer cuenco» (la W creída: el umbral con v), 99 «comer cuenco (hábito)» (el valor de la acción) y 1 «probar cuenco».
+- Los 153 ensayos en que la rama recoge con la confianza por debajo de 0,5 van por el hábito o por el primer contacto: los dos leen la memoria procedural, no lo activo. El hábito de la rama es más alto porque ha comido más.
+
+**Conclusión:** ningún punto de umbral lee el valor con la memoria. La cámara anula menos porque la rama se equivoca menos y conserva la creencia en W. **No es un fallo de la opción B.** La previsión de H.14.6 («probablemente desaparece») fallaba porque solo contaba el efecto directo del valor y no el de la experiencia.
+
+### 11.13 Diagnóstico de C_carga (respuesta del director, punto 2; solo lectura e informativo)
+
+**Las celdas** (K_R/k con D = 4), con C_carga = la media de las cargas 1 y 2 − la media de las cargas 4 y 6:
+
+| Celda | (1,0) | (1,4) | (1,48) | (2,4)/2 | (4,4)/4 | (6,4)/6 | C_carga |
+|---|---|---|---|---|---|---|---|
+| Medido (`hito_laboratorio.json`) | 0,985 | 0,974 | 1,0 | 0,807 | 0,741 | 0,471 | **+0,284** |
+| Simulado (`iter3/sim/lab_opcionB.txt`) | 0,53 | 0,71 | 1,00 | 0,63 | 0,67 | 0,45 | **+0,110** |
+
+**La pendiente por carga del dato real** (`diag_carga.py` y `diag_carga.txt`):
+- **La capacidad:** con carga 6 caben 4 de 6 entradas. El acierto por orden de recogida con carga 6 es 0,48, 0,55, 0,80, 0,89, 0,90 y 1,0 (`acierto_por_orden_recogida_carga6`): las dos primeras recogidas, desplazadas, se aciertan menos.
+- **La recencia:** al abrir la respuesta, la entrada más antigua que cabe tiene una activación de 0,96 con carga 1, 0,67 con carga 2 y unos 0,20 con cargas 4 y 6.
+- **El decaimiento con τ = 150 pesa poco con D = 4:** la edad de la primera recogida al abrir la respuesta va de 6 a 39 latidos según la carga, porque la muestra dura de 7,6 a 39,9. El factor exp(−edad/150) va de 0,96 a 0,77.
+
+**Por qué la simulación da menos:**
+- La diferencia con lo medido está en las celdas de carga baja y demora corta: (1,0), (1,4) y (2,4). En (1,48) las dos dan 1,0, y con cargas 4 y 6 la diferencia es pequeña (0,67 frente a 0,74; 0,45 frente a 0,47).
+- Como la simulación acierta más con D = 48 que con D = 0, la causa no es el decaimiento. Algo de la simulación trata peor la carga baja con demora corta.
+- **No verificado:** sospecho que es cómo la simulación da la marca de «vuelto a ver» y la vista al abrir la respuesta tras una demora corta (`iter2/sim_mt2.py`, líneas 204–260). No lo he comprobado y no lo arreglo: es informativo.
+
+### 11.14 Nota de estructura: S2 y S3 importan de `ida.s1` por primera vez
+
+- Desde la opción B:
+  - `ida/s2/reaccionar/estrategias/recordar_comida.py` importa `Valoracion` y `DESEABLE`, `_hacia_pos` y `SATISFACE_MIN`, y `Aliestesia`;
+  - `ida/s3/reaccionar/estrategias/comer_lo_nutritivo.py` importa `Valoracion`.
+- Es la dirección de lo superior a lo básico: los sistemas que deliberan leen el valor que da la preatención de S1. DISENO_COMPONENTES la permite (S1–S3 al mismo nivel, `docs/DISENO_COMPONENTES.md:95`).
+- En sentido contrario ya había, en `main`, 4 importaciones de S1 a S3, todas de `ida.s3.interpretar.requisito` (`Requisitos`): `ida/s1/comun.py:10`, `ida/s1/reaccionar/estrategias/afrontar.py:21`, `ida/s1/reaccionar/estrategias/proteger.py:14` e `ida/s1/sentir/amenaza.py:66`. Este paso no las cambia. `tests/test_pureza.py` pasa.
+- Si el orden pasara a ser una utilidad común, su sitio natural sería `ida/sistemas/` (como `piezas.py`). No lo he movido: no lo pide el encargo.
+
+### 11.15 Para lanzar el paso 11 desde otro PC
+
+- **Todo está en el commit:** `opcionB/medicion/crafter/lanzar.sh`, `ordenes.txt` y `analiza_crafter.py`, y también `iter2/medicion/interruptores.py`, que usa la ablación.
+- **`ordenes.txt` no lleva rutas:** cada línea es `CONF NOMBRE SEMILLA`.
+- **Las rutas de esta máquina están en `lanzar.sh`. Hay que adaptarlas:**
+  - `T=F:/code/tmp/encargo27/opcionB/crafter`: la carpeta temporal de los datos, fuera del repositorio;
+  - `R=F:/code/tmp/encargo27/wt_main`: el worktree de `main`. Hace falta uno limpio en `38412e0`, el `main` medido en todo este encargo. Si se usa `origin/main` (`5f84f2b`), solo cambian documentos (§11, fusión) y la conducta es la misma;
+  - `PY=/f/code/IdA/.venv/Scripts/python.exe` y `R=F:/code/IdA`: el intérprete y el repositorio de la rama.
+- **El análisis** lee `<T>` con las subcarpetas `main/`, `rama/` y `ablacion/`: `analiza_crafter.py <T> <salida.json>`. Se copia a `opcionB/medicion/crafter/` al terminar.
