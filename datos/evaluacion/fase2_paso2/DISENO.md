@@ -880,3 +880,23 @@ Es la opción B sobre la simulación de H.13: vista parcial, dinámica de v, gir
 ### H.14.7 D18
 
 No hay Componentes, estrategias ni parámetros nuevos: τ es la constante de R10. Hay dos funciones nuevas en `Valoracion` (`orden_cosa` y `orden_lugar`) y una lectura de la sección en `RecordarComida`. Rasgo del arquetipo que lo modula: ninguno.
+
+### H.14.8 Las puertas de Crafter (paso 11), fijadas antes de medir
+
+Corrección antes de medir (18/12/2026): el análisis seguía el DISENO del 0b (§6.1); se alinea con la HOJA (fila 2, dos medidas con Holm). No se ha ejecutado ninguna orden del paso 11.
+
+- **Dos medidas principales, rama frente a `main`** (semillas 31–33, 230 000 pasos, la orden de C2 del 0b):
+  - **la duración de la vida** (pasos del entorno; la última vida de cada ejecución, censurada, fuera): Wilcoxon de rangos (Mann–Whitney) sobre el logaritmo, bilateral; diferencia de Hodges–Lehmann en logaritmo con su IC 95 %. El IC es el de Moses, que invierte la misma prueba: los estadísticos de orden k y nm − k + 1 de las nm diferencias, con k por la aproximación normal;
+  - **la Score:** Δ (rama − `main`, pp) con el IC 95 % del bootstrap pareado por episodio y estratificado por semilla de la herramienta de D17 (`resumen_evaluacion.comparar_pareado_conjunto`, 2000 réplicas, semilla 42). Esa herramienta no calcula ninguna p para la Score ni usa permutación. La p bilateral sale del mismo bootstrap, con su error típico `ee`: p = 2·(1 − Φ(|Δ| / ee));
+  - **Holm** sobre las dos p, con α = 0,01 para la familia.
+- **No inferioridad:**
+  - la vida no empeora si el límite inferior del IC 95 % de la diferencia en logaritmo es ≥ log(0,96) (−4,0 %, la diferencia mínima detectable del 0b, §6.3; no es un número nuevo);
+  - la Score no empeora con D17: Δ ≥ −0,3 pp y límite inferior del IC ≥ −1,0 pp.
+- **Veredicto:**
+  - **EMPEORA** si cualquiera de las dos no cumple su no inferioridad. Entonces el paso PARA;
+  - **MEJORA** si al menos una mejora (p de Holm < 0,01 y diferencia > 0) y la otra no empeora;
+  - **SIN MEJORA** si ninguna mejora y ninguna empeora. Es un resultado posible que no es un fallo del mecanismo (ya validado en el hito): la opción B solo ordena entre candidatos, el borrado reaferente no actúa en Crafter y el cuello de botella son los zombis (fase 3).
+- **Atribución a la memoria:** si hay MEJORA, la misma prueba frente a la ablación (memoria apagada, comparación encendida, `interruptores.py 0 1`); se atribuye a la memoria si también da MEJORA.
+- **Información:** la razón de medias geométricas con IC por bootstrap estratificado; los 22 logros con McNemar y Holm (`evaluar_d17_conducta`); las vidas en el límite de 10 000 pasos; los latidos cortados.
+- **Riesgo de la no inferioridad de la vida (cálculo aproximado, con los supuestos del 0b, §6.3: desviación 0,385, unas 2390 vidas por versión, eficiencia 3/π):** el error típico de la diferencia en logaritmo es de unos 0,0114. El límite inferior queda por debajo de log(0,96) si la diferencia estimada es < −0,0185. Si las dos versiones son iguales, eso pasa con una probabilidad de unos 0,05; si la rama vive un 1 % menos, de unos 0,23; si vive un 2 % menos, de unos 0,55.
+- **Implementación:** `opcionB/medicion/crafter/analiza_crafter.py` (funciones `comparar_duracion`, `comparar_score`, `veredicto` y `analizar`), comprobado con vidas inventadas para los tres veredictos en `test_analiza_crafter.py` (9 casos, sin ejecutar Crafter).

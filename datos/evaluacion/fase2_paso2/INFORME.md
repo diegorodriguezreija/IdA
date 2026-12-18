@@ -502,12 +502,22 @@ Las semillas 5090–5099 quedan gastadas.
 ### 11.9 El aprovechamiento en Crafter (paso 11): preparado, sin ejecutar
 
 - **Lanzador:** `opcionB/medicion/crafter/lanzar.sh` con `ordenes.txt`: `main` (worktree `38412e0`), la rama y la ablación (`interruptores.py 0 1`), en las semillas 31–33, 230 000 pasos, con la orden de C2 del 0b.
-- **Análisis:** `analiza_crafter.py`, escrito antes de medir. Lo probé con los datos del humo solo para comprobar que funciona.
-- **Puertas (0b, §6.1 y §6.3; HOJA):**
-  - la duración de la vida, rama frente a `main`, con Wilcoxon de rangos sobre el logaritmo, bilateral, α 0,01;
-  - la Score como no inferioridad: Δ ≥ −0,3 pp e IC inferior ≥ −1,0 pp;
-  - la ablación: la mejora debe aparecer también frente a la ablación;
-  - los logros con Holm, como información.
+- **Corrección antes de medir (18/12/2026):** el análisis seguía el DISENO del 0b (§6.1); se alinea con la HOJA (fila 2, dos medidas con Holm). No se ha ejecutado ninguna orden del paso 11.
+- **Análisis:** `analiza_crafter.py`, escrito antes de medir. Las puertas están en el DISENO, H.14.8.
+- **Puertas (HOJA, fila 2; el margen de la vida, del 0b, §6.3):**
+  - **dos medidas principales, rama frente a `main`:**
+    - la duración de la vida: Mann–Whitney sobre el logaritmo, bilateral, con la diferencia de Hodges–Lehmann y su IC 95 % de Moses;
+    - la Score: Δ con el IC 95 % del bootstrap pareado y estratificado de D17. Esa herramienta no tiene p para la Score ni permutación; la p bilateral sale del mismo bootstrap, con su `ee`: p = 2·(1 − Φ(|Δ| / ee));
+    - Holm sobre las dos p, con α = 0,01 para la familia;
+  - **no inferioridad:** la vida, límite inferior del IC de la diferencia en logaritmo ≥ log(0,96); la Score, Δ ≥ −0,3 pp e IC inferior ≥ −1,0 pp;
+  - **veredicto:** EMPEORA si alguna no cumple su no inferioridad (el paso PARA); MEJORA si al menos una mejora (p de Holm < 0,01 y diferencia > 0) y la otra no empeora; SIN MEJORA si ninguna mejora y ninguna empeora;
+  - **SIN MEJORA es un resultado posible que no es un fallo del mecanismo** (ya validado en el hito): la opción B solo ordena entre candidatos, el borrado reaferente no actúa en Crafter y el cuello de botella son los zombis (fase 3);
+  - **atribución a la memoria:** si hay MEJORA, la misma prueba frente a la ablación; se atribuye a la memoria si también da MEJORA;
+  - **información:** la razón geométrica, los logros con McNemar y Holm, las vidas en el límite y los latidos cortados.
+- **Riesgo de la no inferioridad de la vida** (aproximado, con los supuestos del 0b, §6.3): si las dos versiones son iguales, la probabilidad de un EMPEORA por la vida es de unos 0,05; si la rama vive un 1 % menos, de unos 0,23 (DISENO, H.14.8).
+- **Comprobación sin ejecutar Crafter:**
+  - `test_analiza_crafter.py`: 9 casos con vidas inventadas, a la escala del 0b (800 vidas por semilla, desviación del logaritmo 0,385, logros emparejados), para MEJORA (por la vida y por la Score; atribuida y no atribuida), EMPEORA (por la vida, y por la Score con la vida mejor) y SIN MEJORA. Pasan los 9 (`python -m pytest -q datos/evaluacion/fase2_paso2/opcionB/medicion/crafter`, 103 s);
+  - con los JSON del humo (unas 210 vidas por versión) el análisis funciona y da EMPEORA: con tan pocas vidas el IC de la vida es más ancho que el margen del 4 %. El humo no es la medición.
 - **Tiempo:** unos 83 min por ejecución, a 435 s por cada 20 000 pasos en el humo. Son 3 tandas: unas 4,2 h.
 - **Cómo lanzarlo:** desde la raíz, `bash datos/evaluacion/fase2_paso2/opcionB/medicion/crafter/lanzar.sh datos/evaluacion/fase2_paso2/opcionB/medicion/crafter/ordenes.txt`. Hace falta el worktree de `main` en `F:/code/tmp/encargo27/wt_main`. Después: `analiza_crafter.py F:/code/tmp/encargo27/opcionB/crafter <salida.json>`.
 
@@ -587,7 +597,7 @@ Las semillas 5090–5099 quedan gastadas.
 
 ### 11.15 Para lanzar el paso 11 desde otro PC
 
-- **Todo está en el commit:** `opcionB/medicion/crafter/lanzar.sh`, `ordenes.txt` y `analiza_crafter.py`, y también `iter2/medicion/interruptores.py`, que usa la ablación.
+- **Todo está en el commit:** `opcionB/medicion/crafter/lanzar.sh`, `ordenes.txt`, `analiza_crafter.py` y su prueba `test_analiza_crafter.py`, y también `iter2/medicion/interruptores.py`, que usa la ablación.
 - **`ordenes.txt` no lleva rutas:** cada línea es `CONF NOMBRE SEMILLA`.
 - **Las rutas de esta máquina están en `lanzar.sh`. Hay que adaptarlas:**
   - `T=F:/code/tmp/encargo27/opcionB/crafter`: la carpeta temporal de los datos, fuera del repositorio;
