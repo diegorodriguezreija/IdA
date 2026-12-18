@@ -1,0 +1,461 @@
+{
+ "semillas": [
+  31,
+  32,
+  33
+ ],
+ "cortados": {
+  "main": 0,
+  "rama": 0,
+  "ablacion": 0
+ },
+ "vidas_en_el_limite": {
+  "main": 0,
+  "rama": 0,
+  "ablacion": 0
+ },
+ "scores": {
+  "main": [
+   21.55,
+   21.58,
+   21.33
+  ],
+  "rama": [
+   21.5,
+   21.61,
+   21.57
+  ],
+  "ablacion": [
+   21.55,
+   21.58,
+   21.33
+  ]
+ },
+ "rama_main": {
+  "vida": {
+   "n": [
+    2366,
+    2356
+   ],
+   "p_bilateral": 0.9139802067264217,
+   "hodges_lehmann_log": 0.0,
+   "ic95_hodges_lehmann_log": [
+    -0.01696553415829616,
+    0.015037877364540542
+   ],
+   "razon_hodges_lehmann": 1.0,
+   "razon_geometrica": 0.9973172551772638,
+   "ic95_razon_geometrica": [
+    0.9762041866689266,
+    1.0204320668599263
+   ],
+   "media_pasos": [
+    291.4556213017751,
+    292.6035653650255
+   ],
+   "no_inferior": true
+  },
+  "score": {
+   "delta": 0.0726580665179064,
+   "ic95": [
+    -0.3123853125824745,
+    0.4758750169827195
+   ],
+   "ee": 0.2025759229644698,
+   "p_bilateral": 0.7198413818518976,
+   "a": 21.576096748967007,
+   "b": 21.5034386824491,
+   "no_inferior": true
+  },
+  "p_holm": {
+   "score": 1.0,
+   "vida": 1.0
+  },
+  "mejora_vida": false,
+  "mejora_score": false,
+  "vida_no_inferior": true,
+  "score_no_inferior": true,
+  "veredicto": "SIN MEJORA"
+ },
+ "rama_ablacion": {
+  "vida": {
+   "n": [
+    2366,
+    2356
+   ],
+   "p_bilateral": 0.9139802067264217,
+   "hodges_lehmann_log": 0.0,
+   "ic95_hodges_lehmann_log": [
+    -0.01696553415829616,
+    0.015037877364540542
+   ],
+   "razon_hodges_lehmann": 1.0,
+   "razon_geometrica": 0.9973172551772638,
+   "ic95_razon_geometrica": [
+    0.9762041866689266,
+    1.0204320668599263
+   ],
+   "media_pasos": [
+    291.4556213017751,
+    292.6035653650255
+   ],
+   "no_inferior": true
+  },
+  "score": {
+   "delta": 0.0726580665179064,
+   "ic95": [
+    -0.3123853125824745,
+    0.4758750169827195
+   ],
+   "ee": 0.2025759229644698,
+   "p_bilateral": 0.7198413818518976,
+   "a": 21.576096748967007,
+   "b": 21.5034386824491,
+   "no_inferior": true
+  },
+  "p_holm": {
+   "score": 1.0,
+   "vida": 1.0
+  },
+  "mejora_vida": false,
+  "mejora_score": false,
+  "vida_no_inferior": true,
+  "score_no_inferior": true,
+  "veredicto": "SIN MEJORA"
+ },
+ "logros": {
+  "collect_coal": {
+   "diferencia": 0.042462845010618366,
+   "ic": [
+    -0.6794055201698512,
+    0.7218683651804696
+   ],
+   "b": 36,
+   "c": 35,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 25.43524416135881,
+   "tasa_nueva": 25.477707006369428
+  },
+  "collect_diamond": {
+   "diferencia": 0.04246284501061571,
+   "ic": [
+    0.0,
+    0.12738853503184716
+   ],
+   "b": 1,
+   "c": 0,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 0.04246284501061571,
+   "tasa_nueva": 0.08492569002123142
+  },
+  "collect_drink": {
+   "diferencia": 0.0,
+   "ic": [
+    0.0,
+    0.0
+   ],
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 80.0,
+   "tasa_nueva": 80.0
+  },
+  "collect_iron": {
+   "diferencia": 0.0424628450106157,
+   "ic": [
+    -0.3397027600849256,
+    0.424628450106157
+   ],
+   "b": 10,
+   "c": 9,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 3.9065817409766455,
+   "tasa_nueva": 3.949044585987261
+  },
+  "collect_sapling": {
+   "diferencia": -0.6794055201698512,
+   "ic": [
+    -1.3588110403397025,
+    -0.042462845010618366
+   ],
+   "b": 23,
+   "c": 39,
+   "p": 0.05589722669971113,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 66.07218683651804,
+   "tasa_nueva": 65.39278131634819
+  },
+  "collect_stone": {
+   "diferencia": -0.2547770700636889,
+   "ic": [
+    -0.8917197452229289,
+    0.3397027600849256
+   ],
+   "b": 25,
+   "c": 31,
+   "p": 0.5044037600228256,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 62.46284501061571,
+   "tasa_nueva": 62.20806794055202
+  },
+  "collect_wood": {
+   "diferencia": 0.0,
+   "ic": [
+    -0.254777070063696,
+    0.254777070063696
+   ],
+   "b": 4,
+   "c": 4,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 90.91295116772824,
+   "tasa_nueva": 90.91295116772824
+  },
+  "defeat_skeleton": {
+   "diferencia": -0.2123142250530794,
+   "ic": [
+    -0.721868365180466,
+    0.2972399150743108
+   ],
+   "b": 16,
+   "c": 21,
+   "p": 0.5113757815852296,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 9.80891719745223,
+   "tasa_nueva": 9.59660297239915
+  },
+  "defeat_zombie": {
+   "diferencia": -1.0191082802547768,
+   "ic": [
+    -2.0382165605095537,
+    0.042462845010618366
+   ],
+   "b": 65,
+   "c": 89,
+   "p": 0.06347521517753665,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 47.85562632696391,
+   "tasa_nueva": 46.83651804670913
+  },
+  "eat_cow": {
+   "diferencia": 0.254777070063696,
+   "ic": [
+    -0.3821656050955511,
+    0.9341825902335472
+   ],
+   "b": 33,
+   "c": 27,
+   "p": 0.5189580031896518,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 65.60509554140127,
+   "tasa_nueva": 65.85987261146497
+  },
+  "eat_plant": {
+   "diferencia": 0.1273885350318471,
+   "ic": [
+    -0.0849256900212314,
+    0.3397027600849257
+   ],
+   "b": 5,
+   "c": 2,
+   "p": 0.453125,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 0.46709129511677283,
+   "tasa_nueva": 0.5944798301486199
+  },
+  "make_iron_pickaxe": {
+   "diferencia": 0.0,
+   "ic": [
+    -0.21231422505307856,
+    0.21231422505307856
+   ],
+   "b": 3,
+   "c": 3,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 0.33970276008492567,
+   "tasa_nueva": 0.33970276008492567
+  },
+  "make_iron_sword": {
+   "diferencia": 0.08492569002123143,
+   "ic": [
+    0.0,
+    0.21231422505307856
+   ],
+   "b": 2,
+   "c": 0,
+   "p": 0.5,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 0.04246284501061571,
+   "tasa_nueva": 0.12738853503184713
+  },
+  "make_stone_pickaxe": {
+   "diferencia": -0.7643312101910844,
+   "ic": [
+    -1.4861995753715505,
+    -0.042462845010618366
+   ],
+   "b": 30,
+   "c": 48,
+   "p": 0.053544392168502264,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 31.549893842887474,
+   "tasa_nueva": 30.78556263269639
+  },
+  "make_stone_sword": {
+   "diferencia": -0.5944798301486216,
+   "ic": [
+    -1.3588110403397025,
+    0.127388535031848
+   ],
+   "b": 33,
+   "c": 47,
+   "p": 0.1456354544029827,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 27.34607218683652,
+   "tasa_nueva": 26.751592356687897
+  },
+  "make_wood_pickaxe": {
+   "diferencia": 0.0,
+   "ic": [
+    -0.3397027600849327,
+    0.3397027600849327
+   ],
+   "b": 9,
+   "c": 9,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 74.64968152866243,
+   "tasa_nueva": 74.64968152866243
+  },
+  "make_wood_sword": {
+   "diferencia": 0.29723991507430725,
+   "ic": [
+    -0.127388535031848,
+    0.7218683651804696
+   ],
+   "b": 16,
+   "c": 9,
+   "p": 0.2295229434967041,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 62.50530785562633,
+   "tasa_nueva": 62.802547770700635
+  },
+  "place_furnace": {
+   "diferencia": -0.7643312101910809,
+   "ic": [
+    -1.4861995753715505,
+    -0.04246284501061126
+   ],
+   "b": 29,
+   "c": 47,
+   "p": 0.05045241024721763,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 39.06581740976645,
+   "tasa_nueva": 38.30148619957537
+  },
+  "place_plant": {
+   "diferencia": -0.764331210191088,
+   "ic": [
+    -1.443736730360932,
+    -0.1273885350318409
+   ],
+   "b": 22,
+   "c": 40,
+   "p": 0.030015864349067292,
+   "p_holm": 0.6603490156794805,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 65.09554140127389,
+   "tasa_nueva": 64.3312101910828
+  },
+  "place_stone": {
+   "diferencia": -0.21231422505307762,
+   "ic": [
+    -0.8492569002123176,
+    0.382165605095544
+   ],
+   "b": 26,
+   "c": 31,
+   "p": 0.5966417603730826,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 59.78768577494692,
+   "tasa_nueva": 59.575371549893845
+  },
+  "place_table": {
+   "diferencia": 0.042462845010618366,
+   "ic": [
+    -0.21231422505307762,
+    0.29723991507431435
+   ],
+   "b": 5,
+   "c": 4,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 82.08067940552017,
+   "tasa_nueva": 82.12314225053079
+  },
+  "wake_up": {
+   "diferencia": -0.4670912951167736,
+   "ic": [
+    -1.3588110403397025,
+    0.42462845010615524
+   ],
+   "b": 51,
+   "c": 62,
+   "p": 0.3468931050953346,
+   "p_holm": 1.0,
+   "cambio": false,
+   "baja": false,
+   "tasa_ref": 29.681528662420384,
+   "tasa_nueva": 29.21443736730361
+  }
+ },
+ "veredicto": "SIN MEJORA",
+ "para": false,
+ "atribuible_a_la_memoria": null
+}
