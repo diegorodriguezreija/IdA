@@ -604,3 +604,34 @@ Las semillas 5090–5099 quedan gastadas.
   - `R=F:/code/tmp/encargo27/wt_main`: el worktree de `main`. Hace falta uno limpio en `38412e0`, el `main` medido en todo este encargo. Si se usa `origin/main` (`5f84f2b`), solo cambian documentos (§11, fusión) y la conducta es la misma;
   - `PY=/f/code/IdA/.venv/Scripts/python.exe` y `R=F:/code/IdA`: el intérprete y el repositorio de la rama.
 - **El análisis** lee `<T>` con las subcarpetas `main/`, `rama/` y `ablacion/`: `analiza_crafter.py <T> <salida.json>`. Se copia a `opcionB/medicion/crafter/` al terminar.
+
+### 11.16 El paso 11 en marcha en el PC2 (18/12/2026): pendiente de resultados
+
+- **PC:** Intel Core i5-7400 a 3,00 GHz, 4 procesadores lógicos, 7,9 GB; Windows 10 Home 10.0.19045; Git Bash 5.3.15.
+- **Versiones:** Python 3.15.2, crafter 1.8.3, numpy 2.5.4; mypy 2.4.1 (no 2.5.0; no se ejecutan tests en este paso y no se ha instalado nada). Las tres versiones que se comparan se miden en este mismo PC.
+- **Código:** la rama en `d6c496b`; `main` en un worktree limpio en `38412e0`, `C:\Users\aline\Documents\diego\IdA\tmp\encargo27\wt_main`. Desde el worktree, el evaluador importa `ida` del worktree y no del paquete editable del venv: comprobado, y `ida.core.memoria.memoria_trabajo` no existe allí.
+- **Lanzador:** copias de trabajo fuera del repositorio. Los ficheros del commit no se tocan.
+  - `tmp\encargo27\lanzar_pc2.sh`: frente al blob de `lanzar.sh` solo cambian las 3 líneas de rutas (`T`, `PY` y la de `R`), comprobado con `diff`. La copia de trabajo del repositorio tiene CRLF por `core.autocrlf`, y la copia está en LF, como el blob;
+  - `tmp\encargo27\ordenes_pc2.txt`: el blob de `ordenes.txt` sin las 3 órdenes de la ablación, comprobado con `diff`.
+- **Comando:**
+  - `C:\Program Files\Git\bin\bash.exe -l -c "bash C:/Users/aline/Documents/diego/IdA/tmp/encargo27/lanzar_fondo.sh"`, lanzado con `Win32_Process.Create` para que sobreviva a la terminal;
+  - `lanzar_fondo.sh` ejecuta `bash lanzar_pc2.sh C:/Users/aline/Documents/diego/IdA/tmp/encargo27/ordenes_pc2.txt` y escribe en `T/lanzador.log` (`INICIO`, una línea por orden, `LOTE TERMINADO` y `FIN`);
+  - cada orden es la del commit: `evaluar_crafter.py --pasos 230000 --semilla S --sin-herencia --vista oficial --manual estricto --perfil Equilibrado --plazo-logico 40 --quiet --salida T/<conf>/crafter_<conf>_S.json`, con `T = C:/Users/aline/Documents/diego/IdA/tmp/encargo27/opcionB/crafter`.
+- **Lanzamiento:** 18/12/2026 a las 14:23:28. 6 ejecuciones (`main` y la rama, semillas 31–33) con 3 procesos.
+  - Las 3 primeras (`main` 31, rama 31 y `main` 32) acumulan tiempo de CPU (unos 25 s cada 30 s por proceso). Con `--quiet`, el log de cada orden solo se escribe al terminar.
+  - **Fin estimado: hacia las 17:10.** Son 2 tandas de unos 83 min con el ritmo del otro PC (435 s por cada 20 000 pasos). En este PC no se ha medido el ritmo de una ejecución larga: la estimación es aproximada.
+- **Prueba de arranque** (carpeta aparte, 1 500 pasos, semilla 31; borrada, no cuenta): `main`, la rama y la ablación terminan con salida 0, `plazo_logico` 40,0 y 0 latidos cortados. La ablación registra `MemoriaTrabajo.ACTIVA=False Alimentarse.GANANCIA_NETA=True`.
+- **Identidad de la ablación (regla a):** la ablación es idéntica a `main`.
+  - Medido con la semilla 31, 3 000 pasos del entorno y las mismas opciones del lanzador, con `evaluar(..., traza=...)`, la traza que usa `--verificar-determinismo`: (episodio, latido, verbo, objetivo) de cada acción.
+  - El envoltorio, fuera del repositorio: `tmp\encargo27\prueba\traza_hash.py`. La ablación se ejecuta con `interruptores.py 0 1`.
+  - Resultado: `main` y la ablación dan 2 902 acciones, 14 episodios, 0 latidos cortados, el mismo sha256 de la traza (`ab5e1c7812fc6f78a06e4abaf1a8b1ca7b6d1f07a2d44ced4ee3a32f5a6e238f`) y el mismo de los episodios (pasos, Score y logros).
+  - Es lo que predice H.12: en Crafter la comparación no actúa, y con la memoria apagada la rama se comporta como `main`. Por eso no se lanzan las 3 órdenes de la ablación, y `main` hace de ablación en el análisis.
+  - Límite: la identidad está comprobada en 3 000 pasos de una semilla, no en las 230 000 de las tres.
+- **Cómo recibirá `analiza_crafter.py` a `main` como ablación** (sin modificar el script):
+  - el script carga cada versión con el glob `<T>/<conf>/crafter_<conf>_<S>.json*` (`cargar`), y la ablación desde `<T>/ablacion/crafter_ablacion_<S>.json*`;
+  - se crea `<T>/ablacion/` con copias de los ficheros de `main`, renombradas: `crafter_main_<S>.json.gz` pasa a `crafter_ablacion_<S>.json.gz`, para S = 31, 32 y 33. El contenido no cambia;
+  - después: `analiza_crafter.py <T> <salida.json>`. La comparación «rama frente a ablación» da entonces la misma cifra que «rama frente a `main`», y la atribución a la memoria, si hay MEJORA, es la de esa comparación. Las cuentas de `cortados` y `vidas_en_el_limite` de `ablacion` repiten las de `main`.
+- **Cómo saber que ha terminado:**
+  - `T/lanzador.log` termina con `LOTE TERMINADO` y `FIN`, y tiene 6 líneas `salida=0`;
+  - en `T` hay 13 ficheros: en `main/` y en `rama/`, 3 `crafter_<conf>_<S>.json.gz` y 3 `log_crafter_<conf>_<S>.txt` en cada una, más `lanzador.log`;
+  - ningún `python.exe` sigue en marcha.
