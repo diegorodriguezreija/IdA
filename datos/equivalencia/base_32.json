@@ -1,8 +1,8 @@
 {
-  "commit": "2e9e9f566b497a7e79b5c9d2da2d6273d5aa32f3",
+  "commit": "0dadbe0f44e02f1488cfe00447bb7cb449b2d050",
   "arbol_limpio": true,
   "versiones": {
-    "python": "3.15.1",
+    "python": "3.15.2",
     "numpy": "2.5.4",
     "crafter": "1.8.3"
   },
@@ -12,9 +12,9 @@
   "latidos": 3000,
   "primitivas_por_latido": 1.039,
   "episodios": 14,
-  "tiempo_segundos": 64.63,
-  "ms_por_paso": 21.54,
-  "ms_por_latido": 21.54,
+  "tiempo_segundos": 67.4,
+  "ms_por_paso": 22.47,
+  "ms_por_latido": 22.47,
   "score": 16.56,
   "score_ci_95": [
     9.39,
@@ -852,7 +852,7 @@
       "constantes": {
         "core.cortados": 0.0,
         "core.amplitud_agotada": 42.4242,
-        "core.uso_plazo": 0.4634,
+        "core.uso_plazo": 0.4631,
         "s1.confort": 0.0,
         "s1.deficit_max": 28.619,
         "s1.dano_100": 67.3401,
@@ -2033,10 +2033,10 @@
       "unidad": "% latidos despiertos"
     },
     "core.uso_plazo": {
-      "media": 0.456,
+      "media": 0.4559,
       "ic_95": [
         0.4406,
-        0.4713
+        0.4712
       ],
       "n": 14,
       "unidad": "% del plazo"

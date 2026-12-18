@@ -1,2 +1,2 @@
-2e9e9f566b497a7e79b5c9d2da2d6273d5aa32f3
-python.exe herramientas/equivalencia.py --base --ref 2e9e9f5
+0dadbe0f44e02f1488cfe00447bb7cb449b2d050
+python.exe herramientas/equivalencia.py --base --ref 0dadbe0f

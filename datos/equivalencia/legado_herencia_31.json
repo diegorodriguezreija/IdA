@@ -5945,13 +5945,13 @@
       {
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.871,
+        "confianza": 0.851,
         "peso": 5.5
       },
       {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.856,
+        "confianza": 0.818,
         "peso": 3.5
       }
     ],
@@ -5959,8 +5959,8 @@
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 313,
-        "media": -0.087
+        "n": 346,
+        "media": -0.055
       },
       {
         "verbo": "COGER",
@@ -5977,27 +5977,27 @@
       {
         "verbo": "COMER",
         "clase": "vaca",
-        "n": 9,
-        "media": 3.267
+        "n": 12,
+        "media": 2.913
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 12,
-        "media": -5.91
+        "n": 17,
+        "media": -2.865
       },
       {
         "verbo": "COMER",
         "clase": "agua",
-        "n": 13,
-        "media": 5.223
+        "n": 12,
+        "media": 5.196
       }
     ],
     "previos": [
       {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.436,
+        "confianza": 0.466,
         "peso": 1.5
       },
       {
@@ -6031,24 +6031,6 @@
         "relacion": "UTIL",
         "confianza": 0.459,
         "peso": 1.5
-      },
-      {
-        "sujeto": "place_plant",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
-      },
-      {
-        "sujeto": "planta",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.25
       }
     ],
     "requisitos": [
@@ -6213,98 +6195,98 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 12,
-        "sube": 12,
+        "n": 11,
+        "sube": 11,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "hambre",
-        "n": 2,
-        "sube": 2,
+        "n": 3,
+        "sube": 3,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 12,
+        "n": 11,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 12,
+        "n": 11,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 12,
+        "n": 11,
         "sube": 0,
         "esperado": 0.1269
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 12,
+        "n": 11,
         "sube": 1,
-        "esperado": 2.742
+        "esperado": 2.6006
       },
       {
         "clase": "vaca",
         "necesidad": "sed",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cansancio",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "salud",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0072
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
-        "n": 2,
+        "n": 3,
         "sube": 1,
-        "esperado": 1.222
+        "esperado": 1.3326
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0349,
-      "cobijo": 0.0
+      "salud": 0.1044,
+      "cobijo": 0.4686
     },
     "peligros": {
       "dano": {
         "zombi": {
-          "n": 3,
-          "media": 36.7331
+          "n": 4,
+          "media": 38.6598
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 9,
+          "n": 8,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 36,
-          "eventos": 5
+          "expuestos": 35,
+          "eventos": 4
         },
         "esqueleto": {
           "expuestos": 7,
@@ -6345,25 +6327,18 @@
           "esperado": 0.6611
         },
         {
-          "x": "zombi",
-          "y": "flecha",
+          "x": "vaca",
+          "y": "zombi",
           "n": 3,
           "junto": 0,
-          "esperado": 0.5594
+          "esperado": 0.4012
         },
         {
           "x": "zombi",
-          "y": "esqueleto",
+          "y": "flecha",
           "n": 2,
           "junto": 0,
-          "esperado": 0.2794
-        },
-        {
-          "x": "flecha",
-          "y": "zombi",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.1587
+          "esperado": 0.48
         }
       ],
       "recorridos": {
@@ -6516,6 +6491,20 @@
               "sapling"
             ],
             5
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
+            5
           ]
         ],
         "esqueleto": [
@@ -6623,65 +6612,72 @@
               "sapling"
             ],
             3
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
+            3
           ]
         ]
       }
     }
   },
   {
-    "proposiciones": [
-      {
-        "sujeto": "zombi",
-        "relacion": "PELIGROSO",
-        "confianza": 0.831,
-        "peso": 3.5
-      }
-    ],
+    "proposiciones": [],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 185,
-        "media": -0.013
+        "n": 198,
+        "media": -0.048
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 6,
+        "n": 8,
         "media": -0.003
       },
       {
         "verbo": "COMER",
         "clase": "vaca",
-        "n": 7,
-        "media": 5.835
+        "n": 14,
+        "media": 2.637
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 15,
-        "media": -5.882
+        "n": 8,
+        "media": -2.865
       },
       {
         "verbo": "COMER",
         "clase": "agua",
-        "n": 158,
-        "media": -0.03
+        "n": 106,
+        "media": 0.006
       }
     ],
     "previos": [
       {
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.871,
+        "confianza": 0.851,
         "peso": 2.75,
         "demostrada": true
       },
       {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.428,
+        "confianza": 0.479,
         "peso": 1.5
+      },
+      {
+        "sujeto": "zombi",
+        "relacion": "PELIGROSO",
+        "confianza": 0.818,
+        "peso": 3.5,
+        "demostrada": true
       },
       {
         "sujeto": "flecha",
@@ -6714,24 +6710,6 @@
         "relacion": "UTIL",
         "confianza": 0.459,
         "peso": 1.5
-      },
-      {
-        "sujeto": "place_plant",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
-      },
-      {
-        "sujeto": "planta",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.25
       }
     ],
     "requisitos": [
@@ -6866,98 +6844,98 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 6,
-        "sube": 6,
+        "n": 5,
+        "sube": 5,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "hambre",
-        "n": 2,
-        "sube": 2,
+        "n": 3,
+        "sube": 3,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 6,
+        "n": 5,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 6,
+        "n": 5,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 6,
+        "n": 5,
         "sube": 0,
-        "esperado": 0.0635
+        "esperado": 0.0577
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 6,
+        "n": 5,
         "sube": 0,
-        "esperado": 1.371
+        "esperado": 1.1821
       },
       {
         "clase": "vaca",
         "necesidad": "sed",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cansancio",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "salud",
-        "n": 2,
+        "n": 3,
         "sube": 0,
-        "esperado": 0.0036
+        "esperado": 0.0024
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.6113
+        "n": 3,
+        "sube": 1,
+        "esperado": 1.4444
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0116,
-      "cobijo": 0.0
+      "salud": 0.0,
+      "cobijo": 0.0001
     },
     "peligros": {
       "dano": {
         "zombi": {
-          "n": 3,
-          "media": 41.871
+          "n": 2,
+          "media": 38.6598
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 8,
+          "n": 4,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 32,
-          "eventos": 4
+          "expuestos": 17,
+          "eventos": 2
         },
         "esqueleto": {
           "expuestos": 3,
@@ -7116,7 +7094,17 @@
             5
           ],
           [
-            [],
+            [
+              "sapling",
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
             5
           ]
         ],
@@ -7224,6 +7212,17 @@
             [
               "sapling"
             ],
+            3
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
+            3
+          ],
+          [
+            [],
             3
           ],
           [
