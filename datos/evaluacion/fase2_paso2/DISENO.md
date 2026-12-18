@@ -775,3 +775,108 @@ En la simulación:
   - Si el lector da 0 en Crafter, no se mide el aprovechamiento: se informa y decide el autor.
 
 **7. D18.** No hay Componentes, estrategias ni parámetros nuevos. Hay un método nuevo en la sección (`recordadas`), una lectura nueva en `Valoracion` y en `Alimentarse`, y la separación de `_hacia`. Rasgo del arquetipo que lo modula: ninguno.
+
+## H.14 Iteración 3, «opción B»: la memoria sesga la competición (18/12/2026, antes de medir)
+
+Respuesta del director a la parada de la regresión (iteración 3, excepcional), y a la parada de la clasificación, aprobada por el autor. Se mide una sola vez. Si (b) falla, o la regresión cambia algún veredicto, no hay más iteraciones.
+
+### H.14.1 Por qué
+
+La regresión de la §10 del INFORME encontró dos causas, según el director:
+- **La duración.** Sin decaimiento, en las pruebas del olvido nada desplaza la entrada durante el intervalo de retención: la memoria de trabajo dura más que la de largo plazo.
+- **El alcance, que es la causa de fondo.** v + (1 − v)·a sube el valor absoluto de la pieza recordada. Con una sola fuente, la memoria sustituye a R11 tras el primer premio: responde al máximo en A y en la readquisición, y el ahorro no puede verse.
+
+### H.14.2 El diseño
+
+1. **La memoria sesga la competición entre candidatos** (competición sesgada: Desimone y Duncan, 1995). No sube el valor con el que se decide si responder.
+   - **Orden.** Entre dos o más candidatos de la misma relación (varias W a la vista, destinos vistos y recordados, entradas recordadas, o lo que está al alcance frente a un destino en la regla de comparación), lo recordado se ordena con v + (1 − v)·a.
+   - **Umbral.** La decisión de responder o no se toma con v, como en `main`: el sorteo del hábito y del primer contacto, la elegibilidad de las estrategias, los umbrales de `nutritivo` y la fuerza de las propuestas en el Tribunal.
+   - Las piezas recordadas que inyecta el lector pasan los umbrales con v, como las vistas.
+2. **El decaimiento, como cota superior:** a = (C − rango)/C · exp(−edad/τ), con la edad en latidos desde el último efecto de la entrada.
+   - τ es `Proposicion.TAU_OLVIDO` = `TAU_OLVIDO_LATIDOS` = 150 latidos (`ida/nucleo/memoria/proposiciones.py:378`): la constante de R10 para una huella sin confirmaciones.
+   - Una entrada de la memoria de trabajo es una huella sin consolidar y no puede durar más que ella. Es una cota, no su valor biológico (como τ = 6 en el paso 0d).
+   - No es un parámetro nuevo. A los 750 latidos, a ≤ exp(−5) < 0,007.
+3. **Lo demás no cambia:**
+   - la capacidad 4;
+   - los borrados: desplazamiento, efecto nulo, sueño, misma clase y reaferente;
+   - la comparación, con su propio interruptor (`Alimentarse.GANANCIA_NETA`);
+   - el lector y su condición de «vuelto a ver».
+4. **Las dos clases de «dónde».**
+   - La memoria de trabajo decide entre dos o más opciones, vistas o recordadas.
+   - Con una sola opción recordada y nada a la vista, decide `RecordarComida`; en el futuro, lo consolidado del paso 4.
+   - El lector no crea por sí solo un destino que `RecordarComida` no habría creado. «Por sí solo» significa sin nada de la misma relación a la vista. Con algo a la vista, el lector sigue metiendo en la competición las entradas recordadas no vistas, como en la iteración 2.
+
+### H.14.3 La clasificación de cada lectura de `nutritivo` (aprobada por el director, 18/12/2026)
+
+| Dónde | Qué hace | Clase | ¿Lee la percepción completa? |
+|---|---|---|---|
+| `ida/s1/sentir/saliencia.py:36` → `ida/s1/sentir/imagen.py:10` → `ida/s1/interpretar/objeto.py:17` | la saliencia y el cuello de botella de la atención (7 cosas) | **umbral** (decisión del director): el mismo arousal decide la atención frente a cualquier clase, el desplazamiento de la Onda, la memoria rápida y el indicador de peligro | — |
+| `ida/s1/sentir/valoracion.py:145-148` | el `nutritivo` de las cosas | **umbral**: vuelve a ser v, como en `main` | — |
+| `ida/s1/sentir/valoracion.py:180-192` | el gradiente de los lugares | se divide: el valor del lugar (> 0 habilita un destino) es **umbral**, con v; cuál de los lugares, entre fuentes vistas y recordadas, es **orden** (`Valoracion.orden_lugar`) | sí: las cosas de la percepción completa (`ctx.onda.ev("Exterocepcion")`), no las 7 atendidas. En el laboratorio, la elección del destino lee las 9 cajas |
+| `ida/s1/comun.py:99` (`_nutritivo` ≥ 0,3) | si algo cuenta como comida | umbral | — |
+| `ida/s1/comun.py:143-144` (`_destino_comida`) | elegir el mejor lugar, y exigir valor > 0 | orden para elegir; umbral para el > 0 | sí (`lugares`, `ida/sistemas/piezas.py:17-27`, de la exterocepción) |
+| `ida/s1/reaccionar/estrategias/alimentarse.py:410, 428, 434` | elegir entre las W al alcance o a la vista | orden (`Valoracion.orden_cosa`) | **no: leen `objetos(ctx)`, las 7 atendidas.** Lo que está al alcance siempre está entre lo atendido (la saliencia crece con la proximidad), pero una W a la vista lejana puede quedar fuera |
+| `ida/s1/reaccionar/estrategias/alimentarse.py:402-403` (`_vale_mas_lejos`) | lo que está al alcance frente al destino | orden, con los dos valores ordenados | lo de al alcance, de las atendidas; el destino, de la percepción completa |
+| `ida/s1/reaccionar/estrategias/alimentarse.py:365, 438, 442` | la fuerza de las propuestas en el Tribunal | umbral (decisión 1 del director) | — |
+| `ida/s1/reaccionar/estrategias/seguir_en_movimiento.py:30` | elegir entre lugares | orden | sí (`lugares`) |
+| `ida/s3/reaccionar/estrategias/comer_lo_nutritivo.py:31-32` | elegir el mejor lugar, y exigir valor > 0 | orden para elegir; umbral para el > 0 | sí (`lugares`) |
+| `ida/s2/reaccionar/estrategias/recordar_comida.py:32, 63`; `ida/s3/reaccionar/impulso.py:34`; `ida/s3/reaccionar/estrategias/perseguir_metas.py:141` | si hay comida a la vista | umbral | — |
+| `ida/s1/interpretar/supervivencia.py:54-64` (y `:33`) | si algo es un recurso, y su arousal | umbral. El objeto más atractivo que calcula no lo lee nadie | — |
+| `ida/s2/interpretar/valor.py:31`, y de ahí `ida/s1/comun.py:79` y `ida/s3/interpretar/creencia.py:31` | el rechazo por valencia negativa; las creencias | umbral | — |
+| `ida/s1/interpretar/apetencia.py:75, 215` | si parece comestible; el previo de cuánto satisface | umbral | — |
+| `ida/s1/interpretar/objeto.py:22` | lo que aprenden los conceptos (bloque E3, apagado en los mundos medidos) | aprendizaje, con v | — |
+| Rama por necesidad: `ida/s1/reaccionar/estrategias/alimentarse.py`, `_actuar_por_necesidad` (`cerca` y `vista`) | elegir entre lo que satisface el impulso | orden: clave + (1 − clave)·a, con clave = max(deseo, valor de la acción) (decisión 2 del director) | no: lee `objetos(ctx)`, las 7 atendidas |
+
+**Mejora futura, no de este paso (PENDIENTES):** la versión más fiel a la teoría. Separar la saliencia en dos valores, para que la memoria también compita por la atención.
+
+### H.14.4 Dónde actúa en el código
+
+- **`Activo`** (`ida/nucleo/memoria/activo.py`): la activación con el decaimiento. `activaciones`, `activacion` y `recordadas` reciben `ahora`.
+- **`Valoracion`** (`ida/s1/sentir/valoracion.py`):
+  - **Las cosas** llevan `nutritivo` = v, como en `main`.
+  - **El gradiente (umbral):** lo deseable visto (v > 0,1) y, solo si hay algo visto, las entradas recordadas, con su v. El lector conserva sus condiciones de la iteración 2: hambre y «nutritivo» sin ambigüedad.
+  - **`orden_cosa(ctx, o)`:** v + (1 − v)·a si `o` tiene una entrada de su misma clase; si no, v.
+  - **`orden_lugar(ctx, lugar)`:** con dos o más fuentes (vistas que pasan el umbral, más las recordadas si hay algo visto) y alguna entrada activa entre ellas, el máximo, sobre las fuentes a las que el lugar acerca, de (v + (1 − v)·a)·(1 − d/alcance). Si no, el `nutritivo` del lugar. Con una sola fuente, el orden es el de `main`.
+  - En los mundos que entregan `nutritivo` hecho, los dos devuelven el rasgo.
+  - Se calculan al decidir, en la cognición, después de `aprender`. La preatención solo puede cambiar los rasgos de una pieza (`ida/nucleo/onda.py:376`) y no se añade un rasgo nuevo.
+- **Los puntos de orden de la tabla** usan `orden_cosa` u `orden_lugar`. Los de umbral leen el rasgo, como en `main`.
+- **La rama por necesidad** (`Alimentarse._actuar_por_necesidad`):
+  - `cerca` y `vista` se ordenan con clave + (1 − clave)·a.
+  - Si hay algo a la vista que satisface el impulso, las entradas recordadas que lo satisfacen («satisface», `SATISFACE_MIN`) compiten con lo visible: su clave es el valor de COMER de su clase para la necesidad, sesgada igual, por (1 − d/alcance). Lo visible usa su proximidad.
+  - Sin nada a la vista, el lector no actúa: ya no hace elegible ACERCARSE ni decide el paso.
+- **`RecordarComida`** (`ida/s2/reaccionar/estrategias/recordar_comida.py`) lee la sección `activo`. D7 lo permite: escribir solo lo hace el dueño.
+  - Si decide ir (sus condiciones con v, sin cambios) y no hay en la percepción nada de la relación que pase el umbral (el lector está inactivo), compara su destino, v·(1 − d/alcance), con las entradas recordadas, (v + (1 − v)·a)·(1 − d/alcance).
+  - Si gana una entrada, su propuesta va al lugar que más acerca a la posición recordada.
+  - La fuerza de la propuesta no cambia (es umbral).
+  - En los mundos con «nutritivo» ambiguo, solo cuentan las entradas que satisfacen el impulso de la estrategia.
+  - Con el plan del bloque F (`mecanismos.plan`, apagado en los mundos medidos), no ordena: queda anotado.
+- **El reparto, para que no haya dos propuestas para lo mismo:**
+  - Con algo de la relación en la percepción que pase el umbral, las entradas recordadas entran por el gradiente (`Alimentarse`), y `RecordarComida` no las mira.
+  - Sin nada, solo `RecordarComida` las mira.
+  - `RecordarComida` solo propone si no hay comida entre lo atendido (`recordar_comida.py:32`). Si la hay en la percepción pero no entre lo atendido, puede proponer su propio destino de `main`, sin entradas, como hoy.
+
+### H.14.5 La simulación, antes de medir (`iter3/sim_mt3.py`; 20 réplicas × 60 vidas)
+
+Es la opción B sobre la simulación de H.13: vista parcial, dinámica de v, giro y comida en el mismo latido, decaimiento y `RecordarComida`. `RecordarComida` se modela así: sin nada a la vista va si la confianza neta es ≥ 0,55 y, si hay entradas, hacia la mejor.
+
+| Escenario | ΔK_R | (b) | K_R por celda (1,0) · (1,4) · (1,48) · (2,4) · (4,4) · (6,4) | C_carga / C_demora | PI |
+|---|---|---|---|---|---|
+| **opción B** (con el retraso de la preatención) | **+2,22** | 20 de 20 | 0,53 · 0,71 · 1,00 · 1,26 · 2,69 · 2,68 | +0,110 / +0,441, aparece 20 de 20 | +0,058, aparece 18 de 20 |
+| sin el retraso | +2,19 | 20 de 20 | 0,71 · 0,72 · 1,00 · 1,25 · 2,63 · 2,64 | +0,122 / +0,452 | +0,029 |
+| sin decaimiento | +2,33 | 20 de 20 | | +0,104 / +0,412 | |
+| sin `RecordarComida` | +2,21 | 20 de 20 | | +0,115 / +0,444 | |
+
+- La base (C = 0) da −0,014. Anulados: 0,000 en la rama y en la base.
+- Con v = 0 al abrir la respuesta (18 % de las respuestas de la rama), la memoria ya no actúa: de ahí K_R(1,0) 0,53, frente a 0,74 en H.13.
+- Salidas: `iter3/sim/`.
+
+### H.14.6 Previsiones, escritas antes de medir
+
+- **Pruebas de la fase 1 con una sola fuente** (sin competición): identidad con `main`.
+- **Ninguna excepción de veredicto:** se retira la de la adquisición de la cámara.
+- **La predicción secundaria de la cámara** (anular menos) probablemente desaparece, porque salía del valor absoluto. Se mide igualmente, como información.
+- **Hito:** (b) ≈ +2,2; (c) aparece.
+
+### H.14.7 D18
+
+No hay Componentes, estrategias ni parámetros nuevos: τ es la constante de R10. Hay dos funciones nuevas en `Valoracion` (`orden_cosa` y `orden_lugar`) y una lectura de la sección en `RecordarComida`. Rasgo del arquetipo que lo modula: ninguno.
