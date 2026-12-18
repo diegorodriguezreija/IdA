@@ -1,6 +1,9 @@
 """Comprobación de ``analiza_crafter.py`` con vidas inventadas (sin ejecutar Crafter): un caso por veredicto.
 
-Uso (desde la raíz): .venv\\Scripts\\python.exe -m pytest -q datos/evaluacion/fase2_paso2/opcionB/medicion/crafter
+Estaba junto al script, en ``datos/evaluacion/fase2_paso2/opcionB/medicion/crafter/``; se movió a ``tests/`` al cerrar el
+paso 11 para que lo recoja la integración continua.
+
+Uso (desde la raíz): .venv\\Scripts\\python.exe -m pytest -q tests/test_analiza_crafter_fase2_paso2.py
 """
 import importlib.util
 import json
@@ -13,7 +16,8 @@ import pytest
 
 pytest.importorskip("scipy")
 
-_RUTA = os.path.join(os.path.dirname(__file__), "analiza_crafter.py")
+_RUTA = os.path.join(os.path.dirname(__file__), "..", "datos", "evaluacion", "fase2_paso2", "opcionB", "medicion", "crafter",
+                     "analiza_crafter.py")
 _spec = importlib.util.spec_from_file_location("analiza_crafter", _RUTA)
 assert _spec is not None and _spec.loader is not None
 ac = importlib.util.module_from_spec(_spec)
