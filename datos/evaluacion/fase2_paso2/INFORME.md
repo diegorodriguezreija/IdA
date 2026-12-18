@@ -635,3 +635,10 @@ Las semillas 5090–5099 quedan gastadas.
   - `T/lanzador.log` termina con `LOTE TERMINADO` y `FIN`, y tiene 6 líneas `salida=0`;
   - en `T` hay 13 ficheros: en `main/` y en `rama/`, 3 `crafter_<conf>_<S>.json.gz` y 3 `log_crafter_<conf>_<S>.txt` en cada una, más `lanzador.log`;
   - ningún `python.exe` sigue en marcha.
+- **Interrupción y relanzamiento (18/12/2026):**
+  - la primera tanda terminó con salida 0 hacia las 15:37: `rama` 31 en 4 443 s, `main` 32 en 4 455 s y `main` 31 en 4 459 s. Las tres tienen 230 000 pasos, plazo lógico 40 y 0 latidos cortados;
+  - a las 15:37:32–47 arrancó la segunda tanda (`main` 33, rama 32 y rama 33). Sus logs quedaron vacíos y se paró todo el árbol de procesos (bash, xargs y Python), sin `LOTE TERMINADO` en `lanzador.log`. No hubo reinicio, error de aplicación ni detección de Defender;
+  - **causa probable (no verificada):** `bash.exe`, lanzado con `Win32_Process.Create`, abre su propia ventana de consola. El autor cerró una ventana de `bash.exe` sin saber que era la medición, y cerrarla termina el árbol;
+  - **relanzamiento:** a las 16:42:49, solo las 3 órdenes que faltaban (`tmp\encargo27\ordenes_pc2_resto.txt`, comprobado con `diff` frente a `ordenes_pc2.txt`), con `lanzar_fondo2.sh`, que escribe en `T/lanzador_2.log`. `lanzador.log` se conserva. Las ejecuciones son independientes por semilla y deterministas, y las órdenes son las mismas;
+  - **fin estimado:** hacia las 18:00 (una tanda; unos 74 min por ejecución en este PC);
+  - **cómo saber que ha terminado:** en `lanzador_2.log`, 3 líneas `salida=0`, `LOTE TERMINADO` y `FIN`. Al terminar hay 14 ficheros en `T`: los 13 de antes y `lanzador_2.log`.
