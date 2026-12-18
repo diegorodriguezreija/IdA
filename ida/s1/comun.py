@@ -6,6 +6,7 @@ from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 from ida.s1.sentir.amenaza import Peligros
+from ida.s1.sentir.valoracion import Valoracion
 from ida.s3.interpretar.requisito import Requisitos
 from ida.sistemas.motivacion import cautela
 from ida.sistemas.piezas import al_alcance, alarma, lugares, mejor, objetos
@@ -140,7 +141,12 @@ def _lugares_permitidos(ctx: Contexto) -> List[Pieza]:
 
 
 def _destino_comida(ctx: Contexto) -> Optional[Pieza]:
-    destino = mejor(_lugares_permitidos(ctx), lambda lugar: lugar.rasgo("nutritivo") - 1.5 * lugar.rasgo("peligro"))
+    """El mejor lugar hacia la comida. Cuál es, es orden: el valor con el que compite cada lugar (``Valoracion.orden_lugares``,
+    la memoria de trabajo sesga la competición; ``datos/evaluacion/fase2_paso2/DISENO.md``, H.14). Si hay destino, es
+    umbral: su ``nutritivo`` (sin la memoria) > 0."""
+    candidatos = _lugares_permitidos(ctx)
+    orden = Valoracion.orden_lugares(ctx, candidatos)
+    destino = mejor(candidatos, lambda lugar: orden[lugar.id] - 1.5 * lugar.rasgo("peligro"))
     return destino if destino is not None and destino.rasgo("nutritivo") > 0.0 and destino.rasgo("peligro") < 0.8 else None
 
 

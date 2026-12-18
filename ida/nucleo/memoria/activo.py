@@ -7,9 +7,12 @@ hereda y no lee el manual.
 
 - Capacidad limitada (``capacidad``): una entrada nueva, con el almacén lleno, desplaza a la de efecto más antiguo. Una
   entrada que vuelve a dar un efecto valioso pasa a ser la más reciente; verla no la refresca.
-- Activación por recencia: ``a = (capacidad − rango) / capacidad``, con rango 0 la más reciente. Sin decaimiento en el
-  tiempo: lo que se olvida, se olvida por desplazamiento, por un efecto nulo sobre la misma pieza o por el sueño (el dueño
-  borra y vacía).
+- Activación por recencia: ``a = (capacidad − rango) / capacidad``, con rango 0 la más reciente, por el decaimiento en
+  el tiempo (iteración 3, opción B; ``datos/evaluacion/fase2_paso2/DISENO.md``, H.14): ``a·exp(−edad/τ)``, con la edad
+  en latidos desde el último efecto y τ = ``Proposicion.TAU_OLVIDO`` (150 latidos, la de una huella sin confirmar,
+  ``proposiciones.py:378``). Es una cota superior, no su valor biológico: una entrada de la memoria de trabajo es una
+  huella sin consolidar y no puede durar más que ella. Además, lo que se olvida, se olvida por desplazamiento, por un
+  efecto nulo sobre la misma pieza o por el sueño (el dueño borra y vacía).
 - Una entrada solo actúa sobre una pieza de la misma clase que la que la evocó (``activacion`` da None con otra clase;
   el dueño la borra).
 - La marca reaferente (iteración de diseño 2, ``datos/evaluacion/fase2_paso2/DISENO.md``, H.5 y H.11): una entrada queda
@@ -21,9 +24,11 @@ hereda y no lee el manual.
 
 Leer es libre (``Valoracion``); escribir, solo el dueño (``Memoria.seccion_propia``)."""
 
+import math
 from collections import OrderedDict
 from typing import Any, Collection, Dict, List, Optional, Tuple
 
+from ida.nucleo.memoria.proposiciones import Proposicion
 from ida.nucleo.memoria.secciones import Seccion
 from ida.nucleo.vocabulario import Relacion
 
@@ -70,19 +75,23 @@ class Activo(Seccion):
         self.vistas.clear()
         return n
 
-    def activacion(self, id: str, clase: str, relacion: Relacion) -> Optional[float]:
-        """La activación de la entrada de ``id`` para ``relacion``, en (0, 1], o None si no la hay, si su relación es otra
-        o si la pieza es de otra clase que la que la evocó."""
+    def _a(self, rango: int, latido: int, ahora: int) -> float:
+        """La activación por recencia (``rango``) con el decaimiento desde el último efecto (``latido``) hasta ``ahora``."""
+        return (self.capacidad - rango) / self.capacidad * math.exp(-max(0, ahora - latido) / Proposicion.TAU_OLVIDO)
+
+    def activacion(self, id: str, clase: str, relacion: Relacion, ahora: int) -> Optional[float]:
+        """La activación de la entrada de ``id`` para ``relacion`` en el latido ``ahora``, en (0, 1], o None si no la
+        hay, si su relación es otra o si la pieza es de otra clase que la que la evocó."""
         e = self.entradas.get(id)
         if e is None or e[1] != relacion or e[0] != clase:
             return None
         rango = len(self.entradas) - 1 - list(self.entradas).index(id)
-        return (self.capacidad - rango) / self.capacidad
+        return self._a(rango, e[2], ahora)
 
-    def activaciones(self, relacion: Relacion) -> Dict[str, Tuple[str, float]]:
-        """Índice por relación: id -> (clase, activación) de las entradas de ``relacion``, para leerlas de una vez."""
+    def activaciones(self, relacion: Relacion, ahora: int) -> Dict[str, Tuple[str, float]]:
+        """Índice por relación: id -> (clase, activación en ``ahora``) de las entradas de ``relacion``."""
         n = len(self.entradas)
-        return {id: (e[0], (self.capacidad - (n - 1 - i)) / self.capacidad)
+        return {id: (e[0], self._a(n - 1 - i, e[2], ahora))
                 for i, (id, e) in enumerate(self.entradas.items()) if e[1] == relacion}
 
     def ver(self, id: str, pos: Any) -> None:
@@ -95,12 +104,12 @@ class Activo(Seccion):
         ``vistas`` (los ids percibidos): ausencias que no causó la propia acción."""
         return [id for id, pos in self.vistas.items() if pos is not None and pos in campo and id not in vistas]
 
-    def recordadas(self, relacion: Relacion, vistas: Collection[str]) -> Dict[str, Tuple[str, float, Any]]:
+    def recordadas(self, relacion: Relacion, vistas: Collection[str], ahora: int) -> Dict[str, Tuple[str, float, Any]]:
         """El lector del índice por relación (DISENO, H.13): id -> (clase, activación, posición recordada) de las entradas
         de ``relacion`` marcadas con posición (su pieza se ha vuelto a ver desde su último efecto) cuya pieza no está entre
-        ``vistas`` (los ids percibidos ahora)."""
+        ``vistas`` (los ids percibidos ahora), con la activación en ``ahora``."""
         n = len(self.entradas)
-        return {id: (e[0], (self.capacidad - (n - 1 - i)) / self.capacidad, self.vistas[id])
+        return {id: (e[0], self._a(n - 1 - i, e[2], ahora), self.vistas[id])
                 for i, (id, e) in enumerate(self.entradas.items())
                 if e[1] == relacion and self.vistas.get(id) is not None and id not in vistas}
 

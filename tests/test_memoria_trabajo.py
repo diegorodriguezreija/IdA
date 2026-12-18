@@ -8,6 +8,7 @@ de la Memoria y su dueño ``MemoriaTrabajo`` (``CORE.Memoria``, fase «general»
 - apagada (``ACTIVA`` = False), la vida es la de un montaje sin el Componente.
 """
 
+import math
 import os
 import sys
 from types import SimpleNamespace
@@ -34,22 +35,46 @@ N = Relacion.NUTRITIVO
 def test_capacidad_de_la_amplitud_y_sale_la_menos_reciente() -> None:
     assert MemoriaTrabajo.CAPACIDAD == Regulacion.AMPLITUD_ACCION == 4
     a = Activo(4)
-    for i in range(4):
-        assert a.registrar(f"w_{i}", "w", N, i) is None
-    assert [a.activacion(f"w_{i}", "w", N) for i in range(4)] == [0.25, 0.5, 0.75, 1.0]
-    assert a.registrar("w_4", "w", N, 4) == "w_0"          # lleno: desplaza a la menos reciente
-    assert a.activacion("w_0", "w", N) is None and len(a) == 4
-    assert a.registrar("w_1", "w", N, 5) is None            # refresco: pasa a ser la más reciente
-    assert a.activacion("w_1", "w", N) == 1.0 and a.activacion("w_2", "w", N) == 0.25
-    assert a.activaciones(N) == {"w_2": ("w", 0.25), "w_3": ("w", 0.5), "w_4": ("w", 0.75), "w_1": ("w", 1.0)}
+    for i in range(4):                                       # todas en el mismo latido: sin decaimiento, solo recencia
+        assert a.registrar(f"w_{i}", "w", N, 7) is None
+    assert [a.activacion(f"w_{i}", "w", N, 7) for i in range(4)] == [0.25, 0.5, 0.75, 1.0]
+    assert a.registrar("w_4", "w", N, 7) == "w_0"          # lleno: desplaza a la menos reciente
+    assert a.activacion("w_0", "w", N, 7) is None and len(a) == 4
+    assert a.registrar("w_1", "w", N, 7) is None            # refresco: pasa a ser la más reciente
+    assert a.activacion("w_1", "w", N, 7) == 1.0 and a.activacion("w_2", "w", N, 7) == 0.25
+    assert a.activaciones(N, 7) == {"w_2": ("w", 0.25), "w_3": ("w", 0.5), "w_4": ("w", 0.75), "w_1": ("w", 1.0)}
+
+
+def test_el_decaimiento_es_el_de_una_huella_sin_confirmar() -> None:
+    """Iteración 3 (opción B, DISENO H.14): a·exp(−edad/τ), con τ = ``Proposicion.TAU_OLVIDO`` = 150 latidos
+    (``proposiciones.py:378``), la edad desde el último efecto. A los 750 latidos ya no actúa: su sesgo no llega a lo que
+    vale una casilla de distancia en el gradiente (v/alcance, con v = 0,6 y alcance 16)."""
+    from ida.nucleo.memoria.proposiciones import Proposicion
+    from ida.s1.sentir.valoracion import Valoracion
+    assert Proposicion.TAU_OLVIDO == 150.0
+    a = Activo(4)
+    a.registrar("w_1", "w", N, 100)
+    a.registrar("w_2", "w", N, 250)
+    assert a.activacion("w_2", "w", N, 250) == 1.0
+    assert a.activacion("w_2", "w", N, 400) == pytest.approx(math.exp(-1.0))
+    assert a.activacion("w_1", "w", N, 400) == pytest.approx(0.75 * math.exp(-2.0))   # recencia y edad
+    assert a.activaciones(N, 400)["w_1"][1] == pytest.approx(0.75 * math.exp(-2.0))
+    tarde = a.activacion("w_2", "w", N, 1000)
+    assert tarde is not None and tarde == pytest.approx(math.exp(-5.0))
+    v, alcance = Valoracion.VALOR_NUTRITIVO, 16.0
+    assert Valoracion.sesgada(v, tarde) - v < v / alcance
+    # lo recordado a distancia d + 1 ya no gana a lo visto a distancia d, para cualquier d del alcance
+    assert all(Valoracion.sesgada(v, tarde) * (1 - (d + 1) / alcance) < v * (1 - d / alcance) for d in range(16))
+    a.ver("w_2", (3, 3))
+    assert a.recordadas(N, set(), 1000)["w_2"][1] == pytest.approx(math.exp(-5.0))
 
 
 def test_la_seccion_solo_vale_para_la_misma_clase_y_se_vacia() -> None:
     a = Activo(4)
     a.registrar("x_1", "caja", N, 1)
-    assert a.activacion("x_1", "caja", N) == 1.0
-    assert a.activacion("x_1", "piedra", N) is None
-    assert a.activacion("x_1", "caja", Relacion.UTIL) is None
+    assert a.activacion("x_1", "caja", N, 1) == 1.0
+    assert a.activacion("x_1", "piedra", N, 1) is None
+    assert a.activacion("x_1", "caja", Relacion.UTIL, 1) is None
     assert a.de_otra_clase({"x_1": "piedra", "x_2": "caja"}) == ["x_1"]
     assert a.de_otra_clase({"x_1": "caja"}) == []
     assert a.borrar("x_1") and not a.borrar("x_1")
@@ -238,31 +263,36 @@ def _vida_camara(al_latir: Any = None, mundo: str = "camara") -> Dict[str, Any]:
     return fila
 
 
-def test_en_la_camara_valoracion_lee_lo_activo() -> None:
-    """Lo guardado al final de un latido lo lee ``Valoracion`` en el siguiente: ``nutritivo`` = v + (1 − v)·a, con v el de
-    una pieza de la misma clase sin entrada en ese latido; las entradas son ids de piezas percibidas."""
-    previo: Dict[str, Any] = {"activas": {}}
-    vistos: List[int] = [0, 0, 0]   # latidos comprobados, entradas máximas, ids de entradas que eran piezas percibidas
+def test_en_la_camara_lo_activo_no_toca_el_umbral_y_decae_con_la_edad() -> None:
+    """Opción B (DISENO, H.14): ``Valoracion`` deja el ``nutritivo`` de las cosas en v (el umbral) también con una entrada
+    activa: vale lo mismo que una pieza de su clase sin entrada. Las activaciones que lee la cognición son las de la
+    recencia por exp(−edad/150), con la edad real (latidos desde el efecto que registró ``MemoriaTrabajo``); las entradas
+    son ids de piezas percibidas."""
+    vistos: List[int] = [0, 0, 0, 0]   # cosas con entrada comprobadas, entradas máximas, ids percibidos, activaciones comprobadas
 
     def al_latir(o: Any, onda: Any) -> None:
         cosas = list(onda.ev("Exterocepcion").values())
-        activas = previo["activas"]
+        almacen = o.memoria.seccion("activo")
+        ahora = onda.ciclo
+        activas = almacen.activaciones(Relacion.NUTRITIVO, ahora)
         for p in cosas:
             e = activas.get(p.id)
             libres = [q.rasgo("nutritivo") for q in cosas if q.id not in activas and q.carga.get("clase") == p.carga.get("clase")]
             if e is not None and e[0] == p.carga.get("clase") and libres:
-                v = libres[0]
-                assert p.rasgo("nutritivo") == pytest.approx(v + (1.0 - v) * e[1])
+                assert p.rasgo("nutritivo") == libres[0]
                 vistos[0] += 1
-        almacen = o.memoria.seccion("activo")
-        vistos[1] = max(vistos[1], len(almacen))
+        n = len(almacen)
+        for rango, (id, (_, _, latido)) in enumerate(reversed(almacen.entradas.items())):
+            esperada = (almacen.capacidad - rango) / almacen.capacidad * math.exp(-(ahora - latido) / 150.0)
+            assert activas[id][1] == pytest.approx(esperada)
+            vistos[3] += 1
+        vistos[1] = max(vistos[1], n)
         ids = {p.id for p in cosas}
         vistos[2] += sum(1 for i in almacen.entradas if i in ids)
-        previo["activas"] = almacen.activaciones(Relacion.NUTRITIVO)
 
     fila = _vida_camara(al_latir)
     assert fila["latidos_cortados"] == 0
-    assert vistos[0] > 0 and 0 < vistos[1] <= 4 and vistos[2] > 0
+    assert vistos[0] > 0 and 0 < vistos[1] <= 4 and vistos[2] > 0 and vistos[3] > 0
 
 
 def test_apagada_es_la_vida_sin_el_componente(monkeypatch: pytest.MonkeyPatch) -> None:

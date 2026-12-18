@@ -8,11 +8,9 @@
 - Sin espacio no toca los lugares; los rasgos que el mundo declara hechos no se tocan.
 - La cuenta de primitivas del Motor (copia eferente) coincide en cada latido con los pasos del entorno (``self.t``).
 - ``Saliencia`` corre la última de la preatención.
-- Lo activo (memoria de trabajo; fase 2, paso 2): la pieza con una entrada de NUTRITIVO de su clase en la sección
-  «activo» vale v + (1 − v)·a; la fórmula antigua lo recibe tal como está antes de cada latido.
 """
 
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 import pytest
 
@@ -47,10 +45,8 @@ def _sujetos(manual: Dict[str, Any], relacion: str) -> Set[str]:
             if h.get("tipo") == "proposicion" and h.get("relacion") == relacion and h.get("veredicto", "afirma") == "afirma"}
 
 
-def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int],
-                        activas: Optional[Dict[str, Tuple[str, float]]] = None) -> Dict[str, Dict[str, float]]:
-    """La valoración de ``ValoracionCrafter`` (y antes del adaptador), con el manual: id -> rasgos. Con ``activas``
-    (lo activo de NUTRITIVO, id -> (clase, activación); fase 2, paso 2), la cosa recordada de su clase vale v + (1 − v)·a."""
+def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int]) -> Dict[str, Dict[str, float]]:
+    """La valoración de ``ValoracionCrafter`` (y antes del adaptador), con el manual: id -> rasgos."""
     from ida.mundos.crafter import MOVIMIENTOS, _dist
     nutritivos, utiles = _sujetos(m.manual(), "NUTRITIVO"), _sujetos(m.manual(), "UTIL")
 
@@ -58,11 +54,6 @@ def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int],
         if clase == "planta_madura":           # antes: «planta» con ``datos["madura"]``
             return 0.6 if obj is not None and getattr(obj, "ripe", False) else 0.0
         return 0.6 if clase in nutritivos else 0.0
-
-    def nutritivo_activo(cid: str, clase: str, obj: Any) -> float:
-        v = nutritivo_de(clase, obj)
-        e = (activas or {}).get(cid)
-        return v + (1.0 - v) * e[1] if e is not None and e[0] == clase else v
     p = m.jugador
     pos = tuple(p.pos)
     cosas = m._cosas()
@@ -72,11 +63,11 @@ def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int],
         d = _dist(pos, cpos)
         salida[cid] = {
             "proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / (2 * m.radio + 1)),
-            "nutritivo": nutritivo_activo(cid, clase, obj),
+            "nutritivo": nutritivo_de(clase, obj),
             "recurso": 0.6 if clase in utiles else 0.0,
             "agente": 1.0 if obj is not None and type(obj).__name__ != "Plant" else 0.0,
         }
-    deseables = [(c, nutritivo_activo(c[0], c[1], c[3])) for c in cosas if nutritivo_activo(c[0], c[1], c[3]) > 0.1]
+    deseables = [(c, nutritivo_de(c[1], c[3])) for c in cosas if nutritivo_de(c[1], c[3]) > 0.1]
     w = m.env._world
     for (dx, dy), _ in MOVIMIENTOS.items():
         c = (pos[0] + dx, pos[1] + dy)
@@ -105,14 +96,13 @@ def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
     vistas: List[Tuple[Observacion, Dict[str, Dict[str, float]]]] = []
     visitas: Dict[Tuple[int, int], int] = {}
     ultimo: Dict[str, Any] = {}   # verbo de la intención que el Actuador acaba de pasar al Motor
-    activas: Dict[str, Tuple[str, float]] = {}   # lo activo antes del latido (lo lee la preatención de ese latido)
 
     def espiar(mundo: Any) -> None:
         observar, ejecutar = mundo.observar, mundo.ejecutar_primitivas
 
         def observar_y_valorar() -> Observacion:
             obs = observar()
-            vistas.append((obs, _valoracion_antigua(mundo, visitas, activas)))
+            vistas.append((obs, _valoracion_antigua(mundo, visitas)))
             return obs
 
         def ejecutar_y_visitar(primitivas: List[str]) -> Any:
@@ -133,8 +123,6 @@ def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
     motor.primitivas = primitivas_y_verbo
     comparadas = {"cosa": 0, "lugar": 0, "novedad<1": 0, "gradiente>0": 0, "nutritiva": 0, "recurso": 0}
     for _ in range(500):
-        activas.clear()
-        activas.update(org.memoria.seccion("activo").activaciones(Relacion.NUTRITIVO))
         onda = org.latir()
         obs, antigua = vistas[-1]
         assert sum(motor.ejecutadas.values()) == mundo.t      # copia eferente = pasos del entorno
