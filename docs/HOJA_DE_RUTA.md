@@ -70,7 +70,7 @@ IdA, **sin asistir**, adquiere una conducta por sus propios mecanismos y la exti
 
 ## Punto de control (15/12/2026)
 
-**Lo que se persigue.** Reunir, como mecanismos generales, los que en la biología hacen florecer la inteligencia de los mamíferos; las cifras solo comprueban que un mecanismo funciona. Secuencia ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), sección 5): fase 1, el modelo de conocimiento (**cerrada** el 14/12/2026); fase 2, la memoria (**en curso**); fase 3, la anticipación; fase 4, individuos y linajes; después, los informantes.
+**Lo que se persigue.** Reunir, como mecanismos generales, los que en la biología hacen florecer la inteligencia de los mamíferos; las cifras solo comprueban que un mecanismo funciona. Secuencia ([`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), sección 5): fase 1, el modelo de conocimiento (**cerrada** el 14/12/2026); fase 2, la memoria (**en curso**); fase 2b, el contexto y la generalización entre clases; fase 3, la anticipación; fase 4, individuos y linajes; después, los informantes.
 
 **Lo que dejó la fase 1.** Validados con firma, ablación y variante reservada: R11 (adquiere en los dos mundos, medido por elección), R2 (extingue en los dos mundos; la recuperación espontánea, solo en la cámara), el apetito específico, R3 y R4 (solo en el laboratorio, por F1-12) y R10 (el olvido con ahorro). Abierto: F1-8 (a la fase 3), F1-11 (a la fase 4), F1-12 (por decidir), F1-13 y F1-14 (a la fase 2, paso 0b), R7 (a la fase 3) y el linaje 3110–3119 (a la fase 4).
 
@@ -199,7 +199,9 @@ merge del 0d (tras la traza de F2-2 y el control de humo estándar de Crafter) �
 
 ## Horizonte (sin fecha)
 
-Fase 2 (memoria), fase 3 (anticipación), fase 4 (individuos y linajes) y los informantes, según [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md). Más allá: BabyAI (lenguaje), gemelo digital de una habitación y robot ([`VISION.md`](VISION.md)). Las ideas de VISION, sección 8, se consultan al diagnosticar y diseñar; no son pasos.
+Fase 2 (memoria), fase 2b (contexto y generalización entre clases), fase 3 (anticipación), fase 4 (individuos y linajes) y los informantes, según [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md). Más allá: BabyAI (lenguaje), gemelo digital de una habitación y robot ([`VISION.md`](VISION.md)). Las ideas de VISION, sección 8, se consultan al diagnosticar y diseñar; no son pasos.
+
+**Infraestructura sin fecha (documentación y observabilidad):** escribir el **vocabulario formal de IdA** (clases, relaciones, requisitos y confianzas como lenguaje documentado) y diseñar el **mecanismo de consulta asíncrona**, condición previa de cualquier informante ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
 
 **Deuda de la fase 3 (17/12/2026): recuperar la validación en dos mundos.** Dos validaciones de fases anteriores se hicieron en un solo mundo, cada una justificada por separado: R3 y R4 de la fase 1 (por F1-12, el falso positivo del instinto de la cámara) y el hito de la fase 2 (por el valor sin contexto). Juntas son una señal. La fase 3 debe recuperar las dos en la cámara: el valor dependiente del contexto debería hacer justa la respuesta demorada de la cámara, y el instinto de la cámara tiene su defecto identificado.
 
