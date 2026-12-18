@@ -318,3 +318,16 @@ def test_sin_memoria_la_ganancia_neta_no_cambia_el_laboratorio(monkeypatch: pyte
     assert encendida["latidos_cortados"] == apagada["latidos_cortados"] == 0
     for clave in ("acciones", "pasos", "latidos", "ensayos"):
         assert encendida[clave] == apagada[clave], clave
+
+
+def test_la_herramienta_d6_lee_lo_activo() -> None:
+    """``laboratorio_rd.entrada_viva`` (el registro de D6) lee la sección con la firma de la opción B (con el latido)."""
+    import laboratorio_rd as lrd
+    from ida.nucleo.onda import Onda
+    onda = Onda(2, 50, 100.0)
+    onda.percibir("Exterocepcion", Pieza(id="caja_1", tipo="Exterocepcion", carga={"clase": "caja", "rasgos": {}}))
+    activo = Activo(4)
+    mem = SimpleNamespace(tiene_seccion=lambda n: n == "activo", seccion=lambda n: activo)
+    assert not lrd.entrada_viva(mem, onda, "caja")
+    activo.registrar("caja_1", "caja", N, 0)
+    assert lrd.entrada_viva(mem, onda, "caja")

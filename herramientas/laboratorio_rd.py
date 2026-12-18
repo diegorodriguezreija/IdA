@@ -142,7 +142,7 @@ def entrada_viva(memoria: Any, onda: Any, clase: str) -> bool:
     paso 2) de su clase. Solo lee; sin la sección, False."""
     if not memoria.tiene_seccion("activo"):
         return False
-    activas = memoria.seccion("activo").activaciones(Relacion.NUTRITIVO)
+    activas = memoria.seccion("activo").activaciones(Relacion.NUTRITIVO, onda.ciclo)   # solo cuenta que la haya
     return any(p.carga.get("clase") == clase and activas.get(p.id, ("",))[0] == clase
                for p in onda.ev("Exterocepcion").values())
 
