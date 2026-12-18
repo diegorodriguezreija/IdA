@@ -24,7 +24,7 @@ import random
 import sys
 from typing import Any, Dict, List, Tuple
 
-RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", ".."))
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
 import resumen_evaluacion as re_  # noqa: E402
 from scipy.stats import mannwhitneyu  # noqa: E402
@@ -92,10 +92,13 @@ def main() -> None:
     abl_main = comparar_duracion(dur["ablacion"], dur["main"])
     pares = [(datos["rama"][s], datos["main"][s]) for s in SEMILLAS]
     score = re_.comparar_pareado_conjunto(pares)
-    delta = float(score["delta"]) if "delta" in score else float(score["score"]["delta"])
-    ic = score.get("ic95") or score["score"]["ic95"]
+    delta = float(score["score"]["diferencia"])   # rama − main, en pp
+    ic = score["score"]["ic"]
     no_inferior = delta >= -0.3 and float(ic[0]) >= -1.0
-    logros = re_.evaluar_d17_conducta(pares, alcance="paso")
+    try:   # pares (referencia, nueva); pide 100 000 pasos por semilla
+        logros = re_.evaluar_d17_conducta([(m, r) for r, m in pares], alcance="paso")
+    except ValueError as e:
+        logros = {"logros": f"no calculado: {e}"}
     salida = {
         "semillas": SEMILLAS, "cortados": cortados, "vidas_en_el_limite": limite,
         "scores": {c: [float(datos[c][s]["score"]) for s in SEMILLAS] for c in datos},
