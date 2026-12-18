@@ -1,0 +1,362 @@
+{
+ "semilla": 31,
+ "vidas": 3,
+ "ensayos": 36,
+ "ensayos_con_alguna_W_con_entrada_a_la_vista": 36,
+ "W_a_la_vista_media": 2.89,
+ "W_a_la_vista_distribucion": {
+  "2": 16,
+  "3": 14,
+  "5": 6
+ },
+ "ejemplos": [
+  {
+   "vida": 1,
+   "ensayo": 9,
+   "k": 4,
+   "cebadas": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "elegidas": [
+    4
+   ],
+   "vistas": {
+    "caja_-1_-3": 0.6,
+    "caja_1_-3": 0.9,
+    "caja_0_-4": 1.0
+   },
+   "activas": {
+    "caja_-3_-1": 0.25,
+    "caja_2_-2": 0.5,
+    "caja_1_-3": 0.75,
+    "caja_0_-4": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_0_-4"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 11,
+   "k": 6,
+   "cebadas": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "elegidas": [
+    8
+   ],
+   "vistas": {
+    "caja_3_-1": 0.6,
+    "caja_4_0": 1.0
+   },
+   "activas": {
+    "caja_-3_-1": 0.25,
+    "caja_-2_-2": 0.5,
+    "caja_-1_-3": 0.75,
+    "caja_4_0": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_4_0"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 13,
+   "k": 2,
+   "cebadas": [
+    3,
+    7
+   ],
+   "elegidas": [
+    7
+   ],
+   "vistas": {
+    "caja_2_-2": 0.6,
+    "caja_3_-1": 1.0,
+    "caja_4_0": 0.8
+   },
+   "activas": {
+    "caja_1_-3": 0.25,
+    "caja_4_0": 0.5,
+    "caja_-1_-3": 0.75,
+    "caja_3_-1": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_3_-1"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 15,
+   "k": 2,
+   "cebadas": [
+    0,
+    6
+   ],
+   "elegidas": [
+    6
+   ],
+   "vistas": {
+    "caja_2_-2": 1.0,
+    "caja_3_-1": 0.7,
+    "caja_4_0": 0.6
+   },
+   "activas": {
+    "caja_3_-1": 0.25,
+    "caja_-2_-2": 0.5,
+    "caja_-4_0": 0.75,
+    "caja_2_-2": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_2_-2"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 17,
+   "k": 6,
+   "cebadas": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    8
+   ],
+   "elegidas": [
+    0
+   ],
+   "vistas": {
+    "caja_-3_-1": 0.9,
+    "caja_-4_0": 1.0
+   },
+   "activas": {
+    "caja_3_-1": 0.25,
+    "caja_4_0": 0.5,
+    "caja_-3_-1": 0.75,
+    "caja_-4_0": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_-4_0"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 20,
+   "k": 4,
+   "cebadas": [
+    0,
+    2,
+    3,
+    8
+   ],
+   "elegidas": [
+    8
+   ],
+   "vistas": {
+    "caja_3_-1": 0.6,
+    "caja_4_0": 1.0
+   },
+   "activas": {
+    "caja_-4_0": 0.25,
+    "caja_-2_-2": 0.5,
+    "caja_-1_-3": 0.75,
+    "caja_4_0": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_4_0"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 21,
+   "k": 2,
+   "cebadas": [
+    2,
+    8
+   ],
+   "elegidas": [
+    2
+   ],
+   "vistas": {
+    "caja_-2_-2": 1.0,
+    "caja_-3_-1": 0.0,
+    "caja_-4_0": 0.0
+   },
+   "activas": {
+    "caja_-1_-3": 0.25,
+    "caja_1_-3": 0.5,
+    "caja_4_0": 0.75,
+    "caja_-2_-2": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_-2_-2"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 23,
+   "k": 4,
+   "cebadas": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "elegidas": [
+    7
+   ],
+   "vistas": {
+    "caja_2_-2": 0.6,
+    "caja_3_-1": 1.0,
+    "caja_4_0": 0.6
+   },
+   "activas": {
+    "caja_-3_-1": 0.25,
+    "caja_-4_0": 0.5,
+    "caja_0_-4": 0.75,
+    "caja_3_-1": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_3_-1"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 24,
+   "k": 6,
+   "cebadas": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "elegidas": [
+    0
+   ],
+   "vistas": {
+    "caja_-3_-1": 0.6,
+    "caja_-4_0": 1.0
+   },
+   "activas": {
+    "caja_1_-3": 0.25,
+    "caja_3_-1": 0.5,
+    "caja_-2_-2": 0.75,
+    "caja_-4_0": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_-4_0"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 27,
+   "k": 6,
+   "cebadas": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "elegidas": [
+    0
+   ],
+   "vistas": {
+    "caja_-3_-1": 0.6,
+    "caja_-4_0": 1.0
+   },
+   "activas": {
+    "caja_2_-2": 0.25,
+    "caja_3_-1": 0.5,
+    "caja_-2_-2": 0.75,
+    "caja_-4_0": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_-4_0"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 28,
+   "k": 4,
+   "cebadas": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "elegidas": [
+    3
+   ],
+   "vistas": {
+    "caja_-2_-2": 0.9,
+    "caja_-1_-3": 1.0,
+    "caja_2_-2": 0.8,
+    "caja_1_-3": 0.7,
+    "caja_0_-4": 0.6
+   },
+   "activas": {
+    "caja_1_-3": 0.25,
+    "caja_2_-2": 0.5,
+    "caja_-2_-2": 0.75,
+    "caja_-1_-3": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_-1_-3"
+   }
+  },
+  {
+   "vida": 1,
+   "ensayo": 31,
+   "k": 2,
+   "cebadas": [
+    4,
+    5
+   ],
+   "elegidas": [
+    5
+   ],
+   "vistas": {
+    "caja_2_-2": 0.7,
+    "caja_1_-3": 1.0,
+    "caja_-2_-2": 0.6,
+    "caja_-1_-3": 0.6,
+    "caja_0_-4": 0.9
+   },
+   "activas": {
+    "caja_2_-2": 0.25,
+    "caja_3_-1": 0.5,
+    "caja_0_-4": 0.75,
+    "caja_1_-3": 1.0
+   },
+   "accion": {
+    "motivo": "comer caja",
+    "objetivo": "caja_1_-3"
+   }
+  }
+ ],
+ "latidos": 36
+}

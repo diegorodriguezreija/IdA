@@ -1,0 +1,6 @@
+celda (1, 0): n 471; duración de la muestra 7.6; demora real 4.6; edad de la primera recogida 5.6; exp(-edad/150) 0.964; a de la más antigua que cabe 0.964; entradas que caben 1 de 1
+celda (1, 4): n 475; duración de la muestra 7.6; demora real 6.3; edad de la primera recogida 7.3; exp(-edad/150) 0.952; a de la más antigua que cabe 0.952; entradas que caben 1 de 1
+celda (1, 48): n 471; duración de la muestra 7.7; demora real 50.3; edad de la primera recogida 51.3; exp(-edad/150) 0.711; a de la más antigua que cabe 0.711; entradas que caben 1 de 1
+celda (2, 4): n 479; duración de la muestra 18.5; demora real 6.0; edad de la primera recogida 17.7; exp(-edad/150) 0.889; a de la más antigua que cabe 0.667; entradas que caben 2 de 2
+celda (4, 4): n 479; duración de la muestra 31.7; demora real 5.8; edad de la primera recogida 30.5; exp(-edad/150) 0.816; a de la más antigua que cabe 0.204; entradas que caben 4 de 4
+celda (6, 4): n 479; duración de la muestra 39.9; demora real 5.7; edad de la primera recogida 39.1; exp(-edad/150) 0.771; a de la más antigua que cabe 0.193; entradas que caben 4 de 6

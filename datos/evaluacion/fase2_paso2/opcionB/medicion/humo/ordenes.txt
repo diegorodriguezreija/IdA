@@ -1,0 +1,18 @@
+rama crafter_31 evaluar_crafter.py --sin-herencia --semilla 31 --pasos 20000
+rama crafter_32 evaluar_crafter.py --sin-herencia --semilla 32 --pasos 20000
+rama crafter_33 evaluar_crafter.py --sin-herencia --semilla 33 --pasos 20000
+main crafter_31 evaluar_crafter.py --sin-herencia --semilla 31 --pasos 20000
+main crafter_32 evaluar_crafter.py --sin-herencia --semilla 32 --pasos 20000
+main crafter_33 evaluar_crafter.py --sin-herencia --semilla 33 --pasos 20000
+rama minigrid_n1_manual evaluar_minigrid.py --nivel 1 --semilla 31 --episodios 50
+rama minigrid_n1_sinmanual evaluar_minigrid.py --nivel 1 --semilla 31 --episodios 50 --sin-manual
+rama minigrid_n2_manual evaluar_minigrid.py --nivel 2 --semilla 31 --episodios 50
+rama minigrid_n2_sinmanual evaluar_minigrid.py --nivel 2 --semilla 31 --episodios 50 --sin-manual
+rama minigrid_n3_manual evaluar_minigrid.py --nivel 3 --semilla 31 --episodios 50
+rama minigrid_n3_sinmanual evaluar_minigrid.py --nivel 3 --semilla 31 --episodios 50 --sin-manual
+main minigrid_n1_manual evaluar_minigrid.py --nivel 1 --semilla 31 --episodios 50
+main minigrid_n1_sinmanual evaluar_minigrid.py --nivel 1 --semilla 31 --episodios 50 --sin-manual
+main minigrid_n2_manual evaluar_minigrid.py --nivel 2 --semilla 31 --episodios 50
+main minigrid_n2_sinmanual evaluar_minigrid.py --nivel 2 --semilla 31 --episodios 50 --sin-manual
+main minigrid_n3_manual evaluar_minigrid.py --nivel 3 --semilla 31 --episodios 50
+main minigrid_n3_sinmanual evaluar_minigrid.py --nivel 3 --semilla 31 --episodios 50 --sin-manual

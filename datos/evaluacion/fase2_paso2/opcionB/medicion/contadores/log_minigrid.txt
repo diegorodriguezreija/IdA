@@ -1,0 +1,2 @@
+Guardado en F:/code/tmp/encargo27/opcionB/contadores/rd_minigrid.json.gz
+[contadores] {"comparacion": 112, "orden_lugares": 866, "destino_cambiado": 228, "orden_cosa": 903, "lector_gradiente": 448, "lector_necesidad": 0, "rc_ordena": 0, "reaferente": 215, "propuestas_recordada": 0, "entradas_borradas_reaferente": 274, "argumentos": ["ejecutar", "--mundo", "minigrid", "--agente", "ida", "--semilla", "31", "--vidas", "3", "--plazo-logico", "40", "--quiet", "--salida", "F:/code/tmp/encargo27/opcionB/contadores/rd_minigrid.json"]}

@@ -287,6 +287,7 @@ class Organismo:
                                    sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"), juicio=c.get("juicio"),
                                    sin_evidencia=c.get("sin_evidencia"), subieron=self._subieron(c.get("delta", {}), ctx.onda),
                                    persistencia=self.arquetipo.responsabilidad, activas=self._activas(ctx.onda))
+        ctx.extra["aprendizaje"] = ap   # fase 2, paso 2: el juicio del efecto, para la fase «general» (MemoriaTrabajo)
         if ap.rpe:
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:

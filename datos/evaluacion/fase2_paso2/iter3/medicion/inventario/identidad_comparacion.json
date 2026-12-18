@@ -1,0 +1,368 @@
+{
+ "cam_ape_31": {
+  "vidas": 10,
+  "distintas": 0,
+  "por_condicion": {
+   "normal": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_ape_32": {
+  "vidas": 10,
+  "distintas": 0,
+  "por_condicion": {
+   "normal": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_elec_31": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_elec_32": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_ext_31": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_ext_32": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_ins_31": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "control": 0,
+   "falso": 0,
+   "verdadero": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_ins_32": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "control": 0,
+   "falso": 0,
+   "verdadero": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_olv_31": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "corto": 0,
+   "largo": 0,
+   "medio": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "cam_olv_32": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "corto": 0,
+   "largo": 0,
+   "medio": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_elec_31": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_elec_32": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_ext_31": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_ext_32": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "efecto_continuo": 0,
+   "normal": 0,
+   "pausa_corta": 0,
+   "sin_efecto": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_ins_31": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "control": 0,
+   "falso": 0,
+   "sin_medio": 0,
+   "verdadero": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_ins_32": {
+  "vidas": 40,
+  "distintas": 0,
+  "por_condicion": {
+   "control": 0,
+   "falso": 0,
+   "sin_medio": 0,
+   "verdadero": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_olv_31": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "corto": 0,
+   "largo": 0,
+   "medio": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ },
+ "mg_olv_32": {
+  "vidas": 30,
+  "distintas": 0,
+  "por_condicion": {
+   "corto": 0,
+   "largo": 0,
+   "medio": 0
+  },
+  "misma_especificacion": true,
+  "mismas_vidas": true,
+  "cortados": [
+   0,
+   0
+  ],
+  "commit": [
+   "38412e0de1abc8340475094fdede4bf65bdb9666",
+   "3a59a5e53e21c7721db0c7491e806a746798842d"
+  ],
+  "identico": true
+ }
+}

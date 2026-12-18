@@ -1,11 +1,12 @@
 """Estrategia SeguirEnMovimiento."""
 
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
+from ida.s1.sentir.valoracion import Valoracion
 from ida.sistemas.piezas import lugares
 
 
@@ -26,8 +27,10 @@ class SeguirEnMovimiento(Definicion):
     ultimo_recurso = True
 
     @staticmethod
-    def _clave(lugar: Pieza) -> Tuple[float, float]:
-        return (lugar.rasgo("nutritivo") - 1.5 * lugar.rasgo("peligro"), lugar.rasgo("novedad"))
+    def _clave(lugar: Pieza, orden: Dict[str, float]) -> Tuple[float, float]:
+        """La clave de un lugar, con el valor con el que compite (orden, ``Valoracion.orden_lugares``; la memoria de
+        trabajo sesga la competición, ``datos/evaluacion/fase2_paso2/DISENO.md``, H.14)."""
+        return (orden[lugar.id] - 1.5 * lugar.rasgo("peligro"), lugar.rasgo("novedad"))
 
     @classmethod
     def _mejores(cls, ctx: Contexto) -> List[Pieza]:
@@ -35,11 +38,12 @@ class SeguirEnMovimiento(Definicion):
         candidatos = lugares(ctx)
         if not candidatos:
             return []
+        orden = Valoracion.orden_lugares(ctx, candidatos)
         if not any("novedad" in (lugar.carga.get("rasgos") or {}) for lugar in candidatos):
-            primero = max(candidatos, key=lambda lugar: cls._clave(lugar)[0])   # sin espacio: como antes de B14a
+            primero = max(candidatos, key=lambda lugar: cls._clave(lugar, orden)[0])   # sin espacio: como antes de B14a
             return [primero]
-        tope = max(cls._clave(lugar) for lugar in candidatos)
-        return [lugar for lugar in candidatos if cls._clave(lugar) == tope]
+        tope = max(cls._clave(lugar, orden) for lugar in candidatos)
+        return [lugar for lugar in candidatos if cls._clave(lugar, orden) == tope]
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         return Verbo.ESPERAR not in ctx.verbos and bool(lugares(ctx))

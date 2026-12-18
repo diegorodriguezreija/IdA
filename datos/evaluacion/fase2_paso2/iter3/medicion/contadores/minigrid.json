@@ -1,0 +1,25 @@
+{
+ "comparacion": 110,
+ "lector_gradiente": 575,
+ "lector_necesidad": 0,
+ "reaferente": 219,
+ "propuestas_recordada": 0,
+ "entradas_borradas_reaferente": 278,
+ "latidos_con_recordadas": 575,
+ "argumentos": [
+  "ejecutar",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "3",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/encargo27/iter3/contadores/rd_minigrid.json"
+ ]
+}

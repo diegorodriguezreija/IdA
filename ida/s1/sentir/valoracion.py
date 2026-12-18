@@ -9,6 +9,7 @@ cada pieza ``Exterocepcion``, lo que el organismo valora de ella, salvo los rasg
   UTIL. «Creer» es lo mismo que para el peligro (``Memoria.peligrosa``): la proposición existe, no está refutada y su
   confianza es ≥ 0,5. La memoria junta lo que declara el manual (al nacer, por ``Memoria.aplicar_manual``) y lo que
   enseña la experiencia (comer con éxito confirma NUTRITIVO; coger o usar con éxito, UTIL). Sin memoria, nada.
+  El rasgo es el umbral: decide si se responde, y la memoria de trabajo no lo toca (ver «Lo activo»).
 - **lugares**, solo si el cuerpo da espacio (``Cuerpo.con_espacio``, D10); sin espacio no se tocan:
   - ``nutritivo``: el gradiente de aproximación a lo nutritivo a la vista. El máximo, entre las cosas con
     ``nutritivo`` > 0,1 de las que el lugar acerca, de ``nutritivo · (1 − distancia / Escala.alcance_gradiente)``;
@@ -16,6 +17,15 @@ cada pieza ``Exterocepcion``, lo que el organismo valora de ella, salvo los rasg
     llegado a ese lugar moviéndose, o ``min(1, (cuenta − visita) / OLVIDO_NOVEDAD)``. La memoria de visitas es suya:
     tras un MOVER que ejecutó primitivas, apunta la posición propia con la cuenta de primitivas ejecutadas del Motor
     del cuerpo (copia eferente, ``Motor.ejecutadas``).
+
+**Lo activo** (memoria de trabajo; fase 2, paso 2, iteración 3, «opción B»; ``datos/evaluacion/fase2_paso2/DISENO.md``,
+H.14): la memoria sesga la competición entre candidatos y no el umbral (competición sesgada, Desimone y Duncan, 1995).
+Una entrada de NUTRITIVO de la sección «activo» de la Memoria (su dueño es ``MemoriaTrabajo``) sobre una pieza de su
+misma clase ordena con v + (1 − v)·a (``orden_cosa``, ``orden_lugares``), con v el valor sin la memoria y a la
+activación de la entrada (``Activo``: recencia y decaimiento). Los rasgos se quedan con v, así que todo lo que decide si
+se responde (umbrales, sorteos, elegibilidad, fuerza en el Tribunal) es lo de ``main``. El lector (H.13): las entradas
+cuya pieza no se ve entran en el gradiente solo si hay algo deseable a la vista, con su v; sin nada a la vista, decide
+``RecordarComida``. Solo NUTRITIVO en este paso (no ``recurso``).
 
 Las distancias y las posiciones las da el cuerpo (``Contexto.espacio``): la propia, de la ubicación; las de lo visto,
 de ``datos["pos"]``. Corre antes de ``Saliencia`` (que es integradora). Coste lineal en lo percibido (más lo nutritivo a
@@ -31,9 +41,10 @@ Parámetros (D18), con dueño en este Componente salvo el alcance, que es escala
   se apaga.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Collection, Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.activo import Activo
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
@@ -81,6 +92,119 @@ class Valoracion(Componente):
         """Primitivas ejecutadas en esta vida (copia eferente del Motor del cuerpo), o 0 sin Motor."""
         motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
         return sum(motor.ejecutadas.values()) if motor is not None else 0
+
+    @staticmethod
+    def _almacen(ctx: Contexto) -> Optional[Activo]:
+        """La sección «activo» (lectura libre, D7), o None si no está o está vacía."""
+        if not ctx.memoria.tiene_seccion("activo"):
+            return None
+        almacen = ctx.memoria.seccion("activo")
+        return almacen if isinstance(almacen, Activo) and len(almacen) else None
+
+    @classmethod
+    def activas(cls, ctx: Contexto) -> Dict[str, Tuple[str, float]]:
+        """Lo activo de NUTRITIVO: id -> (clase, activación en este latido); vacío sin la sección."""
+        almacen = cls._almacen(ctx)
+        return almacen.activaciones(Relacion.NUTRITIVO, ctx.latido) if almacen is not None else {}
+
+    @classmethod
+    def recordadas(cls, ctx: Contexto, vistas: Collection[str]) -> List[Tuple[str, str, Any, float, float]]:
+        """El lector del índice por relación (``datos/evaluacion/fase2_paso2/DISENO.md``, H.13 y H.14): lo activo de
+        NUTRITIVO cuya pieza no está entre ``vistas`` y se ha vuelto a ver desde su último efecto (la marca reaferente),
+        como (id, clase, posición recordada, v, a): v, el valor sin la memoria (el umbral), y a, la activación (el orden).
+        Vacío sin la sección o con ``MemoriaTrabajo.ACTIVA`` apagado (el dueño no registra nada)."""
+        almacen = cls._almacen(ctx)
+        if almacen is None:
+            return []
+        fuera = []
+        for id, (clase, a, pos) in almacen.recordadas(Relacion.NUTRITIVO, vistas, ctx.latido).items():
+            v = cls.VALOR_NUTRITIVO if cls.cree(ctx, clase, Relacion.NUTRITIVO) else 0.0
+            fuera.append((id, clase, tuple(pos), v, a))
+        return fuera
+
+    @staticmethod
+    def sesgada(v: float, a: float) -> float:
+        """El valor con el que lo recordado compite (orden, no umbral): v + (1 − v)·a. Con a = 0, v."""
+        return v + (1.0 - v) * a if a > 0.0 else v
+
+    @classmethod
+    def activacion_de(cls, ctx: Contexto, o: Pieza) -> float:
+        """La activación de la entrada de lo activo de la cosa ``o`` (de su misma clase), o 0 si no la tiene o si el mundo
+        entrega ``nutritivo`` hecho."""
+        entrada = cls.activas(ctx).get(o.id)
+        if entrada is None or entrada[0] != str(o.carga.get("clase", "")) or "nutritivo" in ctx.perfil.rasgos_declarados:
+            return 0.0
+        return entrada[1]
+
+    @classmethod
+    def orden_cosa(cls, ctx: Contexto, o: Pieza) -> float:
+        """El valor con el que la cosa ``o`` compite con otras cosas (H.14): v + (1 − v)·a si tiene una entrada de su
+        misma clase en lo activo; si no, su ``nutritivo`` (v). En un mundo que entrega ``nutritivo`` hecho, el rasgo."""
+        return cls.sesgada(o.rasgo("nutritivo"), cls.activacion_de(ctx, o))
+
+    @classmethod
+    def _fuentes(cls, ctx: Contexto) -> Optional[List[Tuple[Any, float]]]:
+        """Las fuentes del gradiente que compiten, con su valor ordenado (posición, v + (1 − v)·a): lo deseable a la vista
+        (v > ``DESEABLE``) y, si hay algo a la vista, lo recordado que pasa el mismo umbral con su v (el lector, con sus
+        condiciones). None si no hay competición sesgada: menos de dos fuentes, ninguna entrada activa entre ellas, un
+        mundo sin espacio o un mundo que entrega ``nutritivo`` hecho; entonces manda el rasgo, como en ``main``."""
+        activas = cls.activas(ctx)
+        if not activas or "nutritivo" in ctx.perfil.rasgos_declarados or not ctx.espacio.con_espacio:
+            return None
+        piezas = list(ctx.onda.ev("Exterocepcion").values())
+        fuentes: List[Tuple[Any, float]] = []
+        sesgo = False
+        for o in piezas:
+            if o.rasgo("lugar") >= 0.5 or (q := _pos(o)) is None or (v := o.rasgo("nutritivo")) <= DESEABLE:
+                continue
+            entrada = activas.get(o.id)
+            a = entrada[1] if entrada is not None and entrada[0] == str(o.carga.get("clase", "")) else 0.0
+            sesgo = sesgo or a > 0.0
+            fuentes.append((q, cls.sesgada(v, a)))
+        if fuentes and ctx.soma.hambre() > 0.0 and cls._nutritivo_sin_ambiguedad(ctx):
+            for _, _, q, v, a in cls.recordadas(ctx, {o.id for o in piezas}):
+                if v > DESEABLE:
+                    sesgo = sesgo or a > 0.0
+                    fuentes.append((q, cls.sesgada(v, a)))
+        return fuentes if len(fuentes) >= 2 and sesgo else None
+
+    @classmethod
+    def orden_lugares(cls, ctx: Contexto, lugares: List[Pieza]) -> Dict[str, float]:
+        """El valor con el que cada lugar compite con los demás (H.14): con competición sesgada (``_fuentes``), el máximo,
+        sobre las fuentes a las que el lugar acerca, de (v + (1 − v)·a)·(1 − d/alcance); si no, su ``nutritivo`` (el de
+        ``main``). Que un lugar valga más que 0 (el umbral) se sigue leyendo en el rasgo."""
+        fuentes = cls._fuentes(ctx)
+        if fuentes is None:
+            return {lugar.id: lugar.rasgo("nutritivo") for lugar in lugares}
+        espacio = ctx.espacio
+        yo = ctx.onda.ev("Propiocepcion").get("yo")
+        aqui = espacio.posicion(yo.carga.get("ubicacion")) if yo is not None else None
+        alcance = ctx.perfil.escala.alcance_gradiente
+        orden: Dict[str, float] = {}
+        for lugar in lugares:
+            c = _pos(lugar)
+            if aqui is None or c is None:
+                orden[lugar.id] = lugar.rasgo("nutritivo")
+                continue
+            valor = 0.0
+            for dpos, v in fuentes:
+                d = espacio.distancia(c, dpos)
+                d_aqui = espacio.distancia(aqui, dpos)
+                if d is not None and d_aqui is not None and d < d_aqui:
+                    valor = max(valor, v * (1.0 - d / alcance))
+            orden[lugar.id] = valor
+        return orden
+
+    @classmethod
+    def orden_lugar(cls, ctx: Contexto, lugar: Pieza) -> float:
+        """``orden_lugares`` de un solo lugar."""
+        return cls.orden_lugares(ctx, [lugar])[lugar.id]
+
+    @staticmethod
+    def _nutritivo_sin_ambiguedad(ctx: Contexto) -> bool:
+        """Si el rasgo «nutritivo» lleva a una sola necesidad declarada (el criterio de ``Alimentarse._olor_sin_ambiguedad``):
+        un lugar que huele a «nutritivo» no dice qué necesidad satisface si lo comparten varias."""
+        return sum(1 for n in ctx.perfil.necesidades if n.rasgo == "nutritivo") == 1
 
     def reactiva(self, ctx: Contexto) -> None:
         declarados = set(ctx.perfil.rasgos_declarados)
@@ -137,6 +261,11 @@ class Valoracion(Componente):
                 if deseables is None:
                     deseables = [(q, v) for o in piezas if o.rasgo("lugar") < 0.5
                                  and (q := _pos(o)) is not None and (v := o.rasgo("nutritivo")) > DESEABLE]
+                    # el lector (H.13, H.14): lo activo que no se ve, con la posición recordada y su v (el umbral), con
+                    # hambre y solo si hay algo deseable a la vista (sin nada, decide ``RecordarComida``)
+                    recordadas = self.recordadas(ctx, {o.id for o in piezas}) if deseables else []
+                    if recordadas and ctx.soma.hambre() > 0.0 and self._nutritivo_sin_ambiguedad(ctx):
+                        deseables += [(q, v) for _, _, q, v, _ in recordadas if v > DESEABLE]
                 valor = 0.0
                 for dpos, v in deseables:
                     d = espacio.distancia(c, dpos)

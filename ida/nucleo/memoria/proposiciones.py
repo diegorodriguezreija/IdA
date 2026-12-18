@@ -527,11 +527,17 @@ class Expectativa:
 
 @dataclass
 class Aprendizaje:
-    """Lo que el Core aprendió al contrastar la acción anterior con el presente (para la consola)."""
+    """Lo que el Core aprendió al contrastar la acción anterior con el presente (para la consola). ``valiosos``,
+    ``sin_valor`` y ``peligrosos``: las clases, con su verbo, a las que se aplicó en este efecto el juicio de
+    ``valioso()``, ``sin_valor()`` o la confirmación de PELIGROSO (fase 2, paso 2: lo lee ``MemoriaTrabajo``, sin
+    repetir el juicio)."""
 
     textos: List[str] = field(default_factory=list)
     sorpresa: bool = False
     rpe: float = 0.0
+    valiosos: List[Tuple[str, Optional[Verbo]]] = field(default_factory=list)
+    sin_valor: List[Tuple[str, Optional[Verbo]]] = field(default_factory=list)
+    peligrosos: List[str] = field(default_factory=list)
 
 
 
@@ -717,8 +723,10 @@ class Proposiciones:
             p = cast(Proposicion, self.proposicion(c, rel, crear=True))
             antes = p.estado(ahora)
             p.confirmar(ahora)
-            if rel == Relacion.PELIGROSO and perdida > 0.0:
-                p.marcar_dano(perdida)
+            if rel == Relacion.PELIGROSO:
+                ap.peligrosos.append(c)
+                if perdida > 0.0:
+                    p.marcar_dano(perdida)
             if p.estado(ahora) != antes:
                 ap.textos.append(f"ahora sabe {p.texto(ahora)}")
 
@@ -734,6 +742,7 @@ class Proposiciones:
             antes = p.estado(ahora)
             p.efecto_valioso(ahora)
             self.registros.setdefault((v, c), Registro()).reforzar(ahora, necesidades=subieron)
+            ap.valiosos.append((c, v))
             if p.estado(ahora) != antes:
                 ap.textos.append(f"ahora sabe {p.texto(ahora)}")
 
@@ -742,6 +751,7 @@ class Proposiciones:
             antes = p.estado(ahora)
             p.sin_efecto_valioso(ahora, persistencia)
             self.registros.setdefault((v, c), Registro()).sin_refuerzo(ahora, persistencia, necesidades=activas)
+            ap.sin_valor.append((c, v))
             if p.estado(ahora) != antes:
                 ap.textos.append(f"duda de {p.texto(ahora)}")
 

@@ -1,0 +1,115 @@
+{
+ "mundo": "minigrid (laboratorio)",
+ "latidos_cortados": 0,
+ "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f",
+ "celdas": {
+  "1,0": {
+   "anulados": 0.0292,
+   "omisiones": 0.0064,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": 0.0208,
+   "dif_omisiones_base": -0.0377,
+   "no_anulados": 466
+  },
+  "1,4": {
+   "anulados": 0.0229,
+   "omisiones": 0.0064,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": 0.0167,
+   "dif_omisiones_base": -0.0565,
+   "no_anulados": 469
+  },
+  "1,48": {
+   "anulados": 0.0437,
+   "omisiones": 0.0,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": 0.0312,
+   "dif_omisiones_base": -0.0612,
+   "no_anulados": 459
+  },
+  "2,4": {
+   "anulados": 0.0021,
+   "omisiones": 0.0,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": -0.0083,
+   "dif_omisiones_base": -0.0463,
+   "no_anulados": 479
+  },
+  "4,4": {
+   "anulados": 0.0,
+   "omisiones": 0.0,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": -0.0292,
+   "dif_omisiones_base": -0.0579,
+   "no_anulados": 480
+  },
+  "6,4": {
+   "anulados": 0.0,
+   "omisiones": 0.0,
+   "censuradas": 0.0,
+   "ensayos": 480,
+   "cuenta_para_hito": true,
+   "dif_anulados_base": -0.0479,
+   "dif_omisiones_base": -0.0416,
+   "no_anulados": 480
+  }
+ },
+ "M_A": {
+  "tasas_main": {
+   "1,0": 0.0292,
+   "1,4": 0.0229,
+   "1,48": 0.0437,
+   "2,4": 0.0021,
+   "4,4": 0.0,
+   "6,4": 0.0
+  },
+  "ensayos": {
+   "1,0": 480,
+   "1,4": 480,
+   "1,48": 480,
+   "2,4": 480,
+   "4,4": 480,
+   "6,4": 480
+  },
+  "tasa_simulada": 0.025,
+  "main_mayor_que_simulada": true,
+  "recalculado": true,
+  "margen": 0.0333,
+  "margen_simulacion": 0.031,
+  "margen_con_tasas_main": 0.0333
+ },
+ "M_O": {
+  "tasas_main": {
+   "1,0": 0.0064,
+   "1,4": 0.0064,
+   "1,48": 0.0,
+   "2,4": 0.0,
+   "4,4": 0.0,
+   "6,4": 0.0
+  },
+  "ensayos": {
+   "1,0": 466,
+   "1,4": 469,
+   "1,48": 459,
+   "2,4": 479,
+   "4,4": 480,
+   "6,4": 480
+  },
+  "tasa_simulada": 0.05,
+  "main_mayor_que_simulada": false,
+  "recalculado": false,
+  "margen": 0.049,
+  "margen_simulacion": 0.049,
+  "margen_con_tasas_main": 0.0107
+ }
+}

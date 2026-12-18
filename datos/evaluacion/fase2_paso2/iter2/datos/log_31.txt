@@ -1,0 +1,10 @@
+vida 1: 1147 latidos, cortados 0
+vida 2: 1139 latidos, cortados 0
+vida 3: 1162 latidos, cortados 0
+vida 4: 1161 latidos, cortados 0
+vida 5: 1121 latidos, cortados 0
+vida 6: 1168 latidos, cortados 0
+vida 7: 1121 latidos, cortados 0
+vida 8: 1149 latidos, cortados 0
+vida 9: 1116 latidos, cortados 0
+vida 10: 1200 latidos, cortados 0

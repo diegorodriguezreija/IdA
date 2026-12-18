@@ -1,0 +1,2 @@
+rd_minigrid_abl3_31 comparacion --mundo minigrid --agente ida --semilla 31 --vidas 60
+rd_minigrid_abl3_32 comparacion --mundo minigrid --agente ida --semilla 32 --vidas 60

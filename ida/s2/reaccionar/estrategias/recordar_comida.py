@@ -6,6 +6,9 @@ from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Plan, Propuesta, estado_plan, paso_actual
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Relacion, Verbo
+from ida.s1.comun import SATISFACE_MIN, _hacia_pos
+from ida.s1.interpretar.apetencia import Aliestesia
+from ida.s1.sentir.valoracion import DESEABLE, Valoracion
 from ida.s2.comun import _peligro
 from ida.sistemas.piezas import lugares, objetos
 
@@ -18,14 +21,55 @@ class RecordarComida(Plan):
     Con el interruptor de plan (bloque F, F2) es un ``Plan``: al activarse elige destino (confianza y,
     a igualdad, fuerza del nodo en el grafo semántico) y fija la ruta completa del mapa más un paso
     final, encontrar la clase. Sorpresa (el paso falla): estar fuera de la ruta, no ver la puerta
-    esperada o llegar y no encontrar la comida (entonces la olvida)."""
+    esperada o llegar y no encontrar la comida (entonces la olvida).
+
+    Memoria de trabajo (fase 2, paso 2, iteración 3, opción B; ``datos/evaluacion/fase2_paso2/DISENO.md``, H.14): si
+    decide ir (sus condiciones, sin cambios) y no hay en la percepción nada deseable (el lector de ``Valoracion`` está
+    inactivo), su destino compite con las entradas recordadas de la sección «activo» (lectura libre, D7): él, con
+    v·(1 − d/alcance); ellas, con (v + (1 − v)·a)·(1 − d/alcance). Si gana una entrada, propone el lugar que más acerca a
+    su posición recordada. Es la única propuesta sin nada a la vista: el lector no crea destinos por sí solo. La fuerza
+    no cambia (es umbral). Con el plan del bloque F no ordena."""
 
     nombre = "recordar_comida"
     rasgo = "nutritivo"
     prioridad = 10
 
     @staticmethod
-    def _plan(ctx: Contexto) -> Optional[Tuple[Pieza, float, str]]:
+    def _ordenar(ctx: Contexto, puerta: Pieza, clase: str, destino: str, impulso: str) -> Pieza:
+        """La competición entre su destino y lo recordado (H.14): devuelve ``puerta`` o el lugar hacia la entrada que
+        gana. Sin espacio, con ``nutritivo`` hecho por el mundo, con algo deseable en la percepción o sin entradas que
+        pasen el umbral con su v, ``puerta``. En un mundo con «nutritivo» ambiguo solo cuentan las entradas que
+        satisfacen ``impulso`` (sección «satisface»)."""
+        espacio = ctx.espacio
+        if not espacio.con_espacio or "nutritivo" in ctx.perfil.rasgos_declarados:
+            return puerta
+        percibidas = ctx.onda.ev("Exterocepcion")
+        if any(o.rasgo("lugar") < 0.5 and o.rasgo("nutritivo") > DESEABLE for o in percibidas.values()):
+            return puerta   # con algo a la vista, lo recordado entra por el gradiente (``Alimentarse``)
+        recordadas = [r for r in Valoracion.recordadas(ctx, set(percibidas)) if r[3] > DESEABLE]
+        if recordadas and not Valoracion._nutritivo_sin_ambiguedad(ctx):
+            seccion = ctx.memoria.seccion("satisface") if ctx.memoria.tiene_seccion("satisface") else None
+            recordadas = [r for r in recordadas if isinstance(seccion, Aliestesia)
+                          and (seccion.satisfaccion(r[1]) or {}).get(impulso, 0.0) >= SATISFACE_MIN]
+        aqui = espacio.posicion(ctx.ubicacion())
+        meta = espacio.posicion(destino)
+        d_propio = espacio.distancia(aqui, meta) if aqui is not None and meta is not None else None
+        if not recordadas or d_propio is None:
+            return puerta
+        alcance = ctx.perfil.escala.alcance_gradiente
+        v = Valoracion.VALOR_NUTRITIVO if Valoracion.cree(ctx, clase, Relacion.NUTRITIVO) else 0.0
+        mejor_valor, mejor_pos = v * (1.0 - d_propio / alcance), None
+        for _, _, pos, v_r, a in recordadas:
+            d = espacio.distancia(aqui, pos)
+            if d is not None and (valor := Valoracion.sesgada(v_r, a) * (1.0 - d / alcance)) > mejor_valor:
+                mejor_valor, mejor_pos = valor, pos
+        if mejor_pos is None:
+            return puerta
+        lugar = _hacia_pos(ctx, tuple(float(x) for x in mejor_pos))
+        return lugar if lugar is not None and lugar.rasgo("peligro") < 0.6 else puerta
+
+    @staticmethod
+    def _plan(ctx: Contexto, impulso: str = "") -> Optional[Tuple[Pieza, float, str]]:
         if not ctx.con_experiencia or not ctx.memoria.activa:
             return None
         hambre = ctx.soma.hambre()
@@ -51,6 +95,7 @@ class RecordarComida(Plan):
                 salto = ctx.memoria.ruta(aqui, destino)
                 puerta = next((lugar for lugar in lugares(ctx) if lugar.id == salto and lugar.rasgo("peligro") < 0.6), None) if salto else None
                 if puerta is not None:
+                    puerta = RecordarComida._ordenar(ctx, puerta, clase, destino, impulso)   # orden (H.14)
                     return puerta, acotar(0.25 + 0.45 * hambre * confianza), clase
         return None
 
@@ -107,7 +152,7 @@ class RecordarComida(Plan):
         if ctx.perfil.mecanismos.plan:
             aqui = ctx.ubicacion()
             return bool(aqui) and any(d and d != aqui for _, _, d in self._candidatos_plan(ctx))
-        return self._plan(ctx) is not None
+        return self._plan(ctx, impulso) is not None
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
         if ctx.perfil.mecanismos.plan:
@@ -120,7 +165,7 @@ class RecordarComida(Plan):
                 return None
             ar = acotar(0.25 + 0.45 * ctx.soma.hambre() * float(final.get("confianza", 0.55)))
             return Propuesta(Verbo.MOVER, puerta.id, ar, 0.65, f"plan: recordar {final.get('clase', '')}", clase=puerta.clase)
-        plan = self._plan(ctx)
+        plan = self._plan(ctx, str(estrategia.carga.get("impulso", "")))
         if plan is None:
             return None
         puerta, ar, clase = plan

@@ -1,0 +1,64 @@
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · CON linaje
+Mecanismos:    ninguno
+Presupuesto:   20000 pasos del entorno en 74 episodios (semilla base 31); 19551 latidos, 1.0230 primitivas por latido
+Rendimiento:   365.6 s total (18.28 ms por paso del entorno, 18.70 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score con linaje        : 6.02 %  (IC 95 %: [4.30, 7.18] %)
+Reward por episodio     : 4.0932 ± 1.9169
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            87.84 %  █████████████████
+  collect_drink           85.14 %  █████████████████
+  defeat_zombie           77.03 %  ███████████████
+  eat_cow                 74.32 %  ██████████████
+  collect_sapling         59.46 %  ███████████
+  defeat_skeleton         28.38 %  █████
+  place_plant             27.03 %  █████
+  place_table             24.32 %  ████
+  wake_up                 10.81 %  ██
+  make_wood_pickaxe        9.46 %  █
+  make_wood_sword          6.76 %  █
+  collect_stone            2.70 %  
+  place_stone              2.70 %  
+  collect_coal             1.35 %  
+  place_furnace            1.35 %  
+  collect_diamond          0.00 %  
+  collect_iron             0.00 %  
+  eat_plant                0.00 %  
+  make_iron_pickaxe        0.00 %  
+  make_iron_sword          0.00 %  
+  make_stone_pickaxe       0.00 %  
+  make_stone_sword         0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                    58 episodios ( 78.4 %)
+  sed                       6 episodios (  8.1 %)
+  hambre                    6 episodios (  8.1 %)
+  flecha                    3 episodios (  4.1 %)
+  cortado por presupuesto    1 episodios (  1.4 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 74)
+  core.amplitud_agotada           38.479  [35.359, 41.598]  % latidos despiertos (n = 74)
+  core.uso_plazo                   0.461  [0.453, 0.469]  % del plazo (n = 74)
+  s1.confort                       0.233  [0.083, 0.384]  % latidos (n = 74)
+  s1.deficit_max                  47.619  [44.991, 50.248]  % (n = 74)
+  s1.dano_100                     56.616  [52.909, 60.322]  vitalidad / 100 latidos (n = 74)
+  s1.muerte_necesidad             28.378  [18.036, 38.721]  % vidas (n = 74)
+  s2.rpe_medio                     3.887  [3.466, 4.309]  balance (n = 74)
+  s2.rpe_tendencia                 2.508  [1.823, 3.193]  balance (n = 67)
+  s2.signo_primera                67.511  [59.967, 75.056]  % clases (n = 73)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           60.574  [52.360, 68.788]  % (n = 72)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 24)
+  s3.demostradas                   1.689  [1.554, 1.825]  proposiciones (n = 74)
+  s3.refutadas                     0.000  [0.000, 0.000]  proposiciones (n = 74)
+=================================================================
+
+Guardado en F:/code/tmp/encargo27/opcionB/contadores/crafter_eval.json.gz
+[contadores] {"comparacion": 0, "orden_lugares": 0, "destino_cambiado": 0, "orden_cosa": 0, "lector_gradiente": 0, "lector_necesidad": 604, "rc_ordena": 75, "reaferente": 0, "propuestas_recordada": 216, "entradas_borradas_reaferente": 0, "argumentos": ["--semilla", "31", "--pasos", "20000", "--plazo-logico", "40", "--quiet", "--salida", "F:/code/tmp/encargo27/opcionB/contadores/crafter_eval.json"]}

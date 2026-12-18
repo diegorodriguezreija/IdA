@@ -1,0 +1,24 @@
+rama extincion_ida_31 --mundo minigrid --prueba extincion --agente ida --semilla 31
+rama extincion_elec_ida_31 --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31
+rama extincion_elec_sinr2_31 --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31
+rama olvido_ida_31 --mundo minigrid --prueba olvido --agente ida --semilla 31
+rama camara_extincion_ida_31 --mundo camara --prueba extincion --agente ida --semilla 31
+rama camara_extincion_elec_ida_31 --mundo camara --prueba extincion --eleccion --agente ida --semilla 31
+rama camara_extincion_elec_sinr2_31 --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31
+rama camara_olvido_ida_31 --mundo camara --prueba olvido --agente ida --semilla 31
+rama camara_apetito_especifico_ida_31 --mundo camara --prueba apetito_especifico --agente ida --semilla 31
+rama camara_instinto_ida_31 --mundo camara --prueba instinto --agente ida --semilla 31 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_31.json
+rama extincion_ida_32 --mundo minigrid --prueba extincion --agente ida --semilla 32
+rama extincion_elec_ida_32 --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32
+rama extincion_elec_sinr2_32 --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32
+rama olvido_ida_32 --mundo minigrid --prueba olvido --agente ida --semilla 32
+rama camara_extincion_ida_32 --mundo camara --prueba extincion --agente ida --semilla 32
+rama camara_extincion_elec_ida_32 --mundo camara --prueba extincion --eleccion --agente ida --semilla 32
+rama camara_extincion_elec_sinr2_32 --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32
+rama camara_olvido_ida_32 --mundo camara --prueba olvido --agente ida --semilla 32
+rama camara_apetito_especifico_ida_32 --mundo camara --prueba apetito_especifico --agente ida --semilla 32
+rama camara_instinto_ida_32 --mundo camara --prueba instinto --agente ida --semilla 32 --legados F:/code/IdA/datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_32.json
+rama extincion_ref_31 --mundo minigrid --prueba extincion --agente referencia_azar --semilla 31
+rama camara_extincion_ref_31 --mundo camara --prueba extincion --agente referencia_azar --semilla 31
+rama extincion_ref_32 --mundo minigrid --prueba extincion --agente referencia_azar --semilla 32
+rama camara_extincion_ref_32 --mundo camara --prueba extincion --agente referencia_azar --semilla 32

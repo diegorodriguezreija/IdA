@@ -1,0 +1,2 @@
+rd_camara_abl_ob_31 comparacion --mundo camara --agente ida --semilla 31 --vidas 60
+rd_camara_abl_ob_32 comparacion --mundo camara --agente ida --semilla 32 --vidas 60

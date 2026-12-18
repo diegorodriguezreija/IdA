@@ -1,0 +1,60 @@
+{
+ "cosas_comprobadas": 9948,
+ "cosas_con_entrada": 3545,
+ "nutritivo_distinto_de_v": 0,
+ "ejemplos_distintos": [],
+ "lectores_de_activo": {
+  "arquitectura.py:244:ejecutar": 5188,
+  "comun.py:148:_destino_comida": 4506,
+  "alimentarse.py:423:<lambda>": 5132,
+  "alimentarse.py:441:<lambda>": 5132
+ },
+ "sorteos": {
+  "probar": 36,
+  "habito": 10464,
+  "olvidado": 3781
+ },
+ "p_sorteo": {
+  "probar": {
+   "n": 36,
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "habito": {
+   "n": 5000,
+   "media": 0.4102,
+   "min": 0.1848,
+   "max": 0.7677
+  },
+  "olvidado": {
+   "n": 3781,
+   "media": 0.0022,
+   "min": 0.0,
+   "max": 0.0921
+  }
+ },
+ "sorteos_que_leen_activo": 0,
+ "comer_en_muestra": {
+  "comer cuenco": 252,
+  "comer cuenco (hábito)": 99,
+  "probar cuenco": 1
+ },
+ "argumentos": [
+  "F:/code/tmp/encargo27/opcionB/diag_camara/traza/traza.json",
+  "ejecutar",
+  "--mundo",
+  "camara",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "10",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "F:/code/tmp/encargo27/opcionB/diag_camara/traza/rd_camara_traza_31.json"
+ ]
+}

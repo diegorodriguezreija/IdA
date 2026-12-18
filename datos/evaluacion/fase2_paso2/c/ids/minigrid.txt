@@ -1,0 +1,1 @@
+{"conserva": true, "eventos": 328, "reaparecen_con_el_mismo_id": 125, "ids_W_al_abrir_respuesta": [0], "ejemplo": {"0": ["caja_-4_0"], "1": ["caja_-3_-1"], "2": ["caja_-2_-2"], "3": ["caja_-1_-3"], "4": ["caja_0_-4"], "5": ["caja_1_-3"], "6": ["caja_2_-2"], "7": ["caja_3_-1"], "8": ["caja_4_0"]}, "cortados": 0}

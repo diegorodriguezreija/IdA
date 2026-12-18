@@ -1,0 +1,6 @@
+main crafter_main_31 31
+rama crafter_rama_31 31
+main crafter_main_32 32
+rama crafter_rama_32 32
+main crafter_main_33 33
+rama crafter_rama_33 33

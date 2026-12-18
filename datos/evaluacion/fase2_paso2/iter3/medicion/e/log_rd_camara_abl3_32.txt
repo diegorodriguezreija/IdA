@@ -1,0 +1,2 @@
+[interruptores] MemoriaTrabajo.ACTIVA=False Alimentarse.GANANCIA_NETA=True
+Guardado en F:/code/tmp/encargo27/iter3/e/rd_camara_abl3_32.json.gz

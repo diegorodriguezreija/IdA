@@ -1,0 +1,4 @@
+rd_minigrid_abl3_31 comparacion --mundo minigrid --agente ida --semilla 31 --vidas 10
+rd_minigrid_abl3_32 comparacion --mundo minigrid --agente ida --semilla 32 --vidas 10
+rd_camara_abl3_31 comparacion --mundo camara --agente ida --semilla 31 --vidas 10
+rd_camara_abl3_32 comparacion --mundo camara --agente ida --semilla 32 --vidas 10
