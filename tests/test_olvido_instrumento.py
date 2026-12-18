@@ -65,6 +65,7 @@ def _vida(a: List[int], t: List[int], acceso: bool = True) -> List[Dict[str, Any
 def test_el_entorno_anota_el_acceso_durante_la_ventana():
     """Iteración de diseño 4: «acceso_en» son los pasos hasta el primer instante de la ventana con el comedero a la vista
     y al alcance; empezando delante de él, 0; lejos y de espaldas, None hasta que llega."""
+    pytest.importorskip("minigrid")
     from ida.mundos.minigrid.laboratorio.entornos import EntornoExtincion
     fases = [{"fase": "T", "ensayos": 2, "alimenta": True}]
     env = EntornoExtincion(fases=fases, ventana=14, intervalo=4, agente=(2, 1), rumbo=3)
