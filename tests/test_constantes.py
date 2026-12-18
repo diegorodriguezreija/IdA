@@ -334,6 +334,7 @@ def _vida_minimo(con_constantes: bool, semilla: int = 3, latidos: int = 250):
     mundo.reiniciar(semilla)
     azar = Azar(semilla)
     org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+    org.ops_por_ms = 40   # O11: se comparan dos vidas; con el plazo de reloj, la guillotina corta según la carga de la máquina
     acc = Constantes(org) if con_constantes else None
     decisiones = []
 
@@ -344,6 +345,7 @@ def _vida_minimo(con_constantes: bool, semilla: int = 3, latidos: int = 250):
         decisiones.append((ej.carga["verbo"].value, ej.carga["objetivo"], o.soma.valores()))
 
     org.vivir(latidos, al_latir=anotar)
+    assert org.contadores["guillotinas"] == 0
     return decisiones, (acc.cerrar(org) if acc is not None else None), org
 
 

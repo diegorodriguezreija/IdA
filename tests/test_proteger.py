@@ -159,7 +159,9 @@ def _memoria(mundo: MundoCueva, aprendida: bool) -> Memoria:
 
 def _vivir(mundo: MundoCueva, mem: Memoria, latidos: int, al_latir=None) -> Organismo:
     org = Organismo(mundo, crear_sistemas(), Arquetipo(), mem, Azar(1), con_experiencia=True)
+    org.ops_por_ms = 40   # O11: se cuentan actos; con el plazo de reloj, la guillotina corta según la carga de la máquina
     org.vivir(latidos, al_latir=al_latir)
+    assert org.contadores["guillotinas"] == 0
     return org
 
 

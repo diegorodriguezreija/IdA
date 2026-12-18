@@ -302,6 +302,7 @@ def test_en_una_vida_aprende_que_satisface_cada_clase_y_bebe_con_sed():
     mundo = MundoDosNecesidades()
     mundo.reiniciar(1)
     org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria("completa"), Azar(1), True)
+    org.ops_por_ms = 40   # O11: se cuentan actos; con el plazo de reloj, la guillotina corta según la carga de la máquina
     comidas: List[Tuple[int, str, float, float]] = []
 
     def anotar(o, onda):
@@ -311,6 +312,7 @@ def test_en_una_vida_aprende_que_satisface_cada_clase_y_bebe_con_sed():
             comidas.append((o.ciclo, ej.carga["clase"], inten.get("hambre", 0.0), inten.get("sed", 0.0)))
 
     org.vivir(300, al_latir=anotar)
+    assert org.contadores["guillotinas"] == 0
     e = cast(Aliestesia, org.memoria.seccion("satisface")).estimacion_satisface
     assert e("baya", "hambre") >= 0.9 and e("charca", "sed") >= 0.9
     assert e("baya", "sed") <= 0.1 and e("charca", "hambre") <= 0.1

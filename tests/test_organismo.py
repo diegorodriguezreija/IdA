@@ -9,7 +9,7 @@ from ida.mundos.minimo import MundoMinimo
 from ida.sistemas import crear_sistemas
 
 
-def _vida(semilla=3, latidos=200, con_experiencia=True, frecuencia=None):
+def _vida(semilla=3, latidos=200, con_experiencia=True, frecuencia=None, plazo_logico=None):
     mundo = MundoMinimo()
     mundo.reiniciar(semilla)
     if frecuencia is not None:
@@ -17,6 +17,7 @@ def _vida(semilla=3, latidos=200, con_experiencia=True, frecuencia=None):
         mundo.perfil = replace(mundo.perfil, frecuencia_ms=frecuencia)
     azar = Azar(semilla)
     org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, con_experiencia)
+    org.ops_por_ms = plazo_logico   # O11: None, el plazo de reloj
     decisiones, notas = [], []
 
     def anotar(o, onda):
@@ -36,8 +37,10 @@ def test_vive_y_decide_cada_latido():
 
 
 def test_misma_semilla_misma_vida():
-    _, d1, _ = _vida(semilla=7, latidos=150)
-    _, d2, _ = _vida(semilla=7, latidos=150)
+    """Con plazo lógico (O11): con el de reloj, la guillotina corta latidos según la carga de la máquina."""
+    o1, d1, _ = _vida(semilla=7, latidos=150, plazo_logico=40)
+    o2, d2, _ = _vida(semilla=7, latidos=150, plazo_logico=40)
+    assert o1.contadores["guillotinas"] == o2.contadores["guillotinas"] == 0
     assert d1 == d2
 
 
@@ -52,6 +55,7 @@ def test_tras_probar_la_seta_una_vez_no_vuelve_a_comerla():
         mundo.reiniciar(semilla)
         azar = Azar(semilla)
         org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
+        org.ops_por_ms = 40   # O11: cuenta actos; con el plazo de reloj, la guillotina corta según la carga de la máquina
         comidas = []
 
         def anotar(o, onda):
@@ -60,6 +64,7 @@ def test_tras_probar_la_seta_una_vez_no_vuelve_a_comerla():
                 comidas.append(ej.carga.get("clase", ""))
 
         org.vivir(250, al_latir=anotar)
+        assert org.contadores["guillotinas"] == 0
         return org, comidas
 
     org, comidas = vida(3)
