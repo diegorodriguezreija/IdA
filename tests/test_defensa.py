@@ -273,10 +273,12 @@ def _organismo_con_experiencia(mundo: MundoErizos, golpes: Dict[frozenset, int],
 def _decisiones(mundo: MundoErizos, org: Organismo, latidos: int = 5):
     """Las acciones de unos latidos (el primero puede ser el reflejo de sobresalto) y las estrategias activas en cada uno."""
     acciones, activas = [], []
+    org.ops_por_ms = 40   # O11: se cuentan actos; con el plazo de reloj, la guillotina corta según la carga de la máquina
     for _ in range(latidos):
         if mundo.terminado():
             break
         onda = org.latir()
+        assert not onda.guillotina
         acciones.append(onda.reactiva.ef["Accion"]["Accion"].carga)
         activas.append({p.carga["nombre"] for p in onda.estrategias.values()})
     return acciones, activas
