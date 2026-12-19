@@ -1,0 +1,1 @@
+azar: 100 réplicas × 120 vidas; pendiente media -0.0007 por unidad de carga (réplicas de -0.0104 a +0.0102); semianchura del intervalo del 99 % ±0.0128; pasa 0/100

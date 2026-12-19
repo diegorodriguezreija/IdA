@@ -1,6 +1,6 @@
 # Fase 2, pasos 3 y 4: memoria episódica y consolidación. Diseño conjunto
 
-Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**, con la respuesta del director. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: con parada antes del código.** No se ha tocado `ida/`. Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
+Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**, con la respuesta del director. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: implementación del paso 3 aprobada (director, 19/12/2026); el paso 4 se aprueba aparte.** Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
 
 ## Resumen
 
@@ -191,7 +191,9 @@ Demora larga de 300 latidos, 5 sucesos valiosos y 4 vacíos, 10 réplicas × 120
 | **Paso 4** | +1,62 | 10/10 | **+1,40** | **8/10** |
 | Paso 4, codifica el 70 % | +1,40 | 8/10 | +1,26 | 0/10 |
 
-**Lo que el paso 3 no demuestra:**
+**Lo que el paso 3 demuestra:** una memoria de un solo ensayo, con qué y dónde, y con capacidad por encima de la memoria de trabajo. **No demuestra la recencia:** un almacén sin recencia, o una memoria de trabajo de 12 entradas, también pasarían. La recencia se juzga en el paso 4.
+
+**En detalle, lo que no demuestra:**
 
 - **El orden por recencia.** Sin él también pasa, porque la caducidad de 150 latidos ya separa este ensayo de casi todos los anteriores. Ese «cuándo» grueso es lo único que exige el paso 3; la recencia se vuelve necesaria en el 4 (sin ella, +0,36).
 - **Que no sea una memoria de trabajo grande.** Una de 12 entradas pasa las cortas; falla las largas.
@@ -209,7 +211,7 @@ Demora larga de 300 latidos, 5 sucesos valiosos y 4 vacíos, 10 réplicas × 120
 | Validez | `main` con K_R < 0,25 en las celdas con sucesos y > 0,5 en (2, larga, 0); anulados ≤ 20 % por celda; 0 latidos cortados |
 | (b) | ΔK_R > 1,25: frente a `main` en las cortas (paso 3); frente al paso 3 en las largas (paso 4) |
 | Firmas del paso 4 | La interacción (margen 0,10) y la selección (B.4) |
-| **Capacidad limitada** | El hito del paso 2, con todo encendido, cumple (b) y (c); y la comprobación añadida de B.7 |
+| **Capacidad limitada** | El hito del paso 2, con todo encendido, cumple (b), (c) y la pendiente de B.7 |
 | Ablación | Interruptor apagado: vidas idénticas a la base |
 | Informativo | Interferencia proactiva y curva por celda |
 | Variante reservada | Una sola vez, al final: **5110–5119** para el paso 3 y **5120–5129** para el 4. Solo reservadas |
@@ -269,9 +271,24 @@ El punto 4 se comprueba pasando las elecciones medidas en el hito por la `Propos
 - **La carga 4 empeora un poco** (de 2,88 a 2,68 y 2,47): es el coste de la competición.
 - **De la carga 4 a la 6 casi no baja** (0,67 → 0,66 en el paso 3). La bajada está entre la 1 y la 4.
 
-**Comprobación añadida a la puerta (c):** C_carga sin la carga 1, es decir, K_R/k de la carga 2 menos la media de las cargas 4 y 6. Debe aparecer (margen 0,10, la misma regla). Es la que distingue las dos versiones: −0,03 en la primera, 0 de 10. La herramienta no la calcula: se añade como medida, sin tocar las que hay.
+**Puerta añadida a (c), fijada el 19/12/2026 antes de medir: la pendiente.**
 
-**Variantes probadas.** La elección se hizo viendo la simulación, no datos de IdA. Ninguna tiene un parámetro ajustado.
+- **Medida:** la pendiente por mínimos cuadrados de K_R/k sobre las cargas 2, 4 y 6 (demora 4), una por vida. Se da siempre con su intervalo del 95 %, pase o no.
+- **Puerta:** pendiente < 0 (media negativa y p < 0,01 de Wilcoxon, el α del instrumento).
+- **Tamaño:** las 120 vidas del hito (60 por semilla, 31 y 32).
+- **Tasa simulada** (`sim/pendiente_c.py`, 100 réplicas, `sim/v2/pendiente_*.txt`):
+
+| Todo encendido | Pendiente media, por unidad de carga | Semianchura del intervalo del 99 % | Pasa |
+|---|---|---|---|
+| `main` | −0,073 | ±0,013 | 100/100 |
+| **Paso 3** | **−0,028** | ±0,014 | **100/100** |
+| Paso 4 | −0,042 | ±0,014 | 100/100 |
+| Primera versión, paso 3 | +0,015 | ±0,010 | 0/100 |
+| Azar | −0,001 | ±0,013 | 0/100 |
+
+Con tres cargas equidistantes, la pendiente depende solo de la primera y la última: es (carga 6 − carga 2)/4. La carga 4 no pesa en ella, así que se informa aparte.
+
+**Variantes probadas.** El candidato, la interferencia por parecido entre episodios de la misma clase (Underwood, 1957, verificada solo por citas de otros), **lo fijó el revisor antes de simular**. Su forma concreta se eligió viendo la simulación, no datos de IdA, y ninguna tiene un parámetro ajustado. La variante de distintividad temporal se probó y se descartó. La garantía frente al ajuste son la medición y la variante reservada 5110–5119.
 
 | Regla, en el paso 3 | Cortas con sucesos: K_R | C_carga (hito) | Veredicto |
 |---|---|---|---|
@@ -375,7 +392,7 @@ Para cada paso, parando en el primer fallo:
 2. **Piloto de `main`**, 30 vidas, plazo 40, 0 cortados. Si `main` no falla con sucesos, no conserva la primera elección sin ellos o anula más del 20 % de una celda, se para.
 3. Código y tests; identidad con el interruptor apagado (`EQUIVALENCIA: OK`).
 4. Inventario ejecutando (regla a) y regresión rápida.
-5. **El hito del paso 2 con todo encendido:** (b), (c) y la comprobación de B.7. Va pronto porque es barato (6 min) y es el requisito nuevo.
+5. **El hito del paso 2 con todo encendido:** (b), (c) y la pendiente de B.7. Va pronto porque es barato (6 min) y es el requisito nuevo.
 6. La prueba del paso, con su ablación y, en el 4, el control al azar.
 7. Regresión completa de la fase 1.
 8. Humo: Crafter (semillas 31, 32 y 33, 20 000 pasos) y MiniGrid (niveles 1 a 3), según 8.4.
@@ -407,13 +424,12 @@ En la opción B, cualquier activación mayor que 0 desempata. Mientras una entra
 
 **Pregunta:** ¿debe una entrada desaparecer con un criterio que ya existe? Candidatos de R10: el horizonte de 150 latidos, o el sorteo con la probabilidad de no recordar (`alimentarse.py`, `_nueva`). Anotado en `docs/PENDIENTES.md`, F2-9. Si se adopta, el control (2, larga, 0) deja de valer, porque `main` fallaría también por duración; habría que medirlo antes.
 
-# Pendiente de aprobación
+# Antes de aprobar el paso 4
 
-La implementación del paso 3. Tres cosas nuevas que se aprueban con ella:
+Las bolas vacías y las 240 vidas están aprobadas en principio. Faltan dos cosas (también en `docs/PENDIENTES.md`, F2-11):
 
-1. La competición en la recuperación (B.3), elegida tras ver fallar en simulación otras reglas (B.7).
-2. La comprobación añadida a (c): C_carga sin la carga 1.
-3. Las bolas vacías como sucesos no valiosos (B.2), y 240 vidas en el paso 4.
+1. **Simular las omisiones por la devaluación de «bola».** Las 4 vacías son comer sin efecto (R2): bajan la creencia en la clase e IdA puede dejar de recogerlas. Es el mecanismo que hizo fallar la cámara en el paso 0b. Hay que simularlo con la dinámica de v.
+2. **Revisar la fragilidad:** si IdA codifica el 70 % de los episodios, el paso 4 no pasa en ninguna de 10 réplicas, ni con 240 vidas.
 
 # Referencias
 
