@@ -108,6 +108,34 @@ Pocos pasos grandes. Cada uno es una **fase** del modelo ligero de puertas: paso
 
    La sensibilidad al arquetipo (la medida que ya existe) se mide **en el control de cada fase**, no en la puerta de cada paso, para no cargar cada paso con otra medición.
 5. **Prueba de generalidad en cada cierre de fase (desde el cierre de la fase 2).** En cada cierre se prueba IdA en un mundo no visto, elegido por el autor o el revisor. Solo se escriben el adaptador y el `Perfil` (congelado antes de la primera ejecución; Componentes de nicho solo los de D22, sin mecanismos nuevos y sin mundos de píxeles). Se miden el coste (tiempo del agente, líneas del adaptador y Componentes de nicho), los rasgos que entrega el adaptador y el resultado frente al azar y, si existe, frente a una referencia publicada por pasos de experiencia, informado tal cual. Cada mundo probado pasa a la regresión ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
+6. **Panel de rendimiento (19/12/2026).**
+   - **El principio:** cada mecanismo se valida como conducta animal (que IdA *hace* lo que hace un animal); el panel comprueba si *rinde* más. Un animal con más mecanismos sobrevive mejor en los ambientes que los exigen, no en cualquiera. Por cada fase:
+     - a) mejora donde el mundo exige sus mecanismos;
+     - b) no inferior en todos los demás;
+     - c) si un mecanismo validado en el laboratorio no mejora en ningún mundo fuera de él, es una alarma (o no llega a la conducta real, o la prueba estaba hecha a su medida).
+   - **La tabla del panel**, con las predicciones fijadas antes de medir:
+
+     | Mundo | Fase 2 | Fase 3 | Fase 4 |
+     |---|---|---|---|
+     | Pradera (nueva) | Mejora: volver a las manchas recordadas (eficiencia del forrajeo) | Mejora: esconder comida | — |
+     | Crafter | Pequeña, con el paso 4 (agua y vacas fuera de la vista, dentro de una vida) | Mejora: los zombis | La herencia (F1-11) |
+     | MiniGrid KeyCorridorS3R2 y S3R3 | Mejora en medidas específicas de memoria (volver a explorar lo ya visto, buscar lo ya visto); el éxito, secundario. Si el piloto de `main` muestra que la fase 2 casi no actúa allí, la celda pasa a «no inferior» | — | — |
+     | MiniGrid BlockedUnlockPickup, UnlockPickup y ObstructedMaze-1Dl | No inferior | Mejora: subobjetivos encadenados | — |
+     | Ajedrez | No inferior | Mejora: prever, frente a un rival concreto fijado antes y con el nivel actual de IdA medido antes (que no esté en el suelo) | — |
+     | Snake | No inferior | Posible: no encerrarse con su cola | Mejora: reflejos heredados |
+     | MemoryS7 | Plano (es igualación demorada: regla condicional) | Mejora si entra la igualación | — |
+
+     Notas bajo la tabla:
+     - Cada celda con «mejora» lleva su medida, su mejora mínima detectable y su tamaño, fijados antes, con un piloto de `main` que muestre que no está en el techo ni en el suelo.
+     - Las medidas específicas de memoria en MiniGrid deben decir qué memoria reflejan (IdA ya tiene el mapa de lugares y un lugar por clase), con su predicción en `main` fijada con el piloto.
+     - Descartadas: `MultiRoom` (la regla del 17/12 la descarta en esta fase, y la memoria apenas se necesita: las salas están en cadena) y `LockedRoom` (exige casar colores, y para IdA la clase es solo el tipo).
+     - Crafter da un turno sin límite de tiempo; IdA se impone su propio límite (la guillotina, plazo lógico 40), como un animal. Decirlo al comparar con referencias publicadas.
+     - Snake: una pérdida sería un coste que diagnosticar, no algo aceptable.
+     - El mundo de la prueba de generalidad entra en el panel como información cuando se mida.
+   - **La puerta de cierre de fase:**
+     - mejora en al menos un mundo del panel que **no** hayamos diseñado nosotros (MiniGrid o Crafter), además de la pradera si se ha construido: la pradera cuenta, pero no basta sola;
+     - no inferior en todos los demás;
+     - si ningún mundo ajeno muestra mejora, **no** es un fallo automático: es la alarma del punto c, con un diagnóstico obligatorio antes de cerrar la fase (puede que esos mundos aún no exijan estos mecanismos). Escrito así para que la puerta no sea imposible por construcción.
 
 ### Fase 1 · El modelo de conocimiento (dimensión activa) · lo siguiente
 
@@ -133,7 +161,7 @@ Entre las fases 2 y 3 ([`propuestas/razonamiento_generalidad_biblioteca.md`](pro
 
 ### Fase 3 · La anticipación (dimensión proactiva)
 
-Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La abducción (diagnosticar por qué falla una meta, suponer qué falta y ponerlo a prueba; Blaisdell y otros, 2006) se declara como objetivo de fondo unido a R8, sin instrumento añadido. La inferencia transitiva queda como mucho informativa y con control de transferencia de valor. La deuda de R3/R4 en la cámara (`F1-12`) sigue aquí. La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Si el paso 1b (R11) usa el error de predicción, adelanta esa parte de B11 a la fase 1; se decide en el diseño del paso 1b. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente. KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural. Aquí entran también la igualación demorada y MemoryS7 como puerta, con MemoryS13Random reservada para el cierre: la regla condicional es la ocasión que modula una relación, es decir, la dependencia del contexto ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
+Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La abducción (diagnosticar por qué falla una meta, suponer qué falta y ponerlo a prueba; Blaisdell y otros, 2006) se declara como objetivo de fondo unido a R8, sin instrumento añadido. La inferencia transitiva queda como mucho informativa y con control de transferencia de valor. La deuda de R3/R4 en la cámara (`F1-12`) sigue aquí. La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Si el paso 1b (R11) usa el error de predicción, adelanta esa parte de B11 a la fase 1; se decide en el diseño del paso 1b. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente; y, en la pradera, **esconder comida cuando está saciado** como prueba de la anticipación (actuar ahora para una necesidad futura; Raby, Alexis, Dickinson y Clayton, 2007, *Nature*, 445(7130), 919–921). KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural. Aquí entran también la igualación demorada y MemoryS7 como puerta, con MemoryS13Random reservada para el cierre: la regla condicional es la ocasión que modula una relación, es decir, la dependencia del contexto ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
 
 ### Fase 4 · Individuos y linajes distintos
 
