@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 78 · **en su destino:** 78 · **pendientes:** 0
+**Total:** 79 · **en su destino:** 79 · **pendientes:** 0
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -33,6 +33,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Localizacion` ✱ | componente | general | ✓ |  | D6 | Fase «vista» (ida/core/memoria/localizacion.py), antes en Organismo._aprender (paso 4, B1; fase 2, paso 0): Memoria.registrar_donde con lo que está al alcance, lo que se ve lejos y lo obtenido tras un éxito |
 | `Consolidacion` ✱ | componente | general | ✓ |  | D6 | Fase «descanso» (ida/core/memoria/consolidacion.py), antes en Organismo.vivir (fase 2, paso 0): al dormirse, Memoria.consolidar y, con E2, consolidar_dia; en los mundos sin sueño, consolidar_dia al final de la vida |
 | `MemoriaTrabajo` ✱ | componente | general | ✓ |  | D7 | Fase «general» (ida/core/memoria/memoria_trabajo.py; fase 2, paso 2): dueño de la sección «activo» de la Memoria (ida/nucleo/memoria/activo.py), lo que acaba de dar un efecto valioso por el id de su pieza; capacidad Regulacion.AMPLITUD_ACCION (4), la borran un efecto nulo y el sueño. La lee Valoracion (nutritivo). Ablación: MemoriaTrabajo.ACTIVA |
+| `MemoriaEpisodica` ✱ | componente | general | ✓ |  | D7 | Fase «general» (ida/core/memoria/memoria_episodica.py; fase 2, paso 3): dueño de la sección «episodios» de la Memoria (ida/nucleo/memoria/episodios.py), cada suceso con su pieza, su posición, su latido y su resultado; caduca a los 150 latidos y sobrevive al sueño. La lee Valoracion, para el orden entre candidatos. Ablación: MemoriaEpisodica.ACTIVA |
 
 ## 5 · Regulación de la Onda (Core)
 

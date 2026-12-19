@@ -1,0 +1,29 @@
+{
+ "lugares": 0,
+ "destino": 0,
+ "cosa": 311,
+ "recordadas": 0,
+ "compite_nulo": 162,
+ "umbral": 0,
+ "latidos": 1410,
+ "suceso_valioso": 365,
+ "suceso_nulo": 12,
+ "caducados_o_desplazados": 260,
+ "maximo_guardados": 54,
+ "argumentos": [
+  "ejecutar",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "3",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--mundo",
+  "camara",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/131753003380/scratchpad/cont/c.json"
+ ]
+}

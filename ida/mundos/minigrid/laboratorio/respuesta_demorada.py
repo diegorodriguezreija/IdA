@@ -23,6 +23,10 @@ una casilla en cada paso.
 **El protocolo** (ensayos, hambre fijada en ``nivel_fijado``, ventanas, registro) es el común a los dos mundos
 (``ida.mundos.respuesta_demorada.Protocolo``). Aquí se añade, por ensayo, el primer instante en que cada W estuvo a la
 vista y al alcance (``acceso_muestra`` y ``acceso_respuesta``: pasos desde que se abrió la ventana).
+
+**Los sucesos interpuestos** (fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.2): con ``celdas_sucesos`` en
+la configuración, entre la muestra y la respuesta hay recogidas forzadas de otra clase (``forma_sucesos``), de una en una
+y cada una tras el mismo traslado pasivo. Sin esa clave, el aparato es el del paso 0b.
 """
 
 from collections import deque
@@ -34,7 +38,7 @@ from minigrid.core.world_object import Wall
 from minigrid.minigrid_env import MiniGridEnv
 
 from ida.mundos.minigrid.laboratorio.entornos import FORMAS, ID_RESPUESTA_DEMORADA, _Comedero
-from ida.mundos.respuesta_demorada import Protocolo
+from ida.mundos.respuesta_demorada import CLASE_X, Protocolo
 
 Pos = Tuple[int, int]
 
@@ -67,14 +71,23 @@ class EntornoRespuestaDemorada(MiniGridEnv):
     def __init__(self, forma: str = "caja", color: str = "purple", reflejado: bool = False, demora_larga: int = 48,
                  ventana: Sequence[int] = (12, 8), intervalo: Any = 4, previos: int = 8, bloques: int = 4,
                  racion: float = 0.32, gasto: float = 0.04, nivel_fijado: float = 50.0, cota_traslado: int = 12,
-                 agent_view_size: int = 9, **kwargs: Any) -> None:
-        if forma not in FORMAS:
-            raise ValueError(f"forma de W desconocida: {forma}")
-        self.forma, self.color = forma, color
+                 agent_view_size: int = 9, forma_sucesos: str = "bola",
+                 celdas_sucesos: Optional[Sequence[Sequence[int]]] = None, sucesos: Sequence[int] = (5, 4),
+                 min_valiosos: int = 4, demora_tras_sucesos: int = 4, mantenimiento: int = 0, previos_x: int = 0,
+                 **kwargs: Any) -> None:
+        if forma not in FORMAS or forma_sucesos not in FORMAS:
+            raise ValueError(f"forma de W o de los sucesos desconocida: {forma}, {forma_sucesos}")
+        if celdas_sucesos is not None and forma == forma_sucesos:
+            raise ValueError("los sucesos interpuestos deben ser de otra clase que W")
+        self.forma, self.forma_sucesos, self.color = forma, forma_sucesos, color
+        self.comer_en_actuacion = False              # lo dice el adaptador: la Actuación en curso incluye un COMER
         self.inicio, self.rumbo_inicio, self.posiciones, self.interior, (ancho, alto) = geometria(bool(reflejado))
         self.protocolo = Protocolo(n=len(self.posiciones), demora_larga=demora_larga, ventana=ventana,
                                    intervalo=intervalo, previos=previos, bloques=bloques, racion=racion, gasto=gasto,
-                                   nivel_fijado=nivel_fijado, traslado=True, cota_traslado=cota_traslado)
+                                   nivel_fijado=nivel_fijado, traslado=True, cota_traslado=cota_traslado,
+                                   celdas_sucesos=celdas_sucesos, sucesos=sucesos, min_valiosos=min_valiosos,
+                                   demora_tras_sucesos=demora_tras_sucesos, mantenimiento=mantenimiento,
+                                   previos_x=previos_x)
         self._semilla: Optional[int] = None
         self._por_actuacion = False
         self._permiso = True
@@ -183,7 +196,8 @@ class EntornoRespuestaDemorada(MiniGridEnv):
         if trasladando and (self._permiso or not self._por_actuacion):
             self._trasladar()
         self._permiso = False
-        self.protocolo.avanzar(en_inicio=self._en_inicio())
+        self.protocolo.avanzar(en_inicio=self._en_inicio(),
+                               comer=self.comer_en_actuacion or action == self.actions.toggle)
         self._sincronizar()
         self._anotar_acceso()
         truncado = bool(truncado or self.protocolo.terminado())
@@ -192,10 +206,11 @@ class EntornoRespuestaDemorada(MiniGridEnv):
     # --- el mundo según el protocolo ------------------------------------------------------------------------------
     def _sincronizar(self) -> None:
         presentes = set(self.w_presentes())
+        forma = self.forma_sucesos if self.protocolo.clase_presente() == CLASE_X else self.forma
         for p in self.posiciones:
             actual = self.grid.get(*p)
             if p in presentes and not isinstance(actual, _Comedero):
-                self.grid.set(*p, FORMAS[self.forma](self.color))
+                self.grid.set(*p, FORMAS[forma](self.color))
             elif p not in presentes and not isinstance(actual, Wall):
                 self.grid.set(*p, Wall())
 
@@ -204,6 +219,8 @@ class EntornoRespuestaDemorada(MiniGridEnv):
         (``w_a_la_vista_muestra`` y ``w_a_la_vista_respuesta``), y el primer instante, en pasos desde que se abrió, en que
         cada W presente está a la vista y al alcance (a distancia 1)."""
         fila = self.protocolo.fila
+        if fila is not None and self.protocolo.fase == "suceso" and self.step_count == fila["sucesos"][-1]["inicio"]:
+            fila["sucesos"][-1]["a_la_vista"] = any(self.agent_sees(*p) for p in self.w_presentes())
         if fila is None or self.protocolo.fase not in ("muestra", "respuesta"):
             return
         clave = "acceso_muestra" if self.protocolo.fase == "muestra" else "acceso_respuesta"

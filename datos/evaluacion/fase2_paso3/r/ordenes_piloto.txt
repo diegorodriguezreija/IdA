@@ -1,0 +1,4 @@
+rds_ida_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 31 --vidas 15 --plazo-logico 40
+rds_ida_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 32 --vidas 15 --plazo-logico 40
+rds_base_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente base --semilla 31 --vidas 15
+rds_base_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente base --semilla 32 --vidas 15

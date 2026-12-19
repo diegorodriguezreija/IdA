@@ -1,0 +1,12 @@
+p3_070 p=0.3 P_MISS=0.1: edad media de la muestra p10 96, p50 128, p90 167; K_R (2, 4, 5) 0.94, (4, 4, 5) 1.40; ΔK_R +1.18; (b) pasa 0/10
+p3_cuota_c p=0.0 P_MISS=0.0: edad media de la muestra p10 88, p50 96, p90 106; K_R (2, 4, 5) 1.46, (4, 4, 5) 2.29; ΔK_R +1.88; (b) pasa 10/10
+p3_cuota_c p=0.3 P_MISS=0.1: edad media de la muestra p10 96, p50 128, p90 167; K_R (2, 4, 5) 1.23, (4, 4, 5) 1.67; ΔK_R +1.46; (b) pasa 10/10
+main p=0.4 P_MISS=0.1: edad media de la muestra p10 106, p50 142, p90 184; K_R (2, 4, 5) 0.01, (4, 4, 5) -0.01; ΔK_R -0.00; (b) pasa 0/20
+p3_cuota_c p=0.35 P_MISS=0.1: edad media de la muestra p10 100, p50 134, p90 176; K_R (2, 4, 5) 1.13, (4, 4, 5) 1.45; ΔK_R +1.28; (b) pasa 1/20
+p3_cuota_c p=0.4 P_MISS=0.1: edad media de la muestra p10 106, p50 142, p90 183; K_R (2, 4, 5) 1.00, (4, 4, 5) 1.24; ΔK_R +1.12; (b) pasa 0/20
+p3_070, 2 vacías, p=0.15 P_MISS=0.05: edad media de la muestra p10 70, p50 89, p90 118; K_R (2, 4, 5) 1.18, (4, 4, 5) 1.94; ΔK_R +1.57; (b) pasa 20/20
+p3_cuota_c, 2 vacías, p=0.15 P_MISS=0.05: edad media de la muestra p10 70, p50 89, p90 118; K_R (2, 4, 5) 1.49, (4, 4, 5) 2.21; ΔK_R +1.86; (b) pasa 20/20
+p3_cuota_c, 2 vacías, p=0.25 P_MISS=0.05: edad media de la muestra p10 75, p50 101, p90 134; K_R (2, 4, 5) 1.48, (4, 4, 5) 2.14; ΔK_R +1.82; (b) pasa 20/20
+p3_070, 0 vacías, p=0.0 P_MISS=0.02: edad media de la muestra p10 51, p50 59, p90 69; K_R (2, 4, 5) 1.18, (4, 4, 5) 1.96; ΔK_R +1.57; (b) pasa 20/20
+p3_cuota_c, 0 vacías, p=0.0 P_MISS=0.02: edad media de la muestra p10 52, p50 59, p90 69; K_R (2, 4, 5) 1.48, (4, 4, 5) 2.17; ΔK_R +1.83; (b) pasa 20/20
+p3_cuota_c, 1 vacías, p=0.05 P_MISS=0.02: edad media de la muestra p10 60, p50 71, p90 90; K_R (2, 4, 5) 1.46, (4, 4, 5) 2.19; ΔK_R +1.83; (b) pasa 20/20

@@ -1,0 +1,11 @@
+sin_memoria {'b_cortas': '5/5 (no)', 'b_largas': '5/5 (no)'}
+busqueda {'b_cortas': '5/5 (no)', 'b_largas': '5/5 (no)'}
+un_lugar {'b_cortas': '5/5 (no)', 'b_largas': '5/5 (no)'}
+motiv_nulo {'b_cortas': '5/5 (no)', 'b_largas': '5/5 (no)'}
+capacidad_4 {'b_cortas': '5/5 (no)', 'b_largas': '5/5 (no)'}
+capacidad_12 {'b_cortas': '5/5 (sí)', 'b_largas': '5/5 (sí)'}
+horizonte {'b_cortas': '5/5 (sí)', 'b_largas': '5/5 (no)'}
+perfecta {'b_cortas': '5/5 (sí)', 'b_largas': '5/5 (sí)'}
+perfecta_lapsos {'b_cortas': '5/5 (sí)', 'b_largas': '5/5 (sí)'}
+R2: CUMPLE
+cortados 0

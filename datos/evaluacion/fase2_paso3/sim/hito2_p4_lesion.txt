@@ -1,0 +1,9 @@
+aparato hito; réplicas 10; vidas 120; celdas [(1, 0, 0), (1, 4, 0), (1, 48, 0), (2, 4, 0), (4, 4, 0), (6, 4, 0)]; {'L': 400, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None}; K_med sobre [(2, 4, 0), (4, 4, 0), (6, 4, 0)]
+
+p4_lesion: ΔK_R frente a azar +3.390; (b) pasa 10/10; PI +0.344 aparece 10/10; latidos por vida 1311
+  K_R       (1, 0, 0): 0.97 · (1, 4, 0): 0.98 · (1, 48, 0): 1.00 · (2, 4, 0): 1.63 · (4, 4, 0): 3.29 · (6, 4, 0): 5.26
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.04 · 0.03 · 0.00 · 0.02 · 0.00 · 0.00
+  demora efectiva media (latidos) 4 · 7 · 51 · 12 · 19 · 26 | W de la muestra aún en lo activo 1.00 · 1.00 · 1.00 · 1.00 · 1.00 · 0.67
+  K_R/k     (1, 0, 0): 0.971 · (1, 4, 0): 0.977 · (1, 48, 0): 1.000 · (2, 4, 0): 0.817 · (4, 4, 0): 0.823 · (6, 4, 0): 0.877
+  C_carga +0.048 (aparece 10, no aparece 0, sin potencia 0); C_demora +0.150 (aparece 10, no aparece 0, sin potencia 0); (c): aparece 10, no aparece 0, sin potencia 0
+  carga 6 por orden de recogida 0.84 0.94 0.94 0.96 0.98 1.00

@@ -1,0 +1,10 @@
+rds_ida_5110 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5110 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5111 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5111 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5112 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5112 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5113 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5113 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5114 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5114 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5115 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5115 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5116 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5116 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5117 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5117 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5118 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5118 --vidas 12 --plazo-logico 40 --variante-reservada
+rds_ida_5119 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 5119 --vidas 12 --plazo-logico 40 --variante-reservada

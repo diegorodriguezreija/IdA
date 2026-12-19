@@ -163,11 +163,23 @@ def bloques_reservados_rd() -> Dict[str, range]:
     return salida
 
 
+def bloque_reservado_sucesos() -> range:
+    """El bloque reservado de la respuesta demorada con sucesos interpuestos (fase 2, paso 3; solo MiniGrid), que también
+    lanza ``laboratorio_rd.py``: aquí solo se protege."""
+    with open(os.path.join(DIR_PRUEBAS, "respuesta_demorada_sucesos.json"), encoding="utf-8") as f:
+        s0, s1 = json.load(f)["variante_reservada"]["semillas"]
+    return range(int(s0), int(s1) + 1)
+
+
 def validar_semilla(prueba: str, semilla: int, variante: bool, mundo: str = "minigrid",
                     eleccion: bool = False) -> Optional[str]:
     """None si la semilla vale; si no, el motivo. Un bloque reservado solo vale con su mundo, su prueba y la variante."""
     if semilla in GASTADAS or any(semilla in r for r in BLOQUES_RESERVADOS.values()):
         return f"la semilla {semilla} está gastada o reservada para MiniGrid (evaluar_minigrid.py)"
+    r_s = bloque_reservado_sucesos()
+    if semilla in r_s:
+        return (f"las semillas {r_s.start} a {r_s.stop - 1} son de la variante reservada de «respuesta_demorada_sucesos» "
+                f"en «minigrid» (laboratorio_rd.py)")
     for m, r in bloques_reservados_rd().items():
         if semilla in r:
             return (f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «respuesta_demorada» en «{m}» "

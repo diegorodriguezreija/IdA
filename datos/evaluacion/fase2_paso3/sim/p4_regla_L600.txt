@@ -1,0 +1,17 @@
+aparato ep; réplicas 10; vidas 120; celdas [(2, 4, 0), (2, 600, 0), (2, 4, 5), (2, 600, 5), (4, 4, 5), (4, 600, 5)]; {'L': 600.0, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None}; K_med sobre [(2, 600, 5), (4, 600, 5)]
+
+p4: ΔK_R frente a main +1.710; (b) pasa 10/10; PI +0.394 aparece 10/10; latidos por vida 8814
+  K_R       (2, 4, 0): 1.57 · (2, 600, 0): 1.26 · (2, 4, 5): 1.52 · (2, 600, 5): 1.28 · (4, 4, 5): 2.98 · (4, 600, 5): 2.16
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.08 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 608 · 57 · 608 · 65 · 616 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.162; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar +0.005
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 108, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 91, máx 116, > 150: 0.000
+
+p4_lesion: ΔK_R frente a main -0.005; (b) pasa 0/10; PI +0.085 aparece 10/10; latidos por vida 8797
+  K_R       (2, 4, 0): 1.44 · (2, 600, 0): 1.04 · (2, 4, 5): 1.64 · (2, 600, 5): 0.01 · (4, 4, 5): 3.20 · (4, 600, 5): 0.00
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.27 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 608 · 57 · 608 · 64 · 615 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.807; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar +0.008
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 103, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 88, máx 117, > 150: 0.000

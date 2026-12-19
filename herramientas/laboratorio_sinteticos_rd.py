@@ -26,6 +26,10 @@ Saben si una W alimentó por el Efecto (la alimentación sube).
 - Al terminar, vuelven al inicio mirando al norte y esperan.
 
 El tiempo de los modelos (``decaimiento``) es el número de pasos dados.
+
+**Con sucesos interpuestos** (fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.2): ``AgenteRDSucesos``
+recoge también los operandos de la otra clase (X) y, si uno alimenta, se lo dice al modelo (``suceso``). Para los modelos
+con capacidad es una entrada más, con una clave distinta de las de W; los demás no la usan.
 """
 
 import math
@@ -58,6 +62,9 @@ class SinMemoria:
 
     def comer(self, p: int, t: float) -> None:
         pass
+
+    def suceso(self, p: int, t: float) -> None:
+        """Comió de la otra clase (X) en ``p``."""
 
     def falla_muestra(self) -> bool:
         return self.rng.random() < P_FALLO
@@ -154,14 +161,32 @@ class Capacidad(SinMemoria):
     def __init__(self, rng: random.Random, c: int) -> None:
         super().__init__(rng)
         self.c = c
-        self.alm: List[int] = []
+        self.alm: List[int] = []                   # las de la otra clase (``suceso``), como −1 − p
 
     def comer(self, p: int, t: float) -> None:
         self.alm = [x for x in self.alm if x != p] + [p]
         del self.alm[:-self.c]
 
+    def suceso(self, p: int, t: float) -> None:
+        self.comer(-1 - p, t)
+
     def recordadas(self, t: float) -> List[int]:
-        return list(reversed(self.alm))
+        return [x for x in reversed(self.alm) if x >= 0]
+
+
+class Horizonte(SinMemoria):
+    """Recuerda todo lo comido hace ``h`` pasos o menos, lo más reciente primero; después, nada."""
+
+    def __init__(self, rng: random.Random, h: float) -> None:
+        super().__init__(rng)
+        self.h = h
+        self.mem: Dict[int, float] = {}
+
+    def comer(self, p: int, t: float) -> None:
+        self.mem[p] = t
+
+    def recordadas(self, t: float) -> List[int]:
+        return [p for tp, p in sorted(((tp, p) for p, tp in self.mem.items() if t - tp <= self.h), reverse=True)]
 
 
 class Decaimiento(SinMemoria):
@@ -230,6 +255,9 @@ class Motivado:
         self.b.comer(p, t)
         self.v += self.ALFA_M * (1 - self.v)
 
+    def suceso(self, p: int, t: float) -> None:
+        self.b.suceso(p, t)
+
     def falla_muestra(self) -> bool:
         return self.b.rng.random() < P_FALLO + 0.2 * (1 - self.v)
 
@@ -246,14 +274,15 @@ class Motivado:
         return self.b.orden(t)
 
 
-def modelo(nombre: str, rng: random.Random, tau: float, criterio: str) -> Any:
+def modelo(nombre: str, rng: random.Random, tau: float, criterio: str, horizonte: float = 150.0) -> Any:
     fab = {
         "sin_memoria": lambda: SinMemoria(rng), BASE_RD: lambda: SinMemoria(rng),
         "busqueda": lambda: Busqueda(rng), "busqueda_rotatoria": lambda: BusquedaRotatoria(rng),
         "un_lugar": lambda: UnLugar(rng), "interferencia": lambda: Interferencia(rng),
         "perfecta": lambda: Perfecta(rng), "perfecta_lapsos": lambda: Perfecta(rng, 0.1),
         "decaimiento": lambda: Decaimiento(rng, tau), "capacidad_2": lambda: Capacidad(rng, 2),
-        "capacidad_4": lambda: Capacidad(rng, 4), "motiv_nulo": lambda: Motivado(SinMemoria(rng)),
+        "capacidad_4": lambda: Capacidad(rng, 4), "capacidad_12": lambda: Capacidad(rng, 12),
+        "horizonte": lambda: Horizonte(rng, horizonte), "motiv_nulo": lambda: Motivado(SinMemoria(rng)),
         "motiv_cap2": lambda: Motivado(Capacidad(rng, 2)), "motiv_cap4": lambda: Motivado(Capacidad(rng, 4)),
         "ruido_cap2": lambda: CapacidadRuido(rng, 2, 0.3, criterio),
         "ruido_cap4": lambda: CapacidadRuido(rng, 4, 0.3, criterio),
@@ -484,10 +513,50 @@ class AgenteRD:
                     self.objetivos = []
 
 
+class AgenteRDSucesos(AgenteRD):
+    """El agente con sucesos interpuestos: lo que está a la vista es de una clase cada vez (W o X). Un X en una vista
+    completa es un suceso (o un previo de X): lo recoge, salvo fallo, y no toca el ensayo del modelo."""
+
+    def __init__(self, mem: Any, rng: random.Random, camino: Any, clase_w: str, clase_x: str) -> None:
+        super().__init__(mem, rng, camino)
+        self.clase_w, self.clase_x = clase_w, clase_x
+
+    def actuar(self, obs: Any) -> str:
+        vistas = {e.clase for e in obs.entidades} & {self.clase_w, self.clase_x}
+        if vistas:
+            clase = self.clase_w if self.clase_w in vistas else self.clase_x
+            if clase != self.camino.clase:
+                self._cerrar()
+                self.camino.clase = clase
+        return super().actuar(obs)
+
+    def _abrir(self, vistas: Set[int]) -> None:
+        if self.camino.clase == self.clase_w:
+            super()._abrir(vistas)
+            return
+        self.estado, self.esperadas, self.elegidas = "suceso", set(vistas), set()
+        self.objetivos = [p for p in sorted(vistas) if self.rng.random() >= P_FALLO]
+
+    def efecto(self, prim: str, ef: Any) -> None:
+        if self.estado != "suceso":
+            super().efecto(prim, ef)
+            return
+        i, self._objetivo = self._objetivo, None
+        if i is None or not self.camino.es_eleccion(prim):
+            return
+        self.elegidas.add(i)
+        self.esperadas.discard(i)
+        if float((ef.delta or {}).get("alimentacion", 0.0)) > 0.0:
+            self.mem.suceso(i, self.t)
+
+
 def agente_rd(nombre: str, espec: Dict[str, Any], rng: random.Random, mundo: str) -> AgenteRD:
     """El sintético ``nombre`` con los parámetros de la especificación (``sinteticos``: ``tau_decaimiento`` y el
     ``criterio`` de ``ruido_cap``) y el camino del mundo."""
     s = espec["sinteticos"]
     clase = str(espec["mundo"]["clase_w"])
     camino: Any = CaminoCamaraRD(clase) if mundo == "camara" else CaminoLaboratorioRD(clase)
-    return AgenteRD(modelo(nombre, rng, float(s["tau_decaimiento"]), str(s["criterio"])), rng, camino)
+    mem = modelo(nombre, rng, float(s["tau_decaimiento"]), str(s["criterio"]), float(s.get("horizonte", 150)))
+    if "clase_x" in espec["mundo"]:                # con sucesos interpuestos (fase 2, paso 3)
+        return AgenteRDSucesos(mem, rng, camino, clase, str(espec["mundo"]["clase_x"]))
+    return AgenteRD(mem, rng, camino)

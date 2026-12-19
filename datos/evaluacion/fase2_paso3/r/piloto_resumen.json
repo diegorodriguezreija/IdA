@@ -1,0 +1,105 @@
+{
+ "prueba": "respuesta_demorada_sucesos",
+ "hash_especificacion": "135b6d4d30c8ed630c231759a5d170a91746c5a83a18a9aeda0d0e6716dde8b9",
+ "variante_reservada": false,
+ "base": "base",
+ "agentes": {
+  "ida": {
+   "vidas": 30,
+   "umbral_b": 1.25,
+   "celdas": {
+    "2,4,0": 1.5524,
+    "2,330,0": 1.181,
+    "2,4,+": 0.0159,
+    "2,330,+": 0.0952,
+    "4,4,+": -0.01,
+    "4,330,+": -0.03
+   },
+   "anulados": {
+    "2,4,0": 0.0583,
+    "2,330,0": 0.0417,
+    "2,4,+": 0.025,
+    "2,330,+": 0.05,
+    "4,4,+": 0.0,
+    "4,330,+": 0.0
+   },
+   "omisiones": {
+    "2,4,0": 0.0,
+    "2,330,0": 0.0,
+    "2,4,+": 0.0,
+    "2,330,+": 0.0,
+    "4,4,+": 0.0,
+    "4,330,+": 0.0
+   },
+   "censuradas": {
+    "2,4,0": 0.0,
+    "2,330,0": 0.0,
+    "2,4,+": 0.0,
+    "2,330,+": 0.0,
+    "4,4,+": 0.0,
+    "4,330,+": 0.0
+   },
+   "max_anulados": 0.0583,
+   "cuenta_para_hito": {
+    "2,4,0": true,
+    "2,330,0": true,
+    "2,4,+": true,
+    "2,330,+": true,
+    "4,4,+": true,
+    "4,330,+": true
+   },
+   "b_cortas": {
+    "n": 30,
+    "delta_media": 0.0928,
+    "ic95": [
+     -0.0417,
+     0.2273
+    ],
+    "p_menos_U": 2e-06,
+    "pasa": false
+   },
+   "b_largas": {
+    "n": 30,
+    "delta_media": 0.1187,
+    "ic95": [
+     -0.0286,
+     0.2659
+    ],
+    "p_menos_U": 2e-06,
+    "pasa": false
+   },
+   "disociacion": {
+    "n": 30,
+    "media": -0.0173,
+    "ic95": [
+     -0.0782,
+     0.0435
+    ],
+    "p": 0.715584,
+    "dentro_margen": true,
+    "margen": 0.1,
+    "veredicto": "no aparece"
+   },
+   "pi": {
+    "n": 30,
+    "media": 0.0038,
+    "ic95": [
+     -0.0166,
+     0.0242
+    ],
+    "p": 0.730342,
+    "dentro_margen": true,
+    "margen": 0.1,
+    "veredicto": "no aparece"
+   },
+   "sesgo_sucesos": 0.0217,
+   "valor_W": {
+    "n": 699,
+    "media": 0.6145,
+    "bajo_0.5": 0.1803
+   }
+  }
+ },
+ "replicas": {},
+ "latidos_cortados": 0
+}

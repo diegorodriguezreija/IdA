@@ -1,0 +1,25 @@
+camara_apetito_especifico_ida_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+camara_apetito_especifico_ida_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_elec_ida_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_elec_ida_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_elec_sinr2_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_elec_sinr2_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_ida_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_ida_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_ref_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+camara_extincion_ref_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+camara_instinto_ida_31: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+camara_instinto_ida_32: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+camara_olvido_ida_31: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+camara_olvido_ida_32: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_elec_ida_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_elec_ida_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_elec_sinr2_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_elec_sinr2_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_ida_31: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_ida_32: 120/120 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_ref_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+extincion_ref_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+olvido_ida_31: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+olvido_ida_32: 90/90 vidas idénticas; cortados 0, 0; misma especificación True
+TOTAL: 2160/2160

@@ -1,0 +1,19 @@
+cam_ape_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ape_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+cam_elec_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_elec_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ext_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ext_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ins_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ins_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_olv_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_olv_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+mg_elec_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_elec_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_ext_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_ext_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_ins_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_ins_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+mg_olv_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+mg_olv_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+TOTAL: 600/600

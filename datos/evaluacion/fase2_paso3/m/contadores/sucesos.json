@@ -1,0 +1,31 @@
+{
+ "lugares": 423,
+ "destino": 84,
+ "cosa": 751,
+ "recordadas": 269,
+ "compite_nulo": 274,
+ "umbral": 0,
+ "latidos": 16636,
+ "suceso_nulo": 82,
+ "suceso_valioso": 582,
+ "caducados_o_desplazados": 642,
+ "maximo_guardados": 21,
+ "argumentos": [
+  "ejecutar",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "3",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--mundo",
+  "minigrid",
+  "--prueba",
+  "respuesta_demorada_sucesos",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/131753003380/scratchpad/cont/s.json"
+ ]
+}

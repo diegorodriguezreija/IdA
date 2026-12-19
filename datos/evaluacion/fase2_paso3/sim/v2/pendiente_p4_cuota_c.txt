@@ -1,0 +1,1 @@
+p4_cuota_c: 100 réplicas × 120 vidas; pendiente media -0.0419 por unidad de carga (réplicas de -0.0526 a -0.0274); semianchura del intervalo del 99 % ±0.0138; pasa 100/100

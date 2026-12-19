@@ -1,0 +1,10 @@
+100 réplicas × 120 vidas; (b) frente a la base sin memoria; celdas [[2, 4, 0], [2, 330, 0], [2, 4, 1], [2, 330, 1], [4, 4, 1], [4, 330, 1]]
+sin_memoria      b_cortas: ΔK_R -0.00, pasa 0/100, esperado no | b_largas: ΔK_R -0.00, pasa 0/100, esperado no
+busqueda         b_cortas: ΔK_R -0.00, pasa 0/100, esperado no | b_largas: ΔK_R -0.01, pasa 0/100, esperado no
+un_lugar         b_cortas: ΔK_R +1.00, pasa 0/100, esperado no | b_largas: ΔK_R +1.00, pasa 0/100, esperado no
+motiv_nulo       b_cortas: ΔK_R +0.00, pasa 0/100, esperado no | b_largas: ΔK_R -0.01, pasa 0/100, esperado no
+capacidad_4      b_cortas: ΔK_R -0.00, pasa 0/100, esperado no | b_largas: ΔK_R -0.01, pasa 0/100, esperado no
+capacidad_12     b_cortas: ΔK_R +3.00, pasa 100/100, esperado sí | b_largas: ΔK_R +3.00, pasa 100/100, esperado sí
+horizonte        b_cortas: ΔK_R +3.00, pasa 100/100, esperado sí | b_largas: ΔK_R -0.00, pasa 0/100, esperado no
+perfecta         b_cortas: ΔK_R +3.00, pasa 100/100, esperado sí | b_largas: ΔK_R +3.00, pasa 100/100, esperado sí
+perfecta_lapsos  b_cortas: ΔK_R +2.70, pasa 100/100, esperado sí | b_largas: ΔK_R +2.70, pasa 100/100, esperado sí

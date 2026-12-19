@@ -1,0 +1,18 @@
+cam_ext_31 laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+cam_elec_31 laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+cam_olv_31 laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+cam_ape_31 laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+cam_ins_31 laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 31 --vidas 10 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_31.json --plazo-logico 40
+mg_ext_31 laboratorio.py ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+mg_elec_31 laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+mg_olv_31 laboratorio.py ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+mg_ins_31 laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 31 --vidas 10 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_31.json --plazo-logico 40
+cam_ext_32 laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+cam_elec_32 laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+cam_olv_32 laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+cam_ape_32 laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+cam_ins_32 laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --vidas 10 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_32.json --plazo-logico 40
+mg_ext_32 laboratorio.py ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+mg_elec_32 laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+mg_olv_32 laboratorio.py ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+mg_ins_32 laboratorio.py ejecutar --mundo minigrid --prueba instinto --agente ida --semilla 32 --vidas 10 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_minigrid_leg_32.json --plazo-logico 40

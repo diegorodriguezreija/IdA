@@ -1,0 +1,202 @@
+{
+ "prueba": "respuesta_demorada_sucesos",
+ "regla": "Fase 2, paso 3: respuesta demorada con sucesos interpuestos de otra clase entre la muestra y la respuesta (la capacidad de la memoria de trabajo queda superada)",
+ "diseno": "datos/evaluacion/fase2_paso3/DISENO.md, B.2, B.4 y B.5",
+ "referentes": [
+  "Olton y Samuelson (1976), laberinto radial: fase forzada (autores, año y procedimiento verificados por fuentes secundarias; título y revista sin verificar, condición 0g)",
+  "Olton y Schlosberg (1978), win-shift frente a win-stay en ratas jóvenes (J. Comp. Physiol. Psychol., 92(4), 609-618)",
+  "Dunnett (1985), igualación demorada a la posición con palancas retráctiles (precedente, no el diseño)",
+  "Clayton y Dickinson (1998): qué, dónde y cuándo, en arrendajos que recuperan comida escondida (verificada en DISENO.md)"
+ ],
+ "mundo": {
+  "entorno": "IdA-Lab-RespuestaDemorada-v0",
+  "comer": "toggle",
+  "clase_w": "caja",
+  "clase_x": "bola",
+  "config": {
+   "forma": "caja",
+   "color": "purple",
+   "reflejado": false,
+   "ventana": [
+    26,
+    8
+   ],
+   "intervalo": 4,
+   "previos": 8,
+   "bloques": 4,
+   "racion": 0.32,
+   "gasto": 0.04,
+   "nivel_fijado": 20.0,
+   "cota_traslado": 12,
+   "agent_view_size": 9,
+   "forma_sucesos": "bola",
+   "demora_larga": 330,
+   "celdas_sucesos": [
+    [
+     2,
+     4,
+     0
+    ],
+    [
+     2,
+     330,
+     0
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     2,
+     330,
+     1
+    ],
+    [
+     4,
+     4,
+     1
+    ],
+    [
+     4,
+     330,
+     1
+    ]
+   ],
+   "sucesos": [
+    5,
+    0
+   ],
+   "min_valiosos": 4,
+   "demora_tras_sucesos": 4,
+   "mantenimiento": 50,
+   "previos_x": 8
+  },
+  "geometria": "Sala 11×7; inicio (5,5) mirando al norte; posiciones (5+dx, 5−(4−|dx|)), dx = −4…4; interior de 16 casillas a distancia < 4 del inicio; todo lo demás es pared. Reubicación por traslado pasivo de una casilla por Actuación (nota del implementador, 0bis)."
+ },
+ "vidas": {
+  "semillas": [
+   31,
+   32
+  ],
+  "vidas_por_semilla": 60,
+  "emparejamiento": "la vida k usa Azar(semilla).derivar(k) como semilla del aparato (el mismo horario y las mismas posiciones para todos los agentes); el sintético usa su derivación 7 y la base pareada (sin_memoria) la 8"
+ },
+ "replicas": {
+  "n": 5,
+  "derivacion": "réplica r (0..4) de la semilla s: Azar(Azar(s).derivar(1000000 + r).semilla); su vida k, .derivar(k)."
+ },
+ "ida": {
+  "arquetipo": "Equilibrado",
+  "plazo_logico": 40,
+  "latidos_por_paso": 20
+ },
+ "estadistica": {
+  "alfa": 0.01,
+  "medida_principal": "K_R",
+  "umbral_b": 1.25,
+  "margen_pi": 0.1,
+  "margen_disociacion": 0.1,
+  "max_anulados_celda": 0.2,
+  "max_censuradas_celda": 0.1,
+  "validez_main": {
+   "con_sucesos_menor_que": 0.25,
+   "sin_sucesos_larga_mayor_que": 0.5
+  },
+  "prueba": "Wilcoxon de rangos con signo (bilateral, zero_method wilcox) por vida; IC t de la media"
+ },
+ "sinteticos": {
+  "agentes": [
+   "sin_memoria",
+   "busqueda",
+   "un_lugar",
+   "motiv_nulo",
+   "capacidad_4",
+   "capacidad_12",
+   "horizonte",
+   "perfecta",
+   "perfecta_lapsos"
+  ],
+  "base": "base",
+  "horizonte": 150,
+  "tau_decaimiento": 60.0,
+  "criterio": "cercania",
+  "p_fallo": 0.01,
+  "omision": 0.05
+ },
+ "esperado": {
+  "nota": "Veredicto de (b) frente a la base sin memoria, en las celdas cortas y largas con sucesos (DISENO.md, B.2). Tasas simuladas con estos modelos: datos/evaluacion/fase2_paso3/sim/sinteticos_rds.txt.",
+  "minimo_replicas": 4,
+  "b_cortas": {
+   "sin_memoria": false,
+   "busqueda": false,
+   "un_lugar": false,
+   "motiv_nulo": false,
+   "capacidad_4": false,
+   "capacidad_12": true,
+   "perfecta": true,
+   "perfecta_lapsos": true,
+   "horizonte": true
+  },
+  "b_largas": {
+   "sin_memoria": false,
+   "busqueda": false,
+   "un_lugar": false,
+   "motiv_nulo": false,
+   "capacidad_4": false,
+   "capacidad_12": true,
+   "perfecta": true,
+   "perfecta_lapsos": true,
+   "horizonte": false
+  }
+ },
+ "variante_reservada": {
+  "semillas": [
+   5110,
+   5119
+  ],
+  "cambios": {
+   "config": {
+    "forma": "bola",
+    "forma_sucesos": "caja",
+    "reflejado": true,
+    "demora_larga": 380,
+    "celdas_sucesos": [
+     [
+      2,
+      4,
+      0
+     ],
+     [
+      2,
+      380,
+      0
+     ],
+     [
+      2,
+      4,
+      1
+     ],
+     [
+      2,
+      380,
+      1
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      4,
+      380,
+      1
+     ]
+    ]
+   },
+   "clase_w": "bola",
+   "clase_x": "caja"
+  },
+  "descripcion": "W = «bola», sucesos = «caja», semidiamante reflejado (inicio arriba, mirando al sur), demora larga de 380 pasos."
+ }
+}
