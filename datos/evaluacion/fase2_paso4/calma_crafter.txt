@@ -1,0 +1,3 @@
+Presupuesto:   5000 pasos del entorno en 22 episodios (semilla base 31); 4849 latidos, 1.0311 primitivas por latido
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+latidos despierto 4675; afectos {'CURIOSIDAD': 0.466, 'ALERTA': 0.267, 'PANICO': 0.203, 'CALMA': 0.037, 'MIEDO': 0.025, 'CANSANCIO': 0.003}; en calma con menos de la mitad de la potencia: 0; sucesos {'valioso': 62, 'dañino': 12, 'nulo': 7}; espera hasta la calma p50 23, p90 118, sin llegar 33 de 81; vidas 22

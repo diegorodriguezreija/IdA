@@ -239,7 +239,7 @@ Tasas simuladas (20 réplicas, `sim/sinteticos_p4.txt`): todos los veredictos, a
 
 1. **El control de la selección:** sustituir el de B.4 por el propuesto.
 2. **Las celdas de la selección:** dos (aparato actual) o tres (recomendado).
-3. **El margen de (b):** medir con 240 vidas y 9/10, o más vidas. No se ha simulado con más de 240.
+3. **El margen de (b):** medir con 240 vidas y 9/10, o más vidas. Añadido después, sin ver datos de IdA con el paso 4: con 360 pasa 10/10 (`sim/potencia_b.txt`).
 4. **La lectura de la regla de los vacíos** (B.2).
 5. **La cámara:** sus errores en las cargas 1 y 2 son de atención, no de memoria. ¿Se sigue informando su interferencia proactiva?
 

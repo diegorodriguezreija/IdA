@@ -1,0 +1,13 @@
+R2 cumple: True ; latidos cortados 0
+sin_memoria       b_cortas -0.01, 5/5 (no) | b_largas -0.01, 5/5 (no) | disociacion +1.00, 5/5 (no) | seleccion -0.94, 5/5 (no) | anul. máx 0.0583
+un_lugar          b_cortas +0.99, 5/5 (no) | b_largas +1.01, 5/5 (no) | disociacion +1.00, 5/5 (no) | seleccion -0.56, 5/5 (no) | anul. máx 0.0563
+capacidad_4       b_cortas -0.01, 5/5 (no) | b_largas -0.01, 5/5 (no) | disociacion +1.00, 5/5 (no) | seleccion -0.94, 5/5 (no) | anul. máx 0.05
+horizonte         b_cortas +2.99, 5/5 (sí) | b_largas +0.00, 5/5 (no) | disociacion +0.00, 5/5 (no) | seleccion -0.93, 5/5 (no) | anul. máx 0.0563
+perfecta          b_cortas +2.99, 5/5 (sí) | b_largas +3.00, 5/5 (sí) | disociacion +1.00, 5/5 (sí) | seleccion +0.07, 5/5 (sí) | anul. máx 0.0604
+consolida         b_cortas +2.99, 5/5 (sí) | b_largas +3.00, 5/5 (sí) | disociacion +1.00, 5/5 (sí) | seleccion +0.07, 5/5 (sí) | anul. máx 0.0521
+consolida_azar    b_cortas +2.99, 5/5 (sí) | b_largas +2.81, 5/5 (sí) | disociacion +0.93, 5/5 (sí) | seleccion +0.00, 5/5 (no) | anul. máx 0.0583
+consolida_azar_2  b_cortas +2.99, 5/5 (sí) | b_largas +2.82, 5/5 (sí) | disociacion +0.93, 5/5 (sí) | seleccion +0.00, 5/5 (no) | anul. máx 0.05
+Selección con las tres largas (campo «celdas»):
+  perfecta: +0.146, aparece 5/5
+  consolida: +0.146, aparece 5/5
+  consolida_azar_2: +0.000, aparece 0/5
