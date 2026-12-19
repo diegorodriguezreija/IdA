@@ -27,6 +27,10 @@ se responde (umbrales, sorteos, elegibilidad, fuerza en el Tribunal) es lo de ``
 cuya pieza no se ve entran en el gradiente solo si hay algo deseable a la vista, con su v; sin nada a la vista, decide
 ``RecordarComida``. Solo NUTRITIVO en este paso (no ``recurso``).
 
+**Los episodios** (memoria episódica; fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.3 y D3): la sección
+«episodios» (su dueño es ``MemoriaEpisodica``) entra por los mismos sitios y con las mismas condiciones. La a de una pieza
+es el máximo de la de trabajo y la episódica. Ordena y no toca el umbral.
+
 Las distancias y las posiciones las da el cuerpo (``Contexto.espacio``): la propia, de la ubicación; las de lo visto,
 de ``datos["pos"]``. Corre antes de ``Saliencia`` (que es integradora). Coste lineal en lo percibido (más lo nutritivo a
 la vista por cada lugar contiguo).
@@ -45,6 +49,7 @@ from typing import Any, Collection, Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria.activo import Activo
+from ida.nucleo.memoria.episodios import Episodios
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 
@@ -102,22 +107,42 @@ class Valoracion(Componente):
         return almacen if isinstance(almacen, Activo) and len(almacen) else None
 
     @classmethod
+    def _episodicas(cls, ctx: Contexto) -> Dict[str, Tuple[str, float, Any]]:
+        """Los episodios de NUTRITIVO que compiten en este latido (lectura libre, D7; ``Episodios.activaciones``):
+        id -> (clase, activación, posición recordada); vacío sin la sección o sin sucesos."""
+        if not ctx.memoria.tiene_seccion("episodios"):
+            return {}
+        almacen = ctx.memoria.seccion("episodios")
+        if not isinstance(almacen, Episodios) or not len(almacen):
+            return {}
+        vistas = {p.id: str(p.carga.get("clase", "")) for p in ctx.onda.ev("Exterocepcion").values()}
+        return almacen.activaciones(Relacion.NUTRITIVO, vistas, ctx.latido, lambda c: cls.cree(ctx, c, Relacion.NUTRITIVO))
+
+    @classmethod
     def activas(cls, ctx: Contexto) -> Dict[str, Tuple[str, float]]:
-        """Lo activo de NUTRITIVO: id -> (clase, activación en este latido); vacío sin la sección."""
+        """Lo recordado de NUTRITIVO, de trabajo o episódico: id -> (clase, la mayor activación en este latido); vacío sin
+        las secciones."""
         almacen = cls._almacen(ctx)
-        return almacen.activaciones(Relacion.NUTRITIVO, ctx.latido) if almacen is not None else {}
+        activas = almacen.activaciones(Relacion.NUTRITIVO, ctx.latido) if almacen is not None else {}
+        for id, (clase, a, _) in cls._episodicas(ctx).items():
+            if id not in activas or activas[id][0] != clase or activas[id][1] < a:
+                activas[id] = (clase, a)
+        return activas
 
     @classmethod
     def recordadas(cls, ctx: Contexto, vistas: Collection[str]) -> List[Tuple[str, str, Any, float, float]]:
         """El lector del índice por relación (``datos/evaluacion/fase2_paso2/DISENO.md``, H.13 y H.14): lo activo de
         NUTRITIVO cuya pieza no está entre ``vistas`` y se ha vuelto a ver desde su último efecto (la marca reaferente),
         como (id, clase, posición recordada, v, a): v, el valor sin la memoria (el umbral), y a, la activación (el orden).
-        Vacío sin la sección o con ``MemoriaTrabajo.ACTIVA`` apagado (el dueño no registra nada)."""
+        Suma los episodios con la misma marca (fase 2, paso 3), con la mayor de las dos activaciones. Vacío sin las secciones
+        o con ``MemoriaTrabajo.ACTIVA`` y ``MemoriaEpisodica.ACTIVA`` apagados (sus dueños no registran nada)."""
         almacen = cls._almacen(ctx)
-        if almacen is None:
-            return []
+        todas = almacen.recordadas(Relacion.NUTRITIVO, vistas, ctx.latido) if almacen is not None else {}
+        for id, (clase, a, pos) in cls._episodicas(ctx).items():
+            if id not in vistas and pos is not None and (id not in todas or todas[id][1] < a):
+                todas[id] = (clase, a, pos)
         fuera = []
-        for id, (clase, a, pos) in almacen.recordadas(Relacion.NUTRITIVO, vistas, ctx.latido).items():
+        for id, (clase, a, pos) in todas.items():
             v = cls.VALOR_NUTRITIVO if cls.cree(ctx, clase, Relacion.NUTRITIVO) else 0.0
             fuera.append((id, clase, tuple(pos), v, a))
         return fuera

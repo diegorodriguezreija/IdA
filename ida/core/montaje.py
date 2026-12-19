@@ -21,6 +21,7 @@ from ida.core.actuar.actuador import Actuador
 from ida.core.actuar.tribunal import Tribunal
 from ida.core.memoria.consolidacion import Consolidacion
 from ida.core.memoria.localizacion import Localizacion
+from ida.core.memoria.memoria_episodica import MemoriaEpisodica
 from ida.core.memoria.memoria_trabajo import MemoriaTrabajo
 from ida.core.regulacion import Regulacion
 from ida.core.sentir.ambiente import Ambiente
@@ -57,7 +58,7 @@ def montar(org: "Organismo") -> None:
     org.regulacion.sistema = "CORE"
     # CORE.Memoria (D6, D7): los Componentes del Core que solo aprenden, fuera de los módulos (exentos de atención y de la
     # guillotina), en todos los mundos; el Core los llama en su fase de plasticidad
-    org.memoria_core = [Localizacion(), Consolidacion(), MemoriaTrabajo()]
+    org.memoria_core = [Localizacion(), Consolidacion(), MemoriaTrabajo(), MemoriaEpisodica()]
     for c in org.memoria_core:
         c.sistema = "CORE"
     org.tribunal = Tribunal()

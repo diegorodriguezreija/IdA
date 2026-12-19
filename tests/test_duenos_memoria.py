@@ -35,6 +35,7 @@ SECCIONES: Dict[str, Tuple[FrozenSet[str], FrozenSet[str], FrozenSet[str]]] = {
     "requisitos": (frozenset({"ida/s3/interpretar/requisito.py"}), frozenset({"aprender_requisito", "registrar_meta"}),
                    frozenset({"requisitos", "intentos", "claves_inventario", "metas", "fallos_seguidos"})),
     "activo": (frozenset({"ida/core/memoria/memoria_trabajo.py"}), frozenset(), frozenset()),   # fase 2, paso 2
+    "episodios": (frozenset({"ida/core/memoria/memoria_episodica.py"}), frozenset(), frozenset()),   # fase 2, paso 3
 }
 
 # Escritura delegada -> ficheros del dueño y de los autores admitidos (D7, tabla de escrituras delegadas)

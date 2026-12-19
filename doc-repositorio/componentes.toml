@@ -117,6 +117,18 @@ analogo = { es = "Memoria de trabajo: la actividad persistente de la corteza pre
 descripcion = { es = "Recuerda, durante un rato, qué cosas concretas acaban de alimentarlo (hasta cuatro, las más recientes), para que esas valgan más que otras iguales; las olvida si dejan de alimentarlo o al dormir.", en = "For a while, it remembers which particular things have just fed it (up to four, the most recent), so that those are worth more than identical ones; it forgets them if they stop feeding it or when it sleeps." }
 
 [[componente]]
+nombre = "MemoriaEpisodica"
+tipo = "componente"
+clase = "general"
+destino = "CORE.Memoria"
+hoy = "CORE.Memoria"
+decision = "D7"
+aprende = true
+nota = "Fase «general» (ida/core/memoria/memoria_episodica.py; fase 2, paso 3): dueño de la sección «episodios» de la Memoria (ida/nucleo/memoria/episodios.py), cada suceso con su pieza, su posición, su latido y su resultado; caduca a los 150 latidos y sobrevive al sueño. La lee Valoracion, para el orden entre candidatos. Ablación: MemoriaEpisodica.ACTIVA"
+analogo = { es = "Memoria de tipo episódico: recordar con una sola experiencia qué, dónde y cuándo, como los arrendajos que recuperan comida escondida (Clayton y Dickinson)", en = "Episodic-like memory: remembering what, where and when after a single experience, as in scrub jays recovering cached food (Clayton and Dickinson)" }
+descripcion = { es = "Guarda cada cosa que le pasa al actuar sobre algo: qué era, dónde estaba, cuándo fue y si lo alimentó, no le sirvió o le hizo daño; entre cosas iguales prefiere las que lo alimentaron hace menos, y lo olvida al cabo de un rato.", en = "It stores everything that happens when it acts on something: what it was, where it was, when, and whether it fed it, was useless or hurt it; among identical things it prefers those that fed it most recently, and it forgets after a while." }
+
+[[componente]]
 nombre = "Tribunal"
 tipo = "componente"
 clase = "general"
