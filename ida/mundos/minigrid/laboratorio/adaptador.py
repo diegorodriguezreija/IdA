@@ -80,6 +80,8 @@ class MundoLaboratorio(MundoMiniGrid):
         empezar = getattr(base, "empezar_actuacion", None)
         if empezar is not None:
             empezar(self._comedero_a_la_vista())
+        if getattr(base, "respuesta_demorada", False):
+            base.comer_en_actuacion = self.comer in primitivas      # ninguna fijación cae en esta Actuación (F2-10)
         efecto = super().ejecutar_primitivas(primitivas)
         if getattr(base, "respuesta_demorada", False):
             for delta in base.ultimo_traslado:    # el desplazamiento pasivo, transducido a la odometría (D22)

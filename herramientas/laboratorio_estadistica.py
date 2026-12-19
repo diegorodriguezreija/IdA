@@ -898,6 +898,121 @@ def _media(xs: Sequence[float]) -> Optional[float]:
     return sum(xs) / len(xs) if xs else None
 
 
+def rd_pendiente(y2: Optional[float], y4: Optional[float], y6: Optional[float]) -> Optional[float]:
+    """La pendiente por mínimos cuadrados de K/k sobre las cargas 2, 4 y 6 (demora 4), por unidad de carga (fase 2, paso
+    3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.7). Con cargas equidistantes es (y6 − y2)/4: la 4 no pesa. None si
+    falta alguna."""
+    if y2 is None or y4 is None or y6 is None:
+        return None
+    return (y6 - y2) / 4
+
+
+def rd_resumen_pendiente(xs: Sequence[float], alfa: float) -> Dict[str, Any]:
+    """La puerta de la pendiente: media negativa y p < α (Wilcoxon), siempre con su intervalo."""
+    if len(xs) < 2:
+        return {"n": len(xs), "media": _r(_media(xs)), "ic95": None, "p": None, "pasa": None}
+    media, lo, hi = ic_media(xs)
+    p = wilcoxon(xs)
+    return {"n": len(xs), "media": _r(media, 5), "ic95": [_r(lo, 5), _r(hi, 5)], "p": _r(p, 6),
+            "pasa": bool(p < alfa and media < 0)}
+
+
+# --- con sucesos interpuestos (fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.2 y B.5)
+def _clave_rds(k: int, d: int, x: Any) -> str:
+    return f"{int(k)},{int(d)},{'+' if x else '0'}"
+
+
+def rds_grupos(celdas: Sequence[Sequence[int]]) -> Dict[str, List[str]]:
+    """Las celdas con sucesos, cortas y largas: las que deciden el paso 3 y las que deciden el paso 4."""
+    con = [(int(k), int(d)) for k, d, x in celdas if x]
+    corta = min(d for _, d in con)
+    return {"cortas": [_clave_rds(k, d, 1) for k, d in con if d == corta],
+            "largas": [_clave_rds(k, d, 1) for k, d in con if d != corta]}
+
+
+def rds_vida(ensayos: Sequence[Dict[str, Any]], celdas: Sequence[Sequence[int]], n: int = RD_N) -> Dict[str, Any]:
+    """Las medidas de una vida con sucesos interpuestos: K̄_R por celda (carga, demora, sucesos), su media en las cortas y
+    en las largas, la interferencia proactiva (como ``rd_vida``), la preferencia de los errores por las posiciones que
+    alimentaron en los sucesos, y los recuentos por celda."""
+    claves = [_clave_rds(*c) for c in celdas]
+    pr = [e for e in ensayos if not e["previo"]]
+    out: Dict[str, Any] = {"celdas": {}, "recuento": {}}
+    o_pi = 0
+    e_pi = o_x = e_x = 0.0
+    errores = errores_x = 0
+    for c in claves:
+        es = [e for e in pr if _clave_rds(e["k"], e["d"], e["con_sucesos"]) == c]
+        no_anul = [e for e in es if not e["anulado"]]
+        val = [e for e in no_anul if (e.get("m") or 0) >= 1]
+        out["celdas"][c] = _media([rd_kr(int(e["R"]), int(e["k"]), n) for e in val])
+        out["recuento"][c] = {"ensayos": len(es), "anulados": len(es) - len(no_anul), "no_anulados": len(no_anul),
+                              "omisiones": sum(1 for e in no_anul if e.get("omision")), "validos": len(val),
+                              "censuradas": sum(1 for e in val if e.get("censurada"))}
+        for e in val:
+            cebadas, previas = set(e["cebadas"]), set(e.get("previas") or [])
+            de_x = {int(s["pos"]) for s in e["sucesos"] if s["valioso"] and s["comida"]}
+            elegidas: set = set()
+            for x in e["elecciones"]:
+                p = int(x["pos"])
+                malas = [q for q in range(n) if q not in elegidas and q not in cebadas]
+                if not x["acierto"]:
+                    e_pi += sum(1 for q in malas if q in previas) / len(malas)
+                    o_pi += p in previas
+                    errores += 1
+                    if de_x:
+                        e_x += sum(1 for q in malas if q in de_x) / len(malas)
+                        o_x += p in de_x
+                        errores_x += 1
+                elegidas.add(p)
+    for g, cs in rds_grupos(celdas).items():
+        xs = [out["celdas"][c] for c in cs]
+        out[g] = sum(xs) / len(xs) if xs and None not in xs else None
+    cor, lar = rds_grupos(celdas)["cortas"], rds_grupos(celdas)["largas"]
+    dif = [(out["celdas"][a] - out["celdas"][b]) / int(a.split(",")[0]) for a, b in zip(cor, lar, strict=True)
+           if out["celdas"][a] is not None and out["celdas"][b] is not None]
+    out["disociacion"] = sum(dif) / len(dif) if dif and len(dif) == len(cor) else None
+    out["pi"] = (o_pi - e_pi) / errores if errores else None
+    out["sesgo_sucesos"] = (o_x - e_x) / errores_x if errores_x else None
+    out["valor_W"] = [e["valor_W"] for e in pr if e.get("valor_W") is not None]
+    return out
+
+
+def rds_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[str, Any]]],
+                celdas: Sequence[Sequence[int]], e: Dict[str, Any]) -> Dict[str, Any]:
+    """Las medidas de un agente sobre sus vidas (``rds_vida``) y, con una base pareada por vida, (b): ΔK_R en las celdas
+    cortas con sucesos y en las largas; pasa si Wilcoxon sobre (ΔK_R − U) da p < α con media > 0."""
+    alfa, umbral = float(e["alfa"]), float(e["umbral_b"])
+    claves = [_clave_rds(*c) for c in celdas]
+    res: Dict[str, Any] = {"vidas": len(vidas), "umbral_b": umbral}
+    res["celdas"] = {c: _r(_media([v["celdas"][c] for v in vidas if v["celdas"][c] is not None])) for c in claves}
+
+    def tasa(num: str, den: str) -> Dict[str, Optional[float]]:
+        return {c: _r(sum(v["recuento"][c][num] for v in vidas) / max(1, sum(v["recuento"][c][den] for v in vidas)))
+                for c in claves}
+
+    res["anulados"], res["omisiones"] = tasa("anulados", "ensayos"), tasa("omisiones", "no_anulados")
+    res["censuradas"] = tasa("censuradas", "validos")
+    res["max_anulados"] = max(x or 0.0 for x in res["anulados"].values())
+    res["cuenta_para_hito"] = {c: (res["anulados"][c] or 0.0) <= float(e["max_anulados_celda"])
+                               and (res["censuradas"][c] or 0.0) <= float(e["max_censuradas_celda"]) for c in claves}
+    for g in ("cortas", "largas"):
+        if base is None:
+            continue
+        d = [x[g] - y[g] for x, y in zip(vidas, base, strict=True) if x[g] is not None and y[g] is not None]
+        c = _cmp_rd([x - umbral for x in d], alfa, RD_MARGEN_B)
+        ic = ic_media(d) if len(d) >= 2 else None
+        res["b_" + g] = {"n": len(d), "delta_media": _r(_media(d)), "ic95": [_r(ic[1]), _r(ic[2])] if ic else None,
+                         "p_menos_U": c.get("p"),
+                         "pasa": bool(c.get("p") is not None and c["p"] < alfa and (c.get("media") or 0) > 0)}
+    res["disociacion"] = _cmp_rd([v["disociacion"] for v in vidas if v["disociacion"] is not None], alfa,
+                                 float(e["margen_disociacion"]))
+    res["pi"] = _cmp_rd([v["pi"] for v in vidas if v["pi"] is not None], alfa, float(e["margen_pi"]))
+    res["sesgo_sucesos"] = _r(_media([v["sesgo_sucesos"] for v in vidas if v["sesgo_sucesos"] is not None]))
+    vw = [x for v in vidas for x in v["valor_W"]]
+    res["valor_W"] = {"n": len(vw), "media": _r(_media(vw)), "bajo_0.5": _r(_media([float(x < 0.5) for x in vw]))}
+    return res
+
+
 def rd_vida(ensayos: Sequence[Dict[str, Any]], demora_larga: int, n: int = RD_N) -> Dict[str, Any]:
     """Las medidas de una vida (§3.2): por celda, K̄ y K̄_R de los ensayos válidos (muestra completa y m ≥ 1); K_med
     (media de K̄(k, 4) en k ∈ {2, 4, 6}); (a) K̄(1, 0); C_carga y C_demora en K/k; la interferencia proactiva
@@ -926,6 +1041,7 @@ def rd_vida(ensayos: Sequence[Dict[str, Any]], demora_larga: int, n: int = RD_N)
         alto = (n44 + n64) / 2 if n44 is not None and n64 is not None else None
         out[med]["c_carga"] = (n14 + n24) / 2 - alto if alto is not None and n14 is not None and n24 is not None else None
         out[med]["c_demora"] = n1l - alto if alto is not None and n1l is not None else None
+        out[med]["pendiente"] = rd_pendiente(n24, n44, n64)
     o_pi = 0
     e_pi = 0.0
     errores = 0
@@ -1033,6 +1149,7 @@ def rd_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[str
         cd = _cmp_rd([v[med]["c_demora"] for v in vidas if v[med]["c_demora"] is not None], alfa, RD_MARGEN_C)
         vs = (cc["veredicto"], cd["veredicto"])
         r["c_carga"], r["c_demora"] = cc, cd
+        r["pendiente"] = rd_resumen_pendiente([v[med]["pendiente"] for v in vidas if v[med].get("pendiente") is not None], alfa)
         r["c"] = APARECE if vs == (APARECE, APARECE) else (NO_APARECE if NO_APARECE in vs else SIN_POTENCIA)
         res[med] = r
     dem46 = [x for v in vidas for k in ("4", "6") for x in v["dem_ef"][k]]

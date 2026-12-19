@@ -18,6 +18,11 @@ sus resúmenes; reutiliza su vida de IdA (``vida_ida``), su cabecera y su valida
   cada agente frente a la base pareada (mismas semillas, vidas y réplica), y las tasas de veredictos por réplica frente a
   las de la simulación (``esperado``).
 
+- ``--prueba respuesta_demorada_sucesos`` (en ``ejecutar`` y ``resumen``; solo MiniGrid): la versión con sucesos
+  interpuestos (fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.2), con su especificación, su variante
+  reservada y sus medidas (``laboratorio_estadistica.rds_resumen``). En ``resumen``, ``--base CARPETA`` pone como base
+  pareada las vidas de IdA de esa carpeta (``main``) en vez del sintético sin memoria.
+
 Con IdA, el registro añade a cada ensayo el valor de W (la confianza de su NUTRITIVO en la memoria) en el primer latido
 tras abrirse la respuesta, y, en el laboratorio, las correcciones de odometría y las aristas nuevas del mapa de lugares
 (y cuántas no son contiguas) mientras dura el ensayo. Solo para medir: no cambia nada del organismo.
@@ -44,12 +49,13 @@ from ida.nucleo.vocabulario import Relacion  # noqa: E402
 import laboratorio_sinteticos_rd as rd  # noqa: E402
 
 PRUEBA = "respuesta_demorada"
+PRUEBA_SUCESOS = "respuesta_demorada_sucesos"      # fase 2, paso 3: sucesos interpuestos; solo MiniGrid
 CARPETAS = {"minigrid": lab.DIR_PRUEBAS, "camara": os.path.join(RAIZ, "ida", "mundos", "camara", "pruebas")}
 DERIVA_REPLICA = 1_000_000
 
 
-def leer_espec(mundo: str) -> Dict[str, Any]:
-    with open(os.path.join(CARPETAS[mundo], f"{PRUEBA}.json"), encoding="utf-8") as f:
+def leer_espec(mundo: str, prueba: str = PRUEBA) -> Dict[str, Any]:
+    with open(os.path.join(CARPETAS[mundo], f"{prueba}.json"), encoding="utf-8") as f:
         return dict(json.load(f))
 
 
@@ -57,8 +63,9 @@ def aplicar_variante(espec: Dict[str, Any]) -> Dict[str, Any]:
     e = copy.deepcopy(espec)
     cambios = e["variante_reservada"]["cambios"]
     e["mundo"]["config"].update(cambios.get("config", {}))
-    if "clase_w" in cambios:
-        e["mundo"]["clase_w"] = cambios["clase_w"]
+    for clave in ("clase_w", "clase_x"):
+        if clave in cambios:
+            e["mundo"][clave] = cambios[clave]
     return e
 
 
@@ -86,7 +93,7 @@ def bloques_reservados() -> Dict[str, range]:
     return salida
 
 
-def validar_semilla(semilla: int, variante: bool, mundo: str) -> Optional[str]:
+def validar_semilla(semilla: int, variante: bool, mundo: str, prueba: str = PRUEBA) -> Optional[str]:
     """None si la semilla vale; si no, el motivo. Las semillas gastadas o reservadas de las demás pruebas no valen; las
     de la variante reservada de esta prueba, solo con su mundo y ``--variante-reservada``."""
     if semilla in lab.GASTADAS or any(semilla in r for r in lab.BLOQUES_RESERVADOS.values()):
@@ -98,9 +105,12 @@ def validar_semilla(semilla: int, variante: bool, mundo: str) -> Optional[str]:
         if semilla in r:
             return f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de la elección en «{m}»"
     for m, r in bloques_reservados().items():
-        if semilla in r and not (variante and m == mundo):
+        if semilla in r and not (variante and m == mundo and prueba == PRUEBA):
             return f"las semillas {r.start} a {r.stop - 1} son de la variante reservada de «{PRUEBA}» en «{m}»"
-    propio = bloques_reservados()[mundo]
+    r_s = lab.bloque_reservado_sucesos()
+    if semilla in r_s and not (variante and mundo == "minigrid" and prueba == PRUEBA_SUCESOS):
+        return f"las semillas {r_s.start} a {r_s.stop - 1} son de la variante reservada de «{PRUEBA_SUCESOS}» en «minigrid»"
+    propio = bloques_reservados()[mundo] if prueba == PRUEBA else r_s
     if variante and semilla not in propio:
         return f"--variante-reservada solo vale con las semillas {propio.start} a {propio.stop - 1}"
     return None
@@ -202,6 +212,8 @@ def ejecutar(espec: Dict[str, Any], mundo: str, agente: str, semilla: int, vidas
                         lm = fila.setdefault("latidos_muestra", {"estrategia": {}, "primitiva": {}})
                         lm["estrategia"][nombre] = lm["estrategia"].get(nombre, 0) + 1
                         lm["primitiva"][verbo] = lm["primitiva"].get(verbo, 0) + 1
+                    if proto.fase == "suceso" and fila["sucesos"][-1].get("valor_X") is None:
+                        fila["sucesos"][-1]["valor_X"] = round(valor_w(memoria, str(espec["mundo"]["clase_x"])), 4)
                     if fila.get("inicio_respuesta") is not None and fila.get("valor_W") is None and proto.fase == "respuesta":
                         fila["valor_W"] = round(valor_w(memoria, clase), 4)
                     if mundo == "minigrid":
@@ -261,6 +273,67 @@ def _veredictos(r: Dict[str, Any]) -> Dict[str, Any]:
     kr = r["KR"]
     return {"b_pasa": kr.get("b", {}).get("pasa"), "c": kr["c"], "a": kr.get("a", {}).get("veredicto"),
             "c_carga": kr["c_carga"]["veredicto"], "c_demora": kr["c_demora"]["veredicto"], "pi": r["pi"]["veredicto"]}
+
+
+def resumir_sucesos(carpeta: str, variante: bool = False, base: Optional[str] = None,
+                    n_replicas: Optional[int] = None) -> Dict[str, Any]:
+    """La prueba con sucesos interpuestos: (b) en las celdas cortas y en las largas, por agente, frente a la base sin
+    memoria o, con ``base``, frente a las vidas de IdA de esa carpeta (``main``); y la puerta R2 con réplicas."""
+    espec_base = leer_espec("minigrid", PRUEBA_SUCESOS)
+    espec = aplicar_variante(espec_base) if variante else espec_base
+    h = lab.hash_json(espec_base)
+    celdas = espec["mundo"]["config"]["celdas_sucesos"]
+    e = espec["estadistica"]
+
+    def leer(c: str) -> Dict[Tuple[str, Optional[int]], Dict[int, List[Dict[str, Any]]]]:
+        por: Dict[Tuple[str, Optional[int]], Dict[int, List[Dict[str, Any]]]] = {}
+        for ruta in sorted(glob.glob(os.path.join(c, "rds_*.json")) + glob.glob(os.path.join(c, "rds_*.json.gz"))):
+            j = leer_json(ruta)
+            if bool(j.get("variante_reservada")) != bool(variante):
+                continue
+            if j["hash_especificacion"] != h:
+                raise SystemExit(f"{ruta}: no es de la especificación actual ({h})")
+            if j.get("replica") is not None and n_replicas is not None and not 0 <= int(j["replica"]) < n_replicas:
+                continue
+            por.setdefault((j["agente"], j.get("replica")), {})[int(j["semilla"])] = j["vidas_filas"]
+        return por
+
+    def vidas(d: Dict[int, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+        return [est.rds_vida(f["ensayos"], celdas) for s in sorted(d) for f in sorted(d[s], key=lambda x: x["vida"])]
+
+    por = leer(carpeta)
+    if not por:
+        raise SystemExit(f"no hay datos de «{PRUEBA_SUCESOS}» en {carpeta}")
+    de_main = leer(base).get(("ida", None)) if base else None
+    if base and de_main is None:
+        raise SystemExit(f"no hay vidas de IdA en {base}")
+    salida: Dict[str, Any] = {"prueba": PRUEBA_SUCESOS, "hash_especificacion": h, "variante_reservada": variante,
+                              "base": "ida de " + base if base else rd.BASE_RD, "agentes": {}, "replicas": {},
+                              "latidos_cortados": sum(int(f.get("latidos_cortados", 0)) for d in por.values()
+                                                      for fs in d.values() for f in fs)}
+    for (a, r), d in sorted(por.items(), key=lambda x: (x[0][0], x[0][1] or 0)):
+        if a == rd.BASE_RD:
+            continue
+        de_base = de_main if de_main is not None else por.get((rd.BASE_RD, r))
+        if de_base is not None and {s: len(v) for s, v in d.items()} != {s: len(v) for s, v in de_base.items()}:
+            raise SystemExit(f"{a}, réplica {r}: sus vidas no son las de la base")
+        res = est.rds_resumen(vidas(d), vidas(de_base) if de_base is not None else None, celdas, e)
+        if r is None:
+            salida["agentes"][a] = res
+        else:
+            salida["replicas"].setdefault(a, []).append(
+                {"replica": r, "b_cortas": res["b_cortas"]["pasa"], "b_largas": res["b_largas"]["pasa"],
+                 "delta_cortas": res["b_cortas"]["delta_media"], "delta_largas": res["b_largas"]["delta_media"],
+                 "max_anulados": res["max_anulados"], "KR": res["celdas"]})
+    if salida["replicas"]:
+        esperado, r2 = espec["esperado"], {}
+        for a in espec["sinteticos"]["agentes"]:
+            filas = salida["replicas"].get(a, [])
+            r2[a] = {m: {"esperado": esperado[m][a], "n": len(filas), "bien": sum(x[m] is esperado[m][a] for x in filas)}
+                     for m in ("b_cortas", "b_largas")}
+        salida["r2"] = r2
+        salida["r2_cumple"] = all(x["bien"] >= int(esperado["minimo_replicas"]) for d in r2.values() for x in d.values())
+    return salida
 
 
 def resumir(carpeta: str, mundo: str, variante: bool = False, minimo: Optional[int] = None,
@@ -455,6 +528,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub = parser.add_subparsers(dest="orden", required=True)
     e = sub.add_parser("ejecutar")
     e.add_argument("--mundo", choices=tuple(CARPETAS), required=True)
+    e.add_argument("--prueba", choices=(PRUEBA, PRUEBA_SUCESOS), default=PRUEBA)
     e.add_argument("--agente", required=True)
     e.add_argument("--semilla", type=int, required=True)
     e.add_argument("--vidas", type=int, default=None)
@@ -470,6 +544,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     pi.add_argument("--salida", default=None)
     r = sub.add_parser("resumen")
     r.add_argument("--mundo", choices=tuple(CARPETAS), required=True)
+    r.add_argument("--prueba", choices=(PRUEBA, PRUEBA_SUCESOS), default=PRUEBA)
+    r.add_argument("--base", default=None, help="Con sucesos: la carpeta con las vidas de IdA de referencia (main)")
     r.add_argument("--datos", required=True)
     r.add_argument("--variante-reservada", action="store_true")
     r.add_argument("--salida", default=None)
@@ -478,13 +554,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--replicas", type=int, default=None,
                    help="R2: entran exactamente las réplicas 0 a N − 1 (laboratorio: 5)")
     args = parser.parse_args(argv)
+    if getattr(args, "prueba", PRUEBA) == PRUEBA_SUCESOS and args.mundo != "minigrid":
+        parser.error(f"«{PRUEBA_SUCESOS}» solo existe en minigrid")
     if args.orden == "ejecutar":
-        motivo = validar_semilla(args.semilla, bool(args.variante_reservada), args.mundo)
+        motivo = validar_semilla(args.semilla, bool(args.variante_reservada), args.mundo, args.prueba)
         if motivo:
             parser.error(motivo)
-        espec_base = leer_espec(args.mundo)
+        espec_base = leer_espec(args.mundo, args.prueba)
         espec = aplicar_variante(espec_base) if args.variante_reservada else espec_base
         if args.piloto is not None:
+            if args.prueba != PRUEBA:
+                parser.error("--piloto (el ajuste de encaje) es solo de la prueba sin sucesos")
             if args.variante_reservada or args.replica is not None:
                 parser.error("--piloto no va con --variante-reservada ni con --replica")
             espec = espec_piloto(espec, args.piloto)
@@ -494,7 +574,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.replica is not None and args.agente == "ida":
             parser.error("--replica es solo para los sintéticos y la base (R2)")
         vidas = args.vidas or int(espec["vidas"]["vidas_por_semilla"])
-        cab = lab._cabecera(PRUEBA, espec_base, args.semilla, args.agente, vidas, args.plazo_logico,
+        cab = lab._cabecera(args.prueba, espec_base, args.semilla, args.agente, vidas, args.plazo_logico,
                             args.variante_reservada, args.mundo)
         cab["mundo"] = args.mundo
         cab["replica"] = args.replica
@@ -518,18 +598,27 @@ def main(argv: Optional[List[str]] = None) -> int:
                       f"{x['ensayos_previos']} cortados {x['latidos_cortados']}")
         print(res_p["veredicto"])
         return 0
-    res = resumir(args.datos, args.mundo, bool(args.variante_reservada), args.minimo_replicas,
-                  args.replicas)
+    if args.prueba == PRUEBA_SUCESOS:
+        res = resumir_sucesos(args.datos, bool(args.variante_reservada), args.base, args.replicas)
+    else:
+        res = resumir(args.datos, args.mundo, bool(args.variante_reservada), args.minimo_replicas, args.replicas)
     texto = json.dumps(res, ensure_ascii=False, indent=1, default=str)
     if args.salida:
         os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
         with open(args.salida, "w", encoding="utf-8") as f:
             f.write(texto)
     for a, x in res["agentes"].items():
+        if args.prueba == PRUEBA_SUCESOS:
+            print(a, json.dumps({c: x.get(c) for c in ("celdas", "anulados", "b_cortas", "b_largas", "pi")}, ensure_ascii=False))
+            continue
         kr = x["KR"]
-        print(a, json.dumps({"K_R_med": kr["K_med"], "b": kr.get("b"), "c": kr["c"], "pi": x["pi"]["veredicto"]},
+        print(a, json.dumps({"K_R_med": kr["K_med"], "b": kr.get("b"), "c": kr["c"], "pendiente": kr["pendiente"],
+                             "pi": x["pi"]["veredicto"]},
                             ensure_ascii=False))
     if "r2" in res:
+        if args.prueba == PRUEBA_SUCESOS:
+            for a, x in res["r2"].items():
+                print(a, {m: f"{y['bien']}/{y['n']} ({'sí' if y['esperado'] else 'no'})" for m, y in x.items()})
         print("R2:", "CUMPLE" if res["r2_cumple"] else "NO CUMPLE")
     print(f"cortados {res['latidos_cortados']}")
     return 0
