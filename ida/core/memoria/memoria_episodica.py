@@ -1,4 +1,4 @@
-"""Memoria episódica (D6, fase «general»; D7, dueño de la sección «episodios»; fase 2, paso 3).
+"""Memoria episódica (D6, fase «general»; D7, dueño de la sección «episodios»; fase 2, pasos 3 y 4).
 
 Registra cada suceso (``ida/nucleo/memoria/episodios.py``): la acción anterior sobre una pieza (su ``objetivo`` y su
 ``clase``) y cómo salió, con el juicio que el Core acaba de hacer en ``Memoria.aprender`` (``ctx.extra["aprendizaje"]``), sin
@@ -6,8 +6,14 @@ repetirlo: ``dañino`` si confirmó PELIGROSO, ``valioso`` si fue ``valioso()`` 
 que el Core no juzga no deja episodio. Corre después de ``_aprender``, en cada latido:
 - antes de registrar, actualiza las marcas de «vuelto a ver» con lo percibido (``datos["pos"]``) y el campo visual
   (``espacio.percibidas``). La posición del episodio es la que tenía la pieza en el latido anterior, al decidir;
-- caducan los sucesos de más de 150 latidos;
+- caducan los sucesos de más de 150 latidos, salvo los repasados;
 - dormido no percibe ni registra, pero los episodios **se conservan**: lo que vacía el sueño es la memoria de trabajo.
+
+**La consolidación en calma** (paso 4): en cada latido despierto con el afecto CALMA, un repaso al suceso valioso que antes
+caduca (``Episodios.repasar``); con n repasos dura 150·(1 + n) latidos. Elige lo valioso, sin grados. Es la condición de E6
+(``ida/s2/sentir/recuerdo.py``, ``_repasar``) en esta fase, en la que aún no se ha gastado potencia en la cognición ni hay
+recuerdos evocados: queda el afecto, el que dejó el latido anterior. E6 refuerza creencias; esto, sucesos. Dormido no repasa.
+Sustrato propuesto: la reactivación hipocampal en vigilia (Carr, Jadhav y Frank, 2011). Ablación: ``CONSOLIDA`` = False.
 
 No copia nada de la memoria de trabajo: las dos leen el mismo juicio. Si copiara, heredaría sus desplazamientos.
 
@@ -17,7 +23,8 @@ máximo de la activación de trabajo y de la episódica.
 Biología: memoria de un solo ensayo de qué, dónde y cuándo (Clayton y Dickinson, 1998, arrendajos); el «cuándo» es aquí solo
 recencia. La competición entre recuerdos de una misma clave es la sobrecarga de la clave (Watkins y Watkins, 1975). Rasgo del
 arquetipo que la modula: ninguno. Sin parámetros nuevos (150 latidos y 256 sucesos ya existían). Ablación: ``ACTIVA`` = False
-(no registra nada; la conducta es la de antes del paso). Diseño: ``datos/evaluacion/fase2_paso3/DISENO.md``.
+(no registra nada; la conducta es la de antes del paso 3). Diseño: ``datos/evaluacion/fase2_paso3/DISENO.md`` y, para la
+consolidación, ``datos/evaluacion/fase2_paso4/DISENO.md``.
 """
 
 from typing import Any, Dict, Optional, Tuple, cast
@@ -26,7 +33,7 @@ from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria.episodios import DANINO, NULO, VALIOSO, Episodio, Episodios
 from ida.nucleo.mundo import Perfil
 from ida.nucleo.onda import Onda
-from ida.nucleo.vocabulario import Relacion
+from ida.nucleo.vocabulario import Afecto, Relacion
 
 SECCION = "episodios"
 
@@ -36,6 +43,7 @@ class MemoriaEpisodica(Componente):
     fase_plasticidad = "general"   # D6: tras el juicio del efecto del Core (``_aprender``), en cada latido, también dormido
 
     ACTIVA = True
+    CONSOLIDA = True
 
     def __init__(self) -> None:
         super().__init__()
@@ -65,6 +73,12 @@ class MemoriaEpisodica(Componente):
             campo = ctx.espacio.percibidas(yo.carga.get("cuerpo")) if ctx.espacio.con_espacio and yo is not None else None
             almacen.ver(ahora, campo or ())
         antes, self._antes = self._antes, ahora
+        self._registrar(ctx, almacen, antes, ahora)
+        if self.CONSOLIDA and ctx.soma.afecto == Afecto.CALMA:
+            almacen.repasar()
+
+    def _registrar(self, ctx: Contexto, almacen: Episodios, antes: Dict[str, Tuple[str, Any]], ahora: Dict[str, Tuple[str, Any]]) -> None:
+        """Guarda el suceso de la acción anterior, si el Core lo ha juzgado."""
         ap = ctx.extra.get("aprendizaje")
         previa = ctx.onda.ei("Accion").get("Accion")
         if ap is None or previa is None:

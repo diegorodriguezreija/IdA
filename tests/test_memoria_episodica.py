@@ -17,7 +17,7 @@ from ida.nucleo.memoria.activo import Activo
 from ida.nucleo.memoria.episodios import DANINO, NULO, VALIOSO, Episodio, Episodios
 from ida.nucleo.memoria.proposiciones import Aprendizaje
 from ida.nucleo.pieza import Pieza
-from ida.nucleo.vocabulario import Relacion, Verbo
+from ida.nucleo.vocabulario import Afecto, Relacion, Verbo
 from ida.s1.sentir.valoracion import Valoracion
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -122,9 +122,10 @@ class _Vida:
         self.mem.registrar_seccion(nombre, "MemoriaEpisodica", seccion)
 
     def latido(self, t: int, objetivo: str = "", ap: Optional[Aprendizaje] = None, vistas: Optional[Dict[str, Any]] = None,
-               campo: Any = (), dormido: bool = False, clase: str = "caja") -> Episodios:
+               campo: Any = (), dormido: bool = False, clase: str = "caja", afecto: Afecto = Afecto.CURIOSIDAD) -> Episodios:
         previa = Pieza(id="Accion", tipo="Accion", carga={"verbo": Verbo.COMER, "objetivo": objetivo, "clase": clase}) if objetivo else None
-        ctx = SimpleNamespace(memoria=self.mem, soma=SimpleNamespace(dormido=dormido), onda=_Onda(vistas or {}, previa), latido=t,
+        soma = SimpleNamespace(dormido=dormido, afecto=Afecto.DORMIDO if dormido else afecto)
+        ctx = SimpleNamespace(memoria=self.mem, soma=soma, onda=_Onda(vistas or {}, previa), latido=t,
                               espacio=SimpleNamespace(con_espacio=True, percibidas=lambda postura: campo),
                               extra={} if ap is None else {"aprendizaje": ap})
         self.comp.aprender(ctx)   # type: ignore[arg-type]
@@ -198,7 +199,7 @@ def _vida(prueba: str, al_latir: Any = None) -> Dict[str, Any]:
     import laboratorio_rd as lrd
     from ida.nucleo.azar import Azar
     espec = lrd.leer_espec("minigrid", prueba)
-    if prueba == lrd.PRUEBA_SUCESOS:
+    if prueba in lrd.CON_SUCESOS:
         espec["mundo"]["config"]["bloques"] = 1
     m = lrd.crear_mundo(espec, "minigrid")
     try:
