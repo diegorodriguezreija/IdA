@@ -235,7 +235,27 @@ Tasas simuladas (20 réplicas, `sim/sinteticos_p4.txt`): todos los veredictos, a
 | Interferencia proactiva, prueba del paso 4 | +0,22 | +0,20 | Lo mismo |
 | Cota de 256 | No actúa | Puede actuar con sucesos casi en cada latido | Lo repasado no caduca a los 150 |
 
-## E. Lo que hay que decidir
+## Decisiones (director y revisor, 19/12/2026)
+
+Encargo 37. Escritas antes del código y antes de cualquier medida de IdA con el paso 4. Responden a E y mandan sobre lo anterior donde no coincidan.
+
+1. **Control de la selección: el propuesto.** Los mismos n, en el mismo latido, al azar entre todos los guardados aún sin elegir. El de B.4 queda descartado por ser nulo por construcción.
+2. **La firma de selección se juzga sobre las tres celdas largas.** Fijado ahora, a partir de la simulación y sin datos de IdA con el paso 4. Cambia el resumen del aparato y sus tests.
+3. **360 vidas en la prueba del paso 4.** Semillas **31 y 32, 180 vidas por semilla** (vidas 1 a 180), el criterio del paso 3: las mismas para la rama, la base, la lesión y el control, pareadas por semilla y vida.
+4. **Vacíos: 2.** Se acepta la lectura «menos del 5 % de recogidas caducadas en las cortas, sin consolidar». La redacción del encargo 36 era errónea: en las largas el paso 3 lo pierde todo por diseño.
+5. **La interferencia proactiva de la cámara deja de leerse como memoria.** Es un artefacto de atención (`MAX_OBJETOS`, 7, frente a 9 ranuras). Se sigue informando, marcada así. El artefacto afecta también a la lectura del paso 2 «la memoria protege lo aprendido» (0,089 frente a 0,255), medida en la cámara.
+6. **Crafter:** la calma es escasa (3,7 % de los latidos) y no se cambia la condición de calma. **Predicción: el paso 4 no mejorará Crafter.**
+7. **Límite declarado:** la selección apenas importa cuando la calma sobra (unos 12 repasos por recogida). La firma prueba que elegir lo valioso sirve, no que sea decisivo.
+8. **Cota de 256:** el mecanismo cuenta la ocupación máxima del almacén y se informa en todas las medidas. Si llega a 256 en la prueba o en la regresión, se para antes de la variante reservada y decide el autor.
+9. **El paso 4 no demuestra la recencia.** La interferencia proactiva del laboratorio se predice al alza (+0,05 → +0,20), se informa con el signo que salga y se declara como límite.
+
+**Precisiones de la implementación** (del agente, también antes del código):
+
+- **Los cuatro grupos de la prueba:** la rama; el paso 3 (`MemoriaEpisodica.CONSOLIDA = False`), que es la lesión; sin memoria episódica (`MemoriaEpisodica.ACTIVA = False`), la base de (b) en las cortas; y el control al azar, puesto por una herramienta.
+- **El interruptor del paso es `CONSOLIDA`,** dentro de `MemoriaEpisodica`: no hay Componente nuevo (B.6) y `ACTIVA` ya apaga la memoria entera.
+- **Dormido no se repasa:** la calma es el afecto CALMA, y dormido el afecto es otro. D2 del paso 3 preveía la misma regla en el sueño, sin prueba que la mida; queda fuera de este paso y se anota como pendiente.
+
+## E. Lo que había que decidir (resuelto arriba)
 
 1. **El control de la selección:** sustituir el de B.4 por el propuesto.
 2. **Las celdas de la selección:** dos (aparato actual) o tres (recomendado).
