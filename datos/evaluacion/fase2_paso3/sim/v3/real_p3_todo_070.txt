@@ -1,0 +1,1 @@
+p3_todo_070, 0 vacías, p=0.0 P_MISS=0.02: edad media de la muestra p10 52, p50 59, p90 69; K_R (2, 4, 5) 1.13, (4, 4, 5) 1.82; ΔK_R +1.48; (b) pasa 20/20

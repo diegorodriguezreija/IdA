@@ -49,7 +49,9 @@ class Inmortal(Activo):
 
 class Episodios:
     """El almacén propuesto (D1): id -> [latido, vista de nuevo, repasos]. Con ``caduca``, dura 150·(1 + repasos)."""
-    def __init__(self, recencia="razon", con_que=True, caduca=False, elige="valioso", consolida=False, codifica=1.0, rng=None, p_calma=0.5):
+    def __init__(self, recencia="razon", con_que=True, caduca=False, elige="valioso", consolida=False, codifica=1.0, rng=None, p_calma=0.5,
+                 nulos=False):
+        self.nulos = nulos                   # el almacén guarda también los sucesos sin valor (director, 19/12/2026)
         self.d = {}
         self.recencia, self.con_que, self.caduca, self.consolida = recencia, con_que, caduca, consolida
         self.elige, self.d_nulos, self.nuevos, self.elegidos = elige, {}, [], set()
@@ -58,7 +60,7 @@ class Episodios:
     def clave(self, clase, p): return (clase if self.con_que else "", p)
     def registrar(self, clase, p, t):
         if self.codifica >= 1.0 or self.rng.random() < self.codifica:
-            self.d[self.clave(clase, p)] = [t, False, 0]
+            self.d[self.clave(clase, p)] = [t, False, 0, True]
             self.nuevo(self.clave(clase, p), True)
 
     def nuevo(self, k, valioso):
@@ -68,7 +70,11 @@ class Episodios:
         self.elegidos.discard(k)
         self.nuevos = [(q, v) for q, v in self.nuevos if q != k] + [(k, valioso)]
 
-    def borrar(self, clase, p):              # efecto nulo: el episodio valioso se va y queda uno no valioso (no atrae)
+    def borrar(self, clase, p, t):           # efecto nulo: el episodio valioso se va y queda uno no valioso (no atrae)
+        if self.nulos:                       # el más reciente de la pieza: no promueve, pero compite y caduca como los demás
+            if self.codifica >= 1.0 or self.rng.random() < self.codifica:
+                self.d[self.clave(clase, p)] = [t, False, 0, False]
+            return
         self.d.pop(self.clave(clase, p), None)
         self.d_nulos[self.clave(clase, p)] = True
         self.nuevo(self.clave(clase, p), False)
@@ -132,7 +138,7 @@ class Organismo:
                 if self.act is not None:
                     self.act.borrar(f"{c}_{i}")
                 if self.ep is not None:
-                    self.ep.borrar(c, i)
+                    self.ep.borrar(c, i, self.t)
                 if self.donde == i:
                     self.donde = None
         self.pend = []
@@ -151,14 +157,16 @@ class Organismo:
                 if c == clase and self.v(c) > g.DESEABLE:
                     a[i] = max(a[i], x); fuera.add(i)
         if self.ep is not None:
-            ed = {}
+            ed, sin_valor = {}, set()
             for (c, i), e in self.ep.d.items():
                 if c not in (clase, ""):
                     continue
                 if i in vis or (e[1] and self.v(clase) > g.DESEABLE):
                     ed[i] = max(1, self.t - e[0])
-                    if i not in vis:
+                    if i not in vis and e[3]:
                         fuera.add(i)
+                    if not e[3]:
+                        sin_valor.add(i)
             if ed:
                 m = min(ed.values())
                 # la competición en la recuperación: compiten todos los episodios de la clase (la clave), se vean o no
@@ -167,6 +175,8 @@ class Organismo:
                     todos = list(ed.values())
                 suma = sum(1 / y for y in todos)
                 for i, x in ed.items():
+                    if i in sin_valor:       # un suceso nulo compite (está en la suma) y no promueve su pieza
+                        continue
                     if self.ep.recencia.startswith("cuota"):       # la misma fuerza (1/edad), repartida: fuerza / suma de fuerzas
                         b = (1 / x) / suma
                     elif self.ep.recencia.startswith("distinto"):  # distintividad temporal (SIMPLE con c = 1): 1 / suma de parecidos
@@ -381,6 +391,10 @@ AGENTES = {
     "p4_cuota_c": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, consolida=True)),
     "p3_distinto_c": lambda r: Organismo(r, Activo(4), Episodios("distinto_c", caduca=True)),
     "p4_distinto_c": lambda r: Organismo(r, Activo(4), Episodios("distinto_c", caduca=True, consolida=True)),
+    "p3_todo": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, nulos=True)),
+    "p3_todo_070": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, nulos=True, codifica=0.7, rng=r)),
+    "p3_todo_sin_que": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", con_que=False, caduca=True, nulos=True)),
+    "p3_todo_sin_cuando": lambda r: Organismo(r, Activo(4), Episodios("sin", caduca=True, nulos=True)),
     "p3_sin_cuando": lambda r: Organismo(r, Activo(4), Episodios("sin", caduca=True)),
     "p3_sin_que": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", con_que=False, caduca=True)),
     "p3_070": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, codifica=0.7, rng=r)),
