@@ -1032,9 +1032,11 @@ def rdc_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[st
     - ``b_largas``: ΔK_R frente a ``lesion`` (sin consolidación) en las largas, por encima de ``umbral_b``;
     - ``interaccion``: (corta − larga) de la lesión menos la del agente, en K_R/k. El veredicto ``disociacion`` exige además
       ``b_cortas``: sin memoria alguna la interacción también sale;
-    - ``seleccion``: el agente menos ``control`` (el mismo número de sucesos, al azar), K_R/k en las largas."""
+    - ``seleccion``: el agente menos ``control`` (el mismo número de sucesos, al azar), K_R/k en todas las largas, también
+      la que no lleva sucesos (decisión 2 del 19/12/2026)."""
     alfa, u = float(e["alfa"]), float(e["umbral_b"])
     g = rds_grupos(celdas)
+    todas_largas = [_clave_rds(*c) for c in celdas if c[1] == max(x[1] for x in celdas)]
     res = rds_resumen(vidas, None, celdas, e)
     res.pop("disociacion")                        # la del agente solo, sin parear: aquí decide ``interaccion``
 
@@ -1053,7 +1055,7 @@ def rdc_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[st
     res["b_cortas"] = par(base, lambda v: v["cortas"], RD_MARGEN_B, u)
     res["b_largas"] = par(lesion, lambda v: v["largas"], RD_MARGEN_B, u)
     res["interaccion"] = par(lesion, dis, float(e["margen_disociacion"]), signo=-1.0)
-    res["seleccion"] = par(control, lambda v: _por_k(v, g["largas"]), float(e["margen_seleccion"]))
+    res["seleccion"] = par(control, lambda v: _por_k(v, todas_largas), float(e["margen_seleccion"]))
     pasa = {m: None if res[m] is None else res[m]["pasa"] for m in RDC_MEDIDAS}
     inter, cortas = pasa.pop("interaccion"), pasa["b_cortas"]
     res["veredictos"] = {**pasa, "disociacion": None if inter is None or cortas is None else inter and cortas}

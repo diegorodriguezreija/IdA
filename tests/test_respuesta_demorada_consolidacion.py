@@ -26,7 +26,7 @@ def test_la_especificacion_solo_cambia_los_vacios_y_las_vidas() -> None:
     a, b = lrd.leer_espec("minigrid", S), lrd.leer_espec("minigrid", C)
     assert a["mundo"]["config"].pop("sucesos") == [5, 0] and b["mundo"]["config"].pop("sucesos") == [5, 2]
     assert a["mundo"] == b["mundo"] and a["ida"] == b["ida"] and a["vidas"]["semillas"] == b["vidas"]["semillas"] == [31, 32]
-    assert (a["vidas"]["vidas_por_semilla"], b["vidas"]["vidas_por_semilla"]) == (60, 120)
+    assert (a["vidas"]["vidas_por_semilla"], b["vidas"]["vidas_por_semilla"]) == (60, 180)
     assert a["estadistica"]["umbral_b"] == b["estadistica"]["umbral_b"] == 1.25
     assert a["variante_reservada"]["cambios"] == b["variante_reservada"]["cambios"]
 
@@ -105,6 +105,15 @@ def test_las_puertas_del_paso_4() -> None:
     assert r["veredictos"] == {"b_cortas": None, "b_largas": True, "seleccion": None, "disociacion": None}
     sin_celda = [{**v, "celdas": {**v["celdas"], "4,330,+": None}, "largas": None} if i < 5 else v for i, v in enumerate(todo)]
     assert est.rdc_resumen(sin_celda, nada, corta, casi, CELDAS, E)["b_largas"]["n"] == 35      # la exclusión es por pares
+
+
+def test_la_seleccion_cuenta_las_tres_celdas_largas() -> None:
+    pytest.importorskip("scipy")
+    import laboratorio_estadistica as est
+    todo, sin_esa = _vidas(lambda k, d, x: 1.0), _vidas(lambda k, d, x: 0.0 if d > 100 and not x else 1.0, semilla=5)
+    r = est.rdc_resumen(todo, None, None, sin_esa, CELDAS, E)["seleccion"]      # solo difieren en (2, larga, sin sucesos)
+    d = [(a["celdas"]["2,330,0"] - b["celdas"]["2,330,0"]) / 2 / 3 for a, b in zip(todo, sin_esa, strict=True)]
+    assert r["pasa"] and r["media"] == pytest.approx(sum(d) / len(d), abs=1e-3)
 
 
 def test_la_vida_sintetica_lleva_dos_vacios() -> None:

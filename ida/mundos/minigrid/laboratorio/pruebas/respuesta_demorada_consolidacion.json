@@ -79,7 +79,7 @@
    31,
    32
   ],
-  "vidas_por_semilla": 120,
+  "vidas_por_semilla": 180,
   "emparejamiento": "la vida k usa Azar(semilla).derivar(k) como semilla del aparato (el mismo horario y las mismas posiciones para todos los agentes); el sintético usa su derivación 7 y la base pareada (sin_memoria) la 8"
  },
  "replicas": {
