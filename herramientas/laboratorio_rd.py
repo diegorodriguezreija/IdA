@@ -212,6 +212,11 @@ def ejecutar(espec: Dict[str, Any], mundo: str, agente: str, semilla: int, vidas
                         lm = fila.setdefault("latidos_muestra", {"estrategia": {}, "primitiva": {}})
                         lm["estrategia"][nombre] = lm["estrategia"].get(nombre, 0) + 1
                         lm["primitiva"][verbo] = lm["primitiva"].get(verbo, 0) + 1
+                    if "sucesos" in fila:             # la edad de cada recogida al responder, en latidos (solo con sucesos)
+                        for x in fila["recogidas"]:
+                            x.setdefault("latido", int(onda.ciclo))
+                        if fila["inicio_respuesta"] is not None:
+                            fila.setdefault("latido_respuesta", int(onda.ciclo))
                     if proto.fase == "suceso" and fila["sucesos"][-1].get("valor_X") is None:
                         fila["sucesos"][-1]["valor_X"] = round(valor_w(memoria, str(espec["mundo"]["clase_x"])), 4)
                     if fila.get("inicio_respuesta") is not None and fila.get("valor_W") is None and proto.fase == "respuesta":
