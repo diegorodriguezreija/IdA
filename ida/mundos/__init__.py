@@ -8,6 +8,7 @@ MUNDOS = {
     "ajedrez": "ida.mundos.ajedrez:MundoAjedrez",
     "minigrid": "ida.mundos.minigrid:MundoMiniGrid",
     "camara": "ida.mundos.camara:MundoCamara",
+    "pradera": "ida.mundos.pradera:MundoPradera",
 }
 
 

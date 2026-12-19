@@ -1,0 +1,479 @@
+"""Tests propios de la pradera (encargo 33, fase 2)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+
+from ida.core.latido import Organismo
+from ida.mundos import cargar
+from ida.mundos.opciones import convertir, validar_declaracion
+from ida.mundos.pradera import EntornoPradera, MundoPradera, PERFIL_PRADERA
+from ida.mundos.pradera.entorno import (
+    ACCIONES,
+    ARBUSTO_CON_BAYAS,
+    ARBUSTO_SIN_BAYAS,
+    ARIDA,
+    DURACION_DIA,
+    LADO_MAPA,
+    LLANURA,
+    MAX_BAYAS,
+    MAX_NECESIDAD,
+    ORILLA,
+    RADIO_DIA,
+    RADIO_LOBO_DIA,
+    RADIO_LOBO_NOCHE,
+    RADIO_NOCHE,
+    RIO,
+    VADO,
+    Arbusto,
+    Lobo,
+)
+from ida.nucleo.azar import Azar
+from ida.nucleo.linaje import Arquetipo
+from ida.nucleo.memoria import Memoria
+from ida.sistemas import crear_sistemas
+
+
+# --- 1. Generación determinista e invariantes del paisaje --------------------
+
+def test_generacion_determinista_e_invariantes() -> None:
+    e1 = EntornoPradera()
+    e2 = EntornoPradera()
+    e1.reiniciar(31)
+    e2.reiniciar(31)
+
+    assert e1.lado == LADO_MAPA == 96
+    assert e1.terreno == e2.terreno
+    assert e1.pos == e2.pos
+    assert sorted(e1.arbustos) == sorted(e2.arbustos)
+    assert [l.pos for l in e1.lobos] == [l.pos for l in e2.lobos]
+
+    # Distinta semilla produce distinto mapa
+    e3 = EntornoPradera()
+    e3.reiniciar(32)
+    assert e1.terreno != e3.terreno or e1.pos != e3.pos
+
+    # Invariantes del paisaje
+    conteo = dict.fromkeys((RIO, VADO, ORILLA, LLANURA, ARIDA), 0)
+    for x in range(LADO_MAPA):
+        for y in range(LADO_MAPA):
+            t = e1.terreno[x][y]
+            conteo[t] += 1
+            if t == ARIDA:
+                assert e1.dist_agua[x][y] > 25
+            elif t == LLANURA:
+                assert e1.dist_agua[x][y] <= 25
+            elif t == ORILLA:
+                assert 1 <= e1.dist_agua[x][y] <= 6
+    assert conteo[RIO] > 0
+    assert conteo[VADO] >= 2
+    assert conteo[ORILLA] > 0
+    assert conteo[LLANURA] > 0
+
+    # Manchas: 16..24 manchas, 3..6 arbustos cada una, ninguna en árida ni agua
+    assert 16 <= len(e1.manchas) <= 24
+    for arbustos in e1.manchas.values():
+        assert 3 <= len(arbustos) <= 6
+        for a in arbustos:
+            assert e1.terreno[a.pos[0]][a.pos[1]] in (ORILLA, LLANURA)
+
+    # Inicio de IdA: en llanura, a 10..20 del agua, sin arbusto
+    px, py = e1.pos
+    assert e1.terreno[px][py] == LLANURA
+    assert 10 <= e1.dist_agua[px][py] <= 20
+    assert e1.pos not in e1.arbustos
+    assert len(e1.lobos) == 3
+
+
+# --- 2. Reposición de bayas y agua -------------------------------------------
+
+def test_reposicion_bayas_calculada_al_mirar() -> None:
+    arb = Arbusto(id="arbusto_1", pos=(10, 10), mancha_id=0)
+    assert arb.bayas(0, 60) == MAX_BAYAS == 5
+    assert arb.clase(0, 60) == ARBUSTO_CON_BAYAS
+
+    # Comer las 5 bayas en el paso 10
+    for _ in range(5):
+        assert arb.comer(10, 60) is True
+    assert arb.bayas(10, 60) == 0
+    assert arb.clase(10, 60) == ARBUSTO_SIN_BAYAS
+    assert arb.comer(10, 60) is False
+
+    # Reposición: +1 cada 60 pasos, 300 pasos para llenarse
+    assert arb.bayas(69, 60) == 0
+    assert arb.bayas(70, 60) == 1
+    assert arb.clase(70, 60) == ARBUSTO_CON_BAYAS
+    assert arb.bayas(130, 60) == 2
+    assert arb.bayas(310, 60) == 5
+    assert arb.bayas(1000, 60) == 5
+
+
+def test_comer_arbusto_vacio_y_beber_rio() -> None:
+    env = EntornoPradera(n_lobos=1, reposicion=60)
+    env.reiniciar(31)
+    env.lobos.clear()
+    env._lobos_por_pos.clear()
+
+    # Colocar a IdA junto a un arbusto mirando hacia él
+    arb_pos, arb = next(iter(env.arbustos.items()))
+    vecina = next((arb_pos[0] + dx, arb_pos[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                  if env.es_transitable((arb_pos[0] + dx, arb_pos[1] + dy)))
+    env.pos = vecina
+    env.orientacion = (arb_pos[0] - vecina[0], arb_pos[1] - vecina[1])
+    env.comida = 3
+
+    for _ in range(5):
+        res = env.step("do")
+        assert res["comio"] is True
+    assert env.comida == 8
+    assert env.registro["bayas_comidas"] == 5
+
+    # Ahora está vacío: interactuar no tiene efecto e incrementa interacciones_arbusto_vacio
+    res_vacio = env.step("do")
+    assert res_vacio["comio"] is False
+    assert env.registro["interacciones_arbusto_vacio"] == 1
+
+    # Beber en el río: no se agota
+    rio_pos = next((x, y) for x in range(LADO_MAPA) for y in range(LADO_MAPA) if env.terreno[x][y] == RIO
+                   and any(env.es_transitable((x + dx, y + dy)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+    orilla_pos = next((rio_pos[0] + dx, rio_pos[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                      if env.es_transitable((rio_pos[0] + dx, rio_pos[1] + dy)))
+    env.pos = orilla_pos
+    env.orientacion = (rio_pos[0] - orilla_pos[0], rio_pos[1] - orilla_pos[1])
+    env.agua = 5
+    for _ in range(4):
+        res_agua = env.step("do")
+        assert res_agua["bebio"] is True
+    assert env.agua == 9
+    assert env.registro["tragos_bebidos"] == 4
+
+
+# --- 3. Lobos: persecución, abandono, aridez y ataque ------------------------
+
+def _entorno_plano(terreno_default: str = LLANURA) -> EntornoPradera:
+    env = EntornoPradera(n_lobos=1, reposicion=60, longitud=3000)
+    env.reiniciar(31)
+    env.terreno = [[terreno_default for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
+    env.dist_agua = [[10 for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
+    env.arbustos.clear()
+    env.manchas.clear()
+    env.lobos.clear()
+    env._lobos_por_pos.clear()
+    env.paso = 50   # pleno día, fuera de crepúsculo
+    env._en_crepusculo_previo = False
+    return env
+
+
+def test_lobo_persecucion_abandono_y_arida() -> None:
+    env = _entorno_plano(LLANURA)
+    env.pos = (40, 40)
+    lobo = Lobo(id="lobo_1", pos=(45, 40), centro=(45, 40))   # distancia Chebyshev = 5 (justo a la vista de día)
+    env.lobos = [lobo]
+    env._lobos_por_pos = {lobo.pos: lobo}
+
+    # Al ver a IdA entra en persecución
+    env.step("noop")
+    assert lobo.persiguiendo is True
+
+    # Si IdA entra en zona árida, el lobo abandona inmediatamente
+    env.terreno[40][40] = ARIDA
+    env.step("noop")
+    assert lobo.persiguiendo is False
+
+    # Volver a llanura y perder de vista durante 10 pasos -> abandona
+    env.terreno[40][40] = LLANURA
+    lobo.pos = (44, 40)
+    env._lobos_por_pos = {lobo.pos: lobo}
+    env.step("noop")
+    assert lobo.persiguiendo is True
+
+    # Alejar a IdA fuera de vista del lobo (distancia > 5)
+    env.pos = (10, 10)
+    for _ in range(9):
+        env.step("noop")
+        assert lobo.persiguiendo is True
+    env.step("noop")
+    assert lobo.persiguiendo is False
+
+
+def test_lobo_rechaza_arida_al_deambular() -> None:
+    env = _entorno_plano(ARIDA)
+    env.pos = (10, 10)
+    lobo = Lobo(id="lobo_1", pos=(50, 50), centro=(50, 50))
+    env.lobos = [lobo]
+    env._lobos_por_pos = {lobo.pos: lobo}
+
+    movimientos = 0
+    pasos = 400
+    for _ in range(pasos):
+        antes = lobo.pos
+        env.paso = 50
+        env._en_crepusculo_previo = False
+        env._deambular_lobo(lobo)
+        if lobo.pos != antes:
+            movimientos += 1
+            # Devolver al centro para mantenerlo rodeado de árida
+            del env._lobos_por_pos[lobo.pos]
+            lobo.pos = (50, 50)
+            env._lobos_por_pos[lobo.pos] = lobo
+    # Con rechazo 0.8, la tasa de entrada debe estar cerca de 0.20 (rango amplio para evitar falsos fallos)
+    tasa = movimientos / pasos
+    assert 0.10 <= tasa <= 0.32, f"tasa esperada ~0.20, obtenida {tasa:.3f}"
+
+
+def test_lobo_ataque_cooldown_y_dormida() -> None:
+    env = _entorno_plano(LLANURA)
+    env.pos = (40, 40)
+    lobo = Lobo(id="lobo_1", pos=(41, 40), centro=(41, 40))
+    env.lobos = [lobo]
+    env._lobos_por_pos = {lobo.pos: lobo}
+
+    # Mordisco despierta: quita 3 de salud y pone espera de 5 pasos
+    res1 = env.step("noop")
+    assert res1["mordido"] is True
+    assert env.salud == 6
+    assert lobo.espera_mordisco == 5
+
+    # Durante 4 pasos siguientes no muerde (espera baja 4 -> 3 -> 2 -> 1)
+    for _ in range(4):
+        lobo.pos = (41, 40)
+        env._lobos_por_pos = {lobo.pos: lobo}
+        r = env.step("noop")
+        assert r["mordido"] is False
+
+    # En el 5.º paso (espera llega a 0) vuelve a morder; probamos dormida -> doble daño (6) y despierta
+    env.salud = 9
+    env.energia = 4
+    env.dormido = True
+    lobo.pos = (41, 40)
+    env._lobos_por_pos = {lobo.pos: lobo}
+    res2 = env.step("noop")
+    assert res2["mordido"] is True
+    assert env.salud == 3
+    assert env.dormido is False
+
+
+# --- 4. Ciclo del día y vista diurna / nocturna / dormida --------------------
+
+def test_ciclo_dia_y_vista() -> None:
+    mundo = MundoPradera(lobos=1)
+    mundo.reiniciar(31)
+
+    # Día: paso 0..179
+    mundo.env.paso = 0
+    assert mundo.env.es_dia() is True
+    assert mundo.env.es_crepusculo() is True   # amanecer 285..14
+    assert mundo.env.radio_vista() == RADIO_DIA == 4
+    assert mundo.env.radio_lobo() == RADIO_LOBO_DIA == 5
+    obs_dia = mundo.observar()
+    assert obs_dia.ambiente == {"luz": 1.0}
+    assert len(obs_dia.cuerpo["casillas"]) == (2 * RADIO_DIA + 1) ** 2   # 81
+
+    # Mediodía: no crepúsculo
+    mundo.env.paso = 100
+    assert mundo.env.es_dia() is True
+    assert mundo.env.es_crepusculo() is False
+
+    # Atardecer: 165..194
+    mundo.env.paso = 179
+    assert mundo.env.es_dia() is True
+    assert mundo.env.es_crepusculo() is True
+
+    # Noche: 180..299
+    mundo.env.paso = 180
+    assert mundo.env.es_dia() is False
+    assert mundo.env.es_crepusculo() is True
+    assert mundo.env.radio_vista() == RADIO_NOCHE == 2
+    assert mundo.env.radio_lobo() == RADIO_LOBO_NOCHE == 3
+    obs_noche = mundo.observar()
+    assert obs_noche.ambiente == {"luz": 0.0}
+    assert len(obs_noche.cuerpo["casillas"]) == (2 * RADIO_NOCHE + 1) ** 2   # 25
+
+    mundo.env.paso = 240
+    assert mundo.env.es_dia() is False
+    assert mundo.env.es_crepusculo() is False
+
+    mundo.env.paso = 285
+    assert mundo.env.es_crepusculo() is True
+    assert (285 + 15) % DURACION_DIA == 0
+
+    # Dormida: no ve nada
+    mundo.env.dormido = True
+    obs_dormida = mundo.observar()
+    assert obs_dormida.dormido is True
+    assert obs_dormida.entidades == []
+    assert obs_dormida.cuerpo["casillas"] == {}
+
+
+# --- 5. Necesidades, sueño y muerte ------------------------------------------
+
+def test_necesidades_y_sueno() -> None:
+    env = _entorno_plano(LLANURA)
+    env.pos = (40, 40)
+
+    # Despierta 60 pasos: agua baja 3 (cada 20), comida baja 2 (cada 30), energía baja 2 (cada 30)
+    for _ in range(60):
+        env.step("noop")
+    assert env.agua == MAX_NECESIDAD - 3
+    assert env.comida == MAX_NECESIDAD - 2
+    assert env.energia == MAX_NECESIDAD - 2
+    assert env.salud == MAX_NECESIDAD
+
+    # Dormir recupera energía (+1 cada 10 pasos) y despierta al llegar a 9 (20 pasos para subir 2)
+    env.step("sleep")
+    assert env.dormido is True
+    for _ in range(19):
+        env.step("noop")
+    assert env.energia == MAX_NECESIDAD
+    assert env.dormido is False
+
+    # Muerte por sed cuando agua llega a 0
+    env.agua = 0
+    env.comida = 9
+    env.energia = 9
+    env.salud = 1
+    env._acc_dano = 0
+    for _ in range(10):
+        env.step("noop")
+    assert env.terminado is True
+    assert env.salud == 0
+    assert env.causa_muerte == "sed"
+
+
+def test_necesidades_dormida_y_curacion() -> None:
+    env = _entorno_plano(LLANURA)
+    env.pos = (40, 40)
+    env.salud = 6
+    env.energia = 1
+    env._acc_hambre = 0
+    env._acc_sed = 0
+    env._acc_cura = 0
+    env.dormido = True
+
+    # 40 pasos dormida: sed baja 1 (umbral 40), hambre no baja aún (40 < 60), salud cura +3 (hasta 9)
+    for _ in range(40):
+        if not env.dormido:
+            env.energia = 1
+            env.dormido = True
+        env.step("noop")
+    assert env.agua == MAX_NECESIDAD - 1
+    assert env.comida == MAX_NECESIDAD
+    assert env.salud == MAX_NECESIDAD
+
+
+def test_lobo_baja_a_orilla_en_crepusculo() -> None:
+    env = _entorno_plano(LLANURA)
+    env.pos = (90, 90)
+    # Colocar gradiente de dist_agua hacia x=20 (orilla en x=20)
+    for x in range(LADO_MAPA):
+        for y in range(LADO_MAPA):
+            env.dist_agua[x][y] = abs(x - 20)
+            if x == 20:
+                env.terreno[x][y] = ORILLA
+    lobo = Lobo(id="lobo_1", pos=(30, 50), centro=(30, 50))
+    env.lobos = [lobo]
+    env._lobos_por_pos = {lobo.pos: lobo}
+
+    env.paso = 164   # justo antes del atardecer (165..194)
+    env._en_crepusculo_previo = False
+    dist_inicial = env.dist_agua[lobo.pos[0]][lobo.pos[1]]
+    for _ in range(10):
+        env.step("noop")
+    assert env.dist_agua[lobo.pos[0]][lobo.pos[1]] < dist_inicial
+
+
+def test_registro_llegadas_y_tiempo_siguiente_comida() -> None:
+    env = _entorno_plano(LLANURA)
+    a1 = Arbusto(id="arbusto_1", pos=(40, 41), mancha_id=0, bayas_ref=1, paso_ref=0)
+    a2 = Arbusto(id="arbusto_2", pos=(60, 40), mancha_id=1, bayas_ref=5, paso_ref=0)
+    env.arbustos = {a1.pos: a1, a2.pos: a2}
+    env.manchas = {0: [a1], 1: [a2]}
+    env.pos = (40, 40)
+    env.orientacion = (0, 1)
+    env._visibles_al_partir = env._arbustos_visibles_ids()
+
+    # Comer última baya de mancha 0 (estaba a la vista al partir -> fuera_de_vista=False)
+    env.step("do")
+    assert len(env.registro["llegadas_arbusto_con_bayas"]) == 1
+    assert env.registro["llegadas_arbusto_con_bayas"][0]["fuera_de_vista"] is False
+    paso_agotada = env.paso
+
+    # Caminar hasta mancha 1 (que estaba fuera de vista) y comer
+    for _ in range(19):
+        env.step("move_right")
+    env.step("do")
+    assert len(env.registro["llegadas_arbusto_con_bayas"]) == 2
+    assert env.registro["llegadas_arbusto_con_bayas"][1]["fuera_de_vista"] is True
+    assert env.registro["tiempos_siguiente_comida"] == [env.paso - paso_agotada]
+
+
+# --- 6. Determinismo con agente aleatorio (hash) -----------------------------
+
+def test_determinismo_agente_aleatorio() -> None:
+    def correr(semilla: int) -> str:
+        env = EntornoPradera()
+        env.reiniciar(semilla)
+        rng = random.Random(semilla + 1000)
+        traza = []
+        for _ in range(300):
+            if env.terminado:
+                break
+            a = rng.choice(ACCIONES)
+            env.step(a)
+            traza.append((env.paso, env.pos, env.comida, env.agua, env.energia, env.salud, env.dormido))
+        datos = json.dumps({"traza": traza, "reg": env.registro}, sort_keys=True)
+        return hashlib.sha256(datos.encode("utf-8")).hexdigest()
+
+    assert correr(31) == correr(31)
+    assert correr(31) != correr(32)
+
+
+# --- 7. Contrato del adaptador con los demás mundos --------------------------
+
+def test_contrato_adaptador_pradera() -> None:
+    clase = cargar("pradera")
+    assert clase is MundoPradera
+
+    # Opciones válidas
+    ops = clase.opciones()
+    for d in ops:
+        assert validar_declaracion(d) == []
+        assert convertir(ops, {d["nombre"]: d["defecto"]}) == {d["nombre"]: d["defecto"]}
+
+    # Sin escena (hereda None), sin manual, Perfil congelado
+    mundo = MundoPradera()
+    assert mundo.escena() is None
+    assert mundo.manual() == {}
+    assert mundo.perfil is PERFIL_PRADERA
+    assert mundo.perfil.rasgos_declarados == ()
+    assert mundo.perfil.duerme is True
+
+    # Trinquete D18: 0 piezas propias de ida.mundos.pradera
+    mundo.reiniciar(31)
+    org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria(), Azar(31))
+    propias = [
+        type(c).__name__
+        for c in org.montados()
+        if type(c).__module__.startswith("ida.mundos.pradera")
+    ]
+    assert propias == []
+
+    # Comprobar interfaz unos pocos pasos sin mirar conducta
+    for _ in range(5):
+        if mundo.terminado():
+            break
+        org.latir()
+    assert mundo.error_posicion() == 0
+    diag = mundo.diagnostico()
+    for clave in (
+        "pasos",
+        "pasos_despierta",
+        "bayas_comidas",
+        "llegadas_arbusto_con_bayas",
+        "interacciones_arbusto_vacio",
+        "tiempos_siguiente_comida",
+        "causa_muerte",
+    ):
+        assert clave in diag
