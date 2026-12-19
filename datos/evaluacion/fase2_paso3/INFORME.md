@@ -166,3 +166,13 @@ Desde la raíz. `<árbol>` es la carpeta del código que se mide y `<salida>`, u
 | Contadores | `fase2_paso3/contadores.py <salida.json> herramientas/<herramienta>.py …` |
 
 **Árboles:** la rama, `0ed4f2c3`; `main` en la prueba del paso 3, `90caa91b` (el organismo de `main` con el aparato nuevo); `main` en el resto, `eca9ecd7`. La ablación y P1, `0ed4f2c3` con `MemoriaEpisodica.ACTIVA = False`; la base del hito, además con `MemoriaTrabajo.ACTIVA = False`. Estos dos interruptores se cambiaron en un árbol temporal, sin commit. Los datos crudos de R2, la regresión y el humo no se guardan; sus resúmenes, sí.
+
+## 12. Añadidos tras la fusión (19/12/2026)
+
+Fusionado en `main` en `6b837031` (PR 56).
+
+**La cota del almacén no actúa.** El máximo de sucesos guardados en los contadores es 54 de 256, en la cámara; 22 en la prueba del paso 2, 21 en la de los sucesos y 10 en Crafter (§4). Por construcción no pasa de 151: entra como mucho un suceso por latido (`ida/core/memoria/memoria_episodica.py:84`) y salen los de más de 150 latidos (`ida/nucleo/memoria/episodios.py:77`, llamado antes de registrar en `memoria_episodica.py:55`), así que quedan los de edad 0 a 150. Los 256 son una cota de cálculo, no un parámetro efectivo: D18 se cumple.
+
+**Qué está pareado y qué no (F2-14).** Las vidas que no cuentan se excluyen por pares en la puerta (b): una diferencia entra solo si la celda existe en la rama y en la base (`herramientas/laboratorio_estadistica.py:1001`). Las medias por celda (`:987`), la disociación y la interferencia proactiva (`:1007-1009`) se calculan por agente, sin parear, y en este paso son informativas.
+
+**La equivalencia tras la fusión.** `equivalencia.py` da `EQUIVALENCIA: OK` en `6b837031` sin regenerar nada: las referencias de `0dadbe0f` siguen valiendo. En Crafter la memoria episódica guarda sucesos, pero en los 5000 pasos de los contadores (semilla 31) no cambia ninguna elección: 0 latidos en «cambia el lugar elegido» y 0 en «cambia el valor de una cosa». En vidas más largas sí llega a la conducta: en el humo de 20 000 pasos, la Score cambia en las semillas 31 y 32 (§6).
