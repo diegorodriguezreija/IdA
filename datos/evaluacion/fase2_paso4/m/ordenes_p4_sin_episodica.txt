@@ -1,0 +1,2 @@
+rds_ida_31 sin_episodica laboratorio_rd.py ejecutar --prueba respuesta_demorada_consolidacion --mundo minigrid --agente ida --semilla 31 --vidas 180 --plazo-logico 40
+rds_ida_32 sin_episodica laboratorio_rd.py ejecutar --prueba respuesta_demorada_consolidacion --mundo minigrid --agente ida --semilla 32 --vidas 180 --plazo-logico 40

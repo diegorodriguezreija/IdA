@@ -1,0 +1,2 @@
+rd_minigrid_ida_31 sin_memoria laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 31 --vidas 60 --plazo-logico 40
+rd_minigrid_ida_32 sin_memoria laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 32 --vidas 60 --plazo-logico 40

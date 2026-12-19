@@ -1,0 +1,43 @@
+{
+ "lugares": 1347,
+ "destino": 205,
+ "cosa": 2705,
+ "recordadas": 1099,
+ "compite_nulo": 351,
+ "umbral": 0,
+ "repasos_sin_calma": 0,
+ "repasos_dormido": 0,
+ "repasos_de_no_valiosos": 0,
+ "latidos_con_mas_de_un_repaso": 0,
+ "repasos_fuera_de_E6": 0,
+ "maximo_guardados": 27,
+ "latidos": 16435,
+ "latidos_en_calma": 5685,
+ "suceso_nulo": 59,
+ "suceso_valioso": 605,
+ "repasos": 5653,
+ "salen": 610,
+ "espera_repaso": {
+  "p50": 2,
+  "p90": 10
+ },
+ "valiosos_sin_repaso": 9,
+ "argumentos": [
+  "ejecutar",
+  "--prueba",
+  "respuesta_demorada_sucesos",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "3",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/845900249936/scratchpad/cont/s.json"
+ ]
+}

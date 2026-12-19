@@ -1,0 +1,38 @@
+{
+ "lugares": 0,
+ "destino": 0,
+ "cosa": 0,
+ "recordadas": 1,
+ "compite_nulo": 0,
+ "umbral": 0,
+ "repasos_sin_calma": 0,
+ "repasos_dormido": 0,
+ "repasos_de_no_valiosos": 0,
+ "latidos_con_mas_de_un_repaso": 0,
+ "repasos_fuera_de_E6": 0,
+ "maximo_guardados": 10,
+ "latidos": 4849,
+ "latidos_en_calma": 172,
+ "suceso_valioso": 63,
+ "repasos": 101,
+ "suceso_dañino": 12,
+ "suceso_nulo": 7,
+ "salen": 2,
+ "espera_repaso": {
+  "p50": 15,
+  "p90": 121
+ },
+ "valiosos_sin_repaso": 38,
+ "argumentos": [
+  "--sin-herencia",
+  "--semilla",
+  "31",
+  "--pasos",
+  "5000",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/845900249936/scratchpad/cont/cr.json"
+ ]
+}

@@ -1,0 +1,20 @@
+extincion_ida_31 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+extincion_elec_ida_31 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+extincion_elec_sinr2_31 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31 --vidas 30 --plazo-logico 40
+olvido_ida_31 rama laboratorio.py ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+camara_extincion_ida_31 rama laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+camara_extincion_elec_ida_31 rama laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+camara_extincion_elec_sinr2_31 rama laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 31 --vidas 30 --plazo-logico 40
+camara_olvido_ida_31 rama laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+camara_apetito_especifico_ida_31 rama laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 31 --vidas 30 --plazo-logico 40
+camara_instinto_ida_31 rama laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 31 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_31.json --vidas 30 --plazo-logico 40
+extincion_ida_32 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+extincion_elec_ida_32 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+extincion_elec_sinr2_32 rama laboratorio.py ejecutar --mundo minigrid --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32 --vidas 30 --plazo-logico 40
+olvido_ida_32 rama laboratorio.py ejecutar --mundo minigrid --prueba olvido --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+camara_extincion_ida_32 rama laboratorio.py ejecutar --mundo camara --prueba extincion --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+camara_extincion_elec_ida_32 rama laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+camara_extincion_elec_sinr2_32 rama laboratorio.py ejecutar --mundo camara --prueba extincion --eleccion --agente ida --ablacion sin_r2 --semilla 32 --vidas 30 --plazo-logico 40
+camara_olvido_ida_32 rama laboratorio.py ejecutar --mundo camara --prueba olvido --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+camara_apetito_especifico_ida_32 rama laboratorio.py ejecutar --mundo camara --prueba apetito_especifico --agente ida --semilla 32 --vidas 30 --plazo-logico 40
+camara_instinto_ida_32 rama laboratorio.py ejecutar --mundo camara --prueba instinto --agente ida --semilla 32 --legados datos/evaluacion/fase2_paso0c/iteracion2/rama2/lab_camara_leg_32.json --vidas 30 --plazo-logico 40
