@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
+import subprocess
+import sys
 
 from ida.core.latido import Organismo
 from ida.mundos import cargar
@@ -384,29 +387,110 @@ def test_lobo_baja_a_orilla_en_crepusculo() -> None:
     assert env.dist_agua[lobo.pos[0]][lobo.pos[1]] < dist_inicial
 
 
-def test_registro_llegadas_y_tiempo_siguiente_comida() -> None:
+def test_registro_guionizado_completo() -> None:
+    """B.2: agente guionizado (sin IdA) que recorre todos los registros de medidas."""
     env = _entorno_plano(LLANURA)
-    a1 = Arbusto(id="arbusto_1", pos=(40, 41), mancha_id=0, bayas_ref=1, paso_ref=0)
+    env.paso = 0
+    env.comida = 9
+    env.agua = 9
+    env.energia = 9
+    env.salud = 9
+    env._acc_hambre = 0
+    env._acc_sed = 0
+    env._acc_energia_baja = 0
+
+    # Dos manchas separadas: mancha 0 en (40, 41) [visible al nacer desde (40, 40)],
+    # mancha 1 en (60, 40) [fuera de vista y nunca vista antes].
+    a1 = Arbusto(id="arbusto_1", pos=(40, 41), mancha_id=0, bayas_ref=5, paso_ref=0)
     a2 = Arbusto(id="arbusto_2", pos=(60, 40), mancha_id=1, bayas_ref=5, paso_ref=0)
     env.arbustos = {a1.pos: a1, a2.pos: a2}
     env.manchas = {0: [a1], 1: [a2]}
     env.pos = (40, 40)
     env.orientacion = (0, 1)
-    env._visibles_al_partir = env._arbustos_visibles_ids()
+    vis = env._arbustos_visibles_ids()
+    env._visibles_al_partir = set(vis)
+    env._arbustos_vistos_en_vida = set(vis)
+    env._vistos_antes_del_recorrido = set(vis)
 
-    # Comer última baya de mancha 0 (estaba a la vista al partir -> fuera_de_vista=False)
-    env.step("do")
-    assert len(env.registro["llegadas_arbusto_con_bayas"]) == 1
-    assert env.registro["llegadas_arbusto_con_bayas"][0]["fuera_de_vista"] is False
-    paso_agotada = env.paso
+    # 1. Vaciar arbusto_1 (5 bocados seguidos -> 1 sola llegada a la vista)
+    for _ in range(5):
+        assert env.step("do")["comio"] is True
+    assert env.registro["bayas_comidas"] == 5
+    assert env.registro["llegadas_a_la_vista"] == 1
+    assert env.registro["descubrimientos"] == 0
+    assert env.registro["vueltas_a_lo_recordado"] == 0
+    paso_mancha0_agotada = env.paso
 
-    # Caminar hasta mancha 1 (que estaba fuera de vista) y comer
+    # 2. Interactuar con arbusto_1 vacío -> 1 visita en vano
+    assert env.step("do")["comio"] is False
+    assert env.registro["interacciones_arbusto_vacio"] == 1
+
+    # 3. Caminar hasta arbusto_2 (nunca visto antes) y comer 1 baya -> descubrimiento + tiempo siguiente comida
     for _ in range(19):
         env.step("move_right")
-    env.step("do")
-    assert len(env.registro["llegadas_arbusto_con_bayas"]) == 2
-    assert env.registro["llegadas_arbusto_con_bayas"][1]["fuera_de_vista"] is True
-    assert env.registro["tiempos_siguiente_comida"] == [env.paso - paso_agotada]
+    assert env.pos == (59, 40)
+    assert env.step("do")["comio"] is True
+    assert env.registro["bayas_comidas"] == 6
+    assert env.registro["descubrimientos"] == 1
+    assert env.registro["tiempos_siguiente_comida"] == [env.paso - paso_mancha0_agotada]
+
+    # 4. Esperar a que arbusto_1 reponga 1 baya (60 pasos desde paso 0) y volver a él -> vuelta a lo recordado
+    for _ in range(40):
+        env.step("noop")
+    for _ in range(19):
+        env.step("move_left")
+    assert env.pos == (40, 40)
+    env.step("move_down")   # gira hacia (40, 41) sin pisar arbusto_1
+    assert env.step("do")["comio"] is True
+    assert env.registro["bayas_comidas"] == 7
+    assert env.registro["vueltas_a_lo_recordado"] == 1
+    assert len(env.registro["llegadas_arbusto_con_bayas"]) == 3
+    tipos = [e["tipo"] for e in env.registro["llegadas_arbusto_con_bayas"]]
+    assert tipos == ["a_la_vista", "descubrimiento", "vuelta_a_lo_recordado"]
+
+    # 5. Comprobar gasto de alimentación (despierta + dormida) y suma_alimentacion_despierta
+    # Llevamos 5+1+19+1+40+19+1+1 = 87 pasos despierta -> floor(87 / 30) = 2 gastos despierta
+    assert env.registro["pasos_despierta"] == 87
+    assert env.registro["gasto_alimentacion_despierta"] == 2
+    assert env.registro["gasto_alimentacion_dormida"] == 0
+    assert env.registro["gasto_alimentacion"] == 2
+    assert env.registro["suma_alimentacion_despierta"] > 0
+
+    # Dormir 60 pasos (recargando sueño si se despierta): 27 pasos despierta sobrantes -> 3 pasos más para completar 30
+    env.energia = 1
+    env.step("sleep")   # paso 88 (despierta al ejecutar)
+    for _ in range(60):
+        if not env.dormido:
+            env.energia = 1
+            env.dormido = True
+        env.step("noop")
+    assert env.registro["gasto_alimentacion_dormida"] >= 1
+    assert env.registro["gasto_alimentacion"] == (
+        env.registro["gasto_alimentacion_despierta"] + env.registro["gasto_alimentacion_dormida"]
+    )
+
+
+def test_determinismo_entre_procesos() -> None:
+    """B.3: la misma semilla en dos procesos Python distintos da el mismo hash (semillas 31-33)."""
+    codigo = (
+        "import hashlib, json, random, sys; "
+        "from ida.mundos.pradera import MundoPradera; "
+        "from ida.mundos.pradera.entorno import ACCIONES; "
+        "s = int(sys.argv[1]); "
+        "m = MundoPradera(); m.reiniciar(s); r = random.Random(s * 1009 + 7); tr = []; "
+        "exec('while not m.terminado():\\n m.observar()\\n m.ejecutar_primitivas([r.choice(ACCIONES)])\\n "
+        "tr.append((m.env.paso, m.env.pos, m.env.comida, m.env.agua, m.env.energia, m.env.salud, m.env.dormido))'); "
+        "print(hashlib.sha256(json.dumps({'tr': tr, 'd': m.diagnostico()}, sort_keys=True).encode()).hexdigest())"
+    )
+    env_proc = dict(os.environ)
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    env_proc["PYTHONPATH"] = raiz
+    for semilla in (31, 32, 33):
+        p1 = subprocess.run([sys.executable, "-c", codigo, str(semilla)], capture_output=True, text=True, check=True, env=env_proc)
+        p2 = subprocess.run([sys.executable, "-c", codigo, str(semilla)], capture_output=True, text=True, check=True, env=env_proc)
+        h1, h2 = p1.stdout.strip(), p2.stdout.strip()
+        assert len(h1) == 64
+        assert h1 == h2
 
 
 # --- 6. Determinismo con agente aleatorio (hash) -----------------------------
@@ -470,10 +554,18 @@ def test_contrato_adaptador_pradera() -> None:
     for clave in (
         "pasos",
         "pasos_despierta",
+        "pasos_dormida",
         "bayas_comidas",
         "llegadas_arbusto_con_bayas",
+        "vueltas_a_lo_recordado",
+        "descubrimientos",
+        "llegadas_a_la_vista",
         "interacciones_arbusto_vacio",
         "tiempos_siguiente_comida",
+        "gasto_alimentacion",
+        "gasto_alimentacion_despierta",
+        "gasto_alimentacion_dormida",
+        "suma_alimentacion_despierta",
         "causa_muerte",
     ):
         assert clave in diag

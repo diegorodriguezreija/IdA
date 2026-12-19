@@ -185,6 +185,8 @@ class EntornoPradera:
         self.registro: Dict[str, Any] = {}
         self._ultimo_arbusto_comido: Optional[str] = None
         self._visibles_al_partir: Set[str] = set()
+        self._vistos_antes_del_recorrido: Set[str] = set()
+        self._arbustos_vistos_en_vida: Set[str] = set()
         self._paso_mancha_agotada: Optional[int] = None
 
     # --- ciclo de día y noche ------------------------------------------------
@@ -231,17 +233,28 @@ class EntornoPradera:
         self._generar_lobos()
 
         self._ultimo_arbusto_comido = None
-        self._visibles_al_partir = self._arbustos_visibles_ids()
+        visibles_inicio = self._arbustos_visibles_ids()
+        self._visibles_al_partir = set(visibles_inicio)
+        self._arbustos_vistos_en_vida = set(visibles_inicio)
+        self._vistos_antes_del_recorrido = set(visibles_inicio)
         self._paso_mancha_agotada = None
         self.registro = {
             "pasos": 0,
             "pasos_despierta": 0,
+            "pasos_dormida": 0,
             "bayas_comidas": 0,
             "tragos_bebidos": 0,
             "mordiscos_recibidos": 0,
             "llegadas_arbusto_con_bayas": [],
+            "vueltas_a_lo_recordado": 0,
+            "descubrimientos": 0,
+            "llegadas_a_la_vista": 0,
             "interacciones_arbusto_vacio": 0,
             "tiempos_siguiente_comida": [],
+            "gasto_alimentacion": 0,
+            "gasto_alimentacion_despierta": 0,
+            "gasto_alimentacion_dormida": 0,
+            "suma_alimentacion_despierta": 0,
             "causa_muerte": None,
         }
 
@@ -532,15 +545,27 @@ class EntornoPradera:
                             comio = True
                             self.comida = min(MAX_NECESIDAD, self.comida + 1)
                             self.registro["bayas_comidas"] += 1
-                            # Registro de llegada a arbusto con bayas
+                            # Registro de llegada a arbusto con bayas (definición A.1)
                             if arb.id != self._ultimo_arbusto_comido:
                                 fuera = arb.id not in self._visibles_al_partir
+                                visto_antes = arb.id in self._vistos_antes_del_recorrido
+                                if not fuera:
+                                    tipo_llegada = "a_la_vista"
+                                    self.registro["llegadas_a_la_vista"] += 1
+                                elif visto_antes:
+                                    tipo_llegada = "vuelta_a_lo_recordado"
+                                    self.registro["vueltas_a_lo_recordado"] += 1
+                                else:
+                                    tipo_llegada = "descubrimiento"
+                                    self.registro["descubrimientos"] += 1
                                 self.registro["llegadas_arbusto_con_bayas"].append(
                                     {
                                         "paso": self.paso + 1,
                                         "arbusto_id": arb.id,
                                         "mancha_id": arb.mancha_id,
                                         "fuera_de_vista": fuera,
+                                        "visto_antes": visto_antes,
+                                        "tipo": tipo_llegada,
                                     }
                                 )
                                 self._ultimo_arbusto_comido = arb.id
@@ -552,8 +577,11 @@ class EntornoPradera:
                                 self._paso_mancha_agotada = None
                             if self._mancha_agotada(arb.mancha_id):
                                 self._paso_mancha_agotada = self.paso + 1
-                            # Actualizar visibilidad de partida para la siguiente llegada
-                            self._visibles_al_partir = self._arbustos_visibles_ids()
+                            # Nuevo inicio de recorrido tras la última comida
+                            visibles_ahora = self._arbustos_visibles_ids()
+                            self._arbustos_vistos_en_vida.update(visibles_ahora)
+                            self._visibles_al_partir = set(visibles_ahora)
+                            self._vistos_antes_del_recorrido = set(self._arbustos_vistos_en_vida)
                         else:
                             self.registro["interacciones_arbusto_vacio"] += 1
                     elif self.terreno[delante[0]][delante[1]] == RIO:
@@ -570,11 +598,16 @@ class EntornoPradera:
         self.registro["pasos"] = self.paso
         if estaba_despierta:
             self.registro["pasos_despierta"] += 1
+        else:
+            self.registro["pasos_dormida"] += 1
 
-        # Si el último arbusto comido salió de la vista, permitir registrar nueva llegada si vuelve a él
-        if self._ultimo_arbusto_comido is not None and self._ultimo_arbusto_comido not in self._arbustos_visibles_ids():
+        # Actualizar arbustos vistos en la vida y detectar si el último comido salió de la vista
+        visibles_paso = self._arbustos_visibles_ids()
+        self._arbustos_vistos_en_vida.update(visibles_paso)
+        if self._ultimo_arbusto_comido is not None and self._ultimo_arbusto_comido not in visibles_paso:
             self._ultimo_arbusto_comido = None
-            self._visibles_al_partir = self._arbustos_visibles_ids()
+            self._visibles_al_partir = set(visibles_paso)
+            self._vistos_antes_del_recorrido = set(self._arbustos_vistos_en_vida)
 
         # 3. Movimiento y ataque de los lobos
         mordido = self._actualizar_lobos()
@@ -582,6 +615,9 @@ class EntornoPradera:
         # 4. Necesidades, salud y sueño (si no murió por mordisco)
         if not self.terminado:
             self._actualizar_necesidades()
+
+        if estaba_despierta:
+            self.registro["suma_alimentacion_despierta"] += self.comida
 
         # 5. Límite de pasos
         if not self.terminado and self.paso >= self.longitud:
@@ -729,6 +765,11 @@ class EntornoPradera:
         self._acc_hambre += 1 if self.dormido else 2
         if self._acc_hambre >= UMBRAL_HAMBRE:
             self._acc_hambre -= UMBRAL_HAMBRE
+            self.registro["gasto_alimentacion"] += 1
+            if self.dormido:
+                self.registro["gasto_alimentacion_dormida"] += 1
+            else:
+                self.registro["gasto_alimentacion_despierta"] += 1
             if self.comida > 0:
                 self.comida -= 1
 
