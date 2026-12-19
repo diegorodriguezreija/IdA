@@ -1,0 +1,60 @@
+10 vidas; latidos cortados 0; latidos por vida 6008
+sucesos que entran, por clase y resultado: {('pared', 'nulo'): 9, ('bola', 'valioso'): 810, ('caja', 'valioso'): 1039, ('bola', 'nulo'): 606, ('caja', 'nulo'): 287}
+por verbo: {('COMER', 'nulo'): 902, ('COMER', 'valioso'): 1849}
+afecto al empezar el latido: {'CURIOSIDAD': 0.487, 'CALMA': 0.385, 'ALERTA': 0.128} ; potencia libre al llegar a Recuerdo: mínimo 0.791, por debajo de 0,5 en 0.0000
+
+Sucesos guardados por ensayo, media (entre la primera recogida y la respuesta | vivos sin repasos al abrirla)
+  (2, 4, '+') n=38: bola nulo 3.76|3.71, bola valioso 4.71|4.71, caja nulo 0.00|0.29, caja valioso 2.00|1.82
+  (2, 4, '0') n=38: bola nulo 0.00|0.74, bola valioso 0.00|1.32, caja nulo 0.00|1.13, caja valioso 2.00|3.97
+  (2, 330, '+') n=38: bola nulo 3.84|0.03, bola valioso 4.61|0.03, caja valioso 2.00|0.00
+  (2, 330, '0') n=36: caja valioso 2.00|0.00
+  (4, 4, '+') n=39: bola nulo 3.85|3.82, bola valioso 4.62|4.59, caja nulo 0.00|0.15, caja valioso 4.00|2.74
+  (4, 330, '+') n=40: bola nulo 3.75|0.03, bola valioso 4.70|0.17, caja valioso 4.00|0.00
+
+== calma «E6»
+  latidos de calma entre la última recogida y la respuesta, por ensayo (mín, p10, p50, p90) y por episodio de la muestra
+    (2, 4, '+') n=38: 22, 35, 56, 69; ensayos con 0: 0; por episodio p50 28.0
+    (2, 4, '0') n=38: 0, 0, 2, 3; ensayos con 0: 15; por episodio p50 1.0
+    (2, 330, '+') n=38: 91, 112, 135, 160; ensayos con 0: 0; por episodio p50 67.5
+    (2, 330, '0') n=36: 57, 88, 109, 132; ensayos con 0: 0; por episodio p50 54.5
+    (4, 4, '+') n=39: 27, 31, 49, 69; ensayos con 0: 0; por episodio p50 12.2
+    (4, 330, '+') n=40: 99, 109, 139, 158; ensayos con 0: 0; por episodio p50 34.8
+  fracción de latidos en calma, por celda y fase
+    (2, 4, '+'): cierre 0.00 (0/38), demora 0.51 (69/135), intervalo 0.29 (40/140), muestra 0.27 (229/839), respuesta 0.24 (80/334), suceso 0.41 (1662/4074), traslado_muestra 0.38 (39/104), traslado_respuesta 0.55 (49/89), traslado_suceso 0.34 (359/1047)
+    (2, 4, '0'): cierre 0.00 (0/38), demora 0.26 (34/132), intervalo 0.39 (57/148), muestra 0.34 (296/871), respuesta 0.14 (61/425), traslado_muestra 0.48 (48/99), traslado_respuesta 0.38 (26/68)
+    (2, 330, '+'): cierre 0.00 (0/38), demora 0.47 (3152/6721), intervalo 0.36 (49/138), muestra 0.31 (232/752), respuesta 0.16 (49/304), suceso 0.42 (1731/4138), traslado_muestra 0.39 (39/101), traslado_respuesta 0.43 (33/77), traslado_suceso 0.35 (373/1065)
+    (2, 330, '0'): cierre 0.00 (0/36), demora 0.36 (3847/10550), intervalo 0.30 (44/145), muestra 0.35 (351/1014), respuesta 0.20 (50/251), traslado_muestra 0.56 (57/102), traslado_respuesta 0.33 (28/85)
+    (4, 4, '+'): cierre 0.12 (5/40), demora 0.47 (64/135), intervalo 0.37 (53/142), muestra 0.23 (311/1376), respuesta 0.24 (255/1065), suceso 0.39 (1536/3909), traslado_muestra 0.53 (55/104), traslado_respuesta 0.52 (44/85), traslado_suceso 0.33 (353/1061)
+    (4, 330, '+'): cierre 0.03 (1/40), demora 0.48 (3341/6898), intervalo 0.39 (58/148), muestra 0.22 (333/1498), respuesta 0.29 (366/1267), suceso 0.40 (1700/4225), traslado_muestra 0.61 (64/105), traslado_respuesta 0.51 (45/89), traslado_suceso 0.32 (345/1066)
+  lotes: 2241; tamaño medio 1.22; de un solo suceso 0.818; con valiosos y no valiosos a la vez 0.067; espera hasta la elección p50 1, p90 7
+    (2, 330, '+'): 381 lotes, tamaño medio 1.04, mixtos 0.005
+    (2, 330, '0'): 64 lotes, tamaño medio 1.20, mixtos 0.031
+    (2, 4, '+'): 375 lotes, tamaño medio 1.08, mixtos 0.021
+    (2, 4, '0'): 59 lotes, tamaño medio 1.20, mixtos 0.000
+    (4, 330, '+'): 425 lotes, tamaño medio 1.17, mixtos 0.014
+    (4, 4, '+'): 417 lotes, tamaño medio 1.18, mixtos 0.019
+    resto: 520 lotes, tamaño medio 1.53, mixtos 0.238
+
+== calma «E6 sin operandos»
+  latidos de calma entre la última recogida y la respuesta, por ensayo (mín, p10, p50, p90) y por episodio de la muestra
+    (2, 4, '+') n=38: 11, 14, 24, 32; ensayos con 0: 0; por episodio p50 12.0
+    (2, 4, '0') n=38: 0, 0, 2, 3; ensayos con 0: 15; por episodio p50 1.0
+    (2, 330, '+') n=38: 74, 86, 103, 129; ensayos con 0: 0; por episodio p50 51.5
+    (2, 330, '0') n=36: 57, 88, 109, 132; ensayos con 0: 0; por episodio p50 54.5
+    (4, 4, '+') n=39: 11, 15, 22, 30; ensayos con 0: 0; por episodio p50 5.5
+    (4, 330, '+') n=40: 60, 81, 109, 135; ensayos con 0: 0; por episodio p50 27.2
+  fracción de latidos en calma, por celda y fase
+    (2, 4, '+'): cierre 0.00 (0/38), demora 0.47 (63/135), intervalo 0.29 (40/140), muestra 0.05 (43/839), respuesta 0.06 (19/334), suceso 0.12 (499/4074), traslado_muestra 0.38 (39/104), traslado_respuesta 0.55 (49/89), traslado_suceso 0.32 (334/1047)
+    (2, 4, '0'): cierre 0.00 (0/38), demora 0.24 (32/132), intervalo 0.39 (57/148), muestra 0.07 (64/871), respuesta 0.02 (8/425), traslado_muestra 0.48 (48/99), traslado_respuesta 0.38 (26/68)
+    (2, 330, '+'): cierre 0.00 (0/38), demora 0.47 (3148/6721), intervalo 0.36 (49/138), muestra 0.06 (47/752), respuesta 0.01 (4/304), suceso 0.13 (522/4138), traslado_muestra 0.39 (39/101), traslado_respuesta 0.43 (33/77), traslado_suceso 0.33 (353/1065)
+    (2, 330, '0'): cierre 0.00 (0/36), demora 0.36 (3846/10550), intervalo 0.30 (44/145), muestra 0.09 (89/1014), respuesta 0.02 (4/251), traslado_muestra 0.56 (57/102), traslado_respuesta 0.33 (28/85)
+    (4, 4, '+'): cierre 0.00 (0/40), demora 0.45 (61/135), intervalo 0.37 (52/142), muestra 0.03 (46/1376), respuesta 0.02 (21/1065), suceso 0.11 (444/3909), traslado_muestra 0.53 (55/104), traslado_respuesta 0.52 (44/85), traslado_suceso 0.32 (343/1061)
+    (4, 330, '+'): cierre 0.00 (0/40), demora 0.48 (3340/6898), intervalo 0.39 (58/148), muestra 0.03 (41/1498), respuesta 0.01 (14/1267), suceso 0.12 (518/4225), traslado_muestra 0.61 (64/105), traslado_respuesta 0.51 (45/89), traslado_suceso 0.31 (327/1066)
+  lotes: 1721; tamaño medio 1.59; de un solo suceso 0.666; con valiosos y no valiosos a la vez 0.145; espera hasta la elección p50 1, p90 22
+    (2, 330, '+'): 309 lotes, tamaño medio 1.33, mixtos 0.107
+    (2, 330, '0'): 51 lotes, tamaño medio 1.82, mixtos 0.098
+    (2, 4, '+'): 310 lotes, tamaño medio 1.40, mixtos 0.106
+    (2, 4, '0'): 35 lotes, tamaño medio 1.89, mixtos 0.086
+    (4, 330, '+'): 322 lotes, tamaño medio 1.55, mixtos 0.075
+    (4, 4, '+'): 313 lotes, tamaño medio 1.59, mixtos 0.102
+    resto: 381 lotes, tamaño medio 1.91, mixtos 0.312

@@ -1,0 +1,10 @@
+5 réplicas × 120 vidas; atiende 7 de 9
+main             K_R (1, 0) 0.75 · (1, 4) 0.76 · (1, 24) 0.74 · (2, 4) 1.72 · (4, 4) 4.00 · (6, 4) 4.52; C_carga -0.066; interferencia proactiva +0.308 (600 vidas con errores)
+p3               K_R (1, 0) 0.75 · (1, 4) 0.76 · (1, 24) 0.74 · (2, 4) 1.72 · (4, 4) 4.00 · (6, 4) 6.00; C_carga -0.190; interferencia proactiva +0.624 (600 vidas con errores)
+p4               K_R (1, 0) 0.75 · (1, 4) 0.76 · (1, 24) 0.74 · (2, 4) 1.72 · (4, 4) 4.00 · (6, 4) 6.00; C_carga -0.190; interferencia proactiva +0.624 (600 vidas con errores)
+p4_azar_almacen  K_R (1, 0) 0.75 · (1, 4) 0.76 · (1, 24) 0.74 · (2, 4) 1.72 · (4, 4) 4.00 · (6, 4) 6.00; C_carga -0.190; interferencia proactiva +0.624 (600 vidas con errores)
+5 réplicas × 120 vidas; atiende 9 de 9
+main             K_R (1, 0) 1.00 · (1, 4) 1.00 · (1, 24) 1.00 · (2, 4) 2.00 · (4, 4) 4.00 · (6, 4) 4.46; C_carga +0.129; interferencia proactiva -0.003 (600 vidas con errores)
+p3               K_R (1, 0) 1.00 · (1, 4) 1.00 · (1, 24) 1.00 · (2, 4) 2.00 · (4, 4) 4.00 · (6, 4) 6.00; C_carga +0.000; interferencia proactiva sin errores
+p4               K_R (1, 0) 1.00 · (1, 4) 1.00 · (1, 24) 1.00 · (2, 4) 2.00 · (4, 4) 4.00 · (6, 4) 6.00; C_carga +0.000; interferencia proactiva sin errores
+p4_azar_almacen  K_R (1, 0) 1.00 · (1, 4) 1.00 · (1, 24) 1.00 · (2, 4) 2.00 · (4, 4) 4.00 · (6, 4) 6.00; C_carga +0.000; interferencia proactiva sin errores

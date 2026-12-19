@@ -1,0 +1,109 @@
+
+######## laboratorio con sucesos, 5 valiosos y 0 vacíos; 10 réplicas × 240 vidas
+main             K_R 2,4,0 0.97 · 2,300,0 1.04 · 2,4,5 -0.00 · 2,300,5 0.00 · 4,4,5 -0.00 · 4,300,5 -0.01 | PI +0.010 | anul. máx 0.000
+p3               K_R 2,4,0 1.20 · 2,300,0 1.04 · 2,4,5 1.35 · 2,300,5 -0.00 · 4,4,5 2.02 · 4,300,5 0.01 | PI +0.053 | anul. máx 0.000
+                 recogidas caducadas 0.000 · 1.000 · 0.000 · 1.000 · 0.000 · 1.000 | > 150 latidos 0.000 · 1.000 · 0.000 · 1.000 · 0.000 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 0, nulos 0.000; repasos por recogida en las largas nan, nan
+p4               K_R 2,4,0 1.37 · 2,300,0 1.19 · 2,4,5 1.26 · 2,300,5 1.19 · 4,4,5 1.86 · 4,300,5 1.53 | PI +0.198 | anul. máx 0.000
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | > 150 latidos 0.000 · 1.000 · 0.000 · 1.000 · 0.000 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 201, nulos 0.000; repasos por recogida en las largas 10.3, 9.8
+p4_azar_almacen  K_R 2,4,0 1.33 · 2,300,0 0.93 · 2,4,5 1.26 · 2,300,5 1.15 · 4,4,5 1.83 · 4,300,5 1.46 | PI +0.182 | anul. máx 0.000
+                 recogidas caducadas 0.000 · 0.345 · 0.000 · 0.047 · 0.000 · 0.020 | > 150 latidos 0.000 · 1.000 · 0.000 · 1.000 · 0.000 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 200, nulos 0.085; repasos por recogida en las largas 10.5, 10.0
+p4_azar_lote     K_R 2,4,0 1.36 · 2,300,0 1.21 · 2,4,5 1.26 · 2,300,5 1.21 · 4,4,5 1.86 · 4,300,5 1.57 | PI +0.190 | anul. máx 0.000
+                 recogidas caducadas 0.000 · 0.001 · 0.000 · 0.001 · 0.000 · 0.001 | > 150 latidos 0.000 · 1.000 · 0.000 · 1.000 · 0.000 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 201, nulos 0.026; repasos por recogida en las largas 10.3, 9.8
+p4               n=120: (b) largas frente al paso 3 +1.356 [+1.292; +1.444] pasa 4/10; (b) cortas frente a main-sin-episódica +1.566 [+1.507; +1.600] pasa 10/10; disociación (lesión − agente) +0.532 [+0.513; +0.560] aparece 10/10
+p4               n=240: (b) largas frente al paso 3 +1.354 [+1.298; +1.436] pasa 5/10; (b) cortas frente a main-sin-episódica +1.563 [+1.542; +1.580] pasa 10/10; disociación (lesión − agente) +0.531 [+0.517; +0.553] aparece 10/10
+p4_azar_almacen  n=120: (b) largas frente al paso 3 +1.293 [+1.259; +1.360] pasa 0/10; (b) cortas frente a main-sin-episódica +1.535 [+1.461; +1.573] pasa 10/10; disociación (lesión − agente) +0.519 [+0.503; +0.541] aparece 10/10
+p4_azar_almacen  n=240: (b) largas frente al paso 3 +1.297 [+1.252; +1.334] pasa 1/10; (b) cortas frente a main-sin-episódica +1.545 [+1.512; +1.590] pasa 10/10; disociación (lesión − agente) +0.516 [+0.495; +0.532] aparece 10/10
+p4_azar_lote     n=120: (b) largas frente al paso 3 +1.374 [+1.324; +1.415] pasa 6/10; (b) cortas frente a main-sin-episódica +1.568 [+1.481; +1.642] pasa 10/10; disociación (lesión − agente) +0.537 [+0.512; +0.558] aparece 10/10
+p4_azar_lote     n=240: (b) largas frente al paso 3 +1.383 [+1.316; +1.426] pasa 9/10; (b) cortas frente a main-sin-episódica +1.565 [+1.507; +1.603] pasa 10/10; disociación (lesión − agente) +0.539 [+0.513; +0.552] aparece 10/10
+p3               (b) cortas frente a main-sin-episódica +1.690 [+1.627; +1.711] pasa 10/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=120: -0.006 [-0.018; +0.018] aparece 0/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=240: -0.009 [-0.018; +0.006] aparece 0/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=120: +0.021 [+0.002; +0.042] aparece 2/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=240: +0.020 [+0.001; +0.034] aparece 5/10
+
+######## laboratorio con sucesos, 5 valiosos y 2 vacíos; 10 réplicas × 240 vidas
+main             K_R 2,4,0 1.03 · 2,300,0 1.03 · 2,4,5 0.00 · 2,300,5 -0.00 · 4,4,5 0.00 · 4,300,5 0.01 | PI +0.010 | anul. máx 0.010
+mt_cap_12        K_R 2,4,0 1.34 · 2,300,0 1.24 · 2,4,5 1.30 · 2,300,5 1.05 · 4,4,5 1.95 · 4,300,5 0.99 | PI +0.084 | anul. máx 0.010
+mt_tau_largo     K_R 2,4,0 1.02 · 2,300,0 1.62 · 2,4,5 0.01 · 2,300,5 -0.01 · 4,4,5 0.02 · 4,300,5 0.01 | PI +0.019 | anul. máx 0.011
+p3               K_R 2,4,0 1.23 · 2,300,0 1.04 · 2,4,5 1.37 · 2,300,5 0.01 · 4,4,5 2.11 · 4,300,5 -0.00 | PI +0.049 | anul. máx 0.010
+                 recogidas caducadas 0.000 · 1.000 · 0.002 · 1.000 · 0.010 · 1.000 | > 150 latidos 0.000 · 1.000 · 0.003 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 0, nulos 0.000; repasos por recogida en las largas nan, nan
+p3_070           K_R 2,4,0 1.18 · 2,300,0 1.04 · 2,4,5 1.14 · 2,300,5 -0.00 · 4,4,5 1.81 · 4,300,5 -0.00 | PI +0.057 | anul. máx 0.010
+                 recogidas caducadas 0.299 · 1.000 · 0.294 · 1.000 · 0.304 · 1.000 | > 150 latidos 0.000 · 1.000 · 0.003 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 16 | elegidos por vida 0, nulos 0.000; repasos por recogida en las largas nan, nan
+p4               K_R 2,4,0 1.38 · 2,300,0 1.18 · 2,4,5 1.25 · 2,300,5 1.20 · 4,4,5 1.83 · 4,300,5 1.55 | PI +0.203 | anul. máx 0.010
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | > 150 latidos 0.000 · 1.000 · 0.003 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 199, nulos 0.000; repasos por recogida en las largas 12.2, 11.4
+p4_070           K_R 2,4,0 1.30 · 2,300,0 1.01 · 2,4,5 1.05 · 2,300,5 1.02 · 4,4,5 1.58 · 4,300,5 1.40 | PI +0.201 | anul. máx 0.010
+                 recogidas caducadas 0.302 · 0.297 · 0.300 · 0.300 · 0.303 · 0.301 | > 150 latidos 0.000 · 1.000 · 0.004 · 1.000 · 0.014 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 137, nulos 0.000; repasos por recogida en las largas 16.5, 15.8
+p4_085           K_R 2,4,0 1.36 · 2,300,0 1.12 · 2,4,5 1.17 · 2,300,5 1.14 · 4,4,5 1.72 · 4,300,5 1.49 | PI +0.204 | anul. máx 0.012
+                 recogidas caducadas 0.147 · 0.149 · 0.149 · 0.149 · 0.153 · 0.152 | > 150 latidos 0.000 · 1.000 · 0.003 · 1.000 · 0.014 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 168, nulos 0.000; repasos por recogida en las largas 13.9, 13.2
+p4_azar_almacen  K_R 2,4,0 1.33 · 2,300,0 0.76 · 2,4,5 1.25 · 2,300,5 1.10 · 4,4,5 1.80 · 4,300,5 1.47 | PI +0.191 | anul. máx 0.010
+                 recogidas caducadas 0.000 · 0.464 · 0.000 · 0.145 · 0.001 · 0.084 | > 150 latidos 0.000 · 1.000 · 0.004 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 197, nulos 0.185; repasos por recogida en las largas 12.6, 11.9
+p4_azar_lote     K_R 2,4,0 1.38 · 2,300,0 1.20 · 2,4,5 1.25 · 2,300,5 1.21 · 4,4,5 1.83 · 4,300,5 1.58 | PI +0.198 | anul. máx 0.008
+                 recogidas caducadas 0.000 · 0.001 · 0.000 · 0.003 · 0.000 · 0.001 | > 150 latidos 0.000 · 1.000 · 0.004 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 199, nulos 0.025; repasos por recogida en las largas 12.2, 11.4
+p4_otra_vez      K_R 2,4,0 1.38 · 2,300,0 1.18 · 2,4,5 1.25 · 2,300,5 1.21 · 4,4,5 1.83 · 4,300,5 1.55 | PI +0.206 | anul. máx 0.009
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | > 150 latidos 0.000 · 1.000 · 0.003 · 1.000 · 0.015 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 199, nulos 0.000; repasos por recogida en las largas 12.2, 11.4
+p4_sin_cuando    K_R 2,4,0 0.13 · 2,300,0 0.18 · 2,4,5 0.19 · 2,300,5 0.17 · 4,4,5 0.48 · 4,300,5 0.50 | PI +0.105 | anul. máx 0.010
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | > 150 latidos 0.000 · 1.000 · 0.004 · 1.000 · 0.013 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 182, nulos 0.000; repasos por recogida en las largas 12.9, 11.9
+p4_sin_que       K_R 2,4,0 1.00 · 2,300,0 1.22 · 2,4,5 0.00 · 2,300,5 0.00 · 4,4,5 0.01 · 4,300,5 0.04 | PI +0.035 | anul. máx 0.009
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.217 · 0.000 · 0.218 | > 150 latidos 0.000 · 1.000 · 0.004 · 1.000 · 0.014 · 1.000 | piezas en el almacén, máx 9 | elegidos por vida 185, nulos 0.000; repasos por recogida en las largas 18.8, 17.9
+un_lugar         K_R 2,4,0 0.77 · 2,300,0 1.02 · 2,4,5 0.80 · 2,300,5 0.80 · 4,4,5 0.69 · 4,300,5 0.69 | PI +0.000 | anul. máx 0.011
+mt_cap_12        n=120: (b) largas frente al paso 3 +1.014 [+0.978; +1.067] pasa 0/10; (b) cortas frente a main-sin-episódica +1.619 [+1.555; +1.676] pasa 10/10; disociación (lesión − agente) +0.421 [+0.402; +0.450] aparece 10/10
+mt_cap_12        n=240: (b) largas frente al paso 3 +1.018 [+0.993; +1.036] pasa 0/10; (b) cortas frente a main-sin-episódica +1.623 [+1.529; +1.664] pasa 10/10; disociación (lesión − agente) +0.422 [+0.407; +0.441] aparece 10/10
+mt_tau_largo     n=120: (b) largas frente al paso 3 -0.004 [-0.076; +0.069] pasa 0/10; (b) cortas frente a main-sin-episódica +0.010 [-0.058; +0.078] pasa 0/10; disociación (lesión − agente) +0.599 [+0.584; +0.628] aparece 10/10
+mt_tau_largo     n=240: (b) largas frente al paso 3 -0.000 [-0.028; +0.021] pasa 0/10; (b) cortas frente a main-sin-episódica +0.009 [-0.069; +0.038] pasa 0/10; disociación (lesión − agente) +0.602 [+0.586; +0.620] aparece 10/10
+p3_070           n=120: (b) largas frente al paso 3 -0.005 [-0.066; +0.032] pasa 0/10; (b) cortas frente a main-sin-episódica +1.465 [+1.413; +1.531] pasa 10/10; disociación (lesión − agente) +0.097 [+0.082; +0.113] aparece 10/10
+p3_070           n=240: (b) largas frente al paso 3 -0.007 [-0.037; +0.030] pasa 0/10; (b) cortas frente a main-sin-episódica +1.473 [+1.407; +1.523] pasa 10/10; disociación (lesión − agente) +0.093 [+0.079; +0.115] aparece 10/10
+p4               n=120: (b) largas frente al paso 3 +1.357 [+1.262; +1.422] pasa 5/10; (b) cortas frente a main-sin-episódica +1.541 [+1.494; +1.596] pasa 10/10; disociación (lesión − agente) +0.552 [+0.519; +0.575] aparece 10/10
+p4               n=240: (b) largas frente al paso 3 +1.369 [+1.306; +1.416] pasa 9/10; (b) cortas frente a main-sin-episódica +1.540 [+1.466; +1.586] pasa 10/10; disociación (lesión − agente) +0.556 [+0.528; +0.573] aparece 10/10
+p4_070           n=120: (b) largas frente al paso 3 +1.215 [+1.124; +1.263] pasa 0/10; (b) cortas frente a main-sin-episódica +1.320 [+1.226; +1.418] pasa 2/10; disociación (lesión − agente) +0.575 [+0.547; +0.615] aparece 10/10
+p4_070           n=240: (b) largas frente al paso 3 +1.206 [+1.168; +1.235] pasa 0/10; (b) cortas frente a main-sin-episódica +1.311 [+1.230; +1.368] pasa 4/10; disociación (lesión − agente) +0.575 [+0.555; +0.595] aparece 10/10
+p4_085           n=120: (b) largas frente al paso 3 +1.305 [+1.259; +1.348] pasa 0/10; (b) cortas frente a main-sin-episódica +1.447 [+1.359; +1.537] pasa 9/10; disociación (lesión − agente) +0.566 [+0.547; +0.602] aparece 10/10
+p4_085           n=240: (b) largas frente al paso 3 +1.308 [+1.285; +1.340] pasa 1/10; (b) cortas frente a main-sin-episódica +1.442 [+1.356; +1.489] pasa 10/10; disociación (lesión − agente) +0.568 [+0.549; +0.587] aparece 10/10
+p4_azar_almacen  n=120: (b) largas frente al paso 3 +1.277 [+1.185; +1.337] pasa 0/10; (b) cortas frente a main-sin-episódica +1.529 [+1.457; +1.630] pasa 10/10; disociación (lesión − agente) +0.522 [+0.491; +0.547] aparece 10/10
+p4_azar_almacen  n=240: (b) largas frente al paso 3 +1.278 [+1.241; +1.294] pasa 0/10; (b) cortas frente a main-sin-episódica +1.525 [+1.444; +1.570] pasa 10/10; disociación (lesión − agente) +0.524 [+0.503; +0.543] aparece 10/10
+p4_azar_lote     n=120: (b) largas frente al paso 3 +1.404 [+1.346; +1.484] pasa 8/10; (b) cortas frente a main-sin-episódica +1.536 [+1.492; +1.600] pasa 10/10; disociación (lesión − agente) +0.568 [+0.543; +0.601] aparece 10/10
+p4_azar_lote     n=240: (b) largas frente al paso 3 +1.397 [+1.362; +1.420] pasa 10/10; (b) cortas frente a main-sin-episódica +1.536 [+1.479; +1.574] pasa 10/10; disociación (lesión − agente) +0.566 [+0.552; +0.578] aparece 10/10
+p4_otra_vez      n=120: (b) largas frente al paso 3 +1.370 [+1.303; +1.437] pasa 5/10; (b) cortas frente a main-sin-episódica +1.536 [+1.448; +1.591] pasa 10/10; disociación (lesión − agente) +0.557 [+0.529; +0.589] aparece 10/10
+p4_otra_vez      n=240: (b) largas frente al paso 3 +1.374 [+1.354; +1.422] pasa 10/10; (b) cortas frente a main-sin-episódica +1.536 [+1.432; +1.578] pasa 10/10; disociación (lesión − agente) +0.559 [+0.545; +0.586] aparece 10/10
+p4_sin_cuando    n=120: (b) largas frente al paso 3 +0.327 [+0.284; +0.371] pasa 0/10; (b) cortas frente a main-sin-episódica +0.331 [+0.273; +0.393] pasa 0/10; disociación (lesión − agente) +0.600 [+0.579; +0.632] aparece 10/10
+p4_sin_cuando    n=240: (b) largas frente al paso 3 +0.330 [+0.301; +0.373] pasa 0/10; (b) cortas frente a main-sin-episódica +0.335 [+0.261; +0.392] pasa 0/10; disociación (lesión − agente) +0.601 [+0.581; +0.623] aparece 10/10
+p4_sin_que       n=120: (b) largas frente al paso 3 +0.022 [-0.024; +0.057] pasa 0/10; (b) cortas frente a main-sin-episódica -0.002 [-0.049; +0.072] pasa 0/10; disociación (lesión − agente) +0.612 [+0.586; +0.631] aparece 10/10
+p4_sin_que       n=240: (b) largas frente al paso 3 +0.018 [-0.007; +0.044] pasa 0/10; (b) cortas frente a main-sin-episódica +0.006 [-0.042; +0.040] pasa 0/10; disociación (lesión − agente) +0.608 [+0.592; +0.631] aparece 10/10
+un_lugar         n=120: (b) largas frente al paso 3 +0.750 [+0.699; +0.819] pasa 0/10; (b) cortas frente a main-sin-episódica +0.735 [+0.671; +0.775] pasa 0/10; disociación (lesión − agente) +0.610 [+0.582; +0.634] aparece 10/10
+un_lugar         n=240: (b) largas frente al paso 3 +0.745 [+0.724; +0.766] pasa 0/10; (b) cortas frente a main-sin-episódica +0.741 [+0.642; +0.769] pasa 0/10; disociación (lesión − agente) +0.607 [+0.587; +0.623] aparece 10/10
+p3               (b) cortas frente a main-sin-episódica +1.740 [+1.699; +1.798] pasa 10/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=120: -0.014 [-0.025; -0.001] aparece 0/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=240: -0.009 [-0.021; +0.001] aparece 0/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=120: +0.032 [+0.024; +0.042] aparece 7/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=240: +0.035 [+0.018; +0.047] aparece 9/10
+selección: p4 − p4_otra_vez, K_R/k en las largas, n=120: -0.005 [-0.014; +0.010] aparece 0/10
+selección: p4 − p4_otra_vez, K_R/k en las largas, n=240: -0.002 [-0.016; +0.007] aparece 0/10
+
+######## laboratorio con sucesos, 5 valiosos y 4 vacíos; 10 réplicas × 240 vidas
+main             K_R 2,4,0 1.04 · 2,300,0 1.04 · 2,4,5 -0.01 · 2,300,5 0.00 · 4,4,5 0.01 · 4,300,5 -0.00 | PI +0.013 | anul. máx 0.049
+p3               K_R 2,4,0 1.17 · 2,300,0 1.04 · 2,4,5 0.84 · 2,300,5 0.00 · 4,4,5 1.00 · 4,300,5 -0.02 | PI +0.016 | anul. máx 0.052
+                 recogidas caducadas 0.000 · 1.000 · 0.368 · 1.000 · 0.492 · 1.000 | > 150 latidos 0.000 · 1.000 · 0.403 · 1.000 · 0.523 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 0, nulos 0.000; repasos por recogida en las largas nan, nan
+p4               K_R 2,4,0 1.40 · 2,300,0 1.19 · 2,4,5 1.26 · 2,300,5 1.21 · 4,4,5 1.83 · 4,300,5 1.57 | PI +0.207 | anul. máx 0.053
+                 recogidas caducadas 0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | > 150 latidos 0.000 · 1.000 · 0.402 · 1.000 · 0.525 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 194, nulos 0.000; repasos por recogida en las largas 13.5, 12.6
+p4_azar_almacen  K_R 2,4,0 1.34 · 2,300,0 0.69 · 2,4,5 1.20 · 2,300,5 1.05 · 4,4,5 1.72 · 4,300,5 1.49 | PI +0.190 | anul. máx 0.054
+                 recogidas caducadas 0.000 · 0.509 · 0.064 · 0.204 · 0.058 · 0.147 | > 150 latidos 0.000 · 1.000 · 0.400 · 1.000 · 0.520 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 191, nulos 0.248; repasos por recogida en las largas 14.5, 13.5
+p4_azar_lote     K_R 2,4,0 1.40 · 2,300,0 1.20 · 2,4,5 1.27 · 2,300,5 1.22 · 4,4,5 1.87 · 4,300,5 1.61 | PI +0.198 | anul. máx 0.053
+                 recogidas caducadas 0.000 · 0.000 · 0.001 · 0.002 · 0.000 · 0.001 | > 150 latidos 0.000 · 1.000 · 0.395 · 1.000 · 0.522 · 1.000 | piezas en el almacén, máx 18 | elegidos por vida 195, nulos 0.023; repasos por recogida en las largas 13.5, 12.6
+p4               n=120: (b) largas frente al paso 3 +1.397 [+1.270; +1.494] pasa 7/10; (b) cortas frente a main-sin-episódica +1.554 [+1.490; +1.613] pasa 10/10; disociación (lesión − agente) +0.291 [+0.233; +0.319] aparece 10/10
+p4               n=240: (b) largas frente al paso 3 +1.395 [+1.353; +1.437] pasa 10/10; (b) cortas frente a main-sin-episódica +1.542 [+1.498; +1.603] pasa 10/10; disociación (lesión − agente) +0.291 [+0.269; +0.315] aparece 10/10
+p4_azar_almacen  n=120: (b) largas frente al paso 3 +1.282 [+1.177; +1.380] pasa 1/10; (b) cortas frente a main-sin-episódica +1.465 [+1.366; +1.546] pasa 9/10; disociación (lesión − agente) +0.273 [+0.215; +0.295] aparece 10/10
+p4_azar_almacen  n=240: (b) largas frente al paso 3 +1.279 [+1.240; +1.339] pasa 1/10; (b) cortas frente a main-sin-episódica +1.457 [+1.385; +1.496] pasa 10/10; disociación (lesión − agente) +0.271 [+0.255; +0.283] aparece 10/10
+p4_azar_lote     n=120: (b) largas frente al paso 3 +1.415 [+1.277; +1.485] pasa 8/10; (b) cortas frente a main-sin-episódica +1.569 [+1.478; +1.629] pasa 10/10; disociación (lesión − agente) +0.291 [+0.235; +0.312] aparece 10/10
+p4_azar_lote     n=240: (b) largas frente al paso 3 +1.419 [+1.359; +1.471] pasa 10/10; (b) cortas frente a main-sin-episódica +1.565 [+1.498; +1.614] pasa 10/10; disociación (lesión − agente) +0.291 [+0.271; +0.316] aparece 10/10
+p3               (b) cortas frente a main-sin-episódica +0.917 [+0.853; +0.954] pasa 0/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=120: -0.006 [-0.028; +0.013] aparece 0/10
+selección: p4 − p4_azar_lote, K_R/k en las largas, n=240: -0.007 [-0.021; +0.004] aparece 0/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=120: +0.048 [+0.034; +0.058] aparece 10/10
+selección: p4 − p4_azar_almacen, K_R/k en las largas, n=240: +0.048 [+0.040; +0.061] aparece 10/10
+
+######## el hito del paso 2
+main  K_R/k 1,0,0 0.86 · 1,4,0 0.85 · 1,48,0 1.00 · 2,4,0 0.74 · 4,4,0 0.71 · 6,4,0 0.45
+      (b) +2.355 [+2.313; +2.412] pasa 10/10; C_carga +0.216, aparece 10/10; C_demora +0.417, aparece 10/10; pendiente -0.0731, pasa 10/10; PI +0.036
+p3    K_R/k 1,0,0 0.91 · 1,4,0 0.92 · 1,48,0 1.00 · 2,4,0 0.77 · 4,4,0 0.66 · 6,4,0 0.65
+      (b) +2.703 [+2.663; +2.799] pasa 10/10; C_carga +0.186, aparece 10/10; C_demora +0.343, aparece 10/10; pendiente -0.0296, pasa 10/10; PI +0.175
+p4    K_R/k 1,0,0 0.88 · 1,4,0 0.89 · 1,48,0 1.00 · 2,4,0 0.75 · 4,4,0 0.61 · 6,4,0 0.58
+      (b) +2.469 [+2.420; +2.557] pasa 10/10; C_carga +0.225, aparece 10/10; C_demora +0.406, aparece 10/10; pendiente -0.0431, pasa 10/10; PI +0.130

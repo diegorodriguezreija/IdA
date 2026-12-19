@@ -1,0 +1,10 @@
+main
+  carga 1 {'el error cae en las previas / False': 36, 'el error cae en las previas / True': 230, 'predicho acierto / acierto': 914, 'predicho error / error': 266}
+  carga 2 {'el error cae en las previas / False': 11, 'el error cae en las previas / True': 83, 'predicho acierto / acierto': 754, 'predicho error / error': 94}
+  carga 4 {'predicho acierto / acierto': 1868}
+  carga 6 {'el error cae en las previas / False': 337, 'el error cae en las previas / True': 79, 'predicho acierto / acierto': 2190, 'predicho acierto / error': 416}
+rama
+  carga 1 {'el error cae en las previas / False': 27, 'el error cae en las previas / True': 283, 'predicho acierto / acierto': 1072, 'predicho error / error': 310}
+  carga 2 {'el error cae en las previas / False': 7, 'el error cae en las previas / True': 96, 'predicho acierto / acierto': 838, 'predicho error / error': 103}
+  carga 4 {'predicho acierto / acierto': 1920}
+  carga 6 {'predicho acierto / acierto': 2880}

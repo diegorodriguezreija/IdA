@@ -1,0 +1,9 @@
+20 réplicas × 120 vidas; sucesos [5, 2]; lesión = horizonte, control = consolida_azar
+sin_memoria      b_cortas -0.00, 0/20 (esperado no) | b_largas +0.01, 0/20 (esperado no) | disociacion +1.01, 0/20 (esperado no) | seleccion -0.93, 0/20 (esperado no)
+un_lugar         b_cortas +1.01, 0/20 (esperado no) | b_largas +1.00, 0/20 (esperado no) | disociacion +1.00, 0/20 (esperado no) | seleccion -0.56, 0/20 (esperado no)
+capacidad_4      b_cortas +0.01, 0/20 (esperado no) | b_largas +0.00, 0/20 (esperado no) | disociacion +1.00, 0/20 (esperado no) | seleccion -0.93, 0/20 (esperado no)
+horizonte        b_cortas +3.00, 20/20 (esperado sí) | b_largas +0.00, 0/20 (esperado no) | disociacion +0.00, 0/20 (esperado no) | seleccion -0.93, 0/20 (esperado no)
+perfecta         b_cortas +3.00, 20/20 (esperado sí) | b_largas +3.00, 20/20 (esperado sí) | disociacion +1.00, 20/20 (esperado sí) | seleccion +0.07, 20/20 (esperado sí)
+consolida        b_cortas +3.00, 20/20 (esperado sí) | b_largas +3.00, 20/20 (esperado sí) | disociacion +1.00, 20/20 (esperado sí) | seleccion +0.07, 20/20 (esperado sí)
+consolida_azar   b_cortas +3.00, 20/20 (esperado sí) | b_largas +2.81, 20/20 (esperado sí) | disociacion +0.93, 20/20 (esperado sí) | seleccion +0.00, 0/20 (esperado no)
+consolida_azar_2 b_cortas +3.00, 20/20 (esperado sí) | b_largas +2.81, 20/20 (esperado sí) | disociacion +0.93, 20/20 (esperado sí) | seleccion -0.00, 1/20 (esperado no)

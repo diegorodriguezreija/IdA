@@ -1,0 +1,26 @@
+rd_minigrid_ida_31 laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+rd_minigrid_perfecta_31 laboratorio_rd.py ejecutar --mundo minigrid --agente perfecta --semilla 31 --vidas 10
+rd_minigrid_capacidad_4_31 laboratorio_rd.py ejecutar --mundo minigrid --agente capacidad_4 --semilla 31 --vidas 10
+rd_minigrid_decaimiento_31 laboratorio_rd.py ejecutar --mundo minigrid --agente decaimiento --semilla 31 --vidas 10
+rd_camara_ida_31 laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+rd_camara_perfecta_31 laboratorio_rd.py ejecutar --mundo camara --agente perfecta --semilla 31 --vidas 10
+rd_camara_capacidad_4_31 laboratorio_rd.py ejecutar --mundo camara --agente capacidad_4 --semilla 31 --vidas 10
+rd_camara_decaimiento_31 laboratorio_rd.py ejecutar --mundo camara --agente decaimiento --semilla 31 --vidas 10
+rds_ida_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 31 --vidas 10 --plazo-logico 40
+rds_perfecta_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente perfecta --semilla 31 --vidas 10
+rds_capacidad_4_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente capacidad_4 --semilla 31 --vidas 10
+rds_horizonte_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente horizonte --semilla 31 --vidas 10
+rds_motiv_nulo_31 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente motiv_nulo --semilla 31 --vidas 10
+rd_minigrid_ida_32 laboratorio_rd.py ejecutar --mundo minigrid --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+rd_minigrid_perfecta_32 laboratorio_rd.py ejecutar --mundo minigrid --agente perfecta --semilla 32 --vidas 10
+rd_minigrid_capacidad_4_32 laboratorio_rd.py ejecutar --mundo minigrid --agente capacidad_4 --semilla 32 --vidas 10
+rd_minigrid_decaimiento_32 laboratorio_rd.py ejecutar --mundo minigrid --agente decaimiento --semilla 32 --vidas 10
+rd_camara_ida_32 laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+rd_camara_perfecta_32 laboratorio_rd.py ejecutar --mundo camara --agente perfecta --semilla 32 --vidas 10
+rd_camara_capacidad_4_32 laboratorio_rd.py ejecutar --mundo camara --agente capacidad_4 --semilla 32 --vidas 10
+rd_camara_decaimiento_32 laboratorio_rd.py ejecutar --mundo camara --agente decaimiento --semilla 32 --vidas 10
+rds_ida_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente ida --semilla 32 --vidas 10 --plazo-logico 40
+rds_perfecta_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente perfecta --semilla 32 --vidas 10
+rds_capacidad_4_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente capacidad_4 --semilla 32 --vidas 10
+rds_horizonte_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente horizonte --semilla 32 --vidas 10
+rds_motiv_nulo_32 laboratorio_rd.py ejecutar --prueba respuesta_demorada_sucesos --mundo minigrid --agente motiv_nulo --semilla 32 --vidas 10
