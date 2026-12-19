@@ -1,0 +1,10 @@
+aparato ep; réplicas 10; vidas 240; celdas [(2, 4, 0), (2, 300, 0), (2, 4, 5), (2, 300, 5), (4, 4, 5), (4, 300, 5)]; {'L': 300.0, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None, 'NU': 4.0}; K_med sobre [(2, 300, 5), (4, 300, 5)]
+
+p4_cuota_c: ΔK_R frente a main +1.419; (b) pasa 10/10; PI +0.220 aparece 10/10; latidos por vida 5466
+  K_R       (2, 4, 0): 1.39 · (2, 300, 0): 1.19 · (2, 4, 5): 1.27 · (2, 300, 5): 1.21 · (4, 4, 5): 1.95 · (4, 300, 5): 1.64
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.16 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 308 · 93 · 308 · 101 · 315 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.054; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar -0.002
+  celdas cortas con sucesos: ΔK_R +1.611; (b) pasa 10/10
+  edad de la recogida más antigua en (2, 4, 5): p50 96, p95 111, máx 140, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 111, p95 128, máx 157, > 150: 0.001

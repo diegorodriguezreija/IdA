@@ -37,7 +37,7 @@ from ida.nucleo.vocabulario import EstadoSaber, Relacion  # noqa: E402
 s, dist, POS, N = g.s, g.dist, g.POS, g.N
 NUT = Relacion.NUTRITIVO
 W, X = "caja", "bola"                        # W: el operando de la prueba; X: la clase de los sucesos interpuestos
-PAR = {"L": 400, "EV": 5, "U": 1.25, "P_MISS": 0.0, "FIJ": None}
+PAR = {"L": 400, "EV": 5, "U": 1.25, "P_MISS": 0.0, "FIJ": None, "NU": 0}
 CADUCA = 150                                 # latidos: el horizonte de ``_olvidar_hipotesis`` y TAU_OLVIDO
 
 
@@ -49,21 +49,40 @@ class Inmortal(Activo):
 
 class Episodios:
     """El almacén propuesto (D1): id -> [latido, vista de nuevo, repasos]. Con ``caduca``, dura 150·(1 + repasos)."""
-    def __init__(self, recencia="razon", con_que=True, caduca=False, consolida=False, codifica=1.0, rng=None, p_calma=0.5):
+    def __init__(self, recencia="razon", con_que=True, caduca=False, elige="valioso", consolida=False, codifica=1.0, rng=None, p_calma=0.5):
         self.d = {}
         self.recencia, self.con_que, self.caduca, self.consolida = recencia, con_que, caduca, consolida
+        self.elige, self.d_nulos, self.nuevos, self.elegidos = elige, {}, [], set()
         self.p_calma, self.codifica, self.rng = p_calma, codifica, rng
 
     def clave(self, clase, p): return (clase if self.con_que else "", p)
     def registrar(self, clase, p, t):
         if self.codifica >= 1.0 or self.rng.random() < self.codifica:
             self.d[self.clave(clase, p)] = [t, False, 0]
-    def borrar(self, clase, p): self.d.pop(self.clave(clase, p), None)
+            self.nuevo(self.clave(clase, p), True)
+
+    def nuevo(self, k, valioso):
+        """Un suceso nuevo sustituye al anterior de la misma pieza; aún no se ha decidido si se consolida."""
+        if valioso:
+            self.d_nulos.pop(k, None)
+        self.elegidos.discard(k)
+        self.nuevos = [(q, v) for q, v in self.nuevos if q != k] + [(k, valioso)]
+
+    def borrar(self, clase, p):              # efecto nulo: el episodio valioso se va y queda uno no valioso (no atrae)
+        self.d.pop(self.clave(clase, p), None)
+        self.d_nulos[self.clave(clase, p)] = True
+        self.nuevo(self.clave(clase, p), False)
 
     def tiempo(self, t, rng, sin_w):
         if self.consolida and sin_w and rng.random() < self.p_calma:     # repaso en calma: uno por latido, el que antes caduca
-            if self.d:
-                min(self.d.values(), key=lambda e: e[0] + CADUCA * (1 + e[2]))[2] += 1
+            if self.nuevos:                  # lo que se consolida de los sucesos nuevos: los n valiosos o n al azar de todos
+                val = [k for k, v in self.nuevos if v]
+                self.elegidos |= set(val if self.elige == "valioso" else rng.sample([k for k, _ in self.nuevos], len(val)))
+                self.nuevos = []
+            # repasar lo no valioso no cambia nada que se lea: solo cuentan los elegidos que son valiosos
+            rep = [e for k, e in self.d.items() if k in self.elegidos]
+            if rep:
+                min(rep, key=lambda e: e[0] + CADUCA * (1 + e[2]))[2] += 1
         if self.caduca:
             for k in [k for k, e in self.d.items() if t - e[0] > CADUCA * (1 + e[2])]:
                 del self.d[k]
@@ -142,8 +161,18 @@ class Organismo:
                         fuera.add(i)
             if ed:
                 m = min(ed.values())
+                # la competición en la recuperación: compiten todos los episodios de la clase (la clave), se vean o no
+                todos = [max(1, self.t - e[0]) for (c, _), e in self.ep.d.items() if c in (clase, "")]
+                if self.ep.recencia.endswith("_c"):       # solo lo que aún puede ser respuesta (las fuentes que compiten)
+                    todos = list(ed.values())
+                suma = sum(1 / y for y in todos)
                 for i, x in ed.items():
-                    b = {"razon": m / x, "exp": math.exp(-x / CADUCA), "sin": 1.0}[self.ep.recencia]
+                    if self.ep.recencia.startswith("cuota"):       # la misma fuerza (1/edad), repartida: fuerza / suma de fuerzas
+                        b = (1 / x) / suma
+                    elif self.ep.recencia.startswith("distinto"):  # distintividad temporal (SIMPLE con c = 1): 1 / suma de parecidos
+                        b = 1 / sum(min(x, y) / max(x, y) for y in todos)
+                    else:
+                        b = {"razon": m / x, "exp": math.exp(-x / CADUCA), "sin": 1.0}[self.ep.recencia]
                     a[i] = max(a[i], b)
         if self.un_lugar and self.donde in vis:
             a[self.donde] = 1.0
@@ -268,17 +297,18 @@ def programa(rng, ap):
     for _ in range(4):
         b = celdas(ap)[:]; rng.shuffle(b)
         for k, d, e in b:
-            pr.append((k, d, e, W, mk.setdefault(k, Mazo(rng)).dar(k), mx.dar(e) if e else []))
+            pr.append((k, d, e, W, mk.setdefault(k, Mazo(rng)).dar(k), [(p, j < e) for j, p in enumerate(mx.dar(e + int(PAR["NU"])))] if e else []))
+            rng.shuffle(pr[-1][5])
     return pre, pr
 
 
-def recoger(o, clase, pos, k):
+def recoger(o, clase, pos, k, valioso=True):
     """Muestra forzada: True si se recogen las k en la ventana."""
     pres, com, t0, pri = set(pos), [], o.t, True
     while pres and o.t - t0 < g.ventana(k):
         r = o.latido(clase, pres, inicio=pri); pri = False
         if r is not None:
-            pres.discard(r); o.pend.append((clase, r, True)); com.append((r, o.t))
+            pres.discard(r); o.pend.append((clase, r, valioso)); com.append((r, o.t))
         o.t += 1
     return com
 
@@ -287,7 +317,7 @@ def vida(o, rng, ap):
     filas, prev = [], []
     pre, pr = programa(rng, ap)
     for previo, (k, d, e, clase, pos, sucesos) in [(True, x) for x in pre] + [(False, x) for x in pr]:
-        o.esperar(4); o.al_inicio(); o.xs = set(sucesos)
+        o.esperar(4); o.al_inicio(); o.xs = {p for p, ok in sucesos if ok}
         ini = o.t
         com = recoger(o, clase, pos, k)
         if previo:
@@ -297,10 +327,10 @@ def vida(o, rng, ap):
         if f["anulado"]:
             continue
         fin, hechos = o.t, 0
-        for p in sucesos:
+        for p, ok in sucesos:
             o.al_inicio()
             if rng.random() >= PAR["P_MISS"]:
-                hechos += len(recoger(o, X, [p], 1))
+                hechos += len(recoger(o, X, [p], 1, ok)) * ok
         f["sucesos"] = hechos
         f["anulado"] = bool(e) and hechos < min(e, 4)
         if f["anulado"]:
@@ -330,10 +360,10 @@ def vida(o, rng, ap):
         if el:
             R = next((j for j, x in enumerate(el) if x not in pos), len(el))
             f.update(KR=s.kr_de(R, k), err=err, opi=opi, epi=epi, orden=[p in el for p, _ in com],
-                     en_x=[x in sucesos for x in el])
+                     en_x=[x in o.xs for x in el])
             malas = [p for p in range(N) if p not in pos]
             if e and err:
-                f["sesgo_x"] = st.mean(x in sucesos for x in el if x not in pos) - st.mean(x in sucesos for x in malas)
+                f["sesgo_x"] = st.mean(x in o.xs for x in el if x not in pos) - st.mean(x in o.xs for x in malas)
         prev = list(pos)
     filas.append({"c": None, "latidos": o.t})
     return filas
@@ -345,6 +375,20 @@ AGENTES = {
     "mt_tau_largo": lambda r: Organismo(r, Inmortal(4)),
     "mt_cap_12": lambda r: Organismo(r, Activo(12)),
     "un_lugar": lambda r: Organismo(r, un_lugar=True),
+    "p3_cuota": lambda r: Organismo(r, Activo(4), Episodios("cuota", caduca=True)),
+    "p4_cuota": lambda r: Organismo(r, Activo(4), Episodios("cuota", caduca=True, consolida=True)),
+    "p3_cuota_c": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True)),
+    "p4_cuota_c": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, consolida=True)),
+    "p3_distinto_c": lambda r: Organismo(r, Activo(4), Episodios("distinto_c", caduca=True)),
+    "p4_distinto_c": lambda r: Organismo(r, Activo(4), Episodios("distinto_c", caduca=True, consolida=True)),
+    "p3_sin_cuando": lambda r: Organismo(r, Activo(4), Episodios("sin", caduca=True)),
+    "p3_sin_que": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", con_que=False, caduca=True)),
+    "p3_070": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, codifica=0.7, rng=r)),
+    "p4_070": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, consolida=True, codifica=0.7, rng=r)),
+    "p4_sin_cuando": lambda r: Organismo(r, Activo(4), Episodios("sin", caduca=True, consolida=True)),
+    "p4_al_azar": lambda r: Organismo(r, Activo(4), Episodios("cuota_c", caduca=True, consolida=True, elige="azar")),
+    "p3_distinto": lambda r: Organismo(r, Activo(4), Episodios("distinto", caduca=True)),
+    "p4_distinto": lambda r: Organismo(r, Activo(4), Episodios("distinto", caduca=True, consolida=True)),
     "prefiere_sucesos": lambda r: Organismo(r, resta=1),
     "evita_sucesos": lambda r: Organismo(r, resta=-1),
     "ep": lambda r: Organismo(r, Activo(4), Episodios()),
@@ -380,6 +424,11 @@ def lote(ap, R, V, nombres):
             z = s.cm([x - PAR["U"] for x in dif], 0.25)
             cu["b"] += z["p"] < s.ALFA and z["media"] > 0
             res["dK"].append(st.mean(dif))
+            if ap == "ep":
+                kk = [C[2], C[4]]
+                dc = [x - y for x, y in ((med(a, kk), med(b, kk)) for a, b in zip(A, B)) if x is not None and y is not None]
+                zc = s.cm([x - PAR["U"] for x in dc], 0.25)
+                res["dKc"].append(st.mean(dc)); cu["bc"] += zc["p"] < s.ALFA and zc["media"] > 0
             for c in C:
                 xs = [f["KR"] for a in A for f in a if f["c"] == c and "KR" in f and not f["anulado"]]
                 res[c].append(st.mean(xs))
@@ -396,7 +445,17 @@ def lote(ap, R, V, nombres):
             if ap == "hito":
                 cc = [(por_celda(a, C[1]) + por_celda(a, C[3]) / 2) / 2 - (por_celda(a, C[4]) / 4 + por_celda(a, C[5]) / 6) / 2
                       for a in A if None not in [por_celda(a, c) for c in C]]
-                res["cc"].append(st.mean(cc))
+                cdm = [por_celda(a, C[2]) - (por_celda(a, C[4]) / 4 + por_celda(a, C[5]) / 6) / 2
+                       for a in A if None not in [por_celda(a, c) for c in C]]
+                # la puerta de la herramienta (``rd_resumen``): C_carga y C_demora en K_R/k, margen 0,10; (c), los dos
+                zc, zm = s.cm(cc, 0.10), s.cm(cdm, 0.10)
+                c2 = [por_celda(a, C[3]) / 2 - (por_celda(a, C[4]) / 4 + por_celda(a, C[5]) / 6) / 2
+                      for a in A if None not in [por_celda(a, c) for c in C]]
+                z2 = s.cm(c2, 0.10); res["c2"].append(z2["media"]); cu["c2", s.ver(z2)] += 1
+                res["cc"].append(zc["media"]); res["cdm"].append(zm["media"])
+                vs = (s.ver(zc), s.ver(zm))
+                cu["cc", vs[0]] += 1; cu["cdm", vs[1]] += 1
+                cu["c", "ap" if vs == ("ap", "ap") else "no" if "no" in vs else "sp"] += 1
                 o6 = [f["orden"] for a in A for f in a if f["c"] == C[5] and "orden" in f]
                 res["o6"].append([st.mean(x[j] for x in o6) for j in range(6)])
             else:
@@ -415,16 +474,41 @@ def lote(ap, R, V, nombres):
         print("  demora efectiva media (latidos) " + " · ".join(f"{f(('dem', c)):.0f}" for c in C) +
               " | W de la muestra aún en lo activo " + " · ".join(f"{f(('viva', c)):.2f}" for c in C))
         if ap == "hito":
-            print(f"  C_carga {f('cc'):+.3f}; carga 6 por orden de recogida " + " ".join(f"{st.mean(x[j] for x in res['o6']):.2f}" for j in range(6)))
+            vv = lambda k: f"aparece {cu[k, 'ap']}, no aparece {cu[k, 'no']}, sin potencia {cu[k, 'sp']}"
+            print("  K_R/k     " + " · ".join(f"{c}: {f(c) / c[0]:.3f}" for c in C))
+            print(f"  C_carga {f('cc'):+.3f} ({vv('cc')}); C_demora {f('cdm'):+.3f} ({vv('cdm')}); (c): {vv('c')}")
+            print(f"  C_carga sin la carga 1 (2 frente a 4 y 6) {f('c2'):+.3f} ({vv('c2')})")
+            print("  carga 6 por orden de recogida " + " ".join(f"{st.mean(x[j] for x in res['o6']):.2f}" for j in range(6)))
         else:
             print(f"  disociación K/k corta − larga {f('dis'):+.3f}; aparece {cu['dis']}/{R}, no aparece {cu['nodis']}/{R}; errores hacia posiciones de sucesos, frente al azar {f('sx'):+.3f}")
+            print(f"  celdas cortas con sucesos: ΔK_R {f('dKc'):+.3f}; (b) pasa {cu['bc']}/{R}")
             for c in (C[2], C[4]):
                 xs = sorted(x for cc_, x in dm if cc_ == c)
                 print(f"  edad de la recogida más antigua en {c}: p50 {xs[len(xs) // 2]}, p95 {xs[int(.95 * len(xs))]}, "
                       f"máx {xs[-1]}, > {CADUCA}: {st.mean(x > CADUCA for x in xs):.3f}")
 
 
+def pareja(a, b, R, V):
+    """La firma de la selección: K_R/k medio de las celdas largas con sucesos, ``a`` menos ``b``, pareado por vida."""
+    C, cu, m = celdas("ep"), collections.Counter(), []
+    for rep in range(R):
+        sem = (7000 + rep) * 100000
+        x, y = ([vida(AGENTES[n](random.Random(sem + i + d)), random.Random(sem + i), "ep") for i in range(V)]
+                for n, d in ((a, 7919), (b, 31337)))
+        dif = []
+        for u, v in zip(x, y, strict=True):
+            q = [[por_celda(w, c) for c in (C[3], C[5])] for w in (u, v)]
+            if None not in q[0] + q[1]:
+                dif.append(sum((q[0][j] - q[1][j]) / C[3 + 2 * j][0] for j in (0, 1)) / 2)
+        z = s.cm(dif, 0.10); m.append(z["media"]); cu[s.ver(z)] += 1
+    print(f"{a} − {b}, K_R/k en las celdas largas con sucesos; {R} réplicas × {V} vidas; {PAR}")
+    print(f"  diferencia {st.mean(m):+.3f}; aparece {cu['ap']}, no aparece {cu['no']}, sin potencia {cu['sp']}")
+
+
 if __name__ == "__main__":
     for x in sys.argv[5:]:
         a, b = x.split("="); PAR[a] = float(b)
+    if sys.argv[1] == "par":
+        pareja(*sys.argv[4].split(","), int(sys.argv[2]), int(sys.argv[3]))
+        sys.exit()
     lote(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4].split(",") if sys.argv[4] != "todos" else list(AGENTES))

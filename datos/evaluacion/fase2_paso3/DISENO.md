@@ -1,15 +1,27 @@
 # Fase 2, pasos 3 y 4: memoria episódica y consolidación. Diseño conjunto
 
-Encargo 30 (v2), 18/12/2026. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: propuesta, con parada antes del código.** No se ha tocado `ida/`. Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
+Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**, con la respuesta del director. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: con parada antes del código.** No se ha tocado `ida/`. Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
 
 ## Resumen
 
-1. **Lo apagado (E1, E2, E4, E5) no sirve como almacén episódico:** ninguno guarda qué, dónde y cuándo de un suceso. Se reutilizan el gancho de `Consolidacion`, la condición de calma de E6 y la cota de 256 de E1.
-2. **La prueba del paso 3 separa por capacidad, no por duración.** Entre la muestra y la respuesta hay 5 recogidas de otra clase. En la simulación, `main` pasa de K_R 1,04 sin sucesos a 0,01 con ellos, con la misma demora de 300 latidos.
-3. **La propuesta: un almacén por suceso con recencia relativa.** Predicción con demora de 300 latidos: ΔK_R +1,78 (umbral 1,25; 10 de 10 réplicas). No pasan las versiones sin «qué», sin «cuándo» o con un solo lugar, ni la memoria de trabajo sin decaimiento.
-4. **El paso 4:** sin consolidar, un episodio dura 150 latidos (el horizonte de R10); cada repaso en calma lo alarga. Con la consolidación lesionada cae la demora larga (2,28 → 0,02 con carga 4) y no la corta (2,90 → 3,18).
-5. **Dos hallazgos que afectan a lo ya hecho:** un defecto del aparato del paso 0b (B.6) y que la firma de capacidad del paso 2 dejará de medirse con la episódica encendida (D6).
-6. **Hay cinco decisiones para el autor y el director** (al final). La principal: si el episodio caduca ya en el paso 3 (recomendado) o solo desde el paso 4.
+1. **Lo apagado (E1, E2, E4, E5) no sirve como almacén episódico:** ninguno guarda qué, dónde y cuándo de un suceso.
+2. **La prueba del paso 3 separa por capacidad.** Entre la muestra y la respuesta hay 9 recogidas de otra clase: 5 que alimentan y 4 vacías. `main` queda en K_R ≈ 0; la propuesta, en 1,48 y 2,22 (cargas 2 y 4).
+3. **El organismo completo conserva la capacidad limitada, pero no con el diseño de la primera versión.** Aquel pasaba la puerta de C_carga sin que el acierto bajara entre las cargas 2 y 6 (B.7). Lo arregla la competición en la recuperación entre episodios de la misma clase, sin parámetros nuevos.
+4. **El paso 4:** sin consolidar, un episodio dura 150 latidos; cada repaso en calma lo alarga. Con una firma que no está garantizada: consolidar lo «valioso» rinde más que consolidar el mismo número de sucesos al azar.
+5. **Tres predicciones cambian de veredicto** respecto a la primera versión (D5).
+
+## Decisiones tomadas (director, 19/12/2026)
+
+| Punto | Decisión |
+|---|---|
+| Caducidad | En el paso 3. El 3 demuestra capacidad con demoras cortas con sucesos; el 4, lo que dura gracias a la consolidación |
+| Firma del paso 4 | Además de la disociación, un control: consolidar al azar un subconjunto del mismo tamaño debe rendir peor |
+| Mundos | Decide el laboratorio; la cámara, como información |
+| Señal de consolidación | El juicio «valioso» del Core, sin gradación. Es un límite declarado |
+| «Dónde suele haber» y retirada de `registrar_donde` | Aparte, después del paso 4, con su propia prueba |
+| Defecto de la fijación (F2-10) | Se corrige solo en la especificación nueva |
+| Especificación nueva | Es un instrumento nuevo: R0–R2 con 5 réplicas antes del piloto de `main` |
+| Capacidad limitada, hito (c) | Debe verse con todo encendido, en el aparato del paso 2. En la regresión de cada paso se vuelve a medir el hito |
 
 ---
 
@@ -56,7 +68,7 @@ Laboratorio, respuesta demorada, 10 vidas por semilla (31 y 32), plazo lógico 4
 
 La premisa del encargo (la demora larga separa la memoria de trabajo de la episódica) no se cumple en este código. Con la opción B, cualquier activación mayor que 0 desempata, y exp(−edad/150) nunca llega a 0: `main` conserva la primera elección tras 600 latidos. Lo que sí la vence es la **capacidad** (4): cada suceso valioso nuevo desplaza una entrada (`ida/nucleo/memoria/activo.py`).
 
-**La prueba:** muestra, 5 sucesos valiosos, demora y respuesta con las 9 posiciones. Acertar exige recuperar qué se comió, dónde y en qué episodio, entre más sucesos de los que caben en la memoria de trabajo.
+**La prueba:** muestra, 9 sucesos (5 valiosos), demora y respuesta con las 9 posiciones. Acertar exige recuperar qué se comió, dónde y en qué episodio, entre más sucesos de los que caben en la memoria de trabajo.
 
 **Es memoria de tipo episódico en sentido débil:**
 
@@ -66,88 +78,143 @@ La premisa del encargo (la demora larga separa la memoria de trabajo de la epis�
 
 ## B.2 El aparato
 
-Ampliación de la respuesta demorada del paso 0b, en el laboratorio (MiniGrid). **No se puede configurar hoy:** las celdas están fijas en el código (`ida/mundos/respuesta_demorada.py:47-49`) y el protocolo no tiene fase de sucesos. Por eso no hay piloto de `main`; es el primer paso de la implementación.
+Ampliación de la respuesta demorada del paso 0b, en el laboratorio (MiniGrid). **No se puede configurar hoy:** las celdas están fijas en el código (`ida/mundos/respuesta_demorada.py:47-49`) y el protocolo no tiene fase de sucesos.
 
 | Celda (carga, demora, sucesos) | Para qué |
 |---|---|
 | (2, corta, 0) | Enlace con el paso 2 |
 | (2, larga, 0) | Control: sin sucesos, `main` conserva la primera elección; la duración sola no explica su fallo |
-| (2, corta, 5) y (4, corta, 5) | Capacidad superada, episodio reciente |
-| (2, larga, 5) y (4, larga, 5) | Capacidad superada, episodio antiguo |
+| (2, corta, con) y (4, corta, con) | **Deciden el paso 3:** capacidad superada, episodio reciente |
+| (2, larga, con) y (4, larga, con) | **Deciden el paso 4:** capacidad superada, episodio antiguo |
 
 - **Programa:** 16 ensayos previos (8 por clase) y 4 bloques con las 6 celdas intercaladas. Cargas 2 y 4, porque con carga 1 una memoria de un solo lugar ya acierta todo.
-- **Demora corta:** 4 pasos tras el último suceso. El episodio tiene entonces 57–65 latidos de media y 130 como máximo en todas las simulaciones: menos de 150.
-- **Demora larga:** 300 latidos (unos 330 pasos) desde la última recogida de la muestra. Es el mínimo del intervalo del encargo (300–600), y el doble del horizonte de 150. Con 400 y 600 la predicción apenas cambia (+1,76 y +1,70).
+- **Demora corta:** 4 pasos tras el último suceso. La recogida más antigua tiene 97–111 latidos (mediana); en todas las simulaciones, menos del 0,1 % pasa de 150.
+- **Demora larga:** 300 latidos (unos 330 pasos) desde la última recogida de la muestra: el doble del horizonte de 150.
 
-**Los sucesos.** Cinco recogidas forzadas, de una en una, de otra clase («bola»; la muestra es «caja»), cada una tras volver al inicio. Cómo se garantiza que ni ayudan ni estorban:
+### Los sucesos: cuáles son valiosos, fijado antes de medir
+
+Tras la muestra hay **9 recogidas forzadas de otra clase** («bola»; la muestra es «caja»), de una en una, en orden sorteado y cada una tras volver al inicio:
+
+| Tipo | Cuántas | Qué pasa al comerla | Juicio del Core |
+|---|---|---|---|
+| **Valiosas** | 5 | Da la ración | «valioso» |
+| **No valiosas** | 4 | Está vacía: se come y no alimenta | «sin valor» |
+
+A la vista son iguales; solo el efecto las distingue, y lo juzga el Core como hoy (`Memoria.aprender`). Las recogidas de la muestra son todas valiosas. Los errores de la respuesta también son sucesos no valiosos.
+
+**Riesgo, para el piloto:** las bolas vacías bajan la creencia en «bola», e IdA podría dejar de comerlas. La simulación supone que las come por hábito. Si en el piloto se anula más del 20 % de una celda, se para.
+
+### Que ni ayudan ni estorban
 
 | Vía | Garantía | Comprobación |
 |---|---|---|
-| Posición | Salen de un mazo distinto del de las cebadas, sin mirarlas | Errores hacia posiciones de sucesos frente al azar: menos de 0,01 con la propuesta. Los agentes que prefieren o evitan esas posiciones quedan en K_R ≈ 0 |
-| Clase | Las «bolas» no están en la respuesta; no compiten si se recuerda qué había | El agente `ep_sin_que` falla |
-| Creencia | Cada clase tiene su creencia; los sucesos no refuerzan la de la muestra | v de «caja» al abrir la respuesta, como hoy |
-| Hambre | Mantenimiento durante la demora (abajo) y nivel fijado a 20 al abrir la respuesta, igual en todas las celdas | Registro de las fijaciones |
-| Número | Válido con 4 o más sucesos; con menos, el ensayo se anula | Con 3 sucesos, a `main` le queda una entrada y sube a K_R ≈ 1; con 4, ≈ 0 |
+| Posición | Las 9 cubren las 9 posiciones; cuáles alimentan se sortea sin mirar las cebadas | Errores hacia las que alimentaron, frente al azar: menos de 0,01 con la propuesta |
+| Clase | No hay «bolas» en la respuesta | El agente que no recuerda la clase falla |
+| Creencia | Cada clase tiene la suya | v de «caja» al abrir la respuesta |
+| Hambre | Mantenimiento en la demora y nivel 20 al abrir la respuesta, igual en todas las celdas | Registro de las fijaciones |
+| Número | Válido con 4 o más valiosas; con menos, se anula | Con 3, a `main` le queda una entrada y sube a K_R ≈ 1; con 4, ≈ 0 |
 
-**El hambre.** Sin mantenimiento, 330 pasos × 0,04 bajarían la alimentación de 20 a 6,8, por debajo de `HAMBRE_CRITICA` = 15 (`ida/nucleo/soma.py:29`). Como en el olvido (`pruebas/olvido.json`), el intervalo se divide en tramos, aquí de 50 pasos, y al empezar cada uno se fija en 20: queda entre 18 y 20. Los saltos (2 como mucho) nunca caen en el paso de un COMER.
+**El hambre.** Sin mantenimiento, 330 pasos × 0,04 bajarían la alimentación de 20 a 6,8, por debajo de `HAMBRE_CRITICA` = 15 (`ida/nucleo/soma.py:29`). Como en el olvido, el intervalo se divide en tramos, aquí de 50 pasos, y al empezar cada uno se fija en 20. Ninguna fijación cae en el paso de un COMER, alimente o no (F2-10, corregido aquí).
 
-## B.3 La recencia relativa
+### R0–R2, antes del piloto
 
-En la simulación, exp(−edad/150) es tan pequeña tras 300–400 latidos que pierde frente a la distancia después de la primera elección. Propuesta, sin parámetros nuevos:
+| Puerta | Qué comprueba |
+|---|---|
+| R0 | Con la especificación del paso 2, vidas idénticas a las de `main` (semillas 31 y 32); `EQUIVALENCIA: OK` |
+| R1 | Una vida de IdA: todas las W a la vista al abrir, 0 aristas no contiguas, 0 correcciones, 0 latidos cortados. Y ninguna fijación en el paso de un COMER |
+| R2 | Sintéticos inyectados en el aparato real, 5 réplicas de 120 vidas; veredicto esperado en al menos 4 de 5 |
 
-> a = (edad del episodio más reciente entre los que compiten) / (edad de este episodio)
+| Sintético de R2 | (b) en las cortas | (b) en las largas |
+|---|---|---|
+| Sin memoria, búsqueda, nulo motivacional, un solo lugar | No | No |
+| Capacidad 4 (los sucesos la desplazan) | No | No |
+| Capacidad 12 | Sí (límite conocido de la prueba) | Sí |
+| Decaimiento con horizonte de 150 latidos | Sí | No |
+| Memoria perfecta, con y sin lapsos | Sí | Sí |
 
-Es una regla de razón temporal: lo que distingue dos recuerdos es la proporción entre sus edades al recuperarlos, no la diferencia (Brown, Neath y Chater, 2007, que sitúan su modelo en la línea de Bjork y Whitten, 1974).
+Estos veredictos salen del diseño de cada sintético. Falta simular sus tasas con los sintéticos del paso 0b: se hace al implementar el instrumento, antes de R2.
 
-**Su precio es la interferencia proactiva.** Con la propuesta, los errores van a lo cebado en el ensayo anterior más de lo esperado por azar: +0,42, frente a +0,01 de `main`. Se declara antes de medir, como predicción. La causa es que no hay contexto: el ensayo anterior solo se distingue por ser más viejo.
+## B.3 La recencia relativa y la competición
 
-## B.4 La prueba del paso 4: la disociación, revisada
+Entre los episodios de la clase buscada que aún pueden ser respuesta (a la vista, o fuera de ella y vueltos a ver):
 
-Antes, la demora corta la habría resuelto la memoria de trabajo. Por eso **las dos demoras llevan ahora sucesos**: en las dos, la memoria de trabajo está vacía de la muestra y solo queda el episodio.
+> a = (1/edad) / (suma de 1/edad de todos los que compiten)
 
-| Condición, demora de 300 latidos | (2, corta, 5) | (2, larga, 5) | (4, corta, 5) | (4, larga, 5) | Corta − larga, en K_R/k |
+- **Qué hace:** lo reciente gana a lo antiguo, y cuantos más episodios compiten, menos destaca cada uno. Con uno solo, a = 1; con seis iguales, a ≈ 0,17, y la distancia puede más que el recuerdo.
+- **Base:** la regla de elección por razón, fuerza entre suma de fuerzas, que usan modelos de búsqueda en la memoria (Raaijmakers y Shiffrin, 1981), y la sobrecarga de la clave: cuantos más recuerdos cuelgan de una clave, peor sirve (Watkins y Watkins, 1975). Que los recuerdos anteriores dañen a los nuevos es la interferencia proactiva (Underwood, 1957).
+- **Qué es nuestro:** usar 1/edad como fuerza y aplicar la razón como orden, no como probabilidad.
+- **Cambio frente a la primera versión:** antes se dividía por la fuerza mayor, no por la suma. Por qué se cambia, en B.7.
+
+## B.4 La prueba del paso 4: dos firmas
+
+Las dos demoras llevan sucesos; si no, la memoria de trabajo resolvería la corta.
+
+**Firma 1, la disociación.**
+
+| K_R, demora larga de 300 latidos | (2, corta) | (2, larga) | (4, corta) | (4, larga) | Corta − larga, en K_R/k |
 |---|---|---|---|---|---|
-| Con consolidación | 1,50 | 1,32 | 2,90 | 2,28 | +0,125 |
-| Consolidación lesionada | 1,64 | 0,01 | 3,18 | 0,02 | +0,803 |
+| Con consolidación | 1,27 | 1,21 | 1,97 | 1,62 | +0,06 |
+| Consolidación lesionada (= paso 3) | 1,48 | 0,01 | 2,22 | 0,01 | +0,64 |
 
-**Firma:** la interacción, es decir, (corta − larga) con la lesión menos (corta − larga) sin ella. Predicción +0,68; margen 0,10. Además, la demora corta con la lesión no debe bajar más de 0,10.
+La interacción predicha es +0,58; margen 0,10. **Está en parte construida:** lo no consolidado caduca a los 150 latidos por diseño, así que la demora de 300 tiene que caer. Sigue el patrón biológico (lo que ocurre después de aprender decide si el recuerdo dura; McGaugh, 2000), pero verlo no prueba que IdA lo haya descubierto.
 
-**Qué vale y qué no.** Reproduce el patrón que se asocia a la consolidación: alterar lo que ocurre después de aprender daña la memoria duradera (McGaugh, 2000, revisión). En parte **está construida**: si lo no consolidado caduca a los 150 latidos, la demora de 300 tiene que caer. Lo que no está garantizado, y la prueba mide, es que el repaso en calma llegue a tiempo, que elija bien y que la conducta lo use.
+**Firma 2, la selección (no garantizada).** La consolidación elige y repasa en calma, sin sueño.
+
+- **Rama:** repasa los n sucesos nuevos que el Core juzgó valiosos.
+- **Control:** repasa n sucesos nuevos elegidos al azar entre todos, valiosos o no. **Mismo número elegido, misma condición de calma.** La elección se hace en el primer latido de calma, sobre lo ocurrido desde la anterior.
+- **Firma:** rama − control, en K_R/k de las celdas largas con sucesos, pareada por vida. Aparece si Wilcoxon da p < 0,01 con media positiva (la regla del instrumento).
+
+| | (2, larga) | (4, larga) | Diferencia en K_R/k | Aparece |
+|---|---|---|---|---|
+| Elige lo valioso | 1,21 | 1,62 | **+0,109** | 10/10 |
+| Al azar, mismo número | 0,91 | 1,37 | — | — |
+| Control: la rama contra sí misma | — | — | +0,002 | 0/10 |
+
+**Su límite:** prueba que elegir por «valioso» sirve, no que gradúe entre sucesos más y menos valiosos. Además, en la simulación el tiempo de calma sobra: no mide qué pasa si el repaso es escaso. Se registra el número de repasos por episodio.
 
 ## B.5 Nulos, positivos y potencia
 
-Demora de 300 latidos, 10 réplicas × 120 vidas, cada una pareada con `main`. (b) = ΔK_R sobre 1,25 en las dos celdas largas con sucesos (Wilcoxon, α = 0,01).
+Demora larga de 300 latidos, 5 sucesos valiosos y 4 vacíos, 10 réplicas × 120 vidas pareadas con `main`. (b) = ΔK_R sobre 1,25 (Wilcoxon, α = 0,01).
 
-| Agente | ΔK_R | (b) pasa | Qué descarta |
-|---|---|---|---|
-| `main` (código real de `Activo`) | +0,01 | 0/10 | La memoria de trabajo actual |
-| Memoria de trabajo sin decaimiento | +0,00 | 0/10 | Que baste con durar más (sin sucesos sube a 1,64) |
-| Memoria de trabajo de 12 entradas | +1,02 | 0/10 | Solo en la demora larga; en la corta tiene 1,31 y 2,04 |
-| Un solo lugar | +0,96 | 0/10 | Recordar solo la última posición (`registrar_donde`) |
-| Episódica sin «cuándo» | +0,33 | 0/10 | Acumular sitios sin recencia: el paso 3 no se supera con capacidad ilimitada |
-| Episódica sin «qué» (demora 400) | +0,05 | 0/10 | Recordar sitios sin la clase |
-| Episódica con exp(−edad/150) | +1,27 | 0/10 | La recencia absoluta. Queda en el umbral: exclusión débil a 300 (+0,99 a 400) |
-| Azar; preferir o evitar los sucesos (demora 400) | ≈ 0 | 0/10 | Sesgos de posición |
-| **Propuesta** | **+1,78** | **10/10** | — |
-| Propuesta, codifica el 70 % | +1,50 | 10/10 | Potencia con un efecto menor |
-| Propuesta, codifica el 50 % (demora 400) | +1,19 | 0/10 | Por debajo del umbral, como debe |
+| Agente | Cortas (paso 3): ΔK_R | (b) | Largas (paso 4): ΔK_R | (b) |
+|---|---|---|---|---|
+| `main` (código real de `Activo`) | −0,00 | 0/10 | +0,00 | 0/10 |
+| Memoria de trabajo sin decaimiento | +0,01 | 0/10 | −0,00 | 0/10 |
+| Un solo lugar | +0,53 | 0/10 | +0,52 | 0/10 |
+| Memoria de trabajo de 12 entradas | +1,63 | **10/10** | +1,01 | 0/10 |
+| Paso 3 sin «qué» | +0,01 | 0/10 | −0,02 | 0/10 |
+| Paso 3 sin recencia (solo caducidad) | +1,77 | **10/10** | −0,00 | 0/10 |
+| **Paso 3** | **+1,85** | **10/10** | −0,00 | 0/10 |
+| Paso 3, codifica el 70 % | +1,58 | 10/10 | −0,00 | 0/10 |
+| Paso 4 sin recencia | +0,36 | 0/10 | +0,36 | 0/10 |
+| Paso 4, consolidación al azar | +1,67 | 10/10 | +1,13 | 0/10 |
+| **Paso 4** | +1,62 | 10/10 | **+1,40** | **8/10** |
+| Paso 4, codifica el 70 % | +1,40 | 8/10 | +1,26 | 0/10 |
 
-- **Tamaño:** con 60 vidas (demora 400), la propuesta pasa 20 de 20 y la que codifica el 70 %, 18 de 20. Se proponen **120 vidas** (60 por semilla, 31 y 32), como en el paso 2.
-- **Sucesos fallidos:** si falla el 10 %, se anula un 8–9 % de los ensayos y la predicción no cambia (+1,75).
+**Lo que el paso 3 no demuestra:**
 
-**Puerta propuesta para cada paso** (α y márgenes, los del paso 2):
+- **El orden por recencia.** Sin él también pasa, porque la caducidad de 150 latidos ya separa este ensayo de casi todos los anteriores. Ese «cuándo» grueso es lo único que exige el paso 3; la recencia se vuelve necesaria en el 4 (sin ella, +0,36).
+- **Que no sea una memoria de trabajo grande.** Una de 12 entradas pasa las cortas; falla las largas.
+
+**Tamaño:**
+
+- **Paso 3:** 120 vidas.
+- **Paso 4: 240 vidas** (120 por semilla, 31 y 32). Con 120 pasa 8 de 10; con 240, 10 de 10 (+1,42).
+- **Riesgo del paso 4:** el margen sobre 1,25 es pequeño (0,15–0,17). Si IdA codifica o usa algo menos de lo simulado, (b) falla: codificando el 70 %, da +1,26 y no pasa ninguna de 10 ni con 240 vidas. No se toca el umbral.
+
+**Puertas de cada paso** (α y márgenes, los del paso 2):
 
 | | Criterio |
 |---|---|
-| Validez | `main` en K_R < 0,25 en las celdas con sucesos y > 0,5 en (2, larga, 0); anulados < 25 %; 0 latidos cortados |
-| (b) | ΔK_R frente a la base > 1,25, en las celdas del paso (ver D4) |
-| Firma del paso 3 | Con sucesos, la propuesta supera a `main`; sin ellos y con demora corta, no es inferior (margen 0,10 en K_R/k) |
-| Firma del paso 4 | La interacción de B.4, margen 0,10 |
+| Validez | `main` con K_R < 0,25 en las celdas con sucesos y > 0,5 en (2, larga, 0); anulados ≤ 20 % por celda; 0 latidos cortados |
+| (b) | ΔK_R > 1,25: frente a `main` en las cortas (paso 3); frente al paso 3 en las largas (paso 4) |
+| Firmas del paso 4 | La interacción (margen 0,10) y la selección (B.4) |
+| **Capacidad limitada** | El hito del paso 2, con todo encendido, cumple (b) y (c); y la comprobación añadida de B.7 |
 | Ablación | Interruptor apagado: vidas idénticas a la base |
 | Informativo | Interferencia proactiva y curva por celda |
-| Variante reservada | Una sola vez, al final: **5110–5119** para el paso 3 y **5120–5129** para el 4. Solo reservadas; ningún uso previo en las ramas remotas (búsqueda en documentos, especificaciones y herramientas) |
+| Variante reservada | Una sola vez, al final: **5110–5119** para el paso 3 y **5120–5129** para el 4. Solo reservadas |
 
-**Mundos:** decide el laboratorio. La cámara, solo como información, igual que en el paso 2: sus ranuras no tienen distancia ni vista parcial. La puerta de conducta pide dos mundos cuando exista el segundo (`docs/PUERTAS_CONDUCTA.md`, 8.4), así que esto necesita el visto bueno del autor.
+Decide el laboratorio; la cámara, como información.
 
 ## B.6 El simulador: qué fallaba y cómo valida
 
@@ -173,17 +240,58 @@ El punto 4 se comprueba pasando las elecciones medidas en el hito por la `Propos
 - **Consecuencia para el paso 2:** según la simulación, el defecto subió ΔK_R en 0,13. Su conclusión no cambia (+2,23 sigue muy por encima de 1,25). Es una estimación: no se ha vuelto a medir.
 - **En el aparato nuevo:** la espera se aplica también tras un error. Activado solo en la especificación nueva, para que la del paso 2 dé vidas idénticas.
 
-## B.7 Costes
+## B.7 La capacidad limitada con las dos memorias encendidas
 
-Con 3,9 ms por latido en este PC (5,3 s por vida de 1345 latidos, medido en A.2) y 5200 latidos por vida con demora 300:
+**La pregunta del director:** con la episódica, ¿sigue bajando el acierto con la carga en el aparato del paso 2, tal como está? 10 réplicas × 120 vidas; (b) frente al azar.
 
-| | Por vida | 120 vidas, 3 procesos |
+| K_R/k por carga (demora 4) | 1 | 2 | 4 | 6 | C_carga | (c) |
+|---|---|---|---|---|---|---|
+| `main`, simulado | 0,86 | 0,75 | 0,72 | 0,46 | +0,220 | aparece 10/10 |
+| Primera versión, paso 3 | 0,98 | 0,82 | 0,82 | 0,88 | +0,048 | aparece 10/10 |
+| **Paso 3, con competición** | 0,93 | 0,77 | 0,67 | 0,66 | **+0,182** | aparece 10/10 |
+| **Paso 4, con competición** | 0,90 | 0,75 | 0,62 | 0,59 | **+0,223** | aparece 10/10 |
+
+**Con la primera versión, la puerta pasaba y (c) no se conservaba.** El acierto no bajaba de la carga 2 a la 6, subía. C_carga salía positivo solo porque la carga 1 está casi en el techo. La interferencia proactiva no bastaba.
+
+**Con la competición se conserva, y por la razón buscada:** más episodios de la misma clase, menos destaca cada uno.
+
+| Firmas del hito, todo encendido | `main` simulado (medido) | Paso 3 | Paso 4 |
+|---|---|---|---|
+| K_R (1,0) · (1,4) · (1,48) | 0,86 · 0,86 · 1,00 (0,99 · 0,97 · 1,00) | 0,91 · 0,92 · 1,00 | 0,88 · 0,90 · 1,00 |
+| K_R (2,4) · (4,4) · (6,4) | 1,50 · 2,88 · 2,73 (1,61 · 2,97 · 2,82) | 1,54 · 2,68 · 3,95 | 1,51 · 2,47 · 3,53 |
+| (b) ΔK_R | +2,36 (+2,47) | +2,72, 10/10 | +2,50, 10/10 |
+| (c) C_carga | +0,220 (+0,284) | +0,182, 10/10 | +0,223, 10/10 |
+| (c) C_demora | +0,413 (+0,394) | +0,335, 10/10 | +0,397, 10/10 |
+| C_carga sin la carga 1 | +0,163 | +0,105, 10/10 | +0,150, 10/10 |
+| Interferencia proactiva | +0,042 (+0,043) | +0,182 | +0,126 |
+
+- **La carga 6 mejora** (de 2,73 a 3,95): es lo que la episódica debe aportar.
+- **La carga 4 empeora un poco** (de 2,88 a 2,68 y 2,47): es el coste de la competición.
+- **De la carga 4 a la 6 casi no baja** (0,67 → 0,66 en el paso 3). La bajada está entre la 1 y la 4.
+
+**Comprobación añadida a la puerta (c):** C_carga sin la carga 1, es decir, K_R/k de la carga 2 menos la media de las cargas 4 y 6. Debe aparecer (margen 0,10, la misma regla). Es la que distingue las dos versiones: −0,03 en la primera, 0 de 10. La herramienta no la calcula: se añade como medida, sin tocar las que hay.
+
+**Variantes probadas.** La elección se hizo viendo la simulación, no datos de IdA. Ninguna tiene un parámetro ajustado.
+
+| Regla, en el paso 3 | Cortas con sucesos: K_R | C_carga (hito) | Veredicto |
+|---|---|---|---|
+| Fuerza / fuerza mayor (primera versión) | 1,64 · 3,18 | +0,048 | No conserva (c) |
+| Fuerza / suma, **compiten todos** los de la clase | 1,04 · 0,94 | +0,214 | No pasa el paso 3: lo recién comido (edad 1) se lleva toda la suma |
+| **Fuerza / suma, compite lo que aún puede elegirse** | 1,48 · 2,22 | +0,182 | **Elegida** |
+| Distintividad temporal (Brown, Neath y Chater, 2007, con c = 1), todos | 0,60 · 0,83 | +0,326 | No pasa el paso 3 |
+| Distintividad temporal, lo que aún puede elegirse | 0,61 · 0,87 | +0,319 | No pasa el paso 3 |
+
+La definición elegida tiene un criterio propio: en la competición sesgada compiten las respuestas posibles, y un sitio que se acaba de vaciar no lo es. Aun así, **es una elección hecha después de ver fallar otra**; la prueba con IdA es la que decide.
+
+## B.8 Costes
+
+Con 3,9 ms por latido en este PC (medido en A.2) y 5470 latidos por vida, unos 22 s por vida. El coste del almacén nuevo está sin medir.
+
+| | Vidas | Con 3 procesos |
 |---|---|---|
-| Demora 300 (propuesta) | unos 21 s | unos 14 min |
-| Demora 400 | unos 25 s | unos 17 min |
-| Demora 600 | unos 35 s | unos 23 min |
-
-Cabe en el presupuesto. Si hubiera que reducirlo, lo primero sería bajar a 60 vidas. La estimación no incluye el coste del almacén nuevo, que está sin medir.
+| Paso 3, por condición | 120 | unos 14 min |
+| Paso 4, por condición | 240 | unos 29 min |
+| Hito del paso 2, en cada regresión | 120 | unos 6 min (paso 2) |
 
 ---
 
@@ -192,20 +300,19 @@ Cabe en el presupuesto. Si hubiera que reducirlo, lo primero sería bajar a 60 v
 ## D1. El almacén
 
 - **Componente nuevo `MemoriaEpisodica`** (CORE.Memoria, junto a `MemoriaTrabajo`), dueño de la sección «episodios» (D7), en la fase «general» (D6): después del juicio del efecto del Core.
-- **Un episodio:** id de la pieza → clase, relación, posición, latido, si se ha vuelto a ver y número de repasos. Entra con cualquier efecto que el Core juzgue valioso, no solo comida.
+- **Un episodio:** id de la pieza → clase, relación, posición, latido, si fue valioso, si se ha vuelto a ver y número de repasos. Entra todo acto sobre una cosa cuyo efecto juzga el Core, valioso o no, no solo comida. **Solo los valiosos atraen.**
 - **Por qué no ampliar `MemoriaTrabajo`** (D18): tienen reglas contrarias. La de trabajo se desplaza y se vacía al dormir; la episódica no. Con un solo Componente no se podrían lesionar por separado.
 - **Qué recibe de lo activo:** nada. Las dos leen el mismo juicio. Si la episódica copiara de la de trabajo, heredaría sus desplazamientos.
-- **Cuándo deja de atraer:** un efecto nulo borra el episodio. Ver vacía su posición solo le quita la marca de «vuelto a ver»; el episodio se conserva y vuelve a contar si la pieza reaparece.
+- **Cuándo deja de atraer:** un efecto nulo sustituye el episodio de esa pieza por uno no valioso. Ver vacía su posición solo le quita la marca de «vuelto a ver»; el episodio se conserva y vuelve a contar si la pieza reaparece.
 - **Cota:** 256. Al llenarse, sale el que antes caduca.
 
 ## D2. La consolidación (paso 4)
 
-- **En vigilia:** con la condición de E6, un repaso por latido, al episodio que antes caduca. Base: la reactivación hipocampal en vigilia, propuesta como sustrato de la consolidación (Carr, Jadhav y Frank, 2011).
+- **Qué elige:** los episodios nuevos que el Core juzgó valiosos. Sin gradación: es un límite declarado. Los votos de S1–S3 no sirven aquí (A.3).
+- **En vigilia:** con la condición de E6 (en calma y con potencia libre), un repaso por latido, al elegido que antes caduca. Base: la reactivación hipocampal en vigilia, propuesta como sustrato de la consolidación (Carr, Jadhav y Frank, 2011).
 - **Al dormir:** la misma regla, en `Consolidacion`. El laboratorio no duerme, así que **esta prueba no la mide**.
-- **Relevancia: no hay criterio independiente, y paro aquí.** Los votos de S1–S3 no distinguen una comida de 0,32 (A.3). Hoy el único filtro sería el juicio «valioso» del Core, que es sí o no. El aparato tampoco puede probar una gradación, porque todos sus sucesos valen lo mismo. Pregunta 3.
-- **«Dónde suele haber»:** el sitio donde se acumulan al menos 3 episodios consolidados (`CONFIRMACIONES_MINIMAS`), ponderados por distancia con el gradiente de `Valoracion`. No es una lista de casillas por clase. Sustituye a `registrar_donde` en dos tiempos: primero se mueve sin cambiar la conducta (identidad ejecutada) y después cambia. Ojo: `registrar_donde` anota lo **visto**, y los episodios, solo lo que tuvo efecto.
-- **Lector (F2-5):** `RecordarComida`, que hoy lee `donde_esta`; con varias necesidades, filtrado por «satisface».
-- **Al legado: ninguna posición.** La posición se mide desde el inicio de cada vida y no vale en otra. «Qué clase suele estar junto a qué» sí se podría heredar, pero necesita el contexto (2b).
+- **El control al azar no entra en `ida/`:** lo pone la herramienta de medición, sustituyendo la regla de elección. Así no queda código de control en la base.
+- **Fuera de estos pasos:** «dónde suele haber», la retirada de `registrar_donde`, su lector en `RecordarComida` (F2-5) y qué pasa al legado. Van después, con su propia prueba. Hasta entonces, ningún episodio pasa al legado: las posiciones se miden desde el inicio de cada vida y no valen en otra.
 
 ## D3. La lectura
 
@@ -222,34 +329,39 @@ Entra por `Valoracion`: en `activacion_de`, en `_fuentes` y en `recordadas`. No 
 
 No hay parámetros libres nuevos. Extender las constantes de las creencias a los episodios es una decisión de diseño, no un hecho medido.
 
-**Cuándo entra la caducidad: dos opciones.**
-
-| | A. Paso 3 sin caducidad; el 4 añade caducidad y consolidación | B. Caducidad ya en el paso 3 (recomendada) |
-|---|---|---|
-| Qué decide el paso 3 | Demora larga con sucesos: +1,78 | Demora corta con sucesos: +2,4 (K_R 1,64 y 3,18) |
-| Qué decide el paso 4 | Solo la lesión: el paso entero predice +1,79, lo mismo que el 3 | **Una mejora medible:** la demora larga pasa de ≈ 0 a +1,79 |
-| A favor | Sigue el encargo: el paso 3 resuelve la demora larga. Descarta también la memoria de trabajo de 12 entradas | Cada paso aporta algo que el anterior no hacía. Menos conducta nueva de golpe |
-| En contra | El paso 4 no mejora la conducta: solo se justifica por su lesión | El paso 3 no cumple la demora de 300–600 del encargo, y no descarta una memoria de trabajo de 12 entradas |
+La caducidad entra en el paso 3. El paso 4 añade los repasos.
 
 ## D5. Predicciones
 
-Demora de 300 latidos. Fijadas antes de tocar el código.
+Fijadas antes de tocar el código. Demora larga de 300 latidos; «c» corta, «l» larga, «+» con sucesos.
 
-| | (2,c,0) | (2,l,0) | (2,c,5) | (2,l,5) | (4,c,5) | (4,l,5) | Interf. proactiva |
+| K_R | (2,c) | (2,l) | (2,c)+ | (2,l)+ | (4,c)+ | (4,l)+ | Interf. proactiva |
 |---|---|---|---|---|---|---|---|
-| `main` | 0,98 | 1,04 | −0,01 | 0,01 | 0,01 | 0,02 | +0,01 |
-| Paso 3, opción A | 1,57 | 1,30 | 1,51 | 1,31 | 2,94 | 2,26 | +0,42 |
-| Paso 3, opción B (= paso 4 lesionado) | 1,40 | 1,04 | 1,64 | 0,01 | 3,18 | 0,02 | +0,09 |
-| Paso 4 | 1,58 | 1,29 | 1,50 | 1,32 | 2,90 | 2,28 | +0,42 |
+| `main` | 1,03 | 1,04 | −0,01 | 0,00 | −0,00 | 0,02 | +0,01 |
+| Paso 3 | 1,24 | 1,03 | 1,48 | 0,01 | 2,22 | 0,01 | +0,06 |
+| Paso 4 | 1,39 | 1,19 | 1,27 | 1,21 | 1,97 | 1,62 | +0,22 |
 
-Dos avisos sobre la simulación: supone que la condición de calma se da en la mitad de los latidos de la demora, repartida al azar; y en (2, corta, 0) el valor de `main` depende mucho de la creencia, la parte que peor valida (B.6).
+Las del hito del paso 2 con todo encendido están en B.7.
+
+**Lo que cambia de veredicto frente a la primera versión:**
+
+| Predicción | Antes | Ahora |
+|---|---|---|
+| (c) del hito, en su significado | «Probablemente desaparece» | **Se conserva**, con la competición |
+| Una memoria sin recencia, en la prueba del paso 3 | No pasa (demora larga, sin caducidad) | **Pasa:** la caducidad ya da un «cuándo» grueso. Sigue fallando en el paso 4 |
+| Paso 4 con 120 vidas | 10/10 (+1,79) | **8/10 (+1,40):** hacen falta 240 vidas |
+| Codificando el 70 %, demora larga | 10/10 (sin caducidad ni competición) | **0/10** (+1,26) |
+
+La memoria de trabajo de 12 entradas ya pasaba las cortas y fallaba las largas: no cambia, pero ahora son las cortas las que deciden el paso 3.
+
+Avisos: la simulación supone calma en la mitad de los latidos de la demora, repartida al azar; que IdA sigue comiendo bolas aunque algunas estén vacías; y (2,c) depende mucho de la creencia, la parte que peor valida (B.6).
 
 ## D6. Qué puede cambiar
 
 | Dónde | Qué puede cambiar | Cómo se trata |
 |---|---|---|
-| Paso 2, firma de capacidad | **Probablemente desaparece:** la episódica recuerda las 6 posiciones de la carga 6 | Se juzga con la episódica apagada. Encendida, es información |
-| Paso 2, interferencia proactiva | Sube | Se declara (B.3) |
+| Paso 2, el hito entero | (b) y (c) se conservan en la simulación (B.7); la carga 6 sube y la 4 baja un poco | **Se vuelve a medir con todo encendido** en la regresión de cada paso, y debe cumplir sus puertas |
+| Paso 2, interferencia proactiva | Sube (+0,18 en el paso 3, +0,13 en el 4) | Se declara |
 | Fase 1 (instinto, ahorro, olvido, extinción) | Más atracción hacia sitios ya premiados. Con una sola fuente a la vista no hay competición y no debería cambiar nada | Inventario ejecutando las dos versiones (regla a) |
 | Crafter | Agua y plantas que siguen en su sitio; las vacas se mueven y su posición queda vacía, así que pierden la marca | Humo 8.4. No verificado |
 | Mundos que entregan `nutritivo` hecho | Nada: se guarda y no se lee | Equivalencia |
@@ -259,31 +371,33 @@ Dos avisos sobre la simulación: supone que la condición de calma se da en la m
 
 Para cada paso, parando en el primer fallo:
 
-1. Solo en el paso 3: ampliar el aparato. La especificación del paso 2 debe dar vidas idénticas. Después, **piloto de `main`**, 30 vidas, plazo 40, 0 cortados. Si `main` no falla con sucesos o no conserva la primera elección sin ellos, se para.
-2. Código y tests; identidad con el interruptor apagado (`EQUIVALENCIA: OK`).
-3. Inventario ejecutando (regla a) y regresión rápida.
-4. La prueba, con su ablación.
-5. Regresión completa de la fase 1 y del paso 2.
-6. Humo: Crafter (semillas 31, 32 y 33, 20 000 pasos) y MiniGrid (niveles 1 a 3), según 8.4.
-7. Variante reservada, una sola vez.
+1. Solo en el paso 3, y en su propia rama de medición: **el instrumento**, con R0, R1 y R2 (5 réplicas, sintéticos incluidos).
+2. **Piloto de `main`**, 30 vidas, plazo 40, 0 cortados. Si `main` no falla con sucesos, no conserva la primera elección sin ellos o anula más del 20 % de una celda, se para.
+3. Código y tests; identidad con el interruptor apagado (`EQUIVALENCIA: OK`).
+4. Inventario ejecutando (regla a) y regresión rápida.
+5. **El hito del paso 2 con todo encendido:** (b), (c) y la comprobación de B.7. Va pronto porque es barato (6 min) y es el requisito nuevo.
+6. La prueba del paso, con su ablación y, en el 4, el control al azar.
+7. Regresión completa de la fase 1.
+8. Humo: Crafter (semillas 31, 32 y 33, 20 000 pasos) y MiniGrid (niveles 1 a 3), según 8.4.
+9. Variante reservada, una sola vez.
 
 El paso 4 no empieza hasta que el 3 esté en `main`.
 
 ## D8. Ablaciones
 
 - **Paso 3:** `MemoriaEpisodica.ACTIVA`. Apagado, da `main`.
-- **Paso 4:** `MemoriaEpisodica.CONSOLIDA`. Apagado, da el paso 3 con la opción B, y entonces **la ablación y la lesión son el mismo interruptor**. Con la opción A harían falta dos.
+- **Paso 4:** `MemoriaEpisodica.CONSOLIDA`. Apagado, da el paso 3: la ablación y la lesión son el mismo interruptor.
 
 ## D9. Sobriedad, generalidad y tiempo
 
 | | Antes | Paso 3 | Paso 4 |
 |---|---|---|---|
-| Componentes | — | +1 (`MemoriaEpisodica`) | 0; si se aprueba, se retira `registrar_donde` |
+| Componentes | — | +1 (`MemoriaEpisodica`) | 0 |
 | Piezas propias de un mundo | — | 0 | 0 |
-| Parámetros libres nuevos | — | 0 (usa 150 y 256) | 0 (usa la calma de E6 y 3) |
+| Parámetros libres nuevos | — | 0 (usa 150 y 256) | 0 (usa la calma de E6) |
 
 - **Las tres preguntas de D18 y la auditoría D20** se responden con datos en el informe de cada paso. Por diseño, no hay nombres de mundo ni de clase en la base, y ningún rasgo del arquetipo lo modula.
-- **Tiempo de máquina por paso**, con los tiempos del informe del paso 2: prueba con ablación, unos 45 min; regresión de la fase 1, 1 h; humo de Crafter, unos 25 min por condición con 3 procesos (435 s por semilla en serie: unos 22 min); pytest, 5 min. **Entre 3 y 4 h por paso.** La regresión y el humo, de noche.
+- **Tiempo de máquina por paso**, con los tiempos del informe del paso 2: prueba, unos 30 min en el paso 3 y 1 h 30 min en el 4 (tres condiciones de 240 vidas); regresión de la fase 1, 1 h; humo de Crafter, unos 25 min por condición con 3 procesos (435 s por semilla en serie: unos 22 min); pytest, 5 min. **Entre 3 y 5 h por paso**, más R2, sin estimar. La regresión y el humo, de noche.
 
 ---
 
@@ -293,13 +407,13 @@ En la opción B, cualquier activación mayor que 0 desempata. Mientras una entra
 
 **Pregunta:** ¿debe una entrada desaparecer con un criterio que ya existe? Candidatos de R10: el horizonte de 150 latidos, o el sorteo con la probabilidad de no recordar (`alimentarse.py`, `_nueva`). Anotado en `docs/PENDIENTES.md`, F2-9. Si se adopta, el control (2, larga, 0) deja de valer, porque `main` fallaría también por duración; habría que medirlo antes.
 
-# Decisiones para el autor y el director
+# Pendiente de aprobación
 
-1. **¿La caducidad entra en el paso 3 (opción B) o en el 4 (opción A)?** Recomiendo B: cada paso tendrá una mejora propia que medir. Cuesta que el paso 3 no cubra la demora larga.
-2. **¿Se acepta que decida solo el laboratorio,** con la cámara como información? Recomiendo que sí, como en el paso 2.
-3. **¿Con qué señal se decide qué consolidar?** Recomiendo empezar con el juicio «valioso» del Core, sin gradación, y declararlo como límite. La alternativa es diseñar antes un aparato con sucesos de distinto valor.
-4. **¿«Dónde suele haber» y la retirada de `registrar_donde` van en el paso 4 o aparte?** Recomiendo aparte, después: la disociación no lo mide y necesita su propia prueba.
-5. **¿Se corrige el defecto de la fijación también en la prueba del paso 2?** Recomiendo que no por ahora: cambiaría sus referencias sin cambiar la conclusión. Anotado en F2-10.
+La implementación del paso 3. Tres cosas nuevas que se aprueban con ella:
+
+1. La competición en la recuperación (B.3), elegida tras ver fallar en simulación otras reglas (B.7).
+2. La comprobación añadida a (c): C_carga sin la carga 1.
+3. Las bolas vacías como sucesos no valiosos (B.2), y 240 vidas en el paso 4.
 
 # Referencias
 
@@ -308,11 +422,15 @@ En la opción B, cualquier activación mayor que 0 desempata. Mientras una entra
 | Clayton y Dickinson (1998), *Nature* 395, 272–274 | Qué, dónde y cuándo | Ficha y parte del resumen |
 | Eacott y Norman (2004), *J. Neurosci.* 24(8), 1948–1953 | Qué, dónde y contexto | Ficha y resumen |
 | McGaugh (2000), *Science* 287, 248–251 | Consolidación | Ficha y parte del resumen. No he confirmado que afirme que la memoria corta y la larga son independientes, y no se le atribuye |
-| Brown, Neath y Chater (2007), *Psychol. Rev.* 114(3), 539–576 | Regla de la razón temporal | Ficha y resumen. Nuestra fórmula es una simplificación, no la suya |
-| Bjork y Whitten (1974) | Recencia a largo plazo | Solo por citas de otros |
+| Underwood (1957), «Interference and forgetting», *Psychol. Rev.* 64, 49–60 | Interferencia proactiva | Solo por citas de otros: el recuerdo baja con el número de listas aprendidas antes (de ~0,80 a ~0,20 con 20 listas). Warr cuestionó parte de la conclusión por el número de ensayos. No he visto el artículo ni he podido contrastar las páginas |
+| Watkins y Watkins (1975) | Sobrecarga de la clave | Solo por citas de otros |
+| Raaijmakers y Shiffrin (1981), *Psychol. Rev.* 88, 93–134 | Fuerza entre suma de fuerzas | Ficha y resumen; la regla, por citas de otros |
+| Brown, Neath y Chater (2007), *Psychol. Rev.* 114(3), 539–576 | Distintividad temporal (variante descartada) | Ficha y resumen |
 | Carr, Jadhav y Frank (2011), *Nat. Neurosci.* 14(2), 147–153 | Reactivación en vigilia | Ficha y resumen |
 
 # Cómo repetirlo
+
+**Las cifras de B.3, B.4, B.5, B.7 y D5 salen de `sim/v2/`** (`lanzar_v2.sh` y `lanzar_v2b.sh`), y las variantes descartadas, de `sim/comp_*.txt`. En `sim/v2/`, `p4_lesion` y `ep` son la primera versión con y sin caducidad. Los demás ficheros de `sim/` son de la primera versión (commit `a8791aeb`); con el código actual pueden variar en el último decimal, porque el sorteo de los sucesos ha cambiado.
 
 Desde la raíz del repositorio. La simulación no usa semillas de IdA ni escribe fuera de su carpeta.
 
@@ -321,8 +439,8 @@ Desde la raíz del repositorio. La simulación no usa semillas de IdA ni escribe
 | `a/lanzar_a.sh`, `a/ejecutar_apagado.py` | Las identidades de A.2 |
 | `sim/lanzar_sim.sh` | Todos los agentes con demora 400 (`ep_*.txt`) y la validación (`validacion_*.txt`) |
 | `sim/lanzar_sens.sh` | Demora 300 y 600, 60 vidas, sucesos fallidos, 3 y 4 sucesos (`sens_*.txt`) |
-| `sim/sim_ep.py ep 10 120 p4,p4_lesion L=300` | El paso 4 con la regla de D4 (`p4_regla_L300.txt`; también con 600) |
+| `sim/sim_ep.py ep 10 120 p4,p4_lesion L=300` | El paso 4 de la primera versión (`p4_regla_L300.txt`; también con 600) |
 | `sim/sim_ep.py ep 10 120 mt_cap_12,mt_tau_largo,ep_sin_cuando,ep_exp L=300` | Los nulos con demora 300 (`nulos_L300.txt`) |
 | `sim/fijacion_como_comida.py` | El defecto del aparato |
 
-En `ep_c.txt` y `sens_*.txt`, los agentes `p4` y `p4_lesion` son de una versión anterior de la regla, en la que un solo repaso consolidaba sin límite. Las cifras de este documento para el paso 4 son las de `p4_regla_*`.
+En `ep_c.txt` y `sens_*.txt`, los agentes `p4` y `p4_lesion` son de una versión anterior de la regla, en la que un solo repaso consolidaba sin límite. Se conservan como registro.
