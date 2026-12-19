@@ -1,0 +1,4 @@
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: OK

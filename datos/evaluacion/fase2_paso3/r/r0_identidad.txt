@@ -1,0 +1,17 @@
+rd_camara_capacidad_4_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_capacidad_4_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_decaimiento_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_decaimiento_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_ida_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_ida_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_perfecta_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_camara_perfecta_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_capacidad_4_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_capacidad_4_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_decaimiento_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_decaimiento_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_ida_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_ida_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_perfecta_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_perfecta_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+TOTAL: 160/160

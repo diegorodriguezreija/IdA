@@ -424,6 +424,37 @@ En la opción B, cualquier activación mayor que 0 desempata. Mientras una entra
 
 **Pregunta:** ¿debe una entrada desaparecer con un criterio que ya existe? Candidatos de R10: el horizonte de 150 latidos, o el sorteo con la probabilidad de no recordar (`alimentarse.py`, `_nueva`). Anotado en `docs/PENDIENTES.md`, F2-9. Si se adopta, el control (2, larga, 0) deja de valer, porque `main` fallaría también por duración; habría que medirlo antes.
 
+# Parada en el punto 1 de la implementación (19/12/2026)
+
+El aparato está escrito y pasa R0 y R1. **R2 y el piloto no se han pasado:** una premisa de B.2 es falsa con 4 sucesos vacíos, y cambiar su número es una decisión del director.
+
+| Puerta | Resultado |
+|---|---|
+| R0 | 160 de 160 vidas idénticas a `main` con la especificación del paso 0b (laboratorio y cámara, IdA y 3 sintéticos, semillas 31 y 32, 10 vidas cada una; `r/r0_identidad.txt`). `EQUIVALENCIA: OK` |
+| R1 | Una vida de IdA: todas las W y los sucesos a la vista al abrir, 0 aristas no contiguas, 0 correcciones, 0 latidos cortados, 0 de 175 fijaciones en el paso de un COMER |
+| Tasas simuladas de los sintéticos | Las esperadas, 0/100 o 100/100 (`sim/sinteticos_rds.txt`) |
+
+**La premisa falsa.** B.2 decía que en las celdas cortas con sucesos menos del 0,1 % de las recogidas pasa de 150 latidos, la caducidad del episodio. Medido con IdA de `main` (15 vidas, semillas 33, 34 y 35, plazo 40, 0 cortados; `r/edades.txt`), pasa el 26 % con carga 2 y el 31 % con carga 4.
+
+**La causa.** Las vacías bajan la creencia en «bola» por debajo de 0,5 en dos de cada tres sucesos, y entonces IdA tarda 14,5 pasos en comer en vez de 5,4. El simulador suponía que iba directo. No es una omisión (los anulados no pasan del 13 %), es tiempo.
+
+**La consecuencia.** Con las edades medidas, la predicción del paso 3 baja de +1,85 a +1,12 y (b) no pasa en ninguna de 20 réplicas. La prueba fallaría por la duración de los sucesos, no por la capacidad.
+
+| Sucesos vacíos | Edad de las recogidas, p50 (cargas 2 y 4) | Más de 150 latidos | ΔK_R en las cortas, simulado con esas edades | Con el 70 % codificado | Firma de selección del paso 4 |
+|---|---|---|---|---|---|
+| 4 (aprobado) | 141 y 142 | 26 % y 31 % | +1,12, 0/20 | — | +0,109, 10/10 |
+| **2 (propuesto)** | 91 y 99 | 0 % y 0,4 % | **+1,86, 20/20** | +1,57, 20/20 | +0,037, 10/10 |
+| 1 | 65 y 74 | 0 % | +1,83, 20/20 | — | +0,006, 0/10 |
+| 0 | 53 y 62 | 0 % | +1,83, 20/20 | +1,57, 20/20 | No existe |
+
+Órdenes: `r/vacias.py` y `r/edades.py` (edades), `sim/edad_real.py` (predicción) y `sim_ep.py par` con 240 vidas (selección). La simulación de la selección no incluye la lentitud de las vacías.
+
+**Propuesta: 5 valiosos y 2 vacíos.** Recupera la premisa y la predicción ya fijada, y deja el mismo aparato para el paso 4, con una firma de selección más pequeña. `main` falla por capacidad igual con 4, 2, 1 y 0 (K_R entre −0,16 y −0,00 en las cortas con sucesos). Las 7 posiciones de los sucesos se sortean sin mirar las cebadas.
+
+**Garantías:** ninguna medida usa `MemoriaEpisodica`, que no está escrita, y no se toca ni la caducidad, ni la regla, ni el umbral.
+
+---
+
 # Antes de aprobar el paso 4
 
 Las bolas vacías y las 240 vidas están aprobadas en principio. Faltan dos cosas (también en `docs/PENDIENTES.md`, F2-11):
