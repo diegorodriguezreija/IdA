@@ -1,6 +1,6 @@
 # Fase 2, pasos 3 y 4: memoria episódica y consolidación. Diseño conjunto
 
-Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**, con la respuesta del director. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: implementación del paso 3 aprobada (director, 19/12/2026); el paso 4 se aprueba aparte.** Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
+Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**, con la respuesta del director. Rama `conducta/memoria-episodica`, desde `main` en `eca9ecd7`. **Estado: paso 3 implementado y medido; cumple todas sus puertas ([`INFORME.md`](INFORME.md), 19/12/2026). El paso 4 se aprueba aparte.** Todas las predicciones son de simulación (sin IdA); las únicas medidas con IdA son las del apartado A.2.
 
 ## Resumen
 

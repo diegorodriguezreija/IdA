@@ -1,0 +1,23 @@
+Sat Dec 19 16:04:17     2026
+crafter_31 salida=0 en 365 s
+crafter_33 salida=0 en 369 s
+crafter_32 salida=0 en 369 s
+minigrid_n1_manual salida=0 en 18 s
+minigrid_n1_sinmanual salida=0 en 21 s
+minigrid_n3_manual salida=0 en 15 s
+minigrid_n2_manual salida=0 en 37 s
+minigrid_n3_sinmanual salida=0 en 7 s
+minigrid_n2_sinmanual salida=0 en 131 s
+LOTE TERMINADO
+Sat Dec 19 16:12:52     2026
+crafter_33 salida=0 en 375 s
+crafter_32 salida=0 en 377 s
+crafter_31 salida=0 en 380 s
+minigrid_n1_manual salida=0 en 18 s
+minigrid_n1_sinmanual salida=0 en 21 s
+minigrid_n3_manual salida=0 en 16 s
+minigrid_n2_manual salida=0 en 38 s
+minigrid_n3_sinmanual salida=0 en 7 s
+minigrid_n2_sinmanual salida=0 en 132 s
+LOTE TERMINADO
+Sat Dec 19 16:21:39     2026
