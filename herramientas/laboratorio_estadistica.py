@@ -1013,6 +1013,53 @@ def rds_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[st
     return res
 
 
+# --- la consolidación (fase 2, paso 4; ``datos/evaluacion/fase2_paso4/DISENO.md``)
+RDC_MEDIDAS = ("b_cortas", "b_largas", "interaccion", "seleccion")
+RDC_VEREDICTOS = ("b_cortas", "b_largas", "disociacion", "seleccion")
+
+
+def _por_k(v: Dict[str, Any], claves: Sequence[str]) -> Optional[float]:
+    """La media de K_R/k en las celdas ``claves`` de una vida (``rds_vida``); None si falta alguna."""
+    xs = [None if (x := v["celdas"][c]) is None else x / int(c.split(",")[0]) for c in claves]
+    return None if None in xs else _media([x for x in xs if x is not None])
+
+
+def rdc_resumen(vidas: Sequence[Dict[str, Any]], base: Optional[Sequence[Dict[str, Any]]],
+                lesion: Optional[Sequence[Dict[str, Any]]], control: Optional[Sequence[Dict[str, Any]]],
+                celdas: Sequence[Sequence[int]], e: Dict[str, Any]) -> Dict[str, Any]:
+    """Las puertas del paso 4, todas pareadas por vida (una diferencia entra solo si las dos vidas tienen las celdas):
+    - ``b_cortas``: ΔK_R frente a ``base`` (sin memoria episódica) en las cortas, por encima de ``umbral_b``;
+    - ``b_largas``: ΔK_R frente a ``lesion`` (sin consolidación) en las largas, por encima de ``umbral_b``;
+    - ``interaccion``: (corta − larga) de la lesión menos la del agente, en K_R/k. El veredicto ``disociacion`` exige además
+      ``b_cortas``: sin memoria alguna la interacción también sale;
+    - ``seleccion``: el agente menos ``control`` (el mismo número de sucesos, al azar), K_R/k en las largas."""
+    alfa, u = float(e["alfa"]), float(e["umbral_b"])
+    g = rds_grupos(celdas)
+    res = rds_resumen(vidas, None, celdas, e)
+    res.pop("disociacion")                        # la del agente solo, sin parear: aquí decide ``interaccion``
+
+    def par(otra: Optional[Sequence[Dict[str, Any]]], f: Any, margen: float, resta: float = 0.0, signo: float = 1.0) -> Optional[Dict[str, Any]]:
+        if otra is None:
+            return None
+        d = [signo * (x - y) for x, y in ((f(a), f(b)) for a, b in zip(vidas, otra, strict=True)) if x is not None and y is not None]
+        c, ic = _cmp_rd([x - resta for x in d], alfa, margen), ic_media(d) if len(d) >= 2 else None
+        return {"n": len(d), "media": _r(_media(d)), "ic95": [_r(ic[1]), _r(ic[2])] if ic else None, "p": c.get("p"),
+                "pasa": bool(c.get("p") is not None and c["p"] < alfa and (c.get("media") or 0) > 0)}
+
+    def dis(v: Dict[str, Any]) -> Optional[float]:
+        a, b = _por_k(v, g["cortas"]), _por_k(v, g["largas"])
+        return None if a is None or b is None else a - b
+
+    res["b_cortas"] = par(base, lambda v: v["cortas"], RD_MARGEN_B, u)
+    res["b_largas"] = par(lesion, lambda v: v["largas"], RD_MARGEN_B, u)
+    res["interaccion"] = par(lesion, dis, float(e["margen_disociacion"]), signo=-1.0)
+    res["seleccion"] = par(control, lambda v: _por_k(v, g["largas"]), float(e["margen_seleccion"]))
+    pasa = {m: None if res[m] is None else res[m]["pasa"] for m in RDC_MEDIDAS}
+    inter, cortas = pasa.pop("interaccion"), pasa["b_cortas"]
+    res["veredictos"] = {**pasa, "disociacion": None if inter is None or cortas is None else inter and cortas}
+    return res
+
+
 def rd_vida(ensayos: Sequence[Dict[str, Any]], demora_larga: int, n: int = RD_N) -> Dict[str, Any]:
     """Las medidas de una vida (§3.2): por celda, K̄ y K̄_R de los ensayos válidos (muestra completa y m ≥ 1); K_med
     (media de K̄(k, 4) en k ∈ {2, 4, 6}); (a) K̄(1, 0); C_carga y C_demora en K/k; la interferencia proactiva

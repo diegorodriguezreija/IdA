@@ -30,6 +30,10 @@ El tiempo de los modelos (``decaimiento``) es el número de pasos dados.
 **Con sucesos interpuestos** (fase 2, paso 3; ``datos/evaluacion/fase2_paso3/DISENO.md``, B.2): ``AgenteRDSucesos``
 recoge también los operandos de la otra clase (X) y, si uno alimenta, se lo dice al modelo (``suceso``). Para los modelos
 con capacidad es una entrada más, con una clave distinta de las de W; los demás no la usan.
+
+**Los consolidadores** (fase 2, paso 4; ``datos/evaluacion/fase2_paso4/DISENO.md``): recuerdan lo comido hace ``horizonte``
+pasos o menos y, sin límite, lo que eligieron consolidar. Por cada suceso valioso eligen uno: ``consolida``, ese mismo;
+``consolida_azar``, uno al azar entre los que guardan sin elegir, valiosos o no (``nulo`` les dice los que no alimentaron).
 """
 
 import math
@@ -65,6 +69,9 @@ class SinMemoria:
 
     def suceso(self, p: int, t: float) -> None:
         """Comió de la otra clase (X) en ``p``."""
+
+    def nulo(self, p: int, t: float) -> None:
+        """Comió en ``p`` y no alimentó (−1 − p, si era de la otra clase). Solo lo usan los consolidadores."""
 
     def falla_muestra(self) -> bool:
         return self.rng.random() < P_FALLO
@@ -189,6 +196,37 @@ class Horizonte(SinMemoria):
         return [p for tp, p in sorted(((tp, p) for p, tp in self.mem.items() if t - tp <= self.h), reverse=True)]
 
 
+class Consolidador(Horizonte):
+    """Horizonte, salvo lo elegido, que no caduca. Un suceso por pieza, el último; claves: p (W) y −1 − p (X)."""
+
+    def __init__(self, rng: random.Random, h: float, al_azar: bool) -> None:
+        super().__init__(rng, h)
+        self.al_azar = al_azar
+        self.valioso: Dict[int, bool] = {}
+        self.elegidos: Set[int] = set()
+
+    def _entra(self, x: int, t: float, valioso: bool) -> None:
+        for y in [y for y, ty in self.mem.items() if t - ty > self.h and y not in self.elegidos]:
+            del self.mem[y], self.valioso[y]
+        self.mem[x], self.valioso[x] = t, valioso
+        self.elegidos.discard(x)
+        if valioso:
+            self.elegidos.add(self.rng.choice([y for y in self.mem if y not in self.elegidos]) if self.al_azar else x)
+
+    def comer(self, p: int, t: float) -> None:
+        self._entra(p, t, True)
+
+    def suceso(self, p: int, t: float) -> None:
+        self._entra(-1 - p, t, True)
+
+    def nulo(self, p: int, t: float) -> None:
+        self._entra(p, t, False)
+
+    def recordadas(self, t: float) -> List[int]:
+        return [x for tx, x in sorted(((tx, x) for x, tx in self.mem.items() if x >= 0 and self.valioso[x]
+                                       and (x in self.elegidos or t - tx <= self.h)), reverse=True)]
+
+
 class Decaimiento(SinMemoria):
     def __init__(self, rng: random.Random, tau: float) -> None:
         super().__init__(rng)
@@ -258,6 +296,9 @@ class Motivado:
     def suceso(self, p: int, t: float) -> None:
         self.b.suceso(p, t)
 
+    def nulo(self, p: int, t: float) -> None:
+        self.b.nulo(p, t)
+
     def falla_muestra(self) -> bool:
         return self.b.rng.random() < P_FALLO + 0.2 * (1 - self.v)
 
@@ -282,7 +323,10 @@ def modelo(nombre: str, rng: random.Random, tau: float, criterio: str, horizonte
         "perfecta": lambda: Perfecta(rng), "perfecta_lapsos": lambda: Perfecta(rng, 0.1),
         "decaimiento": lambda: Decaimiento(rng, tau), "capacidad_2": lambda: Capacidad(rng, 2),
         "capacidad_4": lambda: Capacidad(rng, 4), "capacidad_12": lambda: Capacidad(rng, 12),
-        "horizonte": lambda: Horizonte(rng, horizonte), "motiv_nulo": lambda: Motivado(SinMemoria(rng)),
+        "horizonte": lambda: Horizonte(rng, horizonte),
+        "consolida": lambda: Consolidador(rng, horizonte, False), "consolida_azar": lambda: Consolidador(rng, horizonte, True),
+        "consolida_azar_2": lambda: Consolidador(random.Random(rng.random()), horizonte, True),   # la misma, con otro azar
+        "motiv_nulo": lambda: Motivado(SinMemoria(rng)),
         "motiv_cap2": lambda: Motivado(Capacidad(rng, 2)), "motiv_cap4": lambda: Motivado(Capacidad(rng, 4)),
         "ruido_cap2": lambda: CapacidadRuido(rng, 2, 0.3, criterio),
         "ruido_cap4": lambda: CapacidadRuido(rng, 4, 0.3, criterio),
@@ -508,6 +552,7 @@ class AgenteRD:
             if comio:
                 self.mem.comer(i, self.t)
             else:
+                self.mem.nulo(i, self.t)
                 self.mem.error()
                 if not self.mem.sigue_tras_error():
                     self.objetivos = []
@@ -548,6 +593,8 @@ class AgenteRDSucesos(AgenteRD):
         self.esperadas.discard(i)
         if float((ef.delta or {}).get("alimentacion", 0.0)) > 0.0:
             self.mem.suceso(i, self.t)
+        else:
+            self.mem.nulo(-1 - i, self.t)
 
 
 def agente_rd(nombre: str, espec: Dict[str, Any], rng: random.Random, mundo: str) -> AgenteRD:
