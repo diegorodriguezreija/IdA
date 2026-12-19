@@ -33,3 +33,15 @@ sucesos con X v >= 0,5: 1203, latencia media 5.3 pasos
 (4, 4, '+'): 60 ensayos, anulados 0.000; edad p10 50, p50 62, p90 77, máx 94; > 150: 0.000 de las recogidas; la más antigua p50 75, > 150 en 0.000
 (4, 330, '+'): 60 ensayos, anulados 0.000; edad p10 311, p50 321, p90 335, máx 354; > 150: 1.000 de las recogidas; la más antigua p50 333, > 150 en 1.000
 sucesos con X v >= 0,5: 1190, latencia media 5.2 pasos
+
+== 5 valiosos, 0 vacíos (la especificación desde el 19/12/2026; commit 26d01b29)
+(2, 4, '+'): 60 ensayos, anulados 0.000; edad p10 49, p50 53, p90 65, máx 83; > 150: 0.000 de las recogidas; la más antigua p50 60, > 150 en 0.000
+(2, 4, '0'): 60 ensayos, anulados 0.050; edad p10 5, p50 7, p90 22, máx 49; > 150: 0.000 de las recogidas; la más antigua p50 17, > 150 en 0.000
+(2, 330, '+'): 60 ensayos, anulados 0.033; edad p10 309, p50 312, p90 326, máx 351; > 150: 1.000 de las recogidas; la más antigua p50 321, > 150 en 1.000
+(2, 330, '0'): 60 ensayos, anulados 0.050; edad p10 307, p50 310, p90 324, máx 340; > 150: 1.000 de las recogidas; la más antigua p50 316, > 150 en 1.000
+(4, 4, '+'): 60 ensayos, anulados 0.000; edad p10 50, p50 62, p90 77, máx 94; > 150: 0.000 de las recogidas; la más antigua p50 75, > 150 en 0.000
+(4, 330, '+'): 60 ensayos, anulados 0.000; edad p10 311, p50 321, p90 335, máx 354; > 150: 1.000 de las recogidas; la más antigua p50 333, > 150 en 1.000
+sucesos con X v >= 0,5: 1190, latencia media 5.2 pasos
+
+== R1 con 5 valiosos y 0 vacíos
+{'latidos_cortados': 0, 'aristas_no_contiguas': 0, 'correcciones': 0, 'error_posicion': 0, 'terminado': True} sucesos a la vista 80/80; fijaciones en el paso de un COMER 0/154; respuestas 23; campos de la respuesta: {'w_a_la_vista_muestra': 23, 'w_a_la_vista_respuesta': 23}

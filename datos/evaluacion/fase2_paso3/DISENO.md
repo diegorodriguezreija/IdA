@@ -5,7 +5,7 @@ Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**,
 ## Resumen
 
 1. **Lo apagado (E1, E2, E4, E5) no sirve como almacén episódico:** ninguno guarda qué, dónde y cuándo de un suceso.
-2. **La prueba del paso 3 separa por capacidad.** Entre la muestra y la respuesta hay 9 recogidas de otra clase: 5 que alimentan y 4 vacías. `main` queda en K_R ≈ 0; la propuesta, en 1,48 y 2,22 (cargas 2 y 4).
+2. **La prueba del paso 3 separa por capacidad.** Entre la muestra y la respuesta hay 5 recogidas de otra clase, todas con alimento. `main` queda en K_R ≈ 0; la propuesta, en 1,35 y 2,03 (cargas 2 y 4). El diseño inicial llevaba además 4 vacías; se quitaron tras el piloto (véase «Decisiones tras la parada del punto 1»).
 3. **El organismo completo conserva la capacidad limitada, pero no con el diseño de la primera versión.** Aquel pasaba la puerta de C_carga sin que el acierto bajara entre las cargas 2 y 6 (B.7). Lo arregla la competición en la recuperación entre episodios de la misma clase, sin parámetros nuevos.
 4. **El paso 4:** sin consolidar, un episodio dura 150 latidos; cada repaso en calma lo alarga. Con una firma que no está garantizada: consolidar lo «valioso» rinde más que consolidar el mismo número de sucesos al azar.
 5. **Tres predicciones cambian de veredicto** respecto a la primera versión (D5).
@@ -20,6 +20,8 @@ Encargo 30 (v2). Primera versión, 18/12/2026; **segunda versión, 19/12/2026**,
 | Señal de consolidación | El juicio «valioso» del Core, sin gradación. Es un límite declarado |
 | «Dónde suele haber» y retirada de `registrar_donde` | Aparte, después del paso 4, con su propia prueba |
 | Defecto de la fijación (F2-10) | Se corrige solo en la especificación nueva |
+| Sucesos vacíos | **0 en el paso 3** (tras la parada del punto 1). El número del paso 4 queda pendiente de su diseño |
+| Qué guarda el almacén | Cada suceso con su resultado; los nulos compiten y no promueven (tras la parada del punto 1) |
 | Especificación nueva | Es un instrumento nuevo: R0–R2 con 5 réplicas antes del piloto de `main` |
 | Capacidad limitada, hito (c) | Debe verse con todo encendido, en el aparato del paso 2. En la regresión de cada paso se vuelve a medir el hito |
 
@@ -78,6 +80,8 @@ La premisa del encargo (la demora larga separa la memoria de trabajo de la epis�
 
 ## B.2 El aparato
 
+> **Cambiado el 19/12/2026:** el paso 3 lleva 5 sucesos valiosos y 0 vacíos. Lo que sigue sobre las vacías describe el diseño inicial, y vale como punto de partida del paso 4. Las 5 posiciones se sortean entre las 9 sin mirar las cebadas.
+
 Ampliación de la respuesta demorada del paso 0b, en el laboratorio (MiniGrid). **No se puede configurar hoy:** las celdas están fijas en el código (`ida/mundos/respuesta_demorada.py:47-49`) y el protocolo no tiene fase de sucesos.
 
 | Celda (carga, demora, sucesos) | Para qué |
@@ -135,6 +139,8 @@ A la vista son iguales; solo el efecto las distingue, y lo juzga el Core como ho
 Estos veredictos salen del diseño de cada sintético. Falta simular sus tasas con los sintéticos del paso 0b: se hace al implementar el instrumento, antes de R2.
 
 ## B.3 La recencia relativa y la competición
+
+> **Ampliado el 19/12/2026:** entre los que compiten están los sucesos sin valor. Suman en el denominador y no promueven su pieza.
 
 Entre los episodios de la clase buscada que aún pueden ser respuesta (a la vista, o fuera de ella y vueltos a ver):
 
@@ -320,7 +326,7 @@ Con 3,9 ms por latido en este PC (medido en A.2) y 5470 latidos por vida, unos 2
 - **Un episodio:** id de la pieza → clase, relación, posición, latido, si fue valioso, si se ha vuelto a ver y número de repasos. Entra todo acto sobre una cosa cuyo efecto juzga el Core, valioso o no, no solo comida. **Solo los valiosos atraen.**
 - **Por qué no ampliar `MemoriaTrabajo`** (D18): tienen reglas contrarias. La de trabajo se desplaza y se vacía al dormir; la episódica no. Con un solo Componente no se podrían lesionar por separado.
 - **Qué recibe de lo activo:** nada. Las dos leen el mismo juicio. Si la episódica copiara de la de trabajo, heredaría sus desplazamientos.
-- **Cuándo deja de atraer:** un efecto nulo sustituye el episodio de esa pieza por uno no valioso. Ver vacía su posición solo le quita la marca de «vuelto a ver»; el episodio se conserva y vuelve a contar si la pieza reaparece.
+- **Cuándo deja de atraer:** cuando el suceso más reciente de esa pieza no fue valioso. Los anteriores siguen guardados (decisión del 19/12/2026). Ver vacía su posición solo le quita la marca de «vuelto a ver»; el episodio se conserva y vuelve a contar si la pieza reaparece.
 - **Cota:** 256. Al llenarse, sale el que antes caduca.
 
 ## D2. La consolidación (paso 4)
@@ -452,6 +458,48 @@ El aparato está escrito y pasa R0 y R1. **R2 y el piloto no se han pasado:** un
 **Propuesta: 5 valiosos y 2 vacíos.** Recupera la premisa y la predicción ya fijada, y deja el mismo aparato para el paso 4, con una firma de selección más pequeña. `main` falla por capacidad igual con 4, 2, 1 y 0 (K_R entre −0,16 y −0,00 en las cortas con sucesos). Las 7 posiciones de los sucesos se sortean sin mirar las cebadas.
 
 **Garantías:** ninguna medida usa `MemoriaEpisodica`, que no está escrita, y no se toca ni la caducidad, ni la regla, ni el umbral.
+
+# Decisiones tras la parada del punto 1 (director, 19/12/2026)
+
+**1. El paso 3 lleva 5 sucesos valiosos y 0 vacíos.** Las vacías solo sirven al control de selección del paso 4, y aquí añaden riesgo sin beneficio. No se adoptó la propuesta de 2 vacías. Ajustar el aparato con un piloto de `main`, antes de medir nada del mecanismo, es legítimo.
+
+**2. El almacén guarda cada suceso con su resultado: valioso, nulo o dañino.** La episódica registra lo que pasó; seleccionar es tarea de la consolidación (paso 4). Si solo guardara lo valioso sería una memoria de trabajo sin límite, y en el paso 4 «la consolidación elige lo valioso» se cumpliría por construcción.
+
+- **Para ordenar cuenta el suceso más reciente de cada pieza.** Si no fue valioso, la pieza no se promueve.
+- **En la competición entran también los no valiosos.** Un COMER en una caja vacía es un episodio de la clase «caja» y suma en el denominador.
+- Sin parámetros nuevos.
+
+**3. El número de vacías del paso 4 queda pendiente de su diseño,** que debe simular la lentitud y la devaluación (F2-11).
+
+**La simulación con la regla decidida** (`sim/v3/`, `sim/lanzar_v3.sh`; agente `p3_todo`). Ninguno de los tres criterios de parada se cumple:
+
+| Criterio de parada | Regla anterior, 0 vacías | **Regla decidida, 0 vacías** |
+|---|---|---|
+| (b) del paso 3 deja de pasar | 10/10 | **10/10**; con la pérdida de sucesos simulada, 20/20 |
+| ΔK_R del paso 3 por debajo de 1,5 | +1,81 | **+1,68**; con la pérdida de sucesos simulada, +1,70 |
+| La pendiente de (c) deja de ser negativa en 8 de 10 | −0,028, 100/100 | **−0,030, 100/100** |
+
+Guardar los nulos cuesta 0,13 de ΔK_R: los errores de un ensayo compiten en los siguientes. **Con el 70 % de los sucesos codificado, ΔK_R da +1,46 (9/10) y +1,48 (20/20):** pasa con menos holgura que antes (+1,57).
+
+**Predicciones del paso 3 que se juzgan.** Sustituyen a la fila «Paso 3» de D5 y a la columna «Paso 3» de B.7; fijadas antes de escribir el código:
+
+| K_R | (2,c) | (2,l) | (2,c)+ | (2,l)+ | (4,c)+ | (4,l)+ | Interf. proactiva |
+|---|---|---|---|---|---|---|---|
+| `main` | 0,98 | 1,04 | −0,00 | −0,00 | −0,02 | −0,02 | +0,01 |
+| **Paso 3** | 1,19 | 1,04 | **1,35** | −0,01 | **2,03** | 0,01 | +0,06 |
+
+| Hito del paso 2, todo encendido | Predicho |
+|---|---|
+| K_R (1,0) · (1,4) · (1,48) | 0,91 · 0,92 · 1,00 |
+| K_R (2,4) · (4,4) · (6,4) | 1,54 · 2,66 · 3,94 |
+| (b) ΔK_R | +2,71, 10/10 |
+| (c) C_carga · C_demora | +0,183 · +0,339, 10/10 los dos |
+| Pendiente | −0,030 por unidad de carga (de −0,042 a −0,018 entre réplicas) |
+| Interferencia proactiva | +0,177 |
+
+**Nulos con 0 vacías** (ΔK_R en las cortas; 10 réplicas × 120 vidas): `main` −0,03 (0/10); memoria de trabajo sin decaimiento −0,02 (0/10); un solo lugar +0,94 (0/10); paso 3 sin «qué» +0,01 (0/10); memoria de trabajo de 12 entradas +1,65 (10/10); paso 3 sin recencia +1,49 (10/10). Los dos últimos pasan, como antes: **la prueba no demuestra la recencia.**
+
+**Las edades, medidas con la especificación nueva** (IdA sin episódica, 15 vidas, semillas 33–35, plazo 40, 0 cortados; `r/edades.txt`): 0 recogidas por encima de 150 latidos en las celdas cortas. La mediana es 53 (carga 2) y 62 (carga 4), y el máximo, 94. R1, una vida: todo a la vista al abrir, 0 aristas no contiguas, 0 correcciones, 0 de 154 fijaciones en el paso de un COMER.
 
 ---
 
