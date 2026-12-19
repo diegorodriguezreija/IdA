@@ -6,7 +6,7 @@ import os
 import random
 import sys
 from collections import Counter
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import pytest
 
@@ -50,17 +50,20 @@ def _con_sucesos(p: Protocolo, demora: int = 4) -> Dict[str, Any]:
             p.avanzar()                                    # sin recoger: se anula
 
 
-def test_horario_con_previos_de_las_dos_clases_y_nueve_sucesos() -> None:
-    p = _proto()
+@pytest.mark.parametrize("sucesos", [(5, 0), (5, 4)])     # los del paso 3, y con vacías
+def test_horario_con_previos_de_las_dos_clases_y_sucesos(sucesos: Tuple[int, int]) -> None:
+    p = _proto(sucesos=sucesos)
     assert len(p.plan) == 16 + 24
     assert Counter(x["clase"] for x in p.plan[:16]) == {CLASE_W: 8, CLASE_X: 8} and all(x["previo"] for x in p.plan[:16])
     for b in range(4):
         bloque = p.plan[16 + 6 * b:16 + 6 * (b + 1)]
         assert sorted([x["k"], x["d"], int(x["con_sucesos"])] for x in bloque) == sorted(CELDAS)
         for x in bloque:
-            assert len(x["sucesos"]) == (9 if x["con_sucesos"] else 0)
+            assert len(x["sucesos"]) == (sum(sucesos) if x["con_sucesos"] else 0)
             if x["con_sucesos"]:
-                assert sorted(q for q, _ in x["sucesos"]) == list(range(9)) and sum(v for _, v in x["sucesos"]) == 5
+                donde = [q for q, _ in x["sucesos"]]
+                assert len(set(donde)) == sum(sucesos) and set(donde) <= set(range(9))
+                assert sum(v for _, v in x["sucesos"]) == sucesos[0]
 
 
 def test_sin_la_opcion_el_plan_y_las_filas_son_los_de_antes() -> None:
@@ -179,7 +182,8 @@ def test_sintetico_perfecto_en_el_laboratorio() -> None:
     validos = [e for e in f["ensayos"] if not e["previo"] and not e["anulado"] and (e["m"] or 0) >= 1]
     assert len(validos) >= 15 and all(e["R"] == e["k"] for e in validos)
     con = [e for e in validos if e["con_sucesos"]]
-    assert con and all(s["a_la_vista"] for e in con for s in e["sucesos"]) and all(len(e["sucesos"]) == 9 for e in con)
+    assert con and all(s["a_la_vista"] for e in con for s in e["sucesos"]) and all(
+        len(e["sucesos"]) == 5 and all(s["valioso"] for s in e["sucesos"]) for e in con)
     comeres = {x["t"] for e in f["ensayos"] for x in e["elecciones"] + e["recogidas"] + [s for s in e["sucesos"] if s["comida"]]}
     fijaciones = {e["inicio"] for e in f["ensayos"]} | {e["inicio_respuesta"] for e in validos} | {
         m["t"] for e in f["ensayos"] for m in e["mantenimientos"]}
