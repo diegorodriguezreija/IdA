@@ -24,3 +24,15 @@
 - **Reparto de acciones:** `noop` **42,8 %**, `moverse` **42,3 %**, `dormir` **11,4 %**, `interactuar` **3,5 %**.
 - **Causas de muerte:** `sed` **17**, `hambre` **10**, `lobo` **3** (`10,0 %` de las muertes). Vidas con ≥ 600 pasos: **5/30** (máxima: `1 269` pasos).
 - **Cruce con las 8 vidas que morían de sed sin ver el agua sin manual** (`31002, 31003, 31005, 32000, 32002, 32004, 33003, 33008`): **8 de las 8** siguen sin ver el agua con manual (total de vidas con manual que nunca ven el agua: **9/30**, las 8 anteriores más `31000`).
+
+## Muertes por una necesidad ya satisfecha (`manual_l3_r60.json`; idéntico en `r30` y `r120`)
+
+| Categoría (sobre 30 vidas) | Vidas | Detalle (`sem_vida`: pasos, tragos o bayas) |
+|---|---|---|
+| Bebió ≥ 1 vez y murió de `sed` | **5** | `31007` (289, 1), `32006` (759, 21), `33004` (659, 16), `33006` (289, 1), `33009` (1269, 43) |
+| Comió ≥ 1 vez y murió de `hambre` | **5** | `31008` (954, 19), `31009` (384, 1), `32005` (544, 6), `32008` (484, 3), `33005` (699, 9) |
+| Unión (al menos una de las dos) | **10** | 5 de sed + 5 de hambre (disjuntas) |
+| Otras muertes por `sed`: nunca vio el agua | **9** | `31000, 31002, 31003, 31005, 32000, 32002, 32004, 33003, 33008` |
+| Otras muertes por `sed`: vio el agua, no bebió | **3** | `32003, 32009, 33007` (las tres en paso 269, `rio_candidato=False`) |
+| Otras muertes por `hambre`: no comió nunca | **5** | `31001` (319), `31004` (394), `31006` (298), `32001` (394), `33000` (394) |
+| Pasos desde último trago/baya hasta muerte y re-vista en el intervalo | **No disponible** | No registrado en `manual_l3_r{30,60,120}.json` (solo totales acumulados; no se han ejecutado vidas nuevas) |
