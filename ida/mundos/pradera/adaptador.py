@@ -1,7 +1,7 @@
 """Adaptador de la pradera al contrato ``Mundo`` de IdA (fase 2).
 
 Especificación congelada: ``docs/propuestas/pradera.md`` (19/12/2026).
-Sin manual (regla 3), sin Componentes de nicho y sin tocar la base del framework (D20).
+Con manual estricto por defecto (decisión del autor, 19/12/2026), sin Componentes de nicho y sin tocar la base (D20).
 Usa el cuerpo de cuadrícula existente (``Cuadricula(locomocion="directa")``) con
 integración de trayectoria (``Odometria``).
 """
@@ -9,6 +9,8 @@ integración de trayectoria (``Odometria``).
 from __future__ import annotations
 
 import copy
+import json
+import os
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.cuerpos.cuadricula import Cuadricula
@@ -82,7 +84,28 @@ OPCIONES = [
         min=100,
         max=1000000,
     ),
+    opcion(
+        "manual",
+        "booleano",
+        True,
+        _t("Manual", "Manual"),
+        _t("Carga al nacer los tres hechos estrictos de la pradera (río, arbusto con bayas y lobo).",
+           "Loads at birth the three strict facts of the meadow (river, berry bush, and wolf)."),
+    ),
 ]
+
+
+def cargar_manual() -> Dict[str, Any]:
+    """Manual estricto de la pradera (tres proposiciones citadas de ``docs/propuestas/pradera.md``)."""
+    carpeta = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(carpeta, "pradera_manual.json"), encoding="utf-8") as f:
+        datos = dict(json.load(f))
+    return {
+        "nombre": datos["nombre"],
+        "fuentes": datos.get("fuentes", {}),
+        "hechos": list(datos["hechos"]),
+        "inventario": [],
+    }
 
 
 class MundoPradera(Mundo):
@@ -94,11 +117,14 @@ class MundoPradera(Mundo):
         lobos: Any = LOBOS_DEFECTO,
         reposicion: Any = REPOSICION_DEFECTO,
         longitud: Any = LONGITUD_DEFECTO,
+        manual: Any = True,
         **_: Any,
     ) -> None:
         self.n_lobos = int(lobos)
         self.reposicion = int(reposicion)
         self.longitud = int(longitud)
+        self.usar_manual = manual is True or str(manual).lower() in ("1", "si", "sí", "true", "estricto")
+        self._manual: Dict[str, Any] = cargar_manual() if self.usar_manual else {}
         self.env = EntornoPradera(n_lobos=self.n_lobos, reposicion=self.reposicion, longitud=self.longitud)
         self.t = 0
         self.odometria = Odometria()
@@ -109,6 +135,10 @@ class MundoPradera(Mundo):
     @classmethod
     def opciones(cls) -> List[Dict[str, Any]]:
         return copy.deepcopy(OPCIONES)
+
+    def manual(self) -> Dict[str, Any]:
+        """El manual estricto de la pradera si ``manual=True`` (defecto), o ``{}`` si ``manual=False``."""
+        return copy.deepcopy(self._manual)
 
     # --- ciclo de vida -------------------------------------------------------
     def reiniciar(self, semilla: Optional[int], longitud: Optional[int] = None) -> None:

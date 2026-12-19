@@ -526,10 +526,10 @@ def test_contrato_adaptador_pradera() -> None:
         assert validar_declaracion(d) == []
         assert convertir(ops, {d["nombre"]: d["defecto"]}) == {d["nombre"]: d["defecto"]}
 
-    # Sin escena (hereda None), sin manual, Perfil congelado
+    # Sin escena (hereda None), con manual por defecto (3 hechos), Perfil congelado
     mundo = MundoPradera()
     assert mundo.escena() is None
-    assert mundo.manual() == {}
+    assert len(mundo.manual().get("hechos", [])) == 3
     assert mundo.perfil is PERFIL_PRADERA
     assert mundo.perfil.rasgos_declarados == ()
     assert mundo.perfil.duerme is True
@@ -569,3 +569,39 @@ def test_contrato_adaptador_pradera() -> None:
         "causa_muerte",
     ):
         assert clave in diag
+
+
+def test_manual_pradera() -> None:
+    """Con manual=True (defecto) carga exactamente los tres hechos citados; con manual=False, ninguno."""
+    m_con = MundoPradera()
+    man = m_con.manual()
+    hechos = man["hechos"]
+    assert len(hechos) == 3
+    triples = {(h["sujeto"], h["relacion"], h.get("necesidad")) for h in hechos}
+    assert triples == {
+        ("rio", "NUTRITIVO", "sed"),
+        ("arbusto_con_bayas", "NUTRITIVO", "hambre"),
+        ("lobo", "PELIGROSO", None),
+    }
+    # Cada cita literal aparece en la especificación congelada
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(raiz, "docs", "propuestas", "pradera.md"), encoding="utf-8") as f:
+        espec = f.read()
+    for h in hechos:
+        assert h["cita"] in espec
+        if "cita_necesidad" in h:
+            assert h["cita_necesidad"] in espec
+
+    # Aplicado a Memoria, los tres hechos quedan registrados
+    from ida.nucleo.vocabulario import Relacion
+
+    mem = Memoria()
+    assert mem.aplicar_manual(man) == 3
+    assert ("rio", Relacion.NUTRITIVO) in mem.saber
+    assert ("arbusto_con_bayas", Relacion.NUTRITIVO) in mem.saber
+    assert ("lobo", Relacion.PELIGROSO) in mem.saber
+
+    # Sin la opción (manual=False): ningún hecho
+    m_sin = MundoPradera(manual=False)
+    assert m_sin.manual() == {}
+    assert Memoria().aplicar_manual(m_sin.manual()) == 0

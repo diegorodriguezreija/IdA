@@ -1,16 +1,16 @@
 """Perfil de la pradera (congelado antes de la primera ejecución de IdA).
 
 Especificación congelada: ``docs/propuestas/pradera.md`` (19/12/2026).
-Aclaración del autor (19/12/2026): sin manual; «el Perfil de Crafter» se refiere
-solo a las necesidades y sus escalas (hambre, sed, energía y peligro), no al
-conocimiento declarado.
+«El Perfil de Crafter» se refiere solo a las necesidades y sus escalas
+(hambre, sed, energía y peligro); el manual (decisión del autor, 19/12/2026)
+se declara aparte en ``pradera_manual.json``.
 """
 
 from ida.nucleo.mundo import Escala, Necesidad, Perfil
 
 # Necesidades y escalas de Crafter (salud, comida, bebida y energía sobre 9;
-# vista diurna de radio 4 → alcance_gradiente = 4 * 4 = 16.0). Sin manual, sin
-# rasgos declarados y sin intenciones propias.
+# vista diurna de radio 4 → alcance_gradiente = 4 * 4 = 16.0). Sin rasgos
+# declarados y sin intenciones propias.
 PERFIL_PRADERA = Perfil(
     tiempo_real=False,
     frecuencia_ms=1000.0,
