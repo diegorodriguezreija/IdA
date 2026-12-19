@@ -10,5 +10,5 @@ una() {
   echo "$nombre salida=$? en $(( $(date +%s) - t0 )) s"
 }
 export -f una
-xargs -P 3 -L 1 bash -c 'una "$@"' _ < "$ORD"
+xargs -P ${NP:-3} -L 1 bash -c 'una "$@"' _ < "$ORD"
 echo LOTE TERMINADO
