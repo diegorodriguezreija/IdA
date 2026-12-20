@@ -1,12 +1,17 @@
-.FF.                                                                     [100%]
+.FFF.F                                                                   [100%]
 ================================== FAILURES ===================================
-_______________________ test_no_gira_entre_dos_lugares ________________________
+_______________ test_no_gira_entre_dos_lugares[la propia pieza] _______________
 
-    def test_no_gira_entre_dos_lugares() -> None:
+edades = {(-3, -1): 40, (4, 0): 42, (-2, -2): 83, (-4, 0): 123, ...}
+vistas = {(0, -1): [(-2, -2), (-1, -3), (2, -2), (0, -4)], (0, 1): [(-2, -2), (2, -2), (-3, -1), (-4, 0)]}
+
+    @pytest.mark.parametrize("edades, vistas", [(EDADES, A_LA_VISTA), (EDADES_DETRAS, VISTAS_DETRAS)],
+                             ids=["la propia pieza", "otra pieza detrás de ella"])
+    def test_no_gira_entre_dos_lugares(edades: Dict[Pos, int], vistas: Dict[Pos, List[Pos]]) -> None:
         """Parado en la misma casilla, girarse no cambia adónde quiere ir."""
         mira, objetivos = SUR, []
         for i in range(6):
-            verbo, objetivo = _decide(_ctx(mira, AHORA + i))
+            verbo, objetivo = _decide(_ctx(mira, AHORA + i, edades, vistas))
             objetivos.append(objetivo)
             if verbo == Verbo.COMER or objetivo == _celda(OTRO) and mira == SUR:
                 break                                      # come, o ya mira al otro lugar y avanza: sale de la casilla
@@ -16,7 +21,29 @@ E       AssertionError: gira sin avanzar: ['celda_-1_-3', 'celda_-1_-1', 'celda_
 E       assert 6 <= 2
 E        +  where 6 = len(['celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1'])
 
-tests\test_giro_entre_dos_lugares.py:114: AssertionError
+tests\test_giro_entre_dos_lugares.py:126: AssertionError
+________ test_no_gira_entre_dos_lugares[otra pieza detr\xe1s de ella] _________
+
+edades = {(-1, -5): 25, (-3, -1): 30, (-1, -3): 150}
+vistas = {(0, -1): [(-1, -3)], (0, 1): [(-3, -1)]}
+
+    @pytest.mark.parametrize("edades, vistas", [(EDADES, A_LA_VISTA), (EDADES_DETRAS, VISTAS_DETRAS)],
+                             ids=["la propia pieza", "otra pieza detrás de ella"])
+    def test_no_gira_entre_dos_lugares(edades: Dict[Pos, int], vistas: Dict[Pos, List[Pos]]) -> None:
+        """Parado en la misma casilla, girarse no cambia adónde quiere ir."""
+        mira, objetivos = SUR, []
+        for i in range(6):
+            verbo, objetivo = _decide(_ctx(mira, AHORA + i, edades, vistas))
+            objetivos.append(objetivo)
+            if verbo == Verbo.COMER or objetivo == _celda(OTRO) and mira == SUR:
+                break                                      # come, o ya mira al otro lugar y avanza: sale de la casilla
+            mira = NORTE if objetivo == _celda(CERCA) else SUR
+>       assert len(objetivos) <= 2, f"gira sin avanzar: {objetivos}"
+E       AssertionError: gira sin avanzar: ['celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1']
+E       assert 6 <= 2
+E        +  where 6 = len(['celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1'])
+
+tests\test_giro_entre_dos_lugares.py:126: AssertionError
 ____________ test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa ____________
 
     def test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa() -> None:
@@ -27,8 +54,84 @@ E         comparison failed
 E         Obtained: 0.6351968243808894
 E         Expected: 0.5954970228570838 ± 6.0e-07
 
-tests\test_giro_entre_dos_lugares.py:118: AssertionError
+tests\test_giro_entre_dos_lugares.py:130: AssertionError
+_______________________ test_en_el_laboratorio_no_gira ________________________
+
+    def test_en_el_laboratorio_no_gira() -> None:
+        """Integración con las piezas que entrega el mundo: la vida 1 de la semilla 31 del hito del paso 2, que en ``main``
+        (``6b837031``) agota la ventana del ensayo 9 girando. Con recuerdos que compiten, ``Alimentarse`` no alterna entre dos
+        lugares sin avanzar, ninguna respuesta agota la ventana y una pieza recordada y contigua vale como lugar lo que de
+        frente. Las rachas cortas por otras causas (DISENO, §3, «Límite conocido») no son de este test."""
+        pytest.importorskip("scipy")
+        pytest.importorskip("minigrid")
+        import laboratorio as lab
+        import laboratorio_rd as lrd
+        from ida.nucleo.azar import Azar
+        espec = lrd.leer_espec("minigrid")
+        m = lrd.crear_mundo(espec, "minigrid")
+        objetivos: List[Any] = []
+        racha = [0, 0]                       # la actual y la mayor: latidos que alternan sin avanzar
+        de_espaldas = [0]
+    
+        def al_latir(o: Any, onda: Any) -> None:
+            accion = onda.ef("Accion").get("Accion")
+            c = accion.carga if accion is not None else {}
+            fuentes = dict(Valoracion._fuentes(o._ctx) or [])
+            gira = (c.get("verbo") == Verbo.MOVER and "forward" not in (c.get("primitivas") or ())
+                    and bool(fuentes) and lrd.ganadora(onda)[0] == "alimentarse")
+            objetivos.append(c.get("objetivo") if gira else None)
+            alterna = len(objetivos) > 2 and None not in objetivos[-3:] and objetivos[-1] == objetivos[-3] != objetivos[-2]
+            racha[0] = racha[0] + 1 if alterna else 0
+            racha[1] = max(racha)
+            lugares = [p for p in onda.ev("Exterocepcion").values() if p.rasgo("lugar") >= 0.5 and p.carga["datos"]["pos"] in fuentes]
+            for p in lugares:
+                de_espaldas[0] += 1
+                propio = fuentes[p.carga["datos"]["pos"]] * (1.0 - 1.0 / o._ctx.perfil.escala.alcance_gradiente)
+                assert Valoracion.orden_lugar(o._ctx, p) == pytest.approx(propio)
+    
+        try:
+>           fila, _, _ = lab.vida_ida(m, Azar(31).derivar(1), espec, plazo=40, al_latir=al_latir, linaje="MiniGrid")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_giro_entre_dos_lugares.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+herramientas\laboratorio.py:401: in vida_ida
+    vividos = org.vivir(lpp * int(m.diagnostico()["max_pasos"]), al_latir=anotar)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ida\core\latido.py:475: in vivir
+    al_latir(self, onda)
+herramientas\laboratorio.py:398: in anotar
+    al_latir(o, onda)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+o = <ida.core.latido.Organismo object at 0x000002F00AC0FB60>
+onda = <ida.nucleo.onda.Onda object at 0x000002F00AB639D0>
+
+    def al_latir(o: Any, onda: Any) -> None:
+        accion = onda.ef("Accion").get("Accion")
+        c = accion.carga if accion is not None else {}
+        fuentes = dict(Valoracion._fuentes(o._ctx) or [])
+        gira = (c.get("verbo") == Verbo.MOVER and "forward" not in (c.get("primitivas") or ())
+                and bool(fuentes) and lrd.ganadora(onda)[0] == "alimentarse")
+        objetivos.append(c.get("objetivo") if gira else None)
+        alterna = len(objetivos) > 2 and None not in objetivos[-3:] and objetivos[-1] == objetivos[-3] != objetivos[-2]
+        racha[0] = racha[0] + 1 if alterna else 0
+        racha[1] = max(racha)
+        lugares = [p for p in onda.ev("Exterocepcion").values() if p.rasgo("lugar") >= 0.5 and p.carga["datos"]["pos"] in fuentes]
+        for p in lugares:
+            de_espaldas[0] += 1
+            propio = fuentes[p.carga["datos"]["pos"]] * (1.0 - 1.0 / o._ctx.perfil.escala.alcance_gradiente)
+>           assert Valoracion.orden_lugar(o._ctx, p) == pytest.approx(propio)
+E           assert 0.7773840873434315 == 0.728797581884467 ± 7.3e-07
+E             
+E             comparison failed
+E             Obtained: 0.7773840873434315
+E             Expected: 0.728797581884467 ± 7.3e-07
+
+tests\test_giro_entre_dos_lugares.py:173: AssertionError
 =========================== short test summary info ===========================
-FAILED tests/test_giro_entre_dos_lugares.py::test_no_gira_entre_dos_lugares
+FAILED tests/test_giro_entre_dos_lugares.py::test_no_gira_entre_dos_lugares[la propia pieza]
+FAILED tests/test_giro_entre_dos_lugares.py::test_no_gira_entre_dos_lugares[otra pieza detr\xe1s de ella]
 FAILED tests/test_giro_entre_dos_lugares.py::test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa
-2 failed, 2 passed in 0.26s
+FAILED tests/test_giro_entre_dos_lugares.py::test_en_el_laboratorio_no_gira
+4 failed, 2 passed in 1.48s

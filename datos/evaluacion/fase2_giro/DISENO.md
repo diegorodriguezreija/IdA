@@ -56,7 +56,14 @@ La puerta y las predicciones no cambian.
 | Biología | El valor descuenta el coste de llegar (Stephens y Krebs, 1986, ya usado en `GANANCIA_NETA`). Ese coste no depende de si se mira la pieza |
 | Sistema | S1 |
 
-**Límite conocido.** La regla cubre las piezas contiguas. Si una pieza recordada se puede pisar (la meta de MiniGrid), su casilla no cuenta como paso hacia otra hasta que se ve. Otros cambios de decisión al girarse son posibles: `RecordarComida` decide cuando no hay nada a la vista y mide la distancia desde el cuerpo, no desde el lugar. Si aparecen, se verán en el contador, y no se arreglan en este paso.
+**Límite conocido.** La regla cubre las piezas contiguas cuando los recuerdos compiten. Si una pieza recordada se puede pisar (la meta de MiniGrid), su casilla no cuenta como paso hacia otra hasta que se ve. Quedan otras causas de girarse sin avanzar, vistas al trazar la vida del test de integración, todas en rachas cortas que no agotaban la ventana:
+
+- `SeguirEnMovimiento`, sin nada que comer a la vista, mira a un lado y a otro por novedad.
+- `SeguirEnMovimiento` solo compara lugares. Si `Alimentarse` no come una caja contigua, esa caja le atrae de espaldas y desaparece de frente.
+- `Alimentarse` por hábito, con la creencia por debajo del umbral: varias cajas a la misma distancia empatan y el orden depende de hacia dónde mira.
+- `RecordarComida` mide la distancia desde el cuerpo y el gradiente, desde el lugar.
+
+No se arreglan en este paso. El contador separa las rachas por estrategia y según compitan o no los recuerdos.
 
 ## 4. Qué se cuenta como giro
 
