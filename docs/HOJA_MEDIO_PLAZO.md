@@ -108,6 +108,7 @@ Pocos pasos grandes. Cada uno es una **fase** del modelo ligero de puertas: paso
 
    La sensibilidad al arquetipo (la medida que ya existe) se mide **en el control de cada fase**, no en la puerta de cada paso, para no cargar cada paso con otra medición.
 5. **Prueba de generalidad en cada cierre de fase (desde el cierre de la fase 2).** En cada cierre se prueba IdA en un mundo no visto, elegido por el autor o el revisor. Solo se escriben el adaptador y el `Perfil` (congelado antes de la primera ejecución; Componentes de nicho solo los de D22, sin mecanismos nuevos y sin mundos de píxeles). Se miden el coste (tiempo del agente, líneas del adaptador y Componentes de nicho), los rasgos que entrega el adaptador y el resultado frente al azar y, si existe, frente a una referencia publicada por pasos de experiencia, informado tal cual. Cada mundo probado pasa a la regresión ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
+   Compromiso del mundo de la prueba de generalidad (20/12/2026): 2e61a498bde55758310afa98ed26257aec23dc53659a9d3b1b75157d9cc0155c
 6. **Panel de rendimiento (19/12/2026).**
    - **El principio:** cada mecanismo se valida como conducta animal (que IdA *hace* lo que hace un animal); el panel comprueba si *rinde* más. Un animal con más mecanismos sobrevive mejor en los ambientes que los exigen, no en cualquiera. Por cada fase:
      - a) mejora donde el mundo exige sus mecanismos;
