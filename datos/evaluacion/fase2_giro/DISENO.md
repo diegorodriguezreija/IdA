@@ -85,12 +85,13 @@ En la prueba del paso 3: 120 vidas pareadas, semillas 31 y 32, plazo lógico 40 
 | | Puerta |
 |---|---|
 | G1 | Tasa de giro de la rama ≤ 0,1 % de las respuestas **y** menor que la de `main` |
+| G1b | **Añadida por el autor el 20/12/2026, antes de medir la rama** y con datos de `main` ya conocidos: en el hito del paso 2, 120 vidas, la tasa de giro de la rama también ≤ 0,1 % **y** menor que la de `main` (23 de 2861, 0,80 %) |
 | G2 | (b) del paso 3 no inferior: el límite inferior del IC 95 % de la diferencia pareada por vida (rama − `main`) está por encima de −0,10 |
 | G3 | El hito del paso 2 conserva (b), (c) y la pendiente, con las reglas del paso 3 |
 
 En G2 la base sin episódica se cancela al parear: la diferencia es la de K̄_R en las celdas cortas con sucesos. El intervalo es el del instrumento (`comparar_medias`).
 
-**G1 tiene poco margen para fallar por arriba y poco para distinguir.** En los datos ya guardados, `main` agota la ventana en 4 de 2785 respuestas de esa prueba (0,14 %): pasar exige 2 o menos. El hito, con 23 de 2861 (0,80 %), dice más. Se da como información, sin puerta.
+**G1 tiene poco margen para fallar por arriba y poco para distinguir.** En los datos ya guardados, `main` agota la ventana en 4 de 2785 respuestas de esa prueba (0,14 %): pasar exige 2 o menos. El hito, con 23 de 2861 (0,80 %), dice más. Por eso se añadió G1b: en el hito, pasar exige también 2 o menos.
 
 **Identidad de la fase 1** (10 vidas por prueba y semilla). Solo debe cambiar donde había giro: en toda vida que cambie, el primer latido distinto debe cumplir la condición del giro. Si no, parada.
 

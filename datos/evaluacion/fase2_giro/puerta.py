@@ -33,6 +33,8 @@ for lote in ("paso3", "hito", "camara", "crafter5k"):
         print(lote, g, json.dumps(x, ensure_ascii=False))
 a, b = sal["giro"]["paso3"]["main"]["tasa"], sal["giro"]["paso3"]["rama"]["tasa"]
 sal["G1"] = {"main": a, "rama": b, "pasa": b <= 0.001 and b < a}
+a, b = sal["giro"]["hito"]["main"]["tasa"], sal["giro"]["hito"]["rama"]["tasa"]
+sal["G1b"] = {"main": a, "rama": b, "pasa": b <= 0.001 and b < a}
 espec = lrd.leer_espec("minigrid", lrd.PRUEBA_SUCESOS)
 celdas, e = espec["mundo"]["config"]["celdas_sucesos"], espec["estadistica"]
 d, kr, cortados = [], {"main": [], "rama": []}, 0
@@ -47,6 +49,6 @@ for s in (31, 32):
             d.append(v[1] - v[0]); kr["main"].append(v[0]); kr["rama"].append(v[1])
 c = est.comparar_medias(d, e["alfa"], 0.10)
 sal["G2"] = {"n": len(d), "KR_cortas": {g: sum(x) / len(x) for g, x in kr.items()}, "diferencia": c, "pasa": c["ic95"][0] > -0.10, "cortados": cortados}
-print("G1", sal["G1"]); print("G2", sal["G2"])
+print("G1", sal["G1"], "G1b", sal["G1b"]); print("G2", sal["G2"])
 with open(SAL, "w", encoding="utf-8") as f:
     json.dump(sal, f, ensure_ascii=False, indent=1)
