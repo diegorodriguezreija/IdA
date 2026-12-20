@@ -1,0 +1,10 @@
+crafter_31: 71/71 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+crafter_32: 67/67 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+crafter_33: 72/72 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n1_manual: 200/200 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n1_sinmanual: 200/200 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n2_manual: 350/350 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n2_sinmanual: 350/350 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n3_manual: 200/200 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+minigrid_n3_sinmanual: 200/200 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 1710/1710 idénticas; 0 cambian, 0 de ellas fuera de la condición del giro

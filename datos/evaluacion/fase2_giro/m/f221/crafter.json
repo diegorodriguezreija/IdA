@@ -1,0 +1,26 @@
+{
+ "lugares": 0,
+ "destino": 0,
+ "cosa": 0,
+ "recordadas": 540,
+ "compite_nulo": 0,
+ "umbral": 0,
+ "latidos": 4849,
+ "suceso_valioso": 62,
+ "suceso_dañino": 12,
+ "caducados_o_desplazados": 10,
+ "suceso_nulo": 7,
+ "maximo_guardados": 10,
+ "argumentos": [
+  "--sin-herencia",
+  "--semilla",
+  "31",
+  "--pasos",
+  "5000",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/f221/datos_crafter.json"
+ ]
+}

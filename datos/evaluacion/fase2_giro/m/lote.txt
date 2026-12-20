@@ -1,0 +1,59 @@
+rama paso3 rds_ida_31 salida=0 en 1499 s
+main paso3 rds_ida_31 salida=0 en 1499 s
+main paso3 rds_ida_32 salida=0 en 1526 s
+main hito rd_minigrid_ida_31 salida=0 en 423 s
+main hito rd_minigrid_ida_32 salida=0 en 422 s
+rama hito rd_minigrid_ida_31 salida=0 en 410 s
+rama hito rd_minigrid_ida_32 salida=0 en 410 s
+main camara rd_camara_ida_31 salida=0 en 37 s
+main camara rd_camara_ida_32 salida=0 en 37 s
+rama camara rd_camara_ida_31 salida=0 en 38 s
+rama camara rd_camara_ida_32 salida=0 en 37 s
+main crafter5k crafter5k_31 salida=0 en 110 s
+main crafter5k crafter5k_32 salida=0 en 103 s
+main crafter5k crafter5k_33 salida=0 en 101 s
+rama crafter5k crafter5k_31 salida=0 en 110 s
+rama crafter5k crafter5k_32 salida=0 en 103 s
+rama crafter5k crafter5k_33 salida=0 en 101 s
+main fase1_10 cam_ext_31 salida=0 en 35 s
+main fase1_10 cam_elec_31 salida=0 en 24 s
+main fase1_10 cam_ape_31 salida=0 en 4 s
+main fase1_10 cam_ins_31 salida=0 en 5 s
+main fase1_10 cam_olv_31 salida=0 en 63 s
+main fase1_10 mg_ext_31 salida=0 en 133 s
+rama paso3 rds_ida_32 salida=0 en 1443 s
+main fase1_10 mg_ins_31 salida=0 en 18 s
+main fase1_10 mg_elec_31 salida=0 en 158 s
+main fase1_10 cam_ext_32 salida=0 en 34 s
+main fase1_10 cam_elec_32 salida=0 en 25 s
+main fase1_10 cam_ape_32 salida=0 en 4 s
+main fase1_10 cam_ins_32 salida=0 en 6 s
+main fase1_10 cam_olv_32 salida=0 en 64 s
+main fase1_10 mg_olv_31 salida=0 en 189 s
+main fase1_10 mg_ext_32 salida=0 en 132 s
+main fase1_10 mg_ins_32 salida=0 en 21 s
+rama fase1_10 cam_ext_31 salida=0 en 35 s
+main fase1_10 mg_elec_32 salida=0 en 159 s
+rama fase1_10 cam_elec_31 salida=0 en 24 s
+rama fase1_10 cam_ape_31 salida=0 en 5 s
+rama fase1_10 cam_ins_31 salida=0 en 5 s
+rama fase1_10 cam_olv_31 salida=0 en 63 s
+main fase1_10 mg_olv_32 salida=0 en 188 s
+rama fase1_10 mg_ext_31 salida=0 en 133 s
+rama fase1_10 mg_ins_31 salida=0 en 19 s
+rama fase1_10 cam_ext_32 salida=0 en 35 s
+rama fase1_10 mg_elec_31 salida=0 en 157 s
+rama fase1_10 cam_elec_32 salida=0 en 24 s
+rama fase1_10 cam_ape_32 salida=0 en 5 s
+rama fase1_10 cam_ins_32 salida=0 en 5 s
+rama fase1_10 mg_olv_31 salida=0 en 190 s
+rama fase1_10 cam_olv_32 salida=0 en 63 s
+rama fase1_10 mg_ext_32 salida=0 en 132 s
+rama fase1_10 mg_ins_32 salida=0 en 21 s
+rama fase1_10 mg_elec_32 salida=0 en 157 s
+rama fase1_10 mg_olv_32 salida=0 en 180 s
+LOTE TERMINADO
+Sun Dec 20 13:02:43     2026
+ETAPA 1 TERMINADA
+
+[exited with code 0]

@@ -1,0 +1,19 @@
+cam_ape_31: 10/10 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_ape_32: 10/10 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_elec_31: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_elec_32: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_ext_31: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_ext_32: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_ins_31: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_ins_32: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_olv_31: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+cam_olv_32: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_elec_31: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_elec_32: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_ext_31: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_ext_32: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_ins_31: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_ins_32: 40/40 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_olv_31: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+mg_olv_32: 30/30 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 600/600 idénticas; 0 cambian, 0 de ellas fuera de la condición del giro

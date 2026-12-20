@@ -1,0 +1,3 @@
+rd_camara_ida_31: 60/60 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+rd_camara_ida_32: 60/60 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 120/120 idénticas; 0 cambian, 0 de ellas fuera de la condición del giro

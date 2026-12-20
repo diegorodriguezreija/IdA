@@ -1,0 +1,23 @@
+{
+ "arbol": "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_main",
+ "regla": "vieja",
+ "argumentos": [
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_main\\herramientas\\evaluar_crafter.py",
+  "--sin-herencia",
+  "--semilla",
+  "33",
+  "--pasos",
+  "5000",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/med/main/crafter5k/crafter5k_33.json"
+ ],
+ "vidas": 19,
+ "latidos": 4856,
+ "regla_distinta_de_la_esperada": 0,
+ "latidos_con_la_condicion": 0,
+ "latidos_que_compiten": 0,
+ "rachas": {}
+}

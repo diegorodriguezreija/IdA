@@ -1,0 +1,4 @@
+crafter5k_31: 22/22 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+crafter5k_32: 20/20 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+crafter5k_33: 19/19 vidas idénticas; 0 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 61/61 idénticas; 0 cambian, 0 de ellas fuera de la condición del giro
