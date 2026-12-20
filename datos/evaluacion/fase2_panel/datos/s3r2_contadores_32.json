@@ -1,0 +1,21 @@
+{
+ "p2_comparacion": 0,
+ "p2_orden_lugares": 0,
+ "p2_destino_cambiado": 0,
+ "p2_orden_cosa": 0,
+ "p2_lector_gradiente": 0,
+ "p2_lector_necesidad": 0,
+ "p2_rc_ordena": 0,
+ "p2_reaferente": 0,
+ "p3_lugares": 0,
+ "p3_destino": 0,
+ "p3_cosa": 0,
+ "p3_recordadas": 0,
+ "p3_compite_nulo": 0,
+ "p3_umbral": 0,
+ "latidos_efecto": 0,
+ "latidos": 24668,
+ "suceso_nulo": 375,
+ "maximo_guardados": 3,
+ "pct_latidos_efecto": 0.0
+}
