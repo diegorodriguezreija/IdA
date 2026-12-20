@@ -1,6 +1,6 @@
 # Fase 2, paso 4: la consolidación. Diseño actualizado
 
-**19/12/2026, encargo 36.** Actualiza B.4, B.5 y B.7 de `datos/evaluacion/fase2_paso3/DISENO.md` con lo aprendido al medir el paso 3. Escrito antes de ver el piloto y R2; sus resultados van en `INFORME.md`. El mecanismo no está escrito: el director y el revisor revisan antes este diseño.
+**19/12/2026, encargo 36.** Actualiza B.4, B.5 y B.7 de `datos/evaluacion/fase2_paso3/DISENO.md` con lo aprendido al medir el paso 3. Escrito antes de ver el piloto y R2; sus resultados van en `INFORME_PREVIO.md`. El mecanismo no está escrito: el director y el revisor revisan antes este diseño.
 
 **Resumen:**
 
@@ -192,7 +192,7 @@ Todas las cifras, en `sim/resumen_10x240.txt`.
 3. `Episodios.caducar` saca por orden de llegada (`ida/nucleo/memoria/episodios.py`): con duraciones distintas hay que cambiarlo.
 4. El control al azar no entra en `ida/`: lo pone la herramienta (D2 del paso 3).
 
-**D20.** La calma depende del mundo. Su medida en Crafter está en `INFORME.md`.
+**D20.** La calma depende del mundo. Su medida en Crafter está en `INFORME_PREVIO.md`.
 
 ## C. El aparato y sus predicciones
 
