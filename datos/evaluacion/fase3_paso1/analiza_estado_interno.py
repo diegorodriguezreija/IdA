@@ -12,7 +12,7 @@ from typing import Any, Dict, List
 
 
 def filas(vida: Dict[str, Any]) -> List[Dict[str, Any]]:
-    return [dict(zip(vida["columnas"], f)) for f in vida["filas"]]
+    return [dict(zip(vida["columnas"], f, strict=True)) for f in vida["filas"]]
 
 
 def nombre(estrategia: str) -> str:
