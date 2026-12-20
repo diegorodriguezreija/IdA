@@ -1,0 +1,34 @@
+.FF.                                                                     [100%]
+================================== FAILURES ===================================
+_______________________ test_no_gira_entre_dos_lugares ________________________
+
+    def test_no_gira_entre_dos_lugares() -> None:
+        """Parado en la misma casilla, girarse no cambia adónde quiere ir."""
+        mira, objetivos = SUR, []
+        for i in range(6):
+            verbo, objetivo = _decide(_ctx(mira, AHORA + i))
+            objetivos.append(objetivo)
+            if verbo == Verbo.COMER or objetivo == _celda(OTRO) and mira == SUR:
+                break                                      # come, o ya mira al otro lugar y avanza: sale de la casilla
+            mira = NORTE if objetivo == _celda(CERCA) else SUR
+>       assert len(objetivos) <= 2, f"gira sin avanzar: {objetivos}"
+E       AssertionError: gira sin avanzar: ['celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1']
+E       assert 6 <= 2
+E        +  where 6 = len(['celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1', 'celda_-1_-3', 'celda_-1_-1'])
+
+tests\test_giro_entre_dos_lugares.py:114: AssertionError
+____________ test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa ____________
+
+    def test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa() -> None:
+>       assert _valor_de_lugar(_ctx(SUR), CERCA) == pytest.approx(_valor_de_frente(_ctx(NORTE)))
+E       assert 0.6351968243808894 == 0.5954970228570838 ± 6.0e-07
+E         
+E         comparison failed
+E         Obtained: 0.6351968243808894
+E         Expected: 0.5954970228570838 ± 6.0e-07
+
+tests\test_giro_entre_dos_lugares.py:118: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_giro_entre_dos_lugares.py::test_no_gira_entre_dos_lugares
+FAILED tests/test_giro_entre_dos_lugares.py::test_una_pieza_vale_lo_mismo_como_lugar_que_como_cosa
+2 failed, 2 passed in 0.26s
