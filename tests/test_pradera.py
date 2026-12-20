@@ -632,6 +632,7 @@ def test_registro_entre_ultimo_recurso_y_muerte() -> None:
 
     # Forzar sed a 0 y dejar morir de sed en 10 pasos
     env.agua = 0
+    env.salud = 1
     env._acc_dano = 0
     for _ in range(10):
         env.step("noop")
@@ -675,6 +676,7 @@ def test_registro_entre_ultimo_recurso_y_muerte() -> None:
     for _ in range(6):
         env3.step("move_left")   # sale de vista y no vuelve
     env3.comida = 0
+    env3.salud = 1
     env3._acc_dano = 0
     for _ in range(10):
         env3.step("noop")
