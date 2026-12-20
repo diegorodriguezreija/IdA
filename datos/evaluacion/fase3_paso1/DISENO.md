@@ -268,6 +268,81 @@ Criterio: el veredicto esperado en al menos 4 de 5 réplicas para cada sintétic
 
 Si «solo (ii) − ninguna» da «aparece» en (i)a, o «solo (i) − ninguna» da «aparece» en (ii)a, en 2 o más réplicas, las firmas no separan. Se dice, y se propone cambiarlas antes de medir IdA; no se cambia nada sin la revisión.
 
+### D.4 Resultados de los sintéticos (añadido después de ejecutarlos, 20/12/2026; D.1 a D.3 no se han tocado)
+
+#### D.4.1 Pradera
+
+Comandos (desde la raíz; datos en `d1/`):
+
+```
+python datos/evaluacion/fase3_paso1/sinteticos_pradera.py vidas <agente> <r> d1/<agente>_r<r>.json    # 9 agentes × r = 0…4
+python datos/evaluacion/fase3_paso1/sinteticos_pradera.py veredictos d1 d1/veredictos.json
+```
+
+9 agentes (ninguna, i, ii y dos, sin y con manual, y el buscador), 5 réplicas de 30 vidas, semillas 31–33, lobos 3, reposición 60, longitud 3000. Sin IdA: no hay latidos. Control: la mediana de vida del buscador en la réplica 0 es 730, la misma que en A.1; la del sintético «ninguna» es 269 en las 5 réplicas, la de IdA sin manual en A.1.
+
+Detalles de implementación que D.1 no fijaba (decididos al escribir el guion, antes de ver resultados): la urgencia de la cara (i) es la máxima de las dos necesidades (lo no probado no dice para qué sirve); el «vecino menos visitado» desempata al azar en `ninguna` y, en la búsqueda, por la casilla más alejada del centroide de lo visitado; el contador del ciclo de 30, 10 y 10 vuelve a 0 al perder la calma (exploración) o al dejar de tener una necesidad sin fuente (búsqueda). Para (i)b y (ii)c, que son binarias, D.1 no fijaba margen: se usó «aparece» con McNemar exacto p < 0,01 en el sentido esperado, y «no aparece» con p < 0,01 en el contrario o con el IC 95 % de la diferencia de proporciones pareada dentro de ±0,10. **Este margen es una elección mía, no del diseño aprobado; queda para la revisión.**
+
+Aciertos por casilla (veredicto esperado en cuántas de 5 réplicas; criterio: 4):
+
+| Comparación | (i)a | (i)b | (i)c | (ii)a sin / con | (ii)b sin / con | (ii)c sin / con |
+|---|---|---|---|---|---|---|
+| Solo (i) − ninguna | 2/5 | 2/5 | 2/5 | **0/5** / 5/5 | **0/5** / 5/5 | **0/5** / 5/5 |
+| Las dos − solo (ii) | 2/5 | | | | | |
+| Solo (ii) − ninguna | **0/5** | | | 5/5 / 5/5 | 5/5 / 5/5 | 3/5 / 2/5 |
+| Las dos − solo (i) | | | | 5/5 / 5/5 | 5/5 / 5/5 | 2/5 / 2/5 |
+
+- **Todos los fallos son «sin potencia»;** ningún veredicto sale al revés de lo esperado, y en ninguna réplica sale «aparece» donde se esperaba «no aparece». Por la regla de D.3, **las firmas separan** (0 réplicas con «aparece» cruzado). Pero el criterio de 4 de 5 **no se cumple** en 12 de las 23 casillas con predicción.
+- **(ii)a y (ii)b**, las firmas de la cara (ii), salen 5/5 en todas sus comparaciones (diferencia de «no hacer nada» sin nada a la vista: de 0,19 a 0,29; de Spearman: de 0,66 a 1,00).
+- **(i)a** tiene el signo esperado en las 5 réplicas (media de 0,18 a 0,31 en «solo (i) − ninguna»), pero solo 6–12 vidas por réplica tienen el agua a la vista con sed y se desplazan en las dos versiones. Con n ≤ 7, la p exacta de Wilcoxon bilateral no puede bajar de 0,01 (n = 6: 0,031; n = 7: 0,016).
+- **Los «no aparece» de la pradera sin manual salen «sin potencia»:** la cara (i) cambia la trayectoria y, con 30 vidas, el IC de (ii)a (p. ej. [−0,043; 0,091]) no cabe en ±0,05. Con manual, (i) no hace nada (todo está probado) y la diferencia es exactamente 0.
+- **(ii)c y (i)b** (binarias), donde se espera «aparece», tienen de 1 a 11 pares discordantes por réplica, casi todos en el sentido esperado (como mucho 2 en contra); la p de McNemar va de 0,001 a 1.
+
+**Como información, las 5 réplicas juntas (150 vidas por comparación; no es el criterio):** todas las casillas dan lo esperado salvo una, «solo (ii) − ninguna» en (i)a: media 0,09, IC 95 % [0,013; 0,160], p = 0,018 (n = 44): «sin potencia», al borde de «aparece». La búsqueda acaba llevando hacia el agua y sube un poco el índice de acercamiento. Es la casilla que más riesgo tiene de no separar con más vidas.
+
+**Vida (información):** mediana por réplica de «ninguna» 269 en todas; de «las dos» sin manual [269; 384; 345,5; 269; 351], con manual [269; 399; 434; 269; 315,5]; del buscador [730; 1264; 824; 424; 407]. Las diferencias de vida «las dos» − «ninguna», pareadas (150 vidas): sin manual media 167,6 y σ 374,9; con manual 123,1 y σ 377,4. Para detectar una diferencia media de 100 pasos con α = 0,05 y potencia 0,8 harían falta unas 112 vidas pareadas (aproximación normal); la puerta de C.3 tiene 300 (10 semillas × 30). En los sintéticos, la cara (i) sola no cambia la mediana de vida (269 en las 5 réplicas); no he analizado por qué.
+
+**Lo que propongo para la revisión (sin aplicarlo):**
+
+1. Que las réplicas de los sintéticos de la pradera tengan 150 vidas (la réplica r usaría `sem_vida = s·1000 + 50r + v`, v = 0…49), o que el criterio de 4 de 5 se aplique solo a las firmas que separan ((i)a y (ii)a) y las demás se informen. Con 30 vidas, las firmas de la cara (i) no pueden alcanzar α = 0,01.
+2. Que la separación de (i)a frente a la cara (ii) se mire con 150 vidas antes de medir IdA: con las réplicas juntas queda al borde (p = 0,018).
+3. Fijar el margen de las firmas binarias ((i)b, (ii)c), que D.1 no daba.
+
+#### D.4.2 Laboratorio: R0, R1 y R2 de las celdas N y B
+
+Comandos (desde la raíz; datos en `lab/`):
+
+```
+python datos/evaluacion/fase3_paso1/lab_paso1.py r1 lab/r1.json
+python datos/evaluacion/fase3_paso1/lab_paso1.py sinteticos <N|B> <positivo|como_main|constante|azar> <r> lab/<celda>_<tipo>_r<r>.json
+python datos/evaluacion/fase3_paso1/lab_paso1.py veredictos lab lab/veredictos.json
+python herramientas/equivalencia.py
+```
+
+**R0: pasa.** `git diff --stat origin/main -- ida/mundos/minigrid/laboratorio/ herramientas/laboratorio.py herramientas/laboratorio_estadistica.py herramientas/laboratorio_sinteticos.py herramientas/laboratorio_legado.py` vacío; el de los paquetes base, también. `herramientas/equivalencia.py` (21/12/2026, sin otros procesos): todo IDÉNTICO u OK, `EQUIVALENCIA: OK`.
+
+**R2: pasa.** 5 réplicas de 60 vidas (semillas 31 y 32), las 3 condiciones de cada celda pareadas por vida. Las 8 casillas dan el veredicto esperado en 5 de 5 réplicas:
+
+| Sintético | Firma N (saciado − privado, latencia de acceso) | Firma B (alta − moderada, desplazamiento máximo) |
+|---|---|---|
+| Positivo | aparece 5/5 (media de 83,3 a 112,6 pasos; p ≤ 8·10⁻⁶) | aparece 5/5 (media de 1,27 a 2,88 casillas; p ≤ 3·10⁻⁴) |
+| Como `main` | no aparece 5/5 (media −105 a −111: al revés) | no aparece 5/5 (0: no se mueve en ninguna) |
+| Movimiento constante | no aparece 5/5 (0) | no aparece 5/5 (0) |
+| Azar | no aparece 5/5 (0) | no aparece 5/5 (0) |
+
+Detalles de implementación que D.2 no fijaba: los sintéticos usan dos corrientes de azar por vida (si actúan en este paso, y hacia dónde), de modo que el camino de un agente que no mira el nivel es el mismo en las tres condiciones; por eso «constante» y «azar» dan diferencias exactamente 0 (son controles triviales del aparato, no de potencia). «Hacia lo no visto» = una vecina libre elegida al azar entre las menos visitadas, a la que va con el plan de posición y rumbo de `laboratorio_sinteticos._plan`. **El efecto del positivo en B es pequeño frente al margen de ±2 casillas** (media de 1,27 a 2,88; la sala de 31 × 31 no se llena en 150 pasos, pero el paseo al azar sin repetir crece despacio): pasa porque el IC no contiene 0, no por ser grande.
+
+**R1: las comprobaciones mecánicas pasan; la premisa de la celda B, no.** Una vida de IdA de `main` (semilla 31, k = 1) en cada condición: 0 latidos cortados; el nivel fijo (en N sube 0,32, una ración, al responder); posiciones contiguas; en B el comedero nunca a la vista. En N el comedero se ve desde la casilla de partida (el sintético positivo saciado, que no se mueve, lo ve los 200 pasos), pero IdA gira en el primer paso.
+
+**Lo que no cuadra (PARADA en este punto; no se ha cambiado nada del diseño):**
+
+1. **IdA de `main` se mueve sin calma en el laboratorio.** En B recorre 86 casillas distintas, con desplazamiento máximo 26, en moderada y en alta, con la **misma trayectoria** (86 «MOVER suelo» en las dos); en saciado, 28. En N privado llega al comedero (acceso a los 38 pasos) y lo prueba (COMER caja, a los 39). La causa: MiniGrid no declara ESPERAR (`ida/mundos/minigrid/adaptador.py:51-55`), y ahí `SeguirEnMovimiento` es elegible siempre (`ida/s1/reaccionar/estrategias/seguir_en_movimiento.py:48-49`). Las predicciones de C.2b («en privado no se mueve», «ni en moderada ni en alta se mueve») y el sintético «como `main`» de D.2 describen un mundo que deja esperar. En la tabla B.0.1 ya figuraba que la estrategia es elegible en los mundos que no dejan esperar; el error fue no aplicarlo al laboratorio de MiniGrid.
+2. **Con la regla de C.1 (ii), la celda B no puede ver la cara (ii).** La regla añade la búsqueda por necesidad «en un mundo que deja esperar». En el laboratorio de MiniGrid no cambiaría nada: la firma B de IdA con el mecanismo sería la de `main`, 0 (misma trayectoria en alta y en moderada). La prueba animal de la cara (ii) quedaría sin poder mostrar nada.
+3. **La firma N de `main` no es «censurada en privado».** En esta vida, saciado 47 y privado 38 pasos hasta el acceso: diferencia +9, dentro del margen de ±10, pero con el signo de «aparece». Con 60 vidas, `main` podría dar «aparece» sin el mecanismo. No lo he medido: sería medir IdA en la celda, y R2 se pedía antes.
+4. **C.5 (KeyCorridor) predice mal el presente:** «hoy se queda quieto» es falso en MiniGrid, por la misma causa.
+
+**Opciones para la revisión (no aplicadas):** (a) la celda B en un mundo del laboratorio que deje esperar (la cámara operante tiene la primitiva `esperar`, `ida/mundos/camara/entorno.py:40`; no he comprobado si declara `Verbo.ESPERAR` a la estrategia, y su adaptador no lo nombra); (b) que la regla de (ii) module también el `SeguirEnMovimiento` de los mundos que no dejan esperar (probabilidad u cuando el impulso es una necesidad): cambia MiniGrid entero y entra en la regresión de C.4; (c) medir antes la firma N y la B de IdA de `main` con 60 vidas, para saber de qué línea base parte cada celda.
+
 ## Semillas
 
 - **Desarrollo:** pradera 31–33 (vidas 31000–33049 en los sintéticos), laboratorio 31–32.
