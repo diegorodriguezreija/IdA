@@ -22,6 +22,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase2_paso0d/
 !datos/evaluacion/fase2_paso2/
 !datos/evaluacion/fase2_paso3/
+!datos/evaluacion/fase2_giro/
 !datos/evaluacion/pradera/
 .env
 bin/

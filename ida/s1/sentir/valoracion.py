@@ -197,7 +197,12 @@ class Valoracion(Componente):
     def orden_lugares(cls, ctx: Contexto, lugares: List[Pieza]) -> Dict[str, float]:
         """El valor con el que cada lugar compite con los demás (H.14): con competición sesgada (``_fuentes``), el máximo,
         sobre las fuentes a las que el lugar acerca, de (v + (1 − v)·a)·(1 − d/alcance); si no, su ``nutritivo`` (el de
-        ``main``). Que un lugar valga más que 0 (el umbral) se sigue leyendo en el rasgo."""
+        ``main``). Que un lugar valga más que 0 (el umbral) se sigue leyendo en el rasgo.
+
+        La casilla de la propia pieza no acerca a ella, es ella: su distancia es la del cuerpo a la pieza, la misma con la
+        que ``Alimentarse._vale_mas_lejos`` la valora como cosa cuando se ve. Y si la pieza no se ve, su casilla se recuerda
+        ocupada: vale lo que la pieza, no lo que haya detrás. Así una pieza vale lo mismo de espaldas (recordada, como
+        lugar) que de frente, y girarse no cambia la decisión (F2-19; ``datos/evaluacion/fase2_giro/DISENO.md``)."""
         fuentes = cls._fuentes(ctx)
         if fuentes is None:
             return {lugar.id: lugar.rasgo("nutritivo") for lugar in lugares}
@@ -205,6 +210,7 @@ class Valoracion(Componente):
         yo = ctx.onda.ev("Propiocepcion").get("yo")
         aqui = espacio.posicion(yo.carga.get("ubicacion")) if yo is not None else None
         alcance = ctx.perfil.escala.alcance_gradiente
+        ocupadas = {dpos for dpos, _ in fuentes} - {_pos(o) for o in ctx.onda.ev("Exterocepcion").values() if o.rasgo("lugar") < 0.5}
         orden: Dict[str, float] = {}
         for lugar in lugares:
             c = _pos(lugar)
@@ -215,8 +221,8 @@ class Valoracion(Componente):
             for dpos, v in fuentes:
                 d = espacio.distancia(c, dpos)
                 d_aqui = espacio.distancia(aqui, dpos)
-                if d is not None and d_aqui is not None and d < d_aqui:
-                    valor = max(valor, v * (1.0 - d / alcance))
+                if d is not None and d_aqui is not None and d < d_aqui and (d == 0 or c not in ocupadas):
+                    valor = max(valor, v * (1.0 - (d or d_aqui) / alcance))   # con d = 0, el lugar es la propia pieza
             orden[lugar.id] = valor
         return orden
 

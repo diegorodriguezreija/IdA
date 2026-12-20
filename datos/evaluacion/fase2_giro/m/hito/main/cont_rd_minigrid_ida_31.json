@@ -1,0 +1,559 @@
+{
+ "arbol": "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_main",
+ "regla": "vieja",
+ "argumentos": [
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_main\\herramientas\\laboratorio_rd.py",
+  "ejecutar",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "60",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/med/main/hito/rd_minigrid_ida_31.json"
+ ],
+ "vidas": 60,
+ "latidos": 82045,
+ "regla_distinta_de_la_esperada": 0,
+ "latidos_con_la_condicion": 913,
+ "latidos_que_compiten": 27731,
+ "rachas": {
+  "alimentarse, con recuerdos que compiten": 84,
+  "alimentarse, con recuerdos que compiten (la mayor)": 79,
+  "alimentarse, con recuerdos que compiten (latidos)": 2089,
+  "alimentarse, sin recuerdos que compiten": 58,
+  "alimentarse, sin recuerdos que compiten (la mayor)": 34,
+  "alimentarse, sin recuerdos que compiten (latidos)": 764,
+  "seguir_en_movimiento, con recuerdos que compiten": 44,
+  "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 39,
+  "seguir_en_movimiento, con recuerdos que compiten (latidos)": 366,
+  "seguir_en_movimiento, sin recuerdos que compiten": 141,
+  "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 28,
+  "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 908
+ },
+ "respuestas": {
+  "validas": 1428,
+  "censuradas": 15,
+  "giran": 14
+ },
+ "vidas_respuestas": [
+  {
+   "vida": 1,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 9,
+     "k": 4,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 53,
+     "alternan": 51
+    }
+   ]
+  },
+  {
+   "vida": 2,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 3,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 4,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 5,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 6,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 7,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 8,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 9,
+   "validas": 23,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 32,
+     "k": 4,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 3,
+     "elecciones": 3,
+     "latidos": 47,
+     "alternan": 45
+    }
+   ]
+  },
+  {
+   "vida": 10,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 11,
+   "validas": 24,
+   "censuradas": 2,
+   "giran": [
+    {
+     "ensayo": 22,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 26,
+     "alternan": 24
+    },
+    {
+     "ensayo": 31,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 27,
+     "alternan": 25
+    }
+   ]
+  },
+  {
+   "vida": 12,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 13,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 14,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 15,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 18,
+     "k": 6,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 78,
+     "alternan": 76
+    }
+   ]
+  },
+  {
+   "vida": 16,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 17,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 18,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 19,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 20,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 11,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 26,
+     "alternan": 24
+    }
+   ]
+  },
+  {
+   "vida": 21,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 22,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 23,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 24,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 25,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 17,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 27,
+     "alternan": 25
+    }
+   ]
+  },
+  {
+   "vida": 26,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 27,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 28,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 29,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 16,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 27,
+     "alternan": 25
+    }
+   ]
+  },
+  {
+   "vida": 30,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 31,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 32,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 33,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 34,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 35,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 25,
+     "k": 4,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 53,
+     "alternan": 51
+    }
+   ]
+  },
+  {
+   "vida": 36,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 21,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 26,
+     "alternan": 24
+    }
+   ]
+  },
+  {
+   "vida": 37,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": []
+  },
+  {
+   "vida": 38,
+   "validas": 24,
+   "censuradas": 2,
+   "giran": [
+    {
+     "ensayo": 13,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 27,
+     "alternan": 25
+    },
+    {
+     "ensayo": 25,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 25,
+     "alternan": 23
+    }
+   ]
+  },
+  {
+   "vida": 39,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 40,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 41,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 42,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 43,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 28,
+     "k": 4,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 2,
+     "elecciones": 2,
+     "latidos": 49,
+     "alternan": 47
+    }
+   ]
+  },
+  {
+   "vida": 44,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 45,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 46,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 47,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 48,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 49,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 50,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 51,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 52,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 53,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 54,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 55,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 56,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 57,
+   "validas": 24,
+   "censuradas": 1,
+   "giran": [
+    {
+     "ensayo": 21,
+     "k": 2,
+     "d": 4,
+     "con_sucesos": null,
+     "R": 1,
+     "elecciones": 1,
+     "latidos": 26,
+     "alternan": 24
+    }
+   ]
+  },
+  {
+   "vida": 58,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 59,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 60,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  }
+ ]
+}

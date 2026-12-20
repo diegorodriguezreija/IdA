@@ -1,0 +1,3 @@
+rd_minigrid_ida_31: 9/60 vidas idénticas; 51 con algún latido en la condición; 0 cambian fuera de ella
+rd_minigrid_ida_32: 16/60 vidas idénticas; 44 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 25/120 idénticas; 95 cambian, 0 de ellas fuera de la condición del giro

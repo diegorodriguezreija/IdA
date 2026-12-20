@@ -1,0 +1,409 @@
+{
+ "arbol": "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_rama",
+ "regla": "nueva",
+ "argumentos": [
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/wt_rama\\herramientas\\laboratorio_rd.py",
+  "ejecutar",
+  "--prueba",
+  "respuesta_demorada_sucesos",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "31",
+  "--vidas",
+  "60",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/100164546119/scratchpad/med/rama/paso3/rds_ida_31.json"
+ ],
+ "vidas": 60,
+ "latidos": 325861,
+ "regla_distinta_de_la_esperada": 0,
+ "latidos_con_la_condicion": 11,
+ "latidos_que_compiten": 13023,
+ "rachas": {
+  "alimentarse, con recuerdos que compiten": 19,
+  "alimentarse, con recuerdos que compiten (la mayor)": 20,
+  "alimentarse, con recuerdos que compiten (latidos)": 207,
+  "alimentarse, sin recuerdos que compiten": 197,
+  "alimentarse, sin recuerdos que compiten (la mayor)": 38,
+  "alimentarse, sin recuerdos que compiten (latidos)": 3707,
+  "seguir_en_movimiento, con recuerdos que compiten": 22,
+  "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 13,
+  "seguir_en_movimiento, con recuerdos que compiten (latidos)": 182,
+  "seguir_en_movimiento, sin recuerdos que compiten": 494,
+  "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 29,
+  "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 4169
+ },
+ "respuestas": {
+  "validas": 1392,
+  "censuradas": 0,
+  "giran": 0
+ },
+ "vidas_respuestas": [
+  {
+   "vida": 1,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 2,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 3,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 4,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 5,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 6,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 7,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 8,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 9,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 10,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 11,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 12,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 13,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 14,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 15,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 16,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 17,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 18,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 19,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 20,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 21,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 22,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 23,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 24,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 25,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 26,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 27,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 28,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 29,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 30,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 31,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 32,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 33,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 34,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 35,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 36,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 37,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 38,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 39,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 40,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 41,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 42,
+   "validas": 21,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 43,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 44,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 45,
+   "validas": 8,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 46,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 47,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 48,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 49,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 50,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 51,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 52,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 53,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 54,
+   "validas": 24,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 55,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 56,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 57,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 58,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 59,
+   "validas": 22,
+   "censuradas": 0,
+   "giran": []
+  },
+  {
+   "vida": 60,
+   "validas": 23,
+   "censuradas": 0,
+   "giran": []
+  }
+ ]
+}
