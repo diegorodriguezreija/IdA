@@ -1,0 +1,149 @@
+{
+ "mundo": "pradera",
+ "clases": {
+  "rio": {
+   "es": {
+    "el": "el río",
+    "un": "un río",
+    "g": "m"
+   },
+   "en": {
+    "el": "the river",
+    "un": "a river"
+   }
+  },
+  "vado": {
+   "es": {
+    "el": "el vado",
+    "un": "un vado",
+    "g": "m"
+   },
+   "en": {
+    "el": "the ford",
+    "un": "a ford"
+   }
+  },
+  "orilla": {
+   "es": {
+    "el": "la orilla",
+    "un": "una orilla",
+    "g": "f"
+   },
+   "en": {
+    "el": "the riverbank",
+    "un": "a riverbank"
+   }
+  },
+  "llanura": {
+   "es": {
+    "el": "la llanura",
+    "un": "una llanura",
+    "g": "f"
+   },
+   "en": {
+    "el": "the plain",
+    "un": "a plain"
+   }
+  },
+  "arida": {
+   "es": {
+    "el": "la zona árida",
+    "un": "una zona árida",
+    "g": "f"
+   },
+   "en": {
+    "el": "the arid ground",
+    "un": "an arid patch"
+   }
+  },
+  "arbusto_con_bayas": {
+   "es": {
+    "el": "el arbusto con bayas",
+    "un": "un arbusto con bayas",
+    "g": "m"
+   },
+   "en": {
+    "el": "the berry bush",
+    "un": "a berry bush"
+   }
+  },
+  "arbusto_sin_bayas": {
+   "es": {
+    "el": "el arbusto sin bayas",
+    "un": "un arbusto sin bayas",
+    "g": "m"
+   },
+   "en": {
+    "el": "the empty bush",
+    "un": "an empty bush"
+   }
+  },
+  "lobo": {
+   "es": {
+    "el": "el lobo",
+    "un": "un lobo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the wolf",
+    "un": "a wolf"
+   }
+  },
+  "suelo": {
+   "es": {
+    "el": "el suelo",
+    "un": "un suelo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the ground",
+    "un": "a tile"
+   }
+  }
+ },
+ "acciones": {},
+ "logros": {},
+ "puntos": {
+  "pasos": {
+   "es": "Pasos",
+   "en": "Steps"
+  },
+  "bayas_comidas": {
+   "es": "Bayas comidas",
+   "en": "Berries eaten"
+  }
+ },
+ "valores": {},
+ "cuerpo": {
+  "vitalidad": {
+   "etiqueta": {
+    "es": "Salud",
+    "en": "Health"
+   },
+   "ayuda": {
+    "es": "De 0 a 9: baja con hambre, sed, agotamiento o mordiscos de lobo.",
+    "en": "From 0 to 9: drops with hunger, thirst, exhaustion, or wolf bites."
+   }
+  },
+  "alimentacion": {
+   "etiqueta": {
+    "es": "Alimentación",
+    "en": "Nourishment"
+   },
+   "ayuda": {
+    "es": "El mínimo entre comida y agua.",
+    "en": "The minimum of food and water."
+   }
+  },
+  "energia": {
+   "etiqueta": {
+    "es": "Energía",
+    "en": "Energy"
+   },
+   "ayuda": {
+    "es": "Baja despierta y sube al dormir.",
+    "en": "Drops while awake and recovers while sleeping."
+   }
+  }
+ }
+}

@@ -30,6 +30,8 @@ OPTIMO_POR_MUNDO: Dict[str, Dict[str, float]] = {
     "minigrid": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
     # Cámara operante (fase 1, bloque 1): el arquetipo con el que se mide (Equilibrado, herramientas/laboratorio.py).
     "camara": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
+    # La pradera (fase 2): el arquetipo con el que se mide (Equilibrado).
+    "pradera": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
 }
 
 PRESETS: List[Dict[str, Any]] = [
