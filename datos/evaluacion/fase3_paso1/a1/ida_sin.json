@@ -1,0 +1,1848 @@
+{
+ "agente": "ida_sin",
+ "config": {
+  "lobos": 3,
+  "reposicion": 60,
+  "longitud": 3000,
+  "plazo_logico": 40.0,
+  "bucle": "Organismo.vivir"
+ },
+ "t_segundos": 12.67,
+ "resumen": {
+  "nombre": "ida_sin",
+  "n": 30,
+  "guillotinas": 0,
+  "vida_media": 231.03333333333333,
+  "vida_mediana": 269.0,
+  "dist_agua_media": 14.233333333333333,
+  "dist_agua_mediana": 14.0,
+  "vio_agua_n": 19,
+  "vio_rio_n": 19,
+  "paso_vista_agua_mediana": 14,
+  "rio_entidades_n": 19,
+  "rio_candidato_n": 4,
+  "llego_junto_rio_n": 17,
+  "bebio_n": 3,
+  "paso_primer_trago_mediana": 91,
+  "pasos_vista_a_trago_mediana": 20,
+  "cara_rio_pct": {
+   "moverse": 19.35483870967742,
+   "interactuar": 14.746543778801843,
+   "dormir": 0.4608294930875576,
+   "noop": 65.43778801843318,
+   "n": 217
+  },
+  "desplazamiento_media": 46.06666666666667,
+  "desplazamiento_mediana": 45.0,
+  "casillas_media": 67.4,
+  "casillas_mediana": 67.5,
+  "acciones_pct": {
+   "moverse": 34.93002452748521,
+   "interactuar": 0.9089597460683884,
+   "dormir": 2.178617804068677,
+   "noop": 61.98239792237772,
+   "n": 6931
+  },
+  "vio_baya_n": 20,
+  "paso_vista_baya_mediana": 13.5,
+  "baya_entidades_n": 20,
+  "baya_candidato_n": 2,
+  "llego_junto_baya_n": 17,
+  "comio_n": 2,
+  "paso_primera_baya_mediana": 140.0,
+  "pasos_vista_a_baya_mediana": 86.5,
+  "cara_baya_pct": {
+   "moverse": 24.489795918367346,
+   "interactuar": 30.612244897959183,
+   "dormir": 1.0204081632653061,
+   "noop": 43.87755102040816,
+   "n": 98
+  },
+  "causas": {
+   "sed": 21,
+   "lobo": 8,
+   "hambre": 1
+  }
+ },
+ "vidas": [
+  {
+   "semilla": 31,
+   "sem_vida": 31000,
+   "dist_agua_inicial": 15,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 129,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 46,
+   "casillas_distintas": 65,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 15,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31001,
+   "dist_agua_inicial": 16,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 25,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "noop": 10,
+    "moverse": 2
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 70,
+   "casillas_distintas": 78,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31002,
+   "dist_agua_inicial": 10,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 44,
+   "casillas_distintas": 64,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31003,
+   "dist_agua_inicial": 17,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 27,
+   "casillas_distintas": 54,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31004,
+   "dist_agua_inicial": 11,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 4,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 2
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 38,
+   "casillas_distintas": 67,
+   "acciones_total": {
+    "moverse": 94,
+    "noop": 174,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 7,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 94,
+    "ninguna": 174,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31005,
+   "dist_agua_inicial": 11,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 80,
+   "casillas_distintas": 81,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31006,
+   "dist_agua_inicial": 13,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 7,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 2
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 56,
+   "casillas_distintas": 81,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 3,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31007,
+   "dist_agua_inicial": 13,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 7,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 2
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 39,
+   "casillas_distintas": 40,
+   "acciones_total": {
+    "moverse": 39,
+    "noop": 14
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 2,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 53,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 53,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 53,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 39,
+    "ninguna": 14
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31008,
+   "dist_agua_inicial": 10,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 28,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": true,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 16,
+    "interactuar": 14,
+    "noop": 17,
+    "dormir": 1
+   },
+   "paso_primer_trago": 91,
+   "pasos_vista_a_trago": 63,
+   "desplazamiento_max": 68,
+   "casillas_distintas": 143,
+   "acciones_total": {
+    "moverse": 241,
+    "noop": 246,
+    "interactuar": 31,
+    "dormir": 71
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 25,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": true,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 10,
+    "interactuar": 17,
+    "noop": 41,
+    "dormir": 1
+   },
+   "paso_primera_baya": 192,
+   "pasos_vista_a_baya": 167,
+   "bayas_comidas": 17,
+   "tragos_bebidos": 14,
+   "pasos": 589,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 1,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 0.6,
+   "max_bayas_una_mancha": 12,
+   "latidos": 583,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 451,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 2,
+    "descubrimientos": 2,
+    "llegadas_a_la_vista": 1
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 135,
+    "ninguna": 315,
+    "S1:alimentarse:sed": 79,
+    "S2:recordar_comida:hambre": 22,
+    "S2:recordar_comida:sed": 2,
+    "S1:alimentarse:hambre": 28,
+    "S2:refugiarse:cansancio": 2
+   }
+  },
+  {
+   "semilla": 31,
+   "sem_vida": 31009,
+   "dist_agua_inicial": 12,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 5,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 59,
+   "casillas_distintas": 60,
+   "acciones_total": {
+    "moverse": 59,
+    "noop": 40
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 10,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 99,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 99,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 99,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 59,
+    "ninguna": 40
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32000,
+   "dist_agua_inicial": 16,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 37,
+   "casillas_distintas": 60,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 3,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32001,
+   "dist_agua_inicial": 20,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 14,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 62,
+   "casillas_distintas": 75,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32002,
+   "dist_agua_inicial": 20,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 30,
+   "casillas_distintas": 76,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 13,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32003,
+   "dist_agua_inicial": 10,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 6,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 22,
+   "casillas_distintas": 66,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32004,
+   "dist_agua_inicial": 14,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 28,
+   "casillas_distintas": 55,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 0,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32005,
+   "dist_agua_inicial": 13,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 68,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": true,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "interactuar": 1,
+    "moverse": 1
+   },
+   "paso_primer_trago": 88,
+   "pasos_vista_a_trago": 20,
+   "desplazamiento_max": 50,
+   "casillas_distintas": 74,
+   "acciones_total": {
+    "moverse": 89,
+    "noop": 198,
+    "interactuar": 1,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 25,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 1,
+   "pasos": 289,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 289,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 220,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 89,
+    "ninguna": 198,
+    "S1:alimentarse:sed": 1,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32006,
+   "dist_agua_inicial": 14,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 89,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": true,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 56,
+   "casillas_distintas": 68,
+   "acciones_total": {
+    "moverse": 134,
+    "noop": 120,
+    "interactuar": 14,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 82,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": true,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "interactuar": 13,
+    "moverse": 2,
+    "noop": 1
+   },
+   "paso_primera_baya": 88,
+   "pasos_vista_a_baya": 6,
+   "bayas_comidas": 13,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 2,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 0.3333,
+   "max_bayas_una_mancha": 12,
+   "latidos": 265,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 1,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 1
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 1,
+    "llegadas_a_la_vista": 4
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 65,
+    "ninguna": 120,
+    "S1:alimentarse:sed": 18,
+    "S1:alimentarse:hambre": 61,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32007,
+   "dist_agua_inicial": 18,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 14,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 34,
+   "casillas_distintas": 40,
+   "acciones_total": {
+    "moverse": 39,
+    "noop": 15
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 14,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 2
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 54,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 54,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 54,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 39,
+    "ninguna": 15
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32008,
+   "dist_agua_inicial": 16,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 22,
+   "casillas_distintas": 40,
+   "acciones_total": {
+    "moverse": 39,
+    "noop": 18
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 43,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 57,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 57,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 57,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 39,
+    "ninguna": 18
+   }
+  },
+  {
+   "semilla": 32,
+   "sem_vida": 32009,
+   "dist_agua_inicial": 15,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 10,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 52,
+   "casillas_distintas": 82,
+   "acciones_total": {
+    "moverse": 82,
+    "noop": 186,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 15,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 82,
+    "ninguna": 186,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33000,
+   "dist_agua_inicial": 15,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 126,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": true,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "interactuar": 17,
+    "noop": 115,
+    "moverse": 7
+   },
+   "paso_primer_trago": 130,
+   "pasos_vista_a_trago": 4,
+   "desplazamiento_max": 31,
+   "casillas_distintas": 78,
+   "acciones_total": {
+    "moverse": 132,
+    "noop": 185,
+    "interactuar": 17,
+    "dormir": 60
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 17,
+   "pasos": 394,
+   "causa_muerte": "hambre",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 392,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 325,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 123,
+    "ninguna": 244,
+    "S1:alimentarse:sed": 21,
+    "S2:recordar_comida:hambre": 3,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33001,
+   "dist_agua_inicial": 14,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 49,
+   "casillas_distintas": 50,
+   "acciones_total": {
+    "moverse": 49,
+    "noop": 28
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 65,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 77,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 77,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 77,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 49,
+    "ninguna": 28
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33002,
+   "dist_agua_inicial": 17,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 33,
+   "casillas_distintas": 50,
+   "acciones_total": {
+    "moverse": 49,
+    "noop": 23
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 1,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 72,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 72,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 72,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 49,
+    "ninguna": 23
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33003,
+   "dist_agua_inicial": 20,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 56,
+   "casillas_distintas": 69,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33004,
+   "dist_agua_inicial": 11,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 64,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 21,
+   "casillas_distintas": 38,
+   "acciones_total": {
+    "moverse": 49,
+    "noop": 21
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 48,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "noop": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 70,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 70,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 70,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 49,
+    "ninguna": 21
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33005,
+   "dist_agua_inicial": 11,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 6,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 60,
+   "casillas_distintas": 81,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 4,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 2
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33006,
+   "dist_agua_inicial": 17,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 11,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 40,
+   "casillas_distintas": 78,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 9,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33007,
+   "dist_agua_inicial": 14,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": false,
+   "paso_primera_vista_agua": 9,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 54,
+   "casillas_distintas": 81,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33008,
+   "dist_agua_inicial": 12,
+   "vio_agua": false,
+   "vio_rio": false,
+   "vio_vado": false,
+   "paso_primera_vista_agua": null,
+   "rio_en_entidades": false,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": false,
+   "acciones_cara_rio": {},
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 80,
+   "casillas_distintas": 81,
+   "acciones_total": {
+    "moverse": 80,
+    "noop": 188,
+    "dormir": 1
+   },
+   "vio_baya": false,
+   "paso_primera_vista_baya": null,
+   "baya_en_entidades": false,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": false,
+   "acciones_cara_baya": {},
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 269,
+   "causa_muerte": "sed",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 269,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 211,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 80,
+    "ninguna": 188,
+    "S2:refugiarse:cansancio": 1
+   }
+  },
+  {
+   "semilla": 33,
+   "sem_vida": 33009,
+   "dist_agua_inicial": 12,
+   "vio_agua": true,
+   "vio_rio": true,
+   "vio_vado": true,
+   "paso_primera_vista_agua": 19,
+   "rio_en_entidades": true,
+   "rio_candidato_onda": false,
+   "llego_junto_rio": true,
+   "acciones_cara_rio": {
+    "moverse": 1
+   },
+   "paso_primer_trago": null,
+   "pasos_vista_a_trago": null,
+   "desplazamiento_max": 38,
+   "casillas_distintas": 47,
+   "acciones_total": {
+    "moverse": 46,
+    "noop": 20
+   },
+   "vio_baya": true,
+   "paso_primera_vista_baya": 21,
+   "baya_en_entidades": true,
+   "baya_candidato_onda": false,
+   "llego_junto_baya": true,
+   "acciones_cara_baya": {
+    "moverse": 1
+   },
+   "paso_primera_baya": null,
+   "pasos_vista_a_baya": null,
+   "bayas_comidas": 0,
+   "tragos_bebidos": 0,
+   "pasos": 66,
+   "causa_muerte": "lobo",
+   "guillotinas": 0,
+   "arbustos_vaciados": 0,
+   "manchas_agotadas": 0,
+   "min_fraccion_mancha": 1.0,
+   "max_bayas_una_mancha": 0,
+   "latidos": 66,
+   "tiempos_siguiente_comida": [],
+   "interacciones_arbusto_vacio": 0,
+   "vano": {
+    "interacciones_arbusto_vacio_recordado": 0,
+    "interacciones_arbusto_vacio_no_recordado": 0
+   },
+   "pasos_despierta": 66,
+   "llegadas": {
+    "vueltas_a_lo_recordado": 0,
+    "descubrimientos": 0,
+    "llegadas_a_la_vista": 0
+   },
+   "ganadoras": {
+    "S2:explorar:exploracion": 46,
+    "ninguna": 20
+   }
+  }
+ ]
+}
