@@ -25,10 +25,11 @@ RADIO_LOBO_NOCHE = 3
 MAX_NECESIDAD = 9
 MAX_BAYAS = 5
 
-# Valores de partida (los dos únicos parámetros calibrables en el piloto)
+# Configuración congelada (20/12/2026, decisión del autor: valores de partida, sin calibrar)
 LOBOS_DEFECTO = 3
 REPOSICION_DEFECTO = 60
 LONGITUD_DEFECTO = 3000
+BLOQUE_SEMILLAS_RESERVADO: Tuple[int, int] = (6000, 6009)
 
 # Clases de terreno y entidades
 RIO = "rio"
