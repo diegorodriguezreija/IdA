@@ -154,13 +154,38 @@ Se comprobará también R7 (bloqueo) con su prueba, aunque no requiera cambio: s
 
 Memoria de trabajo con capacidad limitada y olvido, memoria episódica y consolidación por relevancia (idea d), diseñadas para decidir qué pasa al legado (fase 1). Primero, la pregunta de lo apagado (E1, E5, E6). Ideas de diseño que alimentan esta fase ([`VISION.md`](VISION.md), sección 8, ideas g, i y k): almacenes de lo activo indexados por la pieza que los evocó; Componentes que etiquetan sus piezas y un consolidador que suma votos por entidad; y, desde el primer paso, que toda pieza activa o proactiva apunte a su pieza evocadora. Pruebas: la respuesta demorada en los dos mundos (el acierto según la carga y la demora), y en Crafter, el aprovechamiento (la duración de la vida, con la Score como no inferioridad). MemoryS7 se mide en el cierre como información, con el umbral y la potencia fijados antes. La igualación demorada y MemoryS7 como puerta pasan a la fase 3, porque exigen una regla condicional que esta fase no construye; MemoryS13Random sigue reservada hasta entonces (decisión del autor, 14/12/2026).
 
+#### Estado y tope (20/12/2026)
+
+- El paso 3 (la memoria episódica) está en `main`. El paso 4 (la consolidación) no pasó su puerta (b) en las largas: +1,267 [1,224; 1,310], con umbral en 1,25 (encargo 37, rama `conducta/consolidacion`, sin fusionar).
+- El camino del paso 4, fijado antes de ver más datos: (1) arreglar el giro entre dos lugares (F2-19), como paso propio; (2) repetir el paso 4 una sola vez, con el mismo umbral, 360 vidas y semillas nuevas, solo si la potencia predicha (conservadora) es de al menos el 80 %; (3) si no llega o falla, una segunda y última iteración de diseño, una regla de repaso con contexto temporal (F2-18); (4) si esa falla, la consolidación se aparca y la fase 2 se cierra con el paso 3.
+- El tope: después del punto (4) no hay más iteraciones en la fase 2.
+- Resultados esperados del cierre (no son puertas): Crafter, sin mejora (predicción escrita en el encargo 37); KeyCorridorS3R2 y S3R3, inciertos; la pradera (informativa), poca mejora, porque un recuerdo no consolidado caduca a los 150 latidos; lo más probable es la alarma del punto c del panel, con este diagnóstico: la memoria no puede ayudar a un agente que no busca (F2-15).
+
 ### Fase 2b · El contexto y la generalización entre clases (inducción)
+
+Pospuesta (decisión del autor, 20/12/2026): para la anticipación y los mundos solo hace falta en la regla condicional (la igualación demorada y MemoryS7). Se hará antes del paso 5 de la fase 3 o junto a él.
 
 Entre las fases 2 y 3 ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)):
 1. **Valor dependiente del contexto:** R11 aprende por contexto, no solo por `(verbo, clase)`. Prueba: renovación ABA (Bouton, 2004, con dos contextos distinguibles por mundo) y recuperación de la cámara en dos mundos con una señal de fase en el aparato (nueva versión del instrumento, revalidando R0–R2).
 2. **Generalización por equivalencia adquirida:** dos clases con las mismas consecuencias pasan a tratarse como parecidas (Honey y Hall, 1989), empezando por la pregunta de lo apagado (E3). Diseño completo de cuatro clases (A, B → X; C, D → Y; después A → Z y comparar B frente a D) y regresión de que lo generalizado es más débil y R2 lo corrige.
 
 ### Fase 3 · La anticipación (dimensión proactiva)
+
+#### Orden de los pasos y resultados esperados (20/12/2026)
+
+| Paso | Qué | Prueba | Resultado esperado en los mundos |
+|---|---|---|---|
+| 1 | Probar lo nuevo cuando falta algo, y buscar cuando no hay nada con valor a la vista (F2-15; B11, la dopamina que modula la exploración) | La pradera: vida de al menos 600 pasos, sin manual y con manual | La pradera, mejora. KeyCorridor, probable mejora (pagó cada aumento de exploración). Crafter, con los dos signos posibles (ver la nota) |
+| 2 | Predecir el efecto de una acción antes de probarla (F1) | Medios y fines; aprendizaje latente | MiniGrid (subobjetivos) |
+| 3 | Imaginar lo que falta y planificar (idea e; R8: «no sé cómo» frente a «no sé dónde») | BlockedUnlockPickup, UnlockPickup y ObstructedMaze-1Dl | MiniGrid; ajedrez (prever) |
+| 4 | Actuar ahora para una necesidad futura | Esconder comida en la pradera (Raby y otros, 2007) | La pradera; Crafter (los zombis) |
+| 5 | La regla condicional (con la fase 2b o después) | La igualación demorada y MemoryS7 | MemoryS7 |
+
+Notas:
+- Son resultados esperados, no puertas. Las puertas se fijan en el diseño de cada paso, cuando toque.
+- El paso 1 tiene dos caras, con una firma y una ablación para cada una: (i) probar lo nuevo cuando falta algo (neofilia frente a neofobia bajo privación), que resuelve a la vez F1-8 y los restos vistos en F2-14 y en la pradera con manual; (ii) buscar cuando no hay nada con valor a la vista, con una búsqueda que se amplía cuanto mayor es la necesidad, en lugar de quedarse quieta (en la pradera, el 62 % de las acciones eran «no hacer nada»). Así, si mejora la pradera, se sabrá por qué.
+- Crafter en el paso 1, con los dos signos y su mecanismo, escrito antes de medir: mejora si la búsqueda solo se activa con la necesidad; empeora si sustituye a quedarse en un sitio seguro (más encuentros con zombis y más tiempo lejos del agua).
+- Dependencia del paso 4: esconder comida necesita memoria duradera (los arrendajos recuperan lo escondido horas después; en IdA un recuerdo no consolidado caduca a los 150 latidos). Si la consolidación se aparca en la fase 2, la memoria duradera pasa a ser condición previa del paso 4 de la fase 3, retomando F2-18 entonces con lo aprendido.
 
 Predecir el efecto de una acción antes de probarla (F1), imaginar lo que debería aparecer para alcanzar una meta (idea e), y planificar distinguiendo «no sé cómo» de «no sé dónde» (R8; aquí vuelve M). La abducción (diagnosticar por qué falla una meta, suponer qué falta y ponerlo a prueba; Blaisdell y otros, 2006) se declara como objetivo de fondo unido a R8, sin instrumento añadido. La inferencia transitiva queda como mucho informativa y con control de transferencia de valor. La deuda de R3/R4 en la cámara (`F1-12`) sigue aquí. La dopamina que module la exploración y la consolidación (B11) entra aquí, porque es la señal que necesitan. Si el paso 1b (R11) usa el error de predicción, adelanta esa parte de B11 a la fase 1; se decide en el diseño del paso 1b. Ideas de diseño que alimentan esta fase (VISION, sección 8, ideas h y j): los modos de pensamiento elegidos por la Regulación, con el reposo despierto para reflexionar e imaginar; y lo lento a lo largo de varios latidos, interrumpible. Pruebas: medios y fines, y aprendizaje latente; y, en la pradera, **esconder comida cuando está saciado** como prueba de la anticipación (actuar ahora para una necesidad futura; Raby, Alexis, Dickinson y Clayton, 2007, *Nature*, 445(7130), 919–921). KeyCorridorS3R2, la tarea que pagó cada aumento de exploración, es su control natural. Aquí entran también la igualación demorada y MemoryS7 como puerta, con MemoryS13Random reservada para el cierre: la regla condicional es la ocasión que modula una relación, es decir, la dependencia del contexto ([`propuestas/razonamiento_generalidad_biblioteca.md`](propuestas/razonamiento_generalidad_biblioteca.md)).
 
