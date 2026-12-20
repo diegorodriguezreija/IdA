@@ -248,13 +248,16 @@ def _gradiente_de_lo_visible(o: Any, onda: Any, cuenta: List[int]) -> None:
 
 def test_en_el_laboratorio_el_gradiente_lleva_lo_recordado(monkeypatch: pytest.MonkeyPatch) -> None:
     """Integración con las piezas del mundo real (la lección de ``_al_alcance``): en el laboratorio (rama sin
-    necesidades) algún lugar huele a una W recordada que no se ve; con la memoria apagada, ninguno."""
+    necesidades) algún lugar huele a una W recordada que no se ve; con la memoria apagada (la de trabajo y, desde el
+    paso 3, la episódica), ninguno."""
+    from ida.core.memoria.memoria_episodica import MemoriaEpisodica
     from ida.core.memoria.memoria_trabajo import MemoriaTrabajo
     encendida = [0, 0]
     fila = _vida_lab(lambda o, onda: _gradiente_de_lo_visible(o, onda, encendida))
     assert fila["latidos_cortados"] == 0
     assert encendida[0] > 0 and encendida[1] > 0
     monkeypatch.setattr(MemoriaTrabajo, "ACTIVA", False)
+    monkeypatch.setattr(MemoriaEpisodica, "ACTIVA", False)
     apagada = [0, 0]
     _vida_lab(lambda o, onda: _gradiente_de_lo_visible(o, onda, apagada))
     assert apagada[0] > 0 and apagada[1] == 0

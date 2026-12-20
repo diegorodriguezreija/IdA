@@ -1,0 +1,31 @@
+Sat Dec 19 15:28:33     2026
+rd_minigrid_ida_32 salida=0 en 320 s
+rd_minigrid_ida_31 salida=0 en 324 s
+LOTE TERMINADO
+Sat Dec 19 15:33:57     2026
+extincion_ida_31 salida=0 en 350 s
+extincion_elec_sinr2_31 salida=0 en 412 s
+extincion_elec_ida_31 salida=0 en 414 s
+camara_extincion_elec_ida_31 salida=0 en 65 s
+camara_extincion_ida_31 salida=0 en 94 s
+camara_extincion_elec_sinr2_31 salida=0 en 65 s
+camara_apetito_especifico_ida_31 salida=0 en 10 s
+camara_instinto_ida_31 salida=0 en 13 s
+camara_olvido_ida_31 salida=0 en 172 s
+olvido_ida_31 salida=0 en 496 s
+extincion_ida_32 salida=0 en 349 s
+extincion_elec_ida_32 salida=0 en 418 s
+camara_extincion_ida_32 salida=0 en 92 s
+camara_extincion_elec_ida_32 salida=0 en 64 s
+extincion_elec_sinr2_32 salida=0 en 413 s
+camara_extincion_elec_sinr2_32 salida=0 en 64 s
+camara_apetito_especifico_ida_32 salida=0 en 10 s
+camara_instinto_ida_32 salida=0 en 13 s
+extincion_ref_31 salida=0 en 17 s
+camara_extincion_ref_31 salida=0 en 1 s
+extincion_ref_32 salida=0 en 17 s
+camara_extincion_ref_32 salida=0 en 1 s
+olvido_ida_32 salida=0 en 490 s
+camara_olvido_ida_32 salida=0 en 168 s
+LOTE TERMINADO
+Sat Dec 19 15:57:45     2026

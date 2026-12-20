@@ -309,9 +309,12 @@ def test_apagada_es_la_vida_sin_el_componente(monkeypatch: pytest.MonkeyPatch) -
 
 def test_sin_memoria_la_ganancia_neta_no_cambia_el_laboratorio(monkeypatch: pytest.MonkeyPatch) -> None:
     """La ablación (e) de la iteración de diseño 2 (DISENO, H.11): con la memoria apagada, la ganancia neta encendida no
-    cambia una vida del laboratorio (sin memoria todas las W valen lo mismo y nada vale más que lo que está al alcance)."""
+    cambia una vida del laboratorio (sin memoria todas las W valen lo mismo y nada vale más que lo que está al alcance).
+    Desde el paso 3 la memoria son dos: de trabajo y episódica."""
+    from ida.core.memoria.memoria_episodica import MemoriaEpisodica
     from ida.s1.reaccionar.estrategias.alimentarse import Alimentarse
     monkeypatch.setattr(MemoriaTrabajo, "ACTIVA", False)
+    monkeypatch.setattr(MemoriaEpisodica, "ACTIVA", False)
     encendida = _vida_camara(mundo="minigrid")
     monkeypatch.setattr(Alimentarse, "GANANCIA_NETA", False)
     apagada = _vida_camara(mundo="minigrid")

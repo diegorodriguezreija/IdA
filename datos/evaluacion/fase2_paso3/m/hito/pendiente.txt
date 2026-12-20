@@ -1,0 +1,6 @@
+rama (con las dos memorias)
+rama 120 vidas: {"KR": {"n": 120, "media": -0.03294, "ic95": [-0.04384, -0.02203], "p": 0.0, "pasa": true}, "K": {"n": 120, "media": -0.03316, "ic95": [-0.04335, -0.02298], "p": 0.0, "pasa": true}}
+main (solo memoria de trabajo; hito del paso 2)
+hito 120 vidas: {"KR": {"n": 120, "media": -0.08386, "ic95": [-0.09342, -0.0743], "p": 0.0, "pasa": true}, "K": {"n": 120, "media": -0.12087, "ic95": [-0.13127, -0.11047], "p": 0.0, "pasa": true}}
+sin memoria
+sin_memoria 120 vidas: {"KR": {"n": 120, "media": 0.00096, "ic95": [-0.00411, 0.00603], "p": 0.510097, "pasa": false}, "K": {"n": 120, "media": 0.00134, "ic95": [-0.00614, 0.00882], "p": 0.453302, "pasa": false}}

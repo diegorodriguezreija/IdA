@@ -1,0 +1,41 @@
+aparato ep; réplicas 10; vidas 120; celdas [(2, 4, 0), (2, 400, 0), (2, 4, 5), (2, 400, 5), (4, 4, 5), (4, 400, 5)]; {'L': 400, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None}; K_med sobre [(2, 400, 5), (4, 400, 5)]
+
+ep: ΔK_R frente a main +1.757; (b) pasa 10/10; PI +0.415 aparece 10/10; latidos por vida 6416
+  K_R       (2, 4, 0): 1.58 · (2, 400, 0): 1.29 · (2, 4, 5): 1.52 · (2, 400, 5): 1.30 · (4, 4, 5): 2.95 · (4, 400, 5): 2.22
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.08 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 65 · 416 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.146; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar +0.003
+  edad de la recogida más antigua en (2, 4, 5): p50 60, p95 73, máx 96, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 91, máx 114, > 150: 0.000
+
+ep_exp: ΔK_R frente a main +0.991; (b) pasa 0/10; PI +0.144 aparece 10/10; latidos por vida 6349
+  K_R       (2, 4, 0): 1.23 · (2, 400, 0): 1.01 · (2, 4, 5): 1.37 · (2, 400, 5): 1.02 · (4, 4, 5): 2.44 · (4, 400, 5): 0.97
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.20 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.272; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar -0.001
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 99, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 87, máx 130, > 150: 0.000
+
+ep_sin_cuando: ΔK_R frente a main +0.329; (b) pasa 0/10; PI +0.105 aparece 10/10; latidos por vida 6426
+  K_R       (2, 4, 0): 0.13 · (2, 400, 0): 0.18 · (2, 4, 5): 0.18 · (2, 400, 5): 0.19 · (4, 4, 5): 0.50 · (4, 400, 5): 0.48
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.58 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.001; aparece 0/10, no aparece 10/10; errores hacia posiciones de sucesos, frente al azar +0.004
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 73, máx 94, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 89, máx 116, > 150: 0.000
+
+ep_sin_que: ΔK_R frente a main +0.051; (b) pasa 0/10; PI +0.041 aparece 10/10; latidos por vida 6358
+  K_R       (2, 4, 0): 1.06 · (2, 400, 0): 1.29 · (2, 4, 5): -0.01 · (2, 400, 5): 0.01 · (4, 4, 5): 0.01 · (4, 400, 5): 0.10
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.52 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga -0.015; aparece 0/10, no aparece 10/10; errores hacia posiciones de sucesos, frente al azar +0.254
+  edad de la recogida más antigua en (2, 4, 5): p50 60, p95 74, máx 100, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 74, p95 90, máx 117, > 150: 0.000
+
+ep_070: ΔK_R frente a main +1.484; (b) pasa 10/10; PI +0.371 aparece 10/10; latidos por vida 6427
+  K_R       (2, 4, 0): 1.15 · (2, 400, 0): 1.07 · (2, 4, 5): 1.19 · (2, 400, 5): 1.07 · (4, 4, 5): 2.32 · (4, 400, 5): 1.90
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.18 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.080; aparece 10/10, no aparece 0/10; errores hacia posiciones de sucesos, frente al azar -0.000
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 111, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 91, máx 113, > 150: 0.000

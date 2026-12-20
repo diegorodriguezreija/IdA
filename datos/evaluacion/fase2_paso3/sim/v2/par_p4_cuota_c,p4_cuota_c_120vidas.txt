@@ -1,0 +1,2 @@
+p4_cuota_c − p4_cuota_c, K_R/k en las celdas largas con sucesos; 10 réplicas × 120 vidas; {'L': 300.0, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None, 'NU': 4.0}
+  diferencia +0.002; aparece 0, no aparece 10, sin potencia 0

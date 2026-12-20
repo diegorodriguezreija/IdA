@@ -1,0 +1,1 @@
+p3_todo: 100 réplicas × 120 vidas; pendiente media -0.0297 por unidad de carga (réplicas de -0.0417 a -0.0179); semianchura del intervalo del 99 % ±0.0138; pasa 100/100

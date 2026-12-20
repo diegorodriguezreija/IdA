@@ -1,0 +1,1 @@
+p4_lesion: 100 réplicas × 120 vidas; pendiente media +0.0146 por unidad de carga (réplicas de +0.0069 a +0.0240); semianchura del intervalo del 99 % ±0.0104; pasa 0/100

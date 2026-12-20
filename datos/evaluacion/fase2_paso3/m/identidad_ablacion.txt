@@ -1,0 +1,3 @@
+rds_ida_31: 60/60 vidas idénticas; cortados 0, 0; misma especificación True
+rds_ida_32: 60/60 vidas idénticas; cortados 0, 0; misma especificación True
+TOTAL: 120/120

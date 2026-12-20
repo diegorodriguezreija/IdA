@@ -1,0 +1,17 @@
+Sat Dec 19 14:45:18     2026
+p3_rama rds_ida_31 salida=0 en 1241 s
+p3_rama rds_ida_32 salida=0 en 1244 s
+p3_rama LOTE TERMINADO
+p3_main rds_ida_31 salida=0 en 1253 s
+p3_main rds_ida_32 salida=0 en 1239 s
+p3_main LOTE TERMINADO
+p3_ablacion rds_ida_31 salida=0 en 1254 s
+p3_ablacion rds_ida_32 salida=0 en 1244 s
+p3_ablacion LOTE TERMINADO
+cam_rama rd_camara_ida_31 salida=0 en 31 s
+cam_rama rd_camara_ida_32 salida=0 en 32 s
+cam_rama LOTE TERMINADO
+cam_main rd_camara_ida_31 salida=0 en 34 s
+cam_main rd_camara_ida_32 salida=0 en 34 s
+cam_main LOTE TERMINADO
+Sat Dec 19 15:28:05     2026

@@ -1,0 +1,49 @@
+aparato ep; réplicas 20; vidas 60; celdas [(2, 4, 0), (2, 400, 0), (2, 4, 5), (2, 400, 5), (4, 4, 5), (4, 400, 5)]; {'L': 400, 'EV': 5, 'U': 1.25, 'P_MISS': 0.0, 'FIJ': None}; K_med sobre [(2, 400, 5), (4, 400, 5)]
+
+main: ΔK_R frente a main +0.012; (b) pasa 0/20; PI +0.009 aparece 1/20; latidos por vida 6367
+  K_R       (2, 4, 0): 1.00 · (2, 400, 0): 1.05 · (2, 4, 5): -0.00 · (2, 400, 5): 0.01 · (4, 4, 5): 0.00 · (4, 400, 5): 0.01
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.54 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga -0.003; aparece 0/20, no aparece 20/20; errores hacia posiciones de sucesos, frente al azar +0.002
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 101, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 88, máx 114, > 150: 0.000
+
+ep: ΔK_R frente a main +1.749; (b) pasa 20/20; PI +0.412 aparece 20/20; latidos por vida 6417
+  K_R       (2, 4, 0): 1.57 · (2, 400, 0): 1.30 · (2, 4, 5): 1.51 · (2, 400, 5): 1.30 · (4, 4, 5): 2.93 · (4, 400, 5): 2.20
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.08 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 65 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.144; aparece 20/20, no aparece 0/20; errores hacia posiciones de sucesos, frente al azar +0.007
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 73, máx 93, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 92, máx 120, > 150: 0.000
+
+ep_070: ΔK_R frente a main +1.482; (b) pasa 18/20; PI +0.373 aparece 20/20; latidos por vida 6428
+  K_R       (2, 4, 0): 1.16 · (2, 400, 0): 1.07 · (2, 4, 5): 1.17 · (2, 400, 5): 1.06 · (4, 4, 5): 2.32 · (4, 400, 5): 1.90
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.18 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.080; aparece 16/20, no aparece 2/20; errores hacia posiciones de sucesos, frente al azar +0.007
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 111, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 91, máx 127, > 150: 0.000
+
+un_lugar: ΔK_R frente a main +0.972; (b) pasa 0/20; PI -0.001 aparece 0/20; latidos por vida 6320
+  K_R       (2, 4, 0): 0.78 · (2, 400, 0): 1.02 · (2, 4, 5): 1.02 · (2, 400, 5): 1.01 · (4, 4, 5): 0.89 · (4, 400, 5): 0.93
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.32 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 0.00 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga -0.004; aparece 0/20, no aparece 20/20; errores hacia posiciones de sucesos, frente al azar -0.000
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 107, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 87, máx 110, > 150: 0.000
+
+p4: ΔK_R frente a main +1.751; (b) pasa 20/20; PI +0.419 aparece 20/20; latidos por vida 6416
+  K_R       (2, 4, 0): 1.58 · (2, 400, 0): 1.30 · (2, 4, 5): 1.51 · (2, 400, 5): 1.30 · (4, 4, 5): 2.95 · (4, 400, 5): 2.20
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.08 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 65 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.148; aparece 20/20, no aparece 0/20; errores hacia posiciones de sucesos, frente al azar +0.006
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 107, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 75, p95 92, máx 116, > 150: 0.000
+
+p4_lesion: ΔK_R frente a main +0.008; (b) pasa 0/20; PI +0.083 aparece 20/20; latidos por vida 6396
+  K_R       (2, 4, 0): 1.40 · (2, 400, 0): 1.05 · (2, 4, 5): 1.63 · (2, 400, 5): -0.01 · (4, 4, 5): 3.17 · (4, 400, 5): 0.02
+  anulados  0.000 · 0.000 · 0.000 · 0.000 · 0.000 · 0.000 | v=0 0.28 · 0.00 · 0.00 · 0.00 · 0.00 · 0.00
+  demora efectiva media (latidos) 12 · 408 · 57 · 408 · 64 · 415 | W de la muestra aún en lo activo 1.00 · 1.00 · 0.00 · 0.00 · 0.00 · 0.00
+  disociación K/k corta − larga +0.803; aparece 20/20, no aparece 0/20; errores hacia posiciones de sucesos, frente al azar +0.004
+  edad de la recogida más antigua en (2, 4, 5): p50 61, p95 74, máx 96, > 150: 0.000
+  edad de la recogida más antigua en (4, 4, 5): p50 73, p95 89, máx 120, > 150: 0.000

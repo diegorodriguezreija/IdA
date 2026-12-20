@@ -1,0 +1,25 @@
+Sat Dec 19 16:22:13     2026
+rds_ida_5111 salida=0 en 248 s
+rds_ida_5112 salida=0 en 251 s
+rds_ida_5110 salida=0 en 276 s
+rds_ida_5113 salida=0 en 286 s
+rds_ida_5114 salida=0 en 292 s
+rds_ida_5115 salida=0 en 321 s
+rds_ida_5116 salida=0 en 460 s
+rds_ida_5117 salida=0 en 465 s
+rds_ida_5118 salida=0 en 432 s
+rds_ida_5119 salida=0 en 341 s
+LOTE TERMINADO
+Sat Dec 19 16:44:30     2026
+rds_ida_5112 salida=0 en 366 s
+rds_ida_5111 salida=0 en 368 s
+rds_ida_5110 salida=0 en 405 s
+rds_ida_5113 salida=0 en 438 s
+rds_ida_5114 salida=0 en 446 s
+rds_ida_5115 salida=0 en 448 s
+rds_ida_5116 salida=0 en 428 s
+rds_ida_5117 salida=0 en 421 s
+rds_ida_5118 salida=0 en 393 s
+rds_ida_5119 salida=0 en 256 s
+LOTE TERMINADO
+Sat Dec 19 17:09:19     2026
