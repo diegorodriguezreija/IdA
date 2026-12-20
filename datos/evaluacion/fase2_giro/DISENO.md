@@ -34,6 +34,12 @@ Solo pasa si algún recuerdo sesga la competición (`Valoracion._fuentes` no es 
 
 > si `d(lugar, pieza) = 0`, el valor es `v·(1 − d(cuerpo, pieza)/alcance)`; si no, `v·(1 − d(lugar, pieza)/alcance)`, como hasta ahora.
 
+**Corrección del 20/12/2026, antes de medir.** El test de integración descubrió una segunda vía del mismo giro. De espaldas, la casilla de una caja recordada también heredaba el valor de **otra** caja situada detrás de ella. Al mirarla, la casilla deja de ser un lugar y ese valor desaparece. Con la regla anterior sola, ese caso sigue girando (`test_no_gira_entre_dos_lugares`, caso «otra pieza detrás de ella»). Se añade:
+
+> si la pieza no se ve, su casilla se recuerda ocupada: vale solo lo que la pieza, no lo que haya detrás.
+
+La puerta y las predicciones no cambian.
+
 **Por qué aquí y no en `_vale_mas_lejos`.** También se igualan los dos valores subiendo el de la cosa a `v`. Pero eso cambia decisiones sin giro: comer lo cercano en vez de ir a algo mejor. Con la regla elegida, una decisión solo cambia si otro destino está entre `v·(1 − 1/alcance)` y `v`, que es la condición del giro.
 
 **Qué no cambia:**
@@ -50,7 +56,7 @@ Solo pasa si algún recuerdo sesga la competición (`Valoracion._fuentes` no es 
 | Biología | El valor descuenta el coste de llegar (Stephens y Krebs, 1986, ya usado en `GANANCIA_NETA`). Ese coste no depende de si se mira la pieza |
 | Sistema | S1 |
 
-**Límite conocido.** La regla cubre las piezas contiguas. Otros cambios de decisión al girarse son posibles: `RecordarComida` decide cuando no hay nada a la vista y mide la distancia desde el cuerpo, no desde el lugar. Si aparecen, se verán en el contador, y no se arreglan en este paso.
+**Límite conocido.** La regla cubre las piezas contiguas. Si una pieza recordada se puede pisar (la meta de MiniGrid), su casilla no cuenta como paso hacia otra hasta que se ve. Otros cambios de decisión al girarse son posibles: `RecordarComida` decide cuando no hay nada a la vista y mide la distancia desde el cuerpo, no desde el lugar. Si aparecen, se verán en el contador, y no se arreglan en este paso.
 
 ## 4. Qué se cuenta como giro
 
