@@ -1,0 +1,4 @@
+[panel] ablacion ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\ablacion\ida\__init__.py {'MemoriaTrabajo.ACTIVA': False, 'MemoriaEpisodica.ACTIVA': False, 'Alimentarse.GANANCIA_NETA': False}
+MiniGrid-MemoryS7-v0: éxito 47.0 % (94/200, IC 95 % [40.2, 53.9]), recompensa media 0.427, pasos medios 23.305 (en éxitos 24.723), latidos medios 13.235, causas {'objetivo': 94, 'otra': 106}, latidos cortados 0, 3.398 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/memorys7/ablacion/MemoryS7_31.json.gz
+[panel] vidas=200 cortados=0

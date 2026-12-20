@@ -1,0 +1,91 @@
+20/12 15:45:54 INICIO minigrid
+20/12 15:47:20 minigrid ablacion KeyCorridorS3R2_89 salida=0 0 cortados en 86 s
+20/12 15:47:22 minigrid rama KeyCorridorS3R2_89 salida=0 0 cortados en 88 s
+20/12 15:47:43 minigrid rama KeyCorridorS3R3_89 salida=0 0 cortados en 109 s
+20/12 15:49:00 minigrid ablacion KeyCorridorS3R3_89 salida=0 0 cortados en 99 s
+20/12 15:49:16 minigrid rama UnlockPickup_89 salida=0 0 cortados en 16 s
+20/12 15:49:31 minigrid ablacion UnlockPickup_89 salida=0 0 cortados en 15 s
+20/12 15:49:46 minigrid rama ObstructedMaze-1Dl_89 salida=0 0 cortados en 15 s
+20/12 15:50:01 minigrid ablacion ObstructedMaze-1Dl_89 salida=0 0 cortados en 15 s
+20/12 15:51:24 minigrid rama KeyCorridorS3R2_90 salida=0 0 cortados en 83 s
+20/12 15:51:40 minigrid rama BlockedUnlockPickup_89 salida=0 0 cortados en 257 s
+20/12 15:51:55 minigrid ablacion BlockedUnlockPickup_89 salida=0 0 cortados en 251 s
+20/12 15:52:45 minigrid ablacion KeyCorridorS3R2_90 salida=0 0 cortados en 81 s
+20/12 15:53:22 minigrid rama KeyCorridorS3R3_90 salida=0 0 cortados en 102 s
+20/12 15:53:35 minigrid ablacion KeyCorridorS3R3_90 salida=0 0 cortados en 100 s
+20/12 15:53:50 minigrid rama UnlockPickup_90 salida=0 0 cortados en 15 s
+20/12 15:54:05 minigrid ablacion UnlockPickup_90 salida=0 0 cortados en 15 s
+20/12 15:54:20 minigrid rama ObstructedMaze-1Dl_90 salida=0 0 cortados en 15 s
+20/12 15:54:35 minigrid ablacion ObstructedMaze-1Dl_90 salida=0 0 cortados en 15 s
+20/12 15:55:56 minigrid rama KeyCorridorS3R2_91 salida=0 0 cortados en 81 s
+20/12 15:57:01 minigrid rama BlockedUnlockPickup_90 salida=0 0 cortados en 256 s
+20/12 15:57:15 minigrid ablacion KeyCorridorS3R2_91 salida=0 0 cortados en 79 s
+20/12 15:57:33 minigrid ablacion BlockedUnlockPickup_90 salida=0 0 cortados en 251 s
+20/12 15:58:43 minigrid rama KeyCorridorS3R3_91 salida=0 0 cortados en 102 s
+20/12 15:58:54 minigrid ablacion KeyCorridorS3R3_91 salida=0 0 cortados en 99 s
+20/12 15:59:09 minigrid rama UnlockPickup_91 salida=0 0 cortados en 15 s
+20/12 15:59:24 minigrid ablacion UnlockPickup_91 salida=0 0 cortados en 15 s
+20/12 15:59:39 minigrid rama ObstructedMaze-1Dl_91 salida=0 0 cortados en 15 s
+20/12 15:59:54 minigrid ablacion ObstructedMaze-1Dl_91 salida=0 0 cortados en 15 s
+20/12 16:01:18 minigrid rama KeyCorridorS3R2_92 salida=0 0 cortados en 84 s
+20/12 16:01:51 minigrid rama BlockedUnlockPickup_91 salida=0 0 cortados en 258 s
+20/12 16:02:40 minigrid ablacion KeyCorridorS3R2_92 salida=0 0 cortados en 81 s
+20/12 16:02:55 minigrid ablacion BlockedUnlockPickup_91 salida=0 0 cortados en 251 s
+20/12 16:03:35 minigrid rama KeyCorridorS3R3_92 salida=0 0 cortados en 103 s
+20/12 16:04:20 minigrid ablacion KeyCorridorS3R3_92 salida=0 0 cortados en 100 s
+20/12 16:04:35 minigrid rama UnlockPickup_92 salida=0 0 cortados en 15 s
+20/12 16:04:50 minigrid ablacion UnlockPickup_92 salida=0 0 cortados en 15 s
+20/12 16:05:05 minigrid rama ObstructedMaze-1Dl_92 salida=0 0 cortados en 15 s
+20/12 16:05:20 minigrid ablacion ObstructedMaze-1Dl_92 salida=0 0 cortados en 15 s
+20/12 16:07:07 minigrid rama BlockedUnlockPickup_92 salida=0 0 cortados en 252 s
+20/12 16:07:37 minigrid ablacion BlockedUnlockPickup_92 salida=0 0 cortados en 242 s
+20/12 16:07:37 FIN minigrid
+20/12 16:07:37 INICIO regresion
+20/12 16:07:42 regresion rama regresion salida=0 0 cortados en 5 s
+20/12 16:07:42 regresion ablacion regresion salida=0 0 cortados en 5 s
+20/12 16:07:42 FIN regresion
+20/12 16:07:42 INICIO memorys7
+20/12 16:07:53 memorys7 rama MemoryS7_31 salida=0 0 cortados en 11 s
+20/12 16:07:53 memorys7 ablacion MemoryS7_31 salida=0 0 cortados en 11 s
+20/12 16:07:53 memorys7 rama MemoryS7_32 salida=0 0 cortados en 11 s
+20/12 16:08:03 memorys7 ablacion MemoryS7_32 salida=0 0 cortados en 10 s
+20/12 16:08:03 FIN memorys7
+20/12 16:08:03 INICIO crafter
+20/12 17:18:06 crafter ablacion 125 salida=0 0 cortados en 4203 s
+20/12 17:18:17 crafter rama 125 salida=0 0 cortados en 4214 s
+20/12 17:19:00 crafter rama 126 salida=0 0 cortados en 4257 s
+20/12 18:28:25 crafter ablacion 126 salida=0 0 cortados en 4219 s
+20/12 18:31:03 crafter ablacion 127 salida=0 0 cortados en 4323 s
+20/12 18:31:17 crafter rama 127 salida=0 0 cortados en 4380 s
+20/12 19:39:54 crafter rama 128 salida=0 0 cortados en 4289 s
+20/12 19:41:48 crafter rama 129 salida=0 0 cortados en 4231 s
+20/12 19:42:04 crafter ablacion 128 salida=0 0 cortados en 4261 s
+20/12 20:49:29 crafter ablacion 129 salida=0 0 cortados en 4175 s
+20/12 20:52:32 crafter ablacion 130 salida=0 0 cortados en 4229 s
+20/12 20:53:07 crafter rama 130 salida=0 0 cortados en 4280 s
+20/12 21:59:30 crafter rama 131 salida=0 0 cortados en 4201 s
+20/12 22:02:30 crafter ablacion 131 salida=0 0 cortados en 4198 s
+20/12 22:02:30 FIN crafter
+20/12 22:02:30 INICIO pradera
+20/12 22:03:18 pradera rama 6001 salida=0 0 cortados en 47 s
+20/12 22:03:34 pradera ablacion 6000 salida=0 0 cortados en 64 s
+20/12 22:03:36 pradera rama 6000 salida=0 0 cortados en 66 s
+20/12 22:04:07 pradera ablacion 6001 salida=0 0 cortados en 50 s
+20/12 22:04:10 pradera rama 6002 salida=0 0 cortados en 36 s
+20/12 22:04:10 pradera ablacion 6002 salida=0 0 cortados en 34 s
+20/12 22:04:51 pradera rama 6004 salida=0 0 cortados en 41 s
+20/12 22:05:00 pradera rama 6003 salida=0 0 cortados en 53 s
+20/12 22:05:03 pradera ablacion 6003 salida=0 0 cortados en 53 s
+20/12 22:05:31 pradera ablacion 6004 salida=0 0 cortados en 40 s
+20/12 22:05:44 pradera rama 6005 salida=0 0 cortados en 43 s
+20/12 22:05:48 pradera ablacion 6005 salida=0 0 cortados en 44 s
+20/12 22:06:27 pradera ablacion 6006 salida=0 0 cortados en 43 s
+20/12 22:06:28 pradera rama 6006 salida=0 0 cortados en 56 s
+20/12 22:06:31 pradera rama 6007 salida=0 0 cortados en 43 s
+20/12 22:07:09 pradera ablacion 6007 salida=0 0 cortados en 42 s
+20/12 22:07:12 pradera rama 6008 salida=0 0 cortados en 44 s
+20/12 22:07:28 pradera ablacion 6008 salida=0 0 cortados en 57 s
+20/12 22:08:00 pradera rama 6009 salida=0 0 cortados en 51 s
+20/12 22:08:10 pradera ablacion 6009 salida=0 0 cortados en 58 s
+20/12 22:08:10 FIN pradera
+20/12 22:08:10 LOTE TERMINADO

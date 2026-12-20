@@ -1,0 +1,8 @@
+[panel] rama ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\rama\ida\__init__.py {'MemoriaTrabajo.ACTIVA': True, 'MemoriaEpisodica.ACTIVA': True, 'Alimentarse.GANANCIA_NETA': True}
+ajedrez:1 latidos=65 frente a la referencia: OK
+ajedrez:2 latidos=36 frente a la referencia: OK
+ajedrez:3 latidos=64 frente a la referencia: OK
+snake:1 latidos=50 frente a la referencia: OK
+snake:2 latidos=54 frente a la referencia: OK
+snake:3 latidos=36 frente a la referencia: OK
+[panel] vidas=6 cortados=0

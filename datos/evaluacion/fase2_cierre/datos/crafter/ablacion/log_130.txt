@@ -1,0 +1,67 @@
+[panel] ablacion ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\ablacion\ida\__init__.py {'MemoriaTrabajo.ACTIVA': False, 'MemoriaEpisodica.ACTIVA': False, 'Alimentarse.GANANCIA_NETA': False}
+
+=================================================================
+ EVALUACIÓN OFICIAL CRAFTER · IdA
+=================================================================
+Configuración: Perfil Equilibrado · Vista oficial · CON estrategias propias · SIN herencia
+Mecanismos:    ninguno
+Presupuesto:   230000 pasos del entorno en 782 episodios (semilla base 130); 222939 latidos, 1.0317 primitivas por latido
+Rendimiento:   4223.2 s total (18.36 ms por paso del entorno, 18.94 ms por latido)
+Guillotina:    plazo lógico, 40 operaciones/ms; 0 latidos cortados en 0 episodios
+-----------------------------------------------------------------
+Score sin herencia      : 21.71 %  (IC 95 %: [20.66, 22.75] %)
+Reward por episodio     : 8.4899 ± 4.2937
+-----------------------------------------------------------------
+Tasa de éxito por logro (22 oficiales):
+  collect_wood            92.58 %  ██████████████████
+  place_table             84.53 %  ████████████████
+  collect_drink           79.28 %  ███████████████
+  make_wood_pickaxe       76.85 %  ███████████████
+  eat_cow                 67.90 %  █████████████
+  collect_sapling         66.62 %  █████████████
+  make_wood_sword         65.60 %  █████████████
+  place_plant             65.35 %  █████████████
+  collect_stone           63.81 %  ████████████
+  place_stone             60.74 %  ████████████
+  defeat_zombie           47.44 %  █████████
+  place_furnace           40.54 %  ████████
+  wake_up                 31.84 %  ██████
+  make_stone_pickaxe      29.41 %  █████
+  make_stone_sword        26.09 %  █████
+  collect_coal            24.68 %  ████
+  defeat_skeleton          9.59 %  █
+  collect_iron             5.37 %  █
+  make_iron_pickaxe        0.38 %  
+  eat_plant                0.13 %  
+  make_iron_sword          0.13 %  
+  collect_diamond          0.00 %  
+-----------------------------------------------------------------
+Causas de muerte / finalización:
+  zombi                   520 episodios ( 66.5 %)
+  sed                     111 episodios ( 14.2 %)
+  hambre                   93 episodios ( 11.9 %)
+  flecha                   52 episodios (  6.6 %)
+  lava                      4 episodios (  0.5 %)
+  esqueleto                 1 episodios (  0.1 %)
+  cortado por presupuesto    1 episodios (  0.1 %)
+-----------------------------------------------------------------
+Constantes por sistema (O22; media por episodio, IC 95 %):
+  core.cortados                    0.000  [0.000, 0.000]  % latidos despiertos (n = 782)
+  core.amplitud_agotada           37.573  [36.787, 38.359]  % latidos despiertos (n = 782)
+  core.uso_plazo                   0.465  [0.463, 0.467]  % del plazo (n = 782)
+  s1.confort                       0.188  [0.142, 0.233]  % latidos (n = 782)
+  s1.deficit_max                  51.641  [50.739, 52.542]  % (n = 782)
+  s1.dano_100                     48.611  [47.515, 49.708]  vitalidad / 100 latidos (n = 782)
+  s1.muerte_necesidad             39.003  [35.582, 42.423]  % vidas (n = 782)
+  s2.rpe_medio                     2.898  [2.671, 3.125]  balance (n = 753)
+  s2.rpe_tendencia                 1.863  [1.488, 2.239]  balance (n = 612)
+  s2.signo_primera                59.685  [57.676, 61.695]  % clases (n = 773)
+  s3.acierto_modelo            sin datos
+  s3.acierto_requisitos           83.955  [83.255, 84.655]  % (n = 751)
+  s3.estrategias_completadas     100.000  [100.000, 100.000]  % (n = 245)
+  s3.demostradas                   1.737  [1.661, 1.812]  proposiciones (n = 782)
+  s3.refutadas                     0.001  [-0.001, 0.004]  proposiciones (n = 782)
+=================================================================
+
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/crafter/ablacion/crafter_ablacion_130.json.gz
+[panel] vidas=782 cortados=0
