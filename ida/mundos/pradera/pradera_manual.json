@@ -1,0 +1,44 @@
+{
+  "nombre": "estricto",
+  "fuentes": {
+    "especificacion": "docs/propuestas/pradera.md (especificación congelada, 19/12/2026, commit 3467b9cb)"
+  },
+  "hechos": [
+    {
+      "id": "P01",
+      "tipo": "proposicion",
+      "clase": "invariante",
+      "sujeto": "rio",
+      "relacion": "NUTRITIVO",
+      "veredicto": "afirma",
+      "cita": "Beber es la acción de interactuar desde una casilla junto al río.",
+      "lugar": "docs/propuestas/pradera.md, Los recursos: manchas de bayas y agua",
+      "necesidad": "sed",
+      "cita_necesidad": "1 por trago en el río",
+      "lugar_necesidad": "docs/propuestas/pradera.md, El cuerpo: necesidades, observación y acciones"
+    },
+    {
+      "id": "P02",
+      "tipo": "proposicion",
+      "clase": "invariante",
+      "sujeto": "arbusto_con_bayas",
+      "relacion": "NUTRITIVO",
+      "veredicto": "afirma",
+      "cita": "cada acción de comer sobre él le quita 1 baya y alimenta a IdA",
+      "lugar": "docs/propuestas/pradera.md, Los recursos: manchas de bayas y agua",
+      "necesidad": "hambre",
+      "cita_necesidad": "1 por baya comida",
+      "lugar_necesidad": "docs/propuestas/pradera.md, El cuerpo: necesidades, observación y acciones"
+    },
+    {
+      "id": "P03",
+      "tipo": "proposicion",
+      "clase": "invariante",
+      "sujeto": "lobo",
+      "relacion": "PELIGROSO",
+      "veredicto": "afirma",
+      "cita": "Junto a IdA, un mordisco le quita 3 de salud (sobre 9), con 5 pasos de espera entre mordiscos.",
+      "lugar": "docs/propuestas/pradera.md, Los lobos y el paisaje del miedo"
+    }
+  ]
+}
