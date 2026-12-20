@@ -93,3 +93,13 @@ Antes de gastar semillas, con semillas de desarrollo se comprueba que el instrum
 - Plazo lógico 40, 3 procesos como máximo y 0 latidos cortados: si una ejecución corta un latido o falla, el lanzador para.
 - Datos en una carpeta temporal fuera del repositorio, copiados al final.
 - **Semillas que se gastan, una sola vez:** MiniGrid 89–92, Crafter 125–131 y pradera 6000–6009.
+
+## 6. Nota del 20/12/2026, antes de gastar ninguna semilla de fin de fase
+
+No cambia las predicciones, las medidas ni las reglas.
+
+- **Guiones:** `medir_panel.py` (instrumento), `lanzar.py` (orden y paradas) y `analiza_panel.py` (reglas del §3), escritos antes de medir.
+- **El instrumento no altera la conducta.** Con la semilla de desarrollo 31, las vidas con y sin contadores son idénticas: 50 de 50 en KeyCorridorS3R2, 10 de 10 en la pradera y 22 de 22 en Crafter (5000 pasos). 0 latidos cortados.
+- **Bucle de la pradera:** las vidas se ejecutan con `Organismo.vivir`, como en los demás mundos, y no con el bucle de `latir` del piloto, que se saltaba la fase de descanso al dormir. En 10 vidas de la semilla 31, 9 son idénticas con los dos bucles.
+- **Contador añadido:** `elige_a_la_vista`, las elecciones de `alimentarse` entre cosas que se ven. Los contadores de los pasos 2 y 3 no lo recogían, así que `elecciones` no es comparable con sus cifras.
+- **Señal de desarrollo ya vista.** Al comprobar el instrumento en la pradera con las semillas 31–33 (30 vidas por versión, guion del piloto), la rama quedó por debajo de la ablación: vida media 371,8 frente a 463,2 pasos y eficiencia media 1,21 frente a 1,43 bayas por 100 pasos despierta. Es lo contrario de la predicción de la HOJA_DE_RUTA. Son semillas de desarrollo, sin intervalo de confianza calculado; la predicción se deja como estaba.
