@@ -1,0 +1,798 @@
+{
+  "MiniGrid-KeyCorridorS3R2-v0": {
+    "main_31": {
+      "n": 50,
+      "latidos_totales": 5938,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 42.0,
+      "exitos": 21,
+      "ic95_exito": [
+        29.38,
+        55.77
+      ],
+      "tasa_llave_pct": 44.0,
+      "con_llave": 22,
+      "pct_agotados": 58.0,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 50,
+        "media": 50.616,
+        "sd": 18.2998,
+        "mediana": 54.0,
+        "iqr": [
+          38.8,
+          54.0
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 50,
+        "media": 4.76,
+        "sd": 0.6565,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 50,
+        "media": 4.76,
+        "sd": 0.6565,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 50,
+        "media": 221.94,
+        "sd": 65.2044,
+        "mediana": 270.0,
+        "iqr": [
+          174.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 22,
+        "media": 160.7727,
+        "sd": 54.0475,
+        "mediana": 170.5,
+        "iqr": [
+          113.0,
+          206.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 22,
+        "media": 21.6818,
+        "sd": 1.9853,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 21,
+        "media": 21.7143,
+        "sd": 2.0284,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "main_32": {
+      "n": 200,
+      "latidos_totales": 24668,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 36.5,
+      "exitos": 73,
+      "ic95_exito": [
+        30.14,
+        43.37
+      ],
+      "tasa_llave_pct": 38.5,
+      "con_llave": 77,
+      "pct_agotados": 63.5,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 200,
+        "media": 54.847,
+        "sd": 18.5412,
+        "mediana": 54.0,
+        "iqr": [
+          42.8,
+          54.0
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 200,
+        "media": 4.64,
+        "sd": 0.7638,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 200,
+        "media": 4.64,
+        "sd": 0.7638,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 200,
+        "media": 233.845,
+        "sd": 54.4116,
+        "mediana": 270.0,
+        "iqr": [
+          194.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 77,
+        "media": 176.0909,
+        "sd": 47.5096,
+        "mediana": 174.0,
+        "iqr": [
+          147.0,
+          214.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 77,
+        "media": 21.3377,
+        "sd": 3.9189,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 73,
+        "media": 21.9726,
+        "sd": 2.0137,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "main_total": {
+      "n": 250,
+      "latidos_totales": 30606,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 37.6,
+      "exitos": 94,
+      "ic95_exito": [
+        31.83,
+        43.75
+      ],
+      "tasa_llave_pct": 39.6,
+      "con_llave": 99,
+      "pct_agotados": 62.4,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 250,
+        "media": 54.0008,
+        "sd": 18.5343,
+        "mediana": 54.0,
+        "iqr": [
+          42.8,
+          54.0
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 250,
+        "media": 4.664,
+        "sd": 0.7439,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 250,
+        "media": 4.664,
+        "sd": 0.7439,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 250,
+        "media": 231.464,
+        "sd": 56.7939,
+        "mediana": 270.0,
+        "iqr": [
+          194.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 99,
+        "media": 172.6869,
+        "sd": 49.1669,
+        "mediana": 173.0,
+        "iqr": [
+          123.0,
+          207.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 99,
+        "media": 21.4141,
+        "sd": 3.5743,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 94,
+        "media": 21.9149,
+        "sd": 2.0089,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "apagado_total": {
+      "n": 250,
+      "latidos_totales": 30606,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 37.6,
+      "exitos": 94,
+      "ic95_exito": [
+        31.83,
+        43.75
+      ],
+      "tasa_llave_pct": 39.6,
+      "con_llave": 99,
+      "pct_agotados": 62.4,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 250,
+        "media": 54.0008,
+        "sd": 18.5343,
+        "mediana": 54.0,
+        "iqr": [
+          42.8,
+          54.0
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 250,
+        "media": 4.664,
+        "sd": 0.7439,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 250,
+        "media": 4.664,
+        "sd": 0.7439,
+        "mediana": 5.0,
+        "iqr": [
+          5.0,
+          5.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 250,
+        "media": 231.464,
+        "sd": 56.7939,
+        "mediana": 270.0,
+        "iqr": [
+          194.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 99,
+        "media": 172.6869,
+        "sd": 49.1669,
+        "mediana": 173.0,
+        "iqr": [
+          123.0,
+          207.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 99,
+        "media": 21.4141,
+        "sd": 3.5743,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 94,
+        "media": 21.9149,
+        "sd": 2.0089,
+        "mediana": 20.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "techo_suelo": {
+      "M1_revisita": "OK",
+      "M2_pasos_a_llave_cens": "OK",
+      "M2_pasos_tras_llave": "OK",
+      "exito": "OK"
+    },
+    "contadores": {
+      "p2_comparacion": 0,
+      "p2_orden_lugares": 0,
+      "p2_destino_cambiado": 0,
+      "p2_orden_cosa": 0,
+      "p2_lector_gradiente": 0,
+      "p2_lector_necesidad": 0,
+      "p2_rc_ordena": 0,
+      "p2_reaferente": 0,
+      "p3_lugares": 0,
+      "p3_destino": 0,
+      "p3_cosa": 0,
+      "p3_recordadas": 0,
+      "p3_compite_nulo": 0,
+      "p3_umbral": 0,
+      "latidos_efecto": 0,
+      "latidos": 30606,
+      "suceso_nulo": 470,
+      "maximo_guardados": 3,
+      "pct_latidos_efecto": 0.0
+    },
+    "comparacion_pareada": {
+      "n_pareados": 250,
+      "ep_distintos": 0,
+      "pct_ep_distintos": 0.0
+    },
+    "casi_no_actua": true,
+    "rol_panel": "no inferior",
+    "diseno_cierre": {
+      "M1_revisita": {
+        "sd": 18.5343,
+        "mmd_n400": 2.5963,
+        "mmd_n800": 1.8359,
+        "n_10pct": 93
+      },
+      "M2_pasos_a_llave_cens": {
+        "sd": 56.7939,
+        "mmd_n400": 7.9557,
+        "mmd_n800": 5.6256,
+        "n_10pct": 48
+      },
+      "exito_no_inferior_5pp": {
+        "p_main": 0.376,
+        "semiamplitud_ic95_n400_rho0": 6.71,
+        "semiamplitud_ic95_n800_rho0": 4.75,
+        "semiamplitud_ic95_n800_rho05": 3.36,
+        "n_pot80_rho0": 1474,
+        "n_pot80_rho05": 737
+      }
+    }
+  },
+  "MiniGrid-KeyCorridorS3R3-v0": {
+    "main_31": {
+      "n": 50,
+      "latidos_totales": 7315,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 30.0,
+      "exitos": 15,
+      "ic95_exito": [
+        19.1,
+        43.75
+      ],
+      "tasa_llave_pct": 30.0,
+      "con_llave": 15,
+      "pct_agotados": 70.0,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 50,
+        "media": 34.1229,
+        "sd": 9.197,
+        "mediana": 38.5714,
+        "iqr": [
+          32.1429,
+          38.5714
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 50,
+        "media": 6.96,
+        "sd": 0.2828,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 50,
+        "media": 6.96,
+        "sd": 0.2828,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 50,
+        "media": 229.78,
+        "sd": 70.3987,
+        "mediana": 270.0,
+        "iqr": [
+          199.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 15,
+        "media": 135.9333,
+        "sd": 62.1731,
+        "mediana": 123.0,
+        "iqr": [
+          79.0,
+          172.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 15,
+        "media": 23.0667,
+        "sd": 1.9809,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 15,
+        "media": 23.0667,
+        "sd": 1.9809,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "main_32": {
+      "n": 200,
+      "latidos_totales": 30299,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 24.0,
+      "exitos": 48,
+      "ic95_exito": [
+        18.61,
+        30.37
+      ],
+      "tasa_llave_pct": 25.0,
+      "con_llave": 50,
+      "pct_agotados": 76.0,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 200,
+        "media": 35.9871,
+        "sd": 8.6994,
+        "mediana": 38.5714,
+        "iqr": [
+          38.5714,
+          38.5714
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 200,
+        "media": 6.865,
+        "sd": 0.4878,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 200,
+        "media": 6.865,
+        "sd": 0.4878,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 200,
+        "media": 239.165,
+        "sd": 60.3545,
+        "mediana": 270.0,
+        "iqr": [
+          270.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 50,
+        "media": 146.66,
+        "sd": 56.1364,
+        "mediana": 144.5,
+        "iqr": [
+          100.0,
+          194.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 50,
+        "media": 22.36,
+        "sd": 4.8435,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 48,
+        "media": 23.2083,
+        "sd": 2.4317,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          26.0
+        ]
+      }
+    },
+    "main_total": {
+      "n": 250,
+      "latidos_totales": 37614,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 25.2,
+      "exitos": 63,
+      "ic95_exito": [
+        20.22,
+        30.93
+      ],
+      "tasa_llave_pct": 26.0,
+      "con_llave": 65,
+      "pct_agotados": 74.8,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 250,
+        "media": 35.6143,
+        "sd": 8.814,
+        "mediana": 38.5714,
+        "iqr": [
+          38.4286,
+          38.5714
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 250,
+        "media": 6.884,
+        "sd": 0.4554,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 250,
+        "media": 6.884,
+        "sd": 0.4554,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 250,
+        "media": 237.288,
+        "sd": 62.455,
+        "mediana": 270.0,
+        "iqr": [
+          245.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 65,
+        "media": 144.1846,
+        "sd": 57.2628,
+        "mediana": 140.0,
+        "iqr": [
+          97.0,
+          194.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 65,
+        "media": 22.5231,
+        "sd": 4.3485,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 63,
+        "media": 23.1746,
+        "sd": 2.3178,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "apagado_total": {
+      "n": 250,
+      "latidos_totales": 37614,
+      "latidos_cortados": 0,
+      "tasa_exito_pct": 25.2,
+      "exitos": 63,
+      "ic95_exito": [
+        20.22,
+        30.93
+      ],
+      "tasa_llave_pct": 26.0,
+      "con_llave": 65,
+      "pct_agotados": 74.8,
+      "pct_revisita_le_2_5": 0.0,
+      "revisita": {
+        "n": 250,
+        "media": 35.6143,
+        "sd": 8.814,
+        "mediana": 38.5714,
+        "iqr": [
+          38.4286,
+          38.5714
+        ]
+      },
+      "casillas_visitadas": {
+        "n": 250,
+        "media": 6.884,
+        "sd": 0.4554,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "casillas_ultimas_60": {
+        "n": 250,
+        "media": 6.884,
+        "sd": 0.4554,
+        "mediana": 7.0,
+        "iqr": [
+          7.0,
+          7.0
+        ]
+      },
+      "pasos_a_llave_cens": {
+        "n": 250,
+        "media": 237.288,
+        "sd": 62.455,
+        "mediana": 270.0,
+        "iqr": [
+          245.0,
+          270.0
+        ]
+      },
+      "pasos_a_llave": {
+        "n": 65,
+        "media": 144.1846,
+        "sd": 57.2628,
+        "mediana": 140.0,
+        "iqr": [
+          97.0,
+          194.0
+        ]
+      },
+      "pasos_tras_llave": {
+        "n": 65,
+        "media": 22.5231,
+        "sd": 4.3485,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      },
+      "pasos_tras_llave_exito": {
+        "n": 63,
+        "media": 23.1746,
+        "sd": 2.3178,
+        "mediana": 24.0,
+        "iqr": [
+          20.0,
+          24.0
+        ]
+      }
+    },
+    "techo_suelo": {
+      "M1_revisita": "OK",
+      "M2_pasos_a_llave_cens": "OK",
+      "M2_pasos_tras_llave": "OK",
+      "exito": "OK"
+    },
+    "contadores": {
+      "p2_comparacion": 0,
+      "p2_orden_lugares": 0,
+      "p2_destino_cambiado": 0,
+      "p2_orden_cosa": 0,
+      "p2_lector_gradiente": 0,
+      "p2_lector_necesidad": 0,
+      "p2_rc_ordena": 0,
+      "p2_reaferente": 0,
+      "p3_lugares": 0,
+      "p3_destino": 0,
+      "p3_cosa": 0,
+      "p3_recordadas": 0,
+      "p3_compite_nulo": 0,
+      "p3_umbral": 0,
+      "latidos_efecto": 0,
+      "latidos": 37614,
+      "suceso_nulo": 400,
+      "maximo_guardados": 3,
+      "pct_latidos_efecto": 0.0
+    },
+    "comparacion_pareada": {
+      "n_pareados": 250,
+      "ep_distintos": 0,
+      "pct_ep_distintos": 0.0
+    },
+    "casi_no_actua": true,
+    "rol_panel": "no inferior",
+    "diseno_cierre": {
+      "M1_revisita": {
+        "sd": 8.814,
+        "mmd_n400": 1.2347,
+        "mmd_n800": 0.873,
+        "n_10pct": 49
+      },
+      "M2_pasos_a_llave_cens": {
+        "sd": 62.455,
+        "mmd_n400": 8.7488,
+        "mmd_n800": 6.1863,
+        "n_10pct": 55
+      },
+      "exito_no_inferior_5pp": {
+        "p_main": 0.252,
+        "semiamplitud_ic95_n400_rho0": 6.02,
+        "semiamplitud_ic95_n800_rho0": 4.25,
+        "semiamplitud_ic95_n800_rho05": 3.01,
+        "n_pot80_rho0": 1184,
+        "n_pot80_rho05": 592
+      }
+    }
+  }
+}
