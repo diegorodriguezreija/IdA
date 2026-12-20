@@ -263,6 +263,8 @@ class EntornoPradera:
             "descubrimientos": 0,
             "llegadas_a_la_vista": 0,
             "interacciones_arbusto_vacio": 0,
+            "interacciones_arbusto_vacio_recordado": 0,
+            "interacciones_arbusto_vacio_no_recordado": 0,
             "tiempos_siguiente_comida": [],
             "gasto_alimentacion": 0,
             "gasto_alimentacion_despierta": 0,
@@ -627,6 +629,12 @@ class EntornoPradera:
                             self._baya_visible_previo = self._hay_baya_en_ventana()
                         else:
                             self.registro["interacciones_arbusto_vacio"] += 1
+                            # Encargo 43, A.3: si IdA recordaba ese arbusto, con la definición de la vuelta a lo
+                            # recordado (visto antes en esta vida y fuera de la vista al empezar el recorrido)
+                            if arb.id not in self._visibles_al_partir and arb.id in self._vistos_antes_del_recorrido:
+                                self.registro["interacciones_arbusto_vacio_recordado"] += 1
+                            else:
+                                self.registro["interacciones_arbusto_vacio_no_recordado"] += 1
                     elif self.terreno[delante[0]][delante[1]] == RIO:
                         bebio = True
                         self.agua = min(MAX_NECESIDAD, self.agua + 1)

@@ -687,3 +687,48 @@ def test_registro_entre_ultimo_recurso_y_muerte() -> None:
         "volvio_a_entrar": False,
         "entradas_ventana": 0,
     }
+
+
+def _entorno_dos_manchas(bayas_a1: int) -> tuple:
+    """Llanura plana con IdA en (40, 40) mirando a (40, 41), un arbusto a1 en (40, 41) (mancha 0) y otro a2 lejos, en
+    (60, 40) (mancha 1, fuera de la vista). Lo visible al empezar, como al nacer."""
+    env = _entorno_plano(LLANURA)
+    env.paso = 0
+    env.comida = env.agua = env.energia = env.salud = 9
+    env._acc_hambre = env._acc_sed = env._acc_energia_baja = 0
+    a1 = Arbusto(id="arbusto_1", pos=(40, 41), mancha_id=0, bayas_ref=bayas_a1, paso_ref=0)
+    a2 = Arbusto(id="arbusto_2", pos=(60, 40), mancha_id=1, bayas_ref=5, paso_ref=0)
+    env.arbustos = {a1.pos: a1, a2.pos: a2}
+    env.manchas = {0: [a1], 1: [a2]}
+    env.pos = (40, 40)
+    env.orientacion = (0, 1)
+    vis = env._arbustos_visibles_ids()
+    env._visibles_al_partir = set(vis)
+    env._arbustos_vistos_en_vida = set(vis)
+    env._vistos_antes_del_recorrido = set(vis)
+    return env, a1, a2
+
+
+def test_visitas_en_vano_distinguen_lo_recordado() -> None:
+    """Encargo 43, A.3 (guionizado, sin IdA): una visita en vano cuenta como «recordada» con la definición de la vuelta a lo
+    recordado (el arbusto se vio antes en esta vida y no estaba a la vista al empezar el recorrido); si no, «no
+    recordada». Las dos suman el total."""
+    env, a1, _ = _entorno_dos_manchas(bayas_a1=1)
+    assert env.step("do")["comio"] is True                 # vacía a1 (su única baya): llegada a la vista
+    assert env.step("do")["comio"] is False                # a1 vacío, a la vista al empezar el recorrido: no recordado
+    assert env.registro["interacciones_arbusto_vacio_no_recordado"] == 1
+    assert env.registro["interacciones_arbusto_vacio_recordado"] == 0
+    for _ in range(19):                                    # a (59, 40): a1 sale de la vista
+        env.step("move_right")
+    assert env.step("do")["comio"] is True                 # come de a2: descubrimiento; nuevo recorrido sin a1 a la vista
+    for _ in range(19):                                    # vuelve a (40, 40): a2 sale de la vista
+        env.step("move_left")
+    assert env.pos == (40, 40)
+    env.step("move_down")                                  # gira hacia a1 sin pisarlo
+    assert a1.bayas(env.paso, env.reposicion) == 0         # menos de 60 pasos: sigue vacío
+    assert env.step("do")["comio"] is False                # a1 recordado y vacío: visita en vano recordada
+    assert env.registro["interacciones_arbusto_vacio_recordado"] == 1
+    assert env.registro["interacciones_arbusto_vacio_no_recordado"] == 1
+    assert env.registro["interacciones_arbusto_vacio"] == 2
+    tipos = [e["tipo"] for e in env.registro["llegadas_arbusto_con_bayas"]]
+    assert tipos == ["a_la_vista", "descubrimiento"]
