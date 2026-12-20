@@ -1,0 +1,3 @@
+rds_ida_31: 51/60 vidas idénticas; 9 con algún latido en la condición; 0 cambian fuera de ella
+rds_ida_32: 51/60 vidas idénticas; 9 con algún latido en la condición; 0 cambian fuera de ella
+TOTAL: 102/120 idénticas; 18 cambian, 0 de ellas fuera de la condición del giro

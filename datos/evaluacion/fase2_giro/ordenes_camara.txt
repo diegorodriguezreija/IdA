@@ -1,0 +1,2 @@
+rd_camara_ida_31 laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 31 --vidas 60 --plazo-logico 40
+rd_camara_ida_32 laboratorio_rd.py ejecutar --mundo camara --agente ida --semilla 32 --vidas 60 --plazo-logico 40

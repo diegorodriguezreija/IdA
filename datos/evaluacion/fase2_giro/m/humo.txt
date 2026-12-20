@@ -1,0 +1,34 @@
+Crafter 31: Score rama 20.06, main 20.06, razón 1.000; logros perdidos ninguno; episodios 71, 71; cortados 0, 0; ms por latido 20.35, 20.28; pasos por episodio 282, 282
+Crafter 32: Score rama 22.23, main 22.23, razón 1.000; logros perdidos ninguno; episodios 67, 67; cortados 0, 0; ms por latido 20.52, 20.47; pasos por episodio 299, 299
+Crafter 33: Score rama 19.07, main 19.07, razón 1.000; logros perdidos ninguno; episodios 72, 72; cortados 0, 0; ms por latido 20.26, 20.37; pasos por episodio 278, 278
+MiniGrid n1 manual MiniGrid-Empty-5x5-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 manual MiniGrid-Empty-8x8-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 manual MiniGrid-Empty-16x16-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 manual MiniGrid-FourRooms-v0: 37 y 37 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 sinmanual MiniGrid-Empty-5x5-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 sinmanual MiniGrid-Empty-8x8-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 sinmanual MiniGrid-Empty-16x16-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n1 sinmanual MiniGrid-FourRooms-v0: 27 y 27 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-DoorKey-5x5-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-DoorKey-6x6-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-DoorKey-8x8-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-Unlock-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-UnlockPickup-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-KeyCorridorS3R1-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 manual MiniGrid-KeyCorridorS3R2-v0: 21 y 21 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-DoorKey-5x5-v0: 27 y 27 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-DoorKey-6x6-v0: 43 y 43 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-DoorKey-8x8-v0: 46 y 46 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-Unlock-v0: 23 y 23 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-UnlockPickup-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-KeyCorridorS3R1-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n2 sinmanual MiniGrid-KeyCorridorS3R2-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 manual MiniGrid-LavaGapS7-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 manual MiniGrid-DistShift1-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 manual MiniGrid-DistShift2-v0: 50 y 50 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 manual MiniGrid-Dynamic-Obstacles-8x8-v0: 47 y 47 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 sinmanual MiniGrid-LavaGapS7-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 sinmanual MiniGrid-DistShift1-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 sinmanual MiniGrid-DistShift2-v0: 0 y 0 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+MiniGrid n3 sinmanual MiniGrid-Dynamic-Obstacles-8x8-v0: 47 y 47 de 50 (+0 pp); cortados 0, 0; episodios idénticos True
+HUMO: CUMPLE

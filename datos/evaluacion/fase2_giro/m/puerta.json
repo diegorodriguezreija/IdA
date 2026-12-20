@@ -1,0 +1,216 @@
+{
+ "giro": {
+  "paso3": {
+   "main": {
+    "latidos": 653778,
+    "latidos_con_la_condicion": 136,
+    "latidos_que_compiten": 25912,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "vieja"
+    ],
+    "respuestas": {
+     "validas": 2785,
+     "censuradas": 4,
+     "giran": 4
+    },
+    "tasa": 0.001436265709156194,
+    "vidas_que_giran": 4,
+    "rachas": {
+     "alimentarse, con recuerdos que compiten": 69,
+     "alimentarse, con recuerdos que compiten (la mayor)": 29,
+     "alimentarse, con recuerdos que compiten (latidos)": 969,
+     "alimentarse, sin recuerdos que compiten": 392,
+     "alimentarse, sin recuerdos que compiten (la mayor)": 38,
+     "alimentarse, sin recuerdos que compiten (latidos)": 7246,
+     "seguir_en_movimiento, con recuerdos que compiten": 47,
+     "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 18,
+     "seguir_en_movimiento, con recuerdos que compiten (latidos)": 364,
+     "seguir_en_movimiento, sin recuerdos que compiten": 986,
+     "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 33,
+     "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 8407
+    }
+   },
+   "rama": {
+    "latidos": 653432,
+    "latidos_con_la_condicion": 21,
+    "latidos_que_compiten": 25766,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "nueva"
+    ],
+    "respuestas": {
+     "validas": 2787,
+     "censuradas": 0,
+     "giran": 0
+    },
+    "tasa": 0.0,
+    "vidas_que_giran": 0,
+    "rachas": {
+     "alimentarse, con recuerdos que compiten": 50,
+     "alimentarse, con recuerdos que compiten (la mayor)": 29,
+     "alimentarse, con recuerdos que compiten (latidos)": 647,
+     "alimentarse, sin recuerdos que compiten": 375,
+     "alimentarse, sin recuerdos que compiten (la mayor)": 38,
+     "alimentarse, sin recuerdos que compiten (latidos)": 6951,
+     "seguir_en_movimiento, con recuerdos que compiten": 44,
+     "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 13,
+     "seguir_en_movimiento, con recuerdos que compiten (latidos)": 337,
+     "seguir_en_movimiento, sin recuerdos que compiten": 984,
+     "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 33,
+     "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 8381
+    }
+   }
+  },
+  "hito": {
+   "main": {
+    "latidos": 164103,
+    "latidos_con_la_condicion": 1711,
+    "latidos_que_compiten": 55601,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "vieja"
+    ],
+    "respuestas": {
+     "validas": 2861,
+     "censuradas": 23,
+     "giran": 22
+    },
+    "tasa": 0.007689619014330654,
+    "vidas_que_giran": 20,
+    "rachas": {
+     "alimentarse, con recuerdos que compiten": 162,
+     "alimentarse, con recuerdos que compiten (la mayor)": 79,
+     "alimentarse, con recuerdos que compiten (latidos)": 3901,
+     "alimentarse, sin recuerdos que compiten": 110,
+     "alimentarse, sin recuerdos que compiten (la mayor)": 34,
+     "alimentarse, sin recuerdos que compiten (latidos)": 1290,
+     "seguir_en_movimiento, con recuerdos que compiten": 84,
+     "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 39,
+     "seguir_en_movimiento, con recuerdos que compiten (latidos)": 730,
+     "seguir_en_movimiento, sin recuerdos que compiten": 251,
+     "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 28,
+     "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 1602
+    }
+   },
+   "rama": {
+    "latidos": 160896,
+    "latidos_con_la_condicion": 188,
+    "latidos_que_compiten": 52550,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "nueva"
+    ],
+    "respuestas": {
+     "validas": 2863,
+     "censuradas": 0,
+     "giran": 0
+    },
+    "tasa": 0.0,
+    "vidas_que_giran": 0,
+    "rachas": {
+     "alimentarse, con recuerdos que compiten": 31,
+     "alimentarse, con recuerdos que compiten (la mayor)": 24,
+     "alimentarse, con recuerdos que compiten (latidos)": 345,
+     "alimentarse, sin recuerdos que compiten": 100,
+     "alimentarse, sin recuerdos que compiten (la mayor)": 34,
+     "alimentarse, sin recuerdos que compiten (latidos)": 1254,
+     "seguir_en_movimiento, con recuerdos que compiten": 53,
+     "seguir_en_movimiento, con recuerdos que compiten (la mayor)": 21,
+     "seguir_en_movimiento, con recuerdos que compiten (latidos)": 429,
+     "seguir_en_movimiento, sin recuerdos que compiten": 254,
+     "seguir_en_movimiento, sin recuerdos que compiten (la mayor)": 28,
+     "seguir_en_movimiento, sin recuerdos que compiten (latidos)": 1692
+    }
+   }
+  },
+  "camara": {
+   "main": {
+    "latidos": 56535,
+    "latidos_con_la_condicion": 0,
+    "latidos_que_compiten": 0,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "vieja"
+    ],
+    "respuestas": {
+     "validas": 2819,
+     "censuradas": 0,
+     "giran": 0
+    },
+    "tasa": 0.0,
+    "vidas_que_giran": 0,
+    "rachas": {}
+   },
+   "rama": {
+    "latidos": 56535,
+    "latidos_con_la_condicion": 0,
+    "latidos_que_compiten": 0,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "nueva"
+    ],
+    "respuestas": {
+     "validas": 2819,
+     "censuradas": 0,
+     "giran": 0
+    },
+    "tasa": 0.0,
+    "vidas_que_giran": 0,
+    "rachas": {}
+   }
+  },
+  "crafter5k": {
+   "main": {
+    "latidos": 14513,
+    "latidos_con_la_condicion": 0,
+    "latidos_que_compiten": 0,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "vieja"
+    ],
+    "rachas": {}
+   },
+   "rama": {
+    "latidos": 14513,
+    "latidos_con_la_condicion": 0,
+    "latidos_que_compiten": 0,
+    "regla_distinta_de_la_esperada": 0,
+    "regla": [
+     "nueva"
+    ],
+    "rachas": {}
+   }
+  }
+ },
+ "G1": {
+  "main": 0.001436265709156194,
+  "rama": 0.0,
+  "pasa": true
+ },
+ "G1b": {
+  "main": 0.007689619014330654,
+  "rama": 0.0,
+  "pasa": true
+ },
+ "G2": {
+  "n": 118,
+  "KR_cortas": {
+   "main": 1.7407990314769977,
+   "rama": 1.7605528652138822
+  },
+  "diferencia": {
+   "n": 118,
+   "media": 0.0198,
+   "ic95": [
+    0.0003,
+    0.0392
+   ],
+   "p": 0.108497,
+   "dentro_margen": true,
+   "margen": 0.1
+  },
+  "pasa": true,
+  "cortados": 0
+ }
+}

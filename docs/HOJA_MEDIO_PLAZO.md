@@ -161,6 +161,8 @@ Memoria de trabajo con capacidad limitada y olvido, memoria episódica y consoli
 - El tope: después del punto (4) no hay más iteraciones en la fase 2.
 - Resultados esperados del cierre (no son puertas): Crafter, sin mejora (predicción escrita en el encargo 37); KeyCorridorS3R2 y S3R3, inciertos; la pradera (informativa), poca mejora, porque un recuerdo no consolidado caduca a los 150 latidos; lo más probable es la alarma del punto c del panel, con este diagnóstico: la memoria no puede ayudar a un agente que no busca (F2-15).
 
+20/12/2026, decisión del autor: la consolidación se aparca en la fase 2 sin agotar la iteración F2-18 (se quita un intento, no se añade). Se retoma en la fase 3 como condición previa del paso 4 (esconder comida). El trabajo queda en la rama conducta/consolidacion (8243a7b5, sin fusionar), con su diseño, su aparato validado y el control nuevo de la selección. Las semillas 5120–5129 siguen reservadas y sin gastar para cuando se retome.
+
 ### Fase 2b · El contexto y la generalización entre clases (inducción)
 
 Pospuesta (decisión del autor, 20/12/2026): para la anticipación y los mundos solo hace falta en la regla condicional (la igualación demorada y MemoryS7). Se hará antes del paso 5 de la fase 3 o junto a él.

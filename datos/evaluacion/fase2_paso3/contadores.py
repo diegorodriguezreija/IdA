@@ -27,7 +27,14 @@ from ida.s1.reaccionar.estrategias import alimentarse as mod_alimentarse  # noqa
 from ida.s1.sentir.valoracion import Valoracion  # noqa: E402
 
 latidos, cuentas, maximo, apagado = collections.defaultdict(set), collections.Counter(), [0], [False]
-K = lambda ctx: (id(ctx.memoria), ctx.latido)  # noqa: E731
+vivas = {}                                # guarda cada memoria: sin esto Python reutiliza su id en la vida siguiente (F2-21)
+
+
+def vida(x):
+    return vivas.setdefault(id(x), (len(vivas), x))[0]
+
+
+K = lambda ctx: (vida(ctx.memoria), ctx.latido)  # noqa: E731
 _epis = Valoracion._episodicas.__func__
 Valoracion._episodicas = classmethod(lambda cls, ctx: {} if apagado[0] else _epis(cls, ctx))
 
@@ -71,7 +78,7 @@ def activaciones(self, relacion, vistas, ahora, deseada):
     r = _act(self, relacion, vistas, ahora, deseada)
     for e in self.ultimo.values():
         if e.resultado != VALIOSO and vistas.get(e.id) == e.clase and any(c == e.clase for c, _, _ in r.values()):
-            latidos["compite_nulo"].add((id(self), ahora))
+            latidos["compite_nulo"].add((vida(self), ahora))
     return r
 
 

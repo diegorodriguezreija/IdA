@@ -1,0 +1,6 @@
+{
+ "nota": "Salida de robustez.py antes de corregir los escalones de K_R: «aciertos» quitaba 1,22 por elección con cualquier carga y recortaba en 0; «mezcla» quitaba un ensayo entero. Ninguna respetaba los valores posibles de K_R. Se guarda por orden del director.",
+ "constante": {"q": null, "media": 1.3135, "wilcoxon_unilateral": 0.849, "wilcoxon_del_instrumento": 0.7695, "t_unilateral": 0.646},
+ "aciertos": {"q": 0.0505, "media": 1.3144, "wilcoxon_unilateral": 0.3655, "wilcoxon_del_instrumento": 0.287, "t_unilateral": 0.6305},
+ "mezcla": {"q": 0.0449, "media": 1.3128, "wilcoxon_unilateral": 0.509, "wilcoxon_del_instrumento": 0.398, "t_unilateral": 0.6445}
+}
