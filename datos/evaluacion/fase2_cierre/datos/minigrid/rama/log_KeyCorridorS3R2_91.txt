@@ -1,0 +1,4 @@
+[panel] rama ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\rama\ida\__init__.py {'MemoriaTrabajo.ACTIVA': True, 'MemoriaEpisodica.ACTIVA': True, 'Alimentarse.GANANCIA_NETA': True}
+MiniGrid-KeyCorridorS3R2-v0: éxito 37.0 % (74/200, IC 95 % [30.6, 43.9]), recompensa media 0.143, pasos medios 238.29 (en éxitos 184.297), latidos medios 121.65, causas {'objetivo': 74, 'tiempo': 126}, latidos cortados 0, 3.267 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/minigrid/rama/KeyCorridorS3R2_91.json.gz
+[panel] vidas=200 cortados=0

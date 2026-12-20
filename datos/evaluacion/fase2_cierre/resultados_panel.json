@@ -1,0 +1,5999 @@
+{
+ "minigrid": {
+  "KeyCorridorS3R2": {
+   "n": 800,
+   "cortados": 0,
+   "idénticos": 800,
+   "distintos": [],
+   "tabla_abcd": [
+    277,
+    0,
+    0,
+    523
+   ],
+   "exitos": {
+    "rama": 277,
+    "ablacion": 277
+   },
+   "wilson": {
+    "rama": [
+     0.3140859893808662,
+     0.3798835688007457
+    ],
+    "ablacion": [
+     0.3140859893808662,
+     0.3798835688007457
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.0028519142686155106,
+    0.0028519142686154342
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "NO INFERIOR por identidad",
+   "contadores": {
+    "vidas": 800,
+    "latidos": 98736,
+    "vidas_con_elecciones": 0,
+    "suceso_nulo": 1469
+   }
+  },
+  "KeyCorridorS3R3": {
+   "n": 800,
+   "cortados": 0,
+   "idénticos": 800,
+   "distintos": [],
+   "tabla_abcd": [
+    214,
+    0,
+    0,
+    586
+   ],
+   "exitos": {
+    "rama": 214,
+    "ablacion": 214
+   },
+   "wilson": {
+    "rama": [
+     0.23798989844977736,
+     0.29923236026387967
+    ],
+    "ablacion": [
+     0.23798989844977736,
+     0.29923236026387967
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.003303369119068327,
+    0.0033033691190683433
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "NO INFERIOR por identidad",
+   "contadores": {
+    "vidas": 800,
+    "latidos": 119608,
+    "vidas_con_elecciones": 0,
+    "suceso_nulo": 1276
+   }
+  },
+  "BlockedUnlockPickup": {
+   "n": 800,
+   "cortados": 0,
+   "idénticos": 800,
+   "distintos": [],
+   "tabla_abcd": [
+    0,
+    0,
+    0,
+    800
+   ],
+   "exitos": {
+    "rama": 0,
+    "ablacion": 0
+   },
+   "wilson": {
+    "rama": [
+     0.0,
+     0.004779050997111869
+    ],
+    "ablacion": [
+     0.0,
+     0.004779050997111869
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.004779050997111869,
+    0.004779050997111869
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "NO INFERIOR por identidad",
+   "contadores": {
+    "vidas": 800,
+    "latidos": 277137,
+    "vidas_con_elecciones": 0,
+    "suceso_nulo": 829,
+    "sucesos_caducados_o_desplazados": 829
+   }
+  },
+  "UnlockPickup": {
+   "n": 800,
+   "cortados": 0,
+   "idénticos": 800,
+   "distintos": [],
+   "tabla_abcd": [
+    800,
+    0,
+    0,
+    0
+   ],
+   "exitos": {
+    "rama": 800,
+    "ablacion": 800
+   },
+   "wilson": {
+    "rama": [
+     0.9952209490028883,
+     1.0
+    ],
+    "ablacion": [
+     0.9952209490028883,
+     1.0
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.004779050997111733,
+    0.004779050997111733
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "NO INFERIOR por identidad",
+   "contadores": {
+    "vidas": 800,
+    "latidos": 14760,
+    "vidas_con_elecciones": 0
+   }
+  },
+  "ObstructedMaze-1Dl": {
+   "n": 800,
+   "cortados": 0,
+   "idénticos": 800,
+   "distintos": [],
+   "tabla_abcd": [
+    800,
+    0,
+    0,
+    0
+   ],
+   "exitos": {
+    "rama": 800,
+    "ablacion": 800
+   },
+   "wilson": {
+    "rama": [
+     0.9952209490028883,
+     1.0
+    ],
+    "ablacion": [
+     0.9952209490028883,
+     1.0
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.004779050997111733,
+    0.004779050997111733
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "NO INFERIOR por identidad",
+   "contadores": {
+    "vidas": 800,
+    "latidos": 14697,
+    "vidas_con_elecciones": 0
+   }
+  }
+ },
+ "regresion": {
+  "ajedrez": {
+   "vidas": 3,
+   "idénticas": 3
+  },
+  "snake": {
+   "vidas": 3,
+   "idénticas": 3
+  },
+  "huellas_idénticas": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cortados": 0,
+  "contadores": {
+   "vidas": 6,
+   "latidos": 305,
+   "vidas_con_elecciones": 0,
+   "guardados_trabajo": 5,
+   "suceso_valioso": 5
+  }
+ },
+ "memorys7": {
+  "MemoryS7": {
+   "n": 400,
+   "cortados": 0,
+   "idénticos": 400,
+   "distintos": [],
+   "tabla_abcd": [
+    205,
+    0,
+    0,
+    195
+   ],
+   "exitos": {
+    "rama": 205,
+    "ablacion": 205
+   },
+   "wilson": {
+    "rama": [
+     0.463629805456242,
+     0.5611323785287659
+    ],
+    "ablacion": [
+     0.463629805456242,
+     0.5611323785287659
+    ]
+   },
+   "diferencia": 0.0,
+   "ic95_newcombe": [
+    -0.004882433610013399,
+    0.004882433610013399
+   ],
+   "p_mcnemar": 1.0,
+   "veredicto": "sin veredicto (informativa)",
+   "contadores": {
+    "vidas": 400,
+    "latidos": 5205,
+    "vidas_con_elecciones": 0
+   }
+  }
+ },
+ "crafter": {
+  "cortados": {
+   "rama": 0,
+   "ablacion": 0
+  },
+  "scores": {
+   "rama": {
+    "125": 21.19,
+    "126": 20.73,
+    "127": 21.68,
+    "128": 20.56,
+    "129": 20.52,
+    "130": 21.05,
+    "131": 20.33
+   },
+   "ablacion": {
+    "125": 21.13,
+    "126": 20.8,
+    "127": 21.52,
+    "128": 20.82,
+    "129": 21.14,
+    "130": 21.71,
+    "131": 20.41
+   }
+  },
+  "vidas": {
+   "rama": {
+    "125": 783,
+    "126": 780,
+    "127": 798,
+    "128": 798,
+    "129": 798,
+    "130": 798,
+    "131": 797
+   },
+   "ablacion": {
+    "125": 790,
+    "126": 772,
+    "127": 797,
+    "128": 797,
+    "129": 779,
+    "130": 781,
+    "131": 804
+   }
+  },
+  "vidas_en_el_limite": {
+   "rama": 0,
+   "ablacion": 0
+  },
+  "rama_ablacion": {
+   "vida": {
+    "n": [
+     5552,
+     5520
+    ],
+    "p_bilateral": 0.5864117433482628,
+    "hodges_lehmann_log": -0.0038684767779200158,
+    "ic95_hodges_lehmann_log": [
+     -0.013303965626363379,
+     0.0078125397367943
+    ],
+    "razon_hodges_lehmann": 0.9961389961389965,
+    "razon_geometrica": 0.9951781332842202,
+    "ic95_razon_geometrica": [
+     0.9815906869755464,
+     1.0083545062602195
+    ],
+    "media_pasos": [
+     289.7750360230548,
+     291.4639492753623
+    ],
+    "no_inferior": true
+   },
+   "score": {
+    "delta": -0.15946548291220353,
+    "ic95": [
+     -0.36753123582272096,
+     0.057566948312803845
+    ],
+    "ee": 0.11063840606702567,
+    "p_bilateral": 0.14949395379045582,
+    "a": 20.913834009504285,
+    "b": 21.07329949241649,
+    "no_inferior": true
+   },
+   "p_holm": {
+    "score": 0.29898790758091165,
+    "vida": 0.5864117433482628
+   },
+   "mejora_vida": false,
+   "mejora_score": false,
+   "vida_no_inferior": true,
+   "score_no_inferior": true,
+   "veredicto": "SIN MEJORA"
+  },
+  "contadores": {
+   "vidas": 5559,
+   "latidos": 1561108,
+   "vidas_con_elecciones": 2947,
+   "cambia_algo": 354069,
+   "cambia_algo_ep": 241631,
+   "candidato_recordado": 77764,
+   "ejecutadas": 10051,
+   "elecciones": 46429,
+   "elecciones_ep": 1734,
+   "elige_a_la_vista": 13702,
+   "elige_a_la_vista_ep": 1435,
+   "elige_recordada": 30816,
+   "elige_recordar_comida": 2361,
+   "elige_recordar_comida_ep": 299,
+   "guardados_trabajo": 31556,
+   "lee_activacion_de": 83742,
+   "lee_activacion_de_ep": 48219,
+   "lee_recordadas": 292873,
+   "lee_recordadas_ep": 196843,
+   "suceso_dañino": 4666,
+   "suceso_nulo": 2745,
+   "suceso_valioso": 31556,
+   "sucesos_caducados_o_desplazados": 16796
+  },
+  "contadores_por_semilla": {
+   "125": {
+    "vidas": 784,
+    "latidos": 223158,
+    "vidas_con_elecciones": 407,
+    "cambia_algo": 47572,
+    "cambia_algo_ep": 32738,
+    "candidato_recordado": 10296,
+    "ejecutadas": 1285,
+    "elecciones": 6705,
+    "elecciones_ep": 334,
+    "elige_a_la_vista": 2017,
+    "elige_a_la_vista_ep": 308,
+    "elige_recordada": 4295,
+    "elige_recordar_comida": 444,
+    "elige_recordar_comida_ep": 26,
+    "guardados_trabajo": 4430,
+    "lee_activacion_de": 11411,
+    "lee_activacion_de_ep": 6669,
+    "lee_recordadas": 38994,
+    "lee_recordadas_ep": 26500,
+    "suceso_dañino": 669,
+    "suceso_nulo": 387,
+    "suceso_valioso": 4430,
+    "sucesos_caducados_o_desplazados": 2354
+   },
+   "126": {
+    "vidas": 781,
+    "latidos": 223037,
+    "vidas_con_elecciones": 411,
+    "cambia_algo": 52471,
+    "cambia_algo_ep": 34973,
+    "candidato_recordado": 11108,
+    "ejecutadas": 1441,
+    "elecciones": 6226,
+    "elecciones_ep": 248,
+    "elige_a_la_vista": 1930,
+    "elige_a_la_vista_ep": 170,
+    "elige_recordada": 4022,
+    "elige_recordar_comida": 334,
+    "elige_recordar_comida_ep": 78,
+    "guardados_trabajo": 4631,
+    "lee_activacion_de": 12211,
+    "lee_activacion_de_ep": 6884,
+    "lee_recordadas": 43643,
+    "lee_recordadas_ep": 28591,
+    "suceso_dañino": 641,
+    "suceso_nulo": 379,
+    "suceso_valioso": 4631,
+    "sucesos_caducados_o_desplazados": 2504
+   },
+   "127": {
+    "vidas": 799,
+    "latidos": 223055,
+    "vidas_con_elecciones": 446,
+    "cambia_algo": 51140,
+    "cambia_algo_ep": 35123,
+    "candidato_recordado": 11891,
+    "ejecutadas": 1563,
+    "elecciones": 7008,
+    "elecciones_ep": 165,
+    "elige_a_la_vista": 2069,
+    "elige_a_la_vista_ep": 126,
+    "elige_recordada": 4685,
+    "elige_recordar_comida": 305,
+    "elige_recordar_comida_ep": 39,
+    "guardados_trabajo": 4536,
+    "lee_activacion_de": 12351,
+    "lee_activacion_de_ep": 7267,
+    "lee_recordadas": 42334,
+    "lee_recordadas_ep": 28355,
+    "suceso_dañino": 703,
+    "suceso_nulo": 384,
+    "suceso_valioso": 4536,
+    "sucesos_caducados_o_desplazados": 2435
+   },
+   "128": {
+    "vidas": 799,
+    "latidos": 222992,
+    "vidas_con_elecciones": 420,
+    "cambia_algo": 50551,
+    "cambia_algo_ep": 35340,
+    "candidato_recordado": 11597,
+    "ejecutadas": 1314,
+    "elecciones": 6448,
+    "elecciones_ep": 129,
+    "elige_a_la_vista": 1695,
+    "elige_a_la_vista_ep": 78,
+    "elige_recordada": 4459,
+    "elige_recordar_comida": 349,
+    "elige_recordar_comida_ep": 51,
+    "guardados_trabajo": 4500,
+    "lee_activacion_de": 11795,
+    "lee_activacion_de_ep": 6860,
+    "lee_recordadas": 42040,
+    "lee_recordadas_ep": 29054,
+    "suceso_dañino": 679,
+    "suceso_nulo": 394,
+    "suceso_valioso": 4500,
+    "sucesos_caducados_o_desplazados": 2412
+   },
+   "129": {
+    "vidas": 799,
+    "latidos": 222946,
+    "vidas_con_elecciones": 409,
+    "cambia_algo": 50793,
+    "cambia_algo_ep": 34268,
+    "candidato_recordado": 11001,
+    "ejecutadas": 1571,
+    "elecciones": 7009,
+    "elecciones_ep": 330,
+    "elige_a_la_vista": 2333,
+    "elige_a_la_vista_ep": 290,
+    "elige_recordada": 4439,
+    "elige_recordar_comida": 343,
+    "elige_recordar_comida_ep": 40,
+    "guardados_trabajo": 4532,
+    "lee_activacion_de": 12207,
+    "lee_activacion_de_ep": 6936,
+    "lee_recordadas": 41766,
+    "lee_recordadas_ep": 27824,
+    "suceso_dañino": 645,
+    "suceso_nulo": 396,
+    "suceso_valioso": 4532,
+    "sucesos_caducados_o_desplazados": 2358
+   },
+   "130": {
+    "vidas": 799,
+    "latidos": 222838,
+    "vidas_con_elecciones": 420,
+    "cambia_algo": 49262,
+    "cambia_algo_ep": 33801,
+    "candidato_recordado": 10100,
+    "ejecutadas": 1246,
+    "elecciones": 5863,
+    "elecciones_ep": 211,
+    "elige_a_la_vista": 1696,
+    "elige_a_la_vista_ep": 195,
+    "elige_recordada": 3896,
+    "elige_recordar_comida": 332,
+    "elige_recordar_comida_ep": 16,
+    "guardados_trabajo": 4427,
+    "lee_activacion_de": 11773,
+    "lee_activacion_de_ep": 6824,
+    "lee_recordadas": 40366,
+    "lee_recordadas_ep": 27402,
+    "suceso_dañino": 651,
+    "suceso_nulo": 420,
+    "suceso_valioso": 4427,
+    "sucesos_caducados_o_desplazados": 2326
+   },
+   "131": {
+    "vidas": 798,
+    "latidos": 223082,
+    "vidas_con_elecciones": 434,
+    "cambia_algo": 52280,
+    "cambia_algo_ep": 35388,
+    "candidato_recordado": 11771,
+    "ejecutadas": 1631,
+    "elecciones": 7170,
+    "elecciones_ep": 317,
+    "elige_a_la_vista": 1962,
+    "elige_a_la_vista_ep": 268,
+    "elige_recordada": 5020,
+    "elige_recordar_comida": 254,
+    "elige_recordar_comida_ep": 49,
+    "guardados_trabajo": 4500,
+    "lee_activacion_de": 11994,
+    "lee_activacion_de_ep": 6779,
+    "lee_recordadas": 43730,
+    "lee_recordadas_ep": 29117,
+    "suceso_dañino": 678,
+    "suceso_nulo": 385,
+    "suceso_valioso": 4500,
+    "sucesos_caducados_o_desplazados": 2407
+   }
+  },
+  "logros": "no calculado: D17 de conducta (paso) necesita 3 pares de semillas base distintas; hay 7 ([125, 126, 127, 128, 129, 130, 131])"
+ },
+ "pradera": {
+  "vidas": 300,
+  "cortados": 0,
+  "vidas_distintas": 122,
+  "medidas": {
+   "eficiencia (bayas/100 pasos despierta)": {
+    "n": 300,
+    "rama": 1.2083145115177603,
+    "ablacion": 1.2569664861122896,
+    "diferencia": -0.04865197459452924,
+    "ic95": [
+     -0.13842019768133482,
+     0.03902250198503435
+    ],
+    "pares_distintos": 74
+   },
+   "visitas en vano (/100 pasos despierta)": {
+    "n": 300,
+    "rama": 0.02586226348346876,
+    "ablacion": 0.017916307009954908,
+    "diferencia": 0.00794595647351385,
+    "ic95": [
+     0.0020589428376857604,
+     0.014436395092232037
+    ],
+    "pares_distintos": 22
+   },
+   "vida (pasos)": {
+    "n": 300,
+    "rama": 532.82,
+    "ablacion": 547.38,
+    "diferencia": -14.56,
+    "ic95": [
+     -54.13849999999999,
+     24.46441666666665
+    ],
+    "pares_distintos": 76
+   },
+   "muerte por necesidad ya satisfecha": {
+    "n": 300,
+    "rama": 0.30666666666666664,
+    "ablacion": 0.3333333333333333,
+    "diferencia": -0.02666666666666667,
+    "ic95": [
+     -0.056666666666666664,
+     0.0033333333333333335
+    ],
+    "pares_distintos": 22
+   },
+   "… de sed habiendo bebido": {
+    "n": 300,
+    "rama": 0.15333333333333332,
+    "ablacion": 0.15666666666666668,
+    "diferencia": -0.0033333333333333335,
+    "ic95": [
+     -0.03333333333333333,
+     0.02666666666666667
+    ],
+    "pares_distintos": 21
+   },
+   "… de hambre habiendo comido": {
+    "n": 300,
+    "rama": 0.15333333333333332,
+    "ablacion": 0.17666666666666667,
+    "diferencia": -0.023333333333333334,
+    "ic95": [
+     -0.056666666666666664,
+     0.01
+    ],
+    "pares_distintos": 27
+   },
+   "muerte: sed": {
+    "n": 300,
+    "rama": 0.5866666666666667,
+    "ablacion": 0.5833333333333334,
+    "diferencia": 0.0033333333333333335,
+    "ic95": [
+     -0.02666666666666667,
+     0.03666666666666667
+    ],
+    "pares_distintos": 25
+   },
+   "muerte: hambre": {
+    "n": 300,
+    "rama": 0.27666666666666667,
+    "ablacion": 0.2733333333333333,
+    "diferencia": 0.0033333333333333335,
+    "ic95": [
+     -0.03,
+     0.03666666666666667
+    ],
+    "pares_distintos": 29
+   },
+   "muerte: agotamiento": {
+    "n": 300,
+    "rama": 0.0,
+    "ablacion": 0.0,
+    "diferencia": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "pares_distintos": 0
+   },
+   "muerte: lobo": {
+    "n": 300,
+    "rama": 0.08333333333333333,
+    "ablacion": 0.09,
+    "diferencia": -0.006666666666666667,
+    "ic95": [
+     -0.03333333333333333,
+     0.02
+    ],
+    "pares_distintos": 18
+   },
+   "vuelta a lo recordado (vueltas/llegadas)": {
+    "rama": 0.2800620636152056,
+    "ablacion": 0.20743034055727555,
+    "diferencia": 0.07263172305793003,
+    "ic95": [
+     0.03490514888941895,
+     0.11561607832622289
+    ],
+    "totales": {
+     "rama": [
+      361.0,
+      1289.0
+     ],
+     "ablacion": [
+      335.0,
+      1615.0
+     ]
+    },
+    "media_pareada": {
+     "n": 148,
+     "rama": 0.18869769598462394,
+     "ablacion": 0.15532421330666252,
+     "diferencia": 0.033373482677961405,
+     "ic95": [
+      0.004376372892995248,
+      0.06295948439860215
+     ],
+     "pares_distintos": 67
+    }
+   },
+   "tiempo hasta la siguiente comida (pasos)": {
+    "rama": NaN,
+    "ablacion": NaN,
+    "diferencia": NaN,
+    "ic95": null,
+    "totales": {
+     "rama": [
+      0.0,
+      0.0
+     ],
+     "ablacion": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "mediana_vida": {
+   "rama": 289.0,
+   "ablacion": 289.0
+  },
+  "causas": {
+   "rama": {
+    "hambre": 83,
+    "sed": 176,
+    "None": 16,
+    "lobo": 25
+   },
+   "ablacion": {
+    "hambre": 82,
+    "sed": 175,
+    "None": 16,
+    "lobo": 27
+   }
+  },
+  "vidas_que_beben": {
+   "rama": 165,
+   "ablacion": 167
+  },
+  "vidas_que_comen": {
+   "rama": 150,
+   "ablacion": 158
+  },
+  "llegadas": {
+   "rama": {
+    "vueltas_a_lo_recordado": 361,
+    "descubrimientos": 236,
+    "llegadas_a_la_vista": 692
+   },
+   "ablacion": {
+    "vueltas_a_lo_recordado": 335,
+    "descubrimientos": 269,
+    "llegadas_a_la_vista": 1011
+   }
+  },
+  "contadores": {
+   "vidas": 300,
+   "latidos": 157522,
+   "vidas_con_elecciones": 150,
+   "cambia_algo": 31437,
+   "cambia_algo_ep": 22738,
+   "candidato_recordado": 3913,
+   "ejecutadas": 2570,
+   "elecciones": 2767,
+   "elecciones_ep": 289,
+   "elige_a_la_vista": 988,
+   "elige_a_la_vista_ep": 157,
+   "elige_recordada": 1433,
+   "elige_recordar_comida": 380,
+   "elige_recordar_comida_ep": 132,
+   "guardados_trabajo": 7070,
+   "lee_activacion_de": 9776,
+   "lee_activacion_de_ep": 6094,
+   "lee_recordadas": 24732,
+   "lee_recordadas_ep": 17597,
+   "suceso_dañino": 1,
+   "suceso_nulo": 125,
+   "suceso_valioso": 7070,
+   "sucesos_caducados_o_desplazados": 6100
+  },
+  "tramo_final": {
+   "rama": [
+    {
+     "sem_vida": 6000002,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 23,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 945,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 187,
+      "MOVER": 116,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 256,
+      "S2:explorar:exploracion": 73,
+      "S1:alimentarse:sed": 45,
+      "S2:recordar_comida:hambre": 17,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 61,
+     "latidos_cambia_algo": 118,
+     "latidos_elecciones": 7
+    },
+    {
+     "sem_vida": 6000007,
+     "necesidad": "hambre",
+     "pasos": 296,
+     "reentradas_en_la_vista": 1,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 28,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 130,
+      "MOVER": 92,
+      "DORMIR": 70,
+      "COMER": 4
+     },
+     "estrategias": {
+      "(ninguna)": 199,
+      "S2:explorar:exploracion": 44,
+      "S1:huir:seguridad": 36,
+      "S1:sobresalto:seguridad": 8,
+      "S1:alimentarse:sed": 8,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 88,
+     "latidos_cambia_algo": 42,
+     "latidos_elecciones": 15
+    },
+    {
+     "sem_vida": 6000008,
+     "necesidad": "hambre",
+     "pasos": 389,
+     "reentradas_en_la_vista": 0,
+     "latidos": 387,
+     "latidos_con_el_recurso_a_la_vista": 30,
+     "latidos_dormida": 93,
+     "nivel_a_cero_desde_el_paso": 425,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 204,
+      "MOVER": 93,
+      "DORMIR": 71,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 273,
+      "S2:explorar:exploracion": 75,
+      "S1:alimentarse:sed": 36,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 76,
+     "latidos_cambia_algo": 102,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6000011,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 1,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000013,
+     "necesidad": "hambre",
+     "pasos": 386,
+     "reentradas_en_la_vista": 5,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 136,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 25,
+     "verbos": {
+      "ESPERAR": 187,
+      "MOVER": 112,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 256,
+      "S2:explorar:exploracion": 81,
+      "S1:alimentarse:sed": 40,
+      "S2:recordar_comida:hambre": 4,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:sed": 2
+     },
+     "casillas": 30,
+     "latidos_cambia_algo": 123,
+     "latidos_elecciones": 13
+    },
+    {
+     "sem_vida": 6000014,
+     "necesidad": "hambre",
+     "pasos": 371,
+     "reentradas_en_la_vista": 2,
+     "latidos": 370,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 191,
+      "MOVER": 92,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 260,
+      "S2:explorar:exploracion": 80,
+      "S1:alimentarse:sed": 27,
+      "S2:recordar_comida:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 66,
+     "latidos_cambia_algo": 48,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6000015,
+     "necesidad": "sed",
+     "pasos": 287,
+     "reentradas_en_la_vista": 0,
+     "latidos": 287,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 540,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 204,
+      "MOVER": 73,
+      "DORMIR": 10
+     },
+     "estrategias": {
+      "(ninguna)": 213,
+      "S2:explorar:exploracion": 73,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 73,
+     "latidos_cambia_algo": 5,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000016,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 302,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 161,
+      "MOVER": 70,
+      "DORMIR": 70,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 230,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 59,
+     "latidos_cambia_algo": 8,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000021,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 1,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 178,
+      "MOVER": 88,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 178,
+      "S2:explorar:exploracion": 88,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 64,
+     "latidos_cambia_algo": 1,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000022,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 355,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 129,
+      "MOVER": 86,
+      "DORMIR": 70,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 35,
+      "S1:huir:seguridad": 28,
+      "S1:alimentarse:hambre": 14,
+      "S2:recordar_comida:hambre": 8,
+      "S1:quieto_o_huir:seguridad": 7,
+      "S1:sobresalto:seguridad": 4,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 75,
+     "latidos_cambia_algo": 35,
+     "latidos_elecciones": 8
+    },
+    {
+     "sem_vida": 6001001,
+     "necesidad": "hambre",
+     "pasos": 324,
+     "reentradas_en_la_vista": 0,
+     "latidos": 323,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 222,
+      "MOVER": 79,
+      "DORMIR": 20,
+      "COMER": 2
+     },
+     "estrategias": {
+      "(ninguna)": 241,
+      "S2:explorar:exploracion": 70,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 74,
+     "latidos_cambia_algo": 35,
+     "latidos_elecciones": 4
+    },
+    {
+     "sem_vida": 6001005,
+     "necesidad": "hambre",
+     "pasos": 368,
+     "reentradas_en_la_vista": 3,
+     "latidos": 364,
+     "latidos_con_el_recurso_a_la_vista": 270,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 670,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "ESPERAR": 174,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 24
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 53,
+      "S1:alimentarse:sed": 40,
+      "S1:alimentarse:hambre": 27,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 32,
+     "latidos_cambia_algo": 102,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6001009,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 20,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 102,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 270,
+      "S2:explorar:exploracion": 88,
+      "S1:alimentarse:sed": 30,
+      "S2:recordar_comida:hambre": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 93,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001015,
+     "necesidad": "hambre",
+     "pasos": 339,
+     "reentradas_en_la_vista": 0,
+     "latidos": 338,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 71,
+      "DORMIR": 70,
+      "COMER": 5
+     },
+     "estrategias": {
+      "(ninguna)": 261,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 27,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001023,
+     "necesidad": "hambre",
+     "pasos": 380,
+     "reentradas_en_la_vista": 0,
+     "latidos": 378,
+     "latidos_con_el_recurso_a_la_vista": 13,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 195,
+      "MOVER": 96,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 264,
+      "S2:explorar:exploracion": 82,
+      "S1:alimentarse:sed": 29,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 167,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001028,
+     "necesidad": "hambre",
+     "pasos": 375,
+     "reentradas_en_la_vista": 6,
+     "latidos": 374,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 855,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 200,
+      "MOVER": 115,
+      "DORMIR": 40,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 239,
+      "S2:explorar:exploracion": 91,
+      "S1:alimentarse:sed": 24,
+      "S2:recordar_comida:hambre": 19,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 47,
+     "latidos_cambia_algo": 104,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002006,
+     "necesidad": "sed",
+     "pasos": 277,
+     "reentradas_en_la_vista": 0,
+     "latidos": 277,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 230,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 69,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 207,
+      "S2:explorar:exploracion": 69,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 2,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002007,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 1,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 905,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 149,
+      "MOVER": 71,
+      "DORMIR": 70,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 218,
+      "S2:explorar:exploracion": 49,
+      "S2:recordar_comida:hambre": 15,
+      "S1:alimentarse:hambre": 14,
+      "S2:recordar_comida:sed": 2,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 52,
+     "latidos_cambia_algo": 40,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002009,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 33,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 195,
+      "MOVER": 108,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 264,
+      "S2:explorar:exploracion": 75,
+      "S1:alimentarse:sed": 30,
+      "S2:recordar_comida:hambre": 21,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 94,
+     "latidos_cambia_algo": 216,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6002010,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 297,
+     "latidos_con_el_recurso_a_la_vista": 21,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 315,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 155,
+      "DORMIR": 70,
+      "MOVER": 59,
+      "COMER": 13
+     },
+     "estrategias": {
+      "(ninguna)": 224,
+      "S2:explorar:exploracion": 42,
+      "S1:alimentarse:hambre": 20,
+      "S2:recordar_comida:sed": 8,
+      "S2:refugiarse:cansancio": 1,
+      "S2:recordar_comida:hambre": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 43,
+     "latidos_cambia_algo": 98,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6002011,
+     "necesidad": "hambre",
+     "pasos": 311,
+     "reentradas_en_la_vista": 0,
+     "latidos": 311,
+     "latidos_con_el_recurso_a_la_vista": 19,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 181,
+      "DORMIR": 70,
+      "MOVER": 59,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 250,
+      "S2:explorar:exploracion": 57,
+      "S1:alimentarse:sed": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 21,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002013,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 1,
+     "latidos": 389,
+     "latidos_con_el_recurso_a_la_vista": 26,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 197,
+      "MOVER": 105,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 266,
+      "S2:explorar:exploracion": 82,
+      "S1:alimentarse:sed": 21,
+      "S2:recordar_comida:hambre": 19,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 55,
+     "latidos_cambia_algo": 67,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6002015,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 182,
+      "MOVER": 123,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 251,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 36,
+      "S1:huir:seguridad": 30,
+      "S2:recordar_comida:hambre": 6,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 141,
+     "latidos_elecciones": 7
+    },
+    {
+     "sem_vida": 6002016,
+     "necesidad": "hambre",
+     "pasos": 320,
+     "reentradas_en_la_vista": 3,
+     "latidos": 314,
+     "latidos_con_el_recurso_a_la_vista": 106,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 230,
+      "DORMIR": 70,
+      "COMER": 8,
+      "ESPERAR": 6
+     },
+     "estrategias": {
+      "S1:huir:seguridad": 106,
+      "(ninguna)": 75,
+      "S1:sobresalto:seguridad": 59,
+      "S2:explorar:exploracion": 43,
+      "S2:recordar_comida:hambre": 11,
+      "S1:alimentarse:sed": 10,
+      "S1:quieto_o_huir:seguridad": 9,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 114,
+     "latidos_cambia_algo": 137,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6002020,
+     "necesidad": "hambre",
+     "pasos": 379,
+     "reentradas_en_la_vista": 2,
+     "latidos": 378,
+     "latidos_con_el_recurso_a_la_vista": 117,
+     "latidos_dormida": 103,
+     "nivel_a_cero_desde_el_paso": 1555,
+     "latidos_a_la_vista_con_nivel_a_cero": 56,
+     "verbos": {
+      "ESPERAR": 183,
+      "MOVER": 108,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 252,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:sed": 26,
+      "S2:recordar_comida:hambre": 17,
+      "S2:recordar_comida:sed": 10,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 30,
+     "latidos_cambia_algo": 54,
+     "latidos_elecciones": 18
+    },
+    {
+     "sem_vida": 6002027,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 295,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 1160,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 128,
+      "MOVER": 87,
+      "DORMIR": 70,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 197,
+      "S2:explorar:exploracion": 45,
+      "S1:alimentarse:hambre": 26,
+      "S2:recordar_comida:hambre": 25,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 51,
+     "latidos_cambia_algo": 70,
+     "latidos_elecciones": 7
+    },
+    {
+     "sem_vida": 6003009,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 299,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 193,
+      "DORMIR": 70,
+      "ESPERAR": 35,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 104,
+      "S1:sobresalto:seguridad": 60,
+      "S2:recordar_comida:hambre": 52,
+      "S1:huir:seguridad": 50,
+      "S2:explorar:exploracion": 30,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 50,
+     "latidos_cambia_algo": 40,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003011,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 299,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 143,
+      "MOVER": 76,
+      "DORMIR": 70,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 212,
+      "S2:explorar:exploracion": 41,
+      "S2:recordar_comida:hambre": 25,
+      "S1:alimentarse:hambre": 19,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 44,
+     "latidos_cambia_algo": 73,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6003020,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 266,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 177,
+      "MOVER": 79,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 177,
+      "S2:explorar:exploracion": 51,
+      "S1:alimentarse:hambre": 27,
+      "S2:recordar_comida:hambre": 6,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 115,
+     "latidos_elecciones": 6
+    },
+    {
+     "sem_vida": 6003022,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 5,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 143,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "ESPERAR": 211,
+      "MOVER": 89,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 280,
+      "S2:explorar:exploracion": 78,
+      "S1:alimentarse:sed": 28,
+      "S2:recordar_comida:hambre": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 82,
+     "latidos_cambia_algo": 145,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6003026,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 2,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004000,
+     "necesidad": "hambre",
+     "pasos": 385,
+     "reentradas_en_la_vista": 3,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 168,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 85,
+     "verbos": {
+      "ESPERAR": 200,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 269,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 32,
+      "S2:recordar_comida:hambre": 18,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 69,
+     "latidos_cambia_algo": 234,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6004003,
+     "necesidad": "sed",
+     "pasos": 265,
+     "reentradas_en_la_vista": 0,
+     "latidos": 264,
+     "latidos_con_el_recurso_a_la_vista": 54,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 173,
+      "MOVER": 88,
+      "COMER": 2,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 173,
+      "S2:explorar:exploracion": 60,
+      "S1:alimentarse:sed": 28,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 61,
+     "latidos_cambia_algo": 43,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6004004,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 49,
+     "latidos_cambia_algo": 1,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004006,
+     "necesidad": "sed",
+     "pasos": 291,
+     "reentradas_en_la_vista": 0,
+     "latidos": 291,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 590,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 119,
+      "MOVER": 93,
+      "DORMIR": 70,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 188,
+      "S2:explorar:exploracion": 47,
+      "S1:alimentarse:hambre": 45,
+      "S2:recordar_comida:hambre": 9,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 46,
+     "latidos_cambia_algo": 24,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6004010,
+     "necesidad": "hambre",
+     "pasos": 76,
+     "reentradas_en_la_vista": 0,
+     "latidos": 75,
+     "latidos_con_el_recurso_a_la_vista": 31,
+     "latidos_dormida": 44,
+     "nivel_a_cero_desde_el_paso": 1585,
+     "latidos_a_la_vista_con_nivel_a_cero": 26,
+     "verbos": {
+      "ESPERAR": 52,
+      "MOVER": 20,
+      "COMER": 2,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 52,
+      "S1:alimentarse:hambre": 19,
+      "S1:alimentarse:sed": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 2,
+     "latidos_cambia_algo": 3,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004024,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 0,
+     "latidos": 303,
+     "latidos_con_el_recurso_a_la_vista": 13,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 315,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 153,
+      "DORMIR": 70,
+      "MOVER": 69,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 222,
+      "S2:explorar:exploracion": 54,
+      "S1:alimentarse:hambre": 18,
+      "S2:recordar_comida:hambre": 7,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 54,
+     "latidos_cambia_algo": 56,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6004027,
+     "necesidad": "hambre",
+     "pasos": 380,
+     "reentradas_en_la_vista": 2,
+     "latidos": 380,
+     "latidos_con_el_recurso_a_la_vista": 65,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 97,
+      "DORMIR": 70,
+      "COMER": 6
+     },
+     "estrategias": {
+      "(ninguna)": 276,
+      "S2:explorar:exploracion": 66,
+      "S1:alimentarse:hambre": 26,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 82,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005001,
+     "necesidad": "hambre",
+     "pasos": 311,
+     "reentradas_en_la_vista": 0,
+     "latidos": 311,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "DORMIR": 70,
+      "MOVER": 61,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 248,
+      "S2:explorar:exploracion": 58,
+      "S1:alimentarse:sed": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 56,
+     "latidos_cambia_algo": 19,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005003,
+     "necesidad": "hambre",
+     "pasos": 366,
+     "reentradas_en_la_vista": 7,
+     "latidos": 366,
+     "latidos_con_el_recurso_a_la_vista": 23,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 760,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 176,
+      "MOVER": 104,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 245,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:sed": 29,
+      "S2:recordar_comida:hambre": 14,
+      "S1:alimentarse:hambre": 7,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 152,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6005004,
+     "necesidad": "sed",
+     "pasos": 272,
+     "reentradas_en_la_vista": 0,
+     "latidos": 272,
+     "latidos_con_el_recurso_a_la_vista": 14,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 500,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 70,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 201,
+      "S2:explorar:exploracion": 70,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 9,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005009,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 2,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 41,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 155,
+      "ESPERAR": 139,
+      "DORMIR": 71,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 208,
+      "S1:alimentarse:sed": 78,
+      "S2:explorar:exploracion": 48,
+      "S1:sobresalto:seguridad": 38,
+      "S2:recordar_comida:hambre": 10,
+      "S2:refugiarse:cansancio": 2,
+      "S1:alimentarse:hambre": 1
+     },
+     "casillas": 44,
+     "latidos_cambia_algo": 204,
+     "latidos_elecciones": 16
+    },
+    {
+     "sem_vida": 6005012,
+     "necesidad": "hambre",
+     "pasos": 386,
+     "reentradas_en_la_vista": 0,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 17,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 580,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 189,
+      "MOVER": 121,
+      "DORMIR": 50,
+      "COMER": 25
+     },
+     "estrategias": {
+      "(ninguna)": 238,
+      "S2:explorar:exploracion": 57,
+      "S1:alimentarse:sed": 47,
+      "S2:recordar_comida:hambre": 20,
+      "S1:huir:seguridad": 19,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 90,
+     "latidos_cambia_algo": 130,
+     "latidos_elecciones": 12
+    },
+    {
+     "sem_vida": 6005013,
+     "necesidad": "hambre",
+     "pasos": 322,
+     "reentradas_en_la_vista": 0,
+     "latidos": 320,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 183,
+      "MOVER": 75,
+      "DORMIR": 60,
+      "COMER": 2
+     },
+     "estrategias": {
+      "(ninguna)": 242,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:sed": 6,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 73,
+     "latidos_cambia_algo": 18,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6005017,
+     "necesidad": "hambre",
+     "pasos": 378,
+     "reentradas_en_la_vista": 0,
+     "latidos": 378,
+     "latidos_con_el_recurso_a_la_vista": 12,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 170,
+      "MOVER": 122,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 239,
+      "S2:explorar:exploracion": 88,
+      "S1:alimentarse:sed": 26,
+      "S2:recordar_comida:hambre": 14,
+      "S1:sobresalto:seguridad": 6,
+      "S1:huir:seguridad": 3,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 45,
+     "latidos_cambia_algo": 89,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6005018,
+     "necesidad": "sed",
+     "pasos": 297,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 181,
+      "MOVER": 84,
+      "DORMIR": 20,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 200,
+      "S2:explorar:exploracion": 59,
+      "S1:alimentarse:hambre": 26,
+      "S2:recordar_comida:sed": 9,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 48,
+     "latidos_cambia_algo": 96,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005020,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 0,
+     "latidos": 301,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 650,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 147,
+      "MOVER": 74,
+      "DORMIR": 70,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 216,
+      "S2:explorar:exploracion": 44,
+      "S1:alimentarse:hambre": 24,
+      "S2:recordar_comida:hambre": 12,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 45,
+     "latidos_cambia_algo": 43,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6005021,
+     "necesidad": "hambre",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 23,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 159,
+      "MOVER": 71,
+      "DORMIR": 70
+     },
+     "estrategias": {
+      "(ninguna)": 228,
+      "S2:explorar:exploracion": 53,
+      "S1:huir:seguridad": 15,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 21,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6005022,
+     "necesidad": "sed",
+     "pasos": 277,
+     "reentradas_en_la_vista": 0,
+     "latidos": 277,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 230,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 208,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 208,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 16,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005023,
+     "necesidad": "sed",
+     "pasos": 296,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 208,
+      "MOVER": 68,
+      "DORMIR": 20
+     },
+     "estrategias": {
+      "(ninguna)": 227,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 59,
+     "latidos_cambia_algo": 19,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005024,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 4,
+     "latidos": 387,
+     "latidos_con_el_recurso_a_la_vista": 75,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 760,
+     "latidos_a_la_vista_con_nivel_a_cero": 12,
+     "verbos": {
+      "ESPERAR": 172,
+      "MOVER": 128,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 241,
+      "S2:explorar:exploracion": 96,
+      "S1:alimentarse:sed": 37,
+      "S1:sobresalto:seguridad": 6,
+      "S1:huir:seguridad": 4,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 121,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6005025,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 178,
+      "MOVER": 88,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 178,
+      "S2:explorar:exploracion": 88,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005029,
+     "necesidad": "sed",
+     "pasos": 301,
+     "reentradas_en_la_vista": 0,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 845,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 165,
+      "MOVER": 85,
+      "DORMIR": 40,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 204,
+      "S2:explorar:exploracion": 55,
+      "S1:alimentarse:hambre": 19,
+      "S2:recordar_comida:hambre": 18,
+      "S2:recordar_comida:sed": 2,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 78,
+     "latidos_cambia_algo": 75,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6006000,
+     "necesidad": "hambre",
+     "pasos": 233,
+     "reentradas_en_la_vista": 0,
+     "latidos": 233,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 67,
+     "nivel_a_cero_desde_el_paso": 691,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 138,
+      "MOVER": 94,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 138,
+      "S1:huir:seguridad": 45,
+      "S2:recordar_comida:hambre": 18,
+      "S2:explorar:exploracion": 16,
+      "S1:sobresalto:seguridad": 11,
+      "S1:quieto_o_huir:seguridad": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 23,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006002,
+     "necesidad": "sed",
+     "pasos": 295,
+     "reentradas_en_la_vista": 1,
+     "latidos": 292,
+     "latidos_con_el_recurso_a_la_vista": 106,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 610,
+     "latidos_a_la_vista_con_nivel_a_cero": 87,
+     "verbos": {
+      "MOVER": 135,
+      "ESPERAR": 78,
+      "DORMIR": 70,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 147,
+      "S1:alimentarse:sed": 60,
+      "S2:explorar:exploracion": 55,
+      "S2:recordar_comida:hambre": 19,
+      "S1:alimentarse:hambre": 10,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 60,
+     "latidos_cambia_algo": 33,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006007,
+     "necesidad": "hambre",
+     "pasos": 381,
+     "reentradas_en_la_vista": 22,
+     "latidos": 376,
+     "latidos_con_el_recurso_a_la_vista": 132,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 1800,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "ESPERAR": 147,
+      "MOVER": 140,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 216,
+      "S2:explorar:exploracion": 126,
+      "S1:alimentarse:sed": 31,
+      "S2:recordar_comida:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 10,
+     "latidos_cambia_algo": 63,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006011,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 14,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 86,
+      "COMER": 1,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 179,
+      "S2:explorar:exploracion": 81,
+      "S1:sobresalto:seguridad": 3,
+      "S1:alimentarse:hambre": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 78,
+     "latidos_cambia_algo": 4,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006016,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 19,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 126,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 248,
+      "S2:explorar:exploracion": 104,
+      "S1:alimentarse:sed": 24,
+      "S2:recordar_comida:hambre": 13,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 39,
+     "latidos_cambia_algo": 66,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6006017,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 1,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 102,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 295,
+     "latidos_a_la_vista_con_nivel_a_cero": 85,
+     "verbos": {
+      "ESPERAR": 120,
+      "MOVER": 111,
+      "DORMIR": 60,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 179,
+      "S2:explorar:exploracion": 49,
+      "S1:huir:seguridad": 48,
+      "S1:alimentarse:hambre": 14,
+      "S2:recordar_comida:hambre": 6,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 95,
+     "latidos_cambia_algo": 62,
+     "latidos_elecciones": 14
+    },
+    {
+     "sem_vida": 6006019,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 298,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 610,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 172,
+      "DORMIR": 70,
+      "MOVER": 56
+     },
+     "estrategias": {
+      "(ninguna)": 241,
+      "S2:explorar:exploracion": 56,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 56,
+     "latidos_cambia_algo": 18,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006021,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 1,
+     "latidos": 266,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 189,
+      "MOVER": 75,
+      "COMER": 1,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 189,
+      "S2:explorar:exploracion": 73,
+      "S1:alimentarse:hambre": 2,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 16,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6006025,
+     "necesidad": "sed",
+     "pasos": 265,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 189,
+      "MOVER": 66,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 189,
+      "S2:explorar:exploracion": 57,
+      "S1:alimentarse:hambre": 17,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 61,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007001,
+     "necesidad": "sed",
+     "pasos": 301,
+     "reentradas_en_la_vista": 0,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 160,
+      "DORMIR": 70,
+      "MOVER": 58,
+      "COMER": 12
+     },
+     "estrategias": {
+      "(ninguna)": 229,
+      "S2:explorar:exploracion": 38,
+      "S1:alimentarse:hambre": 19,
+      "S2:recordar_comida:sed": 8,
+      "S2:recordar_comida:hambre": 4,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 47,
+     "latidos_cambia_algo": 85,
+     "latidos_elecciones": 4
+    },
+    {
+     "sem_vida": 6007002,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 75,
+      "DORMIR": 20,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 211,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:hambre": 15,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 9,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007007,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 0,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 203,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 272,
+      "S2:explorar:exploracion": 70,
+      "S1:alimentarse:sed": 27,
+      "S2:recordar_comida:hambre": 18,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 90,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6007009,
+     "necesidad": "hambre",
+     "pasos": 357,
+     "reentradas_en_la_vista": 2,
+     "latidos": 352,
+     "latidos_con_el_recurso_a_la_vista": 27,
+     "latidos_dormida": 79,
+     "nivel_a_cero_desde_el_paso": 1110,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 193,
+      "MOVER": 140,
+      "COMER": 18,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 193,
+      "S2:explorar:exploracion": 90,
+      "S1:alimentarse:sed": 39,
+      "S1:huir:seguridad": 20,
+      "S1:sobresalto:seguridad": 9,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 75,
+     "latidos_cambia_algo": 143,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6007011,
+     "necesidad": "hambre",
+     "pasos": 376,
+     "reentradas_en_la_vista": 0,
+     "latidos": 373,
+     "latidos_con_el_recurso_a_la_vista": 3,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 580,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 122,
+      "DORMIR": 50,
+      "COMER": 22
+     },
+     "estrategias": {
+      "(ninguna)": 228,
+      "S2:explorar:exploracion": 93,
+      "S1:alimentarse:sed": 34,
+      "S2:recordar_comida:hambre": 17,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 53,
+     "latidos_cambia_algo": 125,
+     "latidos_elecciones": 8
+    },
+    {
+     "sem_vida": 6007014,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 3,
+     "latidos": 386,
+     "latidos_con_el_recurso_a_la_vista": 30,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 760,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 188,
+      "ESPERAR": 114,
+      "DORMIR": 71,
+      "COMER": 13
+     },
+     "estrategias": {
+      "(ninguna)": 183,
+      "S1:huir:seguridad": 100,
+      "S2:explorar:exploracion": 36,
+      "S1:sobresalto:seguridad": 33,
+      "S1:alimentarse:sed": 22,
+      "S1:quieto_o_huir:seguridad": 7,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 2,
+      "S1:alimentarse:hambre": 1
+     },
+     "casillas": 152,
+     "latidos_cambia_algo": 124,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6007021,
+     "necesidad": "hambre",
+     "pasos": 381,
+     "reentradas_en_la_vista": 0,
+     "latidos": 380,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 89,
+      "DORMIR": 71,
+      "COMER": 13
+     },
+     "estrategias": {
+      "(ninguna)": 276,
+      "S2:explorar:exploracion": 82,
+      "S1:alimentarse:sed": 20,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 77,
+     "latidos_cambia_algo": 46,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6007025,
+     "necesidad": "hambre",
+     "pasos": 381,
+     "reentradas_en_la_vista": 1,
+     "latidos": 381,
+     "latidos_con_el_recurso_a_la_vista": 18,
+     "latidos_dormida": 87,
+     "nivel_a_cero_desde_el_paso": 700,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 174,
+      "MOVER": 119,
+      "DORMIR": 71,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 74,
+      "S1:alimentarse:sed": 40,
+      "S2:recordar_comida:hambre": 22,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 91,
+     "latidos_cambia_algo": 138,
+     "latidos_elecciones": 6
+    },
+    {
+     "sem_vida": 6007029,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 295,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 129,
+      "MOVER": 98,
+      "DORMIR": 60,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 188,
+      "S2:explorar:exploracion": 53,
+      "S1:alimentarse:hambre": 18,
+      "S1:huir:seguridad": 15,
+      "S2:recordar_comida:hambre": 14,
+      "S1:sobresalto:seguridad": 7,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 84,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6008003,
+     "necesidad": "sed",
+     "pasos": 273,
+     "reentradas_en_la_vista": 0,
+     "latidos": 273,
+     "latidos_con_el_recurso_a_la_vista": 12,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 230,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 193,
+      "MOVER": 79,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 193,
+      "S2:explorar:exploracion": 79,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 56,
+     "latidos_cambia_algo": 2,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008004,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 0,
+     "latidos": 386,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 205,
+      "MOVER": 92,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 274,
+      "S2:explorar:exploracion": 59,
+      "S1:alimentarse:sed": 37,
+      "S2:recordar_comida:hambre": 15,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 74,
+     "latidos_cambia_algo": 196,
+     "latidos_elecciones": 5
+    },
+    {
+     "sem_vida": 6008005,
+     "necesidad": "hambre",
+     "pasos": 376,
+     "reentradas_en_la_vista": 0,
+     "latidos": 375,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 84,
+      "DORMIR": 70,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 270,
+      "S2:explorar:exploracion": 62,
+      "S1:alimentarse:sed": 42,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 75,
+     "latidos_cambia_algo": 148,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6008006,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 2,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 37,
+     "latidos_dormida": 93,
+     "nivel_a_cero_desde_el_paso": 425,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 210,
+      "MOVER": 92,
+      "DORMIR": 71,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 279,
+      "S2:explorar:exploracion": 59,
+      "S1:alimentarse:sed": 41,
+      "S2:recordar_comida:hambre": 10,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 154,
+     "latidos_elecciones": 5
+    },
+    {
+     "sem_vida": 6008007,
+     "necesidad": "hambre",
+     "pasos": 361,
+     "reentradas_en_la_vista": 1,
+     "latidos": 360,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 83,
+      "DORMIR": 70,
+      "COMER": 6
+     },
+     "estrategias": {
+      "(ninguna)": 270,
+      "S2:explorar:exploracion": 75,
+      "S1:alimentarse:sed": 14,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 76,
+     "latidos_cambia_algo": 40,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008009,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 298,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 905,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 154,
+      "DORMIR": 70,
+      "MOVER": 64,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 223,
+      "S2:explorar:exploracion": 61,
+      "S1:alimentarse:hambre": 13,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 13,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008012,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 0,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 117,
+     "nivel_a_cero_desde_el_paso": 730,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 176,
+      "MOVER": 125,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 245,
+      "S2:explorar:exploracion": 108,
+      "S1:alimentarse:sed": 29,
+      "S2:recordar_comida:hambre": 4,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 35,
+     "latidos_cambia_algo": 53,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6008015,
+     "necesidad": "sed",
+     "pasos": 274,
+     "reentradas_en_la_vista": 0,
+     "latidos": 273,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 229,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 181,
+      "MOVER": 82,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 181,
+      "S2:explorar:exploracion": 51,
+      "S1:alimentarse:hambre": 21,
+      "S2:recordar_comida:hambre": 16,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 63,
+     "latidos_cambia_algo": 138,
+     "latidos_elecciones": 7
+    },
+    {
+     "sem_vida": 6008017,
+     "necesidad": "sed",
+     "pasos": 266,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 168,
+      "MOVER": 95,
+      "COMER": 1,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 168,
+      "S2:explorar:exploracion": 70,
+      "S1:huir:seguridad": 16,
+      "S1:alimentarse:hambre": 6,
+      "S1:sobresalto:seguridad": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 89,
+     "latidos_cambia_algo": 17,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008023,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 1,
+     "latidos": 264,
+     "latidos_con_el_recurso_a_la_vista": 95,
+     "latidos_dormida": 60,
+     "nivel_a_cero_desde_el_paso": 750,
+     "latidos_a_la_vista_con_nivel_a_cero": 29,
+     "verbos": {
+      "MOVER": 128,
+      "ESPERAR": 128,
+      "COMER": 7,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 128,
+      "S2:explorar:exploracion": 56,
+      "S1:alimentarse:sed": 54,
+      "S2:recordar_comida:hambre": 14,
+      "S1:alimentarse:hambre": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 54,
+     "latidos_cambia_algo": 125,
+     "latidos_elecciones": 73
+    },
+    {
+     "sem_vida": 6008025,
+     "necesidad": "sed",
+     "pasos": 265,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 14,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 770,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 181,
+      "MOVER": 74,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 181,
+      "S2:explorar:exploracion": 52,
+      "S1:alimentarse:hambre": 21,
+      "S2:recordar_comida:hambre": 10,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 63,
+     "latidos_cambia_algo": 122,
+     "latidos_elecciones": 2
+    },
+    {
+     "sem_vida": 6008026,
+     "necesidad": "sed",
+     "pasos": 294,
+     "reentradas_en_la_vista": 0,
+     "latidos": 294,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 195,
+      "MOVER": 69,
+      "DORMIR": 20,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 214,
+      "S2:explorar:exploracion": 52,
+      "S1:alimentarse:hambre": 16,
+      "S2:recordar_comida:hambre": 6,
+      "S2:recordar_comida:sed": 4,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 61,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6008029,
+     "necesidad": "sed",
+     "pasos": 254,
+     "reentradas_en_la_vista": 0,
+     "latidos": 253,
+     "latidos_con_el_recurso_a_la_vista": 2,
+     "latidos_dormida": 49,
+     "nivel_a_cero_desde_el_paso": 730,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 173,
+      "MOVER": 71,
+      "COMER": 8,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 173,
+      "S2:explorar:exploracion": 67,
+      "S1:alimentarse:hambre": 11,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 60,
+     "latidos_cambia_algo": 93,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009003,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 0,
+     "latidos": 303,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 157,
+      "DORMIR": 70,
+      "MOVER": 65,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 226,
+      "S2:explorar:exploracion": 40,
+      "S1:alimentarse:hambre": 23,
+      "S2:recordar_comida:hambre": 6,
+      "S2:recordar_comida:sed": 6,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 36,
+     "latidos_cambia_algo": 52,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009005,
+     "necesidad": "sed",
+     "pasos": 297,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 25,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 590,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 143,
+      "DORMIR": 70,
+      "MOVER": 68,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 212,
+      "S2:explorar:exploracion": 36,
+      "S1:alimentarse:hambre": 26,
+      "S2:recordar_comida:hambre": 19,
+      "S1:alimentarse:sed": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 42,
+     "latidos_cambia_algo": 88,
+     "latidos_elecciones": 1
+    },
+    {
+     "sem_vida": 6009006,
+     "necesidad": "sed",
+     "pasos": 297,
+     "reentradas_en_la_vista": 1,
+     "latidos": 293,
+     "latidos_con_el_recurso_a_la_vista": 134,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 295,
+     "latidos_a_la_vista_con_nivel_a_cero": 83,
+     "verbos": {
+      "MOVER": 137,
+      "ESPERAR": 87,
+      "DORMIR": 60,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 146,
+      "S1:alimentarse:sed": 80,
+      "S2:explorar:exploracion": 28,
+      "S2:recordar_comida:hambre": 21,
+      "S1:alimentarse:hambre": 17,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 34,
+     "latidos_cambia_algo": 116,
+     "latidos_elecciones": 9
+    },
+    {
+     "sem_vida": 6009010,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 1,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 18,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 161,
+      "ESPERAR": 144,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 213,
+      "S2:explorar:exploracion": 64,
+      "S1:alimentarse:sed": 62,
+      "S2:recordar_comida:hambre": 31,
+      "S1:sobresalto:seguridad": 21,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 104,
+     "latidos_cambia_algo": 107,
+     "latidos_elecciones": 46
+    },
+    {
+     "sem_vida": 6009014,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 55,
+     "latidos_cambia_algo": 2,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009022,
+     "necesidad": "sed",
+     "pasos": 268,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 750,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 149,
+      "MOVER": 106,
+      "COMER": 11,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 149,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:hambre": 44,
+      "S1:alimentarse:sed": 1,
+      "S2:recordar_comida:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 23,
+     "latidos_cambia_algo": 176,
+     "latidos_elecciones": 3
+    },
+    {
+     "sem_vida": 6009023,
+     "necesidad": "hambre",
+     "pasos": 319,
+     "reentradas_en_la_vista": 0,
+     "latidos": 319,
+     "latidos_con_el_recurso_a_la_vista": 24,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 640,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 191,
+      "MOVER": 76,
+      "DORMIR": 50,
+      "COMER": 2
+     },
+     "estrategias": {
+      "(ninguna)": 240,
+      "S2:explorar:exploracion": 74,
+      "S1:alimentarse:sed": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 61,
+     "latidos_cambia_algo": 5,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009024,
+     "necesidad": "hambre",
+     "pasos": 317,
+     "reentradas_en_la_vista": 0,
+     "latidos": 317,
+     "latidos_con_el_recurso_a_la_vista": 22,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 183,
+      "MOVER": 72,
+      "DORMIR": 60,
+      "COMER": 2
+     },
+     "estrategias": {
+      "(ninguna)": 242,
+      "S2:explorar:exploracion": 64,
+      "S1:alimentarse:sed": 10,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 72,
+     "latidos_cambia_algo": 28,
+     "latidos_elecciones": 4
+    }
+   ],
+   "ablacion": [
+    {
+     "sem_vida": 6000002,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 945,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 209,
+      "MOVER": 94,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 278,
+      "S2:explorar:exploracion": 61,
+      "S1:alimentarse:sed": 38,
+      "S2:recordar_comida:hambre": 13,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 53,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000007,
+     "necesidad": "sed",
+     "pasos": 226,
+     "reentradas_en_la_vista": 0,
+     "latidos": 224,
+     "latidos_con_el_recurso_a_la_vista": 12,
+     "latidos_dormida": 61,
+     "nivel_a_cero_desde_el_paso": 246,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 153,
+      "ESPERAR": 67,
+      "COMER": 2,
+      "DORMIR": 2
+     },
+     "estrategias": {
+      "S1:huir:seguridad": 71,
+      "(ninguna)": 67,
+      "S1:sobresalto:seguridad": 47,
+      "S1:alimentarse:hambre": 20,
+      "S2:explorar:exploracion": 11,
+      "S2:recordar_comida:hambre": 6,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 103,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000008,
+     "necesidad": "hambre",
+     "pasos": 389,
+     "reentradas_en_la_vista": 0,
+     "latidos": 387,
+     "latidos_con_el_recurso_a_la_vista": 30,
+     "latidos_dormida": 93,
+     "nivel_a_cero_desde_el_paso": 425,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 204,
+      "MOVER": 93,
+      "DORMIR": 71,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 273,
+      "S2:explorar:exploracion": 75,
+      "S1:alimentarse:sed": 36,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 76,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000011,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000013,
+     "necesidad": "hambre",
+     "pasos": 386,
+     "reentradas_en_la_vista": 3,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 45,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 203,
+      "MOVER": 96,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 272,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:sed": 39,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 38,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000014,
+     "necesidad": "hambre",
+     "pasos": 388,
+     "reentradas_en_la_vista": 4,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 176,
+      "MOVER": 124,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 245,
+      "S2:explorar:exploracion": 102,
+      "S1:alimentarse:sed": 32,
+      "S2:recordar_comida:hambre": 8,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000015,
+     "necesidad": "sed",
+     "pasos": 288,
+     "reentradas_en_la_vista": 0,
+     "latidos": 288,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 540,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 86,
+      "DORMIR": 10
+     },
+     "estrategias": {
+      "(ninguna)": 201,
+      "S2:explorar:exploracion": 78,
+      "S1:huir:seguridad": 5,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 85,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000016,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 302,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 161,
+      "MOVER": 70,
+      "DORMIR": 70,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 230,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 59,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000019,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 3,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 176,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "MOVER": 157,
+      "ESPERAR": 141,
+      "DORMIR": 70,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 210,
+      "S1:huir:seguridad": 69,
+      "S2:explorar:exploracion": 41,
+      "S1:alimentarse:sed": 28,
+      "S1:sobresalto:seguridad": 22,
+      "S2:recordar_comida:hambre": 17,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 130,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000021,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 1,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 178,
+      "MOVER": 88,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 178,
+      "S2:explorar:exploracion": 88,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 64,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6000022,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 295,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 355,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 128,
+      "MOVER": 86,
+      "DORMIR": 70,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 197,
+      "S2:explorar:exploracion": 35,
+      "S1:huir:seguridad": 28,
+      "S1:alimentarse:hambre": 14,
+      "S2:recordar_comida:hambre": 8,
+      "S1:quieto_o_huir:seguridad": 7,
+      "S1:sobresalto:seguridad": 4,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 75,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001001,
+     "necesidad": "sed",
+     "pasos": 264,
+     "reentradas_en_la_vista": 0,
+     "latidos": 263,
+     "latidos_con_el_recurso_a_la_vista": 46,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 164,
+      "MOVER": 96,
+      "COMER": 2,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 164,
+      "S2:explorar:exploracion": 48,
+      "S1:alimentarse:sed": 28,
+      "S2:recordar_comida:hambre": 16,
+      "S1:alimentarse:hambre": 6,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 52,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001005,
+     "necesidad": "sed",
+     "pasos": 301,
+     "reentradas_en_la_vista": 1,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 1180,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 177,
+      "DORMIR": 70,
+      "MOVER": 52,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 246,
+      "S2:explorar:exploracion": 50,
+      "S1:alimentarse:hambre": 2,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 51,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001009,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 20,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 102,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 270,
+      "S2:explorar:exploracion": 88,
+      "S1:alimentarse:sed": 30,
+      "S2:recordar_comida:hambre": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001015,
+     "necesidad": "hambre",
+     "pasos": 339,
+     "reentradas_en_la_vista": 0,
+     "latidos": 338,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 71,
+      "DORMIR": 70,
+      "COMER": 5
+     },
+     "estrategias": {
+      "(ninguna)": 261,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001017,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 14,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 54,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 610,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 171,
+      "MOVER": 132,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 240,
+      "S2:explorar:exploracion": 83,
+      "S1:alimentarse:sed": 53,
+      "S2:recordar_comida:hambre": 14,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 47,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001023,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 21,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 111,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 261,
+      "S2:explorar:exploracion": 85,
+      "S1:alimentarse:sed": 36,
+      "S2:recordar_comida:hambre": 8,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001025,
+     "necesidad": "hambre",
+     "pasos": 295,
+     "reentradas_en_la_vista": 0,
+     "latidos": 295,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 730,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 149,
+      "MOVER": 76,
+      "DORMIR": 70
+     },
+     "estrategias": {
+      "(ninguna)": 218,
+      "S2:explorar:exploracion": 41,
+      "S1:huir:seguridad": 28,
+      "S1:quieto_o_huir:seguridad": 5,
+      "S1:sobresalto:seguridad": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6001028,
+     "necesidad": "sed",
+     "pasos": 257,
+     "reentradas_en_la_vista": 1,
+     "latidos": 254,
+     "latidos_con_el_recurso_a_la_vista": 140,
+     "latidos_dormida": 49,
+     "nivel_a_cero_desde_el_paso": 730,
+     "latidos_a_la_vista_con_nivel_a_cero": 41,
+     "verbos": {
+      "MOVER": 142,
+      "ESPERAR": 101,
+      "COMER": 10,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 101,
+      "S1:alimentarse:sed": 79,
+      "S2:explorar:exploracion": 37,
+      "S2:recordar_comida:hambre": 22,
+      "S1:alimentarse:hambre": 14,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 39,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002005,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 770,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 161,
+      "MOVER": 96,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 161,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:hambre": 34,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 52,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002006,
+     "necesidad": "sed",
+     "pasos": 277,
+     "reentradas_en_la_vista": 0,
+     "latidos": 277,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 230,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 69,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 207,
+      "S2:explorar:exploracion": 69,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002007,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 297,
+     "latidos_con_el_recurso_a_la_vista": 13,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 150,
+      "DORMIR": 70,
+      "MOVER": 68,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 219,
+      "S2:explorar:exploracion": 52,
+      "S1:alimentarse:hambre": 17,
+      "S2:recordar_comida:sed": 8,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 43,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002010,
+     "necesidad": "sed",
+     "pasos": 274,
+     "reentradas_en_la_vista": 0,
+     "latidos": 272,
+     "latidos_con_el_recurso_a_la_vista": 52,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 229,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 169,
+      "MOVER": 93,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 169,
+      "S2:explorar:exploracion": 49,
+      "S1:alimentarse:sed": 28,
+      "S1:alimentarse:hambre": 18,
+      "S2:recordar_comida:hambre": 5,
+      "S2:recordar_comida:sed": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 54,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002011,
+     "necesidad": "hambre",
+     "pasos": 360,
+     "reentradas_en_la_vista": 0,
+     "latidos": 360,
+     "latidos_con_el_recurso_a_la_vista": 65,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 190,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 4
+     },
+     "estrategias": {
+      "(ninguna)": 259,
+      "S2:explorar:exploracion": 63,
+      "S1:alimentarse:hambre": 27,
+      "S1:alimentarse:sed": 10,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 64,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002013,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 1,
+     "latidos": 389,
+     "latidos_con_el_recurso_a_la_vista": 26,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 197,
+      "MOVER": 105,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 266,
+      "S2:explorar:exploracion": 82,
+      "S1:alimentarse:sed": 21,
+      "S2:recordar_comida:hambre": 19,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 55,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002015,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 182,
+      "MOVER": 123,
+      "DORMIR": 70,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 251,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 36,
+      "S1:huir:seguridad": 30,
+      "S2:recordar_comida:hambre": 6,
+      "S1:sobresalto:seguridad": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002016,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 390,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 670,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 247,
+      "MOVER": 114,
+      "COMER": 19,
+      "DORMIR": 10
+     },
+     "estrategias": {
+      "(ninguna)": 256,
+      "S2:explorar:exploracion": 60,
+      "S2:recordar_comida:hambre": 46,
+      "S1:alimentarse:sed": 27,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 79,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002020,
+     "necesidad": "hambre",
+     "pasos": 396,
+     "reentradas_en_la_vista": 16,
+     "latidos": 393,
+     "latidos_con_el_recurso_a_la_vista": 37,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 1620,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 127,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 248,
+      "S2:explorar:exploracion": 113,
+      "S1:alimentarse:sed": 23,
+      "S2:recordar_comida:hambre": 7,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 26,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6002027,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 299,
+     "latidos_con_el_recurso_a_la_vista": 12,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 315,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 169,
+      "DORMIR": 70,
+      "MOVER": 59,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 238,
+      "S2:explorar:exploracion": 56,
+      "S1:alimentarse:hambre": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003002,
+     "necesidad": "hambre",
+     "pasos": 387,
+     "reentradas_en_la_vista": 1,
+     "latidos": 384,
+     "latidos_con_el_recurso_a_la_vista": 265,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 945,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "MOVER": 158,
+      "ESPERAR": 138,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 207,
+      "S1:huir:seguridad": 97,
+      "S2:explorar:exploracion": 32,
+      "S1:alimentarse:sed": 24,
+      "S1:sobresalto:seguridad": 17,
+      "S1:quieto_o_huir:seguridad": 4,
+      "S2:recordar_comida:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 10,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003004,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 3,
+     "latidos": 383,
+     "latidos_con_el_recurso_a_la_vista": 131,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 2165,
+     "latidos_a_la_vista_con_nivel_a_cero": 20,
+     "verbos": {
+      "MOVER": 158,
+      "ESPERAR": 138,
+      "DORMIR": 71,
+      "COMER": 16
+     },
+     "estrategias": {
+      "(ninguna)": 207,
+      "S2:explorar:exploracion": 75,
+      "S1:sobresalto:seguridad": 75,
+      "S1:alimentarse:sed": 19,
+      "S1:huir:seguridad": 5,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 18,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003009,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 299,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 193,
+      "DORMIR": 70,
+      "ESPERAR": 35,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 104,
+      "S1:sobresalto:seguridad": 60,
+      "S2:recordar_comida:hambre": 52,
+      "S1:huir:seguridad": 50,
+      "S2:explorar:exploracion": 30,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 50,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003010,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 1,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 52,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 610,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 187,
+      "MOVER": 113,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 256,
+      "S2:explorar:exploracion": 86,
+      "S1:alimentarse:sed": 40,
+      "S1:alimentarse:hambre": 4,
+      "S2:recordar_comida:hambre": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 98,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003019,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 42,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 640,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 215,
+      "MOVER": 89,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 284,
+      "S2:explorar:exploracion": 66,
+      "S1:alimentarse:sed": 37,
+      "S2:recordar_comida:hambre": 3,
+      "S1:alimentarse:hambre": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 66,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003020,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 177,
+      "MOVER": 81,
+      "COMER": 8,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 177,
+      "S2:explorar:exploracion": 53,
+      "S1:alimentarse:hambre": 28,
+      "S2:recordar_comida:hambre": 7,
+      "S2:recordar_comida:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003022,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 5,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 143,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "ESPERAR": 211,
+      "MOVER": 89,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 280,
+      "S2:explorar:exploracion": 78,
+      "S1:alimentarse:sed": 28,
+      "S2:recordar_comida:hambre": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 82,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003026,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6003027,
+     "necesidad": "hambre",
+     "pasos": 303,
+     "reentradas_en_la_vista": 1,
+     "latidos": 302,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 205,
+      "DORMIR": 70,
+      "ESPERAR": 21,
+      "COMER": 6
+     },
+     "estrategias": {
+      "(ninguna)": 90,
+      "S1:huir:seguridad": 88,
+      "S1:sobresalto:seguridad": 48,
+      "S2:explorar:exploracion": 36,
+      "S2:recordar_comida:hambre": 28,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 160,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004000,
+     "necesidad": "hambre",
+     "pasos": 385,
+     "reentradas_en_la_vista": 3,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 168,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 85,
+     "verbos": {
+      "ESPERAR": 200,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 269,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 32,
+      "S2:recordar_comida:hambre": 18,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 69,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004003,
+     "necesidad": "sed",
+     "pasos": 265,
+     "reentradas_en_la_vista": 0,
+     "latidos": 264,
+     "latidos_con_el_recurso_a_la_vista": 54,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 173,
+      "MOVER": 88,
+      "COMER": 2,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 173,
+      "S2:explorar:exploracion": 60,
+      "S1:alimentarse:sed": 28,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 63,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004004,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 49,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004006,
+     "necesidad": "sed",
+     "pasos": 300,
+     "reentradas_en_la_vista": 0,
+     "latidos": 297,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 590,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 154,
+      "DORMIR": 70,
+      "MOVER": 63,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 223,
+      "S2:explorar:exploracion": 43,
+      "S1:alimentarse:hambre": 21,
+      "S2:recordar_comida:sed": 9,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 50,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004010,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 610,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 178,
+      "MOVER": 126,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 247,
+      "S2:explorar:exploracion": 91,
+      "S1:alimentarse:sed": 40,
+      "S2:recordar_comida:hambre": 13,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 84,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004014,
+     "necesidad": "hambre",
+     "pasos": 388,
+     "reentradas_en_la_vista": 1,
+     "latidos": 387,
+     "latidos_con_el_recurso_a_la_vista": 22,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 760,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 185,
+      "MOVER": 114,
+      "DORMIR": 71,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 254,
+      "S2:explorar:exploracion": 77,
+      "S1:alimentarse:sed": 31,
+      "S2:recordar_comida:hambre": 23,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 111,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004022,
+     "necesidad": "sed",
+     "pasos": 299,
+     "reentradas_en_la_vista": 0,
+     "latidos": 298,
+     "latidos_con_el_recurso_a_la_vista": 3,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 355,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 152,
+      "DORMIR": 70,
+      "MOVER": 66,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 221,
+      "S2:explorar:exploracion": 39,
+      "S2:recordar_comida:hambre": 22,
+      "S1:alimentarse:hambre": 14,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 35,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004024,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 0,
+     "latidos": 303,
+     "latidos_con_el_recurso_a_la_vista": 13,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 315,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 153,
+      "DORMIR": 70,
+      "MOVER": 69,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 222,
+      "S2:explorar:exploracion": 54,
+      "S1:alimentarse:hambre": 18,
+      "S2:recordar_comida:hambre": 7,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 54,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004026,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 1,
+     "latidos": 390,
+     "latidos_con_el_recurso_a_la_vista": 76,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 640,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 211,
+      "MOVER": 90,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 280,
+      "S2:explorar:exploracion": 62,
+      "S1:alimentarse:sed": 41,
+      "S2:recordar_comida:hambre": 4,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 82,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6004027,
+     "necesidad": "hambre",
+     "pasos": 380,
+     "reentradas_en_la_vista": 2,
+     "latidos": 380,
+     "latidos_con_el_recurso_a_la_vista": 65,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 97,
+      "DORMIR": 70,
+      "COMER": 6
+     },
+     "estrategias": {
+      "(ninguna)": 276,
+      "S2:explorar:exploracion": 66,
+      "S1:alimentarse:hambre": 26,
+      "S1:alimentarse:sed": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005001,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 0,
+     "latidos": 386,
+     "latidos_con_el_recurso_a_la_vista": 23,
+     "latidos_dormida": 87,
+     "nivel_a_cero_desde_el_paso": 700,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 194,
+      "MOVER": 103,
+      "DORMIR": 71,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 263,
+      "S2:explorar:exploracion": 51,
+      "S1:alimentarse:sed": 48,
+      "S2:recordar_comida:hambre": 22,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 45,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005003,
+     "necesidad": "hambre",
+     "pasos": 366,
+     "reentradas_en_la_vista": 7,
+     "latidos": 366,
+     "latidos_con_el_recurso_a_la_vista": 23,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 760,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 176,
+      "MOVER": 104,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 245,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:sed": 29,
+      "S2:recordar_comida:hambre": 14,
+      "S1:alimentarse:hambre": 7,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005004,
+     "necesidad": "sed",
+     "pasos": 272,
+     "reentradas_en_la_vista": 0,
+     "latidos": 272,
+     "latidos_con_el_recurso_a_la_vista": 14,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 500,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 201,
+      "MOVER": 70,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 201,
+      "S2:explorar:exploracion": 70,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005006,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 1,
+     "latidos": 301,
+     "latidos_con_el_recurso_a_la_vista": 220,
+     "latidos_dormida": 81,
+     "nivel_a_cero_desde_el_paso": 415,
+     "latidos_a_la_vista_con_nivel_a_cero": 78,
+     "verbos": {
+      "MOVER": 124,
+      "ESPERAR": 97,
+      "DORMIR": 71,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 166,
+      "S1:alimentarse:sed": 116,
+      "S1:alimentarse:hambre": 10,
+      "S2:explorar:exploracion": 7,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 8,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005008,
+     "necesidad": "sed",
+     "pasos": 268,
+     "reentradas_en_la_vista": 0,
+     "latidos": 268,
+     "latidos_con_el_recurso_a_la_vista": 17,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 770,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 197,
+      "MOVER": 70,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 197,
+      "S2:explorar:exploracion": 70,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005009,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 1,
+     "latidos": 389,
+     "latidos_con_el_recurso_a_la_vista": 26,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "MOVER": 221,
+      "ESPERAR": 89,
+      "DORMIR": 71,
+      "COMER": 8
+     },
+     "estrategias": {
+      "(ninguna)": 158,
+      "S1:huir:seguridad": 88,
+      "S2:explorar:exploracion": 45,
+      "S1:sobresalto:seguridad": 41,
+      "S1:alimentarse:sed": 28,
+      "S2:recordar_comida:hambre": 19,
+      "S1:quieto_o_huir:seguridad": 6,
+      "S2:refugiarse:cansancio": 2,
+      "S1:alimentarse:hambre": 2
+     },
+     "casillas": 152,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005012,
+     "necesidad": "sed",
+     "pasos": 299,
+     "reentradas_en_la_vista": 1,
+     "latidos": 292,
+     "latidos_con_el_recurso_a_la_vista": 174,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 295,
+     "latidos_a_la_vista_con_nivel_a_cero": 83,
+     "verbos": {
+      "MOVER": 137,
+      "ESPERAR": 86,
+      "DORMIR": 60,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 145,
+      "S1:alimentarse:sed": 100,
+      "S2:explorar:exploracion": 21,
+      "S1:alimentarse:hambre": 16,
+      "S2:recordar_comida:sed": 6,
+      "S2:recordar_comida:hambre": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 8,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005013,
+     "necesidad": "hambre",
+     "pasos": 404,
+     "reentradas_en_la_vista": 0,
+     "latidos": 404,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 1080,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 220,
+      "MOVER": 91,
+      "DORMIR": 71,
+      "COMER": 22
+     },
+     "estrategias": {
+      "(ninguna)": 289,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 38,
+      "S2:recordar_comida:hambre": 10,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 69,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005017,
+     "necesidad": "hambre",
+     "pasos": 377,
+     "reentradas_en_la_vista": 0,
+     "latidos": 376,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 168,
+      "MOVER": 122,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 237,
+      "S2:explorar:exploracion": 85,
+      "S1:alimentarse:sed": 28,
+      "S2:recordar_comida:hambre": 15,
+      "S1:sobresalto:seguridad": 6,
+      "S1:huir:seguridad": 3,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 46,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005018,
+     "necesidad": "sed",
+     "pasos": 297,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 181,
+      "MOVER": 84,
+      "DORMIR": 20,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 200,
+      "S2:explorar:exploracion": 59,
+      "S1:alimentarse:hambre": 26,
+      "S2:recordar_comida:sed": 9,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 48,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005020,
+     "necesidad": "sed",
+     "pasos": 299,
+     "reentradas_en_la_vista": 0,
+     "latidos": 299,
+     "latidos_con_el_recurso_a_la_vista": 5,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "DORMIR": 70,
+      "MOVER": 50
+     },
+     "estrategias": {
+      "(ninguna)": 248,
+      "S2:explorar:exploracion": 50,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 50,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005021,
+     "necesidad": "sed",
+     "pasos": 274,
+     "reentradas_en_la_vista": 1,
+     "latidos": 270,
+     "latidos_con_el_recurso_a_la_vista": 135,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 229,
+     "latidos_a_la_vista_con_nivel_a_cero": 3,
+     "verbos": {
+      "MOVER": 140,
+      "ESPERAR": 122,
+      "COMER": 7,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 122,
+      "S1:alimentarse:sed": 78,
+      "S2:explorar:exploracion": 42,
+      "S1:huir:seguridad": 11,
+      "S1:alimentarse:hambre": 9,
+      "S1:sobresalto:seguridad": 6,
+      "S2:refugiarse:cansancio": 1,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 28,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005022,
+     "necesidad": "sed",
+     "pasos": 277,
+     "reentradas_en_la_vista": 0,
+     "latidos": 277,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 230,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 208,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 208,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 68,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005025,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 178,
+      "MOVER": 88,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 178,
+      "S2:explorar:exploracion": 88,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6005029,
+     "necesidad": "sed",
+     "pasos": 266,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 475,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 171,
+      "MOVER": 85,
+      "COMER": 8,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 171,
+      "S2:explorar:exploracion": 55,
+      "S1:alimentarse:hambre": 18,
+      "S2:recordar_comida:hambre": 18,
+      "S2:recordar_comida:sed": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 80,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006000,
+     "necesidad": "hambre",
+     "pasos": 233,
+     "reentradas_en_la_vista": 0,
+     "latidos": 233,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 67,
+     "nivel_a_cero_desde_el_paso": 691,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 138,
+      "MOVER": 94,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 138,
+      "S1:huir:seguridad": 45,
+      "S2:recordar_comida:hambre": 18,
+      "S2:explorar:exploracion": 16,
+      "S1:sobresalto:seguridad": 11,
+      "S1:quieto_o_huir:seguridad": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006002,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 1,
+     "latidos": 263,
+     "latidos_con_el_recurso_a_la_vista": 96,
+     "latidos_dormida": 64,
+     "nivel_a_cero_desde_el_paso": 750,
+     "latidos_a_la_vista_con_nivel_a_cero": 25,
+     "verbos": {
+      "ESPERAR": 139,
+      "MOVER": 116,
+      "COMER": 7,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 139,
+      "S1:alimentarse:sed": 53,
+      "S2:explorar:exploracion": 47,
+      "S1:alimentarse:hambre": 12,
+      "S2:recordar_comida:hambre": 11,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 36,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006007,
+     "necesidad": "hambre",
+     "pasos": 389,
+     "reentradas_en_la_vista": 1,
+     "latidos": 385,
+     "latidos_con_el_recurso_a_la_vista": 22,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 1035,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 184,
+      "MOVER": 113,
+      "DORMIR": 71,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 253,
+      "S2:explorar:exploracion": 93,
+      "S1:alimentarse:sed": 31,
+      "S2:recordar_comida:hambre": 6,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 30,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006011,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 14,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 86,
+      "COMER": 1,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 179,
+      "S2:explorar:exploracion": 81,
+      "S1:sobresalto:seguridad": 3,
+      "S1:alimentarse:hambre": 3,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 78,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006016,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 19,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 179,
+      "MOVER": 126,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 248,
+      "S2:explorar:exploracion": 104,
+      "S1:alimentarse:sed": 24,
+      "S2:recordar_comida:hambre": 13,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 39,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006017,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 27,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 670,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 190,
+      "MOVER": 113,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 259,
+      "S2:explorar:exploracion": 86,
+      "S1:alimentarse:sed": 33,
+      "S2:recordar_comida:hambre": 12,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 39,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006019,
+     "necesidad": "hambre",
+     "pasos": 329,
+     "reentradas_en_la_vista": 0,
+     "latidos": 329,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "DORMIR": 70,
+      "MOVER": 65,
+      "COMER": 2
+     },
+     "estrategias": {
+      "(ninguna)": 261,
+      "S2:explorar:exploracion": 60,
+      "S1:alimentarse:sed": 7,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 63,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006021,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 3,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 188,
+      "MOVER": 112,
+      "DORMIR": 71,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 257,
+      "S2:explorar:exploracion": 85,
+      "S1:alimentarse:sed": 34,
+      "S2:recordar_comida:hambre": 13,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 51,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006025,
+     "necesidad": "sed",
+     "pasos": 265,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 189,
+      "MOVER": 66,
+      "COMER": 9,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 189,
+      "S2:explorar:exploracion": 57,
+      "S1:alimentarse:hambre": 17,
+      "S1:alimentarse:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 57,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6006029,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 0,
+     "latidos": 393,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 670,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 211,
+      "MOVER": 94,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 280,
+      "S2:explorar:exploracion": 54,
+      "S2:recordar_comida:hambre": 30,
+      "S1:alimentarse:sed": 28,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 79,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007001,
+     "necesidad": "sed",
+     "pasos": 301,
+     "reentradas_en_la_vista": 0,
+     "latidos": 301,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 167,
+      "DORMIR": 70,
+      "MOVER": 53,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 236,
+      "S2:explorar:exploracion": 38,
+      "S1:alimentarse:hambre": 18,
+      "S2:recordar_comida:sed": 6,
+      "S2:recordar_comida:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 49,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007002,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 4,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 270,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 75,
+      "DORMIR": 20,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 211,
+      "S2:explorar:exploracion": 69,
+      "S1:alimentarse:hambre": 15,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 70,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007007,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 0,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 11,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 203,
+      "MOVER": 96,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 272,
+      "S2:explorar:exploracion": 70,
+      "S1:alimentarse:sed": 27,
+      "S2:recordar_comida:hambre": 18,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007009,
+     "necesidad": "hambre",
+     "pasos": 391,
+     "reentradas_en_la_vista": 3,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 158,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 1220,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "ESPERAR": 200,
+      "MOVER": 103,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 269,
+      "S2:explorar:exploracion": 61,
+      "S1:alimentarse:sed": 34,
+      "S2:recordar_comida:hambre": 25,
+      "S1:alimentarse:hambre": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 80,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007011,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 3,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 269,
+     "latidos_dormida": 93,
+     "nivel_a_cero_desde_el_paso": 425,
+     "latidos_a_la_vista_con_nivel_a_cero": 66,
+     "verbos": {
+      "ESPERAR": 174,
+      "MOVER": 123,
+      "DORMIR": 71,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 53,
+      "S1:alimentarse:hambre": 50,
+      "S1:alimentarse:sed": 39,
+      "S2:refugiarse:cansancio": 2,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 35,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007021,
+     "necesidad": "hambre",
+     "pasos": 381,
+     "reentradas_en_la_vista": 0,
+     "latidos": 380,
+     "latidos_con_el_recurso_a_la_vista": 16,
+     "latidos_dormida": 138,
+     "nivel_a_cero_desde_el_paso": 485,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 207,
+      "MOVER": 89,
+      "DORMIR": 71,
+      "COMER": 13
+     },
+     "estrategias": {
+      "(ninguna)": 276,
+      "S2:explorar:exploracion": 82,
+      "S1:alimentarse:sed": 20,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 77,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007025,
+     "necesidad": "hambre",
+     "pasos": 381,
+     "reentradas_en_la_vista": 1,
+     "latidos": 381,
+     "latidos_con_el_recurso_a_la_vista": 18,
+     "latidos_dormida": 87,
+     "nivel_a_cero_desde_el_paso": 700,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 171,
+      "MOVER": 122,
+      "DORMIR": 71,
+      "COMER": 17
+     },
+     "estrategias": {
+      "(ninguna)": 240,
+      "S2:explorar:exploracion": 79,
+      "S1:alimentarse:sed": 36,
+      "S2:recordar_comida:hambre": 24,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 89,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6007029,
+     "necesidad": "sed",
+     "pasos": 298,
+     "reentradas_en_la_vista": 0,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 8,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 295,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 129,
+      "MOVER": 98,
+      "DORMIR": 60,
+      "COMER": 9
+     },
+     "estrategias": {
+      "(ninguna)": 188,
+      "S2:explorar:exploracion": 53,
+      "S1:alimentarse:hambre": 18,
+      "S1:huir:seguridad": 15,
+      "S2:recordar_comida:hambre": 14,
+      "S1:sobresalto:seguridad": 7,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 65,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008003,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 300,
+     "latidos_con_el_recurso_a_la_vista": 13,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 630,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 172,
+      "DORMIR": 70,
+      "MOVER": 48,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 241,
+      "S2:explorar:exploracion": 32,
+      "S1:alimentarse:hambre": 22,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1,
+      "S2:recordar_comida:hambre": 1
+     },
+     "casillas": 35,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008004,
+     "necesidad": "hambre",
+     "pasos": 390,
+     "reentradas_en_la_vista": 0,
+     "latidos": 388,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 335,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 216,
+      "MOVER": 83,
+      "DORMIR": 70,
+      "COMER": 19
+     },
+     "estrategias": {
+      "(ninguna)": 285,
+      "S2:explorar:exploracion": 57,
+      "S1:alimentarse:sed": 40,
+      "S2:recordar_comida:hambre": 5,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 71,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008005,
+     "necesidad": "hambre",
+     "pasos": 376,
+     "reentradas_en_la_vista": 0,
+     "latidos": 375,
+     "latidos_con_el_recurso_a_la_vista": 7,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 365,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 204,
+      "MOVER": 81,
+      "DORMIR": 70,
+      "COMER": 20
+     },
+     "estrategias": {
+      "(ninguna)": 273,
+      "S2:explorar:exploracion": 62,
+      "S1:alimentarse:sed": 39,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 72,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008006,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 2,
+     "latidos": 391,
+     "latidos_con_el_recurso_a_la_vista": 37,
+     "latidos_dormida": 93,
+     "nivel_a_cero_desde_el_paso": 425,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 210,
+      "MOVER": 92,
+      "DORMIR": 71,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 279,
+      "S2:explorar:exploracion": 59,
+      "S1:alimentarse:sed": 41,
+      "S2:recordar_comida:hambre": 10,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 58,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008007,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 390,
+     "latidos_con_el_recurso_a_la_vista": 17,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 915,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 192,
+      "MOVER": 110,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 261,
+      "S2:explorar:exploracion": 81,
+      "S1:alimentarse:sed": 33,
+      "S2:recordar_comida:hambre": 14,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 62,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008009,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 0,
+     "latidos": 298,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 375,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 147,
+      "MOVER": 70,
+      "DORMIR": 70,
+      "COMER": 11
+     },
+     "estrategias": {
+      "(ninguna)": 216,
+      "S2:explorar:exploracion": 46,
+      "S1:alimentarse:hambre": 26,
+      "S2:recordar_comida:hambre": 5,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 27,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008012,
+     "necesidad": "hambre",
+     "pasos": 392,
+     "reentradas_en_la_vista": 0,
+     "latidos": 392,
+     "latidos_con_el_recurso_a_la_vista": 27,
+     "latidos_dormida": 123,
+     "nivel_a_cero_desde_el_paso": 455,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 174,
+      "MOVER": 132,
+      "DORMIR": 71,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 102,
+      "S1:alimentarse:sed": 27,
+      "S2:recordar_comida:hambre": 18,
+      "S2:refugiarse:cansancio": 2
+     },
+     "casillas": 47,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008015,
+     "necesidad": "hambre",
+     "pasos": 363,
+     "reentradas_en_la_vista": 1,
+     "latidos": 361,
+     "latidos_con_el_recurso_a_la_vista": 20,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 580,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 187,
+      "MOVER": 103,
+      "DORMIR": 50,
+      "COMER": 21
+     },
+     "estrategias": {
+      "(ninguna)": 236,
+      "S2:explorar:exploracion": 65,
+      "S1:alimentarse:sed": 50,
+      "S2:recordar_comida:hambre": 9,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 59,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008017,
+     "necesidad": "sed",
+     "pasos": 266,
+     "reentradas_en_la_vista": 0,
+     "latidos": 265,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 168,
+      "MOVER": 95,
+      "COMER": 1,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 168,
+      "S2:explorar:exploracion": 70,
+      "S1:huir:seguridad": 16,
+      "S1:alimentarse:hambre": 6,
+      "S1:sobresalto:seguridad": 4,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 89,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008025,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 301,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 885,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 174,
+      "DORMIR": 70,
+      "MOVER": 56,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 55,
+      "S1:alimentarse:hambre": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 49,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008026,
+     "necesidad": "hambre",
+     "pasos": 393,
+     "reentradas_en_la_vista": 1,
+     "latidos": 383,
+     "latidos_con_el_recurso_a_la_vista": 314,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 90,
+     "verbos": {
+      "MOVER": 155,
+      "ESPERAR": 140,
+      "DORMIR": 70,
+      "COMER": 18
+     },
+     "estrategias": {
+      "(ninguna)": 209,
+      "S2:explorar:exploracion": 155,
+      "S1:alimentarse:sed": 18,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 2,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6008029,
+     "necesidad": "sed",
+     "pasos": 302,
+     "reentradas_en_la_vista": 0,
+     "latidos": 301,
+     "latidos_con_el_recurso_a_la_vista": 17,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 650,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 152,
+      "DORMIR": 70,
+      "MOVER": 69,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 221,
+      "S2:explorar:exploracion": 36,
+      "S1:alimentarse:hambre": 23,
+      "S2:recordar_comida:hambre": 16,
+      "S2:recordar_comida:sed": 3,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 40,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009003,
+     "necesidad": "hambre",
+     "pasos": 389,
+     "reentradas_en_la_vista": 0,
+     "latidos": 386,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 640,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 191,
+      "MOVER": 102,
+      "DORMIR": 70,
+      "COMER": 23
+     },
+     "estrategias": {
+      "(ninguna)": 260,
+      "S2:explorar:exploracion": 74,
+      "S1:alimentarse:sed": 36,
+      "S2:recordar_comida:hambre": 15,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 51,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009005,
+     "necesidad": "sed",
+     "pasos": 297,
+     "reentradas_en_la_vista": 1,
+     "latidos": 296,
+     "latidos_con_el_recurso_a_la_vista": 104,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 590,
+     "latidos_a_la_vista_con_nivel_a_cero": 80,
+     "verbos": {
+      "ESPERAR": 125,
+      "MOVER": 86,
+      "DORMIR": 70,
+      "COMER": 15
+     },
+     "estrategias": {
+      "(ninguna)": 194,
+      "S2:explorar:exploracion": 50,
+      "S1:alimentarse:hambre": 22,
+      "S2:recordar_comida:hambre": 18,
+      "S1:alimentarse:sed": 6,
+      "S1:sobresalto:seguridad": 3,
+      "S1:huir:seguridad": 2,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 72,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009010,
+     "necesidad": "sed",
+     "pasos": 303,
+     "reentradas_en_la_vista": 1,
+     "latidos": 302,
+     "latidos_con_el_recurso_a_la_vista": 9,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 865,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 147,
+      "MOVER": 75,
+      "DORMIR": 70,
+      "COMER": 10
+     },
+     "estrategias": {
+      "(ninguna)": 216,
+      "S2:explorar:exploracion": 54,
+      "S1:alimentarse:hambre": 16,
+      "S2:recordar_comida:hambre": 14,
+      "S2:refugiarse:cansancio": 1,
+      "S1:alimentarse:sed": 1
+     },
+     "casillas": 56,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009014,
+     "necesidad": "sed",
+     "pasos": 267,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 6,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 200,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 198,
+      "MOVER": 68,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 198,
+      "S2:explorar:exploracion": 68,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 55,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009022,
+     "necesidad": "sed",
+     "pasos": 268,
+     "reentradas_en_la_vista": 0,
+     "latidos": 267,
+     "latidos_con_el_recurso_a_la_vista": 10,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 750,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 149,
+      "MOVER": 106,
+      "COMER": 11,
+      "DORMIR": 1
+     },
+     "estrategias": {
+      "(ninguna)": 149,
+      "S2:explorar:exploracion": 71,
+      "S1:alimentarse:hambre": 44,
+      "S1:alimentarse:sed": 1,
+      "S2:recordar_comida:sed": 1,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 23,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009023,
+     "necesidad": "hambre",
+     "pasos": 308,
+     "reentradas_en_la_vista": 0,
+     "latidos": 307,
+     "latidos_con_el_recurso_a_la_vista": 15,
+     "latidos_dormida": 69,
+     "nivel_a_cero_desde_el_paso": 395,
+     "latidos_a_la_vista_con_nivel_a_cero": 0,
+     "verbos": {
+      "ESPERAR": 174,
+      "DORMIR": 70,
+      "MOVER": 62,
+      "COMER": 1
+     },
+     "estrategias": {
+      "(ninguna)": 243,
+      "S2:explorar:exploracion": 58,
+      "S1:alimentarse:sed": 5,
+      "S2:refugiarse:cansancio": 1
+     },
+     "casillas": 53,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    },
+    {
+     "sem_vida": 6009024,
+     "necesidad": "hambre",
+     "pasos": 58,
+     "reentradas_en_la_vista": 0,
+     "latidos": 56,
+     "latidos_con_el_recurso_a_la_vista": 56,
+     "latidos_dormida": 0,
+     "nivel_a_cero_desde_el_paso": 1160,
+     "latidos_a_la_vista_con_nivel_a_cero": 29,
+     "verbos": {
+      "MOVER": 38,
+      "ESPERAR": 15,
+      "COMER": 3
+     },
+     "estrategias": {
+      "S1:alimentarse:hambre": 38,
+      "(ninguna)": 15,
+      "S1:alimentarse:sed": 3
+     },
+     "casillas": 2,
+     "latidos_cambia_algo": 0,
+     "latidos_elecciones": 0
+    }
+   ]
+  }
+ }
+}

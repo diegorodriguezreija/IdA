@@ -1,0 +1,4 @@
+[panel] ablacion ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\ablacion\ida\__init__.py {'MemoriaTrabajo.ACTIVA': False, 'MemoriaEpisodica.ACTIVA': False, 'Alimentarse.GANANCIA_NETA': False}
+MiniGrid-KeyCorridorS3R3-v0: éxito 27.5 % (55/200, IC 95 % [21.8, 34.1]), recompensa media 0.117, pasos medios 243.055 (en éxitos 172.018), latidos medios 149.895, causas {'objetivo': 55, 'tiempo': 145}, latidos cortados 0, 3.27 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/minigrid/ablacion/KeyCorridorS3R3_90.json.gz
+[panel] vidas=200 cortados=0

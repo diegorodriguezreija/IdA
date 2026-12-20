@@ -1,0 +1,4 @@
+[panel] rama ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\rama\ida\__init__.py {'MemoriaTrabajo.ACTIVA': True, 'MemoriaEpisodica.ACTIVA': True, 'Alimentarse.GANANCIA_NETA': True}
+MiniGrid-ObstructedMaze-1Dl-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.913, pasos medios 27.72 (en éxitos 27.72), latidos medios 18.36, causas {'objetivo': 200}, latidos cortados 0, 3.698 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/minigrid/rama/ObstructedMaze-1Dl_91.json.gz
+[panel] vidas=200 cortados=0

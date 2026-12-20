@@ -1,0 +1,4 @@
+[panel] ablacion ida.__file__=C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\wt\ablacion\ida\__init__.py {'MemoriaTrabajo.ACTIVA': False, 'MemoriaEpisodica.ACTIVA': False, 'Alimentarse.GANANCIA_NETA': False}
+MiniGrid-UnlockPickup-v0: éxito 100.0 % (200/200, IC 95 % [98.1, 100.0]), recompensa media 0.913, pasos medios 27.91 (en éxitos 27.91), latidos medios 18.32, causas {'objetivo': 200}, latidos cortados 0, 3.723 ms/latido, error de posición máximo 0, correcciones 0
+Guardado en C:\Users\aline\AppData\Local\Temp\claude\s\503709228349\scratchpad\panel/minigrid/ablacion/UnlockPickup_92.json.gz
+[panel] vidas=200 cortados=0
