@@ -1,0 +1,27 @@
+{
+ "condicion": "sin_episodica",
+ "maximo_guardados": 0,
+ "cota": 256,
+ "almacenes": 180,
+ "valiosos_cerrados": 0,
+ "sin_ningun_repaso": 0,
+ "repasos_por_suceso_media": null,
+ "argumentos": [
+  "ejecutar",
+  "--prueba",
+  "respuesta_demorada_consolidacion",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "32",
+  "--vidas",
+  "180",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/845900249936/scratchpad/p4/sin_episodica/rds_ida_32.json"
+ ]
+}

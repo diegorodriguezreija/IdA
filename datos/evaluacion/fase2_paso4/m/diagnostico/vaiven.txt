@@ -1,0 +1,37 @@
+vida 1 ensayo 20 k=4 d=330 R=2: 51 latidos tras la última elección, 46 en vaivén, 49 giros sin avanzar; objetivos [('celda_-1_-1', 24), ('celda_-1_-3', 24), ('celda_0_-2', 2)]
+vida 2 ensayo 36 k=4 d=330 R=1: 52 latidos tras la última elección, 50 en vaivén, 52 giros sin avanzar; objetivos [('celda_1_-1', 26), ('celda_3_-1', 26)]
+vida 4 ensayo 21 k=4 d=4 R=2: 50 latidos tras la última elección, 48 en vaivén, 50 giros sin avanzar; objetivos [('celda_1_-1', 25), ('celda_3_-1', 25)]
+vida 4 ensayo 40 k=4 d=4 R=1: 53 latidos tras la última elección, 51 en vaivén, 53 giros sin avanzar; objetivos [('celda_0_-2', 27), ('celda_2_-2', 26)]
+vida 6 ensayo 29 k=4 d=4 R=2: 49 latidos tras la última elección, 47 en vaivén, 49 giros sin avanzar; objetivos [('celda_0_-2', 25), ('celda_2_-2', 24)]
+vida 6 ensayo 35 k=2 d=330 R=1: 26 latidos tras la última elección, 24 en vaivén, 26 giros sin avanzar; objetivos [('celda_-1_-1', 13), ('celda_-3_-1', 13)]
+vida 8 ensayo 22 k=4 d=4 R=1: 52 latidos tras la última elección, 50 en vaivén, 52 giros sin avanzar; objetivos [('celda_-1_-1', 26), ('celda_-3_-1', 26)]
+vida 8 ensayo 25 k=4 d=330 R=1: 52 latidos tras la última elección, 50 en vaivén, 52 giros sin avanzar; objetivos [('celda_-1_-1', 26), ('celda_-3_-1', 26)]
+vida 9 ensayo 26 k=2 d=330 R=1: 27 latidos tras la última elección, 25 en vaivén, 27 giros sin avanzar; objetivos [('celda_0_-2', 14), ('celda_-2_-2', 13)]
+vida 9 ensayo 40 k=4 d=330 R=3: 46 latidos tras la última elección, 44 en vaivén, 46 giros sin avanzar; objetivos [('celda_0_-2', 23), ('celda_0_-4', 23)]
+vida 11 ensayo 22 k=2 d=330 R=1: 27 latidos tras la última elección, 25 en vaivén, 27 giros sin avanzar; objetivos [('celda_0_-2', 14), ('celda_2_-2', 13)]
+vida 11 ensayo 25 k=2 d=330 R=1: 27 latidos tras la última elección, 25 en vaivén, 27 giros sin avanzar; objetivos [('celda_0_-2', 14), ('celda_2_-2', 13)]
+vida 12 ensayo 21 k=4 d=330 R=1: 53 latidos tras la última elección, 51 en vaivén, 53 giros sin avanzar; objetivos [('celda_0_-2', 27), ('celda_-2_-2', 26)]
+{'ensayos': 13, 'oscila en más de la mitad': 13}
+
+Detalle: vida 1, ensayo 20
+1476 1598 ('MOVER', 'celda_0_-2', ('left',)) alimentarse
+   lugares {'celda_0_-2': 0.576, 'celda_1_-1': 0.541} cosas {'caja_2_-2': 0.6, 'caja_-2_-2': 0.658, 'caja_-1_-3': 0.635, 'caja_0_-4': 0.632}
+   fuentes [((2, -2), 0.6), ((-2, -2), 0.658), ((-1, -3), 0.635), ((0, -4), 0.632), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715)] a la vista ['caja_2_-2', 'caja_-2_-2', 'caja_-1_-3', 'caja_0_-4']
+1477 1599 ('MOVER', 'celda_0_-2', ('forward',)) alimentarse
+   lugares {'celda_0_-2': 0.576, 'celda_1_-1': 0.541, 'celda_2_-2': 0.536} cosas {'caja_0_-4': 0.632, 'caja_-1_-3': 0.635, 'caja_-2_-2': 0.658, 'caja_-3_-1': 0.721, 'caja_-4_0': 0.639}
+   fuentes [((0, -4), 0.632), ((-1, -3), 0.635), ((-2, -2), 0.658), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715)] a la vista ['caja_0_-4', 'caja_-1_-3', 'caja_-2_-2', 'caja_-3_-1', 'caja_-4_0']
+1478 1600 ('MOVER', 'celda_-1_-2', ('forward',)) alimentarse
+   lugares {'celda_-1_-2': 0.617, 'celda_0_-3': 0.595, 'celda_0_-1': 0.586, 'celda_1_-2': 0.492} cosas {'caja_0_-4': 0.632, 'caja_-1_-3': 0.635, 'caja_-2_-2': 0.658, 'caja_-3_-1': 0.721, 'caja_-4_0': 0.639}
+   fuentes [((0, -4), 0.632), ((-1, -3), 0.635), ((-2, -2), 0.658), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715)] a la vista ['caja_0_-4', 'caja_-1_-3', 'caja_-2_-2', 'caja_-3_-1', 'caja_-4_0']
+1479 1601 ('MOVER', 'celda_-1_-1', ('left',)) alimentarse
+   lugares {'celda_-1_-1': 0.631, 'celda_0_-2': 0.553} cosas {'caja_-1_-3': 0.635, 'caja_-2_-2': 0.658, 'caja_-3_-1': 0.721, 'caja_-4_0': 0.639}
+   fuentes [((-1, -3), 0.635), ((-2, -2), 0.658), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715), ((0, -4), 0.632)] a la vista ['caja_-1_-3', 'caja_-2_-2', 'caja_-3_-1', 'caja_-4_0']
+1480 1603 ('MOVER', 'celda_-1_-3', ('right', 'right')) alimentarse
+   lugares {'celda_-1_-3': 0.635, 'celda_-1_-1': 0.631, 'celda_0_-2': 0.553} cosas {'caja_-2_-2': 0.658, 'caja_2_-2': 0.6, 'caja_-3_-1': 0.721, 'caja_-4_0': 0.639}
+   fuentes [((-2, -2), 0.658), ((2, -2), 0.6), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715), ((0, -4), 0.632), ((-1, -3), 0.635)] a la vista ['caja_-2_-2', 'caja_2_-2', 'caja_-3_-1', 'caja_-4_0']
+1481 1605 ('MOVER', 'celda_-1_-1', ('right', 'right')) alimentarse
+   lugares {'celda_-1_-1': 0.631, 'celda_0_-2': 0.553} cosas {'caja_-2_-2': 0.658, 'caja_-1_-3': 0.635, 'caja_2_-2': 0.6, 'caja_0_-4': 0.632}
+   fuentes [((-2, -2), 0.658), ((-1, -3), 0.635), ((2, -2), 0.6), ((0, -4), 0.632), ((-3, -1), 0.721), ((-4, 0), 0.639), ((4, 0), 0.715)] a la vista ['caja_-2_-2', 'caja_-1_-3', 'caja_2_-2', 'caja_0_-4']
+1482 1607 ('MOVER', 'celda_-1_-3', ('right', 'right')) alimentarse
+   lugares {'celda_-1_-3': 0.635, 'celda_-1_-1': 0.63, 'celda_0_-2': 0.553} cosas {'caja_-2_-2': 0.658, 'caja_2_-2': 0.6, 'caja_-3_-1': 0.72, 'caja_-4_0': 0.639}
+   fuentes [((-2, -2), 0.658), ((2, -2), 0.6), ((-3, -1), 0.72), ((-4, 0), 0.639), ((4, 0), 0.715), ((0, -4), 0.632), ((-1, -3), 0.635)] a la vista ['caja_-2_-2', 'caja_2_-2', 'caja_-3_-1', 'caja_-4_0']

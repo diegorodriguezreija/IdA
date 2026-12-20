@@ -1,0 +1,32 @@
+{
+ "condicion": "rama",
+ "maximo_guardados": 27,
+ "cota": 256,
+ "almacenes": 180,
+ "latidos_de_calma": 358900,
+ "repasos": 357470,
+ "repasos_de_no_valiosos": 0,
+ "sucesos_nulo": 9318,
+ "sucesos_valioso": 35268,
+ "valiosos_cerrados": 35268,
+ "sin_ningun_repaso": 497,
+ "repasos_por_suceso_media": 10.136,
+ "argumentos": [
+  "ejecutar",
+  "--prueba",
+  "respuesta_demorada_consolidacion",
+  "--mundo",
+  "minigrid",
+  "--agente",
+  "ida",
+  "--semilla",
+  "32",
+  "--vidas",
+  "180",
+  "--plazo-logico",
+  "40",
+  "--quiet",
+  "--salida",
+  "C:/Users/aline/AppData/Local/Temp/claude/s/845900249936/scratchpad/p4/rama/rds_ida_32.json"
+ ]
+}

@@ -1,0 +1,16 @@
+rds_ida_31 salida=0 en 3932 s
+rds_ida_31 salida=0 en 3949 s
+rds_ida_31 salida=0 en 3977 s
+rds_ida_32 salida=0 en 3927 s
+LOTE TERMINADO
+rds_ida_32 salida=0 en 3935 s
+LOTE TERMINADO
+rds_ida_32 salida=0 en 3973 s
+LOTE TERMINADO
+rds_ida_31 salida=0 en 1297 s
+rds_ida_32 salida=0 en 1290 s
+LOTE TERMINADO
+rds_ida_32 salida=0 en 3846 s
+LOTE TERMINADO
+rds_ida_31 salida=0 en 3839 s
+LOTE TERMINADO

@@ -1,0 +1,5 @@
+rama (rama): 2 procesos, 360 vidas; ocupación máxima 27 de 256; sucesos valiosos 70210, nulos 18536, dañinos 0; repasos 714905, de no valiosos 0; media por suceso valioso 10.18, sin ninguno 990 de 70210
+paso3 (rama): 2 procesos, 360 vidas; ocupación máxima 22 de 256; sucesos valiosos 68477, nulos 20737, dañinos 0; repasos 0, de no valiosos 0; media por suceso valioso 0.00, sin ninguno 0 de 0
+sin_episodica (sin_episodica): 2 procesos, 360 vidas; ocupación máxima 0 de 256; sucesos valiosos 0, nulos 0, dañinos 0; repasos 0, de no valiosos 0; media por suceso valioso 0.00, sin ninguno 0 de 0
+azar (azar): 2 procesos, 360 vidas; ocupación máxima 28 de 256; sucesos valiosos 69710, nulos 19179, dañinos 0; repasos 717497, de no valiosos 147487; media por suceso valioso 8.18, sin ninguno 13937 de 69710; elegidos 68947, no valiosos 13026
+ablacion (sin_repasos): 2 procesos, 120 vidas; ocupación máxima 22 de 256; sucesos valiosos 22763, nulos 6888, dañinos 0; repasos 0, de no valiosos 0; media por suceso valioso 0.00, sin ninguno 22763 de 22763

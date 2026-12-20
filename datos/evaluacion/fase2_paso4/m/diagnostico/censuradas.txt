@@ -1,0 +1,34 @@
+{"ensayo": 22, "previo": false, "k": 2, "d": 330, "cebadas": [4, 5], "previas": [7, 8], "intervalo": 4, "inicio": 1530, "recogidas": [{"pos": 4, "latencia": 3, "t": 1540, "latido": 1389}, {"pos": 5, "latencia": 5, "t": 1542, "latido": 1390}], "anulado": false, "inicio_muestra": 1537, "fin_muestra": 1543, "dur_muestra": 6, "inicio_respuesta": 1876, "elecciones": [{"pos": 5, "acierto": true, "latencia": 5, "t": 1881}], "m": 1, "H": 1, "R": 1, "errores": 0, "censurada": true, "omision": false, "fin_respuesta": "ventana", "demora_efectiva": {"4": 341, "5": 339}, "demora_real": 333, "valor_W": 0.8506, "clase": "W", "con_sucesos": true, "sucesos": [{"pos": 5, "valioso": true, "comida": true, "inicio": 1546, "a_la_vista": true, "valor_X": 0.4229, "latencia": 5, "t": 1551}, {"pos": 6, "valioso": true, "comida": true, "inicio": 1555, "a_la_vista": true, "valor_X": 0.5933, "latencia": 7, "t": 1562}, {"pos": 3, "valioso": true, "comida": true, "inicio": 1566, "a_la_vista": true, "valor_X": 0.6326, "latencia": 5, "t": 1571}, {"pos": 7, "valioso": true, "comida": true, "inicio": 1575, "a_la_vista": true, "valor_X": 0.6647, "latencia": 6, "t": 1581}, {"pos": 8, "valioso": false, "comida": true, "inicio": 1585, "a_la_vista": true, "valor_X": 0.6971, "latencia": 4, "t": 1589}, {"pos": 2, "valioso": false, "comida": true, "inicio": 1593, "a_la_vista": true, "valor_X": 0.3608, "latencia": 7, "t": 1600}, {"pos": 4, "valioso": true, "comida": true, "inicio": 1604, "a_la_vista": true, "valor_X": 0.2123, "latencia": 9, "t": 1613}], "fin_sucesos": 1614, "valiosos": 5, "mantenimientos": [{"t": 1544, "antes": 20.08}, {"t": 1602, "antes": 18.96}, {"t": 1652, "antes": 18.32}, {"t": 1702, "antes": 18.0}, {"t": 1752, "antes": 18.0}, {"t": 1802, "antes": 18.0}, {"t": 1852, "antes": 18.0}], "fijacion_ensayo": {"antes": 20.32, "despues": 20.0}, "traslado_muestra": 3, "w_a_la_vista_muestra": 2, "acceso_muestra": {"4": 3, "5": 3}, "valor_W_muestra": 0.8299, "latidos_muestra": {"estrategia": {"seguir_en_movimiento": 1, "alimentarse": 4}, "primitiva": {"MOVER": 4, "COMER": 1}}, "traslado_respuesta": 3, "fijacion_respuesta": {"antes": 19.04, "despues": 20.0}, "acceso_respuesta": {"5": 5, "6": 5}, "w_a_la_vista_respuesta": 9, "latido_respuesta": 1702}
+== rama vidas con censura 261
+2,330,+ censuradas 82 K_R 0.857 | no cens. 1320 K_R 1.167 | elecciones en las cens. {1: 82}
+2,330,0 censuradas 66 K_R 0.857 | no cens. 1339 K_R 1.152 | elecciones en las cens. {1: 66}
+2,4,+ censuradas 56 K_R 0.857 | no cens. 1347 K_R 1.223 | elecciones en las cens. {1: 56}
+2,4,0 censuradas 27 K_R 0.857 | no cens. 1392 K_R 1.539 | elecciones en las cens. {1: 27}
+4,330,+ censuradas 106 K_R 1.340 | no cens. 1303 K_R 1.373 | elecciones en las cens. {2: 43, 1: 43, 3: 20}
+4,4,+ censuradas 123 K_R 0.898 | no cens. 1293 K_R 1.643 | elecciones en las cens. {2: 41, 1: 77, 3: 5}
+por tramo [((False, 2), 682), ((False, 3), 1991), ((False, 4), 2007), ((False, 5), 1992), ((False, 6), 1322), ((True, 2), 21), ((True, 3), 118), ((True, 4), 110), ((True, 5), 122), ((True, 6), 89)]
+{(False,): 10.4, (True,): 7.1}
+0 {}
+1 {}
+== azar vidas con censura 216
+2,330,+ censuradas 38 K_R 0.857 | no cens. 1360 K_R 1.093 | elecciones en las cens. {1: 38}
+2,330,0 censuradas 65 K_R 0.857 | no cens. 1348 K_R 0.789 | elecciones en las cens. {1: 65}
+2,4,+ censuradas 56 K_R 0.857 | no cens. 1337 K_R 1.232 | elecciones en las cens. {1: 56}
+2,4,0 censuradas 17 K_R 0.857 | no cens. 1389 K_R 1.548 | elecciones en las cens. {1: 17}
+4,330,+ censuradas 67 K_R 1.242 | no cens. 1351 K_R 1.380 | elecciones en las cens. {1: 31, 3: 11, 2: 25}
+4,4,+ censuradas 98 K_R 1.024 | no cens. 1317 K_R 1.619 | elecciones en las cens. {2: 37, 1: 54, 3: 7}
+por tramo [((False, 2), 686), ((False, 3), 2029), ((False, 4), 2014), ((False, 5), 2022), ((False, 6), 1351), ((True, 2), 19), ((True, 3), 83), ((True, 4), 93), ((True, 5), 90), ((True, 6), 56)]
+{(False,): 10.5, (True,): 6.9}
+0 {}
+1 {}
+== paso3 vidas con censura 12
+2,330,+ censuradas 0 K_R nan | no cens. 1386 K_R -0.003 | elecciones en las cens. {}
+2,330,0 censuradas 0 K_R nan | no cens. 1391 K_R 1.069 | elecciones en las cens. {}
+2,4,+ censuradas 0 K_R nan | no cens. 1378 K_R 1.418 | elecciones en las cens. {}
+2,4,0 censuradas 12 K_R 0.857 | no cens. 1384 K_R 1.579 | elecciones en las cens. {1: 12}
+4,330,+ censuradas 0 K_R nan | no cens. 1418 K_R -0.010 | elecciones en las cens. {}
+4,4,+ censuradas 0 K_R nan | no cens. 1420 K_R 2.241 | elecciones en las cens. {}
+por tramo [((False, 2), 699), ((False, 3), 2092), ((False, 4), 2089), ((False, 5), 2103), ((False, 6), 1394), ((True, 2), 2), ((True, 3), 4), ((True, 4), 2), ((True, 5), 3), ((True, 6), 1)]
+{(False,): 11.8, (True,): 9.2}
+0 {}
+1 {}

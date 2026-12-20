@@ -1,0 +1,12 @@
+medido               semillas (31, 32): 356 vidas, +1.2672, mediana +1.314, p (1,25) 0.693
+medido               semillas (31,): 177 vidas, +1.3110, mediana +1.321, p (1,25) 0.129
+medido               semillas (32,): 179 vidas, +1.2238, mediana +1.274, p (1,25) 0.336
+imputado             semillas (31, 32): 356 vidas, +1.3098, mediana +1.321, p (1,25) 0.00636
+imputado             semillas (31,): 177 vidas, +1.3555, mediana +1.336, p (1,25) 0.00101
+imputado             semillas (32,): 179 vidas, +1.2646, mediana +1.314, p (1,25) 0.607
+cota superior        semillas (31, 32): 356 vidas, +1.4005, mediana +1.457, p (1,25) 2.65e-09
+cota superior        semillas (31,): 177 vidas, +1.4507, mediana +1.471, p (1,25) 7.35e-08
+cota superior        semillas (32,): 179 vidas, +1.3508, mediana +1.329, p (1,25) 0.00315
+sin los censurados   semillas (31, 32): 356 vidas, +1.2738, mediana +1.307, p (1,25) 0.354
+sin los censurados   semillas (31,): 177 vidas, +1.3147, mediana +1.314, p (1,25) 0.0686
+sin los censurados   semillas (32,): 179 vidas, +1.2335, mediana +1.271, p (1,25) 0.591

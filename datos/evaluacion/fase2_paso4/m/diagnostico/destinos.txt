@@ -1,0 +1,51 @@
+== rama
+2,330,+ 1402 omis 0 cens 82 R/k 0.628 {'acierto': 1.255, 'previa': 0.397, 'valioso': 0.143, 'ninguno': 0.09, 'vacio': 0.056}
+2,330,0 1405 omis 0 cens 66 R/k 0.623 {'acierto': 1.246, 'previa': 0.413, 'ninguno': 0.294}
+2,4,+ 1403 omis 0 cens 56 R/k 0.654 {'acierto': 1.307, 'previa': 0.399, 'valioso': 0.152, 'ninguno': 0.052, 'vacio': 0.05}
+2,4,0 1419 omis 0 cens 27 R/k 0.792 {'acierto': 1.586, 'previa': 0.297, 'ninguno': 0.097}
+4,330,+ 1409 omis 0 cens 106 R/k 0.452 {'acierto': 2.539, 'previa': 0.569, 'valioso': 0.373, 'vacio': 0.157, 'ninguno': 0.153}
+4,4,+ 1416 omis 0 cens 123 R/k 0.495 {'acierto': 2.528, 'previa': 0.567, 'valioso': 0.355, 'vacio': 0.156, 'ninguno': 0.148}
+   acierto ('2,330,+', 'limpia') 0.622 2176
+   acierto ('2,330,+', 'vacio en la cebada') 0.648 628
+   acierto ('2,330,0', 'limpia') 0.623 2810
+   acierto ('2,4,+', 'limpia') 0.648 2186
+   acierto ('2,4,+', 'vacio en la cebada') 0.674 620
+   acierto ('2,4,0', 'limpia') 0.793 2838
+   acierto ('4,330,+', 'limpia') 0.636 4328
+   acierto ('4,330,+', 'vacio en la cebada') 0.631 1308
+   acierto ('4,4,+', 'limpia') 0.635 4432
+   acierto ('4,4,+', 'vacio en la cebada') 0.622 1232
+== azar
+2,330,+ 1398 omis 0 cens 38 R/k 0.601 {'acierto': 1.202, 'previa': 0.441, 'valioso': 0.173, 'ninguno': 0.093, 'vacio': 0.063}
+2,330,0 1413 omis 0 cens 65 R/k 0.472 {'acierto': 0.983, 'previa': 0.565, 'ninguno': 0.404}
+2,4,+ 1393 omis 0 cens 56 R/k 0.658 {'acierto': 1.315, 'previa': 0.384, 'valioso': 0.154, 'vacio': 0.054, 'ninguno': 0.053}
+2,4,0 1406 omis 1 cens 17 R/k 0.799 {'acierto': 1.599, 'previa': 0.29, 'ninguno': 0.097}
+4,330,+ 1418 omis 0 cens 67 R/k 0.453 {'acierto': 2.525, 'previa': 0.579, 'valioso': 0.417, 'vacio': 0.172, 'ninguno': 0.168}
+4,4,+ 1415 omis 0 cens 98 R/k 0.495 {'acierto': 2.531, 'previa': 0.563, 'valioso': 0.399, 'ninguno': 0.16, 'vacio': 0.16}
+   acierto ('2,330,+', 'limpia') 0.602 2176
+   acierto ('2,330,+', 'vacio en la cebada') 0.600 620
+   acierto ('2,330,0', 'limpia') 0.492 2826
+   acierto ('2,4,+', 'limpia') 0.660 2176
+   acierto ('2,4,+', 'vacio en la cebada') 0.649 610
+   acierto ('2,4,0', 'limpia') 0.799 2812
+   acierto ('4,330,+', 'limpia') 0.625 4352
+   acierto ('4,330,+', 'vacio en la cebada') 0.652 1320
+   acierto ('4,4,+', 'limpia') 0.634 4425
+   acierto ('4,4,+', 'vacio en la cebada') 0.629 1235
+== paso3
+2,330,+ 1386 omis 0 cens 0 R/k 0.124 {'valioso': 0.549, 'previa': 0.525, 'acierto': 0.444, 'ninguno': 0.263, 'vacio': 0.219}
+2,330,0 1391 omis 0 cens 0 R/k 0.593 {'acierto': 1.185, 'ninguno': 0.55, 'previa': 0.265}
+2,4,+ 1378 omis 0 cens 0 R/k 0.745 {'acierto': 1.491, 'previa': 0.336, 'valioso': 0.099, 'ninguno': 0.038, 'vacio': 0.036}
+2,4,0 1396 omis 1 cens 12 R/k 0.813 {'acierto': 1.627, 'previa': 0.244, 'ninguno': 0.12}
+4,330,+ 1418 omis 0 cens 0 R/k 0.164 {'acierto': 1.736, 'valioso': 0.879, 'previa': 0.635, 'ninguno': 0.406, 'vacio': 0.333}
+4,4,+ 1420 omis 0 cens 0 R/k 0.633 {'acierto': 2.951, 'previa': 0.414, 'valioso': 0.329, 'ninguno': 0.172, 'vacio': 0.135}
+   acierto ('2,330,+', 'limpia') 0.220 2152
+   acierto ('2,330,+', 'vacio en la cebada') 0.227 620
+   acierto ('2,330,0', 'limpia') 0.593 2782
+   acierto ('2,4,+', 'limpia') 0.741 2148
+   acierto ('2,4,+', 'vacio en la cebada') 0.762 608
+   acierto ('2,4,0', 'limpia') 0.813 2792
+   acierto ('4,330,+', 'limpia') 0.437 4352
+   acierto ('4,330,+', 'vacio en la cebada') 0.423 1320
+   acierto ('4,4,+', 'limpia') 0.740 4443
+   acierto ('4,4,+', 'vacio en la cebada') 0.730 1237
