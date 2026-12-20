@@ -188,6 +188,12 @@ class EntornoPradera:
         self._vistos_antes_del_recorrido: Set[str] = set()
         self._arbustos_vistos_en_vida: Set[str] = set()
         self._paso_mancha_agotada: Optional[int] = None
+        self._paso_ultimo_trago: Optional[int] = None
+        self._paso_ultima_baya: Optional[int] = None
+        self._agua_visible_previo: bool = False
+        self._baya_visible_previo: bool = False
+        self._agua_entradas_tras_trago: int = 0
+        self._baya_entradas_tras_baya: int = 0
 
     # --- ciclo de día y noche ------------------------------------------------
     def paso_del_dia(self) -> int:
@@ -238,6 +244,12 @@ class EntornoPradera:
         self._arbustos_vistos_en_vida = set(visibles_inicio)
         self._vistos_antes_del_recorrido = set(visibles_inicio)
         self._paso_mancha_agotada = None
+        self._paso_ultimo_trago = None
+        self._paso_ultima_baya = None
+        self._agua_visible_previo = self._hay_agua_en_ventana()
+        self._baya_visible_previo = self._hay_baya_en_ventana()
+        self._agua_entradas_tras_trago = 0
+        self._baya_entradas_tras_baya = 0
         self.registro = {
             "pasos": 0,
             "pasos_despierta": 0,
@@ -255,6 +267,9 @@ class EntornoPradera:
             "gasto_alimentacion_despierta": 0,
             "gasto_alimentacion_dormida": 0,
             "suma_alimentacion_despierta": 0,
+            "paso_ultimo_trago": None,
+            "paso_ultima_baya": None,
+            "muerte_necesidad": None,
             "causa_muerte": None,
         }
 
@@ -511,6 +526,29 @@ class EntornoPradera:
                 vis.add(a.id)
         return vis
 
+    def _hay_agua_en_ventana(self) -> bool:
+        if self.dormido:
+            return False
+        r = self.radio_vista()
+        px, py = self.pos
+        for x in range(max(0, px - r), min(self.lado, px + r + 1)):
+            col = self.terreno[x]
+            for y in range(max(0, py - r), min(self.lado, py + r + 1)):
+                if col[y] in (RIO, VADO):
+                    return True
+        return False
+
+    def _hay_baya_en_ventana(self) -> bool:
+        if self.dormido:
+            return False
+        r = self.radio_vista()
+        px, py = self.pos
+        for pos, a in self.arbustos.items():
+            if abs(pos[0] - px) <= r and abs(pos[1] - py) <= r:
+                if a.bayas(self.paso, self.reposicion) > 0:
+                    return True
+        return False
+
     def _mancha_agotada(self, mancha_id: int) -> bool:
         return all(a.bayas(self.paso, self.reposicion) == 0 for a in self.manchas[mancha_id])
 
@@ -582,12 +620,19 @@ class EntornoPradera:
                             self._arbustos_vistos_en_vida.update(visibles_ahora)
                             self._visibles_al_partir = set(visibles_ahora)
                             self._vistos_antes_del_recorrido = set(self._arbustos_vistos_en_vida)
+                            # Seguimiento post-última-baya
+                            self._paso_ultima_baya = self.paso + 1
+                            self._baya_entradas_tras_baya = 0
+                            self._baya_visible_previo = self._hay_baya_en_ventana()
                         else:
                             self.registro["interacciones_arbusto_vacio"] += 1
                     elif self.terreno[delante[0]][delante[1]] == RIO:
                         bebio = True
                         self.agua = min(MAX_NECESIDAD, self.agua + 1)
                         self.registro["tragos_bebidos"] += 1
+                        self._paso_ultimo_trago = self.paso + 1
+                        self._agua_entradas_tras_trago = 0
+                        self._agua_visible_previo = True
             elif accion == "sleep":
                 if self.energia < MAX_NECESIDAD:
                     self.dormido = True
@@ -619,10 +664,46 @@ class EntornoPradera:
         if estaba_despierta:
             self.registro["suma_alimentacion_despierta"] += self.comida
 
-        # 5. Límite de pasos
+        # 5. Límite de pasos y registro post-último-recurso
         if not self.terminado and self.paso >= self.longitud:
             self.terminado = True
 
+        # Actualizar re-entradas en la ventana desde el último trago / última baya
+        if not bebio and self._paso_ultimo_trago is not None:
+            agua_vis = self._hay_agua_en_ventana()
+            if agua_vis and not self._agua_visible_previo:
+                self._agua_entradas_tras_trago += 1
+            self._agua_visible_previo = agua_vis
+        if not comio and self._paso_ultima_baya is not None:
+            baya_vis = self._hay_baya_en_ventana()
+            if baya_vis and not self._baya_visible_previo:
+                self._baya_entradas_tras_baya += 1
+            self._baya_visible_previo = baya_vis
+
+        self.registro["paso_ultimo_trago"] = self._paso_ultimo_trago
+        self.registro["paso_ultima_baya"] = self._paso_ultima_baya
+        if self.causa_muerte == "sed":
+            self.registro["muerte_necesidad"] = {
+                "necesidad": "sed",
+                "pasos_desde_ultimo": (
+                    (self.paso - self._paso_ultimo_trago) if self._paso_ultimo_trago is not None else "nunca"
+                ),
+                "volvio_a_entrar": (
+                    (self._agua_entradas_tras_trago > 0) if self._paso_ultimo_trago is not None else False
+                ),
+                "entradas_ventana": self._agua_entradas_tras_trago if self._paso_ultimo_trago is not None else 0,
+            }
+        elif self.causa_muerte == "hambre":
+            self.registro["muerte_necesidad"] = {
+                "necesidad": "hambre",
+                "pasos_desde_ultimo": (
+                    (self.paso - self._paso_ultima_baya) if self._paso_ultima_baya is not None else "nunca"
+                ),
+                "volvio_a_entrar": (
+                    (self._baya_entradas_tras_baya > 0) if self._paso_ultima_baya is not None else False
+                ),
+                "entradas_ventana": self._baya_entradas_tras_baya if self._paso_ultima_baya is not None else 0,
+            }
         self.registro["causa_muerte"] = self.causa_muerte
         return {"avance": avance, "mordido": mordido, "comio": comio, "bebio": bebio}
 

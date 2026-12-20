@@ -605,3 +605,83 @@ def test_manual_pradera() -> None:
     m_sin = MundoPradera(manual=False)
     assert m_sin.manual() == {}
     assert Memoria().aplicar_manual(m_sin.manual()) == 0
+
+
+def test_registro_entre_ultimo_recurso_y_muerte() -> None:
+    """Encargo 38 (paso 2): pasos desde último trago/baya hasta muerte y re-entradas en la ventana."""
+    # Caso 1: muerte por sed tras beber, saliendo y volviendo a meter el río en la ventana 2 veces
+    env = _entorno_plano(LLANURA)
+    env.paso = 0
+    env.terreno[41][40] = RIO
+    env.pos = (40, 40)
+    env.orientacion = (1, 0)
+    env.agua = 5
+    env.comida = 9
+    env.energia = 9
+    env.salud = 1
+
+    assert env.step("do")["bebio"] is True   # paso 1: último trago
+    assert env.registro["paso_ultimo_trago"] == 1
+
+    # Alejarse 5 casillas al oeste (río en x=41 sale de radio 4 al llegar a x=36) y volver 2 veces
+    for _ in range(2):
+        for _ in range(5):
+            env.step("move_left")   # llega a x=35 (dist 6 > 4 -> fuera de vista)
+        for _ in range(5):
+            env.step("move_right")  # vuelve a x=40 (dist 1 <= 4 -> entra en vista)
+
+    # Forzar sed a 0 y dejar morir de sed en 10 pasos
+    env.agua = 0
+    env._acc_dano = 0
+    for _ in range(10):
+        env.step("noop")
+    assert env.terminado is True
+    assert env.causa_muerte == "sed"
+    mn = env.registro["muerte_necesidad"]
+    assert mn == {
+        "necesidad": "sed",
+        "pasos_desde_ultimo": env.paso - 1,
+        "volvio_a_entrar": True,
+        "entradas_ventana": 2,
+    }
+
+    # Caso 2: muerte por sed sin haber bebido nunca -> "nunca"
+    env2 = _entorno_plano(LLANURA)
+    env2.pos = (40, 40)
+    env2.agua = 0
+    env2.salud = 1
+    env2._acc_dano = 0
+    for _ in range(10):
+        env2.step("noop")
+    assert env2.causa_muerte == "sed"
+    assert env2.registro["muerte_necesidad"] == {
+        "necesidad": "sed",
+        "pasos_desde_ultimo": "nunca",
+        "volvio_a_entrar": False,
+        "entradas_ventana": 0,
+    }
+
+    # Caso 3: muerte por hambre tras comer, sin volver a ver bayas
+    env3 = _entorno_plano(LLANURA)
+    env3.paso = 0
+    arb = Arbusto(id="arbusto_1", pos=(41, 40), mancha_id=0, bayas_ref=5, paso_ref=0)
+    env3.arbustos = {arb.pos: arb}
+    env3.manchas = {0: [arb]}
+    env3.pos = (40, 40)
+    env3.orientacion = (1, 0)
+    env3.comida = 5
+    env3.salud = 1
+    assert env3.step("do")["comio"] is True   # paso 1: última baya
+    for _ in range(6):
+        env3.step("move_left")   # sale de vista y no vuelve
+    env3.comida = 0
+    env3._acc_dano = 0
+    for _ in range(10):
+        env3.step("noop")
+    assert env3.causa_muerte == "hambre"
+    assert env3.registro["muerte_necesidad"] == {
+        "necesidad": "hambre",
+        "pasos_desde_ultimo": env3.paso - 1,
+        "volvio_a_entrar": False,
+        "entradas_ventana": 0,
+    }
