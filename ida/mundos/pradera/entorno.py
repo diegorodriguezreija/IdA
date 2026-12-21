@@ -188,7 +188,7 @@ class EntornoPradera:
         self._visibles_al_partir: Set[str] = set()
         self._vistos_antes_del_recorrido: Set[str] = set()
         self._arbustos_vistos_en_vida: Set[str] = set()
-        self._paso_mancha_agotada: Optional[int] = None
+        self._ultimo_bocado: Optional[Tuple[int, str, bool]] = None   # (paso, arbusto, si quedó vacío)
         self._paso_ultimo_trago: Optional[int] = None
         self._paso_ultima_baya: Optional[int] = None
         self._agua_visible_previo: bool = False
@@ -244,7 +244,7 @@ class EntornoPradera:
         self._visibles_al_partir = set(visibles_inicio)
         self._arbustos_vistos_en_vida = set(visibles_inicio)
         self._vistos_antes_del_recorrido = set(visibles_inicio)
-        self._paso_mancha_agotada = None
+        self._ultimo_bocado = None
         self._paso_ultimo_trago = None
         self._paso_ultima_baya = None
         self._agua_visible_previo = self._hay_agua_en_ventana()
@@ -552,9 +552,6 @@ class EntornoPradera:
                     return True
         return False
 
-    def _mancha_agotada(self, mancha_id: int) -> bool:
-        return all(a.bayas(self.paso, self.reposicion) == 0 for a in self.manchas[mancha_id])
-
     # --- paso del entorno ----------------------------------------------------
     def step(self, accion: str) -> Dict[str, Any]:
         """Ejecuta una acción primitiva y avanza el mundo 1 paso."""
@@ -610,14 +607,14 @@ class EntornoPradera:
                                     }
                                 )
                                 self._ultimo_arbusto_comido = arb.id
-                            # Tiempo hasta la siguiente comida tras agotar una mancha
-                            if self._paso_mancha_agotada is not None:
-                                self.registro["tiempos_siguiente_comida"].append(
-                                    (self.paso + 1) - self._paso_mancha_agotada
-                                )
-                                self._paso_mancha_agotada = None
-                            if self._mancha_agotada(arb.mancha_id):
-                                self._paso_mancha_agotada = self.paso + 1
+                            # Tiempo hasta la siguiente comida (encargo 44, decisión 4): desde el último bocado en un
+                            # arbusto hasta el primer bocado en otro distinto, o en el mismo tras reponerse (el bocado
+                            # anterior lo dejó vacío). Los bocados seguidos en un arbusto que no se vacía no cuentan.
+                            if self._ultimo_bocado is not None:
+                                paso_b, id_b, vacio_b = self._ultimo_bocado
+                                if arb.id != id_b or vacio_b:
+                                    self.registro["tiempos_siguiente_comida"].append((self.paso + 1) - paso_b)
+                            self._ultimo_bocado = (self.paso + 1, arb.id, arb.bayas(self.paso, self.reposicion) == 0)
                             # Nuevo inicio de recorrido tras la última comida
                             visibles_ahora = self._arbustos_visibles_ids()
                             self._arbustos_vistos_en_vida.update(visibles_ahora)

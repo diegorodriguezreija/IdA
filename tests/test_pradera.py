@@ -734,37 +734,36 @@ def test_visitas_en_vano_distinguen_lo_recordado() -> None:
     assert tipos == ["a_la_vista", "descubrimiento"]
 
 
-def test_tiempo_hasta_la_siguiente_comida_con_una_mancha_de_varios_arbustos() -> None:
-    """Encargo 43, A.2 (guionizado, sin IdA): el registro del tiempo hasta la siguiente comida funciona con una mancha de
-    varios arbustos, como las del mapa (3 a 6): solo cuenta cuando los arbustos de la mancha están todos vacíos a la vez,
-    y no antes."""
+def test_tiempo_hasta_la_siguiente_comida_entre_arbustos_y_tras_reponerse() -> None:
+    """Encargo 44, decisión 4 (guionizado, sin IdA): el tiempo hasta la siguiente comida va desde el último bocado en un
+    arbusto hasta el primer bocado en otro distinto, o en el mismo tras reponerse. Los bocados seguidos en un arbusto que
+    no se vacía son la misma visita y no cuentan."""
     env = _entorno_plano(LLANURA)
     env.paso = 0
-    env.comida = 5
+    env.comida = 2
     env.agua = env.energia = env.salud = 9
     env._acc_hambre = env._acc_sed = env._acc_energia_baja = 0
-    m0 = [Arbusto(id=f"arbusto_{i}", pos=p, mancha_id=0, bayas_ref=1, paso_ref=0)
-          for i, p in enumerate(((40, 41), (41, 40), (39, 40)))]
-    lejos = Arbusto(id="arbusto_9", pos=(60, 40), mancha_id=1, bayas_ref=5, paso_ref=0)
-    env.arbustos = {a.pos: a for a in (*m0, lejos)}
-    env.manchas = {0: list(m0), 1: [lejos]}
+    a = Arbusto(id="arbusto_a", pos=(40, 41), mancha_id=0, bayas_ref=2, paso_ref=0)   # abajo, 2 bayas
+    b = Arbusto(id="arbusto_b", pos=(41, 40), mancha_id=0, bayas_ref=3, paso_ref=0)   # a la derecha, 3 bayas
+    env.arbustos = {a.pos: a, b.pos: b}
+    env.manchas = {0: [a, b]}
     env.pos = (40, 40)
     env.orientacion = (0, 1)
-    assert env.step("do")["comio"] is True                 # (40, 41) vacío; quedan 2 arbustos con bayas en la mancha
-    env.step("move_right")                                 # gira hacia (41, 40) sin pisarlo
-    assert env.step("do")["comio"] is True
-    assert env.registro["tiempos_siguiente_comida"] == [] and env._paso_mancha_agotada is None
-    env.step("move_left")                                  # gira hacia (39, 40)
-    assert env.step("do")["comio"] is True                 # el último: la mancha queda agotada
-    agotada = env.paso
-    assert env._paso_mancha_agotada == agotada
-    env.step("move_right")                                 # gira hacia (41, 40), vacío
-    env.step("move_up")                                    # (40, 39)
-    for _ in range(20):                                    # rodea la mancha hasta (59, 40)
-        env.step("move_right") if env.pos[0] < 59 else env.step("move_down")
-    while env.pos[1] < 40:
-        env.step("move_down")
-    assert env.pos == (59, 40)
-    env.step("move_right")                                 # gira hacia el arbusto lejano
-    assert env.step("do")["comio"] is True
-    assert env.registro["tiempos_siguiente_comida"] == [env.paso - agotada]
+    assert env.step("do")["comio"] is True                 # a: queda 1
+    assert env.step("do")["comio"] is True                 # a: vacío; bocados seguidos en el mismo: no cuenta
+    assert env.registro["tiempos_siguiente_comida"] == []
+    ultimo_a = env.paso
+    env.step("noop")
+    env.step("move_right")                                 # gira hacia b sin pisarlo
+    assert env.step("do")["comio"] is True                 # otro arbusto: cuenta desde el último bocado en a
+    t1 = env.paso - ultimo_a
+    assert env.registro["tiempos_siguiente_comida"] == [t1] and t1 == 3
+    assert env.step("do")["comio"] is True                 # b sigue con bayas: la misma visita, no cuenta
+    assert len(env.registro["tiempos_siguiente_comida"]) == 1
+    assert env.step("do")["comio"] is True                 # b: vacío
+    vacio_b = env.paso
+    assert env.step("do")["comio"] is False                # vacío: no hay bocado
+    while b.bayas(env.paso, env.reposicion) == 0:          # espera a que b reponga
+        env.step("noop")
+    assert env.step("do")["comio"] is True                 # el mismo arbusto tras reponerse: cuenta
+    assert env.registro["tiempos_siguiente_comida"] == [t1, env.paso - vacio_b]
