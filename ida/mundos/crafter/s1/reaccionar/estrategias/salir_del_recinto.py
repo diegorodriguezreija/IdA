@@ -23,6 +23,19 @@ class SalirDelRecinto(ConPropuestas):
     cualquier_impulso = True
     prioridad = 60
 
+    # Fase 3 (salir-seguro, D21(2)): interruptor de ablación y parámetro ecológico (luz mínima para abandonar
+    # un refugio, heredable en la fase 4; muchas presas esperan a luz plena cuando se retiran los depredadores).
+    SALIR_SEGURO = True
+    LUZ_MINIMA_SALIDA = 0.85
+    DEFICIT_EMERGENCIA = 0.90
+
+    @staticmethod
+    def _luz(ctx: Contexto) -> Optional[float]:
+        amb = ctx.onda.ev("Ambiente").get("ambiente")
+        if amb is None or "luz" not in amb.carga:
+            return None
+        return float(amb.carga["luz"])
+
     @staticmethod
     def _deficit(ctx: Contexto, impulso: str) -> Optional[float]:
         fuera = {n.nombre for n in ctx.perfil.necesidades if n.rasgo} - {COBIJO}
@@ -37,7 +50,14 @@ class SalirDelRecinto(ConPropuestas):
         if r is None or not r.carga["dentro"] or not r.carga["abrir"] or deficit is None:
             return False
         cobijo, _, _ = Proteger._intensidades(ctx)
-        return deficit > max(cobijo, riesgo_exterior(ctx))
+        riesgo = riesgo_exterior(ctx)
+        if self.SALIR_SEGURO and deficit < self.DEFICIT_EMERGENCIA:
+            if riesgo > 0.0:
+                return False
+            luz = self._luz(ctx)
+            if luz is not None and luz < self.LUZ_MINIMA_SALIDA:
+                return False
+        return deficit > max(cobijo, riesgo)
 
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
         r = recinto(ctx)

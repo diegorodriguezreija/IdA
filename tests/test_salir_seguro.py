@@ -76,3 +76,39 @@ def test_reproduccion_no_salir_al_amanecer_con_luz_insuficiente() -> None:
     ctx = _ctx_en_refugio(luz=0.71, deficit_hambre=0.50, cobijo=0.29, peligro=0.0)
     est = SalirDelRecinto()
     assert est.elegible(ctx, "hambre", 0.50) is False
+
+
+def test_sale_con_luz_plena_y_sin_peligro() -> None:
+    """Con luz plena (>= 0,85) y sin peligro exterior, ``SalirDelRecinto`` es elegible y propone abrir."""
+    ctx = _ctx_en_refugio(luz=0.88, deficit_hambre=0.50, cobijo=0.12, peligro=0.0)
+    est = SalirDelRecinto()
+    assert est.elegible(ctx, "hambre", 0.50) is True
+    props = est.actuar(ctx, Pieza(id="e_salir", tipo="Estrategia", carga={"impulso": "hambre"}))
+    assert props and props[0].verbo == Verbo.COGER
+    assert props[0].objetivo == "piedra_1_0"
+
+
+def test_no_sale_con_peligro_exterior_ni_a_plena_luz() -> None:
+    """Con peligro exterior por encima del umbral de miedo, no sale aunque ya haya luz plena."""
+    ctx = _ctx_en_refugio(luz=0.95, deficit_hambre=0.60, cobijo=0.05, peligro=0.75)
+    est = SalirDelRecinto()
+    assert est.elegible(ctx, "hambre", 0.60) is False
+
+
+def test_emergencia_vital_permite_salir_con_poca_luz() -> None:
+    """Con déficit extremo (>= 0,90), permite abrir para no morir encerrado."""
+    ctx = _ctx_en_refugio(luz=0.71, deficit_hambre=0.95, cobijo=0.29, peligro=0.0)
+    est = SalirDelRecinto()
+    assert est.elegible(ctx, "hambre", 0.95) is True
+
+
+def test_interruptor_apagado_reproduce_main() -> None:
+    """Con ``SALIR_SEGURO = False``, vuelve a abrir al amanecer como en ``main``."""
+    previo = SalirDelRecinto.SALIR_SEGURO
+    SalirDelRecinto.SALIR_SEGURO = False
+    try:
+        ctx = _ctx_en_refugio(luz=0.71, deficit_hambre=0.50, cobijo=0.29, peligro=0.0)
+        assert SalirDelRecinto().elegible(ctx, "hambre", 0.50) is True
+    finally:
+        SalirDelRecinto.SALIR_SEGURO = previo
+
