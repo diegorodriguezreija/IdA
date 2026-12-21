@@ -81,12 +81,17 @@ def test_metricas_de_siempre_y_nuevas_desde_el_registro(capturar, tmp_path):
 
     spans, lector = capturar
     ruta = str(tmp_path / "g.jsonl.gz")
-    ejecutar("minimo", latidos=40, semilla=3, consola=False, datos=str(tmp_path / "m"), otel=True, plazo_logico=40, grabar=ruta)
+    ejecutar("minimo", latidos=40, semilla=1, consola=False, datos=str(tmp_path / "m"), otel=True, plazo_logico=40, grabar=ruta)
     _, regs = leer(ruta)
     m = otel.metricas_de(lector)
     sin_guillotina = {"ida.guillotinas", "ida.guillotinas.motivo"}   # esta vida no tiene: se ven en el test de la guillotina
     assert not any(r["ritmo"]["guillotina"] for r in regs)
-    assert (METRICAS_DE_SIEMPRE | METRICAS_NUEVAS) - sin_guillotina <= set(m)
+    tiene_cambio = any((r.get("experiencia") or {}).get("cambio_decision") for r in regs)
+    assert tiene_cambio   # semilla 1 sí tiene cambio_decision, para que ida.decisiones.cambiadas se pruebe
+    excluidas = set(sin_guillotina)
+    if not tiene_cambio:
+        excluidas.add("ida.decisiones.cambiadas")
+    assert (METRICAS_DE_SIEMPRE | METRICAS_NUEVAS) - excluidas <= set(m)
     assert sum(p.value for p in _puntos(m["ida.latidos"])) == 40
     tipos = {p.attributes["tipo"]: p.value for p in _puntos(m["ida.hechos"])}
     esperados: dict = {}

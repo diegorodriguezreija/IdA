@@ -16,6 +16,9 @@ COBIJO = "cobijo"
 TIPO_RECINTO = "Recinto"
 SATISFACE_MIN = 0.3
 VENTANA_TENDENCIA = 50
+# Encargo 49 (conducta/huir-valor): entre salidas igual de seguras, desempatar por valoración y novedad.
+# Con False, reproduce exactamente el orden de percepción de main (ablación / equivalencia).
+DESEMPATAR_SALIDA = True
 
 
 def recinto(ctx: Contexto) -> Optional[Pieza]:
@@ -24,8 +27,17 @@ def recinto(ctx: Contexto) -> Optional[Pieza]:
 
 
 def _salida(ctx: Contexto, peligro: float) -> Optional[Pieza]:
-    """El lugar a la vista menos peligroso, si lo es menos que el peligro actual."""
-    salida = mejor(lugares(ctx), lambda lugar: -lugar.rasgo("peligro"))
+    """El lugar a la vista menos peligroso, si lo es menos que el peligro actual.
+
+    Con ``DESEMPATAR_SALIDA`` activo, la seguridad sigue siendo la prioridad estricta; entre salidas igual de seguras,
+    elige la mejor según ``Valoracion.orden_lugares`` y, a igual valor, la más nueva (``novedad``).
+    """
+    candidatos = lugares(ctx)
+    if not DESEMPATAR_SALIDA or not candidatos:
+        salida = mejor(candidatos, lambda lugar: -lugar.rasgo("peligro"))
+    else:
+        orden = Valoracion.orden_lugares(ctx, candidatos)
+        salida = mejor(candidatos, lambda lugar: (-lugar.rasgo("peligro"), orden[lugar.id], lugar.rasgo("novedad")))
     return salida if salida is not None and salida.rasgo("peligro") < peligro else None
 
 
