@@ -56,15 +56,31 @@ def necesidad_urgente(ctx: Contexto, impulso: str) -> Optional[Tuple[str, float]
     return (str(imp.carga["rasgo"]), u) if u > UMBRAL_NECESIDAD else None
 
 
+def valor_para(ctx: Contexto, o: Any, impulso: str, rasgo: str) -> float:
+    """Cuánto satisface la cosa ``o`` la necesidad de ``impulso``, como lo decide ``Alimentarse`` (``_comestible``): la
+    pieza ``Apetencia`` de ``o`` si la hay; si no, lo que sabe la memoria de su clase por necesidad (sección «satisface»);
+    sin ella, su ``rasgo`` perceptivo. Así, con dos necesidades que comparten rasgo (comer y beber), lo que sacia una no
+    cuenta como valor para la otra."""
+    from ida.s1.interpretar.apetencia import satisface_de   # S1 importa este módulo: import tardío, sin ciclo
+
+    a = ctx.onda.ev("Apetencia").get(o.id)
+    if a is not None:
+        return float(a.carga["satisface"].get(impulso, 0.0))
+    if ctx.memoria.tiene_seccion("satisface"):
+        return float(satisface_de(ctx, o).get(impulso, 0.0))
+    return o.rasgo(rasgo)
+
+
 def algo_con_valor_a_la_vista(ctx: Contexto, impulso: str, rasgo: str) -> bool:
     """Si se percibe algo con valor para la necesidad de ``impulso``: una cosa (no un lugar, no un agente, peligro < 0,3)
-    con su ``rasgo`` ≥ 0,3, o, si el organismo puede probar con COMER, una que aún no ha probado para esa necesidad (lo
-    nuevo es valor posible: lo trata la cara (i), el acercamiento a lo nuevo de ``Alimentarse``)."""
+    que la satisface (``valor_para`` ≥ 0,3, el ``SATISFACE_MIN`` de S1), o, si el organismo puede probar con COMER, una
+    que aún no ha probado para esa necesidad (lo nuevo es valor posible: lo trata la cara (i), el acercamiento a lo nuevo
+    de ``Alimentarse``)."""
     probar = (rasgo == "nutritivo" and ctx.con_experiencia and ctx.memoria.activa and Verbo.COMER in ctx.verbos)
     for o in objetos(ctx):
         if o.rasgo("agente") >= 0.5 or o.rasgo("peligro") >= 0.3:
             continue
-        if o.rasgo(rasgo) >= 0.3:
+        if valor_para(ctx, o, impulso, rasgo) >= 0.3:
             return True
         if probar and not ctx.memoria.peligrosa(o.clase) and \
                 ctx.memoria.recuerdo_probada(o.clase, Relacion.NUTRITIVO, ctx.latido, necesidad=impulso) <= 0.0:

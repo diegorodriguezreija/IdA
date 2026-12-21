@@ -90,6 +90,15 @@ def test_explorar_no_busca_por_necesidad_fuera_de_sus_condiciones(cambio: Dict[s
     assert not Explorar().elegible(ctx, "sed", float(cambio.get("u", 0.8)))
 
 
+def test_lo_que_sacia_otra_necesidad_no_detiene_la_busqueda() -> None:
+    """Con dos necesidades que comparten rasgo (comer y beber), lo que solo sacia el hambre no es valor para la sed: con
+    sed y bayas a la vista se sigue buscando; si lo que se ve sacia la sed, no."""
+    for sacia_sed, elegible in ((0.0, True), (0.8, False)):
+        ctx = _ctx(cosas=({"nutritivo": 0.8, "proximidad": 0.4},))
+        ctx.onda.percibir("Apetencia", Pieza("o0", "Apetencia", carga={"satisface": {"hambre": 0.9, "sed": sacia_sed}}))
+        assert Explorar().elegible(ctx, "sed", 0.8) is elegible
+
+
 def test_explorar_con_lo_no_probado_a_la_vista_deja_actuar_a_la_cara_i() -> None:
     """Lo no probado es valor posible: con algo nuevo a la vista, (ii) no busca (si no, ganaría siempre a (i))."""
     ctx = _ctx(cosas=({"proximidad": 0.4},), verbos=(Verbo.MOVER, Verbo.ESPERAR, Verbo.COMER))
