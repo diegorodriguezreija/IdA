@@ -1,0 +1,122 @@
+{
+ "alta main": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.57,
+  "casillas_distintas_media": 85.57,
+  "mover_medio": 90.99,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.248,
+  "corr_ii_b_desplazamiento": null
+ },
+ "alta ninguna": {
+  "vidas": 150,
+  "desplazamiento_medio": 33,
+  "casillas_distintas_media": 90.76,
+  "mover_medio": 97.36,
+  "esperar_medio": 0.61,
+  "propuestas_ii_b_media": 83.75,
+  "desplazamiento_por_mover": 0.339,
+  "corr_ii_b_desplazamiento": 0.094
+ },
+ "alta sin_ambas": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.57,
+  "casillas_distintas_media": 85.57,
+  "mover_medio": 90.99,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.248,
+  "corr_ii_b_desplazamiento": null
+ },
+ "alta sin_ii": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.85,
+  "casillas_distintas_media": 85.79,
+  "mover_medio": 91.13,
+  "esperar_medio": 0.06,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.25,
+  "corr_ii_b_desplazamiento": null
+ },
+ "moderada main": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.57,
+  "casillas_distintas_media": 85.57,
+  "mover_medio": 90.99,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.248,
+  "corr_ii_b_desplazamiento": null
+ },
+ "moderada ninguna": {
+  "vidas": 150,
+  "desplazamiento_medio": 35.22,
+  "casillas_distintas_media": 89.13,
+  "mover_medio": 93.67,
+  "esperar_medio": 3.14,
+  "propuestas_ii_b_media": 63.35,
+  "desplazamiento_por_mover": 0.376,
+  "corr_ii_b_desplazamiento": -0.047
+ },
+ "moderada sin_ambas": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.57,
+  "casillas_distintas_media": 85.57,
+  "mover_medio": 90.99,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.248,
+  "corr_ii_b_desplazamiento": null
+ },
+ "moderada sin_ii": {
+  "vidas": 150,
+  "desplazamiento_medio": 22.81,
+  "casillas_distintas_media": 85.59,
+  "mover_medio": 90.95,
+  "esperar_medio": 0.29,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.251,
+  "corr_ii_b_desplazamiento": null
+ },
+ "saciado main": {
+  "vidas": 150,
+  "desplazamiento_medio": 31.25,
+  "casillas_distintas_media": 86.07,
+  "mover_medio": 90.67,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.345,
+  "corr_ii_b_desplazamiento": null
+ },
+ "saciado ninguna": {
+  "vidas": 150,
+  "desplazamiento_medio": 31.25,
+  "casillas_distintas_media": 86.07,
+  "mover_medio": 90.67,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.345,
+  "corr_ii_b_desplazamiento": null
+ },
+ "saciado sin_ambas": {
+  "vidas": 150,
+  "desplazamiento_medio": 31.25,
+  "casillas_distintas_media": 86.07,
+  "mover_medio": 90.67,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.345,
+  "corr_ii_b_desplazamiento": null
+ },
+ "saciado sin_ii": {
+  "vidas": 150,
+  "desplazamiento_medio": 31.25,
+  "casillas_distintas_media": 86.07,
+  "mover_medio": 90.67,
+  "esperar_medio": 0,
+  "propuestas_ii_b_media": 0,
+  "desplazamiento_por_mover": 0.345,
+  "corr_ii_b_desplazamiento": null
+ }
+}
