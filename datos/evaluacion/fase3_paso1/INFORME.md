@@ -104,3 +104,33 @@ Lo que se ve frente a C.5 (sin manual): beber pasa de 37/300 a 110/300 (predicho
 
 - **Con los interruptores encendidos (la rama, información):** `EQUIVALENCIA: FALLA`, como se esperaba de un paso de conducta (`d6/equivalencia_on.txt`). Cambian Crafter (las dos semillas de 3000 pasos: p. ej. causas de muerte, sed 2 → 1 y zombi 11 → 12 en una de ellas), la vida del laboratorio (1150 diferencias; en el primer ensayo la muestra se alcanza en 6 pasos en lugar de 34), y las invariancias del mínimo, archivos y Crafter (primer latido distinto: 138, 263 y 99–106). **Ajedrez y Snake: OK** (idénticos).
 - **Con los tres interruptores apagados (`Alimentarse.ACERCARSE_A_LO_NUEVO`, `Explorar.BUSCAR_POR_NECESIDAD` y `SeguirEnMovimiento.BUSCAR_POR_NECESIDAD` = False, en el árbol de trabajo, sin commit, y restaurados después):** **`EQUIVALENCIA: OK`** (31h legado y laboratorio idénticos; mínimo, archivos, Crafter, ajedrez y Snake, OK; `d6/equivalencia_off.txt`). Todo el cambio de conducta pertenece a las dos caras del paso. El resto del paso (`Definicion.agotable_para`, el registro de la pradera y los contadores) no cambia la conducta.
+
+## Cola de reserva
+
+Las puertas de la cara (ii) en el laboratorio y de la pradera fallan (D.3 y D.4), así que se hace la cola de reserva.
+
+### R2: visitas en vano recordadas, en los datos del cierre de la fase 2 (21/12/2026, `r2/`)
+
+El registro guardado del cierre (`datos/evaluacion/fase2_cierre/datos/pradera/{rama,ablacion}/pradera_600x.json.gz`, una fila por latido con el paso, la posición y las primitivas) **sí lo permite**. La pradera es determinista dada la semilla de vida y las primitivas, así que se reproduce cada vida con el entorno actual, que ya parte las visitas en vano (A.3 de DISENO: recordado = visto antes en esta vida y fuera de la vista al empezar el recorrido).
+
+Comprobación:
+- las 600 vidas se reproducen con la misma posición en cada paso;
+- en las 600 coinciden con lo guardado las visitas en vano, las bayas comidas y las vueltas a lo recordado;
+- en 4 filas el número de primitivas no cuadraba con el avance del paso, y la posición siguió coincidiendo.
+
+Comando:
+```
+.venv\Scripts\python.exe datos/evaluacion/fase3_paso1/r2/vano_recordado.py datos/evaluacion/fase2_cierre/datos/pradera r2/vidas.json
+.venv\Scripts\python.exe datos/evaluacion/fase3_paso1/r2/vano_recordado.py resumen datos/evaluacion/fase2_cierre/datos/pradera r2/vidas.json r2/resumen.json
+```
+
+| | Visitas en vano | Recordadas | No recordadas | Proporción recordada |
+|---|---|---|---|---|
+| Rama del cierre (300 vidas, 6000–6009) | 31 | 0 | 31 | 0,0 |
+| Ablación (300 vidas) | 20 | 0 | 20 | 0,0 |
+
+Rama − ablación, por 100 pasos despierta, por bootstrap estratificado por semilla (10 000 réplicas, semilla 42):
+- recordadas: 0, con IC [0; 0];
+- no recordadas: +0,0080, con IC [+0,0020; +0,0145] y 22 pares distintos.
+
+El aumento de visitas en vano del cierre (+0,0079 [+0,0021; +0,0144], INFORME_PANEL, §6.1) es entero de visitas a arbustos **no recordados**: arbustos a la vista al empezar el recorrido o nunca vistos antes. Ninguna es una vuelta a un arbusto recordado que estaba vacío. La diferencia con el IC del cierre en el tercer decimal viene del generador del bootstrap (no es el mismo código).
