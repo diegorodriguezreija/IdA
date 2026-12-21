@@ -207,3 +207,19 @@ El resto:
 ### Ajedrez y Snake
 
 Idénticos en la equivalencia (D.6: `ajedrez: OK`, `snake: OK`, con los interruptores encendidos).
+
+### R1: los logros de Crafter del cierre de la fase 2 (21/12/2026, `r1/`)
+
+- **Herramienta** (commit propio, `f960c96d`): `logros_d17_conducta` en `herramientas/resumen_evaluacion.py` compara los 22 logros con N ≥ 1 pares de semillas base distintas. Usa el mismo bootstrap estratificado, la misma McNemar exacta y la misma Holm, y no da veredicto de la Score.
+- **`evaluar_d17_conducta` no cambia:** usa el mismo núcleo, y sus 9 tests pasan igual.
+- **Test nuevo** (`tests/test_d17_conducta.py::test_logros_con_n_pares_como_evaluar_d17`): con 3 pares da los mismos logros que `evaluar_d17_conducta`, acepta 7 y 2 pares, y rechaza semillas repetidas, una lista vacía y los JSON con menos de 100 000 pasos.
+
+**Cálculo con los datos guardados del cierre**: 7 pares, semillas 125–131, rama frente a ablación, 5513 episodios pareados, 2000 réplicas, semilla 42. Comando:
+```
+.venv\Scripts\python.exe datos/evaluacion/fase3_paso1/r1/logros_cierre.py datos/evaluacion/fase2_cierre/datos r1/logros_cierre.json
+```
+La tabla completa está en `r1/logros_cierre.md`.
+
+- **Un logro cambia con p de Holm < 0,05: `place_stone` baja**, de 58,7 % a 57,9 % (−0,82 pp, IC [−1,31; −0,33]; b = 59, c = 104; p de Holm 0,0116). Por la regla de D17, un logro que baja lleva su diagnóstico. Ese diagnóstico pertenece al cierre de la fase 2 y **no lo he hecho**: queda pendiente.
+- Los otros 21 no cambian según Holm. `collect_stone` (−0,67, p de Holm 0,082) y `make_iron_pickaxe` (−0,15, 0,43) tienen IC que no incluyen el 0, pero no pasan Holm.
+- Esto completa el punto 5 de INFORME_PANEL, §6, que no se calculó porque la herramienta exigía 3 pares.
