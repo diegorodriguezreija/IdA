@@ -47,11 +47,13 @@ Parámetros (D18), con dueño en este Componente salvo el alcance, que es escala
 
 from typing import Any, Collection, Dict, List, Optional, Tuple
 
+from ida.core.memoria.memoria_episodica import MemoriaEpisodica
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria.activo import Activo
 from ida.nucleo.memoria.episodios import Episodios
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
+from ida.s1.interpretar.apetencia import SATISFACE_MIN, Aliestesia, intensidades
 
 ORDEN_COSA = ("proximidad", "nutritivo", "recurso", "agente")
 ORDEN_LUGAR = ("lugar", "proximidad", "nutritivo", "novedad")
@@ -107,7 +109,7 @@ class Valoracion(Componente):
         return almacen if isinstance(almacen, Activo) and len(almacen) else None
 
     @classmethod
-    def _episodicas(cls, ctx: Contexto) -> Dict[str, Tuple[str, float, Any]]:
+    def _episodicas(cls, ctx: Contexto, necesidad: Optional[str] = None) -> Dict[str, Tuple[str, float, Any]]:
         """Los episodios de NUTRITIVO que compiten en este latido (lectura libre, D7; ``Episodios.activaciones``):
         id -> (clase, activación, posición recordada); vacío sin la sección o sin sucesos."""
         if not ctx.memoria.tiene_seccion("episodios"):
@@ -116,7 +118,30 @@ class Valoracion(Componente):
         if not isinstance(almacen, Episodios) or not len(almacen):
             return {}
         vistas = {p.id: str(p.carga.get("clase", "")) for p in ctx.onda.ev("Exterocepcion").values()}
-        return almacen.activaciones(Relacion.NUTRITIVO, vistas, ctx.latido, lambda c: cls.cree(ctx, c, Relacion.NUTRITIVO))
+        nec = necesidad if MemoriaEpisodica.MEMORIA_POR_NECESIDAD else None
+        return almacen.activaciones(Relacion.NUTRITIVO, vistas, ctx.latido, lambda c: cls.cree(ctx, c, Relacion.NUTRITIVO), necesidad=nec)
+
+    @classmethod
+    def _necesidad_nutritiva_activa(cls, ctx: Contexto) -> Optional[str]:
+        """Con varias necesidades nutritivas y ``MEMORIA_POR_NECESIDAD``, devuelve la de mayor déficit > 0."""
+        if not MemoriaEpisodica.MEMORIA_POR_NECESIDAD:
+            return None
+        necs_nut = [n.nombre for n in ctx.perfil.necesidades if n.rasgo == "nutritivo"]
+        if len(necs_nut) <= 1:
+            return None
+        defs = intensidades(ctx)
+        candidatas = [(defs.get(n, 0.0), n) for n in necs_nut if defs.get(n, 0.0) > 0.0]
+        if not candidatas:
+            return None
+        candidatas.sort(key=lambda x: (-x[0], x[1]))
+        return candidatas[0][1]
+
+    @staticmethod
+    def _clase_satisface(ctx: Contexto, clase: str, necesidad: str) -> bool:
+        if not ctx.memoria.tiene_seccion("satisface"):
+            return False
+        seccion = ctx.memoria.seccion("satisface")
+        return isinstance(seccion, Aliestesia) and (seccion.satisfaccion(clase) or {}).get(necesidad, 0.0) >= SATISFACE_MIN
 
     @classmethod
     def activas(cls, ctx: Contexto) -> Dict[str, Tuple[str, float]]:
@@ -130,19 +155,22 @@ class Valoracion(Componente):
         return activas
 
     @classmethod
-    def recordadas(cls, ctx: Contexto, vistas: Collection[str]) -> List[Tuple[str, str, Any, float, float]]:
+    def recordadas(cls, ctx: Contexto, vistas: Collection[str],
+                   necesidad: Optional[str] = None) -> List[Tuple[str, str, Any, float, float]]:
         """El lector del índice por relación (``datos/evaluacion/fase2_paso2/DISENO.md``, H.13 y H.14): lo activo de
         NUTRITIVO cuya pieza no está entre ``vistas`` y se ha vuelto a ver desde su último efecto (la marca reaferente),
         como (id, clase, posición recordada, v, a): v, el valor sin la memoria (el umbral), y a, la activación (el orden).
-        Suma los episodios con la misma marca (fase 2, paso 3), con la mayor de las dos activaciones. Vacío sin las secciones
-        o con ``MemoriaTrabajo.ACTIVA`` y ``MemoriaEpisodica.ACTIVA`` apagados (sus dueños no registran nada)."""
+        Suma los episodios con la misma marca (fase 2, paso 3), con la mayor de las dos activaciones. Si se indica
+        ``necesidad`` con ``MEMORIA_POR_NECESIDAD``, filtra a las piezas que satisfacen esa necesidad."""
         almacen = cls._almacen(ctx)
         todas = almacen.recordadas(Relacion.NUTRITIVO, vistas, ctx.latido) if almacen is not None else {}
-        for id, (clase, a, pos) in cls._episodicas(ctx).items():
+        for id, (clase, a, pos) in cls._episodicas(ctx, necesidad=necesidad).items():
             if id not in vistas and pos is not None and (id not in todas or todas[id][1] < a):
                 todas[id] = (clase, a, pos)
         fuera = []
         for id, (clase, a, pos) in todas.items():
+            if necesidad is not None and MemoriaEpisodica.MEMORIA_POR_NECESIDAD and not cls._clase_satisface(ctx, clase, necesidad):
+                continue
             v = cls.VALOR_NUTRITIVO if cls.cree(ctx, clase, Relacion.NUTRITIVO) else 0.0
             fuera.append((id, clase, tuple(pos), v, a))
         return fuera
@@ -186,11 +214,17 @@ class Valoracion(Componente):
             a = entrada[1] if entrada is not None and entrada[0] == str(o.carga.get("clase", "")) else 0.0
             sesgo = sesgo or a > 0.0
             fuentes.append((q, cls.sesgada(v, a)))
-        if fuentes and ctx.soma.hambre() > 0.0 and cls._nutritivo_sin_ambiguedad(ctx):
-            for _, _, q, v, a in cls.recordadas(ctx, {o.id for o in piezas}):
-                if v > DESEABLE:
-                    sesgo = sesgo or a > 0.0
-                    fuentes.append((q, cls.sesgada(v, a)))
+        if fuentes and ctx.soma.hambre() > 0.0:
+            if cls._nutritivo_sin_ambiguedad(ctx):
+                for _, _, q, v, a in cls.recordadas(ctx, {o.id for o in piezas}):
+                    if v > DESEABLE:
+                        sesgo = sesgo or a > 0.0
+                        fuentes.append((q, cls.sesgada(v, a)))
+            elif (nec := cls._necesidad_nutritiva_activa(ctx)) is not None:
+                for _, _, q, v, a in cls.recordadas(ctx, {o.id for o in piezas}, necesidad=nec):
+                    if v > DESEABLE:
+                        sesgo = sesgo or a > 0.0
+                        fuentes.append((q, cls.sesgada(v, a)))
         return fuentes if len(fuentes) >= 2 and sesgo else None
 
     @classmethod
@@ -294,9 +328,13 @@ class Valoracion(Componente):
                                  and (q := _pos(o)) is not None and (v := o.rasgo("nutritivo")) > DESEABLE]
                     # el lector (H.13, H.14): lo activo que no se ve, con la posición recordada y su v (el umbral), con
                     # hambre y solo si hay algo deseable a la vista (sin nada, decide ``RecordarComida``)
-                    recordadas = self.recordadas(ctx, {o.id for o in piezas}) if deseables else []
-                    if recordadas and ctx.soma.hambre() > 0.0 and self._nutritivo_sin_ambiguedad(ctx):
-                        deseables += [(q, v) for _, _, q, v, _ in recordadas if v > DESEABLE]
+                    if deseables and ctx.soma.hambre() > 0.0:
+                        if self._nutritivo_sin_ambiguedad(ctx):
+                            recordadas = self.recordadas(ctx, {o.id for o in piezas})
+                            deseables += [(q, v) for _, _, q, v, _ in recordadas if v > DESEABLE]
+                        elif (nec := self._necesidad_nutritiva_activa(ctx)) is not None:
+                            recordadas = self.recordadas(ctx, {o.id for o in piezas}, necesidad=nec)
+                            deseables += [(q, v) for _, _, q, v, _ in recordadas if v > DESEABLE]
                 valor = 0.0
                 for dpos, v in deseables:
                     d = espacio.distancia(c, dpos)

@@ -31,7 +31,9 @@ VALIOSO, NULO, DANINO = "valioso", "nulo", "dañino"
 
 
 class Episodio(NamedTuple):
-    """Un suceso: la acción ``verbo`` sobre la pieza ``id`` en el latido ``latido`` y su ``resultado``."""
+    """Un suceso: la acción ``verbo`` sobre la pieza ``id`` en el latido ``latido`` y su ``resultado``.
+
+    ``necesidades``: las necesidades concretas que subieron con este suceso (fase 3, memoria por necesidad)."""
 
     id: str
     clase: str
@@ -40,6 +42,7 @@ class Episodio(NamedTuple):
     pos: Any
     latido: int
     resultado: str
+    necesidades: Tuple[str, ...] = ()
 
 
 class Episodios(Seccion):
@@ -91,12 +94,19 @@ class Episodios(Seccion):
                 del self.vistas[id]
 
     def activaciones(self, relacion: Relacion, vistas: Dict[str, str], ahora: int,
-                     deseada: Callable[[str], bool]) -> Dict[str, Tuple[str, float, Any]]:
+                     deseada: Callable[[str], bool],
+                     necesidad: Optional[str] = None) -> Dict[str, Tuple[str, float, Any]]:
         """id -> (clase, activación, posición recordada) de las piezas cuyo último suceso fue valioso para ``relacion`` y
         que aún pueden ser respuesta: las que están entre ``vistas`` (id -> clase) con su misma clase y, si la clase es
-        ``deseada``, las que no se ven y están marcadas con posición. La posición solo tiene sentido en estas últimas."""
-        compiten = [(e, 1.0 / max(1, ahora - e.latido)) for id, e in self.ultimo.items() if e.relacion == relacion and (
-            vistas[id] == e.clase if id in vistas else self.vistas.get(id) is not None and deseada(e.clase))]
+        ``deseada``, las que no se ven y están marcadas con posición. Si se indica ``necesidad``, excluye los episodios
+        que guardaron necesidades concretas distintas."""
+        compiten = [
+            (e, 1.0 / max(1, ahora - e.latido))
+            for id, e in self.ultimo.items()
+            if e.relacion == relacion
+            and (necesidad is None or not e.necesidades or necesidad in e.necesidades)
+            and (vistas[id] == e.clase if id in vistas else self.vistas.get(id) is not None and deseada(e.clase))
+        ]
         suma: Dict[str, float] = {}
         for e, fuerza in compiten:
             suma[e.clase] = suma.get(e.clase, 0.0) + fuerza
