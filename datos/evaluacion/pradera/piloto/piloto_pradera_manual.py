@@ -30,7 +30,7 @@ def correr_config(lobos: int, reposicion: int, vidas_por_semilla: int = 10, long
     for s in (31, 32, 33):
         for v in range(vidas_por_semilla):
             sem_vida = s * 1000 + v
-            mundo = MundoPradera(lobos=lobos, reposicion=reposicion, longitud=longitud, manual=True)
+            mundo = MundoPradera(lobos=lobos, reposicion=reposicion, longitud=longitud, manual=True, hogar=False)
             mundo.reiniciar(sem_vida)
 
             vio_agua = False

@@ -42,8 +42,8 @@ from ida.sistemas import crear_sistemas
 # --- 1. Generación determinista e invariantes del paisaje --------------------
 
 def test_generacion_determinista_e_invariantes() -> None:
-    e1 = EntornoPradera()
-    e2 = EntornoPradera()
+    e1 = EntornoPradera(hogar=False)
+    e2 = EntornoPradera(hogar=False)
     e1.reiniciar(31)
     e2.reiniciar(31)
 
@@ -54,7 +54,7 @@ def test_generacion_determinista_e_invariantes() -> None:
     assert [l.pos for l in e1.lobos] == [l.pos for l in e2.lobos]
 
     # Distinta semilla produce distinto mapa
-    e3 = EntornoPradera()
+    e3 = EntornoPradera(hogar=False)
     e3.reiniciar(32)
     assert e1.terreno != e3.terreno or e1.pos != e3.pos
 
@@ -114,7 +114,7 @@ def test_reposicion_bayas_calculada_al_mirar() -> None:
 
 
 def test_comer_arbusto_vacio_y_beber_rio() -> None:
-    env = EntornoPradera(n_lobos=1, reposicion=60)
+    env = EntornoPradera(n_lobos=1, reposicion=60, hogar=False)
     env.reiniciar(31)
     env.lobos.clear()
     env._lobos_por_pos.clear()
@@ -156,7 +156,7 @@ def test_comer_arbusto_vacio_y_beber_rio() -> None:
 # --- 3. Lobos: persecución, abandono, aridez y ataque ------------------------
 
 def _entorno_plano(terreno_default: str = LLANURA) -> EntornoPradera:
-    env = EntornoPradera(n_lobos=1, reposicion=60, longitud=3000)
+    env = EntornoPradera(n_lobos=1, reposicion=60, longitud=3000, hogar=False)
     env.reiniciar(31)
     env.terreno = [[terreno_default for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
     env.dist_agua = [[10 for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
@@ -261,7 +261,7 @@ def test_lobo_ataque_cooldown_y_dormida() -> None:
 # --- 4. Ciclo del día y vista diurna / nocturna / dormida --------------------
 
 def test_ciclo_dia_y_vista() -> None:
-    mundo = MundoPradera(lobos=1)
+    mundo = MundoPradera(lobos=1, hogar=False)
     mundo.reiniciar(31)
 
     # Día: paso 0..179
@@ -477,7 +477,7 @@ def test_determinismo_entre_procesos() -> None:
         "from ida.mundos.pradera import MundoPradera; "
         "from ida.mundos.pradera.entorno import ACCIONES; "
         "s = int(sys.argv[1]); "
-        "m = MundoPradera(); m.reiniciar(s); r = random.Random(s * 1009 + 7); tr = []; "
+        "m = MundoPradera(hogar=False); m.reiniciar(s); r = random.Random(s * 1009 + 7); tr = []; "
         "exec('while not m.terminado():\\n m.observar()\\n m.ejecutar_primitivas([r.choice(ACCIONES)])\\n "
         "tr.append((m.env.paso, m.env.pos, m.env.comida, m.env.agua, m.env.energia, m.env.salud, m.env.dormido))'); "
         "print(hashlib.sha256(json.dumps({'tr': tr, 'd': m.diagnostico()}, sort_keys=True).encode()).hexdigest())"
@@ -497,7 +497,7 @@ def test_determinismo_entre_procesos() -> None:
 
 def test_determinismo_agente_aleatorio() -> None:
     def correr(semilla: int) -> str:
-        env = EntornoPradera()
+        env = EntornoPradera(hogar=False)
         env.reiniciar(semilla)
         rng = random.Random(semilla + 1000)
         traza = []
@@ -527,7 +527,7 @@ def test_contrato_adaptador_pradera() -> None:
         assert convertir(ops, {d["nombre"]: d["defecto"]}) == {d["nombre"]: d["defecto"]}
 
     # Sin escena (hereda None), con manual por defecto (3 hechos), Perfil congelado
-    mundo = MundoPradera()
+    mundo = MundoPradera(hogar=False)
     assert mundo.escena() is None
     assert len(mundo.manual().get("hechos", [])) == 3
     assert mundo.perfil is PERFIL_PRADERA
@@ -573,7 +573,7 @@ def test_contrato_adaptador_pradera() -> None:
 
 def test_manual_pradera() -> None:
     """Con manual=True (defecto) carga exactamente los tres hechos citados; con manual=False, ninguno."""
-    m_con = MundoPradera()
+    m_con = MundoPradera(hogar=False)
     man = m_con.manual()
     hechos = man["hechos"]
     assert len(hechos) == 3
@@ -602,7 +602,7 @@ def test_manual_pradera() -> None:
     assert ("lobo", Relacion.PELIGROSO) in mem.saber
 
     # Sin la opción (manual=False): ningún hecho
-    m_sin = MundoPradera(manual=False)
+    m_sin = MundoPradera(manual=False, hogar=False)
     assert m_sin.manual() == {}
     assert Memoria().aplicar_manual(m_sin.manual()) == 0
 

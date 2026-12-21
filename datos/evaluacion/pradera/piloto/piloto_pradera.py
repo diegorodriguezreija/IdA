@@ -23,7 +23,7 @@ def correr_semilla(args: Tuple[int, int, int, int, int, float]) -> List[Dict[str
     resultados: List[Dict[str, Any]] = []
     for v in range(n_vidas):
         sem_vida = semilla * 1000 + v
-        mundo = MundoPradera(lobos=lobos, reposicion=reposicion, longitud=longitud)
+        mundo = MundoPradera(lobos=lobos, reposicion=reposicion, longitud=longitud, hogar=False)
         mundo.reiniciar(sem_vida)
         mem = Memoria()
         org = Organismo(mundo, crear_sistemas(), Arquetipo(), mem, Azar(sem_vida))

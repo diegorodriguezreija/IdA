@@ -92,11 +92,12 @@ class Arbusto:
     mancha_id: int
     bayas_ref: int = MAX_BAYAS
     paso_ref: int = 0
+    se_repone: bool = True
 
     def bayas(self, paso: int, periodo_reposicion: int) -> int:
         """Bayas disponibles en ``paso``, calculadas al mirar (O(1))."""
-        if self.bayas_ref >= MAX_BAYAS:
-            return MAX_BAYAS
+        if not self.se_repone or self.bayas_ref >= MAX_BAYAS:
+            return self.bayas_ref
         ganadas = (paso - self.paso_ref) // periodo_reposicion
         if ganadas <= 0:
             return self.bayas_ref
@@ -110,6 +111,10 @@ class Arbusto:
         actuales = self.bayas(paso, periodo_reposicion)
         if actuales <= 0:
             return False
+        if not self.se_repone:
+            self.bayas_ref = actuales - 1
+            self.paso_ref = paso
+            return True
         if actuales == MAX_BAYAS:
             self.bayas_ref = MAX_BAYAS - 1
             self.paso_ref = paso
@@ -141,6 +146,7 @@ class EntornoPradera:
         n_lobos: int = LOBOS_DEFECTO,
         reposicion: int = REPOSICION_DEFECTO,
         longitud: int = LONGITUD_DEFECTO,
+        hogar: bool = True,
     ) -> None:
         if not (1 <= int(n_lobos) <= 5):
             raise ValueError(f"n_lobos debe estar entre 1 y 5, recibido {n_lobos}")
@@ -151,6 +157,9 @@ class EntornoPradera:
         self.n_lobos = int(n_lobos)
         self.reposicion = int(reposicion)
         self.longitud = int(longitud)
+        self.hogar = bool(hogar)
+        self.mancha_hogar_id: Optional[int] = 0 if self.hogar else None
+        self.pos_hogar: Optional[Pos] = None
 
         self.lado = LADO_MAPA
         self.rng = random.Random(0)
@@ -195,6 +204,13 @@ class EntornoPradera:
         self._baya_visible_previo: bool = False
         self._agua_entradas_tras_trago: int = 0
         self._baya_entradas_tras_baya: int = 0
+        # Seguimiento adicional de pradera 2 (vuelta al agua y excursiones)
+        self._agua_vista_en_vida: bool = False
+        self._agua_visible_al_partir: bool = False
+        self._agua_vista_antes_recorrido: bool = False
+        self._bebiendo_en_rio: bool = False
+        self._casillas_visitadas: Set[Pos] = set()
+        self._excursion_activa: Optional[Dict[str, Any]] = None
 
     # --- ciclo de día y noche ------------------------------------------------
     def paso_del_dia(self) -> int:
@@ -251,6 +267,12 @@ class EntornoPradera:
         self._baya_visible_previo = self._hay_baya_en_ventana()
         self._agua_entradas_tras_trago = 0
         self._baya_entradas_tras_baya = 0
+        self._agua_vista_en_vida = self._agua_visible_previo
+        self._agua_visible_al_partir = self._agua_visible_previo
+        self._agua_vista_antes_recorrido = self._agua_vista_en_vida
+        self._bebiendo_en_rio = False
+        self._casillas_visitadas = {self.pos}
+        self._excursion_activa = None
         self.registro = {
             "pasos": 0,
             "pasos_despierta": 0,
@@ -260,6 +282,8 @@ class EntornoPradera:
             "mordiscos_recibidos": 0,
             "llegadas_arbusto_con_bayas": [],
             "vueltas_a_lo_recordado": 0,
+            "vueltas_al_agua": 0,
+            "vueltas_a_casa": 0,
             "descubrimientos": 0,
             "llegadas_a_la_vista": 0,
             "interacciones_arbusto_vacio": 0,
@@ -270,6 +294,9 @@ class EntornoPradera:
             "suma_alimentacion_despierta": 0,
             "paso_ultimo_trago": None,
             "paso_ultima_baya": None,
+            "paso_hogar_vacio": None,
+            "paso_primer_bocado_otra_mancha": None,
+            "excursiones": [],
             "muerte_necesidad": None,
             "causa_muerte": None,
         }
@@ -384,8 +411,20 @@ class EntornoPradera:
 
         centros: List[Pos] = []
         arbusto_idx = 0
+        hogar_posiciones: List[Pos] = []
 
-        def _crear_mancha(candidatas: List[Pos], terreno_objetivo: str, mancha_id: int) -> bool:
+        def _lejos_del_hogar(p: Pos) -> bool:
+            return not hogar_posiciones or all(_chebyshev(p, h) >= 8 for h in hogar_posiciones)
+
+        def _crear_mancha(
+            candidatas: List[Pos],
+            terreno_objetivo: str,
+            mancha_id: int,
+            *,
+            tam_fijo: Optional[int] = None,
+            se_repone: bool = True,
+            evitar_hogar: bool = False,
+        ) -> bool:
             nonlocal arbusto_idx
             if not candidatas:
                 return False
@@ -393,7 +432,7 @@ class EntornoPradera:
             semilla_pos: Optional[Pos] = None
             for _ in range(80):
                 p = rng.choice(candidatas)
-                if p in self.arbustos:
+                if p in self.arbustos or (evitar_hogar and not _lejos_del_hogar(p)):
                     continue
                 if all(_manhattan(p, c) >= 6 for c in centros):
                     semilla_pos = p
@@ -401,13 +440,13 @@ class EntornoPradera:
             if semilla_pos is None:
                 for _ in range(40):
                     p = rng.choice(candidatas)
-                    if p not in self.arbustos:
+                    if p not in self.arbustos and (not evitar_hogar or _lejos_del_hogar(p)):
                         semilla_pos = p
                         break
             if semilla_pos is None:
                 return False
 
-            tam = rng.randint(3, 6)
+            tam = tam_fijo if tam_fijo is not None else rng.randint(3, 6)
             seleccion: List[Pos] = [semilla_pos]
             en_seleccion: Set[Pos] = {semilla_pos}
 
@@ -418,7 +457,12 @@ class EntornoPradera:
                         nx, ny = sx + dx, sy + dy
                         if 0 <= nx < lado and 0 <= ny < lado:
                             np = (nx, ny)
-                            if np not in en_seleccion and np not in self.arbustos and self.terreno[nx][ny] == terreno_objetivo:
+                            if (
+                                np not in en_seleccion
+                                and np not in self.arbustos
+                                and self.terreno[nx][ny] == terreno_objetivo
+                                and (not evitar_hogar or _lejos_del_hogar(np))
+                            ):
                                 frontera.append(np)
                 if not frontera:
                     # Fallback a cualquier terreno válido no árido ni agua
@@ -431,6 +475,7 @@ class EntornoPradera:
                                     np not in en_seleccion
                                     and np not in self.arbustos
                                     and self.terreno[nx][ny] in (ORILLA, LLANURA)
+                                    and (not evitar_hogar or _lejos_del_hogar(np))
                                 ):
                                     frontera.append(np)
                 if not frontera:
@@ -443,22 +488,75 @@ class EntornoPradera:
             lista_arbustos: List[Arbusto] = []
             for p in seleccion:
                 arbusto_idx += 1
-                a = Arbusto(id=f"arbusto_{arbusto_idx}", pos=p, mancha_id=mancha_id, bayas_ref=MAX_BAYAS, paso_ref=0)
+                a = Arbusto(
+                    id=f"arbusto_{arbusto_idx}",
+                    pos=p,
+                    mancha_id=mancha_id,
+                    bayas_ref=MAX_BAYAS,
+                    paso_ref=0,
+                    se_repone=se_repone,
+                )
                 self.arbustos[p] = a
                 lista_arbustos.append(a)
             self.manchas[mancha_id] = lista_arbustos
             return True
 
         mid = 0
-        for _ in range(n_orilla):
-            if _crear_mancha(orilla_celdas, ORILLA, mid):
+        if self.hogar:
+            orilla_cerca = [p for p in orilla_celdas if self.dist_agua[p[0]][p[1]] <= RADIO_DIA]
+            if _crear_mancha(orilla_cerca or orilla_celdas, ORILLA, mid, tam_fijo=5, se_repone=False):
+                hogar_posiciones = [a.pos for a in self.manchas[mid]]
+                self.mancha_hogar_id = mid
                 mid += 1
-        for _ in range(n_llanura):
-            if _crear_mancha(llanura_celdas, LLANURA, mid):
-                mid += 1
+            for _ in range(max(0, n_orilla - 1)):
+                if _crear_mancha(orilla_celdas, ORILLA, mid, evitar_hogar=True):
+                    mid += 1
+            for _ in range(n_llanura):
+                if _crear_mancha(llanura_celdas, LLANURA, mid, evitar_hogar=True):
+                    mid += 1
+        else:
+            self.mancha_hogar_id = None
+            for _ in range(n_orilla):
+                if _crear_mancha(orilla_celdas, ORILLA, mid):
+                    mid += 1
+            for _ in range(n_llanura):
+                if _crear_mancha(llanura_celdas, LLANURA, mid):
+                    mid += 1
+
+    def _hay_agua_desde(self, pos: Pos, radio: int) -> bool:
+        px, py = pos
+        for x in range(max(0, px - radio), min(self.lado, px + radio + 1)):
+            col = self.terreno[x]
+            for y in range(max(0, py - radio), min(self.lado, py + radio + 1)):
+                if col[y] in (RIO, VADO):
+                    return True
+        return False
 
     def _colocar_ida(self) -> None:
         lado = self.lado
+        if self.hogar and self.mancha_hogar_id is not None and self.mancha_hogar_id in self.manchas:
+            hogar_pos = [a.pos for a in self.manchas[self.mancha_hogar_id]]
+            candidatas = [
+                (x, y)
+                for x in range(lado)
+                for y in range(lado)
+                if self.terreno[x][y] == ORILLA
+                and (x, y) not in self.arbustos
+                and self._hay_agua_desde((x, y), RADIO_DIA)
+                and any(_chebyshev((x, y), h) <= RADIO_DIA for h in hogar_pos)
+            ]
+            if not candidatas:
+                candidatas = [
+                    (x, y)
+                    for x in range(lado)
+                    for y in range(lado)
+                    if self.terreno[x][y] in (ORILLA, LLANURA)
+                    and (x, y) not in self.arbustos
+                    and any(_chebyshev((x, y), h) <= RADIO_DIA for h in hogar_pos)
+                ]
+            self.pos = self.rng.choice(candidatas)
+            self.pos_hogar = self.pos
+            return
         candidatas = [
             (x, y)
             for x in range(lado)
@@ -475,6 +573,7 @@ class EntornoPradera:
                 if self.terreno[x][y] == LLANURA and (x, y) not in self.arbustos
             ]
         self.pos = self.rng.choice(candidatas)
+        self.pos_hogar = None
 
     def _generar_lobos(self) -> None:
         lado = self.lado
@@ -594,6 +693,7 @@ class EntornoPradera:
                                 elif visto_antes:
                                     tipo_llegada = "vuelta_a_lo_recordado"
                                     self.registro["vueltas_a_lo_recordado"] += 1
+                                    self.registro["vueltas_a_casa"] += 1
                                 else:
                                     tipo_llegada = "descubrimiento"
                                     self.registro["descubrimientos"] += 1
@@ -608,6 +708,13 @@ class EntornoPradera:
                                     }
                                 )
                                 self._ultimo_arbusto_comido = arb.id
+                            # Pradera 2: primer bocado en otra mancha y vaciado del hogar
+                            if (
+                                self.mancha_hogar_id is not None
+                                and arb.mancha_id != self.mancha_hogar_id
+                                and self.registro["paso_primer_bocado_otra_mancha"] is None
+                            ):
+                                self.registro["paso_primer_bocado_otra_mancha"] = self.paso + 1
                             # Tiempo hasta la siguiente comida tras agotar una mancha
                             if self._paso_mancha_agotada is not None:
                                 self.registro["tiempos_siguiente_comida"].append(
@@ -616,6 +723,12 @@ class EntornoPradera:
                                 self._paso_mancha_agotada = None
                             if self._mancha_agotada(arb.mancha_id):
                                 self._paso_mancha_agotada = self.paso + 1
+                                if (
+                                    self.mancha_hogar_id is not None
+                                    and arb.mancha_id == self.mancha_hogar_id
+                                    and self.registro["paso_hogar_vacio"] is None
+                                ):
+                                    self.registro["paso_hogar_vacio"] = self.paso + 1
                             # Nuevo inicio de recorrido tras la última comida
                             visibles_ahora = self._arbustos_visibles_ids()
                             self._arbustos_vistos_en_vida.update(visibles_ahora)
@@ -631,6 +744,14 @@ class EntornoPradera:
                         bebio = True
                         self.agua = min(MAX_NECESIDAD, self.agua + 1)
                         self.registro["tragos_bebidos"] += 1
+                        if not self._bebiendo_en_rio:
+                            if not self._agua_visible_al_partir and self._agua_vista_antes_recorrido:
+                                self.registro["vueltas_al_agua"] += 1
+                                self.registro["vueltas_a_casa"] += 1
+                            self._bebiendo_en_rio = True
+                        self._agua_vista_en_vida = True
+                        self._agua_visible_al_partir = True
+                        self._agua_vista_antes_recorrido = True
                         self._paso_ultimo_trago = self.paso + 1
                         self._agua_entradas_tras_trago = 0
                         self._agua_visible_previo = True
@@ -654,6 +775,41 @@ class EntornoPradera:
             self._ultimo_arbusto_comido = None
             self._visibles_al_partir = set(visibles_paso)
             self._vistos_antes_del_recorrido = set(self._arbustos_vistos_en_vida)
+
+        # Seguimiento de agua fuera de vista (vuelta a casa ampliada al agua)
+        agua_ahora = self._hay_agua_en_ventana()
+        if agua_ahora:
+            self._agua_vista_en_vida = True
+        elif self._bebiendo_en_rio or self._agua_visible_al_partir:
+            self._bebiendo_en_rio = False
+            self._agua_visible_al_partir = False
+            self._agua_vista_antes_recorrido = self._agua_vista_en_vida
+
+        # Seguimiento de excursiones desde el hogar (pradera 2)
+        if self.pos_hogar is not None:
+            dist_h = _chebyshev(self.pos, self.pos_hogar)
+            es_nueva = self.pos not in self._casillas_visitadas
+            self._casillas_visitadas.add(self.pos)
+            if dist_h > RADIO_DIA:
+                if self._excursion_activa is None:
+                    self._excursion_activa = {
+                        "inicio": self.paso,
+                        "alcance_max": dist_h,
+                        "casillas_nuevas": 1 if es_nueva else 0,
+                        "pasos_repetidos": 0 if es_nueva else 1,
+                    }
+                else:
+                    self._excursion_activa["alcance_max"] = max(int(self._excursion_activa["alcance_max"]), dist_h)
+                    if es_nueva:
+                        self._excursion_activa["casillas_nuevas"] = int(self._excursion_activa["casillas_nuevas"]) + 1
+                    else:
+                        self._excursion_activa["pasos_repetidos"] = int(self._excursion_activa["pasos_repetidos"]) + 1
+            elif self._excursion_activa is not None:
+                exc = self._excursion_activa
+                exc["fin"] = self.paso
+                exc["duracion"] = self.paso - int(exc["inicio"])
+                self.registro["excursiones"].append(exc)
+                self._excursion_activa = None
 
         # 3. Movimiento y ataque de los lobos
         mordido = self._actualizar_lobos()

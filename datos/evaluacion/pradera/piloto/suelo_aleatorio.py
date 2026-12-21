@@ -59,7 +59,7 @@ def main() -> None:
         filas = []
         for v in range(30):
             sem_vida = s * 1000 + v
-            m = MundoPradera(lobos=3, reposicion=60, longitud=3000)
+            m = MundoPradera(lobos=3, reposicion=60, longitud=3000, hogar=False)
             m.reiniciar(sem_vida)
             r = random.Random(sem_vida + 55555)
             while not m.terminado():

@@ -364,7 +364,7 @@ def correr_main(semillas: Tuple[int, ...] = (31, 32, 33), vidas_por_semilla: int
     for s in semillas:
         for v in range(vidas_por_semilla):
             sem_vida = s * 1000 + v
-            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000)
+            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000, hogar=False)
             mundo.reiniciar(sem_vida)
             sonda = SondaVida(mundo)
 
@@ -391,7 +391,7 @@ def correr_aleatorio(semillas: Tuple[int, ...] = (31, 32, 33), vidas_por_semilla
     for s in semillas:
         for v in range(vidas_por_semilla):
             sem_vida = s * 1000 + v
-            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000)
+            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000, hogar=False)
             mundo.reiniciar(sem_vida)
             sonda = SondaVida(mundo)
             rng = random.Random(sem_vida + 55555)
@@ -408,7 +408,7 @@ def correr_buscador(semillas: Tuple[int, ...] = (31, 32, 33), vidas_por_semilla:
     for s in semillas:
         for v in range(vidas_por_semilla):
             sem_vida = s * 1000 + v
-            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000)
+            mundo = MundoPradera(lobos=3, reposicion=60, longitud=3000, hogar=False)
             mundo.reiniciar(sem_vida)
             sonda = SondaVida(mundo)
             agente = BuscadorGuionizado()

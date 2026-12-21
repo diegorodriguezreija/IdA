@@ -92,6 +92,14 @@ OPCIONES = [
         _t("Carga al nacer los tres hechos estrictos de la pradera (río, arbusto con bayas y lobo).",
            "Loads at birth the three strict facts of the meadow (river, berry bush, and wolf)."),
     ),
+    opcion(
+        "hogar",
+        "booleano",
+        True,
+        _t("Nacimiento en el hogar (pradera 2)", "Home birth (meadow 2)"),
+        _t("Encendida (defecto): nace en la orilla junto al agua y una mancha natal de 5 arbustos sin reposición. Apagada: pradera 1.",
+           "On (default): born on the riverbank near water and a 5-bush non-regrowing home patch. Off: meadow 1."),
+    ),
 ]
 
 
@@ -118,14 +126,21 @@ class MundoPradera(Mundo):
         reposicion: Any = REPOSICION_DEFECTO,
         longitud: Any = LONGITUD_DEFECTO,
         manual: Any = True,
+        hogar: Any = True,
         **_: Any,
     ) -> None:
         self.n_lobos = int(lobos)
         self.reposicion = int(reposicion)
         self.longitud = int(longitud)
         self.usar_manual = manual is True or str(manual).lower() in ("1", "si", "sí", "true", "estricto")
+        self.usar_hogar = hogar is True or str(hogar).lower() in ("1", "si", "sí", "true")
         self._manual: Dict[str, Any] = cargar_manual() if self.usar_manual else {}
-        self.env = EntornoPradera(n_lobos=self.n_lobos, reposicion=self.reposicion, longitud=self.longitud)
+        self.env = EntornoPradera(
+            n_lobos=self.n_lobos,
+            reposicion=self.reposicion,
+            longitud=self.longitud,
+            hogar=self.usar_hogar,
+        )
         self.t = 0
         self.odometria = Odometria()
         self.correcciones: List[Pos] = []

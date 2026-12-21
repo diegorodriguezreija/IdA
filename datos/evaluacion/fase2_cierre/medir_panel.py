@@ -258,7 +258,7 @@ def pradera(semilla, n, salida):
     filas = []
     for k in range(n):
         sem = semilla * 1000 + k
-        m = MundoPradera(lobos=3, reposicion=60, longitud=3000, manual=True)
+        m = MundoPradera(lobos=3, reposicion=60, longitud=3000, manual=True, hogar=False)
         m.reiniciar(sem)
         mem = Memoria(m.perfil.memoria)
         mem.aplicar_manual(m.manual())
