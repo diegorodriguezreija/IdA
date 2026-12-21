@@ -24,6 +24,7 @@ if str(RAIZ) not in sys.path:
 from datos.evaluacion.fase3_paso2.techos.crafter_techos import (  # noqa: E402
     AgenteLogrosCrafter,
     AgenteNocheCrafter,
+    AgenteNocheCrafterV2,
     ejecutar_episodio_crafter,
 )
 
@@ -69,13 +70,20 @@ def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Mide los techos 1 (logros) y 2 (noche) en Crafter.")
     ap.add_argument("--semillas", type=int, nargs="+", default=[31, 32, 33])
     ap.add_argument("--pasos", type=int, default=20000)
+    ap.add_argument("--solo-noche-v2", action="store_true", help="Mide solo el techo 2 mejorado (AgenteNocheCrafterV2).")
     ap.add_argument("--salida", type=pathlib.Path, required=True)
     args = ap.parse_args(argv)
 
-    res = {
-        "techo1_logros": medir_agente("techo1_logros", AgenteLogrosCrafter, args.semillas, args.pasos),
-        "techo2_noche": medir_agente("techo2_noche", AgenteNocheCrafter, args.semillas, args.pasos),
-    }
+    if args.solo_noche_v2:
+        res = {
+            "techo2_noche_v2": medir_agente("techo2_noche_v2", AgenteNocheCrafterV2, args.semillas, args.pasos),
+        }
+    else:
+        res = {
+            "techo1_logros": medir_agente("techo1_logros", AgenteLogrosCrafter, args.semillas, args.pasos),
+            "techo2_noche": medir_agente("techo2_noche", AgenteNocheCrafter, args.semillas, args.pasos),
+            "techo2_noche_v2": medir_agente("techo2_noche_v2", AgenteNocheCrafterV2, args.semillas, args.pasos),
+        }
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     args.salida.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for k, v in res.items():

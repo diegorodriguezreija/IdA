@@ -297,3 +297,58 @@ Código fuera de `ida/` en [`sinteticos/`](sinteticos/):
 | | `azar` | **no aparece** (tasa baja, discriminación ≈ 0 dentro de ±0,15) | cumple |
 
 - **Tiempo estimado de máquina para validar todos los sintéticos** (60 vidas × 3 agentes × 3 pruebas): **~30–60 segundos** (los sintéticos son ligeros y no ejecutan el núcleo de IdA).
+
+---
+
+## F. Diagnóstico del arbitraje en el ajedrez y propuesta general (encargo 48)
+
+### F.1. Qué dicen y qué no dicen los datos guardados del encargo 46
+
+En [`resultados/ida_ajedrez.json`](resultados/ida_ajedrez.json) (60 partidas de IdA `main` frente a `RivalLocal(dificultad=2)`, `apertura=4`, semillas `31–32`, 0 cortados) solo se guardó el resumen por partida (`semilla`, `resultado`, `jugadas`, `material`, `latidos`, `cortados`: 19V · 29T · 11D · 1 sin terminar, 55,83 % frente a 23V · 35T · 2D, 67,50 % del techo 1 ply). **No** se guardaron las opciones de cada latido (`onda.notas["evaluados"]`), los rasgos `nutritivo`/`peligro` de cada jugada legal ni la jugada elegida en cada turno. Por tanto, el recuento exacto de jugadas en que difieren IdA y el techo y de cuántas de las 11 derrotas contienen una jugada decisiva queda **no verificado** con los datos guardados (no se ejecutan partidas mientras Opus mide el encargo 47).
+
+Para medirlo en una pasada futura, `medir_ida_ajedrez.py` debería registrar por latido: `latido`, `jugada_elegida`, `estrategia_ganadora`, `evaluados = onda.notas["evaluados"]`, `mejor_techo` (`argmax(nutritivo − peligro)`), `valor_elegida_sensor`, `valor_techo_sensor`, `peligro_alarma` y `delta_material`.
+
+### F.2. Mecanismo que elige mal en el código (defecto general frente a razones legítimas)
+
+En `MundoAjedrez.observar()` (`ida/mundos/ajedrez/__init__.py:224-252`), `verbos = {MOVER}`, cada jugada legal es un `lugar` con `nutritivo` y `peligro`, y cada pieza propia atacada sin defensa (o el jaque) es un `Objeto` con `peligro`. Al revisar las estrategias que compiten en el `Tribunal` (`ida/core/actuar/tribunal.py:45-60`), hay que separar **dos categorías**:
+
+1. **Defecto general de desempate en `Huir` (`_salida`, `ida/s1/comun.py:26-29`):**
+   - Cuando hay una pieza propia atacada sin defensa o jaque (`peligro >= arquetipo.umbral_miedo`, `0,4` en Equilibrado), `Huir.elegible` se activa (`ida/s1/reaccionar/estrategias/huir.py:23-27`) y selecciona el destino con `_salida(ctx, peligro)` (`ida/s1/comun.py:28`):
+     ```python
+     salida = mejor(lugares(ctx), lambda lugar: -lugar.rasgo("peligro"))
+     ```
+   - `_salida` maximiza **únicamente `-peligro`** y desempata por el **primer lugar en el orden arbitrario de percepción** (`ida/sistemas/piezas.py:17-27, 39-41`), ignorando por completo `nutritivo` y `novedad`.
+   - `Huir.actuar` (`huir.py:36`) propone esa salida arbitraria con `arousal = 0,75 + 0,25·peligro` (`0,85–1,00`) y `confianza = 0,85`. En paralelo, `Alimentarse.actuar` (`ida/s1/reaccionar/estrategias/alimentarse.py:454-457`) elige el mejor lugar por `nutritivo − 1,5·peligro` (`_destino_comida`, `comun.py:143-150`), pero con `arousal = 0,25 + 0,6·apetito·nutritivo` y `confianza = 0,60`.
+   - En el `Tribunal` (`tribunal.py:50`), `Huir` (`base ≈ 0,85–0,92`) vence sistemáticamente a `Alimentarse` (`base ≤ 0,65`). Así, en cualquier posición con pieza atacada o jaque donde haya varias jugadas seguras (`peligro = 0`), `Huir` impone la primera jugada segura del orden de `legal_moves`, descartando capturas, defensas activas o mates que también tienen `peligro = 0`.
+2. **Mecanismos con buenas razones en otros mundos (NO son un fallo del arbitraje):**
+   - `Explorar` (`ida/s2/reaccionar/estrategias/explorar.py:35-68`): exige `lugar.rasgo("novedad") > 0` (l. 50), por lo que en ajedrez (sin espacio ni `novedad`) ni siquiera es elegible; en otros mundos su exploración es esencial.
+   - `SeguirEnMovimiento` (`ida/s1/reaccionar/estrategias/seguir_en_movimiento.py:30-56`): ya puntúa por `nutritivo − 1,5·peligro` y solo actúa como último recurso.
+   - Personalidad (`arquetipo.umbral_miedo`, `neuroticismo`), continuidad (`PLUS_ACTIVA = 0,1`, `tribunal.py:28, 53-54`), empate aleatorio (`EMPATE = 0,02`, `tribunal.py:27, 59-60`) y `Memoria.sesgo` (`proposiciones.py:624-643`, `peso = 0,15`): cumplen funciones biológicas generales y **no** deben suprimirse para «obedecer siempre al sensor».
+
+### F.3. ¿Actúa `_salida` en los demás mundos? (comprobado en el código)
+
+**Sí.** `_salida` es la función general de huida de S1 en todos los mundos con peligro y lugares:
+- **Crafter** (`ida/mundos/crafter/adaptador.py:74, 476-484`): al huir de zombis/esqueletos entre casillas con `peligro = 0`, `_salida` elige siempre la primera del orden fijo `MOVIMIENTOS` (`move_left`, `move_right`, `move_up`, `move_down`), sin preferir salidas que acerquen a comida/agua ni terreno nuevo.
+- **La pradera** (`ida/mundos/pradera/adaptador.py:265-270`): al huir de un lobo entre salidas con `peligro = 0`, sesga siempre hacia `DIRECCIONES[0]` (`move_left`), ignorando `nutritivo` y `novedad`.
+- **MiniGrid** (`Dynamic-Obstacles-8x8`, `LavaGap`): entre casillas vecinas igual de seguras, ignora el gradiente hacia la meta y la novedad.
+- **Snake** (`ida/mundos/snake/adaptador.py:32`): cuando hay peligro cerca, entre dos giros con `peligro = 0`, ignora `nutritivo` (hacia la comida) y elige según el orden fijo `N, S, E, O`.
+
+### F.4. Conclusión y propuesta de arreglo general (D18, D20; sin implementar)
+
+El problema principal es un **defecto general de desempate en `Huir` (`_salida`)**, no algo exclusivo del ajedrez.
+
+- **Arreglo propuesto (0 Componentes nuevos, 0 parámetros nuevos, D18 y D20):** sustituir en `ida/s1/comun.py:28` la clave `-lugar.rasgo("peligro")` por un **desempate lexicográfico** que mantiene la seguridad como prioridad estricta (nunca sacrifica seguridad por comida ni por novedad):
+  ```python
+  candidatos = lugares(ctx)
+  orden = Valoracion.orden_lugares(ctx, candidatos)
+  salida = mejor(candidatos, lambda lugar: (-lugar.rasgo("peligro"), orden[lugar.id], lugar.rasgo("novedad")))
+  ```
+  *Base biológica:* entre dos rutas de escape igual de seguras frente a un depredador, un animal huye hacia un recurso valioso o hacia espacio abierto/nuevo antes que hacia un rincón ya recorrido, sin reducir jamás el margen de seguridad.
+
+- **Predicciones por mundo (verificando que no empeora ninguno):**
+  - **Ajedrez:** **mejora clara** (cuando `Huir` gana en jaque o pieza atacada, elige entre las jugadas con `peligro = 0` la de mayor `nutritivo`, acercándose al techo de 67,5 %).
+  - **Crafter:** **neutro o mejora leve** (huida hacia salidas seguras que acercan a agua/comida o casillas nuevas, eliminando el sesgo fijo a la izquierda).
+  - **La pradera:** **neutro o mejora leve** (huida de lobos hacia salidas seguras más nuevas o con gradiente nutritivo).
+  - **MiniGrid:** **no inferior / mejora leve** en `Dynamic-Obstacles` y `Lava`; **idéntico** en tareas sin peligro (`Empty`, `FourRooms`, `DoorKey`, `Unlock`, `KeyCorridor`).
+  - **Snake:** **neutro o mejora leve** (entre giros igual de seguros, prefiere el que acerca a la comida).
+  - **Pruebas animales de fases 1 y 2:** **idénticas** (`Huir` no se activa en ninguna de ellas).

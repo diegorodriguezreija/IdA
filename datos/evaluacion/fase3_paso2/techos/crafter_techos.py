@@ -332,6 +332,128 @@ class AgenteNocheCrafter(_BaseCrafterTecho):
         return self._explorar(obs, pos)
 
 
+class AgenteNocheCrafterV2(_BaseCrafterTecho):
+    """Techo 2 mejorado: espada antes del atardecer y refugio realista aprovechando paredes/piedra.
+
+    A diferencia de ``AgenteNocheCrafter`` (que intentaba juntar 4 piedras sin espada y
+    cerrar 4 lados en campo abierto), este guion:
+    1. De día consigue madera → mesa → pico de madera + espada de madera, y ≥ 2 piedras.
+    2. Al acercarse el atardecer (``luz < 0,55``) busca una casilla con ≤ 2 accesos abiertos
+       (rincón natural junto a árboles/piedra/agua) y cierra solo esos accesos con ``place_stone``.
+    3. De noche, dentro del recinto no sale ni duerme a la intemperie; si no logró cerrarse,
+       combate adyacentes con espada y nunca llama a ``sleep`` fuera del recinto.
+    """
+
+    UMBRAL_BUSCAR_RINCON = 0.55
+    UMBRAL_CERRAR = 0.45
+
+    def _huecos_abiertos(self, obs: Observacion, pos: Pos) -> List[Pos]:
+        trans = _transitables(obs)
+        return [(pos[0] + dx, pos[1] + dy) for (dx, dy), _ in DIRECCIONES if (pos[0] + dx, pos[1] + dy) in trans]
+
+    def _mejor_rincon_visible(self, obs: Observacion, pos: Pos) -> Optional[Pos]:
+        """Casilla transitable visible con menos vecinos transitables (rincón natural)."""
+        casillas = (obs.cuerpo or {}).get("casillas") or {}
+        mejor_p: Optional[Tuple[int, int, Pos]] = None
+        for k, v in casillas.items():
+            if str(v) not in TRANSITABLES_SUELO:
+                continue
+            p = (int(k[0]), int(k[1]))
+            abiertos = 0
+            for (dx, dy), _ in DIRECCIONES:
+                vec = (p[0] + dx, p[1] + dy)
+                if str(casillas.get(vec, "")) in TRANSITABLES_SUELO:
+                    abiertos += 1
+            if abiertos <= 2:
+                cand = (abiertos, _manhattan(pos, p), p)
+                if mejor_p is None or cand < mejor_p:
+                    mejor_p = cand
+        return mejor_p[2] if mejor_p is not None else None
+
+    def decidir(self, obs: Observacion) -> str:
+        if obs.dormido:
+            return "noop"
+        pos = _pos_propia(obs)
+        orient = tuple((obs.cuerpo or {}).get("orientacion", (0, 1)))
+        orient_pos: Pos = (int(orient[0]), int(orient[1]))
+        inv = {k: int(v) for k, v in (obs.inventario or {}).items()}
+        luz = float((obs.ambiente or {}).get("luz", 1.0))
+        huecos = self._huecos_abiertos(obs, pos)
+        protegido = len(huecos) == 0
+
+        # 1. Dentro de un recinto cerrado
+        if protegido:
+            if luz < self.UMBRAL_CERRAR:
+                if (obs.vitales or {}).get("energia", 100.0) < 85.0:
+                    return "sleep"
+                return "noop"
+            # Al amanecer, abrir una piedra/árbol adyacente para salir
+            bloqueo = _buscar_mas_cercano(obs, pos, {"piedra", "arbol"})
+            if bloqueo is not None and _manhattan(pos, bloqueo[1]) == 1:
+                return _interactuar_adyacente(pos, orient_pos, bloqueo[1], "do")
+
+        # 2. Defensa inmediata contra hostiles adyacentes
+        hostil = _buscar_mas_cercano(obs, pos, {"zombi", "esqueleto"})
+        if hostil is not None and _manhattan(pos, hostil[1]) == 1:
+            return _interactuar_adyacente(pos, orient_pos, hostil[1], "do")
+
+        # 3. Atardecer / noche: refugiarse en rincón natural y cerrar accesos con piedra
+        if luz < self.UMBRAL_BUSCAR_RINCON:
+            if len(huecos) <= inv.get("stone", 0) and luz < self.UMBRAL_CERRAR and huecos:
+                return _interactuar_adyacente(pos, orient_pos, huecos[0], "place_stone")
+            rincon = self._mejor_rincon_visible(obs, pos)
+            if rincon is not None and rincon != pos and len(huecos) > 1:
+                return _paso_hacia(pos, rincon, _transitables(obs), self.rng)
+            if hostil is not None:
+                # Si tiene espada y salud alta, mantener posición o alejarse sin dormir fuera
+                trans = _transitables(obs)
+                lejos = [
+                    (_manhattan((pos[0] + dx, pos[1] + dy), hostil[1]), acc)
+                    for (dx, dy), acc in DIRECCIONES
+                    if (pos[0] + dx, pos[1] + dy) in trans
+                ]
+                if lejos:
+                    max_d = max(d for d, _ in lejos)
+                    return self.rng.choice([a for d, a in lejos if d == max_d])
+            if luz < self.UMBRAL_CERRAR and len(huecos) <= 2:
+                return "noop"
+
+        # 4. Necesidades básicas (solo dormir a plena luz si energía muy baja)
+        basica = self._atender_basicas(obs, pos, orient_pos, permitir_dormir=(luz >= 0.75))
+        if basica is not None:
+            return basica
+
+        # 5. Preparación diurna: madera → mesa → pico de madera + espada de madera → ≥ 2 piedras
+        mesa = _buscar_mas_cercano(obs, pos, {"mesa"})
+        tiene_espada = inv.get("wood_sword", 0) + inv.get("stone_sword", 0) + inv.get("iron_sword", 0) > 0
+        if inv.get("wood_pickaxe", 0) == 0 or not tiene_espada:
+            madera_nec = 4 if (mesa is None and inv.get("wood_pickaxe", 0) == 0) else 2
+            if inv.get("wood", 0) < madera_nec and mesa is None:
+                arb = _buscar_mas_cercano(obs, pos, {"arbol"})
+                if arb is not None:
+                    return self._ir_o_actuar(obs, pos, orient_pos, arb[1], "do")
+            elif mesa is None and inv.get("wood", 0) >= 2:
+                return "place_table"
+            elif mesa is not None:
+                if _manhattan(pos, mesa[1]) > 2:
+                    return _paso_hacia(pos, mesa[1], _transitables(obs), self.rng)
+                if inv.get("wood", 0) < 1:
+                    arb = _buscar_mas_cercano(obs, pos, {"arbol"})
+                    if arb is not None:
+                        return self._ir_o_actuar(obs, pos, orient_pos, arb[1], "do")
+                if not tiene_espada:
+                    return "make_wood_sword"
+                if inv.get("wood_pickaxe", 0) == 0:
+                    return "make_wood_pickaxe"
+
+        if inv.get("stone", 0) < 3:
+            piedra = _buscar_mas_cercano(obs, pos, {"piedra"})
+            if piedra is not None:
+                return self._ir_o_actuar(obs, pos, orient_pos, piedra[1], "do")
+
+        return self._explorar(obs, pos)
+
+
 def ejecutar_episodio_crafter(agente_cls: type, semilla: int, longitud: int = 10000) -> Dict[str, Any]:
     """Ejecuta un episodio completo de Crafter con un agente de techo y devuelve métricas."""
     mundo = MundoCrafter(vista="oficial", manual="estricto", longitud=longitud)
