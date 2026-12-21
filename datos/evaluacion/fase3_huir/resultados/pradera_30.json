@@ -1,0 +1,30 @@
+{
+  "rama": {
+    "modo": "rama",
+    "vidas": 30,
+    "vida_media": 356.0,
+    "vida_mediana": 269.0,
+    "causas_muerte": {
+      "sed": 14,
+      "hambre": 12,
+      "lobo": 4
+    },
+    "cortados": 0,
+    "huir_llamadas": 2307,
+    "huir_suboptimas": 0
+  },
+  "main": {
+    "modo": "main",
+    "vidas": 30,
+    "vida_media": 371.8,
+    "vida_mediana": 289.0,
+    "causas_muerte": {
+      "sed": 16,
+      "hambre": 11,
+      "lobo": 3
+    },
+    "cortados": 0,
+    "huir_llamadas": 2142,
+    "huir_suboptimas": 943
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "semillas": [
+    31,
+    32
+  ],
+  "episodios_por_semilla": 50,
+  "entornos": {
+    "MiniGrid-Dynamic-Obstacles-8x8-v0": {
+      "rama_exito_pct": 93.0,
+      "main_exito_pct": 93.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-LavaGapS7-v0": {
+      "rama_exito_pct": 100.0,
+      "main_exito_pct": 100.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-FourRooms-v0": {
+      "rama_exito_pct": 71.0,
+      "main_exito_pct": 71.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-KeyCorridorS3R2-v0": {
+      "rama_exito_pct": 0.0,
+      "main_exito_pct": 0.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-KeyCorridorS3R3-v0": {
+      "rama_exito_pct": 0.0,
+      "main_exito_pct": 0.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-BlockedUnlockPickup-v0": {
+      "rama_exito_pct": 0.0,
+      "main_exito_pct": 0.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    },
+    "MiniGrid-UnlockPickup-v0": {
+      "rama_exito_pct": 0.0,
+      "main_exito_pct": 0.0,
+      "diferencia_pp": 0.0,
+      "identico": true,
+      "rama_cortados": 0,
+      "main_cortados": 0,
+      "rama_huir_suboptimas": "0/0",
+      "main_huir_suboptimas": "0/0"
+    }
+  }
+}

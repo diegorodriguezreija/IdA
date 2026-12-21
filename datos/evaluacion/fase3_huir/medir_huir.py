@@ -34,13 +34,19 @@ from ida.nucleo.linaje import Arquetipo  # noqa: E402
 from ida.nucleo.memoria import Memoria  # noqa: E402
 from ida.nucleo.pieza import Pieza  # noqa: E402
 from ida.s1 import comun as s1_comun  # noqa: E402
+from ida.s1.reaccionar.estrategias import defenderse as s1_defenderse  # noqa: E402
+from ida.s1.reaccionar.estrategias import huir as s1_huir  # noqa: E402
+from ida.s1.reaccionar.estrategias import quieto_o_huir as s1_quieto_o_huir  # noqa: E402
+from ida.s1.reaccionar.estrategias import sobresalto as s1_sobresalto  # noqa: E402
 from ida.s1.sentir.valoracion import Valoracion  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.sistemas.piezas import lugares  # noqa: E402
 
+_MODULOS_SALIDA = (s1_comun, s1_huir, s1_sobresalto, s1_defenderse, s1_quieto_o_huir)
+
 
 class ContadorDefecto:
-    """Envoltura de solo lectura sobre ``s1_comun._salida`` que cuenta salidas subóptimas."""
+    """Envoltura de solo lectura sobre ``_salida`` en todos los módulos que la importan."""
 
     def __init__(self) -> None:
         self.llamadas = 0
@@ -62,11 +68,13 @@ class ContadorDefecto:
                     self.suboptimas += 1
             return elegida
 
-        s1_comun._salida = envuelto
+        for mod in _MODULOS_SALIDA:
+            mod._salida = envuelto  # type: ignore[attr-defined]
         return self
 
     def __exit__(self, *_: Any) -> None:
-        s1_comun._salida = self._orig
+        for mod in _MODULOS_SALIDA:
+            mod._salida = self._orig  # type: ignore[attr-defined]
 
 
 def _medir_partida_ajedrez(

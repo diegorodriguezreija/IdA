@@ -1,0 +1,3317 @@
+{
+  "techo2_noche_v2": {
+    "agente": "techo2_noche_v2",
+    "semillas": [
+      31,
+      32,
+      33
+    ],
+    "presupuesto_por_semilla": 20000,
+    "episodios": 208,
+    "vida_media": 288.5,
+    "vida_mediana": 274.0,
+    "score_pct": 6.25,
+    "causas_muerte": {
+      "zombi": 109,
+      "desconocida": 55,
+      "flecha": 41,
+      "tiempo": 3
+    },
+    "por_episodio": [
+      {
+        "semilla": 31000,
+        "pasos": 304,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.8305
+      },
+      {
+        "semilla": 31001,
+        "pasos": 37,
+        "logros": [
+          "collect_wood"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9864
+      },
+      {
+        "semilla": 31002,
+        "pasos": 314,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9006
+      },
+      {
+        "semilla": 31003,
+        "pasos": 53,
+        "logros": [],
+        "n_logros": 0,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9996
+      },
+      {
+        "semilla": 31004,
+        "pasos": 251,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2483
+      },
+      {
+        "semilla": 31005,
+        "pasos": 274,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 31006,
+        "pasos": 35,
+        "logros": [
+          "collect_wood"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9827
+      },
+      {
+        "semilla": 31007,
+        "pasos": 257,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3155
+      },
+      {
+        "semilla": 31008,
+        "pasos": 226,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 31009,
+        "pasos": 308,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.861
+      },
+      {
+        "semilla": 31010,
+        "pasos": 274,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 31011,
+        "pasos": 302,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8141
+      },
+      {
+        "semilla": 31012,
+        "pasos": 145,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.5306
+      },
+      {
+        "semilla": 31013,
+        "pasos": 363,
+        "logros": [
+          "collect_wood",
+          "eat_cow"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 1.0
+      },
+      {
+        "semilla": 31014,
+        "pasos": 230,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0641
+      },
+      {
+        "semilla": 31015,
+        "pasos": 236,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "place_table"
+        ],
+        "n_logros": 4,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1065
+      },
+      {
+        "semilla": 31016,
+        "pasos": 240,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1398
+      },
+      {
+        "semilla": 31017,
+        "pasos": 316,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9121
+      },
+      {
+        "semilla": 31018,
+        "pasos": 264,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3981
+      },
+      {
+        "semilla": 31019,
+        "pasos": 266,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.4222
+      },
+      {
+        "semilla": 31020,
+        "pasos": 251,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2483
+      },
+      {
+        "semilla": 31021,
+        "pasos": 258,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.3271
+      },
+      {
+        "semilla": 31022,
+        "pasos": 210,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 5,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0
+      },
+      {
+        "semilla": 31023,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 31024,
+        "pasos": 297,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7698
+      },
+      {
+        "semilla": 31025,
+        "pasos": 274,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 5,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 31026,
+        "pasos": 267,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.4342
+      },
+      {
+        "semilla": 31027,
+        "pasos": 303,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8224
+      },
+      {
+        "semilla": 31028,
+        "pasos": 356,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9999
+      },
+      {
+        "semilla": 31029,
+        "pasos": 236,
+        "logros": [
+          "defeat_zombie"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1065
+      },
+      {
+        "semilla": 31030,
+        "pasos": 24,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9501
+      },
+      {
+        "semilla": 31031,
+        "pasos": 206,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0026
+      },
+      {
+        "semilla": 31032,
+        "pasos": 190,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0641
+      },
+      {
+        "semilla": 31033,
+        "pasos": 302,
+        "logros": [
+          "collect_drink",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8141
+      },
+      {
+        "semilla": 31034,
+        "pasos": 217,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.008
+      },
+      {
+        "semilla": 31035,
+        "pasos": 557,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.3155
+      },
+      {
+        "semilla": 31036,
+        "pasos": 210,
+        "logros": [
+          "defeat_zombie"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.0
+      },
+      {
+        "semilla": 31037,
+        "pasos": 296,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.7603
+      },
+      {
+        "semilla": 31038,
+        "pasos": 242,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1578
+      },
+      {
+        "semilla": 31039,
+        "pasos": 216,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0059
+      },
+      {
+        "semilla": 31040,
+        "pasos": 246,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1962
+      },
+      {
+        "semilla": 31041,
+        "pasos": 274,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 31042,
+        "pasos": 246,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.1962
+      },
+      {
+        "semilla": 31043,
+        "pasos": 268,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.4463
+      },
+      {
+        "semilla": 31044,
+        "pasos": 261,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3623
+      },
+      {
+        "semilla": 31045,
+        "pasos": 288,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.6792
+      },
+      {
+        "semilla": 31046,
+        "pasos": 168,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2592
+      },
+      {
+        "semilla": 31047,
+        "pasos": 226,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 31048,
+        "pasos": 307,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8537
+      },
+      {
+        "semilla": 31049,
+        "pasos": 601,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.8056
+      },
+      {
+        "semilla": 31050,
+        "pasos": 194,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 31051,
+        "pasos": 200,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0163
+      },
+      {
+        "semilla": 31052,
+        "pasos": 220,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0163
+      },
+      {
+        "semilla": 31053,
+        "pasos": 219,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0133
+      },
+      {
+        "semilla": 31054,
+        "pasos": 363,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 1.0
+      },
+      {
+        "semilla": 31055,
+        "pasos": 331,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9733
+      },
+      {
+        "semilla": 31056,
+        "pasos": 881,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.6012
+      },
+      {
+        "semilla": 31057,
+        "pasos": 285,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.6464
+      },
+      {
+        "semilla": 31058,
+        "pasos": 258,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3271
+      },
+      {
+        "semilla": 31059,
+        "pasos": 361,
+        "logros": [
+          "collect_drink",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 1.0
+      },
+      {
+        "semilla": 31060,
+        "pasos": 299,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7881
+      },
+      {
+        "semilla": 31061,
+        "pasos": 150,
+        "logros": [
+          "collect_drink",
+          "collect_wood"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.4705
+      },
+      {
+        "semilla": 31062,
+        "pasos": 268,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.4463
+      },
+      {
+        "semilla": 31063,
+        "pasos": 368,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9994
+      },
+      {
+        "semilla": 31064,
+        "pasos": 241,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1487
+      },
+      {
+        "semilla": 31065,
+        "pasos": 668,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9994
+      },
+      {
+        "semilla": 31066,
+        "pasos": 194,
+        "logros": [
+          "defeat_zombie"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 31067,
+        "pasos": 824,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0318
+      },
+      {
+        "semilla": 31068,
+        "pasos": 363,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 1.0
+      },
+      {
+        "semilla": 31069,
+        "pasos": 199,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0198
+      },
+      {
+        "semilla": 31070,
+        "pasos": 251,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2483
+      },
+      {
+        "semilla": 31071,
+        "pasos": 81,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "tiempo",
+        "daylight_fin": 0.9896
+      },
+      {
+        "semilla": 32000,
+        "pasos": 258,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.3271
+      },
+      {
+        "semilla": 32001,
+        "pasos": 267,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.4342
+      },
+      {
+        "semilla": 32002,
+        "pasos": 266,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.4222
+      },
+      {
+        "semilla": 32003,
+        "pasos": 219,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0133
+      },
+      {
+        "semilla": 32004,
+        "pasos": 311,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8817
+      },
+      {
+        "semilla": 32005,
+        "pasos": 242,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1578
+      },
+      {
+        "semilla": 32006,
+        "pasos": 231,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0705
+      },
+      {
+        "semilla": 32007,
+        "pasos": 174,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1962
+      },
+      {
+        "semilla": 32008,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 32009,
+        "pasos": 302,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8141
+      },
+      {
+        "semilla": 32010,
+        "pasos": 202,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0105
+      },
+      {
+        "semilla": 32011,
+        "pasos": 492,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0522
+      },
+      {
+        "semilla": 32012,
+        "pasos": 152,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.4463
+      },
+      {
+        "semilla": 32013,
+        "pasos": 223,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0275
+      },
+      {
+        "semilla": 32014,
+        "pasos": 196,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0318
+      },
+      {
+        "semilla": 32015,
+        "pasos": 251,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2483
+      },
+      {
+        "semilla": 32016,
+        "pasos": 280,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5896
+      },
+      {
+        "semilla": 32017,
+        "pasos": 314,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9006
+      },
+      {
+        "semilla": 32018,
+        "pasos": 397,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9461
+      },
+      {
+        "semilla": 32019,
+        "pasos": 153,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.4342
+      },
+      {
+        "semilla": 32020,
+        "pasos": 298,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.779
+      },
+      {
+        "semilla": 32021,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow"
+        ],
+        "n_logros": 4,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 32022,
+        "pasos": 316,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9121
+      },
+      {
+        "semilla": 32023,
+        "pasos": 245,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1863
+      },
+      {
+        "semilla": 32024,
+        "pasos": 238,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1227
+      },
+      {
+        "semilla": 32025,
+        "pasos": 301,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.8056
+      },
+      {
+        "semilla": 32026,
+        "pasos": 64,
+        "logros": [
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 4,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9999
+      },
+      {
+        "semilla": 32027,
+        "pasos": 244,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1766
+      },
+      {
+        "semilla": 32028,
+        "pasos": 281,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.6012
+      },
+      {
+        "semilla": 32029,
+        "pasos": 209,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0002
+      },
+      {
+        "semilla": 32030,
+        "pasos": 431,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.6899
+      },
+      {
+        "semilla": 32031,
+        "pasos": 226,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 32032,
+        "pasos": 242,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.1578
+      },
+      {
+        "semilla": 32033,
+        "pasos": 253,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2702
+      },
+      {
+        "semilla": 32034,
+        "pasos": 504,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0059
+      },
+      {
+        "semilla": 32035,
+        "pasos": 291,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.7108
+      },
+      {
+        "semilla": 32036,
+        "pasos": 174,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1962
+      },
+      {
+        "semilla": 32037,
+        "pasos": 258,
+        "logros": [
+          "defeat_zombie"
+        ],
+        "n_logros": 1,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.3271
+      },
+      {
+        "semilla": 32038,
+        "pasos": 279,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.5779
+      },
+      {
+        "semilla": 32039,
+        "pasos": 274,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 32040,
+        "pasos": 274,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 32041,
+        "pasos": 282,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.6126
+      },
+      {
+        "semilla": 32042,
+        "pasos": 306,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.8462
+      },
+      {
+        "semilla": 32043,
+        "pasos": 206,
+        "logros": [
+          "defeat_zombie",
+          "eat_cow"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0026
+      },
+      {
+        "semilla": 32044,
+        "pasos": 207,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0015
+      },
+      {
+        "semilla": 32045,
+        "pasos": 499,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.0198
+      },
+      {
+        "semilla": 32046,
+        "pasos": 316,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9121
+      },
+      {
+        "semilla": 32047,
+        "pasos": 218,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0105
+      },
+      {
+        "semilla": 32048,
+        "pasos": 481,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.1311
+      },
+      {
+        "semilla": 32049,
+        "pasos": 258,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.3271
+      },
+      {
+        "semilla": 32050,
+        "pasos": 263,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3861
+      },
+      {
+        "semilla": 32051,
+        "pasos": 204,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0059
+      },
+      {
+        "semilla": 32052,
+        "pasos": 723,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7698
+      },
+      {
+        "semilla": 32053,
+        "pasos": 285,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.6464
+      },
+      {
+        "semilla": 32054,
+        "pasos": 303,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8224
+      },
+      {
+        "semilla": 32055,
+        "pasos": 499,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0198
+      },
+      {
+        "semilla": 32056,
+        "pasos": 311,
+        "logros": [
+          "collect_drink",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.8817
+      },
+      {
+        "semilla": 32057,
+        "pasos": 576,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5426
+      },
+      {
+        "semilla": 32058,
+        "pasos": 294,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.741
+      },
+      {
+        "semilla": 32059,
+        "pasos": 545,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1863
+      },
+      {
+        "semilla": 32060,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 32061,
+        "pasos": 347,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9975
+      },
+      {
+        "semilla": 32062,
+        "pasos": 274,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 32063,
+        "pasos": 300,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7969
+      },
+      {
+        "semilla": 32064,
+        "pasos": 501,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.0133
+      },
+      {
+        "semilla": 32065,
+        "pasos": 313,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.8945
+      },
+      {
+        "semilla": 32066,
+        "pasos": 246,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1962
+      },
+      {
+        "semilla": 32067,
+        "pasos": 41,
+        "logros": [
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 4,
+        "causa_muerte": "tiempo",
+        "daylight_fin": 0.9923
+      },
+      {
+        "semilla": 33000,
+        "pasos": 248,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2166
+      },
+      {
+        "semilla": 33001,
+        "pasos": 415,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.8384
+      },
+      {
+        "semilla": 33002,
+        "pasos": 499,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0198
+      },
+      {
+        "semilla": 33003,
+        "pasos": 356,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9999
+      },
+      {
+        "semilla": 33004,
+        "pasos": 207,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0015
+      },
+      {
+        "semilla": 33005,
+        "pasos": 241,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 5,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1487
+      },
+      {
+        "semilla": 33006,
+        "pasos": 277,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.5544
+      },
+      {
+        "semilla": 33007,
+        "pasos": 303,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8224
+      },
+      {
+        "semilla": 33008,
+        "pasos": 262,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.3742
+      },
+      {
+        "semilla": 33009,
+        "pasos": 274,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 33010,
+        "pasos": 273,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.5067
+      },
+      {
+        "semilla": 33011,
+        "pasos": 306,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.8462
+      },
+      {
+        "semilla": 33012,
+        "pasos": 247,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.2063
+      },
+      {
+        "semilla": 33013,
+        "pasos": 544,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1766
+      },
+      {
+        "semilla": 33014,
+        "pasos": 302,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8141
+      },
+      {
+        "semilla": 33015,
+        "pasos": 284,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.6353
+      },
+      {
+        "semilla": 33016,
+        "pasos": 275,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.5306
+      },
+      {
+        "semilla": 33017,
+        "pasos": 307,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8537
+      },
+      {
+        "semilla": 33018,
+        "pasos": 298,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.779
+      },
+      {
+        "semilla": 33019,
+        "pasos": 313,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.8945
+      },
+      {
+        "semilla": 33020,
+        "pasos": 302,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8141
+      },
+      {
+        "semilla": 33021,
+        "pasos": 242,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.1578
+      },
+      {
+        "semilla": 33022,
+        "pasos": 226,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.0414
+      },
+      {
+        "semilla": 33023,
+        "pasos": 230,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0641
+      },
+      {
+        "semilla": 33024,
+        "pasos": 235,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0988
+      },
+      {
+        "semilla": 33025,
+        "pasos": 310,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.875
+      },
+      {
+        "semilla": 33026,
+        "pasos": 300,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7969
+      },
+      {
+        "semilla": 33027,
+        "pasos": 242,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.1578
+      },
+      {
+        "semilla": 33028,
+        "pasos": 379,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9923
+      },
+      {
+        "semilla": 33029,
+        "pasos": 585,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.6464
+      },
+      {
+        "semilla": 33030,
+        "pasos": 240,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1398
+      },
+      {
+        "semilla": 33031,
+        "pasos": 243,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1671
+      },
+      {
+        "semilla": 33032,
+        "pasos": 244,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1766
+      },
+      {
+        "semilla": 33033,
+        "pasos": 281,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.6012
+      },
+      {
+        "semilla": 33034,
+        "pasos": 331,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 10,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.9733
+      },
+      {
+        "semilla": 33035,
+        "pasos": 308,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.861
+      },
+      {
+        "semilla": 33036,
+        "pasos": 227,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0467
+      },
+      {
+        "semilla": 33037,
+        "pasos": 207,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0015
+      },
+      {
+        "semilla": 33038,
+        "pasos": 187,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 5,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0841
+      },
+      {
+        "semilla": 33039,
+        "pasos": 266,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.4222
+      },
+      {
+        "semilla": 33040,
+        "pasos": 204,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0059
+      },
+      {
+        "semilla": 33041,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 33042,
+        "pasos": 177,
+        "logros": [
+          "collect_drink",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.1671
+      },
+      {
+        "semilla": 33043,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 3,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 33044,
+        "pasos": 234,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0913
+      },
+      {
+        "semilla": 33045,
+        "pasos": 303,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8224
+      },
+      {
+        "semilla": 33046,
+        "pasos": 274,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 33047,
+        "pasos": 290,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.7004
+      },
+      {
+        "semilla": 33048,
+        "pasos": 402,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9228
+      },
+      {
+        "semilla": 33049,
+        "pasos": 121,
+        "logros": [
+          "collect_drink",
+          "collect_wood"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.7881
+      },
+      {
+        "semilla": 33050,
+        "pasos": 274,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 33051,
+        "pasos": 513,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.0015
+      },
+      {
+        "semilla": 33052,
+        "pasos": 252,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 9,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2592
+      },
+      {
+        "semilla": 33053,
+        "pasos": 229,
+        "logros": [
+          "collect_wood",
+          "defeat_zombie"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.058
+      },
+      {
+        "semilla": 33054,
+        "pasos": 126,
+        "logros": [
+          "collect_drink",
+          "collect_wood"
+        ],
+        "n_logros": 2,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.741
+      },
+      {
+        "semilla": 33055,
+        "pasos": 255,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.2926
+      },
+      {
+        "semilla": 33056,
+        "pasos": 305,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8384
+      },
+      {
+        "semilla": 33057,
+        "pasos": 923,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table",
+          "wake_up"
+        ],
+        "n_logros": 11,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.9461
+      },
+      {
+        "semilla": 33058,
+        "pasos": 394,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.9576
+      },
+      {
+        "semilla": 33059,
+        "pasos": 291,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7108
+      },
+      {
+        "semilla": 33060,
+        "pasos": 216,
+        "logros": [
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.0059
+      },
+      {
+        "semilla": 33061,
+        "pasos": 175,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "flecha",
+        "daylight_fin": 0.1863
+      },
+      {
+        "semilla": 33062,
+        "pasos": 292,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "eat_cow",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.721
+      },
+      {
+        "semilla": 33063,
+        "pasos": 303,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8224
+      },
+      {
+        "semilla": 33064,
+        "pasos": 274,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_stone",
+          "place_table"
+        ],
+        "n_logros": 8,
+        "causa_muerte": "desconocida",
+        "daylight_fin": 0.5187
+      },
+      {
+        "semilla": 33065,
+        "pasos": 309,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.8681
+      },
+      {
+        "semilla": 33066,
+        "pasos": 299,
+        "logros": [
+          "collect_drink",
+          "collect_wood",
+          "defeat_zombie",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 6,
+        "causa_muerte": "zombi",
+        "daylight_fin": 0.7881
+      },
+      {
+        "semilla": 33067,
+        "pasos": 169,
+        "logros": [
+          "collect_drink",
+          "collect_stone",
+          "collect_wood",
+          "defeat_skeleton",
+          "make_wood_pickaxe",
+          "make_wood_sword",
+          "place_table"
+        ],
+        "n_logros": 7,
+        "causa_muerte": "tiempo",
+        "daylight_fin": 0.2483
+      }
+    ]
+  }
+}
