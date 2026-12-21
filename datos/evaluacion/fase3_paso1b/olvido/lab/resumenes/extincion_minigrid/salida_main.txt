@@ -1,0 +1,12 @@
+azar {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+borrado {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+habituacion {"sin_asistir": {"adquisicion": "aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}, "asistida": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"pared": 53}, "efecto_continuo": {"pared": 53}, "pausa_corta": {"pared": 53}, "sin_efecto": {"pared": 53}}
+  atribuciones ajenas (asistida): {"normal_asistida": {"pared": 60}, "efecto_continuo_asistida": {"pared": 60}, "pausa_corta_asistida": {"pared": 60}, "sin_efecto_asistida": {"pared": 60}}
+positivo {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+INSTRUMENTO: OK · hash 382e308f98f9 · cortados 0
