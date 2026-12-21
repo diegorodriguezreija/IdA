@@ -1,0 +1,3 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "sin potencia"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 9, "caja": 10, "pared": 14}, "efecto_continuo": {"bola": 10, "caja": 10, "pared": 14}, "pausa_corta": {"bola": 9, "caja": 10, "pared": 14}, "sin_efecto": {"bola": 9, "caja": 10, "pared": 14}}
+INSTRUMENTO: NO VALE · hash 86de368811fc · cortados 0

@@ -1,0 +1,269 @@
+{
+ "cortados": 0,
+ "caras": {
+  "B alta ninguna": {
+   "ii_b": 13166,
+   "i": 750
+  },
+  "B alta sin_ii": {
+   "i": 716
+  },
+  "B alta sin_i": {
+   "ii_b": 12043
+  },
+  "B moderada ninguna": {
+   "ii_b": 9697,
+   "i": 750
+  },
+  "B moderada sin_ii": {
+   "i": 712
+  },
+  "B moderada sin_i": {
+   "ii_b": 9182
+  },
+  "N medio ninguna": {
+   "i": 1772,
+   "ii_b": 19
+  },
+  "N medio sin_ii": {
+   "i": 1753
+  },
+  "N medio sin_i": {
+   "ii_b": 236
+  },
+  "N privado ninguna": {
+   "i": 750,
+   "ii_b": 2015
+  },
+  "N privado sin_ii": {
+   "i": 750
+  },
+  "N privado sin_i": {
+   "ii_b": 2834
+  }
+ },
+ "medias": {
+  "N saciado ninguna": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N saciado sin_i": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N saciado sin_ii": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N saciado sin_ambas": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N privado ninguna": {
+   "n": 150,
+   "media": 7.24,
+   "mediana": 7.0
+  },
+  "N privado sin_i": {
+   "n": 150,
+   "media": 73.34,
+   "mediana": 54.0
+  },
+  "N privado sin_ii": {
+   "n": 150,
+   "media": 7.24,
+   "mediana": 7.0
+  },
+  "N privado sin_ambas": {
+   "n": 150,
+   "media": 84.47,
+   "mediana": 73.0
+  },
+  "N medio ninguna": {
+   "n": 150,
+   "media": 17.34,
+   "mediana": 18.0
+  },
+  "N medio sin_i": {
+   "n": 150,
+   "media": 24.31,
+   "mediana": 18.0
+  },
+  "N medio sin_ii": {
+   "n": 150,
+   "media": 17.34,
+   "mediana": 18.0
+  },
+  "N medio sin_ambas": {
+   "n": 150,
+   "media": 24.23,
+   "mediana": 18.0
+  },
+  "B moderada ninguna": {
+   "n": 150,
+   "media": 23.07,
+   "mediana": 23.0
+  },
+  "B moderada sin_i": {
+   "n": 150,
+   "media": 23.47,
+   "mediana": 24.0
+  },
+  "B moderada sin_ii": {
+   "n": 150,
+   "media": 21.59,
+   "mediana": 21.0
+  },
+  "B moderada sin_ambas": {
+   "n": 150,
+   "media": 20.64,
+   "mediana": 20.5
+  },
+  "B alta ninguna": {
+   "n": 150,
+   "media": 23.2,
+   "mediana": 23.0
+  },
+  "B alta sin_i": {
+   "n": 150,
+   "media": 23.11,
+   "mediana": 23.0
+  },
+  "B alta sin_ii": {
+   "n": 150,
+   "media": 21.8,
+   "mediana": 22.0
+  },
+  "B alta sin_ambas": {
+   "n": 150,
+   "media": 20.64,
+   "mediana": 20.5
+  },
+  "B saciado ninguna": {
+   "n": 150,
+   "media": 23.36,
+   "mediana": 24.0
+  },
+  "B saciado sin_i": {
+   "n": 150,
+   "media": 23.36,
+   "mediana": 24.0
+  },
+  "B saciado sin_ii": {
+   "n": 150,
+   "media": 23.36,
+   "mediana": 24.0
+  },
+  "B saciado sin_ambas": {
+   "n": 150,
+   "media": 23.36,
+   "mediana": 24.0
+  }
+ },
+ "firma_N": {
+  "n": 150,
+  "media": 66.1,
+  "ic95": [
+   57.9543,
+   74.2457
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 10.0,
+  "veredicto": "aparece"
+ },
+ "firma_N_saciado_info": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 10.0,
+  "veredicto": "no aparece"
+ },
+ "firma_N_main_saciado_menos_privado_info": {
+  "n": 150,
+  "media": -48.5467,
+  "ic95": [
+   -57.9335,
+   -39.1598
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 10.0,
+  "veredicto": "no aparece"
+ },
+ "firma_N_rama_saciado_menos_privado_info": {
+  "n": 150,
+  "media": 28.68,
+  "ic95": [
+   25.1559,
+   32.2041
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 10.0,
+  "veredicto": "aparece"
+ },
+ "firma_B_ninguna": {
+  "n": 150,
+  "media": 0.1267,
+  "ic95": [
+   -0.2533,
+   0.5067
+  ],
+  "p": 0.675946,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "firma_B_sin_ii": {
+  "n": 150,
+  "media": 0.2133,
+  "ic95": [
+   -0.4048,
+   0.8315
+  ],
+  "p": 0.364691,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "firma_B_sin_i": {
+  "n": 150,
+  "media": -0.3667,
+  "ic95": [
+   -0.7341,
+   0.0008
+  ],
+  "p": 0.049422,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "firma_B_sin_ambas": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "veredictos": {
+  "N: firma (privado, sin_i − rama) aparece": "aparece",
+  "B: firma en la rama aparece": "no aparece",
+  "B: ablación sin la cara ii, no aparece": "no aparece",
+  "B: main (sin_ambas), no aparece": "no aparece"
+ }
+}

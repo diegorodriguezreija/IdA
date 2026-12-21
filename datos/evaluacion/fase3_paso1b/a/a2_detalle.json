@@ -1,0 +1,66 @@
+{
+ "sin": {
+  "vidas": 48,
+  "latidos_bayas_en_ventana_y_hambre": 1205,
+  "gana_buscar": 619,
+  "impulsos_de_la_busqueda": {
+   "hambre": 595,
+   "sed": 16,
+   "hambre+sed": 8
+  },
+  "u_hambre_mediana_al_buscar": 1.0,
+  "u_sed_mediana_al_buscar": 0.0,
+  "arbusto_percibido": 1060,
+  "arbusto_atendido": 368,
+  "percibido_no_atendido": 692,
+  "percibido_no_atendido_con_5_o_mas_rio_atendidos": 692,
+  "objetos_percibidos_mediana_si_no_atendido": 16.0,
+  "gana_buscar_sin_arbusto_atendido": 567,
+  "acciones": {
+   "MOVER: buscar por necesidad": 619,
+   "MOVER: acercarse a arbusto_con_bayas": 124,
+   "COMER: comer rio": 100,
+   "MOVER: acercarse a lo nuevo: arbusto_con_bayas": 85,
+   "ESPERAR: sin candidatos": 80,
+   "MOVER: curiosidad: explorar": 59,
+   "MOVER: huir de rio": 39,
+   "MOVER: acercarse a rio": 32,
+   "MOVER: orientación: recordar rio": 22,
+   "MOVER: último recurso: huir": 20,
+   "COMER: probar arbusto_con_bayas": 6,
+   "MOVER: acercarse a lo nuevo: rio": 6
+  }
+ },
+ "con": {
+  "vidas": 75,
+  "latidos_bayas_en_ventana_y_hambre": 2369,
+  "gana_buscar": 655,
+  "impulsos_de_la_busqueda": {
+   "hambre": 644,
+   "sed": 8,
+   "hambre+sed": 3
+  },
+  "u_hambre_mediana_al_buscar": 1.0,
+  "u_sed_mediana_al_buscar": 0.0,
+  "arbusto_percibido": 2125,
+  "arbusto_atendido": 1224,
+  "percibido_no_atendido": 901,
+  "percibido_no_atendido_con_5_o_mas_rio_atendidos": 901,
+  "objetos_percibidos_mediana_si_no_atendido": 18,
+  "gana_buscar_sin_arbusto_atendido": 648,
+  "acciones": {
+   "MOVER: acercarse a arbusto_con_bayas": 879,
+   "MOVER: buscar por necesidad": 655,
+   "ESPERAR: sin candidatos": 202,
+   "COMER: comer rio": 175,
+   "MOVER: curiosidad: explorar": 130,
+   "MOVER: huir de lobo": 92,
+   "MOVER: acercarse a rio": 91,
+   "COMER: comer arbusto_con_bayas": 76,
+   "MOVER: reflejo: sobresalto, huir": 30,
+   "MOVER: orientación: recordar rio": 9,
+   "MOVER: orientación: recordar arbusto_con_bayas": 8,
+   "MOVER: último recurso: huir": 7
+  }
+ }
+}

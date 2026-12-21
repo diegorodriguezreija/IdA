@@ -43,6 +43,9 @@ class Proposicion:
     # Paso 4 de la fase 1 (R10, el olvido): lo vivido que no se vuelve a confirmar se recupera peor con el tiempo, y lo
     # guardado se conserva (ahorro). Ver ``recuperacion``. False: ablación ``sin_r10``.
     OLVIDO = True
+    # Encargo 54a: lo olvidado tampoco pesa (``excitatoria_en``). False: ablación (el peso de las confirmaciones no decae, y
+    # lo vivido y olvidado diluye lo dicho y lo heredado hasta por debajo de lo que se creía antes de vivirlo).
+    OLVIDO_ENTERO = True
     TAU_OLVIDO: float = 0.0            # se fija tras la clase (en latidos vividos)
 
     def __init__(
@@ -123,16 +126,29 @@ class Proposicion:
         """R10: la experiencia de esta vida que se recupera en ``ahora`` (perezoso, sin mutar). Lo que la vida añadió sobre
         lo que había antes (``c_base``) se recupera × ``recuperacion``; lo guardado (``c_exp``) no cambia. Lo peligroso
         (``preparada``, F1-10), lo que no tiene confirmaciones de esta vida y lo que bajó (las refutaciones) no decaen."""
-        if self.c_base is None or not self.OLVIDO or self.preparada:
+        if self.c_base is None or not self._decae():
             return self.c_exp
-        exceso = self.c_exp - self.c_base
-        if exceso <= 0.0:
-            return self.c_exp
-        return self.c_base + exceso * recuperacion(ahora - self.t_confirmacion, self.practica)
+        return self.c_base + (self.c_exp - self.c_base) * recuperacion(ahora - self.t_confirmacion, self.practica)
+
+    def _decae(self) -> bool:
+        """R10: si lo que la vida añadió a esta proposición se olvida (ver ``c_exp_en``)."""
+        return self.OLVIDO and not self.preparada and self.c_base is not None and self.c_exp > self.c_base
 
     def excitatoria_en(self, ahora: int) -> float:
-        """La confianza sin lo inhibitorio en ``ahora``: como ``excitatoria`` con la experiencia recuperada (R10)."""
-        return self._excitatoria(self.c_exp_en(ahora))
+        """La confianza sin lo inhibitorio en ``ahora``: como ``excitatoria`` con la experiencia recuperada (R10).
+
+        Encargo 54a (``OLVIDO_ENTERO``): lo que se olvida es lo que la vida cambió en la confianza, no solo en ``c_exp``.
+        Va de la confianza guardada a la de antes de vivirlo (``c_base``, sin el peso de las confirmaciones de esta vida),
+        con la fracción que se recupera. Así lo olvidado no diluye lo dicho ni lo heredado: nunca queda por debajo de las
+        dos. Sin manual ni herencia da lo mismo que recuperar ``c_exp``."""
+        if not self.OLVIDO_ENTERO or self.c_base is None or not self._decae():
+            return self._excitatoria(self.c_exp_en(ahora), self._w_exp())
+        antes = self._excitatoria(self.c_base, self._w_exp() - max(0, self.confirmaciones - self.previas))
+        return antes + (self.excitatoria - antes) * recuperacion(ahora - self.t_confirmacion, self.practica)
+
+    def _w_exp(self) -> float:
+        """El peso de la experiencia frente al manual y a la herencia: el previo, las confirmaciones y las refutaciones."""
+        return float(1 + self.confirmaciones + self.refutaciones)
 
     def inhibicion_en(self, ahora: int) -> float:
         """R2: lo inhibitorio debilitado hasta ``ahora`` (decaimiento perezoso, sin mutar)."""
@@ -160,19 +176,17 @@ class Proposicion:
     @property
     def excitatoria(self) -> float:
         """La confianza sin lo inhibitorio (R2): la experiencia, el previo heredado y el manual."""
-        return self._excitatoria(self.c_exp)
+        return self._excitatoria(self.c_exp, self._w_exp())
 
-    def _excitatoria(self, c_exp: float) -> float:
-        """``excitatoria`` con la experiencia ``c_exp`` (la guardada o, R10, la que se recupera)."""
+    def _excitatoria(self, c_exp: float, w_exp: float) -> float:
+        """``excitatoria`` con la experiencia ``c_exp`` y su peso ``w_exp`` (lo guardado o, R10, lo que se recupera)."""
         if self.w_her > 0.0 and self.c_her is not None:   # L2: el previo heredado, una fuente más
-            w_exp = float(1 + self.confirmaciones + self.refutaciones)
             num, den = w_exp * c_exp + self.w_her * self.c_her, w_exp + self.w_her
             if self._con_autoridad():
                 num, den = num + self.w_aut * cast(float, self.c_aut), den + self.w_aut
             return num / den
         if not self._con_autoridad():
             return c_exp
-        w_exp = float(1 + self.confirmaciones + self.refutaciones)
         return (w_exp * c_exp + self.w_aut * cast(float, self.c_aut)) / (w_exp + self.w_aut)
 
     def estado(self, ahora: int, recuperada: bool = True) -> EstadoSaber:

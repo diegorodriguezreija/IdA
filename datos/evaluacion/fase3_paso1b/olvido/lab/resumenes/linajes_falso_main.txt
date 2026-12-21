@@ -1,0 +1,2 @@
+INTEGRIDAD: OK
+MiniGrid-LavaGapS7-v0: E [19, 18, 18, 18, 19, 18, 18, 19, 18, 17] suma 182 mediana 18.0 p(less) 1.0 | L [19, 18, 18, 18, 19, 18, 18, 19, 18, 17] suma 182 | éxitos g2–20 her/ctl 190/8 | lava her/ctl 0/182 | llave her/ctl 0/0 | g1 igual True | commits [('f388076', 'f388076')]

@@ -1,0 +1,6 @@
+INTEGRIDAD: OK
+MiniGrid-DoorKey-8x8-v0: E [0, 0, 1, 2, 5, 1, 0, 2, 1, 0] suma 12 mediana 1.0 p(less) 1.0 | L [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] suma 0 | éxitos g2–20 her/ctl 189/177 | lava her/ctl 0/0 | llave her/ctl 190/190 | g1 igual True | commits [('f388076', 'f388076')]
+MiniGrid-Unlock-v0: E [3, 3, 3, 3, 1, 0, -1, 7, 6, -1] suma 24 mediana 3.0 p(less) 0.9921875 | L [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] suma 0 | éxitos g2–20 her/ctl 131/107 | lava her/ctl 0/0 | llave her/ctl 190/187 | g1 igual True | commits [('f388076', 'f388076')]
+MiniGrid-LavaGapS7-v0: E [19, 19, 19, 19, 19, 19, 19, 19, 19, 19] suma 190 mediana 19.0 p(less) 1.0 | L [19, 19, 19, 19, 19, 19, 19, 19, 19, 19] suma 190 | éxitos g2–20 her/ctl 190/0 | lava her/ctl 0/190 | llave her/ctl 0/0 | g1 igual True | commits [('f388076', 'f388076')]
+MiniGrid-DistShift1-v0: E [19, 19, 19, 19, 19, 19, 19, 19, 19, 19] suma 190 mediana 19.0 p(less) 1.0 | L [19, 19, 19, 19, 19, 19, 19, 19, 19, 19] suma 190 | éxitos g2–20 her/ctl 190/0 | lava her/ctl 0/190 | llave her/ctl 0/0 | g1 igual True | commits [('f388076', 'f388076')]
+MiniGrid-FourRooms-v0: E [0, -1, 1, 0, 0, 2, 0, 0, -1, 0] suma 1 mediana 0.0 p(less) 0.75 | L [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] suma 0 | éxitos g2–20 her/ctl 100/99 | lava her/ctl 0/0 | llave her/ctl 0/0 | g1 igual True | commits [('f388076', 'f388076')]

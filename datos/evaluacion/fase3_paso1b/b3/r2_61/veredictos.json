@@ -1,0 +1,366 @@
+{
+ "B positivo": {
+  "esperado": "aparece",
+  "aciertos": 5,
+  "replicas": [
+   {
+    "n": 150,
+    "media": 4.0,
+    "ic95": [
+     3.1921,
+     4.8079
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 2.0,
+    "veredicto": "aparece",
+    "medias": {
+     "moderada": 20.09,
+     "alta": 24.09,
+     "saciado": 3.47
+    }
+   },
+   {
+    "n": 150,
+    "media": 3.16,
+    "ic95": [
+     2.5261,
+     3.7939
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 2.0,
+    "veredicto": "aparece",
+    "medias": {
+     "moderada": 19.89,
+     "alta": 23.05,
+     "saciado": 3.18
+    }
+   },
+   {
+    "n": 150,
+    "media": 2.8667,
+    "ic95": [
+     2.2582,
+     3.4752
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 2.0,
+    "veredicto": "aparece",
+    "medias": {
+     "moderada": 20.08,
+     "alta": 22.95,
+     "saciado": 3.29
+    }
+   },
+   {
+    "n": 150,
+    "media": 2.6067,
+    "ic95": [
+     1.9873,
+     3.226
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 2.0,
+    "veredicto": "aparece",
+    "medias": {
+     "moderada": 21.31,
+     "alta": 23.91,
+     "saciado": 3.36
+    }
+   },
+   {
+    "n": 150,
+    "media": 3.0467,
+    "ic95": [
+     2.3918,
+     3.7015
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 2.0,
+    "veredicto": "aparece",
+    "medias": {
+     "moderada": 20.29,
+     "alta": 23.33,
+     "saciado": 3.37
+    }
+   }
+  ]
+ },
+ "B como_main": {
+  "esperado": "no aparece",
+  "aciertos": 5,
+  "replicas": [
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 0.0,
+     "alta": 0.0,
+     "saciado": 18.26
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 0.0,
+     "alta": 0.0,
+     "saciado": 18.15
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 0.0,
+     "alta": 0.0,
+     "saciado": 17.76
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 0.0,
+     "alta": 0.0,
+     "saciado": 18.47
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 0.0,
+     "alta": 0.0,
+     "saciado": 18.29
+    }
+   }
+  ]
+ },
+ "B constante": {
+  "esperado": "no aparece",
+  "aciertos": 5,
+  "replicas": [
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 25.02,
+     "alta": 25.02,
+     "saciado": 25.02
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 24.01,
+     "alta": 24.01,
+     "saciado": 24.01
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 24.29,
+     "alta": 24.29,
+     "saciado": 24.29
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 25.35,
+     "alta": 25.35,
+     "saciado": 25.35
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 24.49,
+     "alta": 24.49,
+     "saciado": 24.49
+    }
+   }
+  ]
+ },
+ "B azar": {
+  "esperado": "no aparece",
+  "aciertos": 5,
+  "replicas": [
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 9.01,
+     "alta": 9.01,
+     "saciado": 9.01
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 8.8,
+     "alta": 8.8,
+     "saciado": 8.8
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 8.93,
+     "alta": 8.93,
+     "saciado": 8.93
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 9.18,
+     "alta": 9.18,
+     "saciado": 9.18
+    }
+   },
+   {
+    "n": 150,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "dentro_margen": true,
+    "margen": 2.0,
+    "veredicto": "no aparece",
+    "medias": {
+     "moderada": 8.45,
+     "alta": 8.45,
+     "saciado": 8.45
+    }
+   }
+  ]
+ }
+}

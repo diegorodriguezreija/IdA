@@ -1,0 +1,107 @@
+atribucion.credito_medio.flecha: 0.0 → 0.3333
+atribucion.credito_medio.zombi: 1.0 → 0.9857
+atribucion.pares.flecha->flecha: <no presente en base> → 2
+atribucion.pares.flecha->ninguna: 1 → 4
+atribucion.pares.ninguna->ninguna: 17 → 13
+atribucion.pares.zombi->zombi: 44 → 35
+causas_creidas.desgaste: 1 → 5
+causas_creidas.hambre: 1 → <no presente en actual>
+causas_creidas.sed: 2 → 4
+causas_creidas.zombi: 9 → 1
+causas_muerte.flecha: <no presente en base> → 1
+causas_muerte.sed: 2 → 3
+causas_muerte.zombi: 11 → 6
+constantes.core.amplitud_agotada.ic_95[0]: 31.8067 → 35.0932
+constantes.core.amplitud_agotada.ic_95[1]: 43.47 → 46.0984
+constantes.core.amplitud_agotada.media: 37.6383 → 40.5958
+constantes.core.amplitud_agotada.n: 14 → 11
+constantes.core.cortados.n: 14 → 11
+constantes.core.uso_plazo.ic_95[0]: 0.4441 → 0.4529
+constantes.core.uso_plazo.ic_95[1]: 0.479 → 0.4862
+atribucion.credito_medio.flecha: 0.0 → 0.5
+atribucion.pares.flecha->flecha: <no presente en base> → 2
+atribucion.pares.flecha->ninguna: 1 → 2
+atribucion.pares.ninguna->ninguna: 7 → 15
+atribucion.pares.zombi->zombi: 48 → 29
+causas_creidas.desgaste: 2 → 3
+causas_creidas.hambre: 1 → 2
+causas_creidas.lava: 1 → <no presente en actual>
+causas_creidas.zombi: 9 → 4
+causas_muerte.zombi: 12 → 8
+constantes.core.amplitud_agotada.ic_95[0]: 28.6661 → 31.3876
+constantes.core.amplitud_agotada.ic_95[1]: 45.1654 → 49.1366
+constantes.core.amplitud_agotada.media: 36.9157 → 40.2621
+constantes.core.amplitud_agotada.n: 14 → 10
+constantes.core.cortados.n: 14 → 10
+constantes.core.uso_plazo.ic_95[0]: 0.4406 → 0.4468
+constantes.core.uso_plazo.ic_95[1]: 0.4712 → 0.4827
+constantes.core.uso_plazo.media: 0.4559 → 0.4648
+constantes.core.uso_plazo.n: 14 → 10
+constantes.s1.confort.ic_95[0]: -0.1101 → -0.035
+atribucion.credito_medio.esqueleto: <no presente en base> → 0.5
+atribucion.credito_medio.flecha: 0.5 → 0.0
+atribucion.pares.esqueleto->esqueleto: <no presente en base> → 1
+atribucion.pares.flecha->flecha: 3 → <no presente en actual>
+atribucion.pares.flecha->ninguna: 2 → 8
+atribucion.pares.ninguna->ninguna: 3 → 12
+atribucion.pares.zombi->zombi: 49 → 28
+causas_creidas.desgaste: 4 → 2
+causas_creidas.sed: 2 → <no presente en actual>
+causas_creidas.zombi: 5 → 7
+causas_muerte.flecha: <no presente en base> → 1
+causas_muerte.sed: 1 → <no presente en actual>
+causas_muerte.zombi: 11 → 9
+constantes.core.amplitud_agotada.ic_95[0]: 31.4921 → 26.8617
+constantes.core.amplitud_agotada.ic_95[1]: 45.8773 → 43.6488
+constantes.core.amplitud_agotada.media: 38.6847 → 35.2552
+constantes.core.amplitud_agotada.n: 13 → 11
+constantes.core.cortados.n: 13 → 11
+constantes.core.uso_plazo.ic_95[0]: 0.4341 → 0.4132
+constantes.core.uso_plazo.ic_95[1]: 0.4754 → 0.4759
+: longitud 13 → 11
+[0].peligros.dano_golpe.zombi.n: 4 → 5
+[0].peligros.derribos: <no presente en base> → {'vaca': [[['wood_pickaxe', 'wood_sword'], 2], [['stone', 'stone_pickaxe', 'stone_sword', 'wood', 'wood_pickaxe', 'wood_sword'], 1]], 'zombi': [[['stone', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword'], 2], [['stone', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword'], 2]]}
+[0].peligros.emision: <no presente en base> → [{'x': 'vaca', 'y': 'zombi', 'n': 2, 'junto': 0, 'esperado': 0.1587}, {'x': 'flecha', 'y': 'vaca', 'n': 2, 'junto': 0, 'esperado': 0.127}, {'x': 'flecha', 'y': 'zombi', 'n': 2, 'junto': 0, 'esperado': 0.2235}, {'x': 'esqueleto', 'y': 'flecha', 'n': 2, 'junto': 2, 'esperado': 0.1429}, {'x': 'flecha', 'y': 'esqueleto', 'n': 4, 'junto': 0, 'esperado': 0.64}, {'x': 'zombi', 'y': 'flecha', 'n': 2, 'junto': 0, 'esperado': 0.36}]
+[0].peligros.recorridos: <no presente en base> → {'esqueleto': [6, 4]}
+[0].peligros.tasa.zombi.eventos: 3 → 2
+[0].peligros.tasa.zombi.expuestos: 17 → 15
+[0].previos: longitud 9 → 13
+[0].previos[0].confianza: 0.495 → 0.502
+[0].previos[0].sujeto: 'agua' → 'vaca'
+[0].previos[1].confianza: 0.405 → 0.498
+[0].previos[1].peso: 0.5 → 1.0
+[0].previos[1].relacion: 'NUTRITIVO' → 'UTIL'
+[0].previos[1].sujeto: 'vaca' → 'place_table'
+[0].previos[2].confianza: 0.499 → 0.405
+[0].previos[2].peso: 1.0 → 0.5
+[0].previos[2].sujeto: 'place_table' → 'pico_madera'
+[0].previos[3].sujeto: 'pico_madera' → 'espada_madera'
+[0].previos[4].sujeto: 'espada_madera' → 'retoño'
+[0].previos[5].sujeto: 'retoño' → 'place_plant'
+laboratorio: 1129 diferencias
+vidas_filas[0].acciones.COMER bola: 82 → 88
+vidas_filas[0].acciones.COMER caja: 133 → 132
+vidas_filas[0].acciones.ESPERAR : <no presente en base> → 4
+vidas_filas[0].acciones.MOVER suelo: 5314 → 4946
+vidas_filas[0].ensayos[0].acceso_muestra.0: <no presente en base> → 5
+vidas_filas[0].ensayos[0].anulado: True → False
+vidas_filas[0].ensayos[0].aristas_nuevas: 14 → 4
+vidas_filas[0].ensayos[0].dur_muestra: 34 → 6
+vidas_filas[0].ensayos[0].fin_muestra: None → 11
+vidas_filas[0].ensayos[0].latidos_muestra.estrategia.alimentarse: <no presente en base> → 4
+vidas_filas[0].ensayos[0].latidos_muestra.estrategia.seguir_en_movimiento: 31 → 1
+vidas_filas[0].ensayos[0].latidos_muestra.estrategia.sin candidatos: <no presente en base> → 1
+vidas_filas[0].ensayos[0].latidos_muestra.primitiva.ESPERAR: <no presente en base> → 1
+vidas_filas[0].ensayos[0].latidos_muestra.primitiva.MOVER: 31 → 5
+vidas_filas[0].ensayos[0].recogidas: longitud 0 → 1
+vidas_filas[0].ensayos[1].acceso_muestra.6: 22 → 6
+vidas_filas[0].ensayos[1].aristas_nuevas: 15 → 7
+vidas_filas[0].ensayos[1].dur_muestra: 23 → 8
+vidas_filas[0].ensayos[1].fijacion_ensayo.antes: 18.44 → 19.84
+vidas_filas[0].ensayos[1].fin_muestra: 67 → 27
+minimo: semilla 1, latido 72: objetivo 'celda_7_6' -> 'celda_8_7' | semilla 2, latido 118: objetivo 'celda_5_1' -> 'celda_6_2' | semilla 3, latido 4: objetivo 'celda_4_3' -> 'celda_5_2'
+archivos: semilla 1, latido 263: decisión 'ATACAR' -> 'MOVER' | semilla 2, latido 129: decisión 'MOVER' -> 'COMER'
+crafter: semilla 1, latido 4: amplitud 47 -> 48 | semilla 2, latido 8: amplitud 46 -> 47 | semilla 3, latido 50: amplitud 46 -> 47
+ajedrez: semilla 1, latido 10: objetivo 'c4b5' -> 'd4e5' | semilla 2, latido 10: objetivo 'c4b5' -> 'd4e5' | semilla 3, latido 16: objetivo 'g5h4' -> 'f3e5'
+snake: OK
+EQUIVALENCIA: FALLA

@@ -83,6 +83,11 @@ class Definicion:
     def elegible(self, ctx: Any, impulso: str, intensidad: float) -> bool:
         return True
 
+    def agotable_para(self, impulso: str) -> bool:
+        """Si se abandona por agotamiento cuando sirve a ``impulso``. Por defecto, ``agotable`` para todos (fase 3, paso 1:
+        la búsqueda por necesidad de ``Explorar`` no se agota, como los planes de S3)."""
+        return self.agotable
+
     def paso(self, ctx: Any, estrategia: Pieza) -> Any:
         """Fase siguiente de la máquina de estados (decisión 17). Por defecto, una sola fase."""
         return estrategia.carga.get("paso", 0)

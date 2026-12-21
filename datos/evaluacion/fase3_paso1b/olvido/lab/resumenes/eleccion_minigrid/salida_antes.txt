@@ -1,0 +1,11 @@
+azar {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+borrado {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+habituacion {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 30, "caja": 29, "pared": 44}, "efecto_continuo": {"bola": 28, "caja": 24, "pared": 44}, "pausa_corta": {"bola": 30, "caja": 29, "pared": 44}, "sin_efecto": {"bola": 30, "caja": 29, "pared": 44}}
+positivo {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "sin potencia"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+INSTRUMENTO: NO VALE · hash 86de368811fc · cortados 0

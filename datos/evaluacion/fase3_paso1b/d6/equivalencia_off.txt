@@ -1,0 +1,15 @@
+31: IDÉNTICO
+32: IDÉNTICO
+31h: IDÉNTICO
+31h legado: IDÉNTICO
+laboratorio: IDÉNTICO
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: OK
+
+real	4m5.432s
+user	0m0.000s
+sys	0m0.000s

@@ -66,6 +66,38 @@ def test_lo_heredado_o_dicho_no_se_olvida(olvido):
     assert p.c_base == 0.6 and p.c_exp_en(10**6) == pytest.approx(0.6)
 
 
+@pytest.mark.parametrize("comidas", [1, 2, 3, 12, 40])
+def test_lo_vivido_y_olvidado_no_diluye_lo_dicho(olvido, monkeypatch, comidas):
+    """Encargo 54a (Crafter, semilla 3: comer una vaca una vez y, 223 latidos después, dejar de creer que alimenta):
+    olvidado lo vivido, se vuelve a creer lo que se creía por el manual, no menos. Con la ablación, el defecto."""
+    p = Proposicion("vaca", Relacion.NUTRITIVO)
+    p.aplicar_autoridad("afirma", 0.8, 1.0, 0)
+    antes = p.confianza_en(100)
+    for t in range(comidas):
+        p.confirmar(100 + t)
+    guardada, curva = p.confianza, [p.confianza_en(99 + comidas + int(1.1 ** d)) for d in range(120)]
+    assert min(curva) >= min(antes, guardada) - 1e-12 and min(curva) >= 0.5     # en ningún punto del olvido
+    assert p.confianza_en(10**6) == pytest.approx(antes)
+    assert p.confianza_en(p.t_confirmacion) == p.confianza     # recién vivido, el peso entero
+    monkeypatch.setattr(Proposicion, "OLVIDO_ENTERO", False)
+    assert p.confianza_en(10**6) < 0.5 < antes
+
+
+def test_lo_vivido_y_olvidado_no_diluye_lo_heredado_y_las_refutaciones_pesan(olvido):
+    p = Proposicion("vaca", Relacion.NUTRITIVO)
+    p.c_her, p.w_her = 0.8, 1.0
+    antes = p.confianza_en(0)
+    p.confirmar(10)
+    assert p.confianza_en(10**6) == pytest.approx(antes)
+    p.refutaciones = 1
+    assert p.confianza_en(10**6) == pytest.approx((2.0 * 0.3 + 0.8) / 3.0)     # el previo y la refutación, enteros
+    q = _confirmada(Relacion.PELIGROSO)
+    q.aplicar_autoridad("niega", 0.8, 1.0, 0)
+    assert q.confianza_en(10**6) == q.confianza                 # lo peligroso no se olvida, ni su peso
+    r = _confirmada()                                           # sin manual ni herencia, la regla de siempre
+    assert r.confianza_en(700) == pytest.approx(r.c_exp_en(700))
+
+
 def test_sin_olvido_es_la_regla_de_antes():
     antes = Proposicion.OLVIDO
     Proposicion.OLVIDO = False
