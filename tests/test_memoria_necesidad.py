@@ -198,7 +198,56 @@ def test_defecto_c_memoria_episodica_guarda_necesidad_satisfecha() -> None:
     assert getattr(ep, "necesidades", ()) == ("sed",)
     # Filtrado por necesidad: aparece para "sed" y NO para "hambre"
     vistas: Dict[str, str] = {"fuente_4_5": "fuente"}
-    act_sed = ep_almacen.activaciones(Relacion.NUTRITIVO, vistas, 13, lambda _: True, necesidad="sed")  # type: ignore[call-arg]
-    act_hambre = ep_almacen.activaciones(Relacion.NUTRITIVO, vistas, 13, lambda _: True, necesidad="hambre")  # type: ignore[call-arg]
+    act_sed = ep_almacen.activaciones(Relacion.NUTRITIVO, vistas, 13, lambda _: True, necesidad="sed")
+    act_hambre = ep_almacen.activaciones(Relacion.NUTRITIVO, vistas, 13, lambda _: True, necesidad="hambre")
     assert "fuente_4_5" in act_sed
     assert "fuente_4_5" not in act_hambre
+
+
+def test_interruptor_apagado_reproduce_main() -> None:
+    """Con ``MEMORIA_POR_NECESIDAD = False``, se restaura el comportamiento de ``main``."""
+    previo = MemoriaEpisodica.MEMORIA_POR_NECESIDAD
+    MemoriaEpisodica.MEMORIA_POR_NECESIDAD = False
+    try:
+        baya_vista = Pieza(
+            id="baya_6_5",
+            tipo="Exterocepcion",
+            carga={"clase": "baya", "rasgos": {"nutritivo": 0.6, "proximidad": 1.0}, "datos": {"pos": (6, 5)}},
+        )
+        oeste = Pieza(
+            id="celda_4_5",
+            tipo="Exterocepcion",
+            carga={"clase": "suelo", "rasgos": {"lugar": 1.0, "proximidad": 1.0, "peligro": 0.0}, "datos": {"pos": (4, 5)}},
+        )
+        ctx = _ctx_dos_necesidades(comida=95.0, agua=15.0, objetos_vistos=[baya_vista], lugares_vistos=[oeste], latido=30)
+        ctx.memoria.registrar_transicion("celda_5_5", "celda_4_5", 5)
+        ctx.memoria.registrar_donde("fuente", "celda_4_5", 5)
+        assert RecordarComida().elegible(ctx, "sed", 0.84) is False
+    finally:
+        MemoriaEpisodica.MEMORIA_POR_NECESIDAD = previo
+
+
+def test_integracion_valoracion_y_recordar_comida_no_eligen_recurso_equivocado() -> None:
+    """Integración: si solo se recuerda ``baya`` (hambre) y el impulso es ``sed``, ``RecordarComida``
+    no debe proponer ir hacia la baya; si se recuerda ``fuente`` (sed), sí propone ir hacia ella."""
+    oeste = Pieza(
+        id="celda_4_5",
+        tipo="Exterocepcion",
+        carga={"clase": "suelo", "rasgos": {"lugar": 1.0, "proximidad": 1.0, "peligro": 0.0}, "datos": {"pos": (4, 5)}},
+    )
+    ctx = _ctx_dos_necesidades(comida=95.0, agua=15.0, objetos_vistos=[], lugares_vistos=[oeste], latido=30)
+    ctx.memoria.registrar_transicion("celda_5_5", "celda_4_5", 5)
+    ctx.memoria.registrar_donde("baya", "celda_4_5", 5)
+
+    rc = RecordarComida()
+    # Solo se conoce dónde está "baya" (hambre), pero el impulso es "sed": no elegible
+    assert rc.elegible(ctx, "sed", 0.84) is False
+
+    # Al recordar también "fuente" (sed), sí se vuelve elegible y propone moverse hacia ella
+    ctx.memoria.registrar_donde("fuente", "celda_4_5", 6)
+    assert rc.elegible(ctx, "sed", 0.84) is True
+    prop = rc.actuar(ctx, Pieza(id="e_rc", tipo="Estrategia", carga={"impulso": "sed"}))
+    assert prop is not None
+    assert prop.verbo == Verbo.MOVER
+    assert prop.objetivo == "celda_4_5"
+
