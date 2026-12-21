@@ -1,0 +1,80 @@
+{
+  "rama": {
+    "modo": "rama",
+    "partidas": [
+      {
+        "semilla": 1,
+        "puntos": 3,
+        "latidos": 104,
+        "cortados": 0
+      },
+      {
+        "semilla": 2,
+        "puntos": 0,
+        "latidos": 9,
+        "cortados": 0
+      },
+      {
+        "semilla": 3,
+        "puntos": 1,
+        "latidos": 14,
+        "cortados": 0
+      },
+      {
+        "semilla": 31,
+        "puntos": 0,
+        "latidos": 4,
+        "cortados": 0
+      },
+      {
+        "semilla": 32,
+        "puntos": 1,
+        "latidos": 12,
+        "cortados": 0
+      }
+    ],
+    "puntos_medios": 1,
+    "cortados": 0,
+    "huir_llamadas": 0,
+    "huir_suboptimas": 0
+  },
+  "main": {
+    "modo": "main",
+    "partidas": [
+      {
+        "semilla": 1,
+        "puntos": 3,
+        "latidos": 104,
+        "cortados": 0
+      },
+      {
+        "semilla": 2,
+        "puntos": 0,
+        "latidos": 9,
+        "cortados": 0
+      },
+      {
+        "semilla": 3,
+        "puntos": 1,
+        "latidos": 14,
+        "cortados": 0
+      },
+      {
+        "semilla": 31,
+        "puntos": 0,
+        "latidos": 4,
+        "cortados": 0
+      },
+      {
+        "semilla": 32,
+        "puntos": 1,
+        "latidos": 12,
+        "cortados": 0
+      }
+    ],
+    "puntos_medios": 1,
+    "cortados": 0,
+    "huir_llamadas": 0,
+    "huir_suboptimas": 0
+  }
+}
