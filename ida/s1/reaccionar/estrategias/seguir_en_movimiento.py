@@ -7,6 +7,13 @@ from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
 from ida.s1.sentir.valoracion import Valoracion
+from ida.sistemas.motivacion import (
+    CALMA_PELIGRO,
+    algo_con_valor_a_la_vista,
+    anotar_cara,
+    necesidad_urgente,
+    peligro_presente,
+)
 from ida.sistemas.piezas import lugares
 
 
@@ -20,11 +27,20 @@ class SeguirEnMovimiento(Definicion):
     lugares nuevos atraen y los recién visitados se evitan (inhibición de retorno; el bucle entre el hipocampo y el área
     tegmental ventral que empuja a lo desconocido, Lisman y Grace, 2005). Si aún quedan empatados, uno al azar (``ctx.azar``), no
     siempre el primero por su orden. La novedad solo desempata: no pesa contra lo nutritivo ni contra el peligro, así que
-    no hace falta ningún parámetro. Sin novedad en los lugares (un mundo sin espacio), la elección es la de antes."""
+    no hace falta ningún parámetro. Sin novedad en los lugares (un mundo sin espacio), la elección es la de antes.
+
+    **Fase 3, paso 1 (F2-15, cara ii, parte b): la necesidad amplía la búsqueda.** Si el impulso al que sirve es el de una
+    necesidad que algo del mundo satisface, con urgencia u > 0,3, sin peligro presente (alarma < ``CALMA_PELIGRO``) y sin
+    nada con valor para ella a la vista, en cada latido, con probabilidad u, el destino es el primer paso hacia la
+    frontera de lo visto (``ir_a_la_frontera``, el de ``Explorar``) en lugar del vecino más nuevo: más lejos, y sin volver
+    sobre lo visto mientras quede frontera. Con poca necesidad, casi como antes; con mucha, casi siempre a la frontera. Lo
+    recordado va primero porque un último recurso cede ante cualquier estrategia elegible (``RecordarComida``). En un
+    mundo sin necesidades con rasgo no cambia nada. Ablación: ``BUSCAR_POR_NECESIDAD`` = False."""
 
     nombre = "seguir_en_movimiento"
     cualquier_impulso = True
     ultimo_recurso = True
+    BUSCAR_POR_NECESIDAD = True   # fase 3, paso 1 (False: la ablación de la cara ii en los mundos que no dejan esperar)
 
     @staticmethod
     def _clave(lugar: Pieza, orden: Dict[str, float]) -> Tuple[float, float]:
@@ -48,7 +64,28 @@ class SeguirEnMovimiento(Definicion):
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         return Verbo.ESPERAR not in ctx.verbos and bool(lugares(ctx))
 
+    def _frontera_por_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Pieza]:
+        """El lugar hacia la frontera si este latido la necesidad amplía la búsqueda (parte b); si no, None."""
+        if not self.BUSCAR_POR_NECESIDAD or not ctx.con_experiencia:
+            return None
+        urgente = necesidad_urgente(ctx, impulso)
+        if urgente is None or peligro_presente(ctx) >= CALMA_PELIGRO or algo_con_valor_a_la_vista(ctx, impulso, urgente[0]):
+            return None
+        frontera = ctx.espacio.ir_a_la_frontera(ctx)
+        paso = next((lugar for lugar in lugares(ctx) if lugar.id == frontera and lugar.rasgo("peligro") < 0.5), None)
+        if paso is None or not ctx.azar.probabilidad(urgente[1]):
+            return None
+        recordado = any(e.carga.get("nombre") == "recordar_comida" and e.carga.get("impulso") == impulso
+                        for e in ctx.onda.estrategias.values())
+        anotar_cara(ctx, "ii_b", impulso, recordado=recordado)
+        return paso
+
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
+        impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
+        frontera = self._frontera_por_necesidad(ctx, impulso) if impulso else None
+        if frontera is not None:
+            return Propuesta(Verbo.MOVER, frontera.id, 0.3, 0.5, "buscar por necesidad: hacia lo no visto",
+                             clase=frontera.clase)
         mejores = self._mejores(ctx)
         if not mejores:
             return None

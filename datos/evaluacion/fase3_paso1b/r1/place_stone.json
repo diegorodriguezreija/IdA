@@ -1,0 +1,50 @@
+{
+ "pares": 5506,
+ "ablacion": {
+  "make_wood_pickaxe": 74.63,
+  "collect_stone": 61.82,
+  "collect_stone_si_wood_pickaxe": 82.84,
+  "place_stone": 58.72,
+  "place_stone_si_collect_stone": 94.98,
+  "place_stone_sin_collect_stone": 0,
+  "pasos_mediana": 238.0,
+  "pasos_mediana_con_collect_stone_sin_place": 226
+ },
+ "rama": {
+  "make_wood_pickaxe": 74.46,
+  "collect_stone": 61.15,
+  "collect_stone_si_wood_pickaxe": 82.12,
+  "place_stone": 57.9,
+  "place_stone_si_collect_stone": 94.68,
+  "place_stone_sin_collect_stone": 0,
+  "pasos_mediana": 238.0,
+  "pasos_mediana_con_collect_stone_sin_place": 225
+ },
+ "ablacion_si_rama_no": {
+  "n": 103,
+  "el_que_no_pone_recogio_piedra": 18,
+  "el_que_no_pone_hizo_wood_pickaxe": 89,
+  "pasos_mediana_el_que_no_pone": 223,
+  "pasos_mediana_el_que_pone": 434,
+  "el_que_no_pone_vive_menos": 89,
+  "causas_el_que_no_pone": {
+   "flecha": 4,
+   "hambre": 6,
+   "zombi": 93
+  }
+ },
+ "rama_si_ablacion_no": {
+  "n": 58,
+  "el_que_no_pone_recogio_piedra": 9,
+  "el_que_no_pone_hizo_wood_pickaxe": 48,
+  "pasos_mediana_el_que_no_pone": 223.0,
+  "pasos_mediana_el_que_pone": 305.0,
+  "el_que_no_pone_vive_menos": 48,
+  "causas_el_que_no_pone": {
+   "flecha": 4,
+   "hambre": 2,
+   "sed": 2,
+   "zombi": 50
+  }
+ }
+}

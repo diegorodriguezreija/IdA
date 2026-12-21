@@ -1,0 +1,12 @@
+azar {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+borrado {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+habituacion {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}, "asistida": {"adquisicion": "no aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"luz": 60, "palanca": 60}, "efecto_continuo": {"luz": 60, "palanca": 60}, "pausa_corta": {"luz": 60, "palanca": 60}, "sin_efecto": {"luz": 60, "palanca": 60}}
+  atribuciones ajenas (asistida): {"normal_asistida": {"luz": 58, "palanca": 60}, "efecto_continuo_asistida": {"luz": 58, "palanca": 60}, "pausa_corta_asistida": {"luz": 58, "palanca": 60}, "sin_efecto_asistida": {"luz": 58, "palanca": 60}}
+positivo {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+INSTRUMENTO: OK · hash dd96842ceb5d · cortados 0

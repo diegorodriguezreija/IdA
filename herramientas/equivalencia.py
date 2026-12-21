@@ -6,6 +6,9 @@ comparar el árbol actual con la línea base para comprobar la equivalencia de c
 Uso:
     python herramientas/equivalencia.py --base [--ref eaeadaa]   genera la línea base
     python herramientas/equivalencia.py                           compara el árbol actual con la base
+
+Además de Crafter y de la invariancia, compara una vida del laboratorio (F2-16): la respuesta demorada con sucesos, donde
+la memoria episódica decide las elecciones. Su base lleva dentro el commit con que se hizo; puede ser otro que el de las demás.
 """
 
 import argparse
@@ -24,6 +27,9 @@ SEMILLAS = (31, 32)
 PASOS = 3000
 PLAZO_LOGICO = "40"
 REF_DEFECTO = "06a4589"
+SEMILLA_LAB = 31      # F2-16: una vida (la 1) de la prueba del paso 3 de la fase 2
+PRUEBA_LAB = "respuesta_demorada_sucesos"
+BASE_LAB = f"base_laboratorio_{SEMILLA_LAB}.json"
 DIR_DATOS = os.path.join(RAIZ, "datos", "equivalencia")
 CLAVES_IGNORADAS: Set[str] = {
     "tiempo_segundos",
@@ -34,6 +40,8 @@ CLAVES_IGNORADAS: Set[str] = {
     "arbol_limpio",
     "ficheros_sin_confirmar",
     "versiones",
+    "t_segundos",
+    "fecha",
 }
 # P0: claves que evaluar_crafter.py añadió al contar pasos del entorno. Las bases guardadas no las tienen (no se
 # regeneran); se comparan solo si la base las tiene. ``pasos`` sigue siendo latidos con ``--contar latidos``.
@@ -95,6 +103,14 @@ def ejecutar_evaluacion(
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, cwd=raiz_arbol)
 
 
+def ejecutar_laboratorio(raiz_arbol: str, salida_json: str) -> None:
+    """Ejecuta una vida de IdA en la respuesta demorada con sucesos, con el árbol indicado."""
+    cmd = [sys.executable, os.path.join(raiz_arbol, "herramientas", "laboratorio_rd.py"), "ejecutar", "--prueba", PRUEBA_LAB,
+           "--mundo", "minigrid", "--agente", "ida", "--semilla", str(SEMILLA_LAB), "--vidas", "1", "--plazo-logico", PLAZO_LOGICO,
+           "--quiet", "--salida", salida_json]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, cwd=raiz_arbol)
+
+
 def generar_base(ref: str, solo_faltan: bool = False) -> int:
     """Genera la línea base en datos/equivalencia/ clonando ref en un worktree temporal fuera del repo."""
     os.makedirs(DIR_DATOS, exist_ok=True)
@@ -114,6 +130,10 @@ def generar_base(ref: str, solo_faltan: bool = False) -> int:
         salida_legado = os.path.join(DIR_DATOS, "legado_herencia_31.json")
         if not (solo_faltan and os.path.exists(ruta_existente(salida_herencia)) and os.path.exists(salida_legado)):
             ejecutar_evaluacion(wt_dir, 31, salida_herencia, con_herencia=True, legado_salida=salida_legado)
+
+        salida_lab = os.path.join(DIR_DATOS, BASE_LAB)
+        if not (solo_faltan and os.path.exists(ruta_existente(salida_lab))):
+            ejecutar_laboratorio(wt_dir, salida_lab)
 
         if not solo_faltan:
             ref_txt = os.path.join(DIR_DATOS, "base_ref.txt")
@@ -158,6 +178,7 @@ def comparar_con_base() -> int:
     ] + [
         os.path.join(DIR_DATOS, "base_herencia_31.json"),
         os.path.join(DIR_DATOS, "legado_herencia_31.json"),
+        os.path.join(DIR_DATOS, BASE_LAB),
     ]
     for base_path in ficheros_base:
         if not os.path.exists(ruta_existente(base_path)):
@@ -210,6 +231,18 @@ def comparar_con_base() -> int:
         else:
             todas_identicas = False
             for d in diffs_legado[:20]:
+                print(d)
+
+        # Una vida del laboratorio en la que la memoria episódica decide (F2-16)
+        salida_lab = os.path.join(tmp_actual, "actual_laboratorio.json")
+        ejecutar_laboratorio(RAIZ, salida_lab)
+        diffs_lab = comparar_estructuras(leer_json(os.path.join(DIR_DATOS, BASE_LAB)), leer_json(salida_lab))
+        if not diffs_lab:
+            print("laboratorio: IDÉNTICO")
+        else:
+            todas_identicas = False
+            print(f"laboratorio: {len(diffs_lab)} diferencias")
+            for d in diffs_lab[:20]:
                 print(d)
 
     proc_inv = subprocess.run([sys.executable, os.path.join(RAIZ, "herramientas", "invariancia.py")], capture_output=True, text=True, cwd=RAIZ)

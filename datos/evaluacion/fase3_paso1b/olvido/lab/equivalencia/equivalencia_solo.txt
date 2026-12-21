@@ -1,0 +1,53 @@
+31: IDÉNTICO
+constantes.core.amplitud_agotada.ic_95[0]: 28.6661 → 28.6251
+constantes.core.amplitud_agotada.ic_95[1]: 45.1654 → 45.1392
+constantes.core.amplitud_agotada.media: 36.9157 → 36.8822
+por_episodio[2].constantes.core.amplitud_agotada: 30.9859 → 30.5164
+por_episodio[2].constantes.core.uso_plazo: 0.4306 → 0.4303
+atribucion.credito_medio.flecha: 0.5 → 0.619
+atribucion.credito_medio.zombi: 1.0 → 0.9901
+atribucion.pares.flecha->flecha: 3 → 4
+atribucion.pares.flecha->zombi: <no presente en base> → 1
+atribucion.pares.ninguna->ninguna: 3 → 18
+atribucion.pares.zombi->zombi: 49 → 37
+causas_creidas.desgaste: 4 → <no presente en actual>
+causas_creidas.sed: 2 → 3
+causas_muerte.hambre: <no presente en base> → 1
+causas_muerte.sed: 1 → 3
+causas_muerte.zombi: 11 → 5
+constantes.core.amplitud_agotada.ic_95[0]: 31.4921 → 26.9456
+constantes.core.amplitud_agotada.ic_95[1]: 45.8773 → 36.2293
+constantes.core.amplitud_agotada.media: 38.6847 → 31.5874
+constantes.core.amplitud_agotada.n: 13 → 10
+constantes.core.cortados.n: 13 → 10
+constantes.core.uso_plazo.ic_95[0]: 0.4341 → 0.4387
+constantes.core.uso_plazo.ic_95[1]: 0.4754 → 0.4718
+constantes.core.uso_plazo.media: 0.4547 → 0.4553
+constantes.core.uso_plazo.n: 13 → 10
+: longitud 13 → 10
+[1].linea_base: <no presente en base> → {'hambre': 0.0, 'sed': 0.0, 'cansancio': 0.0, 'salud': 0.0094, 'cobijo': 0.6513}
+[1].peligros.dano.flecha: <no presente en base> → {'n': 2, 'media': 0.0}
+[1].peligros.dano.zombi.media: 33.33 → 24.442
+[1].peligros.dano.zombi.n: 3 → 5
+[1].peligros.dano_golpe.zombi.n: 5 → 7
+[1].peligros.derribos.zombi: longitud 2 → 3
+[1].peligros.emision: longitud 6 → 8
+[1].peligros.emision[1].esperado: 0.2629 → 0.1429
+[1].peligros.emision[1].junto: 3 → 2
+[1].peligros.emision[1].n: 3 → 2
+[1].peligros.emision[2].esperado: 0.5587 → 0.3587
+[1].peligros.emision[2].junto: 1 → 0
+[1].peligros.emision[2].n: 5 → 3
+[1].peligros.emision[5].esperado: 0.2794 → 0.3594
+[1].peligros.emision[5].x: 'zombi' → 'flecha'
+[1].peligros.emision[5].y: 'flecha' → 'esqueleto'
+[1].peligros.recorridos.esqueleto: longitud 3 → 2
+[1].peligros.recorridos.vaca: [4, 3] → <no presente en actual>
+[1].peligros.recorridos.zombi: <no presente en base> → [3, 2]
+laboratorio: IDÉNTICO
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA

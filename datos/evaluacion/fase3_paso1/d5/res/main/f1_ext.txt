@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio.py", line 1072, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio.py", line 1043, in main
+    res = resumir(args.prueba, args.datos, mundo, variante_reservada=bool(args.variante_reservada), eleccion=eleccion,
+                  ahorro_s=ahorro_s, acceso_objeto=acceso_objeto)
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio.py", line 699, in resumir
+    firmas = est.firmas_extincion(vidas, ref, espec, sufijo)
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio_estadistica.py", line 170, in firmas_extincion
+    adq = comparar_medias([normal[i]["A_fin"] - ref[i]["A_fin"] for i in range(n)], alfa, margen)
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio_estadistica.py", line 98, in comparar_medias
+    media, lo, hi = ic_media(d)
+                    ~~~~~~~~^^^
+  File "C:\Users\aline\Documents\diego\IdA\IdA\herramientas\laboratorio_estadistica.py", line 38, in ic_media
+    raise ValueError("sin datos")
+ValueError: sin datos

@@ -1,0 +1,31 @@
+﻿31: IDÉNTICO
+32: IDÉNTICO
+31h: IDÉNTICO
+31h legado: IDÉNTICO
+laboratorio: 1074 diferencias
+vidas_filas[0].acciones.COMER bola: 82 → 87
+vidas_filas[0].acciones.MOVER suelo: 5314 → 5123
+vidas_filas[0].ensayos[16].H: 1 → 0
+vidas_filas[0].ensayos[16].R: 1 → 0
+vidas_filas[0].ensayos[16].acceso_respuesta.1: <no presente en base> → 6
+vidas_filas[0].ensayos[16].acceso_respuesta.2: <no presente en base> → 6
+vidas_filas[0].ensayos[16].acceso_respuesta.5: 12 → <no presente en actual>
+vidas_filas[0].ensayos[16].acceso_respuesta.6: 6 → <no presente en actual>
+vidas_filas[0].ensayos[16].acceso_respuesta.7: 6 → <no presente en actual>
+vidas_filas[0].ensayos[16].demora_efectiva.3: 67 → 68
+vidas_filas[0].ensayos[16].demora_efectiva.7: 59 → 60
+vidas_filas[0].ensayos[16].elecciones[0].acierto: True → False
+vidas_filas[0].ensayos[16].elecciones[0].latencia: 6 → 7
+vidas_filas[0].ensayos[16].elecciones[0].pos: 7 → 2
+vidas_filas[0].ensayos[16].elecciones[0].t: 398 → 399
+vidas_filas[0].ensayos[16].elecciones[1].latencia: 12 → 9
+vidas_filas[0].ensayos[16].elecciones[1].pos: 5 → 1
+vidas_filas[0].ensayos[16].elecciones[1].t: 404 → 401
+vidas_filas[0].ensayos[16].errores: 1 → 2
+vidas_filas[0].ensayos[17].H: 1 → None
+minimo: OK
+archivos: OK
+crafter: OK
+ajedrez: OK
+snake: OK
+EQUIVALENCIA: FALLA

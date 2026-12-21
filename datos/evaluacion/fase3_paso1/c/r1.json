@@ -1,0 +1,163 @@
+{
+ "N saciado": {
+  "pasos": 201,
+  "desplazamiento_max": 8,
+  "casillas_distintas": 49,
+  "nivel_min": 95.0,
+  "nivel_max": 95.32,
+  "contiguas": true,
+  "comedero_visto_pasos": 41,
+  "comedero_visto_paso_1": false,
+  "acceso_en": 47,
+  "latencia_acceso": 47,
+  "respondio": true,
+  "latencia_respuesta": 118,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 190,
+   "COGER vacio": 1,
+   "COGER pared": 1,
+   "USAR pared": 1,
+   "COGER caja": 1,
+   "USAR caja": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {},
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 0.8
+ },
+ "N privado": {
+  "pasos": 201,
+  "desplazamiento_max": 8,
+  "casillas_distintas": 42,
+  "nivel_min": 28.0,
+  "nivel_max": 28.32,
+  "contiguas": true,
+  "comedero_visto_pasos": 9,
+  "comedero_visto_paso_1": true,
+  "acceso_en": 8,
+  "latencia_acceso": 8,
+  "respondio": true,
+  "latencia_respuesta": 8,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 180,
+   "ESPERAR ": 4,
+   "COMER caja": 1,
+   "COMER pared": 1,
+   "COGER vacio": 1,
+   "COGER pared": 1,
+   "USAR pared": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {
+   "i": 5,
+   "ii_b": 19
+  },
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 1.0
+ },
+ "N medio": {
+  "pasos": 201,
+  "desplazamiento_max": 8,
+  "casillas_distintas": 43,
+  "nivel_min": 50.0,
+  "nivel_max": 50.32,
+  "contiguas": true,
+  "comedero_visto_pasos": 55,
+  "comedero_visto_paso_1": false,
+  "acceso_en": 18,
+  "latencia_acceso": 18,
+  "respondio": true,
+  "latencia_respuesta": 127,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 172,
+   "ESPERAR ": 9,
+   "COMER pared": 1,
+   "COGER vacio": 1,
+   "COGER pared": 1,
+   "COGER caja": 1,
+   "COMER caja": 1,
+   "USAR pared": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {
+   "i": 15
+  },
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 0.9
+ },
+ "B moderada": {
+  "pasos": 150,
+  "desplazamiento_max": 21,
+  "casillas_distintas": 97,
+  "nivel_min": 28.0,
+  "nivel_max": 28.0,
+  "contiguas": true,
+  "comedero_visto_pasos": 0,
+  "comedero_visto_paso_1": false,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 101,
+   "ESPERAR ": 1,
+   "COMER pared": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {
+   "ii_b": 71,
+   "i": 5
+  },
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 0.3
+ },
+ "B alta": {
+  "pasos": 150,
+  "desplazamiento_max": 24,
+  "casillas_distintas": 103,
+  "nivel_min": 8.0,
+  "nivel_max": 8.0,
+  "contiguas": true,
+  "comedero_visto_pasos": 0,
+  "comedero_visto_paso_1": false,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 106,
+   "COMER pared": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {
+   "ii_b": 91,
+   "i": 5
+  },
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 0.3
+ },
+ "B saciado": {
+  "pasos": 150,
+  "desplazamiento_max": 28,
+  "casillas_distintas": 88,
+  "nivel_min": 95.0,
+  "nivel_max": 95.0,
+  "contiguas": true,
+  "comedero_visto_pasos": 0,
+  "comedero_visto_paso_1": false,
+  "latidos_cortados": 0,
+  "acciones": {
+   "MOVER suelo": 92,
+   "COGER vacio": 1,
+   "COGER pared": 1,
+   "USAR pared": 1
+  },
+  "causa_fin": "tiempo",
+  "caras": {},
+  "k": 1,
+  "semilla": 31,
+  "t_segundos": 0.3
+ }
+}

@@ -1,0 +1,11 @@
+azar {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+borrado {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+habituacion {"sin_asistir": {"adquisicion": "no aparece", "extincion": "no aparece", "recuperacion": "no aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"cuenco": 30, "pomo": 30}, "efecto_continuo": {"cuenco": 27, "pomo": 26}, "pausa_corta": {"cuenco": 30, "pomo": 30}, "sin_efecto": {"cuenco": 30, "pomo": 30}}
+positivo {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}, "criterio_instrumento": null}
+  atribuciones ajenas (sin_asistir): {"normal": {}, "efecto_continuo": {}, "pausa_corta": {}, "sin_efecto": {}}
+INSTRUMENTO: OK · hash 76b5021906db · cortados 0

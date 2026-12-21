@@ -1,0 +1,27 @@
+{
+ "MiniGrid-DoorKey-5x5-v0": {
+  "episodios": 800,
+  "exito_rama": 392,
+  "exito_main": 397,
+  "diferencia_puntos": -0.62,
+  "ic95": [
+   -3.125,
+   1.875
+  ],
+  "discordantes_rama_si_main_no": 51,
+  "discordantes_rama_no_main_si": 56,
+  "mcnemar_p": 0.6992,
+  "grupos": {
+   "rama fallo, main fallo | con cara i": 59,
+   "rama fallo, main fallo | idéntico": 151,
+   "rama fallo, main fallo | sin cara i": 142,
+   "rama fallo, main éxito | con cara i": 24,
+   "rama fallo, main éxito | sin cara i": 32,
+   "rama éxito, main fallo | con cara i": 36,
+   "rama éxito, main fallo | sin cara i": 15,
+   "rama éxito, main éxito | con cara i": 74,
+   "rama éxito, main éxito | idéntico": 146,
+   "rama éxito, main éxito | sin cara i": 121
+  }
+ }
+}

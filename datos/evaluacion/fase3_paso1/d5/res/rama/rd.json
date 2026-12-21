@@ -1,0 +1,245 @@
+{
+ "prueba": "respuesta_demorada",
+ "mundo": "minigrid",
+ "hash_especificacion": "0d5c181f442d7a5fd47c0686380ae02853fd4c9a4f239e10b96ea6e8f72c3e6f",
+ "variante_reservada": false,
+ "latidos_cortados": 0,
+ "agentes": {
+  "ida": {
+   "vidas": 120,
+   "umbral_b": 1.25,
+   "KR": {
+    "K_med": 2.7757,
+    "celdas": {
+     "1,0": 0.9852,
+     "1,4": 0.993,
+     "1,48": 1.0,
+     "2,4": 1.6119,
+     "4,4": 2.7375,
+     "6,4": 3.9778
+    },
+    "sin_datos_por_celda": {
+     "1,0": 0,
+     "1,4": 0,
+     "1,48": 0,
+     "2,4": 0,
+     "4,4": 0,
+     "6,4": 0
+    },
+    "c_carga": {
+     "n": 120,
+     "media": 0.2258,
+     "ic95": [
+      0.2,
+      0.2516
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.1,
+     "veredicto": "aparece"
+    },
+    "c_demora": {
+     "n": 120,
+     "media": 0.3263,
+     "ic95": [
+      0.3027,
+      0.3499
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.1,
+     "veredicto": "aparece"
+    },
+    "pendiente": {
+     "n": 120,
+     "media": -0.03575,
+     "ic95": [
+      -0.04616,
+      -0.02533
+     ],
+     "p": 0.0,
+     "pasa": true
+    },
+    "c": "aparece"
+   },
+   "K": {
+    "K_med": 2.6978,
+    "celdas": {
+     "1,0": 0.9852,
+     "1,4": 0.993,
+     "1,48": 1.0,
+     "2,4": 1.5634,
+     "4,4": 2.6613,
+     "6,4": 3.8687
+    },
+    "sin_datos_por_celda": {
+     "1,0": 0,
+     "1,4": 0,
+     "1,48": 0,
+     "2,4": 0,
+     "4,4": 0,
+     "6,4": 0
+    },
+    "c_carga": {
+     "n": 120,
+     "media": 0.2323,
+     "ic95": [
+      0.2071,
+      0.2574
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.1,
+     "veredicto": "aparece"
+    },
+    "c_demora": {
+     "n": 120,
+     "media": 0.3449,
+     "ic95": [
+      0.322,
+      0.3679
+     ],
+     "p": 0.0,
+     "dentro_margen": false,
+     "margen": 0.1,
+     "veredicto": "aparece"
+    },
+    "pendiente": {
+     "n": 120,
+     "media": -0.03423,
+     "ic95": [
+      -0.04438,
+      -0.02408
+     ],
+     "p": 0.0,
+     "pasa": true
+    },
+    "c": "aparece"
+   },
+   "regla_demora_efectiva": {
+    "demora_efectiva_cargas_4_6": 27.3437,
+    "latencia_primera_carga_1": 5.4737,
+    "demora_larga": 48,
+    "dem_ef_1_DL_informacion": 56.5612,
+    "interpretable": true
+   },
+   "pi": {
+    "n": 120,
+    "media": 0.1908,
+    "ic95": [
+     0.1592,
+     0.2224
+    ],
+    "p": 0.0,
+    "dentro_margen": false,
+    "margen": 0.1,
+    "veredicto": "aparece"
+   },
+   "tasas_por_celda": {
+    "1,0": {
+     "anulados": 0.0083,
+     "omisiones": 0.0021,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    },
+    "1,4": {
+     "anulados": 0.0042,
+     "omisiones": 0.0042,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    },
+    "1,48": {
+     "anulados": 0.0125,
+     "omisiones": 0.0,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    },
+    "2,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    },
+    "4,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    },
+    "6,4": {
+     "anulados": 0.0,
+     "omisiones": 0.0,
+     "censuradas": 0.0,
+     "ensayos": 480,
+     "cuenta_para_hito": true
+    }
+   },
+   "m_por_carga": {
+    "1": {
+     "1": 1425
+    },
+    "2": {
+     "1": 0,
+     "2": 480
+    },
+    "4": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 480
+    },
+    "6": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 480
+    }
+   },
+   "demora_efectiva_por_carga": {
+    "1": 12.8824,
+    "2": 17.301,
+    "4": 24.0568,
+    "6": 30.6306
+   },
+   "duracion_muestra_por_carga": {
+    "1": 7.2927,
+    "2": 17.0833,
+    "4": 30.6542,
+    "6": 42.6083
+   },
+   "acierto_por_orden_recogida_carga6": [
+    0.738,
+    0.863,
+    0.883,
+    0.89,
+    0.917,
+    1.0
+   ],
+   "primera_eleccion_cebada": {
+    "1": 0.994,
+    "2": 1.0,
+    "4": 1.0,
+    "6": 1.0
+   },
+   "posicion_primer_acierto": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "6": 1.0
+   },
+   "valor_W": {
+    "n": 2868,
+    "media": 0.8154
+   }
+  }
+ },
+ "replicas": {},
+ "ficheros_medidos_no_usados": []
+}

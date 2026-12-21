@@ -1,0 +1,62 @@
+﻿
+=== sin manual: 9 vidas, 2155 latidos, despierta 1732; cortados 0
+vidas: [(31000, 269, 'sed', 0, 0), (31001, 269, 'sed', 0, 0), (31002, 269, 'sed', 0, 0), (32000, 269, 'sed', 0, 0), (32001, 269, 'sed', 0, 0), (32002, 269, 'sed', 0, 0), (33000, 394, 'hambre', 17, 0), (33001, 77, 'lobo', 0, 0), (33002, 72, 'lobo', 0, 0)]
+ESPERAR despierta: 1007/1732 (58.1 %)
+  sin candidatos (ninguna estrategia propone): 1007/1007 (100.0 %)
+  con alguna estrategia activa: 10/1007 (1.0 %)
+  ganadoras de todos los latidos despierta: [(('ESPERAR', 'ninguna'), 1007), (('MOVER', 'explorar'), 701), (('COMER', 'alimentarse'), 17), (('MOVER', 'alimentarse'), 4), (('MOVER', 'recordar_comida'), 3)]
+  calma=1: latidos despierta 1191, ESPERAR 480/1191 (40.3 %)
+  calma=0: latidos despierta 541, ESPERAR 527/541 (97.4 %)
+  hambre del soma ≥ 0,6 (Explorar no elegible): 527/541 (97.4 %) son ESPERAR
+  nada con valor a la vista (IdA: nutritivo ≤ 0,1): 1559 latidos; ESPERAR 891/1559 (57.2 %)
+    por nivel del agua (mínimo de comida y agua del cuerpo):
+      {0: '186/186', 1: '121/121', 2: '114/120', 3: '60/136', 4: '79/152', 5: '70/142', 6: '81/171', 7: '90/180', 8: '90/180', 9: '0/171'}
+  ESPERAR en calma: activas [((), 471), (('estudiar',), 9)] | impulso de exploración [(0.5, 480)]
+  ESPERAR con candidatos: 0 []
+  el río en la Exterocepcion: 338 latidos, en 4 vidas; atendido (Objeto) 338; al alcance 190; nutritivo>0 173
+    al alcance: sed (intensidad)  [(0.0, 130), (0.1, 21), (0.2, 19), (0.5, 11), (0.3, 4), (0.6, 4)]
+    al alcance: ganadoras [(('ESPERAR', 'ninguna', 'sin candidatos'), 145), (('MOVER', 'explorar', 'curiosidad: explorar'), 28), (('COMER', 'alimentarse', 'comer rio'), 16), (('COMER', 'alimentarse', 'probar rio'), 1)]
+    al alcance: alimentarse activa 17 | pasos de alimentarse [('comer', 16), ('probar', 2)]
+    al alcance con sed > 0,3: 16 | de ellos COMER: 4
+    a la vista, no al alcance: ganadoras [(('MOVER', 'explorar'), 74), (('ESPERAR', 'ninguna'), 70), (('MOVER', 'alimentarse'), 4)]
+      sed media 0.349 | motivo de MOVER [('curiosidad: explorar', 74), ('acercarse a rio', 4)]
+    31000: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    31001: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    31002: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    32000: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    32001: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    32002: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    33000: pasos 394 (hambre); último MOVER en 210; pierde la calma en 210; ESPERAR seguidos al final 18
+    33001: pasos 77 (lobo); último MOVER en 69; pierde la calma en None; ESPERAR seguidos al final 8
+    33002: pasos 72 (lobo); último MOVER en 69; pierde la calma en None; ESPERAR seguidos al final 3
+
+=== con manual: 9 vidas, 2503 latidos, despierta 2063; cortados 0
+vidas: [(31000, 269, 'sed', 0, 7), (31001, 319, 'hambre', 2, 0), (31002, 269, 'sed', 0, 0), (32000, 269, 'sed', 0, 7), (32001, 394, 'hambre', 17, 0), (32002, 269, 'sed', 0, 7), (33000, 394, 'hambre', 17, 0), (33001, 215, 'lobo', 10, 7), (33002, 129, 'lobo', 6, 4)]
+ESPERAR despierta: 966/2063 (46.8 %)
+  sin candidatos (ninguna estrategia propone): 966/966 (100.0 %)
+  con alguna estrategia activa: 175/966 (18.1 %)
+  ganadoras de todos los latidos despierta: [(('ESPERAR', 'ninguna'), 966), (('MOVER', 'explorar'), 704), (('MOVER', 'alimentarse'), 116), (('COMER', 'alimentarse'), 84), (('MOVER', 'recordar_comida'), 69), (('MOVER', 'sobresalto'), 69), (('MOVER', 'huir'), 55)]
+  calma=1: latidos despierta 1329, ESPERAR 395/1329 (29.7 %)
+  calma=0: latidos despierta 734, ESPERAR 571/734 (77.8 %)
+  hambre del soma ≥ 0,6 (Explorar no elegible): 552/584 (94.5 %) son ESPERAR
+  nada con valor a la vista (IdA: nutritivo ≤ 0,1): 1024 latidos; ESPERAR 414/1024 (40.4 %)
+    por nivel del agua (mínimo de comida y agua del cuerpo):
+      {0: '71/71', 1: '33/34', 2: '39/40', 3: '20/66', 4: '31/115', 5: '70/136', 6: '49/164', 7: '41/131', 8: '60/134', 9: '0/133'}
+  ESPERAR en calma: activas [((), 294), (('estudiar',), 98), (('sobresalto', 'estudiar'), 3)] | impulso de exploración [(0.5, 394), (0.14, 1)]
+  ESPERAR con candidatos: 0 []
+  el río en la Exterocepcion: 723 latidos, en 5 vidas; atendido (Objeto) 717; al alcance 440; nutritivo>0 667
+    al alcance: sed (intensidad)  [(0.0, 344), (0.1, 63), (0.2, 25), (0.3, 5), (0.6, 1), (0.5, 1)]
+    al alcance: ganadoras [(('ESPERAR', 'ninguna', 'sin candidatos'), 261), (('MOVER', 'explorar', 'curiosidad: explorar'), 59), (('COMER', 'alimentarse', 'comer rio'), 52), (('MOVER', 'sobresalto', 'reflejo: sobresalto, huir'), 39), (('MOVER', 'huir', 'huir de lobo'), 18), (('COMER', 'alimentarse', 'comer arbusto_con_bayas'), 10), (('MOVER', 'alimentarse', 'acercarse a arbusto_con_baya'), 1)]
+    al alcance: alimentarse activa 99 | pasos de alimentarse [('comer', 98), ('acercarse', 4)]
+    al alcance con sed > 0,3: 3 | de ellos COMER: 3
+    a la vista, no al alcance: ganadoras [(('MOVER', 'explorar'), 122), (('MOVER', 'alimentarse'), 89), (('ESPERAR', 'ninguna'), 52), (('MOVER', 'huir'), 10), (('MOVER', 'sobresalto'), 9), (('COMER', 'alimentarse'), 1)]
+      sed media 0.051 | motivo de MOVER [('curiosidad: explorar', 122), ('acercarse a rio', 68), ('acercarse a rio (recordada)', 18), ('huir de lobo', 10), ('reflejo: sobresalto, huir', 9)]
+    31000: pasos 269 (sed); último MOVER en 154; pierde la calma en 140; ESPERAR seguidos al final 0
+    31001: pasos 319 (hambre); último MOVER en 179; pierde la calma en 52; ESPERAR seguidos al final 71
+    31002: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 70
+    32000: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 0
+    32001: pasos 394 (hambre); último MOVER en 283; pierde la calma en 210; ESPERAR seguidos al final 18
+    32002: pasos 269 (sed); último MOVER en 140; pierde la calma en 140; ESPERAR seguidos al final 0
+    33000: pasos 394 (hambre); último MOVER en 210; pierde la calma en 210; ESPERAR seguidos al final 18
+    33001: pasos 215 (lobo); último MOVER en 201; pierde la calma en 46; ESPERAR seguidos al final 3
+    33002: pasos 129 (lobo); último MOVER en 113; pierde la calma en 7; ESPERAR seguidos al final 5

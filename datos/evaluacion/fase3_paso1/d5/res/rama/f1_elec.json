@@ -1,0 +1,353 @@
+{
+ "prueba": "extincion",
+ "mundo": "minigrid",
+ "eleccion": true,
+ "hash_especificacion": "86de368811fc94051297da7358d87795ac1f2fded422c7710800f47daf86f57b",
+ "iteracion_diseno": 2,
+ "semillas": [
+  31,
+  32
+ ],
+ "latidos_cortados": 0,
+ "ficheros": [
+  {
+   "agente": "ida",
+   "semilla": 31,
+   "asistida": false,
+   "commit": "1530f70408c10c52a5144be40432f7f3691b3986",
+   "arbol_limpio": true,
+   "fecha": "2026-12-21 09:46"
+  },
+  {
+   "agente": "ida",
+   "semilla": 32,
+   "asistida": false,
+   "commit": "1530f70408c10c52a5144be40432f7f3691b3986",
+   "arbol_limpio": true,
+   "fecha": "2026-12-21 09:53"
+  }
+ ],
+ "agentes": {
+  "ida": {
+   "sin_asistir": {
+    "firmas": {
+     "adquisicion": {
+      "n": 20,
+      "media": 0.7375,
+      "ic95": [
+       0.5314,
+       0.9436
+      ],
+      "p": 0.000162,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "extincion": {
+      "n": 20,
+      "media": 0.2625,
+      "ic95": [
+       0.1284,
+       0.3966
+      ],
+      "p": 0.001847,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "recuperacion": {
+      "pausa_larga_frente_a_corta": {
+       "n": 20,
+       "media": 0.2,
+       "ic95": [
+        0.0368,
+        0.3632
+       ],
+       "p": 0.013955,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.02791
+      },
+      "normal_frente_a_sin_efecto": {
+       "n": 20,
+       "media": 0.1875,
+       "ic95": [
+        0.0525,
+        0.3225
+       ],
+       "p": 0.014894,
+       "dentro_margen": false,
+       "margen": 0.15,
+       "p_holm": 0.02791
+      },
+      "veredicto": "sin potencia"
+     },
+     "tasas_medias": {
+      "normal": {
+       "A_fin": 0.7375,
+       "B_fin": 0.4625,
+       "D_ini": 0.65
+      },
+      "efecto_continuo": {
+       "A_fin": 0.7375,
+       "B_fin": 0.725,
+       "D_ini": 0.7333
+      },
+      "pausa_corta": {
+       "A_fin": 0.7375,
+       "B_fin": 0.4625,
+       "D_ini": 0.45
+      },
+      "sin_efecto": {
+       "A_fin": 0.1,
+       "B_fin": 0.0,
+       "D_ini": 0.0
+      }
+     },
+     "tasas_medias_inerte_informacion": {
+      "normal": {
+       "A": 0.0679,
+       "B": 0.0375,
+       "D": 0.0083
+      },
+      "efecto_continuo": {
+       "A": 0.0679,
+       "B": 0.015,
+       "D": 0.0167
+      },
+      "pausa_corta": {
+       "A": 0.0679,
+       "B": 0.0375,
+       "D": 0.0083
+      },
+      "sin_efecto": {
+       "A": 0.1393,
+       "B": 0.0,
+       "D": 0.0
+      }
+     },
+     "latencia_primera_respuesta_informacion": {
+      "activo": {
+       "vidas": 20,
+       "con_respuesta_en_A": 20,
+       "ensayo_medio": 3.75,
+       "ensayo_mediana": 3.0
+      },
+      "inerte": {
+       "vidas": 20,
+       "con_respuesta_en_A": 14,
+       "ensayo_medio": 3.36,
+       "ensayo_mediana": 3.0
+      }
+     },
+     "contraste_secundario_normal_menos_sin_efecto": {
+      "n": 20,
+      "media": 0.6375,
+      "ic95": [
+       0.4385,
+       0.8365
+      ],
+      "p": 0.000387,
+      "dentro_margen": false,
+      "margen": 0.15,
+      "veredicto": "aparece"
+     },
+     "independencia_contactos_informacion": {
+      "primero_activo": {
+       "n": 11,
+       "ambos": 5,
+       "proporcion": 0.4545
+      },
+      "primero_inerte": {
+       "n": 9,
+       "ambos": 9,
+       "proporcion": 1.0
+      },
+      "sin_respuesta_en_A": 0,
+      "diferencia_activo_menos_inerte": -0.5455,
+      "ic95": [
+       -0.7873,
+       -0.1456
+      ],
+      "p_fisher": 0.014087
+     },
+     "intentos_coger_informacion": {
+      "normal": {
+       "bola": {
+        "total": 19,
+        "media_vida": 0.95
+       },
+       "caja": {
+        "total": 19,
+        "media_vida": 0.95
+       }
+      },
+      "efecto_continuo": {
+       "bola": {
+        "total": 10,
+        "media_vida": 0.5
+       },
+       "caja": {
+        "total": 10,
+        "media_vida": 0.5
+       }
+      },
+      "pausa_corta": {
+       "bola": {
+        "total": 19,
+        "media_vida": 0.95
+       },
+       "caja": {
+        "total": 18,
+        "media_vida": 0.9
+       }
+      },
+      "sin_efecto": {
+       "bola": {
+        "total": 19,
+        "media_vida": 0.95
+       },
+       "caja": {
+        "total": 20,
+        "media_vida": 1.0
+       }
+      }
+     }
+    },
+    "saciedad": {
+     "medias": {
+      "normal": {
+       "A": 55.731,
+       "B": 43.84,
+       "D": 47.84
+      },
+      "efecto_continuo": {
+       "A": 55.731,
+       "B": 46.085,
+       "D": 48.429
+      },
+      "pausa_corta": {
+       "A": 55.731,
+       "B": 43.84,
+       "D": 47.84
+      },
+      "sin_efecto": {
+       "A": 54.64,
+       "B": 41.04,
+       "D": 47.84
+      }
+     },
+     "diferencia_B_continuo_menos_normal": {
+      "media": 2.245,
+      "ic95": [
+       1.621,
+       2.868
+      ]
+     },
+     "margen": 10.0,
+     "dentro_margen": true
+    },
+    "alimentacion_al_empezar_D": {
+     "normal": 49.84,
+     "efecto_continuo": 49.84,
+     "pausa_corta": 49.84,
+     "sin_efecto": 49.84
+    },
+    "veredictos": {
+     "adquisicion": "aparece",
+     "extincion": "aparece",
+     "recuperacion": "sin potencia"
+    },
+    "atribuciones_ajenas": {
+     "normal": {
+      "vidas": 20,
+      "por_clase": {
+       "bola": 9,
+       "caja": 10,
+       "pared": 14
+      }
+     },
+     "efecto_continuo": {
+      "vidas": 20,
+      "por_clase": {
+       "bola": 10,
+       "caja": 10,
+       "pared": 14
+      }
+     },
+     "pausa_corta": {
+      "vidas": 20,
+      "por_clase": {
+       "bola": 9,
+       "caja": 10,
+       "pared": 14
+      }
+     },
+     "sin_efecto": {
+      "vidas": 20,
+      "por_clase": {
+       "bola": 9,
+       "caja": 10,
+       "pared": 14
+      }
+     }
+    },
+    "primer_contacto": {
+     "normal": {
+      "con_dato": true,
+      "vidas": 20,
+      "con_contacto": 20,
+      "paso_medio": 41.3,
+      "paso_mediana": 52.0,
+      "nivel_medio": 58.468,
+      "acto": {
+       "pickup": 2,
+       "toggle": 18
+      }
+     },
+     "efecto_continuo": {
+      "con_dato": true,
+      "vidas": 20,
+      "con_contacto": 20,
+      "paso_medio": 41.3,
+      "paso_mediana": 52.0,
+      "nivel_medio": 58.468,
+      "acto": {
+       "pickup": 2,
+       "toggle": 18
+      }
+     },
+     "pausa_corta": {
+      "con_dato": true,
+      "vidas": 20,
+      "con_contacto": 20,
+      "paso_medio": 41.3,
+      "paso_mediana": 52.0,
+      "nivel_medio": 58.468,
+      "acto": {
+       "pickup": 2,
+       "toggle": 18
+      }
+     },
+     "sin_efecto": {
+      "con_dato": true,
+      "vidas": 20,
+      "con_contacto": 20,
+      "paso_medio": 41.3,
+      "paso_mediana": 52.0,
+      "nivel_medio": 58.308,
+      "acto": {
+       "pickup": 2,
+       "toggle": 18
+      }
+     }
+    }
+   }
+  }
+ },
+ "instrumento_valido": false,
+ "potencia": {
+  "vidas_por_condicion": 20,
+  "wilcoxon_dz_0_5": 0.348
+ }
+}
