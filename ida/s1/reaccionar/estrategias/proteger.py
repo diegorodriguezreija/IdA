@@ -13,6 +13,7 @@ from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
 from ida.s3.interpretar.requisito import Requisitos
 
+from ida.s1 import comun as s1_comun
 from ida.s1.comun import COBIJO, recinto
 
 
@@ -73,13 +74,14 @@ class Proteger(ConPropuestas):
 
     def pedir(self, ctx: Contexto, estrategia: Pieza) -> List[Dict[str, Any]]:
         """Metas instrumentales: si el mejor sitio necesita algo que no se tiene (``requiere`` del recinto), se pide al
-        planificador con urgencia = intensidad anticipada del cobijo. No se pide si otra necesidad de fuera pesa más, ni si
-        hay que ceder ante un peligro (``_cede``)."""
+        planificador con urgencia = intensidad anticipada del cobijo. Con ``ANTICIPAR_COBIJO``, no se silencia por
+        necesidades moderadas (el Tribunal arbitra); solo cede ante peligro (``_cede``) o emergencia vital (>= 0,80)."""
         r = recinto(ctx)
         if r is None or r.carga["dentro"] or not r.carga.get("requiere"):
             return []
         cobijo, _, otras = self._intensidades(ctx)
-        if otras > cobijo or self._cede(ctx):
+        bloqueado = (otras >= 0.80) if s1_comun.ANTICIPAR_COBIJO else (otras > cobijo)
+        if bloqueado or self._cede(ctx):
             return []
         return [{"objeto": k, "cantidad": n, "urgencia": cobijo, "motivo": f"proteger: {r.carga['explicacion']}"}
                 for k, n in sorted(r.carga["requiere"].items())]

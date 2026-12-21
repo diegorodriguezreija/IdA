@@ -16,6 +16,8 @@ COBIJO = "cobijo"
 TIPO_RECINTO = "Recinto"
 SATISFACE_MIN = 0.3
 VENTANA_TENDENCIA = 50
+VENTANA_TENDENCIA_SUBIDA = 10   # fase 3, paso 2: respuesta rápida al inicio de subida del déficit de cobijo
+ANTICIPAR_COBIJO = True         # interruptor de ablación (False: conducta de main)
 # Encargo 49 (conducta/huir-valor): entre salidas igual de seguras, desempatar por valoración y novedad.
 # Con False, reproduce exactamente el orden de percepción de main (ablación / equivalencia).
 DESEMPATAR_SALIDA = True
@@ -199,13 +201,21 @@ def alostasis(ctx: Contexto, defs: Dict[str, float]) -> Dict[str, Tuple[float, f
       por no tener efecto medido (``docs/ENCARGO_PASO3_PROTEGER.md``, «Resultado»)."""
     previos = ctx.onda.ei("Impulso")
     a = 1.0 / VENTANA_TENDENCIA
+    a_sub = 1.0 / VENTANA_TENDENCIA_SUBIDA
     tendencias: Dict[str, float] = {}
     for nombre, d in defs.items():
         p = previos.get(nombre)
         if nombre == SEGURIDAD or p is None or "deficit" not in p.carga:
             tendencias[nombre] = 0.0
         else:
-            tendencias[nombre] = (1.0 - a) * float(p.carga.get("tendencia", 0.0)) + a * (d - float(p.carga["deficit"]))
+            prev_t = float(p.carga.get("tendencia", 0.0))
+            delta_d = d - float(p.carga["deficit"])
+            if ANTICIPAR_COBIJO and nombre == COBIJO and delta_d > 0.0:
+                # Sin arrastrar inercia negativa de cuando la luz subía; respuesta rápida al cambio de signo
+                base_t = 0.0 if prev_t < 0.0 else prev_t
+                tendencias[nombre] = (1.0 - a_sub) * base_t + a_sub * delta_d
+            else:
+                tendencias[nombre] = (1.0 - a) * prev_t + a * delta_d
     r = recinto(ctx)
     coste = None if r is None or r.carga["coste"] is None else max(0.0, float(r.carga["coste"]))
     horizontes: Dict[str, float] = dict.fromkeys(defs, 0.0)
@@ -214,5 +224,6 @@ def alostasis(ctx: Contexto, defs: Dict[str, float]) -> Dict[str, Tuple[float, f
     salida: Dict[str, Tuple[float, float, float]] = {}
     for nombre, d in defs.items():
         t, h = tendencias[nombre], horizontes[nombre]
-        salida[nombre] = (acotar(max(d, d + t * h)) if d > 0.0 and t > 0.0 and h > 0.0 else d, t, h)
+        anticipar = (t > 0.0 and h > 0.0) if (ANTICIPAR_COBIJO and nombre == COBIJO) else (d > 0.0 and t > 0.0 and h > 0.0)
+        salida[nombre] = (acotar(max(d, d + t * h)) if anticipar else d, t, h)
     return salida
