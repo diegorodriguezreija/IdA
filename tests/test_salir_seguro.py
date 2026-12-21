@@ -112,3 +112,50 @@ def test_interruptor_apagado_reproduce_main() -> None:
     finally:
         SalirDelRecinto.SALIR_SEGURO = previo
 
+
+def test_registro_recinto_identidad_apagado_y_encendido() -> None:
+    """El registro de diagnóstico de Recinto en ``DiagnosticosCrafter`` es de solo lectura:
+    una vida corta con el interruptor apagado y encendido produce la misma secuencia de acciones."""
+    import sys
+    from pathlib import Path
+
+    raiz = Path(__file__).resolve().parents[1]
+    if str(raiz) not in sys.path:
+        sys.path.insert(0, str(raiz))
+    from herramientas.evaluar_crafter import DiagnosticosCrafter
+    from ida.core.latido import Organismo
+    from ida.mundos.crafter import MundoCrafter
+    from ida.sistemas import crear_sistemas
+
+    def correr(registrar: bool):
+        m = MundoCrafter(manual="estricto")
+        m.reiniciar(31)
+        mem = Memoria(m.perfil.memoria)
+        mem.aplicar_manual(m.manual())
+        org = Organismo(m, crear_sistemas(), Arquetipo(), mem, Azar(31))
+        org.ops_por_ms = 40.0
+        diag = DiagnosticosCrafter(org, m, registrar_recinto=registrar)
+        acciones = []
+        for _ in range(15):
+            if m.terminado():
+                break
+            onda = org.latir()
+            diag.latir(org, onda)
+            acc = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            acciones.append((acc.carga.get("verbo") if acc else None, acc.carga.get("objetivo") if acc else None))
+        return acciones, diag.cerrar()
+
+    acc_off, d_off = correr(False)
+    acc_on, d_on = correr(True)
+    assert acc_off == acc_on
+    assert "recinto" not in d_off
+    assert "recinto" in d_on
+    assert set(d_on["recinto"]) == {
+        "primer_plan_paso",
+        "piedras_paso_150",
+        "sitio_valido_15_al_atardecer",
+        "accesos_por_cerrar_al_morir",
+        "salidas_recinto",
+    }
+
+
