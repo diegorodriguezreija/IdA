@@ -1,0 +1,5 @@
+ida {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 59, "caja": 57, "pared": 92}, "efecto_continuo": {"bola": 54, "caja": 51, "pared": 92}, "pausa_corta": {"bola": 59, "caja": 58, "pared": 92}, "sin_efecto": {"bola": 60, "caja": 59, "pared": 92}}
+ida_sin_r2 {"sin_asistir": {"adquisicion": "aparece", "extincion": "aparece", "recuperacion": "no aparece"}}
+  atribuciones ajenas (sin_asistir): {"normal": {"bola": 60, "caja": 58, "pared": 92}, "efecto_continuo": {"bola": 54, "caja": 51, "pared": 92}, "pausa_corta": {"bola": 59, "caja": 57, "pared": 92}, "sin_efecto": {"bola": 60, "caja": 59, "pared": 92}}
+INSTRUMENTO: NO VALE · hash 86de368811fc · cortados 0
