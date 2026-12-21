@@ -1,0 +1,1626 @@
+{
+  "keycorridor": {
+    "fase2_panel_s3r2_main": {
+      "ficheros": [
+        "datos\\evaluacion\\fase2_panel\\datos\\s3r2_main_31.json.gz",
+        "datos\\evaluacion\\fase2_panel\\datos\\s3r2_main_32.json.gz"
+      ],
+      "episodios": 250,
+      "exitos": 94,
+      "tasa_exito_pct": 37.6,
+      "fallos": 156,
+      "fallos_antes_llave": 151,
+      "fallos_tras_llave": 5,
+      "todos": {
+        "n": 250,
+        "pasos_mediana": 270.0,
+        "pasos_media": 239.94,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.66,
+        "casillas_visitadas_min_max": [
+          3,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 54.0,
+        "latidos_mediana": 133.0,
+        "abren_alguna_puerta": 211,
+        "pct_abren_puerta": 84.4,
+        "paso_primera_puerta_mediana": 169.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 20405,
+            "pct": 66.7
+          },
+          "explorar · MOVER": {
+            "n": 6818,
+            "pct": 22.3
+          },
+          "perseguir_metas · COGER": {
+            "n": 1317,
+            "pct": 4.3
+          },
+          "perseguir_metas · MOVER": {
+            "n": 941,
+            "pct": 3.1
+          },
+          "perseguir_metas · USAR": {
+            "n": 558,
+            "pct": 1.8
+          },
+          "alimentarse · COMER": {
+            "n": 470,
+            "pct": 1.5
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 97,
+            "pct": 0.3
+          }
+        }
+      },
+      "en_exitos": {
+        "n": 94,
+        "pasos_mediana": 194.0,
+        "pasos_media": 190.06,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 5.0,
+        "casillas_visitadas_min_max": [
+          5,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 38.8,
+        "repeticion_pasos_por_casilla_media": 38.01,
+        "latidos_mediana": 99.0,
+        "abren_alguna_puerta": 94,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 169.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 4979,
+            "pct": 54.3
+          },
+          "explorar · MOVER": {
+            "n": 2085,
+            "pct": 22.7
+          },
+          "perseguir_metas · MOVER": {
+            "n": 820,
+            "pct": 8.9
+          },
+          "perseguir_metas · COGER": {
+            "n": 754,
+            "pct": 8.2
+          },
+          "perseguir_metas · USAR": {
+            "n": 282,
+            "pct": 3.1
+          },
+          "alimentarse · COMER": {
+            "n": 162,
+            "pct": 1.8
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 94,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_antes_llave": {
+        "n": 151,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.46,
+        "casillas_visitadas_min_max": [
+          3,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 63.77,
+        "latidos_mediana": 138.0,
+        "abren_alguna_puerta": 112,
+        "pct_abren_puerta": 74.2,
+        "paso_primera_puerta_mediana": 166.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 14952,
+            "pct": 72.0
+          },
+          "explorar · MOVER": {
+            "n": 4615,
+            "pct": 22.2
+          },
+          "perseguir_metas · COGER": {
+            "n": 534,
+            "pct": 2.6
+          },
+          "alimentarse · COMER": {
+            "n": 298,
+            "pct": 1.4
+          },
+          "perseguir_metas · USAR": {
+            "n": 263,
+            "pct": 1.3
+          },
+          "perseguir_metas · MOVER": {
+            "n": 93,
+            "pct": 0.4
+          }
+        }
+      },
+      "en_fallos_tras_llave": {
+        "n": 5,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.6,
+        "casillas_visitadas_min_max": [
+          4,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 59.4,
+        "latidos_mediana": 134.0,
+        "abren_alguna_puerta": 5,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 250.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 474,
+            "pct": 70.2
+          },
+          "explorar · MOVER": {
+            "n": 118,
+            "pct": 17.5
+          },
+          "perseguir_metas · COGER": {
+            "n": 29,
+            "pct": 4.3
+          },
+          "perseguir_metas · MOVER": {
+            "n": 28,
+            "pct": 4.1
+          },
+          "perseguir_metas · USAR": {
+            "n": 13,
+            "pct": 1.9
+          },
+          "alimentarse · COMER": {
+            "n": 10,
+            "pct": 1.5
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 3,
+            "pct": 0.4
+          }
+        }
+      }
+    },
+    "fase2_panel_s3r3_main": {
+      "ficheros": [
+        "datos\\evaluacion\\fase2_panel\\datos\\s3r3_main_31.json.gz",
+        "datos\\evaluacion\\fase2_panel\\datos\\s3r3_main_32.json.gz"
+      ],
+      "episodios": 250,
+      "exitos": 63,
+      "tasa_exito_pct": 25.2,
+      "fallos": 187,
+      "fallos_antes_llave": 185,
+      "fallos_tras_llave": 2,
+      "todos": {
+        "n": 250,
+        "pasos_mediana": 270.0,
+        "pasos_media": 243.14,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 6.88,
+        "casillas_visitadas_min_max": [
+          5,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 38.57,
+        "repeticion_pasos_por_casilla_media": 35.61,
+        "latidos_mediana": 163.0,
+        "abren_alguna_puerta": 237,
+        "pct_abren_puerta": 94.8,
+        "paso_primera_puerta_mediana": 154.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 24379,
+            "pct": 64.8
+          },
+          "explorar · MOVER": {
+            "n": 10093,
+            "pct": 26.8
+          },
+          "perseguir_metas · COGER": {
+            "n": 1145,
+            "pct": 3.0
+          },
+          "perseguir_metas · MOVER": {
+            "n": 993,
+            "pct": 2.6
+          },
+          "perseguir_metas · USAR": {
+            "n": 541,
+            "pct": 1.4
+          },
+          "alimentarse · COMER": {
+            "n": 400,
+            "pct": 1.1
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 63,
+            "pct": 0.2
+          }
+        }
+      },
+      "en_exitos": {
+        "n": 63,
+        "pasos_mediana": 147.0,
+        "pasos_media": 163.43,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 7.0,
+        "casillas_visitadas_min_max": [
+          7,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 21.0,
+        "repeticion_pasos_por_casilla_media": 23.35,
+        "latidos_mediana": 93.0,
+        "abren_alguna_puerta": 63,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 123.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 3257,
+            "pct": 49.5
+          },
+          "explorar · MOVER": {
+            "n": 1897,
+            "pct": 28.8
+          },
+          "perseguir_metas · MOVER": {
+            "n": 614,
+            "pct": 9.3
+          },
+          "perseguir_metas · COGER": {
+            "n": 488,
+            "pct": 7.4
+          },
+          "perseguir_metas · USAR": {
+            "n": 179,
+            "pct": 2.7
+          },
+          "alimentarse · COMER": {
+            "n": 78,
+            "pct": 1.2
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 63,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_antes_llave": {
+        "n": 185,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 6.85,
+        "casillas_visitadas_min_max": [
+          5,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 38.57,
+        "repeticion_pasos_por_casilla_media": 39.69,
+        "latidos_mediana": 169.0,
+        "abren_alguna_puerta": 172,
+        "pct_abren_puerta": 93.0,
+        "paso_primera_puerta_mediana": 154.5,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 20869,
+            "pct": 68.0
+          },
+          "explorar · MOVER": {
+            "n": 8124,
+            "pct": 26.5
+          },
+          "perseguir_metas · COGER": {
+            "n": 648,
+            "pct": 2.1
+          },
+          "perseguir_metas · MOVER": {
+            "n": 372,
+            "pct": 1.2
+          },
+          "perseguir_metas · USAR": {
+            "n": 357,
+            "pct": 1.2
+          },
+          "alimentarse · COMER": {
+            "n": 317,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_tras_llave": {
+        "n": 2,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 6.0,
+        "casillas_visitadas_media": 6.0,
+        "casillas_visitadas_min_max": [
+          6,
+          6
+        ],
+        "casillas_ultimas_60_mediana": 6.0,
+        "repeticion_pasos_por_casilla_mediana": 45.0,
+        "repeticion_pasos_por_casilla_media": 45.0,
+        "latidos_mediana": 175.5,
+        "abren_alguna_puerta": 2,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 266.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 253,
+            "pct": 72.1
+          },
+          "explorar · MOVER": {
+            "n": 72,
+            "pct": 20.5
+          },
+          "perseguir_metas · COGER": {
+            "n": 9,
+            "pct": 2.6
+          },
+          "perseguir_metas · MOVER": {
+            "n": 7,
+            "pct": 2.0
+          },
+          "alimentarse · COMER": {
+            "n": 5,
+            "pct": 1.4
+          },
+          "perseguir_metas · USAR": {
+            "n": 5,
+            "pct": 1.4
+          }
+        }
+      }
+    },
+    "fase2_cierre_MiniGrid-KeyCorridorS3R2-v0": {
+      "episodios": 800,
+      "exitos": 277,
+      "tasa_exito_pct": 34.62,
+      "fallos": 523,
+      "fallos_antes_llave": 501,
+      "fallos_tras_llave": 22,
+      "todos": {
+        "n": 800,
+        "pasos_mediana": 270.0,
+        "pasos_media": 241.54,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.76,
+        "casillas_visitadas_min_max": [
+          3,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 52.57,
+        "latidos_mediana": 135.0,
+        "abren_alguna_puerta": 712,
+        "pct_abren_puerta": 89.0,
+        "paso_primera_puerta_mediana": 170.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 66714,
+            "pct": 67.6
+          },
+          "explorar · MOVER": {
+            "n": 21527,
+            "pct": 21.8
+          },
+          "perseguir_metas · COGER": {
+            "n": 4141,
+            "pct": 4.2
+          },
+          "perseguir_metas · MOVER": {
+            "n": 2797,
+            "pct": 2.8
+          },
+          "perseguir_metas · USAR": {
+            "n": 1805,
+            "pct": 1.8
+          },
+          "alimentarse · COMER": {
+            "n": 1469,
+            "pct": 1.5
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 283,
+            "pct": 0.3
+          }
+        }
+      },
+      "en_exitos": {
+        "n": 277,
+        "pasos_mediana": 191.0,
+        "pasos_media": 187.8,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 5.0,
+        "casillas_visitadas_min_max": [
+          5,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 38.2,
+        "repeticion_pasos_por_casilla_media": 37.56,
+        "latidos_mediana": 99.0,
+        "abren_alguna_puerta": 277,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 169.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 14484,
+            "pct": 54.2
+          },
+          "explorar · MOVER": {
+            "n": 6097,
+            "pct": 22.8
+          },
+          "perseguir_metas · MOVER": {
+            "n": 2348,
+            "pct": 8.8
+          },
+          "perseguir_metas · COGER": {
+            "n": 2215,
+            "pct": 8.3
+          },
+          "perseguir_metas · USAR": {
+            "n": 831,
+            "pct": 3.1
+          },
+          "alimentarse · COMER": {
+            "n": 461,
+            "pct": 1.7
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 277,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_antes_llave": {
+        "n": 501,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.63,
+        "casillas_visitadas_min_max": [
+          3,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 60.57,
+        "latidos_mediana": 138.0,
+        "abren_alguna_puerta": 413,
+        "pct_abren_puerta": 82.4,
+        "paso_primera_puerta_mediana": 167.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 50214,
+            "pct": 72.7
+          },
+          "explorar · MOVER": {
+            "n": 14787,
+            "pct": 21.4
+          },
+          "perseguir_metas · COGER": {
+            "n": 1801,
+            "pct": 2.6
+          },
+          "alimentarse · COMER": {
+            "n": 964,
+            "pct": 1.4
+          },
+          "perseguir_metas · USAR": {
+            "n": 916,
+            "pct": 1.3
+          },
+          "perseguir_metas · MOVER": {
+            "n": 342,
+            "pct": 0.5
+          }
+        }
+      },
+      "en_fallos_tras_llave": {
+        "n": 22,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 5.0,
+        "casillas_visitadas_media": 4.59,
+        "casillas_visitadas_min_max": [
+          4,
+          5
+        ],
+        "casillas_ultimas_60_mediana": 5.0,
+        "repeticion_pasos_por_casilla_mediana": 54.0,
+        "repeticion_pasos_por_casilla_media": 59.52,
+        "latidos_mediana": 136.0,
+        "abren_alguna_puerta": 22,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 261.5,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 2016,
+            "pct": 67.2
+          },
+          "explorar · MOVER": {
+            "n": 643,
+            "pct": 21.4
+          },
+          "perseguir_metas · COGER": {
+            "n": 125,
+            "pct": 4.2
+          },
+          "perseguir_metas · MOVER": {
+            "n": 107,
+            "pct": 3.6
+          },
+          "perseguir_metas · USAR": {
+            "n": 58,
+            "pct": 1.9
+          },
+          "alimentarse · COMER": {
+            "n": 44,
+            "pct": 1.5
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 6,
+            "pct": 0.2
+          }
+        }
+      }
+    },
+    "fase2_cierre_MiniGrid-KeyCorridorS3R3-v0": {
+      "episodios": 800,
+      "exitos": 214,
+      "tasa_exito_pct": 26.75,
+      "fallos": 586,
+      "fallos_antes_llave": 582,
+      "fallos_tras_llave": 4,
+      "todos": {
+        "n": 800,
+        "pasos_mediana": 270.0,
+        "pasos_media": 241.57,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 6.89,
+        "casillas_visitadas_min_max": [
+          5,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 38.57,
+        "repeticion_pasos_por_casilla_media": 35.32,
+        "latidos_mediana": 161.0,
+        "abren_alguna_puerta": 760,
+        "pct_abren_puerta": 95.0,
+        "paso_primera_puerta_mediana": 148.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 77510,
+            "pct": 64.8
+          },
+          "explorar · MOVER": {
+            "n": 31648,
+            "pct": 26.5
+          },
+          "perseguir_metas · COGER": {
+            "n": 3786,
+            "pct": 3.2
+          },
+          "perseguir_metas · MOVER": {
+            "n": 3427,
+            "pct": 2.9
+          },
+          "perseguir_metas · USAR": {
+            "n": 1747,
+            "pct": 1.5
+          },
+          "alimentarse · COMER": {
+            "n": 1276,
+            "pct": 1.1
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 214,
+            "pct": 0.2
+          }
+        }
+      },
+      "en_exitos": {
+        "n": 214,
+        "pasos_mediana": 154.5,
+        "pasos_media": 163.71,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 7.0,
+        "casillas_visitadas_min_max": [
+          7,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 22.07,
+        "repeticion_pasos_por_casilla_media": 23.39,
+        "latidos_mediana": 95.0,
+        "abren_alguna_puerta": 214,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 129.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 11350,
+            "pct": 50.8
+          },
+          "explorar · MOVER": {
+            "n": 6111,
+            "pct": 27.3
+          },
+          "perseguir_metas · MOVER": {
+            "n": 2125,
+            "pct": 9.5
+          },
+          "perseguir_metas · COGER": {
+            "n": 1684,
+            "pct": 7.5
+          },
+          "perseguir_metas · USAR": {
+            "n": 611,
+            "pct": 2.7
+          },
+          "alimentarse · COMER": {
+            "n": 267,
+            "pct": 1.2
+          },
+          "perseguir_metas · SOLTAR": {
+            "n": 214,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_antes_llave": {
+        "n": 582,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 7.0,
+        "casillas_visitadas_media": 6.86,
+        "casillas_visitadas_min_max": [
+          5,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 7.0,
+        "repeticion_pasos_por_casilla_mediana": 38.57,
+        "repeticion_pasos_por_casilla_media": 39.66,
+        "latidos_mediana": 168.5,
+        "abren_alguna_puerta": 542,
+        "pct_abren_puerta": 93.1,
+        "paso_primera_puerta_mediana": 150.0,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 65737,
+            "pct": 68.1
+          },
+          "explorar · MOVER": {
+            "n": 25352,
+            "pct": 26.3
+          },
+          "perseguir_metas · COGER": {
+            "n": 2082,
+            "pct": 2.2
+          },
+          "perseguir_metas · MOVER": {
+            "n": 1269,
+            "pct": 1.3
+          },
+          "perseguir_metas · USAR": {
+            "n": 1125,
+            "pct": 1.2
+          },
+          "alimentarse · COMER": {
+            "n": 1000,
+            "pct": 1.0
+          }
+        }
+      },
+      "en_fallos_tras_llave": {
+        "n": 4,
+        "pasos_mediana": 270.0,
+        "pasos_media": 270.0,
+        "casillas_visitadas_mediana": 6.0,
+        "casillas_visitadas_media": 6.25,
+        "casillas_visitadas_min_max": [
+          6,
+          7
+        ],
+        "casillas_ultimas_60_mediana": 6.0,
+        "repeticion_pasos_por_casilla_mediana": 45.0,
+        "repeticion_pasos_por_casilla_media": 43.39,
+        "latidos_mediana": 169.5,
+        "abren_alguna_puerta": 4,
+        "pct_abren_puerta": 100.0,
+        "paso_primera_puerta_mediana": 260.5,
+        "acciones_top": {
+          "seguir_en_movimiento · MOVER": {
+            "n": 423,
+            "pct": 62.1
+          },
+          "explorar · MOVER": {
+            "n": 185,
+            "pct": 27.2
+          },
+          "perseguir_metas · MOVER": {
+            "n": 33,
+            "pct": 4.8
+          },
+          "perseguir_metas · COGER": {
+            "n": 20,
+            "pct": 2.9
+          },
+          "perseguir_metas · USAR": {
+            "n": 11,
+            "pct": 1.6
+          },
+          "alimentarse · COMER": {
+            "n": 9,
+            "pct": 1.3
+          }
+        }
+      }
+    }
+  },
+  "pradera": {
+    "encargo44_a1_ida_sin": {
+      "total_vidas": 30,
+      "nunca_ven_agua": 11,
+      "pct_nunca_ven_agua": 36.7,
+      "en_nunca_ven_agua": {
+        "n": 11,
+        "pasos_mediana": 269.0,
+        "casillas_distintas_mediana": 60.0,
+        "casillas_distintas_media": 61.82,
+        "desplazamiento_max_mediana": 37.0,
+        "dist_agua_inicial_mediana": 16.0,
+        "repeticion_pasos_por_casilla_mediana": 3.54,
+        "causas_muerte": {
+          "sed": 8,
+          "lobo": 3
+        },
+        "acciones_pct": {
+          "noop": 66.7,
+          "moverse": 33.0,
+          "dormir": 0.3
+        },
+        "ganadoras_pct": {
+          "ninguna": 66.7,
+          "S2:explorar:exploracion": 33.0,
+          "S2:refugiarse:cansancio": 0.3
+        }
+      },
+      "en_ven_agua": {
+        "n": 19,
+        "pasos_mediana": 269.0,
+        "casillas_distintas_mediana": 74.0,
+        "casillas_distintas_media": 70.63,
+        "desplazamiento_max_mediana": 50.0,
+        "dist_agua_inicial_mediana": 13.0,
+        "repeticion_pasos_por_casilla_mediana": 3.45,
+        "causas_muerte": {
+          "sed": 13,
+          "lobo": 5,
+          "hambre": 1
+        },
+        "acciones_pct": {
+          "noop": 59.5,
+          "moverse": 36.0,
+          "dormir": 3.1,
+          "interactuar": 1.4
+        },
+        "ganadoras_pct": {
+          "ninguna": 62.5,
+          "S2:explorar:exploracion": 32.0,
+          "S1:alimentarse:sed": 2.6,
+          "S1:alimentarse:hambre": 2.0,
+          "S2:recordar_comida:hambre": 0.5,
+          "S2:refugiarse:cansancio": 0.3,
+          "S2:recordar_comida:sed": 0.0
+        }
+      }
+    },
+    "encargo44_a1_ida_con": {
+      "total_vidas": 30,
+      "nunca_ven_agua": 9,
+      "pct_nunca_ven_agua": 30.0,
+      "en_nunca_ven_agua": {
+        "n": 9,
+        "pasos_mediana": 269.0,
+        "casillas_distintas_mediana": 69.0,
+        "casillas_distintas_media": 67.67,
+        "desplazamiento_max_mediana": 37.0,
+        "dist_agua_inicial_mediana": 15.0,
+        "repeticion_pasos_por_casilla_mediana": 3.9,
+        "causas_muerte": {
+          "sed": 9
+        },
+        "acciones_pct": {
+          "noop": 66.8,
+          "moverse": 31.7,
+          "interactuar": 1.2,
+          "dormir": 0.4
+        },
+        "ganadoras_pct": {
+          "ninguna": 66.9,
+          "S2:explorar:exploracion": 27.4,
+          "S1:alimentarse:hambre": 3.2,
+          "S2:recordar_comida:hambre": 1.9,
+          "S2:refugiarse:cansancio": 0.4,
+          "S2:recordar_comida:sed": 0.2
+        }
+      },
+      "en_ven_agua": {
+        "n": 21,
+        "pasos_mediana": 384.0,
+        "casillas_distintas_mediana": 97.0,
+        "casillas_distintas_media": 108.24,
+        "desplazamiento_max_mediana": 44.0,
+        "dist_agua_inicial_mediana": 14.0,
+        "repeticion_pasos_por_casilla_mediana": 3.52,
+        "causas_muerte": {
+          "hambre": 11,
+          "sed": 7,
+          "lobo": 3
+        },
+        "acciones_pct": {
+          "moverse": 43.7,
+          "noop": 39.4,
+          "dormir": 12.9,
+          "interactuar": 4.1
+        },
+        "ganadoras_pct": {
+          "ninguna": 52.4,
+          "S2:explorar:exploracion": 28.5,
+          "S1:alimentarse:sed": 7.7,
+          "S1:alimentarse:hambre": 3.6,
+          "S1:huir:seguridad": 3.0,
+          "S1:sobresalto:seguridad": 2.6,
+          "S2:recordar_comida:hambre": 1.4,
+          "S2:recordar_comida:sed": 0.3
+        }
+      }
+    },
+    "encargo44_a1_buscador": {
+      "total_vidas": 30,
+      "nunca_ven_agua": 2,
+      "pct_nunca_ven_agua": 6.7,
+      "en_nunca_ven_agua": {
+        "n": 2,
+        "pasos_mediana": 201.5,
+        "casillas_distintas_mediana": 176.0,
+        "casillas_distintas_media": 176.0,
+        "desplazamiento_max_mediana": 39.0,
+        "dist_agua_inicial_mediana": 17.0,
+        "repeticion_pasos_por_casilla_mediana": 1.15,
+        "causas_muerte": {
+          "sed": 1,
+          "lobo": 1
+        },
+        "acciones_pct": {
+          "moverse": 90.3,
+          "noop": 7.9,
+          "interactuar": 1.0,
+          "dormir": 0.7
+        },
+        "ganadoras_pct": {}
+      },
+      "en_ven_agua": {
+        "n": 28,
+        "pasos_mediana": 863.5,
+        "casillas_distintas_mediana": 147.0,
+        "casillas_distintas_media": 170.57,
+        "desplazamiento_max_mediana": 39.0,
+        "dist_agua_inicial_mediana": 14.0,
+        "repeticion_pasos_por_casilla_mediana": 3.0,
+        "causas_muerte": {
+          "lobo": 15,
+          "hambre": 5,
+          "viva": 5,
+          "sed": 3
+        },
+        "acciones_pct": {
+          "moverse": 70.5,
+          "noop": 22.3,
+          "interactuar": 6.8,
+          "dormir": 0.4
+        },
+        "ganadoras_pct": {}
+      }
+    },
+    "fase2_cierre_pradera_rama": {
+      "total_vidas": 300,
+      "sin_trago": 135,
+      "pct_sin_trago": 45.0,
+      "pasos_mediana_sin_trago": 269.0,
+      "pasos_mediana_con_trago": 424.0
+    }
+  },
+  "fourrooms": {
+    "cm": {
+      "main": {
+        "episodios": 200,
+        "exitos": 144,
+        "tasa_exito_pct": 72.0,
+        "fallos": 56,
+        "fallos_antes_llave": 56,
+        "fallos_tras_llave": 0,
+        "todos": {
+          "n": 200,
+          "pasos_mediana": 61.5,
+          "pasos_media": 60.42,
+          "casillas_visitadas_mediana": 33.0,
+          "casillas_visitadas_media": 33.97,
+          "casillas_visitadas_min_max": [
+            3,
+            64
+          ],
+          "casillas_ultimas_60_mediana": 30.0,
+          "repeticion_pasos_por_casilla_mediana": 1.72,
+          "repeticion_pasos_por_casilla_media": 1.74,
+          "latidos_mediana": 38.5,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 3411,
+              "pct": 44.2
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 2657,
+              "pct": 34.4
+            },
+            "alimentarse · MOVER": {
+              "n": 823,
+              "pct": 10.7
+            },
+            "recordar_comida · MOVER": {
+              "n": 327,
+              "pct": 4.2
+            },
+            "perseguir_metas · MOVER": {
+              "n": 244,
+              "pct": 3.2
+            },
+            "perseguir_metas · COGER": {
+              "n": 126,
+              "pct": 1.6
+            },
+            "alimentarse · COMER": {
+              "n": 114,
+              "pct": 1.5
+            },
+            "perseguir_metas · USAR": {
+              "n": 23,
+              "pct": 0.3
+            }
+          }
+        },
+        "en_exitos": {
+          "n": 144,
+          "pasos_mediana": 40.0,
+          "pasos_media": 45.03,
+          "casillas_visitadas_mediana": 24.0,
+          "casillas_visitadas_media": 26.15,
+          "casillas_visitadas_min_max": [
+            3,
+            57
+          ],
+          "casillas_ultimas_60_mediana": 24.0,
+          "repeticion_pasos_por_casilla_mediana": 1.63,
+          "repeticion_pasos_por_casilla_media": 1.7,
+          "latidos_mediana": 26.5,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 2095,
+              "pct": 50.5
+            },
+            "alimentarse · MOVER": {
+              "n": 818,
+              "pct": 19.7
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 632,
+              "pct": 15.2
+            },
+            "recordar_comida · MOVER": {
+              "n": 325,
+              "pct": 7.8
+            },
+            "perseguir_metas · MOVER": {
+              "n": 186,
+              "pct": 4.5
+            },
+            "alimentarse · COMER": {
+              "n": 61,
+              "pct": 1.5
+            },
+            "perseguir_metas · COGER": {
+              "n": 33,
+              "pct": 0.8
+            }
+          }
+        },
+        "en_fallos_antes_llave": {
+          "n": 56,
+          "pasos_mediana": 100.0,
+          "pasos_media": 100.0,
+          "casillas_visitadas_mediana": 55.0,
+          "casillas_visitadas_media": 54.09,
+          "casillas_visitadas_min_max": [
+            42,
+            64
+          ],
+          "casillas_ultimas_60_mediana": 34.0,
+          "repeticion_pasos_por_casilla_mediana": 1.82,
+          "repeticion_pasos_por_casilla_media": 1.86,
+          "latidos_mediana": 64.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "seguir_en_movimiento · MOVER": {
+              "n": 2025,
+              "pct": 56.6
+            },
+            "explorar · MOVER": {
+              "n": 1316,
+              "pct": 36.8
+            },
+            "perseguir_metas · COGER": {
+              "n": 93,
+              "pct": 2.6
+            },
+            "perseguir_metas · MOVER": {
+              "n": 58,
+              "pct": 1.6
+            },
+            "alimentarse · COMER": {
+              "n": 53,
+              "pct": 1.5
+            },
+            "perseguir_metas · USAR": {
+              "n": 23,
+              "pct": 0.6
+            },
+            "alimentarse · MOVER": {
+              "n": 5,
+              "pct": 0.1
+            },
+            "recordar_comida · MOVER": {
+              "n": 2,
+              "pct": 0.1
+            }
+          }
+        },
+        "en_fallos_tras_llave": {
+          "n": 0
+        }
+      },
+      "buscar": {
+        "episodios": 200,
+        "exitos": 180,
+        "tasa_exito_pct": 90.0,
+        "fallos": 20,
+        "fallos_antes_llave": 20,
+        "fallos_tras_llave": 0,
+        "todos": {
+          "n": 200,
+          "pasos_mediana": 55.5,
+          "pasos_media": 56.23,
+          "casillas_visitadas_mediana": 31.0,
+          "casillas_visitadas_media": 32.17,
+          "casillas_visitadas_min_max": [
+            3,
+            63
+          ],
+          "casillas_ultimas_60_mediana": 29.0,
+          "repeticion_pasos_por_casilla_mediana": 1.7,
+          "repeticion_pasos_por_casilla_media": 1.72,
+          "latidos_mediana": 36.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 3542,
+              "pct": 49.1
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 1780,
+              "pct": 24.7
+            },
+            "alimentarse · MOVER": {
+              "n": 1050,
+              "pct": 14.6
+            },
+            "perseguir_metas · MOVER": {
+              "n": 312,
+              "pct": 4.3
+            },
+            "recordar_comida · MOVER": {
+              "n": 290,
+              "pct": 4.0
+            },
+            "perseguir_metas · COGER": {
+              "n": 117,
+              "pct": 1.6
+            },
+            "alimentarse · COMER": {
+              "n": 111,
+              "pct": 1.5
+            },
+            "perseguir_metas · USAR": {
+              "n": 10,
+              "pct": 0.1
+            }
+          }
+        },
+        "en_exitos": {
+          "n": 180,
+          "pasos_mediana": 49.5,
+          "pasos_media": 51.37,
+          "casillas_visitadas_mediana": 29.0,
+          "casillas_visitadas_media": 29.57,
+          "casillas_visitadas_min_max": [
+            3,
+            61
+          ],
+          "casillas_ultimas_60_mediana": 28.0,
+          "repeticion_pasos_por_casilla_mediana": 1.67,
+          "repeticion_pasos_por_casilla_media": 1.71,
+          "latidos_mediana": 33.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 3043,
+              "pct": 51.2
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 1132,
+              "pct": 19.1
+            },
+            "alimentarse · MOVER": {
+              "n": 1022,
+              "pct": 17.2
+            },
+            "recordar_comida · MOVER": {
+              "n": 282,
+              "pct": 4.7
+            },
+            "perseguir_metas · MOVER": {
+              "n": 275,
+              "pct": 4.6
+            },
+            "alimentarse · COMER": {
+              "n": 93,
+              "pct": 1.6
+            },
+            "perseguir_metas · COGER": {
+              "n": 87,
+              "pct": 1.5
+            },
+            "perseguir_metas · USAR": {
+              "n": 5,
+              "pct": 0.1
+            }
+          }
+        },
+        "en_fallos_antes_llave": {
+          "n": 20,
+          "pasos_mediana": 100.0,
+          "pasos_media": 100.0,
+          "casillas_visitadas_mediana": 55.0,
+          "casillas_visitadas_media": 55.6,
+          "casillas_visitadas_min_max": [
+            49,
+            63
+          ],
+          "casillas_ultimas_60_mediana": 34.0,
+          "repeticion_pasos_por_casilla_mediana": 1.82,
+          "repeticion_pasos_por_casilla_media": 1.81,
+          "latidos_mediana": 64.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "seguir_en_movimiento · MOVER": {
+              "n": 648,
+              "pct": 50.9
+            },
+            "explorar · MOVER": {
+              "n": 499,
+              "pct": 39.2
+            },
+            "perseguir_metas · MOVER": {
+              "n": 37,
+              "pct": 2.9
+            },
+            "perseguir_metas · COGER": {
+              "n": 30,
+              "pct": 2.4
+            },
+            "alimentarse · MOVER": {
+              "n": 28,
+              "pct": 2.2
+            },
+            "alimentarse · COMER": {
+              "n": 18,
+              "pct": 1.4
+            },
+            "recordar_comida · MOVER": {
+              "n": 8,
+              "pct": 0.6
+            },
+            "perseguir_metas · USAR": {
+              "n": 5,
+              "pct": 0.4
+            }
+          }
+        },
+        "en_fallos_tras_llave": {
+          "n": 0
+        }
+      },
+      "pareado": {
+        "n_pares": 200,
+        "ganados_por_buscar": 37,
+        "perdidos_por_buscar": 1,
+        "diferencia_pp": 18.0,
+        "en_ganados_casillas_main_mediana": 53.0,
+        "en_ganados_casillas_buscar_mediana": 49.0,
+        "en_ganados_pasos_buscar_mediana": 84.0,
+        "en_ambos_fallo_casillas_main_mediana": 56.0,
+        "en_ambos_fallo_casillas_buscar_mediana": 55.0
+      }
+    },
+    "sm": {
+      "main": {
+        "episodios": 200,
+        "exitos": 96,
+        "tasa_exito_pct": 48.0,
+        "fallos": 104,
+        "fallos_antes_llave": 104,
+        "fallos_tras_llave": 0,
+        "todos": {
+          "n": 200,
+          "pasos_mediana": 100.0,
+          "pasos_media": 67.7,
+          "casillas_visitadas_mediana": 47.5,
+          "casillas_visitadas_media": 38.12,
+          "casillas_visitadas_min_max": [
+            2,
+            65
+          ],
+          "casillas_ultimas_60_mediana": 32.0,
+          "repeticion_pasos_por_casilla_mediana": 1.73,
+          "repeticion_pasos_por_casilla_media": 1.73,
+          "latidos_mediana": 60.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 4157,
+              "pct": 47.7
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 4117,
+              "pct": 47.2
+            },
+            "perseguir_metas · COGER": {
+              "n": 216,
+              "pct": 2.5
+            },
+            "alimentarse · COMER": {
+              "n": 157,
+              "pct": 1.8
+            },
+            "perseguir_metas · USAR": {
+              "n": 35,
+              "pct": 0.4
+            },
+            "perseguir_metas · MOVER": {
+              "n": 35,
+              "pct": 0.4
+            }
+          }
+        },
+        "en_exitos": {
+          "n": 96,
+          "pasos_mediana": 29.0,
+          "pasos_media": 32.71,
+          "casillas_visitadas_mediana": 19.0,
+          "casillas_visitadas_media": 19.88,
+          "casillas_visitadas_min_max": [
+            2,
+            51
+          ],
+          "casillas_ultimas_60_mediana": 19.0,
+          "repeticion_pasos_por_casilla_mediana": 1.62,
+          "repeticion_pasos_por_casilla_media": 1.62,
+          "latidos_mediana": 20.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 1671,
+              "pct": 81.6
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 271,
+              "pct": 13.2
+            },
+            "alimentarse · COMER": {
+              "n": 55,
+              "pct": 2.7
+            },
+            "perseguir_metas · COGER": {
+              "n": 46,
+              "pct": 2.2
+            },
+            "perseguir_metas · USAR": {
+              "n": 4,
+              "pct": 0.2
+            }
+          }
+        },
+        "en_fallos_antes_llave": {
+          "n": 104,
+          "pasos_mediana": 100.0,
+          "pasos_media": 100.0,
+          "casillas_visitadas_mediana": 55.5,
+          "casillas_visitadas_media": 54.96,
+          "casillas_visitadas_min_max": [
+            45,
+            65
+          ],
+          "casillas_ultimas_60_mediana": 35.0,
+          "repeticion_pasos_por_casilla_mediana": 1.8,
+          "repeticion_pasos_por_casilla_media": 1.83,
+          "latidos_mediana": 64.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "seguir_en_movimiento · MOVER": {
+              "n": 3846,
+              "pct": 57.7
+            },
+            "explorar · MOVER": {
+              "n": 2486,
+              "pct": 37.3
+            },
+            "perseguir_metas · COGER": {
+              "n": 170,
+              "pct": 2.5
+            },
+            "alimentarse · COMER": {
+              "n": 102,
+              "pct": 1.5
+            },
+            "perseguir_metas · MOVER": {
+              "n": 35,
+              "pct": 0.5
+            },
+            "perseguir_metas · USAR": {
+              "n": 31,
+              "pct": 0.5
+            }
+          }
+        },
+        "en_fallos_tras_llave": {
+          "n": 0
+        }
+      },
+      "buscar": {
+        "episodios": 200,
+        "exitos": 156,
+        "tasa_exito_pct": 78.0,
+        "fallos": 44,
+        "fallos_antes_llave": 44,
+        "fallos_tras_llave": 0,
+        "todos": {
+          "n": 200,
+          "pasos_mediana": 69.5,
+          "pasos_media": 62.67,
+          "casillas_visitadas_mediana": 37.0,
+          "casillas_visitadas_media": 35.54,
+          "casillas_visitadas_min_max": [
+            2,
+            63
+          ],
+          "casillas_ultimas_60_mediana": 29.0,
+          "repeticion_pasos_por_casilla_mediana": 1.72,
+          "repeticion_pasos_por_casilla_media": 1.73,
+          "latidos_mediana": 46.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 4350,
+              "pct": 53.0
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 2809,
+              "pct": 34.2
+            },
+            "alimentarse · MOVER": {
+              "n": 296,
+              "pct": 3.6
+            },
+            "perseguir_metas · COGER": {
+              "n": 234,
+              "pct": 2.9
+            },
+            "alimentarse · COMER": {
+              "n": 212,
+              "pct": 2.6
+            },
+            "perseguir_metas · MOVER": {
+              "n": 132,
+              "pct": 1.6
+            },
+            "sin candidatos": {
+              "n": 109,
+              "pct": 1.3
+            },
+            "perseguir_metas · USAR": {
+              "n": 60,
+              "pct": 0.7
+            }
+          }
+        },
+        "en_exitos": {
+          "n": 156,
+          "pasos_mediana": 47.0,
+          "pasos_media": 52.14,
+          "casillas_visitadas_mediana": 26.0,
+          "casillas_visitadas_media": 29.89,
+          "casillas_visitadas_min_max": [
+            2,
+            60
+          ],
+          "casillas_ultimas_60_mediana": 25.5,
+          "repeticion_pasos_por_casilla_mediana": 1.72,
+          "repeticion_pasos_por_casilla_media": 1.71,
+          "latidos_mediana": 31.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "explorar · MOVER": {
+              "n": 3244,
+              "pct": 60.6
+            },
+            "seguir_en_movimiento · MOVER": {
+              "n": 1281,
+              "pct": 23.9
+            },
+            "alimentarse · MOVER": {
+              "n": 243,
+              "pct": 4.5
+            },
+            "alimentarse · COMER": {
+              "n": 170,
+              "pct": 3.2
+            },
+            "perseguir_metas · COGER": {
+              "n": 162,
+              "pct": 3.0
+            },
+            "sin candidatos": {
+              "n": 103,
+              "pct": 1.9
+            },
+            "perseguir_metas · MOVER": {
+              "n": 101,
+              "pct": 1.9
+            },
+            "perseguir_metas · USAR": {
+              "n": 49,
+              "pct": 0.9
+            }
+          }
+        },
+        "en_fallos_antes_llave": {
+          "n": 44,
+          "pasos_mediana": 100.0,
+          "pasos_media": 100.0,
+          "casillas_visitadas_mediana": 56.0,
+          "casillas_visitadas_media": 55.57,
+          "casillas_visitadas_min_max": [
+            41,
+            63
+          ],
+          "casillas_ultimas_60_mediana": 34.0,
+          "repeticion_pasos_por_casilla_mediana": 1.79,
+          "repeticion_pasos_por_casilla_media": 1.82,
+          "latidos_mediana": 65.0,
+          "abren_alguna_puerta": 0,
+          "pct_abren_puerta": 0.0,
+          "paso_primera_puerta_mediana": null,
+          "acciones_top": {
+            "seguir_en_movimiento · MOVER": {
+              "n": 1528,
+              "pct": 53.6
+            },
+            "explorar · MOVER": {
+              "n": 1106,
+              "pct": 38.8
+            },
+            "perseguir_metas · COGER": {
+              "n": 72,
+              "pct": 2.5
+            },
+            "alimentarse · MOVER": {
+              "n": 53,
+              "pct": 1.9
+            },
+            "alimentarse · COMER": {
+              "n": 42,
+              "pct": 1.5
+            },
+            "perseguir_metas · MOVER": {
+              "n": 31,
+              "pct": 1.1
+            },
+            "perseguir_metas · USAR": {
+              "n": 11,
+              "pct": 0.4
+            },
+            "sin candidatos": {
+              "n": 6,
+              "pct": 0.2
+            }
+          }
+        },
+        "en_fallos_tras_llave": {
+          "n": 0
+        }
+      },
+      "pareado": {
+        "n_pares": 200,
+        "ganados_por_buscar": 61,
+        "perdidos_por_buscar": 1,
+        "diferencia_pp": 30.0,
+        "en_ganados_casillas_main_mediana": 56.0,
+        "en_ganados_casillas_buscar_mediana": 47.0,
+        "en_ganados_pasos_buscar_mediana": 84.0,
+        "en_ambos_fallo_casillas_main_mediana": 55.0,
+        "en_ambos_fallo_casillas_buscar_mediana": 56.0
+      }
+    }
+  }
+}
