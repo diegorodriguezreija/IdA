@@ -1,13 +1,22 @@
 """Estrategia Explorar para S2."""
 
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
 from ida.s2.comun import EXPLORACION
-from ida.sistemas.motivacion import calma, cautela
+from ida.s2.reaccionar.estrategias.recordar_comida import RecordarComida
+from ida.sistemas.motivacion import (
+    CALMA_PELIGRO,
+    algo_con_valor_a_la_vista,
+    anotar_cara,
+    calma,
+    cautela,
+    necesidad_urgente,
+    peligro_presente,
+)
 from ida.sistemas.piezas import al_alcance, lugares, mejor, objetos
 
 
@@ -21,11 +30,21 @@ class Explorar(Definicion):
     lo no visto; si no la ofrece, o ya se está en ella, el más nuevo de los vecinos, como antes. Búsqueda de información
     con inhibición de retorno: lo ya visto deja de atraer. Explorar no ve coordenadas: el cuerpo le da el lugar. **Paso
     4b:** el destino del cuerpo puede ser también una casilla de una clase vista que nunca ha pisado y que no sabe
-    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``)."""
+    peligrosa, para probarla (``Cuerpo.ir_a_la_frontera``).
+
+    **Fase 3, paso 1 (F2-15, cara ii, parte a): buscar por necesidad.** En un mundo que deja esperar, sirve también a
+    los impulsos de las necesidades que algo del mundo satisface (con ``rasgo``) cuando su urgencia u supera 0,3, no hay
+    nada con valor para esa necesidad a la vista (ni lo que se cree que la satisface ni lo no probado), no hay peligro
+    presente (alarma < ``CALMA_PELIGRO``) y ``RecordarComida`` no tiene a dónde ir (lo recordado va primero). Entonces no
+    depende de la calma: en cada latido propone, con probabilidad u, ir hacia el mismo destino de la exploración (la
+    frontera de lo visto, o el lugar más nuevo), con la fuerza de la fase ``BUSCAR`` de ``Alimentarse``. Por necesidad no
+    se agota (``agotable_para``): sin la alternancia de 10 en 10 latidos. La actividad del animal privado (Richter, 1922;
+    Campbell y Sheffield, 1953) que se amplía con la necesidad. Ablación: ``BUSCAR_POR_NECESIDAD`` = False."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)
     prioridad = 10
+    BUSCAR_POR_NECESIDAD = True   # fase 3, paso 1 (False: la ablación de la cara ii en los mundos que dejan esperar)
 
     @staticmethod
     def _calma(ctx: Contexto) -> bool:
@@ -56,10 +75,49 @@ class Explorar(Definicion):
         return mejor([o for o in objetos(ctx) if al_alcance(o) and o.rasgo("recurso") >= 0.4 and o.rasgo("peligro") < 0.3],
                      lambda o: o.rasgo("recurso") + o.rasgo("novedad"))
 
+    # --- fase 3, paso 1: buscar por necesidad -------------------------------------------------------------------------
+    def sirve(self, impulso: str, rasgo: Optional[str]) -> bool:
+        return super().sirve(impulso, rasgo) or (self.BUSCAR_POR_NECESIDAD and rasgo is not None)
+
+    @staticmethod
+    def recordado(ctx: Contexto, impulso: str, rasgo: str) -> bool:
+        """Si ``RecordarComida`` tiene a dónde ir por este impulso (lo recordado va primero)."""
+        if rasgo != RecordarComida.rasgo:
+            return False
+        imp = ctx.onda.ef("Impulso").get(impulso)
+        return RecordarComida().elegible(ctx, impulso, float(imp.carga["intensidad"]) if imp is not None else 0.0)
+
+    def _por_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[str, float]]:
+        """(rasgo, u) si este latido busca por la necesidad de ``impulso``; si no, None."""
+        if not self.BUSCAR_POR_NECESIDAD or impulso == EXPLORACION or Verbo.ESPERAR not in ctx.verbos:
+            return None
+        urgente = necesidad_urgente(ctx, impulso)
+        if urgente is None or peligro_presente(ctx) >= CALMA_PELIGRO:
+            return None
+        rasgo, _ = urgente
+        if algo_con_valor_a_la_vista(ctx, impulso, rasgo) or self.recordado(ctx, impulso, rasgo):
+            return None
+        return urgente if self._nuevo(ctx) is not None else None
+
+    def agotable_para(self, impulso: str) -> bool:
+        return impulso == EXPLORACION or not self.BUSCAR_POR_NECESIDAD
+
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
+        if impulso != EXPLORACION:
+            return self._por_necesidad(ctx, impulso) is not None
         return self._calma(ctx) and (self._util(ctx) is not None or self._nuevo(ctx) is not None)
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> List[Propuesta]:
+        impulso = str(estrategia.carga.get("impulso", EXPLORACION))
+        if impulso != EXPLORACION:
+            urgente = self._por_necesidad(ctx, impulso)
+            nuevo = self._nuevo(ctx) if urgente is not None else None
+            if urgente is None or nuevo is None or not ctx.azar.probabilidad(urgente[1]):
+                return []
+            anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
+            ganas = 0.25 + 0.75 * urgente[1]
+            return [Propuesta(Verbo.MOVER, nuevo.id, acotar(0.2 + 0.3 * ganas), 0.5, "buscar por necesidad",
+                              clase=nuevo.clase)]
         apertura = ctx.arquetipo.apertura
         propuestas = []
         nuevo = self._nuevo(ctx)
