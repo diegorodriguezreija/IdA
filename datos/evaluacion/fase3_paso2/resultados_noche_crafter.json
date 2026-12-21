@@ -1,0 +1,204 @@
+{
+  "fase2_cierre_rama": {
+    "nombre": "fase2_cierre_rama",
+    "ficheros": 7,
+    "sin_herencia_flags": {
+      "True": 7
+    },
+    "total_episodios": 5559,
+    "causas_muerte": {
+      "zombi": 3858,
+      "sed": 688,
+      "hambre": 571,
+      "flecha": 410,
+      "lava": 11,
+      "None": 9,
+      "esqueleto": 6,
+      "desgaste": 6
+    },
+    "muertes_zombi_total": 3858,
+    "pct_zombi_sobre_total": 69.4,
+    "primera_vida_vs_siguientes": {
+      "primera_vida_n": 7,
+      "primera_vida_zombi": 4,
+      "primera_vida_pasos_mediana": 277.0,
+      "siguientes_n": 5552,
+      "siguientes_zombi": 3854,
+      "siguientes_pasos_mediana": 237.0
+    },
+    "desglose_zombi_por_paso": {
+      "pasos_0_60": 6,
+      "pasos_61_149_dia1": 14,
+      "pasos_150_270_noche1": 3071,
+      "pasos_271_360_manana1": 415,
+      "pasos_le_300_ciclo1": 3375,
+      "pct_zombi_en_ciclo1": 87.5,
+      "pasos_gt_300": 483
+    },
+    "perfil_noche1_150_270": {
+      "n": 3071,
+      "pasos_mediana": 213.0,
+      "daylight_al_morir_mediana": 0.052,
+      "pct_collect_wood": 88.1,
+      "pct_place_table": 74.5,
+      "pct_make_wood_pickaxe": 63.3,
+      "pct_make_wood_sword": 51.5,
+      "pct_collect_stone": 43.7,
+      "pct_place_stone": 39.2,
+      "pct_wake_up": 0.2,
+      "pct_sin_piedra_ni_pico": 36.7,
+      "pct_con_pico_sin_piedra": 19.6,
+      "pct_con_piedra_sin_colocar": 4.5
+    },
+    "perfil_manana1_271_360": {
+      "n": 415,
+      "pasos_mediana": 291.0,
+      "daylight_al_morir_mediana": 0.711,
+      "pct_collect_wood": 94.5,
+      "pct_place_table": 88.2,
+      "pct_make_wood_pickaxe": 79.5,
+      "pct_make_wood_sword": 64.3,
+      "pct_collect_stone": 68.7,
+      "pct_place_stone": 66.7,
+      "pct_wake_up": 37.6,
+      "pct_sin_piedra_ni_pico": 20.5,
+      "pct_con_pico_sin_piedra": 10.8,
+      "pct_con_piedra_sin_colocar": 1.9
+    },
+    "manana1_con_place_stone_o_wake_up": 282
+  },
+  "fase2_cierre_ablacion": {
+    "nombre": "fase2_cierre_ablacion",
+    "ficheros": 7,
+    "sin_herencia_flags": {
+      "True": 7
+    },
+    "total_episodios": 5527,
+    "causas_muerte": {
+      "zombi": 3806,
+      "sed": 694,
+      "hambre": 591,
+      "flecha": 405,
+      "lava": 11,
+      "None": 8,
+      "desgaste": 7,
+      "esqueleto": 5
+    },
+    "muertes_zombi_total": 3806,
+    "pct_zombi_sobre_total": 68.9,
+    "primera_vida_vs_siguientes": {
+      "primera_vida_n": 7,
+      "primera_vida_zombi": 4,
+      "primera_vida_pasos_mediana": 277.0,
+      "siguientes_n": 5520,
+      "siguientes_zombi": 3802,
+      "siguientes_pasos_mediana": 238.0
+    },
+    "desglose_zombi_por_paso": {
+      "pasos_0_60": 6,
+      "pasos_61_149_dia1": 14,
+      "pasos_150_270_noche1": 3019,
+      "pasos_271_360_manana1": 410,
+      "pasos_le_300_ciclo1": 3324,
+      "pct_zombi_en_ciclo1": 87.3,
+      "pasos_gt_300": 482
+    },
+    "perfil_noche1_150_270": {
+      "n": 3019,
+      "pasos_mediana": 213.0,
+      "daylight_al_morir_mediana": 0.052,
+      "pct_collect_wood": 88.2,
+      "pct_place_table": 74.5,
+      "pct_make_wood_pickaxe": 63.3,
+      "pct_make_wood_sword": 51.7,
+      "pct_collect_stone": 44.2,
+      "pct_place_stone": 40.0,
+      "pct_wake_up": 0.2,
+      "pct_sin_piedra_ni_pico": 36.7,
+      "pct_con_pico_sin_piedra": 19.1,
+      "pct_con_piedra_sin_colocar": 4.1
+    },
+    "perfil_manana1_271_360": {
+      "n": 410,
+      "pasos_mediana": 290.5,
+      "daylight_al_morir_mediana": 0.706,
+      "pct_collect_wood": 93.4,
+      "pct_place_table": 87.8,
+      "pct_make_wood_pickaxe": 79.8,
+      "pct_make_wood_sword": 65.9,
+      "pct_collect_stone": 69.0,
+      "pct_place_stone": 67.1,
+      "pct_wake_up": 36.6,
+      "pct_sin_piedra_ni_pico": 20.2,
+      "pct_con_pico_sin_piedra": 10.7,
+      "pct_con_piedra_sin_colocar": 2.0
+    },
+    "manana1_con_place_stone_o_wake_up": 280
+  },
+  "encargo46_main": {
+    "nombre": "encargo46_main",
+    "ficheros": 3,
+    "sin_herencia_flags": {
+      "True": 3
+    },
+    "total_episodios": 210,
+    "causas_muerte": {
+      "zombi": 152,
+      "sed": 23,
+      "hambre": 16,
+      "flecha": 15,
+      "None": 3,
+      "esqueleto": 1
+    },
+    "muertes_zombi_total": 152,
+    "pct_zombi_sobre_total": 72.4,
+    "primera_vida_vs_siguientes": {
+      "primera_vida_n": 3,
+      "primera_vida_zombi": 3,
+      "primera_vida_pasos_mediana": 197.0,
+      "siguientes_n": 207,
+      "siguientes_zombi": 149,
+      "siguientes_pasos_mediana": 238.0
+    },
+    "desglose_zombi_por_paso": {
+      "pasos_0_60": 0,
+      "pasos_61_149_dia1": 0,
+      "pasos_150_270_noche1": 115,
+      "pasos_271_360_manana1": 18,
+      "pasos_le_300_ciclo1": 130,
+      "pct_zombi_en_ciclo1": 85.5,
+      "pasos_gt_300": 22
+    },
+    "perfil_noche1_150_270": {
+      "n": 115,
+      "pasos_mediana": 205.0,
+      "daylight_al_morir_mediana": 0.077,
+      "pct_collect_wood": 87.8,
+      "pct_place_table": 67.0,
+      "pct_make_wood_pickaxe": 55.7,
+      "pct_make_wood_sword": 47.8,
+      "pct_collect_stone": 39.1,
+      "pct_place_stone": 35.7,
+      "pct_wake_up": 0.0,
+      "pct_sin_piedra_ni_pico": 44.3,
+      "pct_con_pico_sin_piedra": 16.5,
+      "pct_con_piedra_sin_colocar": 3.5
+    },
+    "perfil_manana1_271_360": {
+      "n": 18,
+      "pasos_mediana": 285.0,
+      "daylight_al_morir_mediana": 0.646,
+      "pct_collect_wood": 94.4,
+      "pct_place_table": 88.9,
+      "pct_make_wood_pickaxe": 61.1,
+      "pct_make_wood_sword": 50.0,
+      "pct_collect_stone": 44.4,
+      "pct_place_stone": 44.4,
+      "pct_wake_up": 27.8,
+      "pct_sin_piedra_ni_pico": 38.9,
+      "pct_con_pico_sin_piedra": 16.7,
+      "pct_con_piedra_sin_colocar": 0.0
+    },
+    "manana1_con_place_stone_o_wake_up": 8
+  }
+}
