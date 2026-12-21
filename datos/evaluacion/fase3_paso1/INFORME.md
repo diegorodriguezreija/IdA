@@ -53,3 +53,47 @@ Por qué, en lo que muestran los datos:
 Esto no se reinterpreta: la firma escrita antes de medir no aparece.
 
 Por la cola de reserva, **no se mide la variante reservada de la celda B (5140–5149)**. Por DISENO C.3 («si una cara falla, no se fusiona»), la cara (ii) no puede fusionarse con esta prueba. La cara (i) solo podría fusionarse sola si la puerta de vida se cumple con ella sola (ablación sin_ii en D.4), y la decisión es del director.
+
+## Parte D.4: puerta de la pradera en desarrollo (21/12/2026, datos en `d4/`)
+
+Semillas 31–33, k = 0…99 (`sem_vida = s·1000 + k`; 300 vidas por condición, el tamaño de C.3), 3 lobos, reposición 60, 3000 pasos, plazo lógico 40. 2400 vidas, **0 latidos cortados**. Comando: `bash lote.sh d4/ordenes_d4.txt <logs>` (`ida_pradera.py`). Análisis: `analiza_d.py pradera <datos> d4/analisis.json`.
+
+### La puerta: no se cumple
+
+| | Predicho (C.5) | Rama: mediana de vida | Ablación (`sin_ambas`): mediana | Rama − ablación: media e IC 95 % (bootstrap estratificado, 10 000, semilla 42) | Puerta 1 (≥ 600) | Puerta 2 (límite > 100) |
+|---|---|---|---|---|---|---|
+| Sin manual | 400–700 (600 o más: 40 %) | **269** | 269 | +87,1 [43,0; 134,4] (σ_d 406) | no | no |
+| Con manual | 450–800 (600 o más: 55 %) | **359** | 269 | +88,8 [30,8; 150,9] (σ_d 527) | no | no |
+
+La rama vive más que `main` en media (+87 y +89 pasos; los dos IC excluyen el 0), pero no lo bastante: la mediana sin manual no se mueve de 269 (la muerte por sed del primer día). Ninguna vida de la rama llega a 600 pasos de mediana en ninguna condición. Por la cola de reserva, **no se mide la variante reservada de la pradera (6010–6019)**, y la parte E no se hace.
+
+### Vida por ablación (300 vidas cada una)
+
+| Ablación | Sin manual: mediana / media | Bebe | Nunca ve el agua | «No hacer nada» sin nada a la vista | Causas (sed / hambre / lobo / fin) |
+|---|---|---|---|---|---|
+| ninguna (rama) | 269 / 373,3 | 110 | 89 | 0,230 | 180 / 48 / 64 / 8 |
+| sin_i | 269 / 284,0 | 44 | 99 | 0,233 | 215 / 20 / 62 / 3 |
+| sin_ii | 269 / 302,1 | 64 | 121 | 0,514 | 200 / 30 / 67 / 3 |
+| sin_ambas (`main`) | 269 / 286,2 | 37 | 124 | 0,528 | 217 / 17 / 62 / 4 |
+
+| Ablación | Con manual: mediana / media | Bebe | Nunca ve el agua | «No hacer nada» | Causas (sed / hambre / lobo / fin) |
+|---|---|---|---|---|---|
+| ninguna (rama) | 359 / 605,0 | 195 | 85 | 0,210 | 174 / 75 / 32 / 19 |
+| sin_i | 359 / 610,4 | 195 | 85 | 0,210 | 173 / 76 / 32 / 19 |
+| sin_ii | 269 / 515,7 | 160 | 114 | 0,446 | 195 / 67 / 22 / 16 |
+| sin_ambas (`main`) | 269 / 516,2 | 160 | 114 | 0,449 | 196 / 66 / 22 / 16 |
+
+Lo que se ve frente a C.5 (sin manual): beber pasa de 37/300 a 110/300 (predicho: de 3/30 a ≥ 15/30, es decir ≥ 150/300; no se alcanza); nunca ver el agua, de 124 a 89 (predicho ≤ 50/300; no se alcanza); «no hacer nada», de 0,53 a 0,23 (predicho < 0,35; se cumple). Con manual: «no hacer nada» de 0,45 a 0,21 (predicho < 0,30; se cumple); nunca ver el agua, de 114 a 85 (predicho ≤ 40; no se alcanza). Con más vidas que beben, sube la muerte por hambre (sin manual 17 → 48; con manual 66 → 75): ahora el primer día se sobrevive más a la sed y se muere después de hambre, a los 394 pasos (DISENO, D.4: 394 = bebe pero no come).
+
+### Firmas de cada cara (pareadas por vida; margen binario ±0,10)
+
+- **Cara (ii), las dos maneras (sin manual y con manual; con la otra cara encendida y apagada):** aparecen (ii)a («no hacer nada» sin nada a la vista: −0,28 a −0,30 sin manual y −0,24 con manual), (ii)b (ρ entre urgencia y radio: +0,51 a +0,58 sin manual y +0,40 con manual) y (ii)c (menos vidas que nunca ven el agua). Firma de la cara en la pradera: **aparece**.
+- **Cara (i), sin manual:** aparecen (i)a (acercamiento +0,17 y +0,18), (i)b (conversión) e (i)c (latencia −58,6 y −41,4 pasos) con la otra cara encendida y apagada. **Con manual no hace nada** (diferencia exactamente 0 en todas las medidas): con el manual todo está probado, como preveía D.4 de DISENO. Firma de la cara en la pradera sin manual: **aparece**.
+- **Separación:** (ii) no mueve (i)a («ninguna − sin_ii» y «sin_i − sin_ambas»: «no aparece» las dos, sin y con manual). (i) no mueve (ii)a («no aparece» en las cuatro). Cruzadas que sí aparecen: (i) baja algo «nunca ve el agua» con (ii) encendida (IC [0,013; 0,054]) y sube algo el radio con (ii) apagada (+0,058); (ii) sube la conversión (i)b. DISENO ya dejaba que (i)b y (i)c se movieran también con (ii).
+
+### Contadores
+
+- Propuestas por cara en las 300 vidas de la rama: sin manual, (ii)a 35 403 e (i) 1016; con manual, (ii)a 37 998 e (i) 148. La parte (b) de la cara (ii) no actúa en la pradera (deja esperar): 0.
+- **Con destino recordado: 0.**
+- **Con peligro presente (alarma ≥ 0,3): 17**, en 5 vidas (9 sin manual, 8 con manual). Las 17 son de la cara (i), no de la búsqueda: comprobado volviendo a vivir esas vidas (`d4/peligro_por_cara.py`; p. ej. 32035 sin manual: 4 propuestas de (i) con peligro 0,99 y sed). **La cara (ii) no propone nunca con peligro presente: 0.** La cara (i) filtra lo peligroso del objeto al que se acerca (`alimentarse.py:337-338`), pero no mira la alarma de `Supervivencia`. En el Tribunal compite con la huida; no he medido si alguna de esas 17 propuestas ganó. Una de las 5 vidas (32034, con manual) muere por un lobo a los 260 pasos. Es el riesgo 3 de C.6, y no se corrige en este paso: la puerta ya no se cumple.
+- Tiempo hasta la siguiente comida (redefinido en A.4): mediana 30 pasos en la rama y en `main`, sin y con manual (n = 536 y 268 sin manual; 1358 y 1006 con manual).
