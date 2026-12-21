@@ -24,3 +24,32 @@ Decisión 3 del 21/12/2026: 5 réplicas de 150 vidas; margen de las firmas binar
 Consecuencia para la lectura de la parte D.4: la firma (i)a de la pradera se lee solo con la otra cara apagada («solo (i) − ninguna») y con ella encendida («las dos − solo (ii)»). Que (ii) sola también mueva (i)a algo menos de 0,1 queda como límite del aparato.
 
 Información: vida mediana por réplica, sin manual: ninguna 269 (×5); solo (i) 269 (×5); solo (ii) 269, 269, 269, 337, 269; las dos 275,5–367,5. Con manual: solo (ii) y las dos 294,5–387,5. Buscador 479–664,5. σ de las diferencias de vida «las dos − ninguna»: 300,5 sin manual y 336,0 con manual (750 pares); n para detectar una media de 100 con α = 0,05 y potencia 0,8: 71 y 89 vidas.
+
+## Partes D.2 y D.3: línea base y pruebas animales del laboratorio (21/12/2026, datos en `d23/`)
+
+Comando: `bash d23/lote.sh d23/ordenes_d23.txt <logs>` (48 órdenes: celdas N y B, 3 condiciones cada una, 4 ablaciones, semillas 31 y 32, k = 1…75; 150 vidas por casilla). Análisis: `analiza_d.py lab <datos> d23/analisis.json`. 3600 vidas, **0 latidos cortados**.
+
+**Línea base (D.2).** `main` se mide como la ablación `sin_ambas` (las dos caras apagadas). Que esa ablación da la conducta de `main` en el laboratorio se comprueba aparte con vidas de `main` (más abajo, en D.2b).
+
+Medias por casilla (150 vidas; N: latencia de acceso al comedero, en pasos; B: desplazamiento máximo, en casillas). Entre llaves, cuántas veces por vida actúa cada cara:
+
+| Ablación | N saciado | N privado | N medio | B moderada | B alta | B saciado |
+|---|---|---|---|---|---|---|
+| ninguna (rama) | 35,9 | 7,2 {i 5,0; ii_b 13,4} | 17,3 {i 11,8} | 23,1 {ii_b 64,6; i 5,0} | 23,2 {ii_b 87,8; i 5,0} | 23,4 |
+| sin_i | 35,9 | 73,3 {ii_b 18,9} | 24,3 {ii_b 1,6} | 23,5 {ii_b 61,2} | 23,1 {ii_b 80,3} | 23,4 |
+| sin_ii | 35,9 | 7,2 {i 5,0} | 17,3 {i 11,7} | 21,6 {i 4,7} | 21,8 {i 4,8} | 23,4 |
+| sin_ambas (= `main`) | 35,9 | 84,5 | 24,2 | 20,6 | 20,6 | 23,4 |
+
+**Celda N, cara (i): pasa.** La firma, como ablación pareada en privado (sin_i − rama), es +66,1 pasos, con IC 95 % [58,0; 74,2]. Veredicto: «aparece» (margen 10). En saciado la diferencia es exactamente 0. Saciado − privado: en `main` −48,5 [−57,9; −39,2] (con hambre llega más tarde: la neofobia gana); en la rama +28,7 [25,2; 32,2]. Predicho (C.2): saciado − privado > 0 en la rama. Medido: +28,7, «aparece». La corrección de C.2 para `main` («llega antes privada», de una sola vida de R1: 38 frente a 47) no se sostiene con 150 vidas: en `main`, privada llega más tarde. La cara (ii)b actúa en N privado (13,4 veces por vida) pero, sola, apenas acerca (73,3 frente a 84,5).
+
+**Celda B, cara (ii): no pasa.** La firma (alta − moderada, desplazamiento máximo) en la rama es +0,13, con IC [−0,25; 0,51]: «no aparece» (margen ±2). Las ablaciones también dan «no aparece» (sin_ii +0,21; sin_i −0,37; sin_ambas 0). Predicho: la firma en la rama «aparece» y en las ablaciones no. **La puerta de la prueba animal de la cara (ii) falla.**
+
+Por qué, en lo que muestran los datos:
+- La cara actúa más con más hambre (ii_b: 64,6 veces por vida en moderada y 87,8 en alta), pero el desplazamiento no lo refleja.
+- La medida está cerca de su techo en esta sala: saciado, sin ninguna cara, ya da 23,4 (p90 28), y la rama, 23,1–23,2 en las dos condiciones. La cara sube el desplazamiento frente a la ablación (moderada 23,1 frente a 21,6; alta 23,2 frente a 21,8), pero igual en las dos.
+- En 150 pasos y con un interior de 29 × 29, `SeguirEnMovimiento` (que ya mueve a IdA sin necesidad) y la frontera llevan al mismo radio. La gradación por la urgencia (probabilidad u) solo cambia cuántos latidos van a la frontera, no cuán lejos se llega.
+- Secundaria, como información: casillas distintas, 91,1 en moderada y 96,3 en alta (rama), frente a 84,5 y 84,5 (`main`).
+
+Esto no se reinterpreta: la firma escrita antes de medir no aparece.
+
+Por la cola de reserva, **no se mide la variante reservada de la celda B (5140–5149)**. Por DISENO C.3 («si una cara falla, no se fusiona»), la cara (ii) no puede fusionarse con esta prueba. La cara (i) solo podría fusionarse sola si la puerta de vida se cumple con ella sola (ablación sin_ii en D.4), y la decisión es del director.
