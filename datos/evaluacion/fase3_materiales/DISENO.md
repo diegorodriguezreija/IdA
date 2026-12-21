@@ -37,37 +37,39 @@ Lectura directa de `ida/mundos/crafter/s1/interpretar/recinto.py`, `ida/s1/comun
 
 ## 2. Diseño general (D18, D20)
 
-- **Base biológica:** regulación alostática anticipatoria (*allostasis*, Sterling y Eyer, 1988; Schulkin, 2003 — *por comprobar* cita exacta): los animales preparan el refugio y acopian materiales en cuanto detectan la tendencia descendente de luz o temperatura, antes de que el déficit actual sea alto.
-- **Interruptor de ablación:** **`ANTICIPAR_COBIJO = True`** en `ida/s1/comun.py`. Con `ANTICIPAR_COBIJO = False`, la conducta es 100 % idéntica a `main` (`EQUIVALENCIA: OK`).
-- **Dos cambios mínimos y generales (sin nombrar mundos ni clases, D20):**
-  1. **Alostasis sin inercia negativa y con respuesta rápida al inicio de subida (`ida/s1/comun.py:189-218`):**
-     - Cuando `ANTICIPAR_COBIJO` está activo y para `COBIJO`:
-       - Al cambiar de signo el cambio de déficit (`delta_d = d - prev_d > 0` mientras `tendencia_prev < 0`), la tendencia no arrastra la inercia negativa de los 50 latidos previos de subida de luz: se reinicia a `delta_d` (solo se suaviza hacia arriba con `VENTANA_TENDENCIA_SUBIDA = 10`, $a_{\text{sub}} = 0,10$, en lugar de $1/50 = 0,02$).
-       - La condición de anticipación pasa de `d > 0.0 and t > 0.0` a `t > 0.0 and h > 0.0` (si el déficit empieza a crecer desde `0`, ya se anticipa `t · h`).
-     - *Efecto:* en cuanto la luz pasa el máximo (mediodía, `step ≈ 60`) y empieza a bajar (`step ≈ 65–80`), `t` refleja en ~10 latidos la velocidad real de caída ($\approx 0,006/\text{paso}$); con un horizonte $h \approx 50\text{–}70$ pasos (coste de materiales + cierre), `cobijo` anticipado sube a `0,35–0,50` ya en los pasos `75–100`, dando **50–75 pasos de margen antes de la noche**.
-  2. **No silenciar `Proteger.pedir` por necesidades moderadas (`ida/s1/reaccionar/estrategias/proteger.py:74-85`):**
-     - Con `ANTICIPAR_COBIJO` activo, `Proteger.pedir` solo se silencia si hay peligro (`self._cede(ctx)`) o si otra necesidad está en emergencia (`otras >= 0,80`), dejando que el Tribunal arbitre normalmente entre `PerseguirMetas` (con `urgencia = cobijo`) y `Alimentarse` (con su propio arousal).
+- **Base biológica (D18, pregunta 2):**
+  - Regulación alostática anticipatoria (*allostasis*, Sterling y Eyer, 1988; Schulkin, 2003 — *por comprobar* cita exacta): los animales preparan el refugio y acopian materiales al detectar el deterioro ambiental antes de que el déficit sea crítico.
+  - **Asimetría ante el empeoramiento (mecanismo b):** en biología y psicología comparada, los sistemas homeostáticos y de vigilancia reaccionan mucho más deprisa ante señales de deterioro (caída de luz, bajada de reservas, aproximación de amenaza) que ante señales de mejora o recuperación (asimetría de sesgo de negatividad / detección rápida de pérdidas; Baumeister et al., 2001 — *por comprobar* cita exacta en homeostasis animal).
+- **Tres piezas separadas con sus interruptores independientes (`ida/s1/comun.py`), generales para todas las necesidades (sin nombrar mundos ni clases, D20):**
+  1. **(a) Quitar la inercia de signo contrario (`SIN_INERCIA_TENDENCIA = True`, general para todas las necesidades con tendencia):**
+     - Si el cambio actual del déficit `delta_d = d − prev_d` tiene signo opuesto a la tendencia acumulada `prev_t`, la EMA no arrastra la inercia del tramo anterior (`base_t = 0,0`). Es un defecto general de suavizado (como el giro o `Huir`): arrastrar una tendencia negativa cuando un déficit ya está creciendo no tiene sentido en ninguna necesidad.
+  2. **(b) Detectar más rápido lo que empeora (`TENDENCIA_RAPIDA_SUBIDA = True`, general para todas las necesidades con tendencia):**
+     - Cuando `delta_d > 0` (cualquier necesidad empeora), la EMA usa `VENTANA_TENDENCIA_SUBIDA = 10` latidos ($a = 0,10$), frente a `VENTANA_TENDENCIA = 50` ($a = 0,02$) cuando mejora o se mantiene.
+     - *Razón de 10 (D18):* 10 latidos es lo bastante corto para reflejar el ~65 % de un cambio real de pendiente en ~10 pasos (frente a ~50 con la ventana actual, que consume un tercio del día en Crafter), pero lo bastante largo para amortiguar ruido de un solo paso o variaciones discretas de 1 unidad.
+  3. **(c) Anticipación de `cobijo` y peticiones de `Proteger.pedir` (`ANTICIPAR_COBIJO = True`):**
+     - En `alostasis`, `cobijo` anticipa `max(d, d + t · h)` en cuanto `t > 0` y `h > 0` (también desde `d = 0`).
+     - En `Proteger.pedir` (`ida/s1/reaccionar/estrategias/proteger.py:75-86`), solo se silencia si hay peligro (`_cede`) o emergencia fisiológica crítica (`otras >= DEFICIT_EMERGENCIA = 0,90`), dejando que el Tribunal arbitre entre `PerseguirMetas` y `Alimentarse`.
+- **Unificación de `DEFICIT_EMERGENCIA = 0,90` (con `conducta/salir-seguro`):**
+  - Se unifica el umbral de emergencia fisiológica en **`DEFICIT_EMERGENCIA = 0,90`** (`ida/s1/comun.py`), idéntico al de `SalirDelRecinto` en `conducta/salir-seguro`: ambos representan exactamente la misma condición (reservas fisiológicas al borde de quitar vitalidad — ≤ 1 de 9 en Crafter/pradera — que deben anular cualquier preparación o permanencia en refugio).
 - **Sobriedad (D18) y transparencia (D21):**
   - 0 Componentes nuevos, 0 estrategias nuevas, 0 piezas propias de mundo nuevas, 0 parámetros por mundo.
-  - 1 parámetro general nuevo: `VENTANA_TENDENCIA_SUBIDA = 10` latidos (ventana rápida de EMA para detectar el cambio de tendencia al alza del déficit en `alostasis`, frente a `VENTANA_TENDENCIA = 50`; fijado antes de medir por simetría con la escala de ~10–15 latidos de respuesta sin filtrar un paso aislado).
-  - 1 umbral de corte en `Proteger.pedir`: `0,80` (emergencia de otra necesidad; evita pedir materiales cuando el organismo está a punto de morir de hambre o sed).
+  - 1 parámetro general nuevo (`VENTANA_TENDENCIA_SUBIDA = 10`) + 1 umbral de emergencia unificado (`DEFICIT_EMERGENCIA = 0,90`) + 3 interruptores de ablación independientes (`SIN_INERCIA_TENDENCIA`, `TENDENCIA_RAPIDA_SUBIDA`, `ANTICIPAR_COBIJO`).
 - **Pieza siguiente del paso 2 (solo en diseño, fuera del código de este paso):**
   - *Recordar de día los sitios posibles para refugiarse:* memorizar durante la exploración diurna rincones naturales con pocos accesos o paredes de piedra antes de haber dormido nunca en ellos, para reducir el coste de búsqueda al atardecer cuando el entorno inmediato (`ALCANCE_SITIO = 15`) es abierto.
 
 ---
 
-## 3. Puerta fijada antes de medir y lista de identidad
+## 3. Puerta fijada antes de medir, predicciones y lista de identidad
 
 - **Puerta (1) — Crafter humo (semillas 31–33, 20 000 pasos/semilla, `--sin-herencia --plazo-logico 40`, con `REGISTRAR_RECINTO = True`, 0 cortados):**
   - **Medida de mecanismo (con el registro de `ae9eee2f`):** mayor proporción de vidas con piedra al atardecer (`piedras_paso_150 > 0`) y `primer_plan_paso` más temprano que `main`.
   - **Predicción de supervivencia:** menos muertes por zombi en la primera noche (`pasos 150–270`).
+  - **Predicción de riesgo (dos signos):** al dejar que `Proteger.pedir` compita en el Tribunal con el hambre y la sed moderadas (en vez de silenciarse con `otras > cobijo`), **pueden subir las muertes por sed o por hambre en Crafter**; se medirá y se informará con el signo que salga.
   - **No inferioridad de vida:** razón de vida de Hodges–Lehmann **≥ 0,95** (`rama / main`).
   - **No inferioridad de logros:** ningún logro baja de forma significativa (herramienta D17, Holm, $\alpha = 0,05$).
-- **Puerta (2) — Identidad 100 % donde no hay necesidad `cobijo` ni refugio:**
-  - MiniGrid (todas las tareas),
-  - Laboratorio animal (fases 1 y 2) y Cámara operante,
-  - Pradera 1 y 2,
-  - Ajedrez,
-  - Snake,
-  - Mundo mínimo y mundo de archivos.
-- **Puerta (3) — Equivalencia:** `EQUIVALENCIA: OK` con `ANTICIPAR_COBIJO = False`.
+- **Puerta (2) — Comprobación de identidad por mundo (verificada en el código):**
+  - **Comprobado en `ida/mundos/pradera/perfil.py:23-28` y en `ida/s1/comun.py:221-228`:** la pradera 1 y 2 declaran `hambre`, `sed`, `cansancio` y `salud` (no `cobijo`); MiniGrid y la cámara declaran `hambre`. Ningún Componente de `ida/` fuera de `alostasis` lee el campo `Impulso.tendencia`, y en `alostasis` el `horizonte` es `0,0` para todas las necesidades salvo `cobijo`.
+  - Por tanto, con (a) y (b) generales:
+    - El campo interno `Impulso.tendencia` **sí cambia** en los mundos con necesidades (`pradera 1 y 2`, `MiniGrid`, `cámara`, `Snake`, `mundo mínimo`, `archivos`), reflejando la detección rápida de deterioro y sin inercia negativa.
+    - La **conducta (intensidades de impulso, decisiones y trayectorias)** es **100 % idéntica** a `main` en todos los mundos sin `cobijo` (`pradera 1 y 2`, `MiniGrid`, `laboratorio fases 1–2`, `cámara`, `ajedrez`, `Snake`, `mundo mínimo`, `archivos`), porque `horizonte == 0,0` hace que `intensidad == deficit`. Si en el futuro alguna necesidad de la pradera o de otro mundo recibe horizonte `h > 0`, heredará automáticamente (a) y (b).
+- **Puerta (3) — Equivalencia:** `EQUIVALENCIA: OK` con `SIN_INERCIA_TENDENCIA = False`, `TENDENCIA_RAPIDA_SUBIDA = False` y `ANTICIPAR_COBIJO = False`.

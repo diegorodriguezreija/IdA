@@ -80,7 +80,7 @@ class Proteger(ConPropuestas):
         if r is None or r.carga["dentro"] or not r.carga.get("requiere"):
             return []
         cobijo, _, otras = self._intensidades(ctx)
-        bloqueado = (otras >= 0.80) if s1_comun.ANTICIPAR_COBIJO else (otras > cobijo)
+        bloqueado = (otras >= s1_comun.DEFICIT_EMERGENCIA) if s1_comun.ANTICIPAR_COBIJO else (otras > cobijo)
         if bloqueado or self._cede(ctx):
             return []
         return [{"objeto": k, "cantidad": n, "urgencia": cobijo, "motivo": f"proteger: {r.carga['explicacion']}"}

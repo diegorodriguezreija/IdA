@@ -16,8 +16,11 @@ COBIJO = "cobijo"
 TIPO_RECINTO = "Recinto"
 SATISFACE_MIN = 0.3
 VENTANA_TENDENCIA = 50
-VENTANA_TENDENCIA_SUBIDA = 10   # fase 3, paso 2: respuesta rápida al inicio de subida del déficit de cobijo
-ANTICIPAR_COBIJO = True         # interruptor de ablación (False: conducta de main)
+VENTANA_TENDENCIA_SUBIDA = 10   # fase 3, paso 2: ventana rápida (10 latidos) cuando cualquier necesidad empeora
+DEFICIT_EMERGENCIA = 0.90       # umbral unificado de emergencia fisiológica crítica (compartido con SalirDelRecinto)
+SIN_INERCIA_TENDENCIA = True    # (a) defecto general: la tendencia no arrastra inercia de signo contrario
+TENDENCIA_RAPIDA_SUBIDA = True  # (b) asimetría biológica general: detectar antes lo que empeora (10 vs 50)
+ANTICIPAR_COBIJO = True         # interruptor de ablación para anticipar cobijo y no silenciar Proteger.pedir
 # Encargo 49 (conducta/huir-valor): entre salidas igual de seguras, desempatar por valoración y novedad.
 # Con False, reproduce exactamente el orden de percepción de main (ablación / equivalencia).
 DESEMPATAR_SALIDA = True
@@ -210,12 +213,14 @@ def alostasis(ctx: Contexto, defs: Dict[str, float]) -> Dict[str, Tuple[float, f
         else:
             prev_t = float(p.carga.get("tendencia", 0.0))
             delta_d = d - float(p.carga["deficit"])
-            if ANTICIPAR_COBIJO and nombre == COBIJO and delta_d > 0.0:
-                # Sin arrastrar inercia negativa de cuando la luz subía; respuesta rápida al cambio de signo
-                base_t = 0.0 if prev_t < 0.0 else prev_t
-                tendencias[nombre] = (1.0 - a_sub) * base_t + a_sub * delta_d
+            # (a) General: si cambia el sentido del cambio, no arrastrar inercia de signo contrario
+            if SIN_INERCIA_TENDENCIA and ((delta_d > 0.0 and prev_t < 0.0) or (delta_d < 0.0 and prev_t > 0.0)):
+                base_t = 0.0
             else:
-                tendencias[nombre] = (1.0 - a) * prev_t + a * delta_d
+                base_t = prev_t
+            # (b) General: reaccionar más rápido cuando la necesidad empeora (delta_d > 0) que cuando mejora
+            alfa = a_sub if (TENDENCIA_RAPIDA_SUBIDA and delta_d > 0.0) else a
+            tendencias[nombre] = (1.0 - alfa) * base_t + alfa * delta_d
     r = recinto(ctx)
     coste = None if r is None or r.carga["coste"] is None else max(0.0, float(r.carga["coste"]))
     horizontes: Dict[str, float] = dict.fromkeys(defs, 0.0)

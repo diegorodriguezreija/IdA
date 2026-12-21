@@ -78,23 +78,31 @@ def _ctx_cobijo(
     )
 
 
-def test_alostasis_sin_inercia_negativa_anticipa_al_bajar_la_luz() -> None:
-    """Tras la subida de luz de la mañana (prev_tendencia < 0), en cuanto el déficit empieza a
-    subir tras el mediodía, ``alostasis`` debe anticipar inmediatamente en lugar de arrastrar 50
-    latidos de tendencia negativa."""
+def test_alostasis_separa_inercia_y_ventana_rapida_en_todas_las_necesidades() -> None:
+    """(a) ``SIN_INERCIA_TENDENCIA`` y (b) ``TENDENCIA_RAPIDA_SUBIDA`` son independientes y generales:
+    actúan sobre cualquier necesidad (p. ej. ``cobijo`` y ``hambre``)."""
     ctx = _ctx_cobijo(prev_deficit=0.05, prev_tendencia=-0.004, coste_recinto=60.0)
-    previo = s1_comun.ANTICIPAR_COBIJO
+    p_a, p_b, p_c = s1_comun.SIN_INERCIA_TENDENCIA, s1_comun.TENDENCIA_RAPIDA_SUBIDA, s1_comun.ANTICIPAR_COBIJO
     try:
+        # Todo apagado (main): arrastra tendencia negativa
+        s1_comun.SIN_INERCIA_TENDENCIA = False
+        s1_comun.TENDENCIA_RAPIDA_SUBIDA = False
         s1_comun.ANTICIPAR_COBIJO = False
         int_main, tend_main, _ = s1_comun.alostasis(ctx, {"cobijo": 0.06})["cobijo"]
-        s1_comun.ANTICIPAR_COBIJO = True
-        int_rama, tend_rama, _ = s1_comun.alostasis(ctx, {"cobijo": 0.06})["cobijo"]
-        assert tend_main < 0.0
-        assert int_main == 0.06
-        assert tend_rama > 0.0
-        assert int_rama > int_main
+        assert tend_main < 0.0 and int_main == 0.06
+
+        # Solo (a) sin (b): tendencia ya es positiva (0.02 * 0.01 = 0.0002)
+        s1_comun.SIN_INERCIA_TENDENCIA = True
+        s1_comun.TENDENCIA_RAPIDA_SUBIDA = False
+        int_a, tend_a, _ = s1_comun.alostasis(ctx, {"cobijo": 0.06})["cobijo"]
+        assert tend_a > 0.0 and int_a > int_main
+
+        # (a) y (b): tendencia 5 veces mayor (0.10 * 0.01 = 0.001) -> anticipación más fuerte
+        s1_comun.TENDENCIA_RAPIDA_SUBIDA = True
+        int_ab, tend_ab, _ = s1_comun.alostasis(ctx, {"cobijo": 0.06})["cobijo"]
+        assert tend_ab > tend_a and int_ab > int_a
     finally:
-        s1_comun.ANTICIPAR_COBIJO = previo
+        s1_comun.SIN_INERCIA_TENDENCIA, s1_comun.TENDENCIA_RAPIDA_SUBIDA, s1_comun.ANTICIPAR_COBIJO = p_a, p_b, p_c
 
 
 def test_proteger_pedir_no_se_silencia_con_hambre_moderada() -> None:
@@ -123,7 +131,7 @@ def test_proteger_pedir_no_se_silencia_con_hambre_moderada() -> None:
 
 
 def test_proteger_pedir_cede_en_emergencia_vital_o_peligro() -> None:
-    """Con emergencia vital (hambre >= 0,80) o peligro exterior (>= umbral_miedo), ``pedir`` cede."""
+    """Con emergencia vital unificada (hambre >= 0,90) o peligro exterior (>= umbral_miedo), ``pedir`` cede."""
     est = Proteger()
     pieza_est = Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"})
     ctx_emerg = _ctx_cobijo(
@@ -131,7 +139,7 @@ def test_proteger_pedir_cede_en_emergencia_vital_o_peligro() -> None:
         prev_tendencia=0.005,
         requiere={"piedra": 2.0},
         cobijo_imp=0.40,
-        hambre_imp=0.85,
+        hambre_imp=0.92,
     )
     assert est.pedir(ctx_emerg, pieza_est) == []
     ctx_pel = _ctx_cobijo(
@@ -145,16 +153,21 @@ def test_proteger_pedir_cede_en_emergencia_vital_o_peligro() -> None:
     assert est.pedir(ctx_pel, pieza_est) == []
 
 
-def test_sin_cobijo_alostasis_identica_a_main() -> None:
-    """En mundos sin necesidad ``cobijo``, ``alostasis`` es 100 % idéntica con el interruptor
-    encendido o apagado."""
+def test_sin_cobijo_intensidad_alostasis_identica_a_main() -> None:
+    """En mundos sin ``cobijo`` (horizonte 0), aunque (a) y (b) mejoren ``tendencia``, la intensidad
+    de los impulsos es 100 % idéntica a ``main``."""
     ctx = _ctx_cobijo(prev_deficit=0.0, prev_tendencia=0.0, coste_recinto=None)
-    previo = s1_comun.ANTICIPAR_COBIJO
+    p_a, p_b, p_c = s1_comun.SIN_INERCIA_TENDENCIA, s1_comun.TENDENCIA_RAPIDA_SUBIDA, s1_comun.ANTICIPAR_COBIJO
     try:
+        s1_comun.SIN_INERCIA_TENDENCIA = False
+        s1_comun.TENDENCIA_RAPIDA_SUBIDA = False
         s1_comun.ANTICIPAR_COBIJO = False
         out_off: Dict[str, Any] = s1_comun.alostasis(ctx, {"hambre": 0.40, "seguridad": 0.0})
+        s1_comun.SIN_INERCIA_TENDENCIA = True
+        s1_comun.TENDENCIA_RAPIDA_SUBIDA = True
         s1_comun.ANTICIPAR_COBIJO = True
         out_on: Dict[str, Any] = s1_comun.alostasis(ctx, {"hambre": 0.40, "seguridad": 0.0})
-        assert out_off == out_on
+        assert out_off["hambre"][0] == out_on["hambre"][0] == 0.40
+        assert out_off["seguridad"] == out_on["seguridad"]
     finally:
-        s1_comun.ANTICIPAR_COBIJO = previo
+        s1_comun.SIN_INERCIA_TENDENCIA, s1_comun.TENDENCIA_RAPIDA_SUBIDA, s1_comun.ANTICIPAR_COBIJO = p_a, p_b, p_c
