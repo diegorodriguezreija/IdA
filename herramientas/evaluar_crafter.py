@@ -163,8 +163,11 @@ class DiagnosticosCrafter:
        de fabricar) a una mesa o un horno después de haberlos tenido todos fuera de la vista de día; con uso si en la
        vuelta hay un USAR con efecto."""
 
-    def __init__(self, org: Any, m: Any) -> None:
+    REGISTRAR_RECINTO: bool = False   # encargo 55: diagnóstico de Recinto en modo solo lectura
+
+    def __init__(self, org: Any, m: Any, registrar_recinto: Optional[bool] = None) -> None:
         self.m = m
+        self.registrar_recinto = self.REGISTRAR_RECINTO if registrar_recinto is None else bool(registrar_recinto)
         self.nec = {n.nombre: n for n in org.perfil.necesidades if n.nombre in NECESIDADES_DIAG}
         self.latidos = 0
         self.pasos_ant = int(m.t)
@@ -182,6 +185,14 @@ class DiagnosticosCrafter:
         self.vuelta: Dict[str, bool] = dict.fromkeys(CONSTRUIDOS.values(), False)
         self.vueltas = dict.fromkeys(CONSTRUIDOS.values(), 0)
         self.vueltas_uso = dict.fromkeys(CONSTRUIDOS.values(), 0)
+        # Diagnóstico de Recinto (solo lectura, encargo 55)
+        self._rec_primer_plan: Optional[int] = None
+        self._rec_atardecer_visto: bool = False
+        self._rec_piedras_150: Optional[int] = None
+        self._rec_sitio_15_atardecer: Optional[bool] = None
+        self._rec_dentro_prev: bool = False
+        self._rec_ultimo_pendiente: Optional[int] = None
+        self._rec_salidas: List[Dict[str, Any]] = []
 
     def _pos(self) -> Tuple[int, int]:
         p = self.m.jugador.pos
@@ -232,6 +243,38 @@ class DiagnosticosCrafter:
         a = onda.reactiva.ef.get("Accion", {}).get("Accion")
         self._idas(a, pasos)
         self._vueltas(a, pos)
+        if self.registrar_recinto:
+            self._recinto(onda)
+
+    def _recinto(self, onda: Any) -> None:
+        """Registro de solo lectura del estado de ``Recinto`` y salidas (encargo 55)."""
+        t = int(self.m.t)
+        r = onda.ev("Recinto").get("recinto")
+        carga = r.carga if r is not None else {}
+        dentro = bool(carga.get("dentro", False))
+        coste = carga.get("coste")
+        requiere = carga.get("requiere") or {}
+        if self._rec_primer_plan is None and (carga.get("accion") is not None or bool(requiere)):
+            self._rec_primer_plan = t
+        if not self._rec_atardecer_visto and t >= 150:
+            self._rec_atardecer_visto = True
+            inv = getattr(getattr(self.m, "jugador", None), "inventory", {}) or {}
+            self._rec_piedras_150 = int(inv.get("stone", 0))
+            self._rec_sitio_15_atardecer = coste is not None and float(coste) <= 15.0
+        if dentro:
+            self._rec_ultimo_pendiente = 0
+        elif requiere:
+            self._rec_ultimo_pendiente = sum(int(v) for v in requiere.values())
+        elif coste is not None:
+            self._rec_ultimo_pendiente = max(1, int(round(float(coste))))
+        if self._rec_dentro_prev and not dentro:
+            amb = onda.ev("Ambiente").get("ambiente")
+            luz = float(amb.carga["luz"]) if (amb is not None and "luz" in amb.carga) else None
+            al = onda.ev("Supervivencia").get("alarma")
+            peligro = float(al.carga["peligro"]) if al is not None else 0.0
+            self._rec_salidas.append({"paso": t, "luz": round(luz, 4) if luz is not None else None,
+                                      "peligro_exterior": round(peligro, 4)})
+        self._rec_dentro_prev = dentro
 
     def _idas(self, a: Any, pasos: int) -> None:
         motivo = str(a.carga.get("motivo", "")) if a is not None else ""
@@ -298,8 +341,23 @@ class DiagnosticosCrafter:
             x["pasos"].append(i["pasos"])
             for t in sorted(i["tipos"]):
                 x["por_tipo"][t] = x["por_tipo"].get(t, 0) + 1
-        return {"recorrido": rec, "necesidad_alta": alta, "idas_recordadas": dict(sorted(idas.items())),
-                "vueltas_construidos": {c: {"vueltas": self.vueltas[c], "con_uso": self.vueltas_uso[c]} for c in self.vueltas}}
+        salida: Dict[str, Any] = {
+            "recorrido": rec,
+            "necesidad_alta": alta,
+            "idas_recordadas": dict(sorted(idas.items())),
+            "vueltas_construidos": {c: {"vueltas": self.vueltas[c], "con_uso": self.vueltas_uso[c]} for c in self.vueltas},
+        }
+        if self.registrar_recinto:
+            t_fin = int(self.m.t)
+            salidas = [{**s, "pasos_hasta_fin": t_fin - int(s["paso"])} for s in self._rec_salidas]
+            salida["recinto"] = {
+                "primer_plan_paso": self._rec_primer_plan,
+                "piedras_paso_150": self._rec_piedras_150,
+                "sitio_valido_15_al_atardecer": self._rec_sitio_15_atardecer,
+                "accesos_por_cerrar_al_morir": self._rec_ultimo_pendiente,
+                "salidas_recinto": salidas,
+            }
+        return salida
 
 
 def agregar_diagnosticos(eps: List[Dict[str, Any]]) -> Dict[str, Any]:
