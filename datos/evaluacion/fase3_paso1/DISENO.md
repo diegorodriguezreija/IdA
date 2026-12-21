@@ -570,3 +570,18 @@ hormigas del desierto, Wehner y Srinivasan, 1981, por comprobar). No se toca en 
   JSON de `datos/` ni ninguna rama remota los usa (`git grep` en `docs` e `ida/mundos` de las ramas remotas, 21/12/2026).
 - **Pradera reservada:** 6010–6019, sin cambio.
 - **Desarrollo:** pradera 31–33, laboratorio y MiniGrid 31–32, Crafter 31–33 (humo, como en D.5).
+
+**Añadido en la parte C, antes de medir (21/12/2026).**
+
+- **B.4 y la amplitud del latido.** El test de integración de B.4 (`tests/test_buscar_por_necesidad.py`, vida 31091 sin
+  manual) muestra que, con B.4, el arbusto percibido aún queda fuera de la atención en 3 de 133 latidos. En los tres el
+  latido agota su amplitud (`onda.amplitud_agotada`), y la Onda conserva las piezas de más arousal: el arbusto, el menos
+  saliente, se corta. Emitirlo antes no lo evita (probado). Es la capacidad limitada del latido, otro mecanismo, y B.4 no
+  lo toca. La garantía de B.4 es la que dice 1b.C: con más de 7 cosas percibidas y sin agotar la amplitud, el más
+  saliente de cada clase llega a la atención. El texto de 1b.C no cambia.
+- **B.3, R2 en la sala de 61** (`fase3_paso1b/lab_paso1b.py`; 5 réplicas de 150 vidas, semillas 31 y 32):
+  - Los cuatro sintéticos dan el veredicto esperado en 5 de 5: positivo «aparece», +4,0 casillas [3,2; 4,8] en r0, con
+    medias de 20,1 en moderada y 24,1 en alta; como `main`, constante y azar, «no aparece».
+  - El criterio del techo (58) se cumple en las 12 condiciones: ninguna vida a 2 casillas del techo, máximo 51, medianas
+    ≤ 24.
+  - R1 se hace con `main` antes de las vidas de IdA.

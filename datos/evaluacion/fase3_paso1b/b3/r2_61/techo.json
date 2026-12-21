@@ -1,0 +1,91 @@
+{
+ "tamano": 61,
+ "techo": 58,
+ "condiciones": {
+  "azar alta": {
+   "n": 750,
+   "mediana": 8.0,
+   "max": 22,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "azar moderada": {
+   "n": 750,
+   "mediana": 8.0,
+   "max": 22,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "azar saciado": {
+   "n": 750,
+   "mediana": 8.0,
+   "max": 22,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "como_main alta": {
+   "n": 750,
+   "mediana": 0.0,
+   "max": 0,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "como_main moderada": {
+   "n": 750,
+   "mediana": 0.0,
+   "max": 0,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "como_main saciado": {
+   "n": 750,
+   "mediana": 18.0,
+   "max": 39,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "constante alta": {
+   "n": 750,
+   "mediana": 24.0,
+   "max": 51,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "constante moderada": {
+   "n": 750,
+   "mediana": 24.0,
+   "max": 51,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "constante saciado": {
+   "n": 750,
+   "mediana": 24.0,
+   "max": 51,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "positivo alta": {
+   "n": 750,
+   "mediana": 23.0,
+   "max": 51,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "positivo moderada": {
+   "n": 750,
+   "mediana": 20.0,
+   "max": 44,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  },
+  "positivo saciado": {
+   "n": 750,
+   "mediana": 3.0,
+   "max": 8,
+   "frac_cerca_del_techo": 0.0,
+   "pasa": true
+  }
+ },
+ "pasa": true
+}
