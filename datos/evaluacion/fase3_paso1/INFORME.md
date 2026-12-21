@@ -65,7 +65,7 @@ Semillas 31–33, k = 0…99 (`sem_vida = s·1000 + k`; 300 vidas por condición
 | Sin manual | 400–700 (600 o más: 40 %) | **269** | 269 | +87,1 [43,0; 134,4] (σ_d 406) | no | no |
 | Con manual | 450–800 (600 o más: 55 %) | **359** | 269 | +88,8 [30,8; 150,9] (σ_d 527) | no | no |
 
-La rama vive más que `main` en media (+87 y +89 pasos; los dos IC excluyen el 0), pero no lo bastante: la mediana sin manual no se mueve de 269 (la muerte por sed del primer día). Ninguna vida de la rama llega a 600 pasos de mediana en ninguna condición. Por la cola de reserva, **no se mide la variante reservada de la pradera (6010–6019)**, y la parte E no se hace.
+La rama vive más que `main` en media (+87 y +89 pasos; los dos IC excluyen el 0), pero no lo bastante: la mediana sin manual no se mueve de 269 (la muerte por sed del primer día). Por la cola de reserva, **no se mide la variante reservada de la pradera (6010–6019)**, y la parte E no se hace.
 
 ### Vida por ablación (300 vidas cada una)
 
@@ -87,7 +87,7 @@ Lo que se ve frente a C.5 (sin manual): beber pasa de 37/300 a 110/300 (predicho
 
 ### Firmas de cada cara (pareadas por vida; margen binario ±0,10)
 
-- **Cara (ii), las dos maneras (sin manual y con manual; con la otra cara encendida y apagada):** aparecen (ii)a («no hacer nada» sin nada a la vista: −0,28 a −0,30 sin manual y −0,24 con manual), (ii)b (ρ entre urgencia y radio: +0,51 a +0,58 sin manual y +0,40 con manual) y (ii)c (menos vidas que nunca ven el agua). Firma de la cara en la pradera: **aparece**.
+- **Cara (ii), las dos maneras (sin manual y con manual; con la otra cara encendida y apagada):** aparecen (ii)a («no hacer nada» sin nada a la vista: −0,28 a −0,30 sin manual y −0,24 con manual), (ii)b (diferencia en ρ entre urgencia y radio: +0,51 a +0,58 sin manual y +0,40 con manual) y (ii)c (menos vidas que nunca ven el agua). Firma de la cara en la pradera: **aparece**.
 - **Cara (i), sin manual:** aparecen (i)a (acercamiento +0,17 y +0,18), (i)b (conversión) e (i)c (latencia −58,6 y −41,4 pasos) con la otra cara encendida y apagada. **Con manual no hace nada** (diferencia exactamente 0 en todas las medidas): con el manual todo está probado, como preveía D.4 de DISENO. Firma de la cara en la pradera sin manual: **aparece**.
 - **Separación:** (ii) no mueve (i)a («ninguna − sin_ii» y «sin_i − sin_ambas»: «no aparece» las dos, sin y con manual). (i) no mueve (ii)a («no aparece» en las cuatro). Cruzadas que sí aparecen: (i) baja algo «nunca ve el agua» con (ii) encendida (IC [0,013; 0,054]) y sube algo el radio con (ii) apagada (+0,058); (ii) sube la conversión (i)b. DISENO ya dejaba que (i)b y (i)c se movieran también con (ii).
 
