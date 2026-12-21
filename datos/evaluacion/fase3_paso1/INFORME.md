@@ -29,7 +29,7 @@ Información: vida mediana por réplica, sin manual: ninguna 269 (×5); solo (i)
 
 Comando: `bash d23/lote.sh d23/ordenes_d23.txt <logs>` (48 órdenes: celdas N y B, 3 condiciones cada una, 4 ablaciones, semillas 31 y 32, k = 1…75; 150 vidas por casilla). Análisis: `analiza_d.py lab <datos> d23/analisis.json`. 3600 vidas, **0 latidos cortados**.
 
-**Línea base (D.2).** `main` se mide como la ablación `sin_ambas` (las dos caras apagadas). Que esa ablación da la conducta de `main` en el laboratorio se comprueba aparte con vidas de `main` (más abajo, en D.2b).
+**Línea base (D.2).** `main` se mide como la ablación `sin_ambas` (las dos caras apagadas). Comprobado con vidas de `main` (D.2b, datos en `d2b/`): el mismo lanzador (`lab_paso1.py` y `ablacion.py` copiados a un árbol de `origin/main`, 945a3572, donde los interruptores no existen y `aplicar` solo pone atributos que nadie lee), las 6 condiciones, semillas 31 y 32, k = 1…74: **888 de 888 vidas idénticas** a las de `sin_ambas` de la rama en todos los campos salvo los tiempos y los contadores de caras.
 
 Medias por casilla (150 vidas; N: latencia de acceso al comedero, en pasos; B: desplazamiento máximo, en casillas). Entre llaves, cuántas veces por vida actúa cada cara:
 
