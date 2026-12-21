@@ -229,8 +229,8 @@ Las tres piezas se implementan, miden y fusionan **por separado**, cada una en s
 
 ### C.3. Bloque de variantes reservado (sin usar)
 
-- Comprobado libre en `docs/` e `ida/` el 21/12/2026: `5090–5129` (fase 2), `5130–5159` (fase 3, paso 2 en `diseno/fase3-paso2`).
-- **Bloque reservado para este paso:** **`5160–5169`** (anotado en `docs/HOJA_DE_RUTA.md`, sin usar; reservado para la variante con `forma="bola"` y orientación inicial rotada `rumbo=1` de las celdas M y ARS).
+- Comprobado libre en todas las ramas remotas el 21/12/2026: `5090–5129` (fase 2), `5130–5159` (fase 3, paso 2 en `diseno/fase3-paso2`), `5160–5179` (fase 3, paso 1 en `conducta/buscar`).
+- **Bloque reservado para este paso:** **`5180–5189`** (anotado en `docs/HOJA_DE_RUTA.md`, sin usar; reservado para la variante con `forma="bola"` y orientación inicial rotada `rumbo=1` de las celdas M y ARS).
 
 ---
 
