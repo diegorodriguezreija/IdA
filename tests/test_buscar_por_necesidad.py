@@ -229,14 +229,37 @@ def test_b1_la_cara_i_no_ve_lo_nuevo_con_peligro_presente(monkeypatch: pytest.Mo
     assert [o.id for o in a._nuevas_a_la_vista(con_peligro, lambda o: False)] == ["o0"]
 
 
+def _cosa(i: int, clase: str, saliencia: float) -> Pieza:
+    return Pieza(f"c{i}", "Exterocepcion", saliencia, carga={"clase": clase, "rasgos": {}})
+
+
+def test_b4_la_atencion_toma_uno_de_cada_clase_antes_de_repetir() -> None:
+    from ida.s1.interpretar.objeto import atendidas
+    from ida.sistemas.piezas import MAX_OBJETOS
+
+    rio = [_cosa(i, "rio", 0.3 - 0.01 * i) for i in range(10)]
+    arbusto = _cosa(99, "arbusto", 0.1)
+    cosas = rio + [arbusto]                                   # en orden de saliencia, como ``_cosas``
+    assert arbusto not in atendidas(cosas, False)             # la atención de siempre: 7 casillas de río
+    nuevas = atendidas(cosas, True)
+    assert len(nuevas) == MAX_OBJETOS                         # uno de cada clase primero, el resto por saliencia
+    assert nuevas == rio[:MAX_OBJETOS - 1] + [arbusto]        # en el orden de saliencia de siempre
+    pocas = cosas[:MAX_OBJETOS]                               # con 7 o menos, idéntico
+    assert atendidas(pocas, True) == atendidas(pocas, False) == pocas
+    distintas = [_cosa(i, f"k{i}", 1.0 - 0.1 * i) for i in range(9)]   # las 7 más salientes ya distintas: idéntico
+    assert atendidas(distintas, True) == atendidas(distintas, False)
+
+
 def _vida_pradera(sem_vida: int, pasos: int, b1: bool, b4: bool, monkeypatch: pytest.MonkeyPatch) -> Dict[str, int]:
     """Una vida de la pradera sin manual con las caras del paso 1 y B.1 y B.4 como se pidan: cuántas veces la cara (i)
     propuso con peligro presente y en cuántos latidos un arbusto percibido no llegó a la atención."""
     from ida.core.latido import Organismo
     from ida.mundos.pradera import MundoPradera
+    from ida.s1.interpretar.objeto import Objeto
     from ida.sistemas import crear_sistemas
 
     monkeypatch.setattr(Alimentarse, "LO_NUEVO_RESPETA_PELIGRO", b1)
+    monkeypatch.setattr(Objeto, "UNO_POR_CLASE", b4)
     m = MundoPradera(lobos=3, reposicion=60, longitud=pasos)
     m.reiniciar(sem_vida)
     org = Organismo(m, crear_sistemas(), Arquetipo(), Memoria(m.perfil.memoria), Azar(sem_vida))
@@ -267,3 +290,14 @@ def test_integracion_b1_sin_propuestas_de_la_cara_i_con_peligro(monkeypatch: pyt
     encargo 44); con B.1, nunca."""
     assert _vida_pradera(32035, 3000, False, False, monkeypatch)["i_con_peligro"] > 0
     assert _vida_pradera(32035, 3000, True, False, monkeypatch)["i_con_peligro"] == 0
+
+
+def test_integracion_b4_el_arbusto_percibido_llega_a_la_atencion(monkeypatch: pytest.MonkeyPatch) -> None:
+    """La vida 31091 sin manual (A.2 del paso 1b): sin B.4, junto al río el arbusto percibido no llega a la atención; con
+    B.4 (en la pradera hay menos de 7 clases de cosas), con más de 7 cosas percibidas llega siempre que el latido no
+    agote su amplitud (si la agota, la Onda conserva las de más arousal, como siempre). Con 7 o menos, B.4 no cambia nada."""
+    antes = _vida_pradera(31091, 3000, True, False, monkeypatch)
+    assert antes["arbusto_sin_atender_sin_agotar"] > 0
+    despues = _vida_pradera(31091, 3000, True, True, monkeypatch)
+    assert despues["arbusto_percibido"] > 0 and despues["arbusto_sin_atender_sin_agotar"] == 0
+    assert despues["arbusto_sin_atender"] < antes["arbusto_sin_atender"]
