@@ -25,6 +25,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase2_giro/
 !datos/evaluacion/fase2_panel/
 !datos/evaluacion/fase2_cierre/
+!datos/evaluacion/fase3_paso2/
 !datos/evaluacion/pradera/
 .env
 bin/

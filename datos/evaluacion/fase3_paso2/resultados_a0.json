@@ -1,0 +1,238 @@
+{
+  "crafter": {
+    "episodios": 5559,
+    "causas_muerte": {
+      "zombi": 3858,
+      "sed": 688,
+      "hambre": 571,
+      "flecha": 410,
+      "lava": 11,
+      "cortado por presupuesto": 9,
+      "esqueleto": 6,
+      "desgaste": 6
+    },
+    "causas_muerte_pct": {
+      "zombi": 69.4,
+      "sed": 12.38,
+      "hambre": 10.27,
+      "flecha": 7.38,
+      "lava": 0.2,
+      "cortado por presupuesto": 0.16,
+      "esqueleto": 0.11,
+      "desgaste": 0.11
+    },
+    "causas_creidas": {
+      "zombi": 2706,
+      "sed": 1036,
+      "hambre": 873,
+      "desgaste": 700,
+      "flecha": 160,
+      "cansancio": 39,
+      "lava": 30,
+      "cortado por presupuesto": 9,
+      "agua": 3,
+      "esqueleto": 3
+    },
+    "zombi": {
+      "total": 3858,
+      "pct_total": 69.4,
+      "mediana_pasos_entorno": 222.5,
+      "media_pasos_entorno": 250.4,
+      "de_noche_daylight_lt_0_3": 3100,
+      "pct_de_noche_daylight_lt_0_3": 80.35,
+      "penumbra_o_noche_daylight_lt_0_5": 3378,
+      "pct_daylight_lt_0_5": 87.56,
+      "primer_ciclo_lt_300": 3371,
+      "sin_espada": 1660,
+      "con_espada": 2198,
+      "con_place_stone": 1816,
+      "con_place_table": 3012,
+      "nota_sueno_y_refugio": "Los JSON guardados del cierre (crafter_rama_*.json.gz y vidas_*.json) no registran si el agente estaba durmiendo ni la distancia a un refugio en el paso de la muerte; daylight se calcula de forma exacta a partir de pasos_entorno."
+    },
+    "flecha_y_esqueleto": {
+      "total": 416,
+      "de_noche_daylight_lt_0_3": 179,
+      "pct_de_noche": 43.03
+    }
+  },
+  "minigrid": {
+    "BlockedUnlockPickup": {
+      "episodios": 800,
+      "exitos": 0,
+      "tasa_exito_pct": 0.0,
+      "fallos": 800,
+      "atasco_sin_llave": 0,
+      "atasco_con_llave_sin_puerta": 800,
+      "atasco_con_puerta_sin_objetivo": 0,
+      "fallos_con_soltar_0": 800,
+      "llevado_al_final_fallos": {
+        "purple key": 141,
+        "green key": 140,
+        "yellow key": 138,
+        "blue key": 135,
+        "red key": 125,
+        "grey key": 121
+      },
+      "acciones_top_fallos": {
+        "seguir_en_movimiento · MOVER": 129589,
+        "explorar · MOVER": 94497,
+        "perseguir_metas · MOVER": 48228,
+        "perseguir_metas · COGER": 2399,
+        "perseguir_metas · USAR": 1595,
+        "alimentarse · COMER": 829
+      }
+    },
+    "UnlockPickup": {
+      "episodios": 800,
+      "exitos": 800,
+      "tasa_exito_pct": 100.0,
+      "fallos": 0,
+      "atasco_sin_llave": 0,
+      "atasco_con_llave_sin_puerta": 0,
+      "atasco_con_puerta_sin_objetivo": 0,
+      "fallos_con_soltar_0": 0,
+      "llevado_al_final_fallos": {},
+      "acciones_top_fallos": {}
+    },
+    "ObstructedMaze-1Dl": {
+      "episodios": 800,
+      "exitos": 800,
+      "tasa_exito_pct": 100.0,
+      "fallos": 0,
+      "atasco_sin_llave": 0,
+      "atasco_con_llave_sin_puerta": 0,
+      "atasco_con_puerta_sin_objetivo": 0,
+      "fallos_con_soltar_0": 0,
+      "llevado_al_final_fallos": {},
+      "acciones_top_fallos": {}
+    },
+    "KeyCorridorS3R2": {
+      "episodios": 800,
+      "exitos": 277,
+      "tasa_exito_pct": 34.62,
+      "fallos": 523,
+      "atasco_sin_llave": 501,
+      "atasco_con_llave_sin_puerta": 0,
+      "atasco_con_puerta_sin_objetivo": 435,
+      "fallos_con_soltar_0": 517,
+      "llevado_al_final_fallos": {
+        "null": 507,
+        "grey key": 4,
+        "purple key": 4,
+        "yellow key": 3,
+        "green key": 2,
+        "red key": 2
+      },
+      "acciones_top_fallos": {
+        "seguir_en_movimiento · MOVER": 52230,
+        "explorar · MOVER": 15430,
+        "perseguir_metas · COGER": 1926,
+        "alimentarse · COMER": 1008,
+        "perseguir_metas · USAR": 974,
+        "perseguir_metas · MOVER": 449
+      }
+    },
+    "KeyCorridorS3R3": {
+      "episodios": 800,
+      "exitos": 214,
+      "tasa_exito_pct": 26.75,
+      "fallos": 586,
+      "atasco_sin_llave": 582,
+      "atasco_con_llave_sin_puerta": 0,
+      "atasco_con_puerta_sin_objetivo": 546,
+      "fallos_con_soltar_0": 586,
+      "llevado_al_final_fallos": {
+        "null": 582,
+        "green key": 2,
+        "grey key": 1,
+        "blue key": 1
+      },
+      "acciones_top_fallos": {
+        "seguir_en_movimiento · MOVER": 66160,
+        "explorar · MOVER": 25537,
+        "perseguir_metas · COGER": 2102,
+        "perseguir_metas · MOVER": 1302,
+        "perseguir_metas · USAR": 1136,
+        "alimentarse · COMER": 1009
+      }
+    }
+  },
+  "ajedrez": {
+    "fuente": "datos/evaluacion/fase2_cierre/datos/regresion/rama/vidas_regresion_latidos.json",
+    "partidas": {
+      "ajedrez:1": {
+        "latidos": 65,
+        "puntuacion": {
+          "resultado": "VICTORIA",
+          "jugadas": 65,
+          "material": [
+            23.3,
+            3.2
+          ]
+        }
+      },
+      "ajedrez:2": {
+        "latidos": 36,
+        "puntuacion": {
+          "resultado": "DERROTA",
+          "jugadas": 36,
+          "material": [
+            5.0,
+            11.3
+          ]
+        }
+      },
+      "ajedrez:3": {
+        "latidos": 64,
+        "puntuacion": {
+          "resultado": "VICTORIA",
+          "jugadas": 64,
+          "material": [
+            22.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "nota": "No hay datos guardados de ajedrez frente a un rival no aleatorio o en partidas largas (F2-12, piloto pendiente). Solo existen estas 3 vidas cortas de la regresión de invariancia frente a RivalLocal(dificultad=2) (ida/mundos/ajedrez/__init__.py:111, 121): 2 victorias (ajedrez:1 en 65 jugadas, ajedrez:3 en 64) y 1 derrota (ajedrez:2 en 36 jugadas, material 5,0 frente a 11,3)."
+  },
+  "pradera": {
+    "vidas": 300,
+    "causas_muerte": {
+      "hambre": 83,
+      "sed": 176,
+      "null": 16,
+      "lobo": 25
+    },
+    "lobo": {
+      "total": 25,
+      "pct_total": 8.33,
+      "en_crepusculo": 2,
+      "de_noche_sin_crepusculo": 16,
+      "de_dia_sin_crepusculo": 7,
+      "con_agua_a_la_vista": 9,
+      "crepusculo_y_agua_a_la_vista": 1,
+      "dormida_al_morir": 0
+    },
+    "necesidades": {
+      "sed": {
+        "total": 176,
+        "pct_total": 58.67,
+        "nunca_satisfizo": 130,
+        "ya_habia_satisfecho": 46,
+        "media_latidos_con_nivel_le_2": 132.2,
+        "pct_esperar_con_nivel_le_2": 93.4,
+        "pct_dormir_con_nivel_le_2": 41.8
+      },
+      "hambre": {
+        "total": 83,
+        "pct_total": 27.67,
+        "nunca_satisfizo": 37,
+        "ya_habia_satisfecho": 46,
+        "media_latidos_con_nivel_le_2": 154.5,
+        "pct_esperar_con_nivel_le_2": 78.0,
+        "pct_dormir_con_nivel_le_2": 28.1
+      }
+    }
+  }
+}
