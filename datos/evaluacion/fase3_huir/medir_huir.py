@@ -14,6 +14,7 @@ import argparse
 import collections
 import gzip
 import json
+import math
 import pathlib
 import statistics
 import sys
@@ -267,17 +268,49 @@ def medir_snake(semillas: List[int], desempatar: bool) -> Dict[str, Any]:
         s1_comun.DESEMPATAR_SALIDA = previo
 
 
+def _puntos_partida(resultado: str) -> float:
+    if resultado == "VICTORIA":
+        return 1.0
+    if resultado == "TABLAS":
+        return 0.5
+    return 0.0
+
+
+def _ic95_pareado_pp(rama_det: List[Dict[str, Any]], main_det: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Diferencia pareada en puntos porcentuales (rama - main) e IC 95 % por partida."""
+    assert len(rama_det) == len(main_det)
+    difs = [
+        100.0 * (_puntos_partida(str(a["resultado"])) - _puntos_partida(str(b["resultado"])))
+        for a, b in zip(rama_det, main_det, strict=True)
+    ]
+    n = len(difs)
+    media = statistics.mean(difs) if n else 0.0
+    sd = statistics.stdev(difs) if n > 1 else 0.0
+    se = sd / math.sqrt(n) if n else 0.0
+    lo, hi = media - 1.959963984540054 * se, media + 1.959963984540054 * se
+    return {
+        "n_pareadas": n,
+        "diff_pp": round(media, 2),
+        "ic95_pp": [round(lo, 2), round(hi, 2)],
+        "no_inferior_5pp": lo >= -5.0,
+    }
+
+
 def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Medición de conducta/huir-valor (encargo 49).")
     ap.add_argument("--modo", choices=("ajedrez", "pradera", "snake"), required=True)
+    ap.add_argument("--partidas", type=int, default=100, help="Partidas por semilla en ajedrez (defecto 100 = 200 total).")
     ap.add_argument("--salida", type=pathlib.Path, required=True)
     args = ap.parse_args(argv)
 
     res: Dict[str, Any]
     if args.modo == "ajedrez":
+        rama_aj = medir_ajedrez([31, 32], args.partidas, desempatar=True)
+        main_aj = medir_ajedrez([31, 32], args.partidas, desempatar=False)
         res = {
-            "rama": medir_ajedrez([31, 32], 30, desempatar=True),
-            "main": medir_ajedrez([31, 32], 30, desempatar=False),
+            "rama": rama_aj,
+            "main": main_aj,
+            "comparacion_pareada": _ic95_pareado_pp(rama_aj["partidas_detalle"], main_aj["partidas_detalle"]),
         }
     elif args.modo == "pradera":
         res = {

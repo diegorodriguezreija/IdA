@@ -37,8 +37,8 @@ Cuando varias salidas empatan en el peligro mínimo (por ejemplo, `peligro = 0,0
 ## 4. Puerta (fijada antes de medir)
 
 1. **Contador del defecto a 0** (`huir_salida_suboptima = 0`) en todos los mundos medidos.
-2. **Ajedrez** (60 partidas, semillas de desarrollo `31–32`, 30 partidas/semilla, `RivalLocal(dificultad=2)`, `apertura=4`, plazo lógico 40, 0 cortados): puntos de la rama **no inferiores** a `main` con margen **−5 pp**.
-   - *Predicción escrita:* mejora clara respecto a `main` (55,83 %, 19V·29T·11D·1ST), acercándose al 67,50 % del techo 1 ply (23V·35T·2D), con menos derrotas.
+2. **Ajedrez** (**200 partidas por versión**, semillas de desarrollo `31–32`, 100 partidas/semilla, pareadas por semilla y partida, `RivalLocal(dificultad=2)`, `apertura=4`, plazo lógico 40, 0 cortados): puntos de la rama **no inferiores** a `main` con margen **−5 pp** (diferencia pareada por partida con su **IC 95 %**; no inferior si el límite inferior del IC 95 % es ≥ −5 pp).
+   - *Predicción escrita:* mejora clara respecto a `main` (con su IC 95 % pareado), acercándose al techo 1 ply y con menos derrotas. *(Añadido del revisor y director antes de medir, 21/12/2026: ampliado de 60 a 200 partidas pareadas por versión.)*
 3. **Regresión:**
    - **Identidad esperada** (donde `Huir` no actúa): pruebas de la fase 1 (extinción en cámara y MiniGrid, apetito específico, instinto, olvido, adquisición por elección), pruebas de la fase 2 (respuesta demorada y memoria episódica), y MiniGrid sin peligro (`Empty`, `FourRooms`, `DoorKey`, `Unlock`, `UnlockPickup`, `BlockedUnlockPickup`, `ObstructedMaze-1Dl`, `KeyCorridorS3R2`, `KeyCorridorS3R3`).
    - **No inferioridad** en el resto: Crafter (control de humo, semillas `31–33`, 20 000 pasos), pradera (30 vidas, semillas `31–33`, con manual), MiniGrid con peligro (`Dynamic-Obstacles-8x8`, `LavaGapS7`) y Snake simulado.
