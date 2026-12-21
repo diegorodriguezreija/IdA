@@ -158,3 +158,26 @@ def test_main_d17_conducta(tmp_path: Any, monkeypatch: pytest.MonkeyPatch, capsy
     monkeypatch.setattr(sys, "argv", ["resumen_evaluacion.py", "--d17-conducta", *rutas, "--alcance", "fase"])
     assert re_.main() == 1
     assert "7 pares" in capsys.readouterr().out
+
+
+def test_logros_con_n_pares_como_evaluar_d17() -> None:
+    """``logros_d17_conducta`` (encargo 44, R1): con 3 pares da los mismos logros que ``evaluar_d17_conducta``; acepta
+    también 7 y 2 pares, y rechaza semillas repetidas o ninguna."""
+    pares = _pares((31, 32, 33), _sin_carbon, n=120)
+    ref = re_.evaluar_d17_conducta(pares, "paso", n_boot=N_BOOT)
+    solo = re_.logros_d17_conducta(pares, n_boot=N_BOOT)
+    assert solo["logros"] == ref["logros"] and solo["cambios"] == ref["cambios"] and solo["bajan"] == ref["bajan"]
+    assert solo["episodios_pareados"] == 3 * 120 and solo["semillas"] == [31, 32, 33]
+    siete = re_.logros_d17_conducta(_pares(tuple(range(125, 132)), _sin_carbon, n=60), n_boot=N_BOOT)
+    assert siete["episodios_pareados"] == 7 * 60 and siete["logros"]["collect_coal"]["c"] > 0
+    assert siete["logros"]["collect_coal"]["b"] == 0
+    dos = re_.logros_d17_conducta(_pares((31, 32), _nulo, n=20), n_boot=10)
+    assert len(dos["logros"]) == 22
+    with pytest.raises(ValueError, match="distintas"):
+        re_.logros_d17_conducta(_pares((31, 31), _nulo, n=20), n_boot=10)
+    with pytest.raises(ValueError, match="al menos un par"):
+        re_.logros_d17_conducta([], n_boot=10)
+    corto = _pares((31, 32), _nulo, n=20)
+    corto[0][0]["pasos_entorno"] = 60_000
+    with pytest.raises(ValueError, match="parada temprana"):
+        re_.logros_d17_conducta(corto, n_boot=10)
