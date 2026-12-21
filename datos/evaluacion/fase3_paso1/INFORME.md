@@ -97,3 +97,10 @@ Lo que se ve frente a C.5 (sin manual): beber pasa de 37/300 a 110/300 (predicho
 - **Con destino recordado: 0.**
 - **Con peligro presente (alarma ≥ 0,3): 17**, en 5 vidas (9 sin manual, 8 con manual). Las 17 son de la cara (i), no de la búsqueda: comprobado volviendo a vivir esas vidas (`d4/peligro_por_cara.py`; p. ej. 32035 sin manual: 4 propuestas de (i) con peligro 0,99 y sed). **La cara (ii) no propone nunca con peligro presente: 0.** La cara (i) filtra lo peligroso del objeto al que se acerca (`alimentarse.py:337-338`), pero no mira la alarma de `Supervivencia`. En el Tribunal compite con la huida; no he medido si alguna de esas 17 propuestas ganó. Una de las 5 vidas (32034, con manual) muere por un lobo a los 260 pasos. Es el riesgo 3 de C.6, y no se corrige en este paso: la puerta ya no se cumple.
 - Tiempo hasta la siguiente comida (redefinido en A.4): mediana 30 pasos en la rama y en `main`, sin y con manual (n = 536 y 268 sin manual; 1358 y 1006 con manual).
+
+## Parte D.6: equivalencia (21/12/2026, salidas en `d6/`)
+
+`herramientas/equivalencia.py` contra la base vigente (sin regenerarla):
+
+- **Con los interruptores encendidos (la rama, información):** `EQUIVALENCIA: FALLA`, como se esperaba de un paso de conducta (`d6/equivalencia_on.txt`). Cambian Crafter (las dos semillas de 3000 pasos: p. ej. causas de muerte, sed 2 → 1 y zombi 11 → 12 en una de ellas), la vida del laboratorio (1150 diferencias; en el primer ensayo la muestra se alcanza en 6 pasos en lugar de 34), y las invariancias del mínimo, archivos y Crafter (primer latido distinto: 138, 263 y 99–106). **Ajedrez y Snake: OK** (idénticos).
+- **Con los tres interruptores apagados (`Alimentarse.ACERCARSE_A_LO_NUEVO`, `Explorar.BUSCAR_POR_NECESIDAD` y `SeguirEnMovimiento.BUSCAR_POR_NECESIDAD` = False, en el árbol de trabajo, sin commit, y restaurados después):** **`EQUIVALENCIA: OK`** (31h legado y laboratorio idénticos; mínimo, archivos, Crafter, ajedrez y Snake, OK; `d6/equivalencia_off.txt`). Todo el cambio de conducta pertenece a las dos caras del paso. El resto del paso (`Definicion.agotable_para`, el registro de la pradera y los contadores) no cambia la conducta.
