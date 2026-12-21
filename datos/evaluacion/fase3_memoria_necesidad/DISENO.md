@@ -41,17 +41,24 @@ Un único interruptor de ablación: **`MemoriaEpisodica.MEMORIA_POR_NECESIDAD = 
 
 ---
 
-## 3. Puerta propuesta y regresión (a medir en la próxima noche)
+## 3. Puerta propuesta y márgenes fijados antes de medir
 
 - **Puerta (1) — Tests de reproducción e integración:** los 3 tests de `tests/test_memoria_necesidad.py` fallan en `main` y pasan con el arreglo.
-- **Puerta (2) — Contadores en pradera 1 y 2 (semillas 31–33, 30 vidas/semilla, plazo 40, 0 cortados):**
-  - `rc_desbloqueadas_otra_necesidad > 0` (veces que `RecordarComida` actúa por `sed` con bayas a la vista o por `hambre` con río a la vista).
-  - `valoracion_recordadas_multinecesidad > 0` (veces que una pieza recordada fuera de vista entra en `Valoracion` en un mundo con 2+ necesidades).
-  - No inferioridad (y mejora esperada) en vueltas a casa y vida mediana en la pradera 1 y 2.
-- **Puerta (3) — Regresión:**
+- **Puerta (2) — Pradera 1 (semillas 31–33, 30 vidas por semilla = 90 vidas, `hogar=False`, con manual, plazo lógico 40, 0 cortados):**
+  - Contadores de activación: `rc_desbloqueadas_otra_necesidad > 0` y `valoracion_recordadas_multinecesidad > 0`.
+  - **Vida:** diferencia pareada `rama − main` con su IC 95 %, **límite inferior > −25 pasos**.
+  - **Vueltas a lo recordado:** diferencia pareada `rama − main` con su IC 95 %, **límite inferior > −0,05** en la proporción.
+- **Puerta (3) — Crafter (humo, semillas 31–33, 20 000 pasos/semilla, `--sin-herencia --plazo-logico 40`, 0 cortados):**
+  - **Razón de vida de Hodges–Lehmann ≥ 0,95** (`rama / main`).
+  - **Ningún logro que baje de forma significativa** (herramienta D17, corrección de Holm, $\alpha = 0,05$).
+- **Puerta (4) — Regresión y equivalencia:**
   - **Identidad 100 %** en MiniGrid, laboratorio fases 1–2 (extinción y respuesta demorada), cámara, Snake y ajedrez (todos tienen ≤ 1 necesidad con rasgo `"nutritivo"`).
-  - **Crafter humo** (semillas 31–33, 20 000 pasos, `--sin-herencia --plazo-logico 40`): no inferioridad en Score y vida mediana, 0 cortados.
   - **Equivalencia:** `EQUIVALENCIA: OK` con `MEMORIA_POR_NECESIDAD = False`.
+- **Información adicional (sin puerta):** la **pradera 2** se medirá como información en un worktree temporal que combine `conducta/memoria-necesidad` y `mundo/pradera2`, sin hacer commit de la combinación.
+
+### Nota sobre el cobijo (solo diseño; fuera del código y de la puerta de este paso)
+
+En Crafter, el ~87 % de las muertes por zombi ocurren en la primera noche, por lo que recordar un cobijo que ya funcionó no ayuda donde más falta. **El cobijo entrará en la memoria por necesidad más adelante** (útil a partir de la segunda noche y con la herencia, F1-11); la **primera noche** corresponde al **paso 2** (anticipar: reunir materiales y elegir sitio antes del atardecer). No se cambia el código ni la puerta de este paso por ello.
 
 ---
 
