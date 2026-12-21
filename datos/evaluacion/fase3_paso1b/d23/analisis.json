@@ -1,0 +1,327 @@
+{
+ "cortados": 0,
+ "caras": {
+  "B alta ninguna": {
+   "ii_b": 12562,
+   "i": 750
+  },
+  "B alta sin_ii": {
+   "i": 65
+  },
+  "B moderada ninguna": {
+   "ii_b": 9502,
+   "i": 730
+  },
+  "B moderada sin_ii": {
+   "i": 62
+  },
+  "N medio ninguna": {
+   "i": 1800,
+   "ii_b": 19
+  },
+  "N medio sin_i": {
+   "ii_b": 200
+  },
+  "N privado ninguna": {
+   "i": 750,
+   "ii_b": 2015
+  },
+  "N privado sin_i": {
+   "ii_b": 2774
+  }
+ },
+ "medias": {
+  "N saciado ninguna": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N saciado sin_i": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N privado ninguna": {
+   "n": 150,
+   "media": 7.24,
+   "mediana": 7.0
+  },
+  "N privado sin_i": {
+   "n": 150,
+   "media": 75.51,
+   "mediana": 58.0
+  },
+  "N medio ninguna": {
+   "n": 150,
+   "media": 17.34,
+   "mediana": 18.0
+  },
+  "N medio sin_i": {
+   "n": 150,
+   "media": 23.59,
+   "mediana": 18.0
+  },
+  "B moderada ninguna": {
+   "n": 150,
+   "media": 35.22,
+   "mediana": 35.0
+  },
+  "B moderada sin_ii": {
+   "n": 150,
+   "media": 22.81,
+   "mediana": 22.0
+  },
+  "B moderada sin_ambas": {
+   "n": 150,
+   "media": 22.57,
+   "mediana": 22.0
+  },
+  "B alta ninguna": {
+   "n": 150,
+   "media": 33,
+   "mediana": 32.0
+  },
+  "B alta sin_ii": {
+   "n": 150,
+   "media": 22.85,
+   "mediana": 22.0
+  },
+  "B alta sin_ambas": {
+   "n": 150,
+   "media": 22.57,
+   "mediana": 22.0
+  },
+  "B saciado ninguna": {
+   "n": 150,
+   "media": 31.25,
+   "mediana": 32.0
+  },
+  "B saciado sin_ii": {
+   "n": 150,
+   "media": 31.25,
+   "mediana": 32.0
+  },
+  "B saciado sin_ambas": {
+   "n": 150,
+   "media": 31.25,
+   "mediana": 32.0
+  },
+  "N saciado main": {
+   "n": 150,
+   "media": 35.92,
+   "mediana": 18.0
+  },
+  "N privado main": {
+   "n": 150,
+   "media": 84.47,
+   "mediana": 73.0
+  },
+  "N medio main": {
+   "n": 150,
+   "media": 24.23,
+   "mediana": 18.0
+  },
+  "B moderada main": {
+   "n": 150,
+   "media": 22.57,
+   "mediana": 22.0
+  },
+  "B alta main": {
+   "n": 150,
+   "media": 22.57,
+   "mediana": 22.0
+  },
+  "B saciado main": {
+   "n": 150,
+   "media": 31.25,
+   "mediana": 32.0
+  }
+ },
+ "firma_N": {
+  "n": 150,
+  "media": 68.2667,
+  "ic95": [
+   59.8196,
+   76.7138
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 10.0,
+  "veredicto": "aparece"
+ },
+ "firma_N_saciado_info": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 10.0,
+  "veredicto": "no aparece"
+ },
+ "firma_N_main_saciado_menos_privado_info": {
+  "n": 0,
+  "veredicto": "sin datos"
+ },
+ "firma_N_rama_saciado_menos_privado_info": {
+  "n": 150,
+  "media": 28.68,
+  "ic95": [
+   25.1559,
+   32.2041
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 10.0,
+  "veredicto": "aparece"
+ },
+ "firma_B_ninguna": {
+  "n": 150,
+  "media": -2.22,
+  "ic95": [
+   -2.9315,
+   -1.5085
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "firma_B_sin_ii": {
+  "n": 150,
+  "media": 0.0467,
+  "ic95": [
+   -0.1716,
+   0.2649
+  ],
+  "p": 0.833434,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "firma_B_sin_ambas": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "veredictos": {
+  "N: firma (privado, sin_i − rama) aparece": "aparece",
+  "B: firma en la rama aparece": "no aparece",
+  "B: ablación sin la cara ii, no aparece": "no aparece",
+  "B: main (sin_ambas), no aparece": "no aparece",
+  "B: main (todo apagado), no aparece": "no aparece"
+ },
+ "firma_B_main": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 2.0,
+  "veredicto": "no aparece"
+ },
+ "techo_B": {
+  "tamano": 61,
+  "techo": 58,
+  "condiciones": {
+   "ida alta main": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 43,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida alta ninguna": {
+    "n": 150,
+    "mediana": 32.0,
+    "max": 42,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida alta sin_ambas": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 43,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida alta sin_ii": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 44,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida moderada main": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 43,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida moderada ninguna": {
+    "n": 150,
+    "mediana": 35.0,
+    "max": 49,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida moderada sin_ambas": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 43,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida moderada sin_ii": {
+    "n": 150,
+    "mediana": 22.0,
+    "max": 45,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida saciado main": {
+    "n": 150,
+    "mediana": 32.0,
+    "max": 53,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida saciado ninguna": {
+    "n": 150,
+    "mediana": 32.0,
+    "max": 53,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida saciado sin_ambas": {
+    "n": 150,
+    "mediana": 32.0,
+    "max": 53,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   },
+   "ida saciado sin_ii": {
+    "n": 150,
+    "mediana": 32.0,
+    "max": 53,
+    "frac_cerca_del_techo": 0.0,
+    "pasa": true
+   }
+  },
+  "pasa": true
+ },
+ "comedero_visto_en_B": 0
+}
