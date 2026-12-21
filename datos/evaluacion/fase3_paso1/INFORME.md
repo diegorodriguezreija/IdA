@@ -134,3 +134,76 @@ Rama − ablación, por 100 pasos despierta, por bootstrap estratificado por sem
 - no recordadas: +0,0080, con IC [+0,0020; +0,0145] y 22 pares distintos.
 
 El aumento de visitas en vano del cierre (+0,0079 [+0,0021; +0,0144], INFORME_PANEL, §6.1) es entero de visitas a arbustos **no recordados**: arbustos a la vista al empezar el recorrido o nunca vistos antes. Ninguna es una vuelta a un arbusto recordado que estaba vacío. La diferencia con el IC del cierre en el tercer decimal viene del generador del bootstrap (no es el mismo código).
+
+## Parte D.5: regresión (21/12/2026, datos en `d5/`)
+
+110 órdenes, rama (`conducta/buscar`, árbol limpio) frente a `origin/main` (945a3572, en un árbol aparte), con las mismas herramientas y semillas (`d5/ordenes_d5.txt`). Todas con plazo lógico 40: **0 latidos cortados** en las 110.
+
+### Laboratorio (fase 1, hito y paso 3)
+
+**Identidad** (`identidad.py`, `d5/identidad.txt`): 1290 de 2760 vidas idénticas.
+- **La cámara, toda idéntica:** extinción, extinción con elección (10 y 60 vidas), olvido, instinto y apetito, semillas 31 y 32.
+- **MiniGrid, distinta:** la cara (i) y la parte (b) de la (ii) actúan en el laboratorio de MiniGrid.
+
+Veredictos, con `laboratorio.py resumen` y `laboratorio_rd.py resumen` sobre cada carpeta (`d5/res/{rama,main}/*.txt`):
+
+| Prueba | Criterio (C.4) | `main` | Rama | |
+|---|---|---|---|---|
+| Extinción con elección, MiniGrid, 60 vidas (31 y 32), IdA y sin R2 | Los mismos veredictos | ida: adquisición, extinción y recuperación «aparece»; sin R2: recuperación «no aparece» | Iguales | **Cumple** |
+| Lo mismo en la cámara | Los mismos | Vidas idénticas | Vidas idénticas | **Cumple** |
+| Fase 1 a 10 vidas en MiniGrid (extinción, elección, instinto, olvido) | Información | — | Mismos veredictos en las cuatro | Igual |
+| Hito de la fase 2, paso 2 (`rd`, 60 vidas, 31 y 32) | Los mismos veredictos | c «aparece», π «aparece», pendiente pasa (−0,031) | c «aparece», π «aparece», pendiente pasa (−0,036) | **Cumple** |
+| Fase 2, paso 3 (`rds`, 60 vidas, 31 y 32) | Los mismos | π «aparece» (0,063), b corta y larga sin veredicto | π «aparece» (0,056), b igual | **Cumple** |
+
+La línea «INSTRUMENTO: NO VALE» de `resumen` sale igual en `main` y en la rama: esas carpetas no tienen los sintéticos que el resumen pide para validar el instrumento. No es un efecto del paso.
+
+### MiniGrid (`d5/minigrid.txt`; éxitos de 100 episodios por tarea en el humo, semillas 31 y 32 con 50 cada una; 200 en el panel)
+
+**Criterio de C.4: «ninguna tarea baja más de 5 puntos». No se cumple en dos tareas sin manual:**
+- **DoorKey-5x5 sin manual: 47 de 100 (rama) frente a 54 de 100 (`main`), −7,0 puntos.** Es la excepción de F1-8, que C.4 vigila en particular: «si baja, F1-8 empeora y se para».
+- **Unlock sin manual: 41 frente a 48, −7,0.**
+
+Con 100 episodios, el error típico de una tasa cercana al 50 % es de unos 5 puntos. No hay IC, porque C.4 fijó un umbral y no una prueba. Por la regla escrita, las dos cuentan como **regresión**.
+
+El resto:
+- **Suben:** FourRooms, 92 frente a 76 con manual y 82 frente a 51 sin manual (+16 y +31). Es la búsqueda por necesidad en salas grandes.
+- **Cambian menos de 5 puntos:** KeyCorridorS3R2 −3 (nivel 2, con manual); DoorKey-6x6 sin manual +3.
+- **Episodios idénticos:** las demás tareas con manual.
+- **Panel** (200 episodios por tarea):
+  - KeyCorridorS3R2, 67 frente a 72 (−2,5);
+  - KeyCorridorS3R3, 46 frente a 52 (−3,0);
+  - BlockedUnlockPickup, 0 y 0;
+  - UnlockPickup y ObstructedMaze-1Dl, 200 de 200 en los dos (episodios idénticos).
+- **Predicción de C.5 para KeyCorridor:** +2 a +8 puntos. **Medido: −2,5 y −3,0. La predicción falla.**
+- **Humo de PUERTAS 8.4** (más de 20 puntos de bajada): ninguna tarea; no para.
+
+### Crafter (humo de PUERTAS 8.4 modificado: semillas 31–33, 20 000 pasos del entorno, `d5/humo_crafter.txt` y `d5/crafter_dos_signos.txt`)
+
+- **Score, rama frente a `main`:**
+  - semilla 31: 19,61 frente a 20,06 (razón 0,978);
+  - semilla 32: 22,27 frente a 22,23 (1,002);
+  - semilla 33: 18,41 frente a 19,07 (0,965).
+  
+  Ninguna baja del 80 %; ningún logro que `main` consigue en 3 o más episodios desaparece. **Cumple el humo.**
+- **Vida:** 217 episodios frente a 210; mediana 240 frente a 236,5 pasos; razón de Hodges–Lehmann (todos los pares, sin IC) 1,005.
+
+  C.4 pedía 230 000 pasos por semilla; el encargo fijó el humo modificado de 20 000. La razón se da como información, no como el juicio de C.4.
+- **Predicción de dos signos (C.5)** (muertes sumadas en las 3 semillas):
+
+  | Causa de muerte | Rama | `main` |
+  |---|---|---|
+  | Sed | 30 | 23 |
+  | Hambre | 20 | 16 |
+  | Zombi | 149 | 152 |
+  | Flecha | 15 | 15 |
+  | Esqueleto | 0 | 1 |
+
+  - El signo «mejora» (menos muertes por sed y hambre) **no aparece**: suben las dos.
+  - El signo «empeora por los zombis» tampoco aparece: las muertes por zombi bajan en 3.
+  - Lo que se ve es un tercer patrón: más muertes por necesidad, con un número de búsquedas de sed parecido (441 frente a 463) y un porcentaje de pasos con sed alta parecido.
+  - El daño de zombis por vida y los pasos a más de 8 casillas del agua **no están en la salida de `evaluar_crafter.py`** y no se han medido.
+  - Con 20 000 pasos por semilla, ninguna de estas diferencias tiene IC.
+
+### Ajedrez y Snake
+
+Idénticos en la equivalencia (D.6: `ajedrez: OK`, `snake: OK`, con los interruptores encendidos).
