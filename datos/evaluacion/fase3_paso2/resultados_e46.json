@@ -1,0 +1,279 @@
+{
+  "crafter": {
+    "techo1_logros": {
+      "episodios": 241,
+      "vida_media": 249.0,
+      "vida_mediana": 228,
+      "score_pct": 10.35,
+      "causas_muerte": {
+        "zombi": 132,
+        "flecha": 64,
+        "desconocida": 39,
+        "tiempo": 3,
+        "lava": 2,
+        "esqueleto": 1
+      }
+    },
+    "techo2_noche": {
+      "episodios": 258,
+      "vida_media": 232.6,
+      "vida_mediana": 226.0,
+      "score_pct": 4.67,
+      "causas_muerte": {
+        "zombi": 182,
+        "flecha": 38,
+        "desconocida": 35,
+        "tiempo": 3
+      }
+    },
+    "ida_main": {
+      "episodios": 210,
+      "vida_media": 285.7,
+      "vida_mediana": 236.5,
+      "score_pct": 20.62,
+      "causas_muerte": {
+        "zombi": 152,
+        "sed": 23,
+        "hambre": 16,
+        "flecha": 15,
+        "cortado por presupuesto": 3,
+        "esqueleto": 1
+      },
+      "cortados": 0
+    }
+  },
+  "ajedrez": {
+    "techo_1ply": {
+      "resultados": {
+        "TABLAS": 35,
+        "VICTORIA": 23,
+        "DERROTA": 2
+      },
+      "puntos_pct": 67.5,
+      "jugadas_medias": 38.9
+    },
+    "ida_main": {
+      "resultados": {
+        "VICTORIA": 19,
+        "TABLAS": 29,
+        "DERROTA": 11,
+        "SIN TERMINAR": 1
+      },
+      "puntos_pct": 55.83,
+      "jugadas_medias": 39.5,
+      "cortados": 0
+    }
+  },
+  "minigrid": {
+    "cortados_ida": 0,
+    "MiniGrid-BlockedUnlockPickup-v0": {
+      "techo": {
+        "exitos": 99,
+        "episodios": 100,
+        "tasa_pct": 99.0,
+        "pasos_medios": 33.2
+      },
+      "ida_main": {
+        "exitos": 0,
+        "episodios": 100,
+        "tasa_pct": 0.0,
+        "pasos_medios": 576
+      }
+    },
+    "MiniGrid-UnlockPickup-v0": {
+      "techo": {
+        "exitos": 100,
+        "episodios": 100,
+        "tasa_pct": 100.0,
+        "pasos_medios": 19.3
+      },
+      "ida_main": {
+        "exitos": 100,
+        "episodios": 100,
+        "tasa_pct": 100.0,
+        "pasos_medios": 27.0
+      }
+    },
+    "MiniGrid-ObstructedMaze-1Dl-v0": {
+      "techo": {
+        "exitos": 100,
+        "episodios": 100,
+        "tasa_pct": 100.0,
+        "pasos_medios": 20.1
+      },
+      "ida_main": {
+        "exitos": 100,
+        "episodios": 100,
+        "tasa_pct": 100.0,
+        "pasos_medios": 28.0
+      }
+    }
+  },
+  "sinteticos": {
+    "devaluacion": {
+      "prueba": "devaluacion_resultado",
+      "instrumento_ok": true,
+      "agentes": {
+        "positivo": {
+          "n": 60,
+          "media": 0.8875,
+          "ic95": [
+            0.8448,
+            0.9302
+          ],
+          "p": 0.0,
+          "veredicto": "aparece",
+          "esperado": "aparece",
+          "cumple": true
+        },
+        "habito": {
+          "n": 60,
+          "media": -0.0375,
+          "ic95": [
+            -0.0838,
+            0.0088
+          ],
+          "p": 0.117185,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        },
+        "azar": {
+          "n": 60,
+          "media": 0.0542,
+          "ic95": [
+            -0.0283,
+            0.1366
+          ],
+          "p": 0.199486,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        }
+      }
+    },
+    "latente": {
+      "prueba": "aprendizaje_latente",
+      "instrumento_ok": true,
+      "agentes": {
+        "positivo": {
+          "n": 60,
+          "media": 16.0667,
+          "ic95": [
+            12.6296,
+            19.5037
+          ],
+          "p": 0.0,
+          "veredicto": "aparece",
+          "esperado": "aparece",
+          "cumple": true
+        },
+        "solo_recompensa": {
+          "n": 60,
+          "media": -0.0667,
+          "ic95": [
+            -0.822,
+            0.6887
+          ],
+          "p": 0.948891,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        },
+        "azar": {
+          "n": 60,
+          "media": -0.0667,
+          "ic95": [
+            -0.822,
+            0.6887
+          ],
+          "p": 0.948891,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        }
+      }
+    },
+    "medios_fines": {
+      "prueba": "medios_y_fines",
+      "instrumento_ok": true,
+      "agentes": {
+        "positivo": {
+          "n": 60,
+          "media": 0.9056,
+          "ic95": [
+            0.8614,
+            0.9497
+          ],
+          "p": 0.0,
+          "veredicto": "aparece",
+          "esperado": "aparece",
+          "cumple": true
+        },
+        "miope": {
+          "n": 60,
+          "media": -0.0083,
+          "ic95": [
+            -0.0346,
+            0.0179
+          ],
+          "p": 0.536081,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        },
+        "azar": {
+          "n": 60,
+          "media": 0.0111,
+          "ic95": [
+            -0.0617,
+            0.0839
+          ],
+          "p": 0.704915,
+          "veredicto": "no_aparece",
+          "esperado": "no_aparece",
+          "cumple": true
+        }
+      }
+    },
+    "estado": "INSTRUMENTO: OK"
+  },
+  "fourrooms_65_66": {
+    "con_manual": {
+      "n": 200,
+      "rama_exitos": 180,
+      "main_exitos": 144,
+      "rama_pct": 90.0,
+      "main_pct": 72.0,
+      "diff_pp": 18.0,
+      "ic95_pp": [
+        12.59,
+        23.72
+      ],
+      "discordantes": {
+        "solo_rama": 37,
+        "solo_main": 1
+      },
+      "cortados_rama": 0,
+      "cortados_main": 0
+    },
+    "sin_manual": {
+      "n": 200,
+      "rama_exitos": 156,
+      "main_exitos": 96,
+      "rama_pct": 78.0,
+      "main_pct": 48.0,
+      "diff_pp": 30.0,
+      "ic95_pp": [
+        23.32,
+        36.25
+      ],
+      "discordantes": {
+        "solo_rama": 61,
+        "solo_main": 1
+      },
+      "cortados_rama": 0,
+      "cortados_main": 0
+    }
+  }
+}

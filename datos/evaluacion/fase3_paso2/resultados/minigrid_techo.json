@@ -1,0 +1,2126 @@
+{
+  "MiniGrid-BlockedUnlockPickup-v0": {
+    "episodios": 100,
+    "exitos": 99,
+    "tasa_exito_pct": 99.0,
+    "pasos_medios": 33.2,
+    "por_episodio": [
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31000,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31001,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31002,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31003,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31004,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31005,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31006,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31007,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31008,
+        "exito": true,
+        "pasos": 40,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31009,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31010,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31011,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31012,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31013,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31014,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31015,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31016,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31017,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31018,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31019,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31020,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31021,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31022,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31023,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31024,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31025,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31026,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31027,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31028,
+        "exito": true,
+        "pasos": 35,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31029,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31030,
+        "exito": true,
+        "pasos": 36,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31031,
+        "exito": false,
+        "pasos": 576,
+        "causa_fin": "tiempo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31032,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31033,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31034,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31035,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31036,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31037,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31038,
+        "exito": true,
+        "pasos": 39,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31039,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31040,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31041,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31042,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31043,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31044,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31045,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31046,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31047,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31048,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 31049,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32000,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32001,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32002,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32003,
+        "exito": true,
+        "pasos": 32,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32004,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32005,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32006,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32007,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32008,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32009,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32010,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32011,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32012,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32013,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32014,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32015,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32016,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32017,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32018,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32019,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32020,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32021,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32022,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32023,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32024,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32025,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32026,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32027,
+        "exito": true,
+        "pasos": 32,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32028,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32029,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32030,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32031,
+        "exito": true,
+        "pasos": 32,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32032,
+        "exito": true,
+        "pasos": 43,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32033,
+        "exito": true,
+        "pasos": 34,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32034,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32035,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32036,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32037,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32038,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32039,
+        "exito": true,
+        "pasos": 33,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32040,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32041,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32042,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32043,
+        "exito": true,
+        "pasos": 30,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32044,
+        "exito": true,
+        "pasos": 42,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32045,
+        "exito": true,
+        "pasos": 32,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32046,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32047,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32048,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-BlockedUnlockPickup-v0",
+        "semilla": 32049,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      }
+    ]
+  },
+  "MiniGrid-UnlockPickup-v0": {
+    "episodios": 100,
+    "exitos": 100,
+    "tasa_exito_pct": 100.0,
+    "pasos_medios": 19.3,
+    "por_episodio": [
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31000,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31001,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31002,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31003,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31004,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31005,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31006,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31007,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31008,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31009,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31010,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31011,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31012,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31013,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31014,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31015,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31016,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31017,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31018,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31019,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31020,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31021,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31022,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31023,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31024,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31025,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31026,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31027,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31028,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31029,
+        "exito": true,
+        "pasos": 31,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31030,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31031,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31032,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31033,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31034,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31035,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31036,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31037,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31038,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31039,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31040,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31041,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31042,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31043,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31044,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31045,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31046,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31047,
+        "exito": true,
+        "pasos": 13,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31048,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 31049,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32000,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32001,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32002,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32003,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32004,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32005,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32006,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32007,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32008,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32009,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32010,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32011,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32012,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32013,
+        "exito": true,
+        "pasos": 12,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32014,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32015,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32016,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32017,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32018,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32019,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32020,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32021,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32022,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32023,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32024,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32025,
+        "exito": true,
+        "pasos": 11,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32026,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32027,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32028,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32029,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32030,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32031,
+        "exito": true,
+        "pasos": 28,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32032,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32033,
+        "exito": true,
+        "pasos": 12,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32034,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32035,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32036,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32037,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32038,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32039,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32040,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32041,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32042,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32043,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32044,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32045,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32046,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32047,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32048,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-UnlockPickup-v0",
+        "semilla": 32049,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      }
+    ]
+  },
+  "MiniGrid-ObstructedMaze-1Dl-v0": {
+    "episodios": 100,
+    "exitos": 100,
+    "tasa_exito_pct": 100.0,
+    "pasos_medios": 20.1,
+    "por_episodio": [
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31000,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31001,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31002,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31003,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31004,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31005,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31006,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31007,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31008,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31009,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31010,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31011,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31012,
+        "exito": true,
+        "pasos": 13,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31013,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31014,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31015,
+        "exito": true,
+        "pasos": 27,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31016,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31017,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31018,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31019,
+        "exito": true,
+        "pasos": 13,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31020,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31021,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31022,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31023,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31024,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31025,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31026,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31027,
+        "exito": true,
+        "pasos": 15,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31028,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31029,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31030,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31031,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31032,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31033,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31034,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31035,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31036,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31037,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31038,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31039,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31040,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31041,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31042,
+        "exito": true,
+        "pasos": 12,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31043,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31044,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31045,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31046,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31047,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31048,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 31049,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32000,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32001,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32002,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32003,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32004,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32005,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32006,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32007,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32008,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32009,
+        "exito": true,
+        "pasos": 13,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32010,
+        "exito": true,
+        "pasos": 16,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32011,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32012,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32013,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32014,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32015,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32016,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32017,
+        "exito": true,
+        "pasos": 25,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32018,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32019,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32020,
+        "exito": true,
+        "pasos": 12,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32021,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32022,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32023,
+        "exito": true,
+        "pasos": 26,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32024,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32025,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32026,
+        "exito": true,
+        "pasos": 18,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32027,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32028,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32029,
+        "exito": true,
+        "pasos": 14,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32030,
+        "exito": true,
+        "pasos": 17,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32031,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32032,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32033,
+        "exito": true,
+        "pasos": 23,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32034,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32035,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32036,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32037,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32038,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32039,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32040,
+        "exito": true,
+        "pasos": 22,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32041,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32042,
+        "exito": true,
+        "pasos": 29,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32043,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32044,
+        "exito": true,
+        "pasos": 20,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32045,
+        "exito": true,
+        "pasos": 21,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32046,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32047,
+        "exito": true,
+        "pasos": 13,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32048,
+        "exito": true,
+        "pasos": 19,
+        "causa_fin": "objetivo"
+      },
+      {
+        "entorno": "MiniGrid-ObstructedMaze-1Dl-v0",
+        "semilla": 32049,
+        "exito": true,
+        "pasos": 24,
+        "causa_fin": "objetivo"
+      }
+    ]
+  }
+}

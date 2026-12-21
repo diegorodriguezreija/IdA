@@ -1,0 +1,678 @@
+{
+  "agente": "techo_ajedrez_1ply",
+  "semillas": [
+    31,
+    32
+  ],
+  "partidas_por_semilla": 30,
+  "dificultad": 2,
+  "apertura": 4,
+  "resultados": {
+    "TABLAS": 35,
+    "VICTORIA": 23,
+    "DERROTA": 2
+  },
+  "jugadas_medias": 38.9,
+  "partidas": [
+    {
+      "semilla": 31000,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 62,
+      "material": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "semilla": 31001,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 23,
+      "material": [
+        26.2,
+        20.3
+      ]
+    },
+    {
+      "semilla": 31002,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 30,
+      "material": [
+        24.0,
+        25.3
+      ]
+    },
+    {
+      "semilla": 31003,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 59,
+      "material": [
+        8.0,
+        6.0
+      ]
+    },
+    {
+      "semilla": 31004,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 41,
+      "material": [
+        10.3,
+        13.0
+      ]
+    },
+    {
+      "semilla": 31005,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "DERROTA",
+      "jugadas": 25,
+      "material": [
+        22.3,
+        22.6
+      ]
+    },
+    {
+      "semilla": 31006,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 18,
+      "material": [
+        25.8,
+        23.8
+      ]
+    },
+    {
+      "semilla": 31007,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 37,
+      "material": [
+        23.0,
+        23.6
+      ]
+    },
+    {
+      "semilla": 31008,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 57,
+      "material": [
+        20.0,
+        2.0
+      ]
+    },
+    {
+      "semilla": 31009,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 34,
+      "material": [
+        18.2,
+        17.5
+      ]
+    },
+    {
+      "semilla": 31010,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 28,
+      "material": [
+        20.0,
+        27.4
+      ]
+    },
+    {
+      "semilla": 31011,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 31,
+      "material": [
+        8.0,
+        14.6
+      ]
+    },
+    {
+      "semilla": 31012,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 25,
+      "material": [
+        25.2,
+        26.3
+      ]
+    },
+    {
+      "semilla": 31013,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 25,
+      "material": [
+        24.6,
+        12.3
+      ]
+    },
+    {
+      "semilla": 31014,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 35,
+      "material": [
+        14.0,
+        3.0
+      ]
+    },
+    {
+      "semilla": 31015,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 57,
+      "material": [
+        5.3,
+        10.3
+      ]
+    },
+    {
+      "semilla": 31016,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 41,
+      "material": [
+        12.4,
+        1.0
+      ]
+    },
+    {
+      "semilla": 31017,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 40,
+      "material": [
+        9.0,
+        17.3
+      ]
+    },
+    {
+      "semilla": 31018,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 26,
+      "material": [
+        30.3,
+        7.0
+      ]
+    },
+    {
+      "semilla": 31019,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 37,
+      "material": [
+        13.0,
+        17.3
+      ]
+    },
+    {
+      "semilla": 31020,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 34,
+      "material": [
+        14.0,
+        13.5
+      ]
+    },
+    {
+      "semilla": 31021,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 40,
+      "material": [
+        9.0,
+        17.5
+      ]
+    },
+    {
+      "semilla": 31022,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 40,
+      "material": [
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "semilla": 31023,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 18,
+      "material": [
+        32.5,
+        9.0
+      ]
+    },
+    {
+      "semilla": 31024,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 27,
+      "material": [
+        26.3,
+        29.5
+      ]
+    },
+    {
+      "semilla": 31025,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 59,
+      "material": [
+        24.2,
+        0.0
+      ]
+    },
+    {
+      "semilla": 31026,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 48,
+      "material": [
+        17.5,
+        2.0
+      ]
+    },
+    {
+      "semilla": 31027,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 117,
+      "material": [
+        22.2,
+        0.0
+      ]
+    },
+    {
+      "semilla": 31028,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 12,
+      "material": [
+        34.7,
+        32.0
+      ]
+    },
+    {
+      "semilla": 31029,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 43,
+      "material": [
+        18.0,
+        1.0
+      ]
+    },
+    {
+      "semilla": 32000,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 45,
+      "material": [
+        22.0,
+        10.0
+      ]
+    },
+    {
+      "semilla": 32001,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 39,
+      "material": [
+        17.3,
+        18.2
+      ]
+    },
+    {
+      "semilla": 32002,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 38,
+      "material": [
+        11.3,
+        9.6
+      ]
+    },
+    {
+      "semilla": 32003,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 45,
+      "material": [
+        7.0,
+        8.3
+      ]
+    },
+    {
+      "semilla": 32004,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 24,
+      "material": [
+        31.5,
+        9.0
+      ]
+    },
+    {
+      "semilla": 32005,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 47,
+      "material": [
+        21.6,
+        1.0
+      ]
+    },
+    {
+      "semilla": 32006,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 11,
+      "material": [
+        35.7,
+        33.0
+      ]
+    },
+    {
+      "semilla": 32007,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 43,
+      "material": [
+        8.0,
+        12.3
+      ]
+    },
+    {
+      "semilla": 32008,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 33,
+      "material": [
+        9.0,
+        15.0
+      ]
+    },
+    {
+      "semilla": 32009,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 34,
+      "material": [
+        18.0,
+        3.0
+      ]
+    },
+    {
+      "semilla": 32010,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 48,
+      "material": [
+        7.0,
+        9.0
+      ]
+    },
+    {
+      "semilla": 32011,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 24,
+      "material": [
+        32.5,
+        12.3
+      ]
+    },
+    {
+      "semilla": 32012,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 49,
+      "material": [
+        1.0,
+        11.3
+      ]
+    },
+    {
+      "semilla": 32013,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 26,
+      "material": [
+        22.0,
+        28.3
+      ]
+    },
+    {
+      "semilla": 32014,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 16,
+      "material": [
+        39.0,
+        31.6
+      ]
+    },
+    {
+      "semilla": 32015,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 38,
+      "material": [
+        12.2,
+        14.0
+      ]
+    },
+    {
+      "semilla": 32016,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 32,
+      "material": [
+        21.5,
+        13.0
+      ]
+    },
+    {
+      "semilla": 32017,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 21,
+      "material": [
+        32.5,
+        22.3
+      ]
+    },
+    {
+      "semilla": 32018,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 47,
+      "material": [
+        8.0,
+        14.2
+      ]
+    },
+    {
+      "semilla": 32019,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 55,
+      "material": [
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "semilla": 32020,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 68,
+      "material": [
+        6.0,
+        11.6
+      ]
+    },
+    {
+      "semilla": 32021,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "DERROTA",
+      "jugadas": 32,
+      "material": [
+        2.0,
+        18.3
+      ]
+    },
+    {
+      "semilla": 32022,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 56,
+      "material": [
+        15.3,
+        2.0
+      ]
+    },
+    {
+      "semilla": 32023,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 56,
+      "material": [
+        21.4,
+        0.0
+      ]
+    },
+    {
+      "semilla": 32024,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 30,
+      "material": [
+        26.2,
+        6.3
+      ]
+    },
+    {
+      "semilla": 32025,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 49,
+      "material": [
+        4.3,
+        20.3
+      ]
+    },
+    {
+      "semilla": 32026,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 48,
+      "material": [
+        7.0,
+        15.3
+      ]
+    },
+    {
+      "semilla": 32027,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "VICTORIA",
+      "jugadas": 47,
+      "material": [
+        19.3,
+        1.0
+      ]
+    },
+    {
+      "semilla": 32028,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 22,
+      "material": [
+        25.5,
+        24.3
+      ]
+    },
+    {
+      "semilla": 32029,
+      "dificultad": 2,
+      "apertura": 4,
+      "resultado": "TABLAS",
+      "jugadas": 41,
+      "material": [
+        8.0,
+        17.3
+      ]
+    }
+  ]
+}

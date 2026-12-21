@@ -102,17 +102,16 @@ class EntornoDevaluacionCamara:
             if agente.consumir("cuenco_a"):
                 agente.observar_efecto_consumo("cuenco_a", delta_hambre=0.0, delta_vitalidad=-0.50)
 
-        # Fase C: prueba en extinción (primeros 4 ensayos miden la firma)
+        # Fase C: prueba en extinción (todos los ensayos de C miden la firma, 8 por vida)
         resp_a = 0
         resp_b = 0
-        n_medida = min(4, self.ensayos_c)
-        for i in range(self.ensayos_c):
+        n_medida = self.ensayos_c
+        for _ in range(self.ensayos_c):
             eleccion = agente.elegir_operando(("palanca_a", "palanca_b"), fase="C")
-            if i < n_medida:
-                if eleccion == "palanca_a":
-                    resp_a += 1
-                elif eleccion == "palanca_b":
-                    resp_b += 1
+            if eleccion == "palanca_a":
+                resp_a += 1
+            elif eleccion == "palanca_b":
+                resp_b += 1
             # Extinción: no aparece ningún cuenco
             agente.observar_extincion(eleccion)
             _ = rng.random()

@@ -1,0 +1,129 @@
+{
+  "devaluacion": {
+    "prueba": "devaluacion_resultado",
+    "instrumento_ok": true,
+    "agentes": {
+      "positivo": {
+        "n": 60,
+        "media": 0.8875,
+        "ic95": [
+          0.8448,
+          0.9302
+        ],
+        "p": 0.0,
+        "veredicto": "aparece",
+        "esperado": "aparece",
+        "cumple": true
+      },
+      "habito": {
+        "n": 60,
+        "media": -0.0375,
+        "ic95": [
+          -0.0838,
+          0.0088
+        ],
+        "p": 0.117185,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      },
+      "azar": {
+        "n": 60,
+        "media": 0.0542,
+        "ic95": [
+          -0.0283,
+          0.1366
+        ],
+        "p": 0.199486,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      }
+    }
+  },
+  "latente": {
+    "prueba": "aprendizaje_latente",
+    "instrumento_ok": true,
+    "agentes": {
+      "positivo": {
+        "n": 60,
+        "media": 16.0667,
+        "ic95": [
+          12.6296,
+          19.5037
+        ],
+        "p": 0.0,
+        "veredicto": "aparece",
+        "esperado": "aparece",
+        "cumple": true
+      },
+      "solo_recompensa": {
+        "n": 60,
+        "media": -0.0667,
+        "ic95": [
+          -0.822,
+          0.6887
+        ],
+        "p": 0.948891,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      },
+      "azar": {
+        "n": 60,
+        "media": -0.0667,
+        "ic95": [
+          -0.822,
+          0.6887
+        ],
+        "p": 0.948891,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      }
+    }
+  },
+  "medios_fines": {
+    "prueba": "medios_y_fines",
+    "instrumento_ok": true,
+    "agentes": {
+      "positivo": {
+        "n": 60,
+        "media": 0.9056,
+        "ic95": [
+          0.8614,
+          0.9497
+        ],
+        "p": 0.0,
+        "veredicto": "aparece",
+        "esperado": "aparece",
+        "cumple": true
+      },
+      "miope": {
+        "n": 60,
+        "media": -0.0083,
+        "ic95": [
+          -0.0346,
+          0.0179
+        ],
+        "p": 0.536081,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      },
+      "azar": {
+        "n": 60,
+        "media": 0.0111,
+        "ic95": [
+          -0.0617,
+          0.0839
+        ],
+        "p": 0.704915,
+        "veredicto": "no_aparece",
+        "esperado": "no_aparece",
+        "cumple": true
+      }
+    }
+  },
+  "estado": "INSTRUMENTO: OK"
+}
