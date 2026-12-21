@@ -9,6 +9,9 @@ Uso (desde la raíz):
     python datos/evaluacion/fase3_paso1/lab_paso1.py r1 <salida.json>
     python datos/evaluacion/fase3_paso1/lab_paso1.py sinteticos <celda> <agente> <replica> <salida.json>
     python datos/evaluacion/fase3_paso1/lab_paso1.py veredictos <carpeta> <salida.json>
+    python datos/evaluacion/fase3_paso1/lab_paso1.py ida <celda> <condicion> <ablacion> <semilla> <k_desde> <k_hasta> <salida.jsonl>
+
+(encargo 44) ``ida``: vidas de IdA con una ablación (``ablacion.py``), una línea JSON por vida, reanudable.
 
 Semillas de desarrollo 31 y 32 (30 vidas cada una; réplica r: k = 30r + 1 … 30r + 30). Las variantes reservadas
 (5130–5139 y 5140–5149) no se ejecutan.
@@ -25,8 +28,10 @@ from typing import Any, Dict, List, Optional, Tuple
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import laboratorio as lab  # noqa: E402
+from ablacion import aplicar, contar_caras  # noqa: E402
 import laboratorio_sinteticos as sin  # noqa: E402
 from herramientas.laboratorio_estadistica import comparar_medias, veredicto_diferencia  # noqa: E402
 from ida.mundos.minigrid.laboratorio import MundoLaboratorio  # noqa: E402
@@ -52,6 +57,8 @@ CELDAS: Dict[str, Dict[str, Any]] = {
           "firma": ("alta", "moderada"), "margen": 2.0},
 }
 VENTANA_N = 200
+# Vidas por semilla y réplica: 30 en el encargo 43; 75 (réplicas de 150 vidas) desde la decisión 3 del 21/12/2026.
+VIDAS_POR_SEMILLA = int(os.environ.get("VIDAS_POR_SEMILLA", "75"))
 
 
 def mundo(celda: str, condicion: str) -> MundoLaboratorio:
@@ -210,10 +217,12 @@ def vida_ida_celda(celda: str, condicion: str, semilla: int, k: int) -> Dict[str
         m.reiniciar(azar_k.semilla)
         anot = Anotador(m)
         anot.empezar()
-        fila_ida, _, _ = lab.vida_ida(m, azar_k, ESPEC_IDA, plazo=PLAZO, linaje="MiniGrid")
+        caras: Dict[str, int] = {}
+        fila_ida, _, _ = lab.vida_ida(m, azar_k, ESPEC_IDA, plazo=PLAZO, linaje="MiniGrid",
+                                      al_latir=lambda o, onda: contar_caras(onda, caras))
         fila = anot.resumen(celda)
         fila.update({"latidos_cortados": fila_ida["latidos_cortados"], "acciones": fila_ida["acciones"],
-                     "causa_fin": fila_ida["causa_fin"]})
+                     "causa_fin": fila_ida["causa_fin"], "caras": caras})
     finally:
         m.cerrar()
     fila.update({"k": k, "semilla": semilla})
@@ -239,7 +248,8 @@ def sinteticos(celda: str, tipo: str, replica: int, salida: str) -> None:
     t0 = time.perf_counter()
     vidas: Dict[str, List[Dict[str, Any]]] = {c: [] for c in CELDAS[celda]["condiciones"]}
     for s in SEMILLAS:
-        for k in range(30 * replica + 1, 30 * replica + 31):
+        n = VIDAS_POR_SEMILLA
+        for k in range(n * replica + 1, n * replica + n + 1):
             for cond in vidas:
                 vidas[cond].append(vida_sintetica(celda, cond, tipo, s, k))
     with open(salida, "w", encoding="utf-8") as fh:
@@ -278,8 +288,30 @@ def veredictos(carpeta: str, salida: str) -> None:
         json.dump(res, fh, ensure_ascii=False, indent=1)
 
 
+def vidas_ida(celda: str, condicion: str, ablacion: str, semilla: int, k0: int, k1: int, salida: str) -> None:
+    if semilla not in SEMILLAS:
+        raise SystemExit(f"semilla {semilla} no permitida (desarrollo: 31, 32)")
+    aplicar(ablacion)
+    hechas = set()
+    if os.path.exists(salida):
+        with open(salida, encoding="utf-8") as fh:
+            hechas = {json.loads(linea)["k"] for linea in fh if linea.strip()}
+    for k in range(k0, k1):
+        if k in hechas:
+            continue
+        f = vida_ida_celda(celda, condicion, semilla, k)
+        f.update({"celda": celda, "condicion": condicion, "ablacion": ablacion})
+        with open(salida, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(f, ensure_ascii=False) + "\n")
+        print(celda, condicion, ablacion, semilla, k, {c: f[c] for c in ("desplazamiento_max", "latencia_acceso", "caras",
+                                                                       "latidos_cortados") if c in f}, flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "r1":
+    if sys.argv[1] == "ida":
+        a = sys.argv[2:]
+        vidas_ida(a[0], a[1], a[2], int(a[3]), int(a[4]), int(a[5]), os.path.abspath(a[6]))
+    elif sys.argv[1] == "r1":
         r1(os.path.abspath(sys.argv[2]))
     elif sys.argv[1] == "sinteticos":
         sinteticos(sys.argv[2], sys.argv[3], int(sys.argv[4]), os.path.abspath(sys.argv[5]))

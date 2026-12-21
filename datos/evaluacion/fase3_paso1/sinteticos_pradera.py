@@ -12,7 +12,8 @@ Uso (desde la raíz):
     python datos/evaluacion/fase3_paso1/sinteticos_pradera.py vidas <agente> <replica> <salida.json>
     python datos/evaluacion/fase3_paso1/sinteticos_pradera.py veredictos <carpeta> <salida.json>
 
-Réplica r (0–4): semillas 31–33, ``sem_vida = s·1000 + 10r + v`` con v = 0 … 9. lobos=3, reposicion=60, longitud=3000.
+Réplica r (0–4): semillas 31–33, ``sem_vida = s·1000 + n·r + v`` con v = 0 … n − 1; n = ``VIDAS_POR_SEMILLA``
+(10 en el encargo 43; 50, réplicas de 150 vidas, desde la decisión 3 del 21/12/2026). lobos=3, reposicion=60, longitud=3000.
 """
 from __future__ import annotations
 
@@ -45,6 +46,7 @@ LOBOS, REPOSICION, LONGITUD = 3, 60, 3000
 SEMILLAS = (31, 32, 33)
 DIR_A_ACCION: Dict[Pos, str] = {v: k for k, v in MOVIMIENTOS.items()}
 ALFA = 0.01
+VIDAS_POR_SEMILLA = int(os.environ.get("VIDAS_POR_SEMILLA", "50"))
 GRACIA, CICLO = 30, 10   # el ciclo de agotamiento visto en B.0.2: 30 latidos seguidos y después 10 y 10
 
 
@@ -180,8 +182,8 @@ def correr(agente: str, replica: int, salida: str) -> None:
     t0 = time.perf_counter()
     vidas = []
     for s in SEMILLAS:
-        for v in range(10):
-            vidas.append(vida(agente, s * 1000 + 10 * replica + v))
+        for v in range(VIDAS_POR_SEMILLA):
+            vidas.append(vida(agente, s * 1000 + VIDAS_POR_SEMILLA * replica + v))
     with open(salida, "w", encoding="utf-8") as f:
         json.dump({"agente": agente, "replica": replica, "t_segundos": round(time.perf_counter() - t0, 1),
                    "vidas": vidas}, f, ensure_ascii=False, indent=1)
