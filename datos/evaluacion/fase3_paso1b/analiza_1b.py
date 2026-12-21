@@ -1,0 +1,89 @@
+"""Fase 3, paso 1b (encargo 47), parte D: la puerta de la pradera (C.3) y las firmas (C.2) con las ablaciones del paso 1b.
+
+Como ``fase3_paso1/analiza_d.py pradera``, con dos cambios: la ablación de la puerta es ``main`` (todo apagado; en el
+paso 1 era ``sin_ambas``) y se añade la atribución de B.4 (``ninguna − sin_atencion``, pareada, el mismo bootstrap).
+
+Uso (desde la raíz): python datos/evaluacion/fase3_paso1b/analiza_1b.py pradera <carpeta jsonl> <salida.json>
+"""
+from __future__ import annotations
+
+import json
+import os
+import statistics
+import sys
+from collections import Counter
+from typing import Any, Dict, List
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, "..", "fase3_paso1"))
+sys.path.insert(0, os.path.abspath(os.path.join(AQUI, "..", "..", "..")))
+
+from analiza_d import _jsonl, bootstrap_estratificado  # noqa: E402
+
+ABL = ("ninguna", "sin_i", "sin_ii", "sin_ambas", "sin_atencion", "main")
+
+
+def _par(rama: List[Dict[str, Any]], abl: List[Dict[str, Any]]) -> Dict[str, Any]:
+    assert [f["sem_vida"] for f in rama] == [f["sem_vida"] for f in abl]
+    por: Dict[int, List[float]] = {}
+    for x, y in zip(rama, abl, strict=True):
+        por.setdefault(int(x["semilla"]), []).append(float(x["pasos"] - y["pasos"]))
+    d = [v for vs in por.values() for v in vs]
+    ic = bootstrap_estratificado(por)
+    return {"n": len(d), "media_diferencia": round(statistics.mean(d), 1), "sigma_diferencia": round(statistics.stdev(d), 1),
+            "ic95_bootstrap": [round(x, 1) for x in ic], "limite_inferior_mayor_que_100": ic[0] > 100.0}
+
+
+def pradera(carpeta: str) -> Dict[str, Any]:
+    import sinteticos_pradera as sp
+
+    def vidas(m: str, ab: str) -> List[Dict[str, Any]]:
+        filas: List[Dict[str, Any]] = []
+        for s in (31, 32, 33):
+            ruta = os.path.join(carpeta, f"{m}_{ab}_{s}.jsonl")
+            filas += sorted(_jsonl(ruta), key=lambda f: f["sem_vida"]) if os.path.exists(ruta) else []
+        return filas
+
+    res: Dict[str, Any] = {"cortados": 0, "caras": {}, "vida": {}, "puerta": {}, "atribucion_b4": {}, "firmas": {}}
+    for m in ("sin", "con"):
+        for ab in ABL:
+            v = vidas(m, ab)
+            if not v:
+                continue
+            res["cortados"] += sum(int(f["latidos_cortados"]) for f in v)
+            caras: Counter = Counter()
+            for f in v:
+                caras.update(f["caras"])
+            res["caras"][f"{m} {ab}"] = dict(caras)
+            res["vida"][f"{m} {ab}"] = {
+                "n": len(v), "mediana": statistics.median(f["pasos"] for f in v),
+                "media": round(statistics.mean(f["pasos"] for f in v), 1), "bebio": sum(f["bebio"] for f in v),
+                "comio": sum(f["comio"] for f in v), "nunca_ve_agua": sum(f["nunca_ve_agua"] for f in v),
+                "noop_sin_nada": round(statistics.mean(f["noop_sin_nada"] for f in v if f["noop_sin_nada"] is not None), 4),
+                "causas": dict(Counter(str(f["causa"]) for f in v))}
+        rama, abl = vidas(m, "ninguna"), vidas(m, "main")
+        if rama and abl:
+            med = statistics.median(f["pasos"] for f in rama)
+            res["puerta"][m] = {"mediana_rama": med, "mediana_main": statistics.median(f["pasos"] for f in abl),
+                                "puerta_1_mediana_600": med >= 600, **_par(rama, abl)}
+        sa = vidas(m, "sin_atencion")
+        if rama and sa:
+            res["atribucion_b4"][m] = _par(rama, sa)
+        for nombre, x, y in (("i: ninguna − sin_i", "ninguna", "sin_i"), ("i: sin_ii − sin_ambas", "sin_ii", "sin_ambas"),
+                             ("ii: ninguna − sin_ii", "ninguna", "sin_ii"), ("ii: sin_i − sin_ambas", "sin_i", "sin_ambas")):
+            a, b = vidas(m, x), vidas(m, y)
+            if a and b:
+                f = sp.firmas(a, b)
+                res["firmas"][f"{m} {nombre}"] = {k: {kk: w.get(kk) for kk in ("n", "media", "ic95", "p", "b", "c", "veredicto")}
+                                                  for k, w in f.items()}
+    return res
+
+
+if __name__ == "__main__":
+    carpeta, salida = os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
+    r = pradera(carpeta)
+    with open(salida, "w", encoding="utf-8") as fh:
+        json.dump(r, fh, ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in r.items() if k not in ("firmas",)}, ensure_ascii=False, indent=1))
+    for k, fs in r["firmas"].items():
+        print(k, {f: v["veredicto"] for f, v in fs.items()})
