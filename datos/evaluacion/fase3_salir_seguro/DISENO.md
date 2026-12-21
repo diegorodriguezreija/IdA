@@ -24,7 +24,11 @@
   3. «Esperar más cuanto menos luz haya» sin umbral explícito de luz plena es lo que ya hace `cobijo = 1 − luz`: a `luz = 0,71`, cualquier hambre/sed moderada supera `0,29`.
 - **Opción (b) elegida (D21 (2), escrita en términos generales en `SalirDelRecinto`):**
   - **Parámetro por mundo (D21 (2)):** `LUZ_MINIMA_SALIDA = 0.85` (luz mínima para abandonar un refugio).
-    - *Razón ecológica:* muchas presas permanecen en el refugio hasta luz plena, cuando los depredadores crepusculares/nocturnos ya se han retirado. Fijado antes de medir (justo por encima del corte `5/6 ≈ 0,833` con un margen pequeño para el despawn probabilístico) y anotado como **heredable para la fase 4**.
+    - *Razón ecológica:* muchas presas permanecen en el refugio hasta luz plena, cuando los depredadores crepusculares/nocturnos ya se han retirado.
+    - *Transparencia sobre el valor:* El valor se eligió conociendo la regla interna de Crafter (un zombi por zona sobrevive hasta luz > 5/6 ≈ 0,833, `crafter/env.py`). Es un parámetro por mundo según D21 (2), de Crafter y en una pieza de Crafter, fijado antes de medir: representa conocimiento heredado del nicho (cuándo se retiran sus depredadores), no algo que IdA aprenda en una vida. En la fase 4 debe pasar a rasgo heredable y comprobarse que el linaje llega a un valor parecido por sí solo.
+  - **Razón de `DEFICIT_EMERGENCIA = 0.90` (D18):**
+    - *Qué evita:* que el organismo quede encerrado en el refugio hasta morir de hambre o sed si un peligro permanece a la vista todo el día o si entra en el refugio con las reservas casi agotadas.
+    - *Por qué 0,90 y no otro valor:* no tiene una derivación exacta más allá de ser un umbral **alto** de emergencia fisiológica (en Crafter corresponde aproximadamente a comida o agua en ≤ 1 de 9, a pocos pasos de empezar a perder salud por inanición o deshidratación). Con un valor **más bajo** (p. ej. 0,60–0,70), el hambre/sed normales tras pasar la noche superarían el umbral al amanecer y anularían la espera de `LUZ_MINIMA_SALIDA`; con un valor **más alto** (p. ej. 0,98–1,00), el organismo ya estaría perdiendo vitalidad antes de intentar abrir la pared y salir a buscar agua o comida.
   - **Regla general (sin nombrar Crafter ni zombis):** con `SALIR_SEGURO = True` (interruptor de ablación en `SalirDelRecinto`), estando dentro de un refugio:
     1. Si `deficit >= DEFICIT_EMERGENCIA` (`0,90`): se aplica la regla original (emergencia vital: no morir de hambre/sed encerrado).
     2. Si hay peligro percibido (`riesgo_exterior(ctx) > 0`): no abrir.
