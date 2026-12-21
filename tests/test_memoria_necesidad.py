@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple
 
 from ida.core.memoria.memoria_episodica import MemoriaEpisodica
+from ida.cuerpos.cuadricula import Cuadricula
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.azar import Azar
 from ida.nucleo.linaje import Arquetipo
@@ -68,6 +69,7 @@ def _ctx_dos_necesidades(
     agua: float = 20.0,
     objetos_vistos: Optional[List[Pieza]] = None,
     lugares_vistos: Optional[List[Pieza]] = None,
+    accion_previa: Optional[Pieza] = None,
     latido: int = 20,
 ) -> Contexto:
     perfil = _perfil_dos_necesidades()
@@ -82,17 +84,18 @@ def _ctx_dos_necesidades(
             ]
         }
     )
-    onda = Onda(ciclo=latido)
+    ef_ant = {"Accion": {"Accion": accion_previa}} if accion_previa is not None else None
+    onda = Onda(ciclo=latido, amplitud_max=10, frecuencia_ms=1000.0, ef_anterior=ef_ant)
     onda.percibir("Propiocepcion", Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": "celda_5_5"}))
     onda.percibir("Interocepcion", Pieza(id="comida", tipo="Interocepcion", carga={"valor": comida}))
     onda.percibir("Interocepcion", Pieza(id="agua", tipo="Interocepcion", carga={"valor": agua}))
     onda.percibir("Interocepcion", Pieza(id="alimentacion", tipo="Interocepcion", carga={"valor": min(comida, agua)}))
     for p in objetos_vistos or []:
         onda.percibir("Exterocepcion", p)
+        onda.percibir("Objeto", p)
     for p in lugares_vistos or []:
         onda.percibir("Exterocepcion", p)
-    soma = Soma()
-    soma.aplicar_vitales({"vitalidad": 100.0, "alimentacion": min(comida, agua), "energia": 100.0})
+    soma = Soma(vitalidad=100.0, alimentacion=min(comida, agua), energia=100.0)
     ctx = Contexto(
         onda=onda,
         soma=soma,
@@ -102,8 +105,8 @@ def _ctx_dos_necesidades(
         perfil=perfil,
         con_experiencia=True,
         verbos={Verbo.MOVER, Verbo.COMER, Verbo.ESPERAR},
+        cuerpo=Cuadricula(),
     )
-    ctx.espacio = _EspacioSimple()  # type: ignore[assignment]
     return ctx
 
 
@@ -165,17 +168,16 @@ def test_defecto_b_recordar_comida_no_se_bloquea_por_recurso_de_otra_necesidad()
 def test_defecto_c_memoria_episodica_guarda_necesidad_satisfecha() -> None:
     """Defecto (c): tras consumir algo que sube ``sed`` (y no ``hambre``), ``MemoriaEpisodica`` debe
     registrar en el episodio qué necesidad concreta satisfizo y poder filtrarlo por necesidad."""
-    ctx = _ctx_dos_necesidades(comida=95.0, agua=40.0, latido=12)
+    previa = Pieza(
+        id="Accion",
+        tipo="Accion",
+        carga={"verbo": Verbo.COMER, "objetivo": "fuente_4_5", "clase": "fuente", "exito": True},
+    )
+    ctx = _ctx_dos_necesidades(comida=95.0, agua=40.0, accion_previa=previa, latido=12)
     comp = MemoriaEpisodica()
     ctx.onda.percibir(
         "Exterocepcion",
         Pieza(id="fuente_4_5", tipo="Exterocepcion", carga={"clase": "fuente", "datos": {"pos": (4, 5)}}),
-    )
-    # Simula acción previa COMER fuente que subió únicamente sed
-    ctx.onda.ei("Accion")["Accion"] = Pieza(
-        id="Accion",
-        tipo="Accion",
-        carga={"verbo": Verbo.COMER, "objetivo": "fuente_4_5", "clase": "fuente", "exito": True},
     )
     ap = ctx.memoria.aprender(
         Verbo.COMER,
