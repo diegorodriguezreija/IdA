@@ -26,6 +26,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase2_panel/
 !datos/evaluacion/fase2_cierre/
 !datos/evaluacion/pradera/
+!datos/evaluacion/pradera2/
 .env
 bin/
 .mypy_cache/
