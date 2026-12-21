@@ -208,7 +208,7 @@ def medir_pradera(semillas: List[int], vidas_por_sem: int, desempatar: bool) -> 
             for sem in semillas:
                 for k in range(vidas_por_sem):
                     sv = sem * 1000 + k
-                    m = MundoPradera(lobos=3, reposicion=60, longitud=3000, manual=True)
+                    m = MundoPradera(lobos=3, reposicion=60, longitud=3000, manual=True, hogar=False)
                     m.reiniciar(sv)
                     mem = Memoria(m.perfil.memoria)
                     mem.aplicar_manual(m.manual())

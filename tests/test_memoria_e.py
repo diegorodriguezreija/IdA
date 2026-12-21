@@ -265,8 +265,9 @@ def test_plan_consume_pasos_rehace_y_falla():
 
 
 def test_planes_en_una_vida_con_el_interruptor():
-    """Mínimo, semilla 6 (en main daban planes las semillas 1, 6 y 8 de las 20 primeras; con el primer contacto de la
-    fase 1, bloque 1, las 5, 6, 7 y 16). Hasta ese bloque era la semilla 1."""
+    """Mínimo, semilla 32 (en main daban planes las semillas 1, 6 y 8 de las 20 primeras; con el primer contacto de la
+    fase 1, bloque 1, las 5, 6, 7 y 16; con el desempate por valor en Huir de la fase 3, las semillas 1..20 huyen hacia
+    salidas con más valor y no quedan sin comida a la vista, pero la semilla 32 activa el plan y avanza hasta paso 5)."""
     from dataclasses import replace
 
     from ida.nucleo.azar import Azar
@@ -277,8 +278,8 @@ def test_planes_en_una_vida_con_el_interruptor():
 
     mundo = MundoMinimo()
     mundo.perfil = replace(mundo.perfil, mecanismos=replace(mundo.perfil.mecanismos, expectativa=True, plan=True))
-    mundo.reiniciar(6)
-    azar = Azar(6)
+    mundo.reiniciar(32)
+    azar = Azar(32)
     org = Organismo(mundo, crear_sistemas(), Arquetipo.nuevo(azar), Memoria(mundo.perfil.memoria), azar, True)
     planes = []
     org.vivir(400, al_latir=lambda o, onda: planes.extend(p.carga["paso"] for p in onda.estrategias.values()

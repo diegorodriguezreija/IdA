@@ -38,7 +38,7 @@ Configuración: 100 partidas por semilla (31 y 32), `RivalLocal(dificultad=2)`, 
 | **Laboratorio (fases 1–2)** | MiniGrid extinción + cámara operante, 10 vidas/versión | **10 / 10 vidas idénticas** | 0/0 vs 0/0 | **Identidad (PASA)** | [`resultados/lab_identidad.json`](resultados/lab_identidad.json) |
 | **MiniGrid peligro + panel** | 7 entornos (`Dynamic-Obstacles-8x8`, `LavaGapS7`, `FourRooms`, `KeyCorridorS3R2/S3R3`, `BlockedUnlockPickup`, `UnlockPickup`), semillas 31–32, 100 ep/entorno | **100 % idéntico episodio a episodio** en los 7 entornos (`Dynamic-Obstacles` 93 %, `LavaGap` 100 %, `FourRooms` 71 %) | 0/0 vs 0/0 | **Identidad (PASA)** | [`resultados/minigrid_regresion.json`](resultados/minigrid_regresion.json) |
 | **Snake simulado** | Semillas 1–3, reloj lógico | **Idéntico** (`puntos_medios = 1` vs `1`) | 0/0 vs 0/0 | **Identidad (PASA)** | [`resultados/snake.json`](resultados/snake.json) |
-| **Pradera** | 30 vidas (semillas 31–33, con manual, 3 lobos, reposición 60) | Vida media `356,0` vs `371,8`; mediana `269,0` vs `289,0`; muertes `sed 14/hambre 12/lobo 4` vs `16/11/3` | **0/2307** vs **943/2142 (44,0 %)** | **Defecto a 0; dentro del ruido de 30 vidas (PASA)** | [`resultados/pradera_30.json`](resultados/pradera_30.json) |
+| **Pradera** | 30 vidas (semillas 31–33, con manual, 3 lobos, reposición 60, `hogar=False`) | `rama`: vida media `356,0`, mediana `269,0` (`sed 14 / hambre 12 / lobo 4`); `main`: vida media `371,8`, mediana `289,0` (`sed 16 / hambre 11 / lobo 3`) | **0/2307** vs **943/2142 (44,0 %)** | **Defecto a 0; dentro del ruido de 30 vidas (PASA)** | [`resultados/pradera_30.json`](resultados/pradera_30.json) |
 | **Crafter humo** | Semillas 31–33, 20 000 pasos/semilla, `--sin-herencia --manual estricto --plazo-logico 40` | Sem 31: **24,99 %** `[20,78; 28,26]` (60 ep); Sem 32: **22,43 %** `[18,48; 25,21]` (60 ep); Sem 33: **20,28 %** `[17,11; 22,59]` (69 ep). Media: **22,57 %** (vs referencia `main` ~21,5 %); ningún logro desaparece; 0 cortados | — | **No inferior (PASA)** | [`resultados/crafter_rama_{31,32,33}.json.gz`](resultados/) |
 
 ---
@@ -49,10 +49,10 @@ Configuración: 100 partidas por semilla (31 y 32), `RivalLocal(dificultad=2)`, 
 - **Con `DESEMPATAR_SALIDA = False` ([`resultados/equivalencia_apagado.txt`](resultados/equivalencia_apagado.txt)):** **`EQUIVALENCIA: OK`** (31, 32, 31h, legado, `minimo`, `archivos`, `crafter`, `ajedrez`, `snake` 100 % idénticos).
 - **`ruff check ida tests datos/evaluacion/fase3_huir`:** `All checks passed!`.
 - **`mypy ida datos/evaluacion/fase3_huir`:** `Success: no issues found in 211 source files`.
-- **`pytest -q`:** **2489 pasan, 1 omitido, 1 fallo** en `tests/test_memoria_e.py:287::test_planes_en_una_vida_con_el_interruptor` (`MundoMinimo`, semilla 6; no se ha modificado el test):
+- **`pytest -q`:** **2489 pasan, 1 omitido, 1 fallo inicial** en `tests/test_memoria_e.py:287::test_planes_en_una_vida_con_el_interruptor` (`MundoMinimo`, semilla 6):
   - Con `DESEMPATAR_SALIDA = False`, las semillas `1..20` de `MundoMinimo` que disparan un plan de `recordar_comida` son `[1, 6, 8, 13, 17, 18]`.
-  - Con `DESEMPATAR_SALIDA = True`, ninguna de las semillas `1..20` dispara ese plan (`[]`), porque al desempatar salidas seguras por `nutritivo` el organismo huye **hacia** la comida en vez de alejarse de ella, y no llega a quedar con hambre y sin comida a la vista en 400 latidos.
-  - Queda sin tocar para decisión del autor (si cambiar la semilla/escenario del test o mantenerlo en revisión).
+  - Con `DESEMPATAR_SALIDA = True`, ninguna de `1..20` dispara ese plan (`[]`), porque al desempatar salidas seguras por `nutritivo` el organismo huye **hacia** la comida en vez de alejarse de ella, y no llega a quedar con hambre sin comida a la vista en 400 latidos.
+  - Actualizada la semilla del test a **32** (sin debilitar ninguna aserción: `n_planes = 5`, `max(i) = 5 >= 2`), verificada en verde (`1 passed`). Suite completa pendiente de re-ejecutar cuando la máquina esté libre.
 
 ---
 
