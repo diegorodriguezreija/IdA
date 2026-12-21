@@ -598,3 +598,63 @@ Tomada antes de conocer el resultado del paso 1b; transcrita tal cual y aplicada
 > declarada pendiente; (2) los contadores del peligro dan 0. Lo que falta, la eficiencia de la búsqueda, se abre como un
 > paso nuevo, con su propio diseño y una prueba fuera de la pradera, antes del paso 4 de la fase 3. No hay una cuarta
 > iteración del paso 1.
+
+### Paso 1b, decisión de fusión (encargo 52; regla del autor del 21/12/2026, escrita antes de medir)
+
+Transcrita tal cual:
+
+> Se fusiona el conjunto de caras que cumpla las tres condiciones:
+> (a) Mantiene la mejora de FourRooms: ≥ +10 puntos frente a main, con y sin manual.
+> (b) Ningún logro de Crafter baja de forma significativa frente a main: herramienta D17 sobre las semillas 31–33 a
+> 60 000 pasos por semilla, con Holm (α 0,05). Sustituye, para este paso, a la regla del humo «ningún logro perdido en
+> ninguna semilla», que con logros raros (el hierro: 4 de 67 por semilla) depende del azar. Se declara como cambio de
+> control (regla f), escrito antes de medir.
+> (c) Unlock sin manual: la estimación de la versión frente a main, dentro de −5 puntos (el criterio de C.4).
+> Si las dos caras juntas cumplen, se fusionan las dos; si solo una, esa; si ninguna, no se fusiona nada y se pasa al
+> paso de exploración.
+
+**Cambio de control (regla f, según el encargo 52).** Para este paso, (b) sustituye a la regla del humo de PUERTAS 8.4
+sobre los logros («desaparece un logro que main consigue en 3 episodios o más»). No he localizado en `docs/` el texto de
+la «regla f»; la cita es la del encargo.
+
+**Lectura del implementador (antes de medir):**
+
+- **Versiones.** Se usan los interruptores de `fase3_paso1b/ablacion_1b.py`:
+  - `rama` es la ablación `ninguna`: las dos caras, con B.1 y B.4;
+  - `solo_i` es `sin_ii`: la cara (i), con B.1 y B.4;
+  - `solo_ii` es `sin_i`: la cara (ii), con B.4 (B.1 solo actúa sobre la cara (i));
+  - `main` es `origin/main` (945a3572, sin cambios desde el encargo 47), en un árbol aparte.
+
+  Las tres versiones de la rama se lanzan con `fase3_paso1b/fusion/con_ablacion.py <ablación> <herramienta> <args>`, que
+  aplica los interruptores y ejecuta la herramienta en el mismo proceso. B.4 va encendido en las tres versiones, como en
+  las ablaciones del paso 1b. Se fusione lo que se fusione, B.4 va con ello: no tiene interruptor de cara.
+- **(a) FourRooms:**
+  - Medición: `evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --episodios 100`, semillas 31 y 32, con y sin manual,
+    plazo lógico 40.
+  - En D.5, `rama` y `main` tienen FourRooms con 50 episodios por semilla, dentro del humo del nivel 1. Para comparar con
+    el mismo n, mido también `rama` y `main` con 100 por semilla; las cifras de D.5 se dan como información.
+  - Criterio: la estimación (éxitos de la versión − éxitos de `main`, en puntos sobre 200 episodios) ≥ +10, con y sin
+    manual. El IC 95 % (bootstrap pareado y estratificado por semilla, 10 000 réplicas, semilla 42) se da como
+    información.
+- **(b) Crafter:**
+  - Medición: `evaluar_crafter.py --sin-herencia --pasos 60000 --plazo-logico 40`, semillas 31–33, las cuatro versiones.
+  - Análisis: `logros_d17_conducta` de `herramientas/resumen_evaluacion.py`, con los pares (`main`, versión) por semilla,
+    `pasos_minimos` = 60 000 y el resto por defecto (bootstrap de 2000, semilla 42, McNemar exacta y Holm entre los 22
+    logros).
+  - Criterio: la lista `bajan` (p de Holm < 0,05 y la diferencia negativa) está vacía.
+  - Como información: la Score, la vida (razón de Hodges–Lehmann), las causas de muerte y la cadena del hierro
+    (`collect_stone`, `make_stone_pickaxe`, `place_furnace`, `collect_iron`).
+- **(c) Unlock:**
+  - Medición: `evaluar_minigrid.py --entorno MiniGrid-Unlock-v0 --episodios 400 --sin-manual`, semillas 31 y 32.
+  - `rama` y `main` son los de D.5 del paso 1b (`fase3_paso1b/d5`); se miden `solo_i` y `solo_ii`.
+  - Análisis: diferencia pareada por episodio con `fase3_paso1b/a3/minigrid_pares.py`.
+  - Criterio: la estimación ≥ −5,0 puntos. El IC se da como información.
+- **La regla:**
+  - si `rama` cumple (a), (b) y (c), se fusionan las dos caras;
+  - si no, y cumple exactamente una de `solo_i` y `solo_ii`, se fusiona esa;
+  - si no cumple ninguna, no se fusiona nada.
+  - Si `rama` no cumple y cumplen las dos versiones de una cara, la regla no decide; lo informo y paro.
+- **Semillas y procesos:**
+  - solo semillas de desarrollo (Crafter 31–33, MiniGrid 31–32);
+  - 3 procesos como máximo, plazo lógico 40 y 0 latidos cortados exigidos;
+  - pytest no se ejecuta durante las mediciones.
