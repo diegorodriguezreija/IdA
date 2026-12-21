@@ -585,3 +585,16 @@ hormigas del desierto, Wehner y Srinivasan, 1981, por comprobar). No se toca en 
   - El criterio del techo (58) se cumple en las 12 condiciones: ninguna vida a 2 casillas del techo, máximo 51, medianas
     ≤ 24.
   - R1 se hace con `main` antes de las vidas de IdA.
+
+### 1b.D Decisión previa del autor sobre la fusión parcial (21/12/2026, 16:25)
+
+Tomada antes de conocer el resultado del paso 1b; transcrita tal cual y aplicada en el informe final:
+
+> Si el paso 1b no pasa la puerta de la pradera, el mecanismo se fusiona como MEJORA PARCIAL, siempre que la mejora de
+> FourRooms se mantenga y la regresión cumpla (con DoorKey y Unlock resueltos a 400 episodios): la puerta de la pradera se
+> declara NO cumplida y FourRooms entra en el panel de la fase 3 como mejora confirmada en un mundo ajeno (encargo 46: +18
+> [12,6; 23,7] con manual y +30 [23,3; 36,3] sin manual, semillas 65–66). Condiciones: (1) las pruebas animales de las dos
+> caras dan su firma en el laboratorio; si la celda B no la da, la cara (ii) se fusiona igual con su validación animal
+> declarada pendiente; (2) los contadores del peligro dan 0. Lo que falta, la eficiencia de la búsqueda, se abre como un
+> paso nuevo, con su propio diseño y una prueba fuera de la pradera, antes del paso 4 de la fase 3. No hay una cuarta
+> iteración del paso 1.
