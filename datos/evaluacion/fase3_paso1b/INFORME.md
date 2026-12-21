@@ -6,6 +6,7 @@
 
 ## Resumen
 
+- **Decisión de fusión (encargo 52, al final del informe):** la regla del autor, fijada antes de medir, da **las dos caras**. La rama mantiene FourRooms (+14,5 y +32,0); con D17 y Holm, a 60 000 pasos por semilla, ningún logro de Crafter baja (`collect_iron`, de 29 a 15 episodios, p de Holm 0,31); Unlock queda en −3,9. **La prueba animal de la cara (ii) en la celda B dio el signo CONTRARIO al previsto (−2,2)**: se fusiona como mejora parcial por la decisión previa del autor. Las dos señales de abajo quedan resueltas por esa regla.
 - **La puerta de la pradera NO se cumple** (C.3). Mediana de vida 269 sin manual y 359 con manual (se pide ≥ 600). Rama −
   `main`: +77,4 [42,5; 117,6] y +82,6 [12,7; 153,6] (se pide límite inferior > 100). 3600 vidas, semillas 31–33, 0 latidos
   cortados.
@@ -339,3 +340,114 @@ Los veredictos de MiniGrid, iguales a `main`:
   abstractos en Python (`sinteticos/pruebas_f1.py`) para los sintéticos, y la rama no cambia `ida/` ni `herramientas/`.
   No hay ninguna celda que IdA pueda vivir. Pilotar `main` exigiría construir los aparatos en la cámara y en el
   laboratorio de MiniGrid, que es diseño del paso 2. Según la regla, me paro y lo digo.
+
+## Decisión de fusión (encargo 52, 21/12/2026)
+
+La regla del autor, escrita en DISENO («Paso 1b, decisión de fusión», commit a8999ff8) antes de medir, resuelve las dos
+señales de la regresión. Para este paso, el criterio (b) sustituye a la regla del humo sobre los logros (cambio de
+control, regla f).
+
+**Medición:**
+- 32 órdenes con plazo lógico 40, **0 latidos cortados**, 3 procesos;
+- `main` es 945a3572, en un árbol aparte;
+- las versiones de la rama se lanzan con `fusion/con_ablacion.py`, comprobado antes: con `ninguna` da los mismos
+  episodios que la herramienta directa.
+
+**Versiones:** `rama` (las dos caras), `solo_i` (sin la (ii)) y `solo_ii` (sin la (i)). Las tres llevan B.4, y B.1 solo
+actúa con la cara (i).
+
+**Datos y comandos:**
+- datos y órdenes en `fusion/datos/` y `fusion/ordenes.txt`;
+- `python datos/evaluacion/fase3_paso1b/fusion/analiza_fusion.py datos/evaluacion/fase3_paso1b/fusion/datos <salida>`
+  reproduce `fusion/analisis.json` (comprobado).
+
+### La tabla por versión (frente a `main`)
+
+| Versión | (a) FourRooms con manual | (a) Sin manual | (b) Crafter, logros que bajan (D17, Holm) | (c) Unlock sin manual | Cumple |
+|---|---|---|---|---|---|
+| `rama` | 180 frente a 151 de 200: **+14,5** [9,0; 20,0] | 171 frente a 107: **+32,0** [25,5; 38,5] | **ninguno** | **−3,88** [−7,75; 0,0] | **a, b, c: sí** |
+| `solo_i` | 152 frente a 151: +0,5 [−3,0; 4,0] | 125 frente a 107: +9,0 [4,0; 14,0] | **`collect_iron`** (p de Holm 0,016) | −3,88 [−7,75; 0,0] | a: no; b: no; c: sí |
+| `solo_ii` | 180 frente a 151: +14,5 [9,5; 20,0] | 150 frente a 107: +21,5 [15,5; 28,0] | ninguno | 0,00 [0,0; 0,0] | a, b, c: sí |
+
+**Detalle de la medición:**
+- **FourRooms:** 100 episodios por semilla (31 y 32), pareados por semilla de episodio. Con 50 por semilla, en D.5, la
+  rama daba +15 y +31.
+- **Crafter:**
+  - 60 000 pasos por semilla (31–33);
+  - `logros_d17_conducta`, pares (`main`, versión), 610–625 episodios pareados por versión;
+  - bootstrap de 2000 réplicas, McNemar exacta y Holm entre los 22 logros.
+- **Unlock:**
+  - 400 episodios por semilla (31 y 32);
+  - para `rama`, los datos de D.5;
+  - **`solo_i` da los mismos 800 episodios que `rama`:** la cara (ii) no actúa en Unlock, y su −3,9 viene de la cara (i);
+  - `solo_ii` da los mismos éxitos que `main` en los 800 episodios: 0 discordantes, aunque los episodios no son idénticos.
+
+### Crafter, como información (las tres semillas, 60 000 pasos)
+
+| | `main` | `rama` | `solo_i` | `solo_ii` |
+|---|---|---|---|---|
+| Score (31, 32, 33) | 20,66; 22,39; 19,08 | 20,93; 21,24; 20,26 | 20,13; 21,64; 20,14 | 20,85; 22,21; 20,42 |
+| Episodios; mediana de vida | 631; 235 | 610; 237,5 | 615; 236 | 625; 238 |
+| Razón de Hodges–Lehmann frente a `main` | — | 1,017 | 1,015 | 1,016 |
+| `collect_stone` (episodios) | 371 | 371 | 373 | 384 |
+| `make_stone_pickaxe` | 173 | 181 | 185 | 179 |
+| `place_furnace` | 213 | 224 | 220 | 230 |
+| **`collect_iron`** | **29** | **15** | **13** | **21** |
+| Muertes: sed, hambre, zombi, flecha | 69, 68, 439, 48 | 86, 62, 404, 53 | 82, 62, 415, 51 | 75, 56, 427, 61 |
+
+**`collect_iron` en la rama:**
+- −2,1 puntos [−3,8; −0,5], McNemar p = 0,015 sin corregir y **p de Holm = 0,31**: no cuenta como bajada para (b).
+- En `solo_i` la bajada es parecida (−2,4) y pasa Holm (p 0,016); en `solo_ii`, −1,1 y p de Holm 1,0.
+- Los eslabones anteriores de la cadena no bajan en ninguna versión.
+- La bajada del hierro se asocia sobre todo a la cara (i). Es una lectura de las cifras: la causa no está diagnosticada.
+
+### La regla aplicada
+
+- **`rama` cumple (a), (b) y (c): se fusionan las dos caras.**
+- `solo_i` no cumple (a) ni (b).
+- `solo_ii` cumple las tres. No hace falta para decidir, porque la rama cumple.
+
+**Lo que va con la fusión** (cuando el autor la autorice; no hay merge en este encargo):
+- las caras (i) y (ii);
+- B.1;
+- B.4, que no tiene interruptor de cara y va encendido en todas las versiones medidas.
+
+**Advertencias:**
+- **La prueba animal de la cara (ii) en la celda B, ya sin techo, dio el signo CONTRARIO al previsto:** −2,2 [−2,9; −1,5]
+  (alta − moderada). No es solo «pendiente». La cara (ii) se fusiona como **mejora parcial** por la decisión previa del
+  autor (DISENO, 1b.D).
+- La puerta de la pradera sigue NO cumplida. La eficiencia de la búsqueda va al paso nuevo previsto en 1b.D.
+
+### Cola de reserva: por qué la cara (ii) aleja más en la celda B pero no más con más necesidad
+
+`python datos/evaluacion/fase3_paso1b/fusion/celda_b.py <salida>`, solo con los datos guardados de D.2/D.3 (`fusion/celda_b.json`);
+150 vidas por condición, 150 pasos por vida.
+
+| Celda B | Propuestas (ii)b por vida | MOVER | ESPERAR | Casillas distintas | Desplazamiento máx. | Desplazamiento por MOVER |
+|---|---|---|---|---|---|---|
+| Moderada, rama | 63,4 | 93,7 | 3,1 | 89,1 | 35,2 | 0,376 |
+| Alta, rama | 83,8 | 97,4 | 0,6 | 90,8 | 33,0 | 0,339 |
+| Moderada, `sin_ii` | 0 | 91,0 | 0,3 | 85,6 | 22,8 | 0,251 |
+| Alta, `sin_ii` | 0 | 91,1 | 0,1 | 85,8 | 22,9 | 0,250 |
+
+**Lo medido:**
+- Con más necesidad, la cara (ii) propone más (+32 %, porque la probabilidad de ir a la frontera crece con la urgencia,
+  `seguir_en_movimiento.py:76`). El individuo se mueve más y espera menos, y pisa más casillas distintas (90,8 frente a
+  89,1).
+- Pero cada movimiento lo aleja menos del punto de partida (0,339 frente a 0,376).
+- Dentro de cada condición, el número de propuestas no se correlaciona con el desplazamiento (r entre −0,11 y 0,24).
+- Sin la cara (ii), moderada y alta son iguales.
+
+**Por qué** (el mecanismo sale del código; la geometría de cada vida no la he reconstruido):
+- El destino de la cara (ii)b es la frontera más cercana: «la casilla conocida más cercana por el mapa local que linda
+  con lo no visto» (`ida/cuerpos/cuadricula/mapa.py:68`).
+- En una sala vacía, la frontera más cercana suele estar a un lado o detrás de lo ya visto. Ir siempre a ella rellena el
+  entorno cercano: más casillas nuevas y menos distancia.
+- Con necesidad moderada, la mezcla con el movimiento de siempre («el vecino más nuevo») deja más tramos rectos, y el
+  desplazamiento máximo es mayor.
+- La firma de la celda B mide el desplazamiento máximo, así que premia ir lejos y no cubrir. La cara (ii)b hace lo
+  segundo.
+
+**Relación con A.1:** en la pradera, la búsqueda de la cara (ii)a mantiene el rumbo y no cubre el entorno del nacimiento.
+Aquí, la (ii)b cubre el entorno y no va lejos. Las dos caras no gradúan la distancia con la necesidad. Es un dato para el
+paso de la eficiencia de la búsqueda. No se ha cambiado nada.
