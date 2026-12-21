@@ -1,0 +1,1834 @@
+{
+  "guionizado": {
+    "agente": "guionizado",
+    "vidas": 90,
+    "segunda_mancha_a_tiempo_pct": 62.22,
+    "vida_mediana": 359.0,
+    "vida_media": 815.6,
+    "causas_muerte": {
+      "hambre": 35,
+      "sed": 27,
+      "None": 10,
+      "lobo": 10,
+      "agotamiento": 8
+    },
+    "cumple_regla": false,
+    "por_vida": [
+      {
+        "sem_vida": 31000,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31001,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 42,
+        "n_excursiones": 7
+      },
+      {
+        "sem_vida": 31002,
+        "pasos": 349,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 34,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31003,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 38,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 81,
+        "n_excursiones": 41
+      },
+      {
+        "sem_vida": 31004,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31005,
+        "pasos": 519,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 6,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31006,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 39,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31007,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31008,
+        "pasos": 359,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 43,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31009,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31010,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 117
+      },
+      {
+        "sem_vida": 31011,
+        "pasos": 634,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 7,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31012,
+        "pasos": 1799,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 42,
+        "n_excursiones": 21
+      },
+      {
+        "sem_vida": 31013,
+        "pasos": 329,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31014,
+        "pasos": 359,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 126,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31015,
+        "pasos": 159,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 45,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31016,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31017,
+        "pasos": 2814,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 96,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31018,
+        "pasos": 544,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31019,
+        "pasos": 309,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 34,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31020,
+        "pasos": 1029,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 712,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 17,
+        "n_excursiones": 43
+      },
+      {
+        "sem_vida": 31021,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31022,
+        "pasos": 329,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31023,
+        "pasos": 599,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 10,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31024,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 310,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 97,
+        "n_excursiones": 130
+      },
+      {
+        "sem_vida": 31025,
+        "pasos": 329,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31026,
+        "pasos": 51,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 42,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31027,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 103
+      },
+      {
+        "sem_vida": 31028,
+        "pasos": 359,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 35,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31029,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 42,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 109,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32000,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32001,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 38,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 97,
+        "n_excursiones": 21
+      },
+      {
+        "sem_vida": 32002,
+        "pasos": 2299,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 117,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 91,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32003,
+        "pasos": 1189,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 16,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32004,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": 930,
+        "paso_primer_bocado_otra_mancha": 974,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 115,
+        "n_excursiones": 45
+      },
+      {
+        "sem_vida": 32005,
+        "pasos": 99,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32006,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 32007,
+        "pasos": 329,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32008,
+        "pasos": 131,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32009,
+        "pasos": 674,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 34,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 21,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32010,
+        "pasos": 64,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32011,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 37,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 111,
+        "n_excursiones": 35
+      },
+      {
+        "sem_vida": 32012,
+        "pasos": 630,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 8,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32013,
+        "pasos": 539,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 48,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 9,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32014,
+        "pasos": 519,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 32015,
+        "pasos": 115,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32016,
+        "pasos": 1009,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32017,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32018,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32019,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 32020,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32021,
+        "pasos": 359,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 47,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32022,
+        "pasos": 359,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 38,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32023,
+        "pasos": 544,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32024,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 41,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32025,
+        "pasos": 1629,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 37,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 57,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32026,
+        "pasos": 749,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 35,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 13,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32027,
+        "pasos": 349,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32028,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32029,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 111,
+        "n_excursiones": 49
+      },
+      {
+        "sem_vida": 33000,
+        "pasos": 749,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33001,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 39,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33002,
+        "pasos": 273,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 37,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33003,
+        "pasos": 639,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 8,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 33004,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33005,
+        "pasos": 564,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 339,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 33006,
+        "pasos": 329,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 51,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33007,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33008,
+        "pasos": 519,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33009,
+        "pasos": 359,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 108,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 33010,
+        "pasos": 719,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 62
+      },
+      {
+        "sem_vida": 33011,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33012,
+        "pasos": 1099,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 18,
+        "n_excursiones": 53
+      },
+      {
+        "sem_vida": 33013,
+        "pasos": 342,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 35,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33014,
+        "pasos": 509,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 39,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 14,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 33015,
+        "pasos": 1029,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 45,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 29,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33016,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 37,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 125,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33017,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 33,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33018,
+        "pasos": 269,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 46,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33019,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33020,
+        "pasos": 545,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 39,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 6,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33021,
+        "pasos": 959,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 32,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 24,
+        "n_excursiones": 46
+      },
+      {
+        "sem_vida": 33022,
+        "pasos": 919,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 10,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33023,
+        "pasos": 3000,
+        "causa_muerte": null,
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 34,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 93,
+        "n_excursiones": 53
+      },
+      {
+        "sem_vida": 33024,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33025,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33026,
+        "pasos": 749,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 90,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 25,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33027,
+        "pasos": 569,
+        "causa_muerte": "agotamiento",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 183,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 10,
+        "n_excursiones": 6
+      },
+      {
+        "sem_vida": 33028,
+        "pasos": 1244,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": 962,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 19,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33029,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 4
+      }
+    ]
+  },
+  "aleatorio": {
+    "agente": "aleatorio",
+    "vidas": 90,
+    "segunda_mancha_a_tiempo_pct": 5.56,
+    "vida_mediana": 294.0,
+    "vida_media": 280.2,
+    "causas_muerte": {
+      "hambre": 34,
+      "sed": 33,
+      "lobo": 23
+    },
+    "cumple_regla": false,
+    "por_vida": [
+      {
+        "sem_vida": 31000,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31001,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31002,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31003,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31004,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31005,
+        "pasos": 293,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31006,
+        "pasos": 40,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31007,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 31008,
+        "pasos": 339,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 31009,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31010,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31011,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 7
+      },
+      {
+        "sem_vida": 31012,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 6
+      },
+      {
+        "sem_vida": 31013,
+        "pasos": 339,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 163,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31014,
+        "pasos": 53,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31015,
+        "pasos": 339,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 132,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31016,
+        "pasos": 44,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 31017,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31018,
+        "pasos": 419,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 31019,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 7
+      },
+      {
+        "sem_vida": 31020,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 31021,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 6,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 31022,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 31023,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31024,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 31025,
+        "pasos": 31,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 31026,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 14
+      },
+      {
+        "sem_vida": 31027,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 31028,
+        "pasos": 359,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 31029,
+        "pasos": 291,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32000,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 32001,
+        "pasos": 339,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 6
+      },
+      {
+        "sem_vida": 32002,
+        "pasos": 37,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32003,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 32004,
+        "pasos": 589,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 12,
+        "n_excursiones": 11
+      },
+      {
+        "sem_vida": 32005,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 10
+      },
+      {
+        "sem_vida": 32006,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32007,
+        "pasos": 314,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32008,
+        "pasos": 31,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32009,
+        "pasos": 32,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32010,
+        "pasos": 196,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 146,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 32011,
+        "pasos": 80,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32012,
+        "pasos": 403,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 11,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32013,
+        "pasos": 292,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32014,
+        "pasos": 38,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32015,
+        "pasos": 291,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32016,
+        "pasos": 183,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32017,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 32018,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 5,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32019,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32020,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 32021,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32022,
+        "pasos": 474,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 7,
+        "n_excursiones": 7
+      },
+      {
+        "sem_vida": 32023,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 32024,
+        "pasos": 82,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32025,
+        "pasos": 312,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32026,
+        "pasos": 39,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 32027,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 32028,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 32029,
+        "pasos": 299,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 33000,
+        "pasos": 429,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33001,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33002,
+        "pasos": 299,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33003,
+        "pasos": 319,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 33004,
+        "pasos": 314,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33005,
+        "pasos": 329,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 33006,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33007,
+        "pasos": 195,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 2
+      },
+      {
+        "sem_vida": 33008,
+        "pasos": 384,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 7
+      },
+      {
+        "sem_vida": 33009,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 33010,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 6,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33011,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 6
+      },
+      {
+        "sem_vida": 33012,
+        "pasos": 241,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 181,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33013,
+        "pasos": 82,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 1
+      },
+      {
+        "sem_vida": 33014,
+        "pasos": 292,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 33015,
+        "pasos": 89,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33016,
+        "pasos": 44,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33017,
+        "pasos": 28,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33018,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": 133,
+        "segunda_mancha_a_tiempo": true,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33019,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 7,
+        "n_excursiones": 5
+      },
+      {
+        "sem_vida": 33020,
+        "pasos": 339,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 1,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 33021,
+        "pasos": 499,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 9,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33022,
+        "pasos": 193,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33023,
+        "pasos": 289,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33024,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 11
+      },
+      {
+        "sem_vida": 33025,
+        "pasos": 186,
+        "causa_muerte": "lobo",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 2,
+        "n_excursiones": 3
+      },
+      {
+        "sem_vida": 33026,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 4
+      },
+      {
+        "sem_vida": 33027,
+        "pasos": 294,
+        "causa_muerte": "sed",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 0,
+        "n_excursiones": 6
+      },
+      {
+        "sem_vida": 33028,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 3,
+        "n_excursiones": 0
+      },
+      {
+        "sem_vida": 33029,
+        "pasos": 394,
+        "causa_muerte": "hambre",
+        "paso_hogar_vacio": null,
+        "paso_primer_bocado_otra_mancha": null,
+        "segunda_mancha_a_tiempo": false,
+        "vueltas_a_casa": 4,
+        "n_excursiones": 7
+      }
+    ]
+  }
+}
