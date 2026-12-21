@@ -396,3 +396,177 @@ Transcritas del encargo 44. Lo que sigue a «Lectura del implementador» es mío
 2. **El «tiempo hasta la siguiente comida»** no informará nunca con la definición actual (A.2). ¿Se redefine desde que se vacía un arbusto? Sería un cambio de la especificación congelada de la pradera.
 3. **La búsqueda por necesidad hereda el agotamiento.** Se mantiene por D18. Si la firma B o la (ii)b salen débiles por eso, ¿se permite que la búsqueda por necesidad no se agote (`agotable`), como los planes de S3, cuyo progreso no se mide por la necesidad?
 4. **Referencias por comprobar** (C.1): Greenberg y Mettke-Hofmann (2001); Richter (1922); Campbell y Sheffield (1953); Lee y Park (2004); Yang y otros (2015).
+
+## Paso 1b (encargo 47, 21/12/2026): diagnóstico, decisiones y lectura del implementador
+
+Segunda y última iteración del paso 1 (F2-15). Las puertas no cambian (C.3, C.4, las firmas de C.2 y C.2b). Los datos y
+scripts del paso 1b están en `datos/evaluacion/fase3_paso1b/`. Esta sección se escribe antes de tocar el código; lo que
+se mida después va al INFORME.
+
+### 1b.A Diagnóstico con los datos del encargo 44 (sin vidas nuevas)
+
+**A.1 y A.2 en la pradera.** Las vidas guardadas de D.4 no tienen trayectorias. `fase3_paso1b/diag_pradera.py` **reproduce
+las mismas vidas** (mismas semillas, mismo código, 26a106d2) con una sonda que apunta la posición por paso y el motivo de
+la acción ganadora, y comprueba cada vida contra la guardada (pasos, causa, caras, verbos, bayas, tragos): **600 de 600
+coinciden**, 0 latidos cortados. El buscador guionizado del piloto (`datos/evaluacion/pradera/piloto/diagnostico_piloto.py`,
+`BuscadorGuionizado`) corre en las mismas semillas como control (no es IdA). Resumen: `fase3_paso1b/analiza_a.py`.
+
+A.1, las vidas que nunca ven el agua (medianas, [q1; q3]):
+
+| | IdA sin manual (89) | IdA con manual (85) | Buscador, mismas semillas (89 / 85) |
+|---|---|---|---|
+| Distancia al agua al nacer | 15 [12; 18] | 15 [12; 18] | la misma |
+| Movimientos a una casilla ya pisada | 20 % [14; 28] | 24 % [18; 30] | 50 % / 45 % |
+| Casillas distintas en los primeros 200 pasos | 121 | 119 | — |
+| Desplazamiento neto máximo desde el nacimiento | 68 [58; 92] | 71 [58; 93] | 45 / 44 |
+| Desplazamiento neto a los 100 pasos | 46 | 46 | 24 / 24 |
+| Distancia mínima al agua alcanzada | 11 [9; 16] | 13 [10; 16] | 1 / 1 |
+| Vidas que nunca ven el agua | 89 | 85 | 8 / 8 |
+
+Causas de muerte de esas vidas: sin manual 74 de sed y 15 por lobo; con manual 84 de sed. Sin nada a la vista, la
+acción ganadora es «buscar por necesidad» el 46 %, «curiosidad: explorar» el 31 % y ESPERAR el 22 %.
+
+**Conclusión de A.1: la causa no es la repetición.** IdA repite menos que el buscador (20–24 % frente a 45–50 %) y se aleja
+más (68–71 frente a 44–45 casillas), pero en línea: la frontera más cercana de una ventana que se mueve con el cuerpo está
+siempre delante, así que la búsqueda mantiene el rumbo y deja sin cubrir el entorno del nacimiento, donde está el agua (a
+10–20 casillas). El buscador hace una espiral alrededor del nacimiento (neto a los 100 pasos: 24) y la encuentra.
+
+A.2, las vidas que beben y mueren de hambre (sin manual 48, 13 comen alguna baya; con manual 75, 37 comen alguna; mediana
+de vida 394 en las dos):
+
+- Bayas en la ventana del entorno alguna vez: 38 de 48 y 58 de 75; con hambre (u > 0,3): 22 de 48 y 34 de 75.
+- En los latidos con bayas en la ventana y hambre (1205 sin manual, 2369 con manual), la acción ganadora es «buscar por
+  necesidad» en 619 y 655, y la búsqueda es **por el hambre** (595 y 644; u de hambre mediana 1,0, de sed 0).
+- La búsqueda por hambre con bayas en la ventana es posible porque **el arbusto no está entre los objetos atendidos**. Lo
+  percibe `Exterocepcion` pero no pasa a `Objeto`: en 692 de 1060 latidos (sin manual) y 901 de 2125 (con manual), y en
+  567 de 619 y 648 de 655 de los que gana la búsqueda. En todos ellos, al menos 5 de los 7 objetos atendidos son casillas
+  de río (mediana de 16 y 18 objetos percibidos).
+- El mecanismo: la atención deja pasar los 7 objetos más salientes (`MAX_OBJETOS`, `ida/sistemas/piezas.py:10`;
+  `ida/s1/interpretar/objeto.py:17`). Junto al río, cada casilla de río es un objeto (`ida/mundos/pradera/adaptador.py:240-246`).
+  La saliencia de lo cercano es 0,3·proximidad² (`ida/s1/sentir/saliencia.py:36-38`): una casilla de río al lado vale 0,3,
+  y un arbusto no probado a 3 casillas, 0,3·0,67² ≈ 0,13.
+
+**A.3, MiniGrid** (los episodios de D.5 están pareados por semilla de episodio):
+
+- **DoorKey-5x5 sin manual:** −7,0 puntos, IC 95 % [−14; 0] (bootstrap pareado estratificado por semilla, 10 000 réplicas,
+  semilla 42). Discordantes: rama sí y `main` no 3, al revés 10; McNemar exacto p = 0,092.
+- **Unlock sin manual:** −7,0 [−17; +3]; discordantes 10 y 17, p = 0,25.
+- **Dónde se separan:** en los discordantes, la primera llave se coge en el mismo paso en las dos versiones; la separación
+  llega después y acaba por tiempo, con la puerta abierta tarde (pasos 113–207).
+- **Qué cara:** de los 10 episodios de DoorKey que la rama pierde, en 4 actuó la cara (i) (`alimentarse · MOVER`, que
+  `main` no tiene nunca) y en 6 no (la cara (ii)b o el cambio de la corriente de azar). En Unlock, 9 y 8.
+- **Conclusión:** las diferencias son compatibles con el ruido de 100 episodios y no se atribuyen a una cara. Se miden con
+  400 episodios en la parte D.
+
+**A.4, Crafter** (`fase3_paso1b/a4/crafter_muertes.py`, episodios no pareados):
+
+- **Sed:** 30 de 217 frente a 23 de 210, Fisher p = 0,38. Por semilla, rama frente a `main`: 6/8, 11/5 y 13/10 (la 31 va al
+  revés).
+- **Hambre:** 20 de 217 frente a 16 de 210, p = 0,60.
+- **Idas a agua recordada con consumo por episodio:** 0,465 frente a 0,448. No hay señal de que la búsqueda saque a IdA de
+  una fuente conocida.
+- **Conclusión:** sin defecto concreto; compatible con el ruido.
+
+### 1b.B Decisiones (director y revisor, 21/12/2026; transcritas del encargo 47)
+
+1. La cara (i) respeta el peligro como la (ii): no propone acercarse a lo nuevo con peligro presente. Contador: debe ser 0.
+2. La búsqueda por necesidad es sistemática: amplía el radio sin volver sobre lo visitado (en la dirección más alejada de lo
+   ya recorrido, manteniendo el rumbo mientras haya terreno nuevo), en lugar de elegir un vecino al azar. General (D20), sin
+   parámetros nuevos o justificando cada uno (D18). Si el diagnóstico A.1 muestra que la causa no es la repetición, no se
+   para: se anota la causa medida, no se implementa la búsqueda sistemática y se sigue con los demás arreglos (B.1 y B.3) y
+   la medición.
+3. La celda B se arregla en el aparato (no en la firma ni en el umbral): una sala o una ventana en la que el desplazamiento
+   no llegue al techo en ninguna de las dos condiciones, comprobado con R0–R2 y con los sintéticos antes de medir IdA.
+4. Si A.2 o A.4 muestran otro defecto concreto y general, se propone el arreglo aquí y se aplica solo si es pequeño y
+   general; si no, se anota y no se toca.
+
+Cada arreglo con su propio interruptor.
+
+### 1b.C Lectura del implementador (antes de escribir el código)
+
+**B.1, la cara (i) respeta el peligro.** En `Alimentarse._nuevas_a_la_vista` (el único sitio que decide lo nuevo fuera del
+alcance; lo usan la elegibilidad, el paso PROBAR y la propuesta): si el peligro de la alarma (`peligro_presente`) es ≥
+`CALMA_PELIGRO` (0,3, el mismo de la cara ii), la lista está vacía. Interruptor `Alimentarse.LO_NUEVO_RESPETA_PELIGRO`
+(False: la cara (i) del encargo 44). El primer contacto con lo que ya está al alcance (`_por_probar`) no cambia: no es la
+cara (i). Parámetros nuevos: 0. Predicción: el contador de la cara (i) con peligro pasa de 17 (5 vidas, D.4) a 0. Efecto
+en la vida, despreciable.
+
+**B.2, no se implementa.** La regla de la decisión 2 se cumple: la causa medida en A.1 no es la repetición sino el rumbo
+mantenido que deja sin cubrir el entorno del nacimiento. La búsqueda sistemática descrita (la dirección más alejada de lo
+recorrido, manteniendo el rumbo mientras haya terreno nuevo) produce justo la trayectoria en línea que ya se mide, así que
+no la corregiría. Queda anotado para el director: lo que falta parece una búsqueda que vuelve en torno al punto de partida
+con radio creciente (la espiral del buscador; el ir y volver de la búsqueda central de muchos animales, p. ej. las
+hormigas del desierto, Wehner y Srinivasan, 1981, por comprobar). No se toca en este paso.
+
+**B.3, la celda B en una sala más grande.**
+
+- **Qué cambia.** Solo la configuración de la celda B en `fase3_paso1b/lab_paso1b.py`, que reutiliza
+  `fase3_paso1/lab_paso1.py` sin cambiarlo. Sala de **61** casillas en lugar de 31, el agente en el centro (30, 30), el
+  comedero en el centro de la pared de arriba (30, 0). El mismo rumbo, la misma pausa de 150 pasos y los mismos niveles
+  (moderada 28, alta 8, saciado 95). El entorno y las herramientas del laboratorio no cambian (R0). La celda N no cambia.
+- **Techo.** El techo es la mayor distancia Manhattan desde la partida a una casilla interior: 2·(30 − 1) = 58 (en la sala
+  de 31 era 28, y IdA llegaba a 23–24).
+- **Criterio del techo, fijado ahora.** En cada condición, como mucho el 5 % de las vidas con desplazamiento máximo ≥
+  techo − 2, y la mediana ≤ 0,75·techo. Se comprueba en R1, en los sintéticos de R2 y, después, en las vidas de IdA.
+- **Si 61 no cumple** en R1 o en R2, se pasa a **91** (techo 88) con el mismo criterio. Si 91 tampoco, el arreglo B.3 se
+  desactiva (se mide la celda B en la sala de 31, como en el encargo 44) y se anota.
+- **R1:** una vida de `main` (todo apagado) en cada condición. 0 latidos cortados, el nivel fijo, posiciones contiguas y el
+  comedero nunca a la vista.
+- **R2:** los cuatro sintéticos de D.2, 5 réplicas de 150 vidas, con los veredictos de D.2 (positivo «aparece», los demás
+  «no aparece»), en al menos 4 de 5.
+- **Margen.** El de D.2, ±2 casillas, no cambia: el arreglo es del aparato.
+
+**B.4, arreglo propuesto y aplicado: la atención toma uno de cada clase antes de repetir clase.**
+
+- **El defecto (A.2).** Con 7 huecos de atención ordenados solo por saliencia, una clase con muchos ejemplares cercanos
+  (las casillas de un río, la hierba, una pared de objetos iguales) los llena y deja fuera una cosa distinta algo más
+  lejos, aunque sea la que la necesidad busca.
+- **El arreglo.** En `Objeto.reactiva` (`ida/s1/interpretar/objeto.py`), de lo percibido ordenado por saliencia (como
+  hoy), se toma primero el más saliente de cada clase, en orden de saliencia, hasta 7. Si sobran huecos, se llenan con
+  el resto por saliencia. Las piezas se emiten en el orden de saliencia de siempre.
+- **Cuándo no cambia nada.** Con 7 objetos percibidos o menos, el conjunto y el orden son idénticos a los de hoy; y
+  también cuando los 7 más salientes ya son de clases distintas.
+- **Biología.** Lo distinto entre distractores iguales destaca (*pop-out*; Treisman y Gelade, 1980; Duncan y Humphreys,
+  1989, la búsqueda es más eficiente cuanto más parecidos son los distractores entre sí). Los elementos iguales y juntos se
+  agrupan y compiten como un grupo, no uno a uno.
+- **Por qué es pequeño y general.** Unas líneas en un Componente de S1, sin conocimiento de ningún mundo, sin parámetros
+  nuevos (7 sigue siendo 7) y sin Componentes nuevos.
+- **Interruptor.** `Objeto.UNO_POR_CLASE` (False: la atención de siempre). Toca un paquete base (`ida/s1/`), con el
+  permiso de este encargo.
+- **Predicciones (antes de medir):**
+  - En la pradera, los latidos con bayas en la ventana y hambre en los que el arbusto no se atiende bajan de 692 / 901 a
+    casi 0. Más vidas comen y bajan las muertes por hambre a los 394 pasos.
+  - La mediana de vida sin manual apenas cambia: la dominan las 89 vidas que no ven nunca el agua, que no tocan ni B.1
+    ni B.4. **Predigo que la puerta 1 (≥ 600) no se cumple sin manual.** Con manual, la mediana sube algo (en el encargo
+    44 era 359).
+  - En MiniGrid, identidad en casi todos los entornos (7 objetos o menos); en los de muchos objetos (KeyCorridor,
+    ObstructedMaze, BlockedUnlockPickup), posible cambio, sin signo predicho.
+  - En Crafter cambia la conducta (muchos ejemplares de árbol, agua, piedra, hierba); signo no predicho. El humo debe
+    pasar.
+  - Con todos los interruptores apagados, la equivalencia da OK.
+
+**A.4 y A.3:** sin arreglo.
+
+**Ablaciones del paso 1b** (`fase3_paso1b/ablacion_1b.py`):
+
+| Nombre | Encendido |
+|---|---|
+| `ninguna` (la rama) | todo: caras (i) y (ii), B.1 y B.4 |
+| `sin_i`, `sin_ii`, `sin_ambas` | como en el encargo 44, con B.1 y B.4 encendidos |
+| `sin_atencion` | todo menos B.4 |
+| `main` | nada: las dos caras, B.1 y B.4 apagados; es el código de `main` |
+
+- **La puerta C.3.2** compara la rama con `main`.
+- **Las firmas de C.2 y C.2b** se miden como en el encargo 44, con B.1 y B.4 encendidos en las dos versiones de cada par.
+- **D18:** parámetros nuevos 0; Componentes y estrategias nuevas 0; interruptores nuevos 2 (`LO_NUEVO_RESPETA_PELIGRO` y
+  `UNO_POR_CLASE`).
+- **Rasgo del arquetipo:** ninguno.
+
+**Semillas del paso 1b.**
+
+- **Choque.** Las reservadas de las celdas en el paso 1 (5130–5139 N, 5140–5149 B) chocan con las que la rama
+  `origin/diseno/fase3-paso2` reserva en la HOJA para el paso 2 (5130–5159).
+- **Bloques nuevos.** Para el paso 1 se usan los siguientes libres: **5160–5169 (celda N) y 5170–5179 (celda B)**. Ningún
+  JSON de `datos/` ni ninguna rama remota los usa (`git grep` en `docs` e `ida/mundos` de las ramas remotas, 21/12/2026).
+- **Pradera reservada:** 6010–6019, sin cambio.
+- **Desarrollo:** pradera 31–33, laboratorio y MiniGrid 31–32, Crafter 31–33 (humo, como en D.5).
