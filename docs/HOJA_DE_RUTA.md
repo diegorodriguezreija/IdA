@@ -189,6 +189,7 @@ merge del 0d (tras la traza de F2-2 y el control de humo estándar de Crafter) �
 | `conducta/testimonio-meta` | M (la meta sin plan abre la búsqueda de los medios) | KeyCorridorS3R2 con manual INFERIOR (−5,8 pp) | Fase 3 (R8) |
 | `conducta/meta-m2` | M2 (arreglo del coste de M) | La premisa de frustración era falsa; parado | Fase 3 (R8) |
 | G4b | Resolutor de MemoryEnv | Es un resolutor de tarea, no un mecanismo general | No se fusiona; referencia para la fase 2 |
+| `conducta/buscar` | Fase 3, paso 1 (F2-15: probar lo nuevo cuando falta algo y buscar cuando no se ve nada con valor) | No pasó sus puertas en desarrollo (21/12/2026): mediana de vida en la pradera 269 sin manual y 359 con manual (puerta 600); rama − ablación +87 y +89 (límite inferior > 100, no); la cara (ii) no da su firma en la celda B; DoorKey-5x5 y Unlock sin manual −7 puntos ([`INFORME.md`](../datos/evaluacion/fase3_paso1/INFORME.md)) | Lo decide el director |
 | `conducta/frontera-plan` | 5b (la frontera cede ante un plan) | Idéntica a `main` en S3R2; Crafter no cumple D17 | No se retoma |
 | `conducta/f1-8-primer-contacto` | 5b (la prueba de lo nuevo crece con la privación, F1-8) | No pasó su juicio (14/12/2026): en el laboratorio, la adquisición conserva el 38 % de su magnitud y la flexibilidad del instinto se invierte (+0,40 → −0,25); cambian cuatro veredictos | Fase 3: el primer contacto como probabilidad por unidad de tiempo que crece con la urgencia |
 

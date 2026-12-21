@@ -2,6 +2,84 @@
 
 > Rama `conducta/buscar`. Mecanismo en `9dac0389` y siguientes; decisiones en DISENO.md, «Decisiones del 21/12/2026». Este informe se completa por partes; la parte F lo cierra.
 
+## Resumen (parte F, 21/12/2026)
+
+**Veredicto: las puertas no se cumplen. F2-15 sigue abierto. No se mide ninguna variante reservada y no hay parte E.** La rama no se fusiona; la decisión sobre ella es del director y del autor.
+
+### Puertas: predicho frente a medido
+
+| Puerta | Predicho (escrito antes de medir) | Medido (desarrollo) | |
+|---|---|---|---|
+| Celda N, cara (i): firma (sin_i − rama, privado) | «aparece» | +66,1 pasos [58,0; 74,2], 150 vidas | **Pasa** |
+| Celda N: saciado − privado en la rama | > 0 | +28,7 [25,2; 32,2] (`main`: −48,5) | Pasa |
+| Celda B, cara (ii): firma (alta − moderada, desplazamiento máximo) | «aparece» | +0,13 [−0,25; 0,51], «no aparece» | **No pasa** |
+| Pradera, mediana de vida ≥ 600, sin manual | 400–700 (≥ 600: 40 %) | 269 (`main` 269) | **No pasa** |
+| Pradera, mediana de vida ≥ 600, con manual | 450–800 (≥ 600: 55 %) | 359 (`main` 269) | **No pasa** |
+| Pradera, rama − ablación, límite inferior > 100, sin manual | Pasa si la puerta 1 pasa | +87,1 [43,0; 134,4] | **No pasa** |
+| Lo mismo, con manual | Ídem | +88,8 [30,8; 150,9] | **No pasa** |
+| Firma de cada cara en la pradera, con la otra encendida | «aparece» | (ii): aparece sin y con manual; (i): aparece sin manual, 0 con manual (todo probado) | Pasa (la (i), solo sin manual) |
+
+### Lo que hacen las dos caras
+
+- **Cara (i), acercarse a lo nuevo cuando falta algo:**
+  - En el laboratorio quita la neofobia que `main` tiene con hambre: con privación, el acceso pasa de 84,5 a 7,2 pasos.
+  - En la pradera sin manual: más acercamiento (+0,17), más conversión y menos latencia (−59 pasos); beben 110 de 300 vidas, frente a 37.
+  - Con manual no actúa.
+- **Cara (ii), buscar cuando no hay nada con valor a la vista:**
+  - En la pradera, la parte (a) baja «no hacer nada» de 0,53 a 0,23 (sin manual) y de 0,45 a 0,21 (con manual), y menos vidas no ven nunca el agua (124 → 89 y 114 → 85).
+  - En el laboratorio de MiniGrid, la parte (b) actúa más con más hambre (64,6 y 87,8 veces por vida), pero no aleja más: el desplazamiento está cerca del techo de la sala en las dos condiciones.
+- **Juntas:** +87 pasos de vida media sin manual y +89 con manual. La mediana sin manual sigue en 269: la mayoría muere aún de sed el primer día (180 de 300 vidas).
+
+### Contadores
+
+- **Cara (ii):** 0 propuestas con peligro presente y 0 con un destino recordado.
+- **Cara (i):** 17 propuestas con peligro presente, en 5 vidas de la pradera. No mira la alarma de `Supervivencia`; está en D.4.
+
+### Regresión
+
+- **Cumple:**
+  - el laboratorio (veredictos de la fase 1, del hito y del paso 3 iguales a `main`; la cámara, idéntica);
+  - Crafter (humo: razones 0,978, 1,002 y 0,965; ningún logro perdido);
+  - ajedrez y Snake (idénticos).
+- **No cumple C.4 en MiniGrid:** DoorKey-5x5 sin manual −7,0 puntos (la excepción de F1-8) y Unlock sin manual −7,0, con 100 episodios cada una.
+- **Predicciones que fallan:**
+  - KeyCorridor: −2,5 y −3,0, frente a +2 a +8 predicho;
+  - Crafter: no sale ninguno de los dos signos; suben las muertes por sed (23 → 30) y por hambre (16 → 20).
+- **Sube FourRooms:** +16 con manual y +31 sin manual.
+
+### Equivalencia
+
+Con las dos caras apagadas, `EQUIVALENCIA: OK`: todo el cambio es del paso.
+
+### D18 (sobriedad) y D20 (generalidad)
+
+- **D18, antes → después:**
+  - Componentes: sin cambios;
+  - estrategias: sin cambios;
+  - piezas propias de mundo: sin cambios (`tests/test_trinquete_mundos.py` pasa);
+  - parámetros numéricos nuevos: 0 (el umbral 0,3 ya existía y queda nombrado una vez, como `UMBRAL_NECESIDAD`, en `ida/sistemas/motivacion.py`);
+  - un método nuevo en `Definicion` (`agotable_para`, identidad por defecto);
+  - tres interruptores de ablación.
+  - Rasgo del arquetipo que lo modula: ninguno.
+- **D20, auditoría de generalidad:**
+  - Las dos caras leen solo piezas generales: el impulso con su `rasgo` de `Necesidad`, la `Apetencia`, la alarma de `Supervivencia`, `Verbo.ESPERAR` en los verbos y la frontera del cuerpo. No nombran ningún mundo (`tests/test_pureza.py` pasa).
+  - En los mundos sin necesidades con rasgo no se activan: ajedrez y Snake son idénticos.
+  - El registro nuevo de la pradera (A.4) está en `ida/mundos/pradera/` y ningún paquete de `ida` lo lee.
+
+### Límites
+
+- Todo lo medido es de desarrollo (pradera 31–33; laboratorio y MiniGrid 31–32). No se ha gastado ninguna semilla reservada.
+- La celda B no distingue moderada de alta porque el desplazamiento se acerca al techo de la sala en 150 pasos. Cambiar la medida ahora sería reinterpretar; se deja como observación para el diseño siguiente.
+- En los sintéticos de la pradera, la separación «solo (ii) − ninguna» en (i)a no llega a 4 de 5 réplicas (2 de 5; las demás, «sin potencia»).
+- En MiniGrid, la regresión de 7 puntos con 100 episodios está en el orden del error de muestreo; la regla de C.4 era un umbral sin IC.
+- El daño de zombis y la distancia al agua en Crafter no se miden: la herramienta no los da.
+
+### Posibles siguientes pasos (para el director; no aplicados)
+
+1. Que la cara (i) respete la alarma de `Supervivencia`, como la (ii).
+2. Una celda B con más espacio o más pasos, o con otra medida escrita antes de medir.
+3. Por qué la mayoría de las vidas sin manual aún muere de sed a los 269 pasos aunque busque: 89 de 300 no ven nunca el agua, y de las que la ven, no todas beben. Sin diagnosticar.
+
 ## Parte C: comprobaciones rápidas (21/12/2026, semilla 31, datos en `c/`)
 
 1. **R1 con el mecanismo:** 0 latidos cortados, nivel fijo, posiciones contiguas en las 6 condiciones. N privado: acceso a los 8 pasos (`main`: 38), con la cara (i) 5 veces y la (ii)b 19; N saciado, igual que `main` (47; ninguna cara); N medio, 18 (`main`: 14).
