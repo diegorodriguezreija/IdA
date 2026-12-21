@@ -214,3 +214,56 @@ def test_integracion_las_caras_actuan_en_el_laboratorio() -> None:
                   {"tamano": 9, "comedero": [4, 0], "agente": [4, 6], "rumbo": 3, "ventana": 40, "intervalo": 1,
                    "gasto": 0.0, "racion": 0.32}, 41)
     assert n.get("i", 0) > 0
+
+
+# --- paso 1b (``datos/evaluacion/fase3_paso1/DISENO.md``, «Paso 1b»): B.1 y B.4 ------------------------------------
+def test_b1_la_cara_i_no_ve_lo_nuevo_con_peligro_presente(monkeypatch: pytest.MonkeyPatch) -> None:
+    a = Alimentarse()
+    cosas = ({"proximidad": 0.3},)
+    con_peligro = _ctx(cosas=cosas, verbos=(Verbo.MOVER, Verbo.ESPERAR, Verbo.COMER), peligro=0.3)
+    assert a._nuevas_a_la_vista(con_peligro, lambda o: False) == []
+    assert a._acercarse_a_lo_nuevo(con_peligro, lambda o: False, 1.0) is None
+    poco = _ctx(cosas=cosas, verbos=(Verbo.MOVER, Verbo.ESPERAR, Verbo.COMER), peligro=0.29)
+    assert [o.id for o in a._nuevas_a_la_vista(poco, lambda o: False)] == ["o0"]
+    monkeypatch.setattr(Alimentarse, "LO_NUEVO_RESPETA_PELIGRO", False)   # la cara (i) del paso 1
+    assert [o.id for o in a._nuevas_a_la_vista(con_peligro, lambda o: False)] == ["o0"]
+
+
+def _vida_pradera(sem_vida: int, pasos: int, b1: bool, b4: bool, monkeypatch: pytest.MonkeyPatch) -> Dict[str, int]:
+    """Una vida de la pradera sin manual con las caras del paso 1 y B.1 y B.4 como se pidan: cuántas veces la cara (i)
+    propuso con peligro presente y en cuántos latidos un arbusto percibido no llegó a la atención."""
+    from ida.core.latido import Organismo
+    from ida.mundos.pradera import MundoPradera
+    from ida.sistemas import crear_sistemas
+
+    monkeypatch.setattr(Alimentarse, "LO_NUEVO_RESPETA_PELIGRO", b1)
+    m = MundoPradera(lobos=3, reposicion=60, longitud=pasos)
+    m.reiniciar(sem_vida)
+    org = Organismo(m, crear_sistemas(), Arquetipo(), Memoria(m.perfil.memoria), Azar(sem_vida))
+    org.ops_por_ms = 40.0
+    cuenta = {"i_con_peligro": 0, "arbusto_sin_atender": 0, "arbusto_percibido": 0, "arbusto_sin_atender_mas_de_7": 0,
+              "arbusto_sin_atender_sin_agotar": 0}
+
+    def al_latir(o: Any, onda: Any) -> None:
+        for c in onda.notas.get("caras", []):
+            if c["cara"] == "i" and c["peligro"] >= 0.3:
+                cuenta["i_con_peligro"] += 1
+        brutos = [str(p.carga.get("clase")) for p in onda.ev("Exterocepcion").values() if p.rasgo("lugar") < 0.5]
+        atendidos = {str(p.carga.get("clase")) for p in onda.ev("Objeto").values()}
+        if any(c.startswith("arbusto") for c in brutos):
+            cuenta["arbusto_percibido"] += 1
+            if not any(c.startswith("arbusto") for c in atendidos):
+                cuenta["arbusto_sin_atender"] += 1
+                cuenta["arbusto_sin_atender_mas_de_7"] += len(brutos) > 7
+                cuenta["arbusto_sin_atender_sin_agotar"] += len(brutos) > 7 and not onda.amplitud_agotada
+
+    org.vivir(20 * pasos, al_latir=al_latir)
+    assert int(org.contadores["guillotinas"]) == 0
+    return cuenta
+
+
+def test_integracion_b1_sin_propuestas_de_la_cara_i_con_peligro(monkeypatch: pytest.MonkeyPatch) -> None:
+    """La vida 32035 sin manual: con la cara (i) del paso 1, propone acercarse a lo nuevo con un lobo presente (D.4 del
+    encargo 44); con B.1, nunca."""
+    assert _vida_pradera(32035, 3000, False, False, monkeypatch)["i_con_peligro"] > 0
+    assert _vida_pradera(32035, 3000, True, False, monkeypatch)["i_con_peligro"] == 0

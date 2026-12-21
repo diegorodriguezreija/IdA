@@ -23,7 +23,7 @@ from ida.s1.comun import (
     _yo,
 )
 from ida.s1.sentir.valoracion import Valoracion
-from ida.sistemas.motivacion import UMBRAL_NECESIDAD, anotar_cara, apetito
+from ida.sistemas.motivacion import CALMA_PELIGRO, UMBRAL_NECESIDAD, anotar_cara, apetito, peligro_presente
 from ida.sistemas.piezas import al_alcance, mejor, objetos
 
 BUSCAR, ACERCARSE, COMER, PROBAR = "buscar", "acercarse", "comer", "probar"
@@ -105,6 +105,10 @@ class Alimentarse(Definicion):
     # igual a la urgencia u en cada latido (Berlyne, 1960; Barnett, 1958). Ningún número nuevo: el umbral y la fuerza son
     # los de ``_probar``. False: la ablación (solo se prueba lo que ya está al alcance).
     ACERCARSE_A_LO_NUEVO = True
+    # Fase 3, paso 1b (``datos/evaluacion/fase3_paso1/DISENO.md``, «Paso 1b», B.1): la cara (i) respeta el peligro como la
+    # (ii): con peligro presente (alarma ≥ ``CALMA_PELIGRO``) no se acerca a lo nuevo. Ningún número nuevo. False: la cara
+    # (i) del paso 1 (se acerca también con peligro).
+    LO_NUEVO_RESPETA_PELIGRO = True
 
     # --- iteración 2: decisiones por encuentro ---------------------------------------------------
     def _sorteo(self, ctx: Contexto, clave: Hashable, p: float) -> bool:
@@ -323,10 +327,13 @@ class Alimentarse(Definicion):
     def _nuevas_a_la_vista(self, ctx: Contexto, comestible: Comestible, impulso: Optional[str] = None) -> List[Pieza]:
         """Fase 3, paso 1 (cara i): lo no probado nunca en esta vida que está a la vista y fuera del alcance, con los mismos
         filtros que ``_por_probar`` (neofobia, ni agentes, ni peligro, ni rechazado, ni lo que ya se cree comida), sin
-        sorteo. De la más cercana a la más lejana. Vacío con ``ACERCARSE_A_LO_NUEVO`` apagado o si algo está al alcance."""
+        sorteo. De la más cercana a la más lejana. Vacío con ``ACERCARSE_A_LO_NUEVO`` apagado, si algo está al alcance o (paso 1b,
+        ``LO_NUEVO_RESPETA_PELIGRO``) con peligro presente."""
         if not self.ACERCARSE_A_LO_NUEVO or not self.PRIMER_CONTACTO or not ctx.con_experiencia or not ctx.memoria.activa \
                 or Verbo.COMER not in ctx.verbos:
             return []
+        if self.LO_NUEVO_RESPETA_PELIGRO and peligro_presente(ctx) >= CALMA_PELIGRO:
+            return []                        # paso 1b, B.1: con peligro presente no se acerca a lo nuevo
         motor = ctx.cuerpo.motor() if ctx.cuerpo is not None else None
         if motor is not None and not motor.actua_sobre_cosa(Verbo.COMER):
             return []
