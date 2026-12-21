@@ -169,14 +169,14 @@ El aparato actual (`EntornoExtincion`, `ida/mundos/minigrid/laboratorio/entornos
 
 - Condiciones (pareadas por vida k, `Azar(semilla).derivar(k)`): **saciado** 95 (`Soma.hambre` 0; u 0,05) y **privado** 28 (`Soma.hambre` 0,60, sin calma; u 0,72); como información, **medio** 50 (0,29, en calma).
 - **Firma N:** latencia de acceso (pasos hasta tener el comedero a la vista y a distancia 1; sin acceso, 200, censurado) en saciado − en privado > 0. Wilcoxon pareado, α = 0,01, margen ±10 pasos. Secundaria: la latencia de la primera respuesta (probarlo).
-- **Ablación:** `ACERCARSE_A_LO_NUEVO` = False. Predicción en `main`: en privado no se mueve (sin calma, nada elegible: censurado); en saciado explora y quizá llega, pero no prueba. Firma N en sentido contrario o nula: «no aparece».
+- **Ablación:** `ACERCARSE_A_LO_NUEVO` = False. ~~Predicción en `main`: en privado no se mueve (sin calma, nada elegible: censurado);~~ **Corregido el 21/12/2026:** en `main` IdA se mueve también privada (`SeguirEnMovimiento`) y llega antes que saciada (R1: 38 frente a 47 pasos); la firma N se mide frente a la ablación (decisión 2). en saciado explora y quizá llega, pero no prueba. Firma N en sentido contrario o nula: «no aparece».
 - **Variante reservada (semillas 5130–5139):** sala de 11 × 11, el comedero es una bola en la pared este, en (10, 5), y el agente empieza en (2, 5) mirando al este (distancia 8); los mismos niveles.
 
 **Celda B (búsqueda, cara ii).** Sala vacía de 31 × 31 (interior 29 × 29). El agente empieza en el centro, (15, 15), mirando al norte. Una sola fase de pausa de 150 pasos, sin ninguna ventana (el comedero es pared todo el tiempo: nada con valor a la vista), con el nivel fijado y gasto 0.
 
 - Condiciones (pareadas por vida): **moderada** 28 (u 0,72; sin calma) y **alta** 8 (u 0,92; por debajo de `HAMBRE_CRITICA` = 15, `ida/nucleo/soma.py:29`); como información, **saciado** 95 (en calma: mide `Explorar`, no la búsqueda).
 - **Firma B:** desplazamiento máximo (Manhattan) desde el inicio en alta − en moderada > 0. Wilcoxon pareado, α = 0,01, margen ±2 casillas. Secundaria: casillas distintas. Las dos condiciones están fuera de la calma, para que `Explorar` no confunda.
-- **Ablación:** `BUSCAR_POR_NECESIDAD` = False. Predicción en `main`: ni en moderada ni en alta se mueve (0 y 0): «no aparece» por equivalencia.
+- **Ablación:** `BUSCAR_POR_NECESIDAD` = False. ~~Predicción en `main`: ni en moderada ni en alta se mueve (0 y 0): «no aparece» por equivalencia.~~ **Corregido el 21/12/2026 (R1, D.4.2):** MiniGrid no deja esperar y `SeguirEnMovimiento` mueve a IdA con cualquier nivel; en `main`, moderada y alta dan la **misma trayectoria** (R1: 86 casillas distintas, desplazamiento máximo 26 en las dos). La firma B de `main` es 0 por eso, no por quedarse quieta. La cara (ii) en la celda B es la parte (b) de la decisión 1 del 21/12/2026.
 - **Variante reservada (semillas 5140–5149):** sala de 25 × 41 (otra forma), el agente en (5, 20) mirando al este, 200 pasos, niveles 25 y 5.
 
 **R0–R2 de las dos celdas** (antes de medir IdA con el mecanismo):
@@ -214,7 +214,7 @@ El aparato actual (`EntornoExtincion`, `ida/mundos/minigrid/laboratorio/entornos
 
 - **La pradera, sin manual:** río candidato de 4/30 a ≥ 15/30; beber de 3/30 a ≥ 15/30; «no hacer nada» de 62 % a < 35 %; nunca ver el agua de 11/30 a ≤ 5/30; ρ(urgencia, radio) de negativa a positiva. Vida mediana de 269 a 400–700: **que llegue a 600 es incierto** (la estimo en un 40 %). El techo del buscador (730) huye de los lobos tan poco como IdA.
 - **La pradera, con manual:** «no hacer nada» de 45 % a < 30 %; nunca ver el agua de 9/30 a ≤ 4/30; vida mediana de 289 a 450–800 (600 o más, un 55 %).
-- **KeyCorridorS3R2 y S3R3:** probable mejora pequeña (+2 a +8 puntos de éxito) cuando el hambre del cuerpo de MiniGrid sube y no hay nada elegible: hoy se queda quieto, con el mecanismo busca la frontera. Riesgo: acercarse a objetos nuevos para probarlos con COMER (llaves, bolas, cajas) gasta pasos.
+- **KeyCorridorS3R2 y S3R3:** probable mejora pequeña (+2 a +8 puntos de éxito) cuando el hambre del cuerpo de MiniGrid sube y no hay nada elegible: ~~hoy se queda quieto, con el mecanismo busca la frontera.~~ **Corregido el 21/12/2026:** hoy no se queda quieto (MiniGrid no deja esperar: `SeguirEnMovimiento`); con la parte (b) de la decisión 1, la necesidad lleva ese movimiento hacia la frontera con más frecuencia. Riesgo: acercarse a objetos nuevos para probarlos con COMER (llaves, bolas, cajas) gasta pasos.
 - **Crafter, con los dos signos:**
   - **mejora** si la búsqueda solo se activa con la necesidad (sed o hambre > 0,3 sin nada elegible): menos muertes por sed y por hambre, más agua y vacas encontradas;
   - **empeora** si sustituye a quedarse en un sitio seguro: más encuentros con zombis (sobre todo de noche) y más tiempo lejos del agua. Se miden las causas de muerte, el daño de zombis por vida y los pasos a más de 8 casillas del agua.
@@ -258,7 +258,7 @@ Agentes guionizados sin IdA (`sinteticos_pradera.py`), con las medidas de C.2 so
 | Sintético | Qué hace | Firma N esperada | Firma B esperada |
 |---|---|---|---|
 | Neofilia por privación / búsqueda por necesidad (el positivo) | N: se acerca a lo nuevo con probabilidad `Soma.hambre` por paso; al alcance, lo prueba. B: avanza hacia lo no visto con probabilidad u por paso | aparece | aparece |
-| Como `main` | Explora en calma (con el ciclo de 10 y 10), quieto sin calma; prueba solo al alcance con hambre | no aparece | no aparece |
+| Como `main` | Explora en calma (con el ciclo de 10 y 10), quieto sin calma; prueba solo al alcance con hambre. **Corregido el 21/12/2026:** este sintético describe un mundo que deja esperar; en el laboratorio de MiniGrid `main` se mueve sin calma (R1). Se mantiene como control del aparato, no como modelo de `main` | no aparece | no aparece |
 | Movimiento constante | Paseo hacia lo no visitado en cada paso, sin mirar el nivel; prueba al alcance con hambre | no aparece | no aparece |
 | Azar | Una primitiva al azar en cada paso | no aparece | no aparece |
 
@@ -342,6 +342,44 @@ Detalles de implementación que D.2 no fijaba: los sintéticos usan dos corrient
 4. **C.5 (KeyCorridor) predice mal el presente:** «hoy se queda quieto» es falso en MiniGrid, por la misma causa.
 
 **Opciones para la revisión (no aplicadas):** (a) la celda B en un mundo del laboratorio que deje esperar (la cámara operante tiene la primitiva `esperar`, `ida/mundos/camara/entorno.py:40`; no he comprobado si declara `Verbo.ESPERAR` a la estrategia, y su adaptador no lo nombra); (b) que la regla de (ii) module también el `SeguirEnMovimiento` de los mundos que no dejan esperar (probabilidad u cuando el impulso es una necesidad): cambia MiniGrid entero y entra en la regresión de C.4; (c) medir antes la firma N y la B de IdA de `main` con 60 vidas, para saber de qué línea base parte cada celda.
+
+## Decisiones del 21/12/2026 (director y revisor; encargo 44)
+
+Transcritas del encargo 44. Lo que sigue a «Lectura del implementador» es mío: cómo las llevo al código, escrito antes de escribirlo.
+
+1. **La cara (ii), general: la necesidad dirige la búsqueda en todos los mundos.**
+   - (a) Cuando no hay nada con valor a la vista y hay necesidad, `Explorar` propone sin depender de la calma y sin la alternancia de 10 en 10 latidos.
+   - (b) Donde ya hay movimiento por defecto (`SeguirEnMovimiento`), la necesidad amplía la búsqueda: más lejos y más tiempo antes de volver sobre lo ya visto.
+   - Dos condiciones (revisor): **el peligro tiene prioridad** (`Explorar` solo propone por necesidad si no hay peligro presente); **lo recordado va primero** (si la memoria tiene un sitio con valor para esa necesidad, IdA va allí antes de explorar).
+   - En los mundos sin necesidades, (b) no se activa: se espera identidad. La celda B se queda en MiniGrid.
+2. **Celda N:** la firma se mide frente a la ablación, pareada (`main` ya se acerca antes con privación: 38 pasos frente a 47 en R1).
+3. **Sintéticos:** réplicas de 150 vidas; margen de las firmas binarias ±0,10, fijado ahora.
+4. **«Tiempo hasta la siguiente comida», redefinido:** desde el último bocado en un arbusto hasta el primer bocado en otro distinto, o en el mismo tras reponerse. Se corrige el registro con un test guionizado.
+5. **Se corrige en este documento lo que R1 mostró falso:** C.2b (lo predicho para `main` en las celdas N y B), el sintético «como `main`» de D.2 y la frase de C.5 sobre KeyCorridor. Hecho arriba, con la marca «Corregido el 21/12/2026» y el texto original tachado.
+
+### Lectura del implementador (antes de escribir el código)
+
+**Dónde actúa cada parte de la cara (ii).** (a) en los mundos que dejan esperar (`Verbo.ESPERAR` en `ctx.verbos`: la pradera, Crafter, el mínimo, archivos y Snake); (b) en los que no (MiniGrid y su laboratorio), que es donde `SeguirEnMovimiento` es el movimiento por defecto (`seguir_en_movimiento.py:48-49`). Así las dos partes no compiten en el mismo mundo. Si el director quería (a) también en MiniGrid, es un cambio de una línea, pero cambia la celda B.
+
+**«Hay necesidad»:** un impulso cuyo nombre es el de una `Necesidad` del Perfil con `rasgo` (algo del mundo la satisface) y cuya intensidad u supera 0,3, el umbral de C.1. En un mundo sin necesidades con rasgo no se activa nada: identidad.
+
+**«Nada con valor a la vista» para esa necesidad:** ningún objeto percibido (no lugar, no agente, peligro < 0,3) cuyo rasgo de la necesidad sea ≥ 0,3, y ninguno que aún no se haya probado para ella (`Memoria.recuerdo_probada` ≤ 0). Lo no probado cuenta como valor posible: es el objeto de la cara (i). **Por qué:** con las fuerzas de C.1, la propuesta de (ii) (0,2 + 0,3·(0,25 + 0,75u) = 0,275 + 0,225u) supera a la de (i) (0,15 + 0,35u) para todo u < 1, y con las dos encendidas la cara (i) no ganaría nunca en el Tribunal. Con esta condición no compiten: con algo nuevo a la vista actúa (i); sin nada, (ii). En la pradera coincide con la definición del mundo de C.2 (ni agua ni bayas en la ventana), porque lo único que se puede probar es el río y los arbustos.
+
+**El peligro:** el de la alarma (`Supervivencia`), el mismo que usa la calma, por debajo de `CALMA_PELIGRO` = 0,3 (`ida/sistemas/motivacion.py:9`). Con peligro presente, ni (a) ni (b).
+
+**Lo recordado:** «un sitio con valor para esa necesidad» es que `RecordarComida` tenga a dónde ir (`RecordarComida._plan`, con sus condiciones de siempre: hambre ≥ 0,35, sin peligro, sin comida a la vista, un destino creído nutritivo con ruta). Si lo tiene, `Explorar` no es elegible por necesidad y gana `RecordarComida`. En (b), `SeguirEnMovimiento` ya es un último recurso que cede ante cualquier estrategia elegible (`ida/sistemas/estrategia.py:100-101`), incluida `RecordarComida`.
+
+**(a), en `Explorar`** (`ida/s2/reaccionar/estrategias/explorar.py`). Sirve además a los impulsos de necesidad con las condiciones de arriba, sin calma. Destino: el de siempre (`_nuevo`: la frontera si el cuerpo la ofrece; si no, el lugar más nuevo). En cada latido propone con probabilidad u (C.1: el radio crece con la necesidad), con la fuerza de `BUSCAR`, 0,2 + 0,3·(0,25 + 0,75u). **Sin la alternancia:** por necesidad no se agota (como los planes de S3); hace falta que «agotable» pueda depender del impulso: un método `Definicion.agotable_para(impulso)` en `ida/nucleo/estrategia.py` que devuelve `agotable` (identidad para todas las estrategias) y su uso en la línea del cierre por agotamiento de `ida/sistemas/estrategia.py:93`. Es el único cambio del framework base. Interruptor: `Explorar.BUSCAR_POR_NECESIDAD`.
+
+**(b), en `SeguirEnMovimiento`.** Si el impulso al que sirve es una necesidad con u > 0,3 y no hay peligro, en cada latido, con probabilidad u, el destino es el primer paso hacia la frontera de lo visto (`ctx.espacio.ir_a_la_frontera`, el de `Explorar`) en lugar del vecino más nuevo: «más lejos y más tiempo antes de volver», porque la frontera lleva a lo no visto y no vuelve sobre lo visto mientras quede frontera. Con poca necesidad, casi como hoy; con mucha, casi siempre a la frontera. Fuerza y verbo, los de siempre. Interruptor: `SeguirEnMovimiento.BUSCAR_POR_NECESIDAD`. **Las dos partes de (ii) comparten el nombre del interruptor pero son dos clases;** la ablación de la cara (ii) apaga las dos.
+
+**(i), en `Alimentarse`**, como en C.1 (i): `Alimentarse.ACERCARSE_A_LO_NUEVO`.
+
+**Contadores** (en `onda.notas["caras"]`, que leen los lanzadores): por latido, si propuso la cara (i), (ii)a o (ii)b, y para (ii) el peligro de la alarma y si `RecordarComida` tenía destino en ese momento. Deben dar 0 propuestas con peligro ≥ 0,3 o con destino recordado.
+
+**D18:** parámetros numéricos nuevos 0 (0,3, u, las fuerzas y la frontera ya existen); Componentes y estrategias nuevas 0; un método nuevo en `Definicion` (`agotable_para`); tres interruptores de ablación. **Rasgo del arquetipo:** ninguno (C.1).
+
+**Tiempo hasta la siguiente comida (decisión 4):** «tras reponerse» = el bocado anterior en ese mismo arbusto lo dejó vacío. Bocados seguidos en un arbusto que no se vacía son la misma visita y no cuentan. Sustituye a la definición por mancha agotada, que no daba datos (A.2); el campo del registro conserva su nombre (`tiempos_siguiente_comida`).
 
 ## Semillas
 
