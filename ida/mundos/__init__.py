@@ -9,6 +9,7 @@ MUNDOS = {
     "minigrid": "ida.mundos.minigrid:MundoMiniGrid",
     "camara": "ida.mundos.camara:MundoCamara",
     "pradera": "ida.mundos.pradera:MundoPradera",
+    "minihack": "ida.mundos.minihack:MundoMiniHack",
 }
 
 

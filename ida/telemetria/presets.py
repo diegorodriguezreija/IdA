@@ -32,6 +32,8 @@ OPTIMO_POR_MUNDO: Dict[str, Dict[str, float]] = {
     "camara": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
     # La pradera (fase 2): el arquetipo con el que se mide (Equilibrado).
     "pradera": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
+    # MiniHack (encargo 63): el arquetipo con el que se mide (Equilibrado, herramientas/evaluar_minihack.py).
+    "minihack": {"apertura": 0.50, "responsabilidad": 0.50, "neuroticismo": 0.50, "extraversion": 0.50, "umbral_miedo": 0.60},
 }
 
 PRESETS: List[Dict[str, Any]] = [

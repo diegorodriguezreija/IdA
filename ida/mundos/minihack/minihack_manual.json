@@ -1,0 +1,61 @@
+{
+  "nombre": "estricto",
+  "fuentes": {
+    "documentacion": "Documentación oficial de MiniHack (minihack 1.0.2), https://minihack.readthedocs.io/en/latest/envs/navigation/ (páginas room.html, keyroom.html y memento.html), consultada el 22/12/2026. Cada cita es literal; las páginas no traen la cadena en el paquete, así que no se verifica con el código instalado."
+  },
+  "nota_d19": "No se declara nada de los monstruos: la documentación de Room solo dice que se añaden («by introducing monsters») y que se les puede atacar («The agent can attack monsters by moving towards them when located in an adjacent grid cell.»); no dice que dañen. Sin cita literal, no se declara (D19).",
+  "hechos": [
+    {
+      "id": "M01",
+      "tipo": "meta",
+      "clase": "tarea",
+      "verbo": "COMER",
+      "objetivo": "escalera",
+      "cita": "These tasks are set in a single square room, where the goal is to reach the staircase down.",
+      "lugar": "https://minihack.readthedocs.io/en/latest/envs/navigation/room.html (Room)",
+      "cita_2": "reaching the staircase down within the locked room.",
+      "lugar_2": "https://minihack.readthedocs.io/en/latest/envs/navigation/keyroom.html (KeyRoom)",
+      "nota": "Llegar a la escalera es entrar en su casilla; se expresa con COMER, como llegar a la meta en MiniGrid (el verbo con el que el cuerpo entra en la casilla de una cosa). Sin necesidad: ninguna de blstats la sacia; la persigue la intención «progresar» del Perfil."
+    },
+    {
+      "id": "R01",
+      "tipo": "requisito",
+      "clase": "tarea",
+      "verbo": "USAR",
+      "objetivo": "puerta",
+      "requiere_inventario": {
+        "llave": null
+      },
+      "requiere_cerca": [
+        "puerta"
+      ],
+      "cita": "These tasks require the agent to pickup a key, navigate to a door, and use the key to unlock the door,",
+      "lugar": "https://minihack.readthedocs.io/en/latest/envs/navigation/keyroom.html (KeyRoom)"
+    },
+    {
+      "id": "R02",
+      "tipo": "requisito",
+      "clase": "tarea",
+      "verbo": "COGER",
+      "objetivo": "llave",
+      "efecto": {
+        "llave": 1
+      },
+      "cita": "These tasks require the agent to pickup a key, navigate to a door, and use the key to unlock the door,",
+      "lugar": "https://minihack.readthedocs.io/en/latest/envs/navigation/keyroom.html (KeyRoom)"
+    },
+    {
+      "id": "P01",
+      "tipo": "proposicion",
+      "clase": "invariante",
+      "sujeto": "trampa",
+      "relacion": "PELIGROSO",
+      "veredicto": "afirma",
+      "cita": "All other directions lead to failure through a invisible trap that terminates the episode when activated.",
+      "lugar": "https://minihack.readthedocs.io/en/latest/envs/navigation/memento.html (Memento)"
+    }
+  ],
+  "inventario": [
+    "llave"
+  ]
+}
