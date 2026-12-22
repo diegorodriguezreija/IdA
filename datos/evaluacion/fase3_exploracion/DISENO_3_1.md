@@ -35,6 +35,8 @@
 | `P_GIRO_M3` | `0,15` | Probabilidad de cambio de rumbo en M3 (caminata aleatoria correlacionada, recorrido medio libre ~6,7 pasos). No existe en IdA. **Honestidad:** elegido como persistencia direccional intermedia entre M1 y M4; sin más derivación exacta que «parece razonable». |
 | `P_GIRO_M4` | `0,05` | Probabilidad de cambio de rumbo en M4 (dispersión casi balística, recorrido medio libre ~20 pasos). No existe en IdA. **Honestidad:** elegido ~3 veces menor que `P_GIRO_M3` para separar claramente dispersión de excursión; sin más derivación exacta que «parece razonable». |
 
+> Los seis parámetros del 3.1 (`W_ARS`, `L_BUCLE` y las cuatro probabilidades de giro) quedan fijados tal como están antes de medir. Si la puerta del 3.1 falla, no se retocan para volver a medir: cambiarlos cuenta como la segunda y última iteración del paso, con su diseño escrito antes.
+
 ### 1.3. Azar sembrado y repetibilidad
 
 Comprobado en `ida/sistemas/exploracion.py`: el módulo **no importa `random`**; todas las probabilidades de giro y desempates usan exclusivamente `ctx.azar.probabilidad(...)` y `ctx.azar.eleccion(...)`, garantizando vidas 100 % repetibles por semilla (verificado en `tests/test_exploracion_modos.py::test_determinismo_azar_sembrado`).
