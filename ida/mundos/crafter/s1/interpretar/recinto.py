@@ -452,7 +452,7 @@ class Recinto(Componente):
         hogar = pos_de(ctx.memoria.hogar()) if ctx.perfil.hogar else None
         dentro = recinto_actual(modelo, aqui)
         carga: Dict[str, Any] = {"dentro": dentro is not None, "interior": list(dentro or ()), "coste": None, "confianza": 0.0,
-                                 "accion": None, "explicacion": "", "abrir": [], "requiere": {}}
+                                 "accion": None, "explicacion": "", "abrir": [], "requiere": {}, "necesita": {}}
         if dentro is not None:
             if ctx.perfil.hogar:
                 ctx.memoria.recordar_lugar(ctx.ubicacion(), 1.0, autor=type(self).__name__)
@@ -467,12 +467,34 @@ class Recinto(Componente):
             accion = self._primera(modelo, sitio, aqui, previo)
             if accion is not None:
                 carga.update(coste=round(sitio.coste, 2), confianza=round(self._confianza(ctx, modelo, sitio), 4), accion=accion,
-                             interior=list(sitio.interior), explicacion=self._explicar(sitio, accion))
+                             interior=list(sitio.interior), explicacion=self._explicar(sitio, accion),
+                             necesita=self._necesita(modelo, sitio))
         elif sitio is None:
             if ctx.latido - self._ultimo_requisitos >= CADA_EVALUACION:     # sin elección, tampoco se rehace antes
                 self._sel_requisitos = self._requisitos(ctx, modelo, aqui, cara, dist, previo, hogar)
             carga.update(self._sel_requisitos or {})
         self.registrar(ctx, self.pieza(ctx, "recinto", arousal=0.0, carga=carga))
+
+    @staticmethod
+    def _necesita(modelo: Modelo, sitio: Sitio) -> Dict[str, float]:
+        """Material total necesario para completar ``sitio`` (cierres de sus accesos y herramientas para cavar),
+        independientemente de si ya se lleva en el inventario (encargo 64, parte B)."""
+        necesita: Dict[str, float] = {}
+        for p in sorted(sitio.accesos):
+            c = modelo.cerrador_para(p)
+            if c is None and modelo.cerradores:
+                clase = modelo.casillas.get(p)
+                c = next((x for x in modelo.cerradores if clase not in x.no_sirve), None)
+            if c is not None:
+                for k, n in c.requiere:
+                    necesita[k] = necesita.get(k, 0.0) + float(n)
+        for p in sitio.excavar:
+            clase = modelo.casillas.get(p)
+            r = modelo.req.requisitos.get((Verbo.COGER, clase)) if clase is not None else None
+            if r is not None:
+                for k, cant in r.requiere_inventario.items():
+                    necesita[k] = max(necesita.get(k, 0.0), float(max(1, cant or 1)))
+        return necesita
 
     def _coste_objeto(self, ctx: Contexto, objeto: str, inv: Dict[str, float], cache: Dict[str, Optional[float]]) -> Optional[float]:
         """Pasos estimados por el planificador del paso 5 para tener una unidad más de ``objeto`` (None si nada lo da)."""
@@ -547,7 +569,8 @@ class Recinto(Componente):
         donde = "+".join(f"{x},{y}" for x, y in s.interior)
         pide = ", ".join(f"{k} {n:g}" for k, n in sorted(requiere.items()))
         confianza = self._confianza(ctx, previsto, s)
-        return {"coste": round(s.coste, 2), "confianza": round(confianza, 4), "interior": list(s.interior), "requiere": requiere,
+        return {"coste": round(s.coste, 2), "confianza": round(confianza, 4), "interior": list(s.interior),
+                "requiere": requiere, "necesita": dict(requiere),
                 "explicacion": f"conseguir {pide} · sitio {donde} · cavar {len(s.excavar)}, cerrar {len(s.accesos)}, coste {s.coste:.0f}"}
 
     def _elegir(self, ctx: Contexto, modelo: Modelo, aqui: Pos, cara: Optional[Pos], dist: Dict[Pos, int],

@@ -21,6 +21,7 @@ DEFICIT_EMERGENCIA = 0.90       # umbral unificado de emergencia fisiológica cr
 SIN_INERCIA_TENDENCIA = True    # (a) defecto general: la tendencia no arrastra inercia de signo contrario
 TENDENCIA_RAPIDA_SUBIDA = True  # (b) asimetría biológica general: detectar antes lo que empeora (10 vs 50)
 ANTICIPAR_COBIJO = True         # interruptor de ablación para anticipar cobijo y no silenciar Proteger.pedir
+RESERVAR_NECESARIO = True       # v3 (encargo 64, parte B): mantener la reserva del material necesario para cerrar mientras cobijo > 0
 # Encargo 49 (conducta/huir-valor): entre salidas igual de seguras, desempatar por valoración y novedad.
 # Con False, reproduce exactamente el orden de percepción de main (ablación / equivalencia).
 DESEMPATAR_SALIDA = True

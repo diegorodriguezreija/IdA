@@ -194,6 +194,7 @@ class DiagnosticosCrafter:
         self._rec_ultimo_pendiente: Optional[int] = None
         self._rec_salidas: List[Dict[str, Any]] = []
         self._rec_latidos_peticion_antes_150: int = 0
+        self._rec_cerrado_antes_noche: bool = False
 
     def _pos(self) -> Tuple[int, int]:
         p = self.m.jugador.pos
@@ -269,6 +270,8 @@ class DiagnosticosCrafter:
             self._rec_sitio_15_atardecer = coste is not None and float(coste) <= 15.0
         if dentro:
             self._rec_ultimo_pendiente = 0
+            if t < 150:
+                self._rec_cerrado_antes_noche = True
         elif requiere:
             self._rec_ultimo_pendiente = sum(int(v) for v in requiere.values())
         elif coste is not None:
@@ -362,6 +365,7 @@ class DiagnosticosCrafter:
                 "sitio_valido_15_al_atardecer": self._rec_sitio_15_atardecer,
                 "accesos_por_cerrar_al_morir": self._rec_ultimo_pendiente,
                 "latidos_peticion_proteger_antes_150": self._rec_latidos_peticion_antes_150,
+                "recinto_cerrado_antes_noche": self._rec_cerrado_antes_noche,
                 "salidas_recinto": salidas,
             }
         return salida

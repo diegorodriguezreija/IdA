@@ -62,7 +62,10 @@ class Proteger(ConPropuestas):
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         r = recinto(ctx)
-        return r is not None and (bool(r.carga["dentro"]) or r.carga["accion"] is not None or bool(r.carga.get("requiere")))
+        if r is None:
+            return False
+        return (bool(r.carga["dentro"]) or r.carga["accion"] is not None or bool(r.carga.get("requiere"))
+                or (s1_comun.RESERVAR_NECESARIO and bool(r.carga.get("necesita"))))
 
     @staticmethod
     def _cede(ctx: Contexto) -> bool:
@@ -75,16 +78,26 @@ class Proteger(ConPropuestas):
     def pedir(self, ctx: Contexto, estrategia: Pieza) -> List[Dict[str, Any]]:
         """Metas instrumentales: si el mejor sitio necesita algo que no se tiene (``requiere`` del recinto), se pide al
         planificador con urgencia = intensidad anticipada del cobijo. Con ``ANTICIPAR_COBIJO``, no se silencia por
-        necesidades moderadas (el Tribunal arbitra); solo cede ante peligro (``_cede``) o emergencia vital (>= 0,80)."""
+        necesidades moderadas (el Tribunal arbitra); solo cede ante peligro (``_cede``) o emergencia vital (>= 0,90).
+        Con ``RESERVAR_NECESARIO`` (v3), mantiene además la reserva del material necesario para cerrar (``necesita``)
+        mientras ``cobijo > 0`` para que las metas libres de progreso no lo gasten antes de cerrar."""
         r = recinto(ctx)
-        if r is None or r.carga["dentro"] or not r.carga.get("requiere"):
+        if r is None or r.carga["dentro"]:
             return []
         cobijo, _, otras = self._intensidades(ctx)
-        bloqueado = (otras >= s1_comun.DEFICIT_EMERGENCIA) if s1_comun.ANTICIPAR_COBIJO else (otras > cobijo)
-        if bloqueado or self._cede(ctx):
+        req = r.carga.get("requiere") or {}
+        nec = (r.carga.get("necesita") or {}) if (s1_comun.RESERVAR_NECESARIO and cobijo > 0.0) else {}
+        if not req and not nec:
             return []
+        bloqueado = (otras >= s1_comun.DEFICIT_EMERGENCIA) if s1_comun.ANTICIPAR_COBIJO else (otras > cobijo)
+        pedidas: Dict[str, float] = {}
+        if req and not (bloqueado or self._cede(ctx)):
+            for k, n in req.items():
+                pedidas[k] = max(pedidas.get(k, 0.0), float(n))
+        for k, n in nec.items():
+            pedidas[k] = max(pedidas.get(k, 0.0), float(n))
         return [{"objeto": k, "cantidad": n, "urgencia": cobijo, "motivo": f"proteger: {r.carga['explicacion']}"}
-                for k, n in sorted(r.carga["requiere"].items())]
+                for k, n in sorted(pedidas.items())]
 
     @staticmethod
     def _intensidades(ctx: Contexto) -> Tuple[float, str, float]:

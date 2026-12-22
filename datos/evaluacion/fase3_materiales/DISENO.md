@@ -213,3 +213,47 @@ activa, gana 17 de 26 latidos; los otros 9 son reflejo de sobresalto o hambre/se
   `RESERVAR_PEDIDO` impida que las metas libres de `progresar` consuman la piedra ya reunida en `make_stone_pickaxe` o
   `place_stone` antes de cerrar el recinto. Solo después de cerrar esa fuga tiene sentido evaluar si hace falta buscar
   piedra cuando está a > 15 casillas.
+
+---
+
+## 8. Diagnóstico de fuga (B.0), arreglo mínimo v3 y puerta (encargo 64, parte B)
+
+> Fecha: 22/12/2026. Instrumentación de solo lectura sobre las 20 vidas de Crafter (semilla 31, `--sin-herencia
+> --plazo-logico 40`, hasta el paso 160), registrando cada latido en que `inv["stone"]` baja antes del paso 150.
+
+### 8.1. Diagnóstico B.0: quién gasta la piedra antes del paso 150
+
+- De las 20 vidas, **11** pican piedra antes del paso 150; **7** llegan con `stone > 0` al paso 150 y **4** llegan con
+  `stone == 0` (todas con `dentro == False` en el paso 150).
+- En total hay **30 eventos de gasto de piedra** antes del paso 150 (**39 piedras gastadas**):
+  - **`S3:perseguir_metas:progresar`:** **24 latidos (80,0 %)**, **33 piedras (84,6 %)**: `place_stone` (10 latidos,
+    10 piedras), `place_furnace` (3 latidos, 12 piedras), `make_stone_pickaxe` (7 latidos, 7 piedras) y
+    `make_stone_sword` (4 latidos, 4 piedras).
+  - **`S1:proteger:cobijo` (`place_stone` cerrando):** **6 latidos (20,0 %)**, **6 piedras (15,4 %)**.
+- **Prueba directa de la fuga:** en **30 de 30 eventos (100 %)** `Peticion("stone")` estaba **vacía** (`pet={}`),
+  porque `Recinto.requiere` solo contiene lo que *falta* respecto al inventario. En las 4 vidas que picaron piedra y
+  llegaron con 0 al paso 150, el 100 % del gasto fue de `PerseguirMetas` (`progresar`).
+
+### 8.2. Arreglo mínimo v3 (`RESERVAR_NECESARIO = True`)
+
+- **`Recinto` (`ida/mundos/crafter/s1/interpretar/recinto.py`):** expone `necesita` (material total necesario para
+  cerrar los accesos y cavar el sitio elegido, no solo el faltante en `requiere`).
+- **`Proteger` (`ida/s1/reaccionar/estrategias/proteger.py`, interruptor `ida.s1.comun.RESERVAR_NECESARIO = True`):**
+  mientras `not dentro` y `cobijo > 0`, emite también las piezas `Peticion` de `necesita`. Como `PerseguirMetas._peticiones`
+  solo busca objetos con `inv < cantidad` y `RESERVAR_PEDIDO` resta todas las `Peticion` activas de `inv_progreso`, el
+  material necesario queda reservado frente a `progresar` sin añadir lógica nueva en S3.
+- **Sobriedad (D18) y pureza (D20):** 0 Componentes nuevos, 0 estrategias nuevas, 0 piezas propias de mundo nuevas,
+  0 parámetros numéricos nuevos; 1 interruptor nuevo (`RESERVAR_NECESARIO`). Identidad intacta en todos los mundos sin
+  `Proteger` (MiniGrid, laboratorio, pradera 1 y 2, ajedrez, Snake, mínimo, archivos).
+
+### 8.3. Puerta fijada antes de medir (primera etapa barata, reglas del 22/12/2026)
+
+- **Crafter (semillas 31–33, 20 000 pasos/semilla, `--sin-herencia --plazo-logico 40`, `REGISTRAR_RECINTO = True`,
+  0 cortados, en número absoluto):**
+  1. **Vidas con piedra al atardecer (`piedras_paso_150 > 0`):** mayor en número absoluto que `main`.
+  2. **Recintos cerrados antes de la noche (`recinto_cerrado_antes_noche == True`, medida del resultado):** mayor en
+     número absoluto que `main`.
+  3. **Como información (no bloquean la etapa barata, pero se informan siempre):** muertes por zombi en la primera noche
+     (pasos 150–270), vida (Hodges–Lehmann), logros (D17 con Holm) y **Score de Crafter con su IC 95 %**.
+- **Equivalencia:** `EQUIVALENCIA: OK` con los 6 interruptores en `False` (`SIN_INERCIA_TENDENCIA`,
+  `TENDENCIA_RAPIDA_SUBIDA`, `ANTICIPAR_COBIJO`, `PRIORIZAR_PETICIONES`, `RESERVAR_PEDIDO`, `RESERVAR_NECESARIO`).

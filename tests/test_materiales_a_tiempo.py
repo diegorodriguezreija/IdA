@@ -324,3 +324,57 @@ def test_perseguir_metas_reserva_inventario_pedido() -> None:
     assert any(p.objetivo == "hacer_pico_piedra" for p in props_exc)
 
 
+def test_fuga_piedra_al_vaciarse_requiere_se_evita_con_reserva_necesario() -> None:
+    """Reproduce la fuga de B.0: IdA consigue piedra para cerrar (``requiere`` queda vacío,
+    ``necesita`` sigue pidiendo ``piedra: 1``) con ``cobijo > 0``. Sin el arreglo, ``Proteger.pedir``
+    devuelve vacío y ``PerseguirMetas`` gasta la piedra en ``hacer_pico_piedra``; con
+    ``RESERVAR_NECESARIO = True``, ``Proteger`` mantiene la reserva y ``progresar`` no la gasta."""
+    from ida.s3.reaccionar.estrategias.perseguir_metas import PerseguirMetas
+
+    def _correr(inv: dict[str, float]) -> list[object]:
+        ctx = _ctx_metas_con_peticion(inv=inv, peticiones={})
+        ctx.onda.registrar(
+            "Recinto",
+            Pieza(
+                id="recinto",
+                tipo="Recinto",
+                carga={
+                    "dentro": False,
+                    "coste": 3.0,
+                    "accion": ("usar", "cerrar"),
+                    "explicacion": "cerrar sitio",
+                    "requiere": {},
+                    "necesita": {"piedra": 1.0},
+                },
+            ),
+        )
+        ctx.onda.reactiva.ef["Impulso"] = {
+            "cobijo": Pieza(id="cobijo", tipo="Impulso", carga={"intensidad": 0.25, "deficit": 0.10, "rasgo": None}),
+        }
+        est_prot = Proteger()
+        pets = est_prot.pedir(ctx, Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"}))
+        for p in pets:
+            obj = str(p["objeto"])
+            ctx.onda.registrar("Peticion", Pieza(id=f"peticion:{obj}", tipo="Peticion", arousal=float(p["urgencia"]), carga=p))
+        est_meta = PerseguirMetas()
+        return list(est_meta.actuar(ctx, Pieza(id="e_meta", tipo="Estrategia", carga={"impulso": "progresar"})))
+
+    # Con el arreglo activo: piedra=1 queda reservada y progresar NO propone hacer_pico_piedra
+    props_on = _correr({"piedra": 1.0})
+    assert all(getattr(p, "objetivo", "") != "hacer_pico_piedra" for p in props_on)
+
+    # Con piedra=2 (1 reservada + 1 excedente): sí puede usar el excedente
+    props_exc = _correr({"piedra": 2.0})
+    assert any(getattr(p, "objetivo", "") == "hacer_pico_piedra" for p in props_exc)
+
+    # Con RESERVAR_NECESARIO apagado: se reproduce la fuga (progresar gasta la piedra)
+    prev = s1_comun.RESERVAR_NECESARIO
+    try:
+        s1_comun.RESERVAR_NECESARIO = False
+        props_off = _correr({"piedra": 1.0})
+        assert any(getattr(p, "objetivo", "") == "hacer_pico_piedra" for p in props_off)
+    finally:
+        s1_comun.RESERVAR_NECESARIO = prev
+
+
+
