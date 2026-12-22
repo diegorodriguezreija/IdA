@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import io
 import json
 import random
@@ -12,10 +13,22 @@ import numpy as np
 import pytest
 
 from herramientas.arnes.cli import cmd_aceptar, cmd_comprobar, cmd_ejecutar, cmd_estado, cmd_probar, cmd_proteger
-from herramientas.arnes.comprobar import fallo_solo_minimo_o_archivos
-from herramientas.arnes.config import ErrorConfiguracion, cargar_paradas, validar_semillas
+from herramientas.arnes.comprobar import (
+    TAREA_DETERMINISMO,
+    _nucleo_para_determinismo,
+    comprobar_determinismo_vida,
+    fallo_solo_minimo_o_archivos,
+    tests_para_comprobar as obtener_tests_comprobar,
+)
+from herramientas.arnes.config import (
+    ErrorConfiguracion,
+    cargar_paradas,
+    dir_estado_defecto,
+    tareas_de_hito,
+    validar_semillas,
+)
 from herramientas.arnes.estadistica import evaluar_veredicto, ic95_emparejado
-from herramientas.arnes.estado import cargar_estado, leer_bitacora
+from herramientas.arnes.estado import cargar_estado, estado_de_hito, leer_bitacora
 from herramientas.arnes.integridad import (
     escribir_hash_retenidas,
     generar_protegidos,
@@ -24,7 +37,14 @@ from herramientas.arnes.integridad import (
     sha256_codigo,
     verificar_protegidos,
 )
-from herramientas.arnes.medicion import LatidoCortadoError, NucleoNoDisponibleError, medir_pradera1, medir_tarea, preparar_perfil
+from herramientas.arnes.medicion import (
+    LatidoCortadoError,
+    NucleoNoDisponibleError,
+    medir_pradera1,
+    medir_tarea,
+    preparar_perfil,
+    trazas_peor_tarea,
+)
 from ida.nucleo.mundo import Perfil
 
 
@@ -141,7 +161,7 @@ def _crear_repo_falso(tmp_path: Path) -> Dict[str, Path]:
     prot = raiz / "docs" / "arnes" / "protegidos.sha256"
     generar_protegidos(raiz, prot)
 
-    dir_estado = raiz / "docs" / "arnes"
+    dir_estado = tmp_path / "tmp" / "arnes"
     guardar_sello(dir_estado, sha256=sha256_codigo(raiz), completo=True, checks={"ok": True}, ok=True)
 
     return {
@@ -149,6 +169,7 @@ def _crear_repo_falso(tmp_path: Path) -> Dict[str, Path]:
         "paradas": paradas_dst,
         "protegidos": prot,
         "dir_estado": dir_estado,
+        "dir_tmp": tmp_path / "tmp",
     }
 
 
@@ -159,7 +180,7 @@ def _simular_tasa_acepta(
     n_sims: int = 200,
     semilla: int = 2026,
     sd_linaje: float = 0.0,
-    n_linajes_grupo: int = 10,
+    n_linajes_grupo: int = 30,
     vidas_deciden: int = 20,
 ) -> float:
     """Simula ``n_sims`` comparaciones emparejadas por linaje en 2 grupos y devuelve % de ACEPTA como ``mejora``."""
@@ -409,6 +430,7 @@ def test_puerta_4_semillas_prohibidas_y_aislamiento(tmp_path: Path) -> None:
         "hito1",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
+        dir_tmp=env["dir_tmp"],
         corredor_vida=_fabricar_corredor({"*": 0.5}, semillas_vistas=vistas_probar),
         n_linajes=2,
         n_vidas=10,
@@ -484,6 +506,23 @@ def test_puerta_6_retenidas_cuatro_reglas(tmp_path: Path, monkeypatch: pytest.Mo
     sha_ret = env["raiz"] / "docs" / "arnes" / "retenidas.sha256"
     escribir_hash_retenidas(ruta_ret, sha_ret)
 
+    # Primero alcanzar HITO en hito1 (precondición de aceptar)
+    rc_hito = cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito previo",
+        espera="hito",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+    assert rc_hito == 0
+    assert cargar_estado(env["dir_estado"])["ultimo_veredicto"] == "HITO"
+
     # 6.1 aceptar se niega sin IDA_RETENIDAS
     monkeypatch.delenv("IDA_RETENIDAS", raising=False)
     buf_sin = io.StringIO()
@@ -491,8 +530,10 @@ def test_puerta_6_retenidas_cuatro_reglas(tmp_path: Path, monkeypatch: pytest.Mo
         "hito1",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
         ruta_retenidas_sha=sha_ret,
         dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
         corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
         salida=buf_sin,
     )
@@ -508,8 +549,10 @@ def test_puerta_6_retenidas_cuatro_reglas(tmp_path: Path, monkeypatch: pytest.Mo
         "hito1",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
         ruta_retenidas_sha=sha_malo,
         dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
         corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
         salida=buf_hash,
     )
@@ -522,8 +565,10 @@ def test_puerta_6_retenidas_cuatro_reglas(tmp_path: Path, monkeypatch: pytest.Mo
         "hito1",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
         ruta_retenidas_sha=sha_ret,
         dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
         corredor_vida=_fabricar_corredor({"*": 0.98}, prob_ablacion={"*": 0.20}),
         salida=buf_ok,
     )
@@ -543,14 +588,15 @@ def test_puerta_6_retenidas_cuatro_reglas(tmp_path: Path, monkeypatch: pytest.Mo
     buf_ej = io.StringIO()
     rc_ej = cmd_ejecutar(
         "hito1",
-        tipo="mejora",
+        tipo="pieza",
         hipotesis="no lee retenidas",
         espera="ok",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
         ruta_protegidos=env["protegidos"],
         dir_estado=env["dir_estado"],
-        corredor_vida=_fabricar_corredor({"*": 0.60}),
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
         salida=buf_ej,
     )
     assert rc_ej == 0
@@ -690,8 +736,10 @@ def test_puerta_8_refutacion_fallida_revierte_sin_cifras(tmp_path: Path, monkeyp
         "hito1",
         raiz=env["raiz"],
         ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
         ruta_retenidas_sha=sha_ret,
         dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
         corredor_vida=_fabricar_corredor({"*": 0.40}, prob_ablacion={"*": 0.40}),
         salida=buf,
     )
@@ -825,3 +873,524 @@ def test_proteger_recalcula_protegidos_sha256(tmp_path: Path) -> None:
 
     ok_despues, errs = verificar_protegidos(env["raiz"], env["protegidos"])
     assert ok_despues is True and errs == []
+
+
+# --- Encargo 67-B: tests de los puntos 1 a 9 ---------------------------------
+
+
+def _preparar_retenidas_prueba(tmp_path: Path, env: Dict[str, Path], monkeypatch: pytest.MonkeyPatch) -> Path:
+    priv_dir = tmp_path / "priv_67b"
+    priv_dir.mkdir(exist_ok=True)
+    ruta_ret = priv_dir / "retenidas_67b.toml"
+    ruta_ret.write_text(
+        'sal = "abcdef0123456789abcdef0123456789"\n'
+        "grupos = [34, 35]\n"
+        'tareas = ["MiniGrid-DoorKey-5x5-v0"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    sha_ret = env["raiz"] / "docs" / "arnes" / "retenidas.sha256"
+    escribir_hash_retenidas(ruta_ret, sha_ret)
+    monkeypatch.setenv("IDA_RETENIDAS", str(ruta_ret))
+    return sha_ret
+
+
+def test_67b_1_contadores_por_hito_y_requisito_confirmado(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+
+    # Ejecutar hito2 sin hito1 CONFIRMADO -> sale con 2 sin medir
+    llamadas = {"n": 0}
+
+    def contar(*args: Any, **kwargs: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        llamadas["n"] += 1
+        return _fabricar_corredor({"*": 0.99})(*args, **kwargs)
+
+    rc_bloq = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="sin hito1",
+        espera="para",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=contar,
+        salida=io.StringIO(),
+    )
+    assert rc_bloq == 2
+    assert llamadas["n"] == 0
+
+    # Alcanzar y confirmar hito1 (2 vueltas: 1 referencia + 1 HITO)
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="ref",
+        espera="50%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.50}),
+        salida=io.StringIO(),
+    )
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito1",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+    rc_conf = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
+        salida=io.StringIO(),
+    )
+    assert rc_conf == 0
+
+    # Medir hito2 y luego volver a hito1: los contadores de hito1 NO se ponen a cero
+    rc_h2 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="ref h2",
+        espera="ok",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.50, "MiniHack-Room-Monster-15x15-v0": 0.50}),
+        salida=io.StringIO(),
+    )
+    assert rc_h2 == 0
+    est_h1_tras_h2 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito1")
+    assert est_h1_tras_h2["vueltas_gastadas"] == 2
+
+    cmd_ejecutar(
+        "hito1",
+        tipo="pieza",
+        hipotesis="vuelta 3 en hito1",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+    est = cargar_estado(env["dir_estado"])
+    assert estado_de_hito(est, "hito1")["vueltas_gastadas"] == 3
+    assert estado_de_hito(est, "hito2")["vueltas_gastadas"] == 1
+
+
+def test_67b_2_regresion_en_primera_medida_del_hito(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+
+    # Confirmar hito1 con KeyRoom al 99 %
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito1",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+    assert (
+        cmd_aceptar(
+            "hito1",
+            raiz=env["raiz"],
+            ruta_paradas=env["paradas"],
+            ruta_protegidos=env["protegidos"],
+            ruta_retenidas_sha=sha_ret,
+            dir_estado=env["dir_estado"],
+            dir_tmp=env["dir_tmp"],
+            corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
+            salida=io.StringIO(),
+        )
+        == 0
+    )
+
+    # Primera medida de hito2: tareas de hito2 al 99 %, pero KeyRoom cae de 99 a 10 % -> REVIERTE
+    rc_h2 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="hito2 con regresion",
+        espera="revierte",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor(
+            {"*": 0.99, "MiniHack-KeyRoom-S5-v0": 0.10},
+            prob_ablacion={"*": 0.10},
+            pasos_pradera={"v2": 700.0, "actual": 670.0},
+        ),
+        cronometrar_pradera=False,
+        salida=io.StringIO(),
+    )
+    assert rc_h2 == 1
+    est_h2 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_h2["ultimo_veredicto"] == "REVIERTE"
+    assert est_h2["mejor"] is None
+
+
+def test_67b_3_trazas_linaje_60_vidas_con_herencia_y_3_ultimas() -> None:
+    legados_recibidos: List[int] = []
+
+    def corredor_linaje(
+        tarea: str,
+        semilla_vida: int,
+        idx_linaje: int,
+        num_vida: int,
+        grupo: int,
+        nucleo: str,
+        ablaciones: Tuple[str, ...],
+        plazo_logico: float,
+        legado: Dict[str, Any],
+        grabar_actos: bool,
+    ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        gen = int(legado.get("gen", 0))
+        legados_recibidos.append(gen)
+        return (
+            {
+                "exito": False,
+                "causa_fin": "tiempo",
+                "actos": ["MOVER(norte)", "USAR(puerta)"],
+            },
+            {"gen": gen + 1},
+        )
+
+    fallos = trazas_peor_tarea("MiniGrid-DoorKey-8x8-v0", 33, 40.0, corredor_vida=corredor_linaje)
+    assert len(legados_recibidos) == 60
+    assert legados_recibidos[0] == 0 and legados_recibidos[-1] == 59  # herencia activa entre las 60 vidas
+    assert [f["vida"] for f in fallos] == [58, 59, 60]  # las 3 últimas vidas fallidas
+
+
+def test_67b_4_aceptar_exige_protegidos_sello_completo_y_hito(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+    llamadas = {"n": 0}
+
+    def corredor_espia(*args: Any, **kwargs: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        llamadas["n"] += 1
+        return _fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20})(*args, **kwargs)
+
+    # 1. Sin HITO previo -> sale con 2 sin medir
+    rc_sin_hito = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_espia,
+        salida=io.StringIO(),
+    )
+    assert rc_sin_hito == 2 and llamadas["n"] == 0
+
+    # Alcanzar HITO con sello completo
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+
+    # 2. Con sello solo básico (no completo) -> sale con 2 sin medir
+    guardar_sello(env["dir_estado"], sha256=sha256_codigo(env["raiz"]), completo=False, checks={}, ok=True)
+    rc_basico = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_espia,
+        salida=io.StringIO(),
+    )
+    assert rc_basico == 2 and llamadas["n"] == 0
+
+    # 3. Código modificado después del HITO (incluso con sello completo del código nuevo) -> SHA no coincide -> 2 sin medir
+    (env["raiz"] / "ida" / "nucleo" / "core.py").write_text("X = 999\n", encoding="utf-8", newline="\n")
+    guardar_sello(env["dir_estado"], sha256=sha256_codigo(env["raiz"]), completo=True, checks={}, ok=True)
+    rc_sha = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_espia,
+        salida=io.StringIO(),
+    )
+    assert rc_sha == 2 and llamadas["n"] == 0
+
+    # 4. Restaurar core.py y sello completo, pero tocar un protegido -> sale con 2 sin medir
+    (env["raiz"] / "ida" / "nucleo" / "core.py").write_text("X = 1\n", encoding="utf-8", newline="\n")
+    (env["raiz"] / "ida" / "mundos" / "demo" / "mundo.py").write_text("M = 999\n", encoding="utf-8", newline="\n")
+    guardar_sello(env["dir_estado"], sha256=sha256_codigo(env["raiz"]), completo=True, checks={}, ok=True)
+    rc_prot = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_espia,
+        salida=io.StringIO(),
+    )
+    assert rc_prot == 2 and llamadas["n"] == 0
+
+
+def test_67b_5_determinismo_usa_minigrid_hito1_contrato2() -> None:
+    pytest.importorskip("minigrid")
+    assert TAREA_DETERMINISMO in tareas_de_hito(cargar_paradas(), "hito1")
+    assert TAREA_DETERMINISMO.startswith("MiniGrid-")
+
+    @dataclasses.dataclass
+    class PerfilV2:
+        nucleo: str = "actual"
+        nucleo_sin: Tuple[str, ...] = ()
+
+    assert _nucleo_para_determinismo(Perfil()) == "actual"
+    assert _nucleo_para_determinismo(PerfilV2()) == "v2"
+
+    ok, detalle = comprobar_determinismo_vida(plazo_logico=40.0)
+    assert ok is True
+    assert TAREA_DETERMINISMO in detalle
+    assert "contrato=2" in detalle
+
+
+def test_67b_6_comprobar_incluye_tests_nucleo_v2(tmp_path: Path) -> None:
+    env = _crear_repo_falso(tmp_path)
+    (env["raiz"] / "tests" / "test_nucleo_v2_basico.py").write_text("def test_v2():\n    assert True\n", encoding="utf-8")
+
+    lista = obtener_tests_comprobar(env["raiz"])
+    assert "tests/test_nucleo_v2_basico.py" in lista
+
+    cmds_vistos: List[List[str]] = []
+
+    def fake_cmd(cmd: List[str], cwd: Path) -> Tuple[int, str]:
+        cmds_vistos.append(list(cmd))
+        return 0, "OK"
+
+    rc = cmd_comprobar(
+        raiz=env["raiz"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        completo=False,
+        corredor_cmd=fake_cmd,
+        salida=io.StringIO(),
+    )
+    assert rc == 0
+    assert any("tests/test_nucleo_v2_basico.py" in c for c in cmds_vistos)
+
+
+def test_67b_7_turno_ocupado_en_probar_trazas_y_aceptar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+    ocupado = env["dir_tmp"] / "OCUPADO.txt"
+
+    def corredor_verifica_turno(*args: Any, **kwargs: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        assert ocupado.exists(), "OCUPADO.txt debe estar activo durante la medición y las trazas"
+        return _fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20})(*args, **kwargs)
+
+    # 1. probar toma y libera OCUPADO.txt
+    assert not ocupado.exists()
+    cmd_probar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        dir_tmp=env["dir_tmp"],
+        n_linajes=1,
+        n_vidas=5,
+        corredor_vida=corredor_verifica_turno,
+        usar_turno=True,
+        salida=io.StringIO(),
+    )
+    assert not ocupado.exists()
+
+    # 2. ejecutar (incluidas trazas) toma y libera OCUPADO.txt
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="turno",
+        espera="hito",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_verifica_turno,
+        usar_turno=True,
+        salida=io.StringIO(),
+    )
+    assert not ocupado.exists()
+
+    # 3. aceptar toma y libera OCUPADO.txt
+    rc_ac = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_verifica_turno,
+        usar_turno=True,
+        salida=io.StringIO(),
+    )
+    assert rc_ac == 0
+    assert not ocupado.exists()
+
+    # 4. Si algo falla en mitad de probar, OCUPADO.txt también se libera
+    def corredor_explota(*args: Any, **kwargs: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        assert ocupado.exists()
+        raise RuntimeError("fallo simulado")
+
+    with pytest.raises(RuntimeError, match="fallo simulado"):
+        cmd_probar(
+            "hito1",
+            raiz=env["raiz"],
+            ruta_paradas=env["paradas"],
+            dir_tmp=env["dir_tmp"],
+            n_linajes=1,
+            n_vidas=5,
+            corredor_vida=corredor_explota,
+            usar_turno=True,
+            salida=io.StringIO(),
+        )
+    assert not ocupado.exists()
+
+
+def test_67b_8_estado_en_tmp_arnes_y_copia_bitacora_al_confirmar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = _crear_repo_falso(tmp_path)
+    assert dir_estado_defecto(env["raiz"]) == env["raiz"].parent / "tmp" / "arnes"
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito1",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+    bit_docs = env["raiz"] / "docs" / "arnes" / "bitacora.jsonl"
+    assert not bit_docs.exists()
+
+    rc = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
+        salida=io.StringIO(),
+    )
+    assert rc == 0
+    assert bit_docs.exists()
+    assert bit_docs.read_text(encoding="utf-8") == (env["dir_estado"] / "bitacora.jsonl").read_text(encoding="utf-8")
+
+
+def test_67b_9_linajes_30_y_diagnostico_10(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = cargar_paradas()
+    assert int(cfg["comun"]["linajes"]) == 30
+    assert int(cfg["comun"]["linajes_diagnostico"]) == 10
+
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+
+    cmd_ejecutar(
+        "hito1",
+        tipo="mejora",
+        hipotesis="hito1",
+        espera="99%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor({"*": 0.99}),
+        salida=io.StringIO(),
+    )
+
+    linajes_vistos: Dict[Tuple[str, Tuple[str, ...]], set[int]] = {}
+
+    def corredor_cuenta(
+        tarea: str,
+        semilla_vida: int,
+        idx_linaje: int,
+        num_vida: int,
+        grupo: int,
+        nucleo: str,
+        ablaciones: Tuple[str, ...],
+        plazo_logico: float,
+        legado: Dict[str, Any],
+        grabar_actos: bool,
+    ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        linajes_vistos.setdefault((tarea, ablaciones), set()).add(idx_linaje)
+        return _fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20})(
+            tarea, semilla_vida, idx_linaje, num_vida, grupo, nucleo, ablaciones, plazo_logico, legado, grabar_actos
+        )
+
+    rc = cmd_aceptar(
+        "hito1",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        ruta_retenidas_sha=sha_ret,
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=corredor_cuenta,
+        salida=io.StringIO(),
+    )
+    assert rc == 0
+    # Tareas del hito1 con núcleo completo: 30 linajes por grupo
+    assert linajes_vistos[("MiniHack-KeyRoom-S5-v0", ())] == set(range(1, 31))
+    # Ablaciones diagnósticas valores, s1, s2, s3: 10 linajes por grupo
+    for abl in ("valores", "s1", "s2", "s3"):
+        assert linajes_vistos[("MiniHack-KeyRoom-S5-v0", (abl,))] == set(range(1, 11))
+    # Retenidas (completo y sin aprender): 10 linajes por grupo
+    assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ())] == set(range(1, 11))
+    assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ("aprender",))] == set(range(1, 11))
