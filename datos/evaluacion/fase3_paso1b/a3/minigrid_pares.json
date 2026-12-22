@@ -1,0 +1,51 @@
+{
+ "MiniGrid-DoorKey-5x5-v0": {
+  "episodios": 100,
+  "exito_rama": 47,
+  "exito_main": 54,
+  "diferencia_puntos": -7.0,
+  "ic95": [
+   -14.0,
+   0.0
+  ],
+  "discordantes_rama_si_main_no": 3,
+  "discordantes_rama_no_main_si": 10,
+  "mcnemar_p": 0.0923,
+  "grupos": {
+   "rama fallo, main fallo | con cara i": 11,
+   "rama fallo, main fallo | idéntico": 15,
+   "rama fallo, main fallo | sin cara i": 17,
+   "rama fallo, main éxito | con cara i": 4,
+   "rama fallo, main éxito | sin cara i": 6,
+   "rama éxito, main fallo | sin cara i": 3,
+   "rama éxito, main éxito | con cara i": 9,
+   "rama éxito, main éxito | idéntico": 21,
+   "rama éxito, main éxito | sin cara i": 14
+  }
+ },
+ "MiniGrid-Unlock-v0": {
+  "episodios": 100,
+  "exito_rama": 41,
+  "exito_main": 48,
+  "diferencia_puntos": -7.0,
+  "ic95": [
+   -17.0,
+   3.0
+  ],
+  "discordantes_rama_si_main_no": 10,
+  "discordantes_rama_no_main_si": 17,
+  "mcnemar_p": 0.2478,
+  "grupos": {
+   "rama fallo, main fallo | con cara i": 28,
+   "rama fallo, main fallo | idéntico": 1,
+   "rama fallo, main fallo | sin cara i": 13,
+   "rama fallo, main éxito | con cara i": 9,
+   "rama fallo, main éxito | sin cara i": 8,
+   "rama éxito, main fallo | con cara i": 4,
+   "rama éxito, main fallo | sin cara i": 6,
+   "rama éxito, main éxito | con cara i": 5,
+   "rama éxito, main éxito | idéntico": 6,
+   "rama éxito, main éxito | sin cara i": 20
+  }
+ }
+}

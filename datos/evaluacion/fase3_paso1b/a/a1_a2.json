@@ -1,0 +1,985 @@
+{
+ "sin": {
+  "vidas": 300,
+  "coinciden": 300,
+  "cortados": 0,
+  "nunca_ve_agua": {
+   "n": 89,
+   "causas": {
+    "sed": 74,
+    "lobo": 15
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 89,
+     "mediana": 15,
+     "q1": 12.0,
+     "q3": 18.0,
+     "media": 15.079
+    },
+    "dist_agua_min": {
+     "n": 89,
+     "mediana": 11,
+     "q1": 9.0,
+     "q3": 15.5,
+     "media": 12.247
+    },
+    "max_neto": {
+     "n": 89,
+     "mediana": 68,
+     "q1": 58.0,
+     "q3": 91.5,
+     "media": 72.618
+    },
+    "neto_100": {
+     "n": 89,
+     "mediana": 46,
+     "q1": 30.0,
+     "q3": 57.5,
+     "media": 43.281
+    },
+    "neto_200": {
+     "n": 89,
+     "mediana": 64,
+     "q1": 49.0,
+     "q3": 87.5,
+     "media": 65.843
+    },
+    "casillas_distintas": {
+     "n": 89,
+     "mediana": 124,
+     "q1": 111.0,
+     "q3": 134.5,
+     "media": 114.596
+    },
+    "frac_repetidos": {
+     "n": 89,
+     "mediana": 0.203,
+     "q1": 0.135,
+     "q3": 0.282,
+     "media": 0.202
+    },
+    "frac_mover_despierta": {
+     "n": 89,
+     "mediana": 0.772,
+     "q1": 0.758,
+     "q3": 0.782,
+     "media": 0.762
+    },
+    "movimientos": {
+     "n": 89,
+     "mediana": 162,
+     "q1": 159.0,
+     "q3": 165.0,
+     "media": 145.978
+    },
+    "despierta": {
+     "n": 89,
+     "mediana": 211,
+     "q1": 211.0,
+     "q3": 211.0,
+     "media": 190
+    },
+    "pasos": {
+     "n": 89,
+     "mediana": 269,
+     "q1": 269.0,
+     "q3": 269.0,
+     "media": 238.36
+    }
+   },
+   "primeros_100": {
+    "casillas": {
+     "n": 77,
+     "mediana": 59,
+     "q1": 50.0,
+     "q3": 63.0,
+     "media": 56.636
+    },
+    "frac_repetidos": {
+     "n": 77,
+     "mediana": 0.108,
+     "q1": 0.023,
+     "q3": 0.231,
+     "media": 0.132
+    }
+   },
+   "primeros_200": {
+    "casillas": {
+     "n": 75,
+     "mediana": 121,
+     "q1": 110.0,
+     "q3": 130.0,
+     "media": 119.347
+    },
+    "frac_repetidos": {
+     "n": 75,
+     "mediana": 0.217,
+     "q1": 0.171,
+     "q3": 0.288,
+     "media": 0.228
+    }
+   },
+   "motivos_sin_nada": {
+    "MOVER: buscar por necesidad": [
+     7343,
+     0.4624
+    ],
+    "MOVER: curiosidad: explorar": [
+     4959,
+     0.3123
+    ],
+    "ESPERAR: sin candidatos": [
+     3573,
+     0.225
+    ],
+    "MOVER: orientación: recordar arbusto_con_bayas": [
+     4,
+     0.0003
+    ]
+   }
+  },
+  "ven_agua": {
+   "n": 211,
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 211,
+     "mediana": 14,
+     "q1": 12.0,
+     "q3": 17.0,
+     "media": 14.469
+    },
+    "dist_agua_min": {
+     "n": 211,
+     "mediana": 1,
+     "q1": 0.0,
+     "q3": 1.0,
+     "media": 0.858
+    },
+    "max_neto": {
+     "n": 211,
+     "mediana": 54,
+     "q1": 38.0,
+     "q3": 75.0,
+     "media": 57.09
+    },
+    "neto_100": {
+     "n": 211,
+     "mediana": 34,
+     "q1": 21.0,
+     "q3": 47.0,
+     "media": 34.161
+    },
+    "neto_200": {
+     "n": 211,
+     "mediana": 45,
+     "q1": 29.0,
+     "q3": 65.0,
+     "media": 48.389
+    },
+    "casillas_distintas": {
+     "n": 211,
+     "mediana": 117,
+     "q1": 72.0,
+     "q3": 136.0,
+     "media": 112.626
+    },
+    "frac_repetidos": {
+     "n": 211,
+     "mediana": 0.294,
+     "q1": 0.166,
+     "q3": 0.583,
+     "media": 0.363
+    },
+    "frac_mover_despierta": {
+     "n": 211,
+     "mediana": 0.766,
+     "q1": 0.702,
+     "q3": 0.786,
+     "media": 0.746
+    },
+    "movimientos": {
+     "n": 211,
+     "mediana": 166,
+     "q1": 160.0,
+     "q3": 257.0,
+     "media": 258.777
+    },
+    "despierta": {
+     "n": 211,
+     "mediana": 211,
+     "q1": 211.0,
+     "q3": 325.0,
+     "media": 343.374
+    },
+    "pasos": {
+     "n": 211,
+     "mediana": 269,
+     "q1": 269.0,
+     "q3": 394.0,
+     "media": 430.261
+    }
+   }
+  },
+  "buscador_mismas_semillas": {
+   "n": 89,
+   "nunca_ve_agua": 8,
+   "causas": {
+    "hambre": 14,
+    "lobo": 50,
+    "null": 18,
+    "sed": 7
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 89,
+     "mediana": 15,
+     "q1": 12.0,
+     "q3": 18.0,
+     "media": 15.079
+    },
+    "dist_agua_min": {
+     "n": 89,
+     "mediana": 1,
+     "q1": 1.0,
+     "q3": 1.0,
+     "media": 1.36
+    },
+    "max_neto": {
+     "n": 89,
+     "mediana": 45,
+     "q1": 33.0,
+     "q3": 66.0,
+     "media": 50.09
+    },
+    "neto_100": {
+     "n": 89,
+     "mediana": 24,
+     "q1": 16.0,
+     "q3": 28.0,
+     "media": 24.101
+    },
+    "neto_200": {
+     "n": 89,
+     "mediana": 24,
+     "q1": 17.0,
+     "q3": 37.0,
+     "media": 28.831
+    },
+    "casillas_distintas": {
+     "n": 89,
+     "mediana": 183,
+     "q1": 127.5,
+     "q3": 273.0,
+     "media": 212.236
+    },
+    "frac_repetidos": {
+     "n": 89,
+     "mediana": 0.498,
+     "q1": 0.207,
+     "q3": 0.824,
+     "media": 0.504
+    },
+    "frac_mover_despierta": {
+     "n": 89,
+     "mediana": 0.909,
+     "q1": 0.9,
+     "q3": 0.923,
+     "media": 0.913
+    },
+    "movimientos": {
+     "n": 89,
+     "mediana": 492,
+     "q1": 197.5,
+     "q3": 1495.0,
+     "media": 823.483
+    },
+    "despierta": {
+     "n": 89,
+     "mediana": 544,
+     "q1": 210.0,
+     "q3": 1661.0,
+     "media": 912.697
+    },
+    "pasos": {
+     "n": 89,
+     "mediana": 665,
+     "q1": 269.0,
+     "q3": 2168.5,
+     "media": 1172.135
+    }
+   }
+  },
+  "a2_beben_mueren_hambre": {
+   "n": 48,
+   "pasos": {
+    "n": 48,
+    "mediana": 394.0,
+    "q1": 394.0,
+    "q3": 424.0,
+    "media": 462.021
+   },
+   "ven_bayas": 38,
+   "ven_bayas_con_hambre": 22,
+   "comen_alguna": 13,
+   "pasos_baya_vis_hambre": {
+    "n": 48,
+    "mediana": 0.0,
+    "q1": 0.0,
+    "q3": 34.0,
+    "media": 25.521
+   },
+   "primer_paso_baya_vis": {
+    "n": 38,
+    "mediana": 30.5,
+    "q1": 10.5,
+    "q3": 91.25,
+    "media": 67.105
+   },
+   "acciones_con_bayas_y_hambre": {
+    "move_right": 382,
+    "move_left": 332,
+    "move_down": 163,
+    "move_up": 156,
+    "do": 114,
+    "noop": 77,
+    "sleep": 1
+   },
+   "motivos_con_bayas_y_hambre": {
+    "MOVER: buscar por necesidad": 616,
+    "MOVER: acercarse a arbusto_con_bayas": 124,
+    "COMER: comer rio": 100,
+    "MOVER: acercarse a lo nuevo: arbusto_con_bayas": 84,
+    "ESPERAR: sin candidatos": 80,
+    "MOVER: curiosidad: explorar": 59,
+    "MOVER: huir de rio": 39,
+    "MOVER: acercarse a rio": 32,
+    "MOVER: orientación: recordar rio": 22,
+    "MOVER: último recurso: huir": 19,
+    "COMER: probar arbusto_con_bayas": 6,
+    "MOVER: acercarse a lo nuevo: rio": 6,
+    "COMER: comer arbusto_con_bayas": 5,
+    "MOVER: acercarse a rio (recordada)": 3,
+    "MOVER: reflejo: sobresalto, huir": 3
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 48,
+     "mediana": 15.0,
+     "q1": 12.0,
+     "q3": 17.0,
+     "media": 14.938
+    },
+    "dist_agua_min": {
+     "n": 48,
+     "mediana": 1.0,
+     "q1": 0.0,
+     "q3": 1.0,
+     "media": 0.708
+    },
+    "max_neto": {
+     "n": 48,
+     "mediana": 55.5,
+     "q1": 34.25,
+     "q3": 81.25,
+     "media": 57.625
+    },
+    "neto_100": {
+     "n": 48,
+     "mediana": 40.0,
+     "q1": 21.0,
+     "q3": 53.75,
+     "media": 37.062
+    },
+    "neto_200": {
+     "n": 48,
+     "mediana": 46.5,
+     "q1": 24.75,
+     "q3": 64.0,
+     "media": 48.104
+    },
+    "casillas_distintas": {
+     "n": 48,
+     "mediana": 104.0,
+     "q1": 75.0,
+     "q3": 136.0,
+     "media": 112.104
+    },
+    "frac_repetidos": {
+     "n": 48,
+     "mediana": 0.625,
+     "q1": 0.486,
+     "q3": 0.715,
+     "media": 0.602
+    },
+    "frac_mover_despierta": {
+     "n": 48,
+     "mediana": 0.775,
+     "q1": 0.757,
+     "q3": 0.797,
+     "media": 0.77
+    },
+    "movimientos": {
+     "n": 48,
+     "mediana": 259.0,
+     "q1": 252.0,
+     "q3": 271.25,
+     "media": 285.25
+    },
+    "despierta": {
+     "n": 48,
+     "mediana": 325.0,
+     "q1": 325.0,
+     "q3": 355.0,
+     "media": 376.104
+    },
+    "pasos": {
+     "n": 48,
+     "mediana": 394.0,
+     "q1": 394.0,
+     "q3": 424.0,
+     "media": 462.021
+    }
+   }
+  }
+ },
+ "con": {
+  "vidas": 300,
+  "coinciden": 300,
+  "cortados": 0,
+  "nunca_ve_agua": {
+   "n": 85,
+   "causas": {
+    "sed": 84,
+    "lobo": 1
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 85,
+     "mediana": 15,
+     "q1": 12.0,
+     "q3": 18.0,
+     "media": 15.224
+    },
+    "dist_agua_min": {
+     "n": 85,
+     "mediana": 13,
+     "q1": 10.0,
+     "q3": 16.0,
+     "media": 12.824
+    },
+    "max_neto": {
+     "n": 85,
+     "mediana": 71,
+     "q1": 57.5,
+     "q3": 92.5,
+     "media": 72.188
+    },
+    "neto_100": {
+     "n": 85,
+     "mediana": 46,
+     "q1": 27.0,
+     "q3": 58.0,
+     "media": 43.306
+    },
+    "neto_200": {
+     "n": 85,
+     "mediana": 64,
+     "q1": 39.5,
+     "q3": 89.0,
+     "media": 63.482
+    },
+    "casillas_distintas": {
+     "n": 85,
+     "mediana": 126,
+     "q1": 114.0,
+     "q3": 135.5,
+     "media": 117.694
+    },
+    "frac_repetidos": {
+     "n": 85,
+     "mediana": 0.236,
+     "q1": 0.18,
+     "q3": 0.301,
+     "media": 0.288
+    },
+    "frac_mover_despierta": {
+     "n": 85,
+     "mediana": 0.777,
+     "q1": 0.763,
+     "q3": 0.791,
+     "media": 0.778
+    },
+    "movimientos": {
+     "n": 85,
+     "mediana": 164,
+     "q1": 161.0,
+     "q3": 167.0,
+     "media": 164.141
+    },
+    "despierta": {
+     "n": 85,
+     "mediana": 211,
+     "q1": 211.0,
+     "q3": 211.0,
+     "media": 211.047
+    },
+    "pasos": {
+     "n": 85,
+     "mediana": 269,
+     "q1": 269.0,
+     "q3": 269.0,
+     "media": 268.482
+    }
+   },
+   "primeros_100": {
+    "casillas": {
+     "n": 85,
+     "mediana": 60,
+     "q1": 50.0,
+     "q3": 63.0,
+     "media": 57.188
+    },
+    "frac_repetidos": {
+     "n": 85,
+     "mediana": 0.094,
+     "q1": 0.032,
+     "q3": 0.234,
+     "media": 0.144
+    }
+   },
+   "primeros_200": {
+    "casillas": {
+     "n": 85,
+     "mediana": 119,
+     "q1": 107.0,
+     "q3": 128.5,
+     "media": 111.576
+    },
+    "frac_repetidos": {
+     "n": 85,
+     "mediana": 0.237,
+     "q1": 0.172,
+     "q3": 0.307,
+     "media": 0.282
+    }
+   },
+   "motivos_sin_nada": {
+    "MOVER: buscar por necesidad": [
+     7142,
+     0.4523
+    ],
+    "MOVER: curiosidad: explorar": [
+     4856,
+     0.3075
+    ],
+    "ESPERAR: sin candidatos": [
+     3501,
+     0.2217
+    ],
+    "MOVER: orientación: recordar arbusto_con_bayas": [
+     167,
+     0.0106
+    ],
+    "MOVER: huir de lobo": [
+     81,
+     0.0051
+    ],
+    "MOVER: reflejo: sobresalto, huir": [
+     41,
+     0.0026
+    ],
+    "MOVER: último recurso: huir": [
+     3,
+     0.0002
+    ]
+   }
+  },
+  "ven_agua": {
+   "n": 215,
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 215,
+     "mediana": 14,
+     "q1": 12.0,
+     "q3": 17.0,
+     "media": 14.423
+    },
+    "dist_agua_min": {
+     "n": 215,
+     "mediana": 1,
+     "q1": 0.0,
+     "q3": 1.0,
+     "media": 0.777
+    },
+    "max_neto": {
+     "n": 215,
+     "mediana": 56,
+     "q1": 39.0,
+     "q3": 78.0,
+     "media": 58.86
+    },
+    "neto_100": {
+     "n": 215,
+     "mediana": 27,
+     "q1": 18.0,
+     "q3": 41.0,
+     "media": 30.079
+    },
+    "neto_200": {
+     "n": 215,
+     "mediana": 35,
+     "q1": 23.0,
+     "q3": 55.0,
+     "media": 40.447
+    },
+    "casillas_distintas": {
+     "n": 215,
+     "mediana": 135,
+     "q1": 93.0,
+     "q3": 192.0,
+     "media": 153.721
+    },
+    "frac_repetidos": {
+     "n": 215,
+     "mediana": 0.48,
+     "q1": 0.287,
+     "q3": 0.685,
+     "media": 0.495
+    },
+    "frac_mover_despierta": {
+     "n": 215,
+     "mediana": 0.763,
+     "q1": 0.712,
+     "q3": 0.797,
+     "media": 0.755
+    },
+    "movimientos": {
+     "n": 215,
+     "mediana": 261,
+     "q1": 195.0,
+     "q3": 421.0,
+     "media": 434.526
+    },
+    "despierta": {
+     "n": 215,
+     "mediana": 325,
+     "q1": 250.0,
+     "q3": 585.0,
+     "media": 583.693
+    },
+    "pasos": {
+     "n": 215,
+     "mediana": 394,
+     "q1": 319.0,
+     "q3": 719.0,
+     "media": 738.051
+    }
+   }
+  },
+  "buscador_mismas_semillas": {
+   "n": 85,
+   "nunca_ve_agua": 8,
+   "causas": {
+    "sed": 7,
+    "hambre": 13,
+    "lobo": 48,
+    "null": 17
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 85,
+     "mediana": 15,
+     "q1": 12.0,
+     "q3": 18.0,
+     "media": 15.224
+    },
+    "dist_agua_min": {
+     "n": 85,
+     "mediana": 1,
+     "q1": 1.0,
+     "q3": 1.0,
+     "media": 1.4
+    },
+    "max_neto": {
+     "n": 85,
+     "mediana": 44,
+     "q1": 32.0,
+     "q3": 63.0,
+     "media": 49.565
+    },
+    "neto_100": {
+     "n": 85,
+     "mediana": 24,
+     "q1": 16.0,
+     "q3": 28.0,
+     "media": 23.224
+    },
+    "neto_200": {
+     "n": 85,
+     "mediana": 24,
+     "q1": 17.0,
+     "q3": 37.0,
+     "media": 28.6
+    },
+    "casillas_distintas": {
+     "n": 85,
+     "mediana": 170,
+     "q1": 118.0,
+     "q3": 260.0,
+     "media": 205.635
+    },
+    "frac_repetidos": {
+     "n": 85,
+     "mediana": 0.452,
+     "q1": 0.188,
+     "q3": 0.811,
+     "media": 0.485
+    },
+    "frac_mover_despierta": {
+     "n": 85,
+     "mediana": 0.906,
+     "q1": 0.9,
+     "q3": 0.925,
+     "media": 0.91
+    },
+    "movimientos": {
+     "n": 85,
+     "mediana": 382,
+     "q1": 174.5,
+     "q3": 1459.0,
+     "media": 790.035
+    },
+    "despierta": {
+     "n": 85,
+     "mediana": 416,
+     "q1": 182.0,
+     "q3": 1616.0,
+     "media": 876.412
+    },
+    "pasos": {
+     "n": 85,
+     "mediana": 534,
+     "q1": 194.0,
+     "q3": 2117.5,
+     "media": 1125.176
+    }
+   }
+  },
+  "a2_beben_mueren_hambre": {
+   "n": 75,
+   "pasos": {
+    "n": 75,
+    "mediana": 394,
+    "q1": 394.0,
+    "q3": 669.0,
+    "media": 576.667
+   },
+   "ven_bayas": 58,
+   "ven_bayas_con_hambre": 34,
+   "comen_alguna": 37,
+   "pasos_baya_vis_hambre": {
+    "n": 75,
+    "mediana": 0,
+    "q1": 0.0,
+    "q3": 30.0,
+    "media": 32.56
+   },
+   "primer_paso_baya_vis": {
+    "n": 58,
+    "mediana": 22.5,
+    "q1": 6.0,
+    "q3": 84.0,
+    "media": 59.069
+   },
+   "acciones_con_bayas_y_hambre": {
+    "move_left": 776,
+    "move_right": 673,
+    "do": 282,
+    "move_down": 256,
+    "move_up": 250,
+    "noop": 198,
+    "sleep": 7
+   },
+   "motivos_con_bayas_y_hambre": {
+    "MOVER: acercarse a arbusto_con_bayas": 876,
+    "MOVER: buscar por necesidad": 653,
+    "ESPERAR: sin candidatos": 201,
+    "COMER: comer rio": 174,
+    "MOVER: curiosidad: explorar": 130,
+    "MOVER: huir de lobo": 91,
+    "MOVER: acercarse a rio": 90,
+    "COMER: comer arbusto_con_bayas": 76,
+    "MOVER: reflejo: sobresalto, huir": 30,
+    "MOVER: orientación: recordar rio": 9,
+    "MOVER: orientación: recordar arbusto_con_bayas": 8,
+    "MOVER: último recurso: huir": 7,
+    "MOVER: acercarse a rio (recordada)": 7,
+    "MOVER: acercarse a arbusto_con_bayas (recordada)": 5,
+    "DORMIR: sigue dormido": 3
+   },
+   "tray": {
+    "dist_agua_nacer": {
+     "n": 75,
+     "mediana": 15,
+     "q1": 12.0,
+     "q3": 17.0,
+     "media": 14.88
+    },
+    "dist_agua_min": {
+     "n": 75,
+     "mediana": 1,
+     "q1": 0.0,
+     "q3": 1.0,
+     "media": 0.547
+    },
+    "max_neto": {
+     "n": 75,
+     "mediana": 57,
+     "q1": 42.0,
+     "q3": 80.0,
+     "media": 61.707
+    },
+    "neto_100": {
+     "n": 75,
+     "mediana": 30,
+     "q1": 19.0,
+     "q3": 43.0,
+     "media": 32.4
+    },
+    "neto_200": {
+     "n": 75,
+     "mediana": 39,
+     "q1": 26.0,
+     "q3": 59.0,
+     "media": 44.04
+    },
+    "casillas_distintas": {
+     "n": 75,
+     "mediana": 133,
+     "q1": 86.0,
+     "q3": 196.0,
+     "media": 151.12
+    },
+    "frac_repetidos": {
+     "n": 75,
+     "mediana": 0.587,
+     "q1": 0.452,
+     "q3": 0.685,
+     "media": 0.553
+    },
+    "frac_mover_despierta": {
+     "n": 75,
+     "mediana": 0.771,
+     "q1": 0.739,
+     "q3": 0.797,
+     "media": 0.77
+    },
+    "movimientos": {
+     "n": 75,
+     "mediana": 269,
+     "q1": 255.0,
+     "q3": 373.0,
+     "media": 350.133
+    },
+    "despierta": {
+     "n": 75,
+     "mediana": 325,
+     "q1": 325.0,
+     "q3": 531.0,
+     "media": 462.12
+    },
+    "pasos": {
+     "n": 75,
+     "mediana": 394,
+     "q1": 394.0,
+     "q3": 669.0,
+     "media": 576.667
+    }
+   }
+  }
+ },
+ "buscador_todas": {
+  "n": 300,
+  "nunca_ve_agua": 13,
+  "tray": {
+   "dist_agua_nacer": {
+    "n": 300,
+    "mediana": 14.0,
+    "q1": 12.0,
+    "q3": 17.0,
+    "media": 14.65
+   },
+   "dist_agua_min": {
+    "n": 300,
+    "mediana": 1.0,
+    "q1": 1.0,
+    "q3": 1.0,
+    "media": 1.153
+   },
+   "max_neto": {
+    "n": 300,
+    "mediana": 47.0,
+    "q1": 33.25,
+    "q3": 64.75,
+    "media": 51.317
+   },
+   "neto_100": {
+    "n": 300,
+    "mediana": 24.0,
+    "q1": 16.0,
+    "q3": 30.0,
+    "media": 25.15
+   },
+   "neto_200": {
+    "n": 300,
+    "mediana": 25.0,
+    "q1": 17.0,
+    "q3": 37.75,
+    "media": 29.12
+   },
+   "casillas_distintas": {
+    "n": 300,
+    "mediana": 179.0,
+    "q1": 119.0,
+    "q3": 277.0,
+    "media": 215.353
+   },
+   "frac_repetidos": {
+    "n": 300,
+    "mediana": 0.502,
+    "q1": 0.196,
+    "q3": 0.823,
+    "media": 0.507
+   },
+   "frac_mover_despierta": {
+    "n": 300,
+    "mediana": 0.905,
+    "q1": 0.9,
+    "q3": 0.923,
+    "media": 0.908
+   },
+   "movimientos": {
+    "n": 300,
+    "mediana": 481.5,
+    "q1": 174.25,
+    "q3": 2014.5,
+    "media": 880.577
+   },
+   "despierta": {
+    "n": 300,
+    "mediana": 532.0,
+    "q1": 183.0,
+    "q3": 2292.0,
+    "media": 978.373
+   },
+   "pasos": {
+    "n": 300,
+    "mediana": 650.5,
+    "q1": 194.25,
+    "q3": 3000.0,
+    "media": 1258.783
+   }
+  }
+ }
+}

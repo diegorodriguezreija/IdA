@@ -1,0 +1,69 @@
+apetito_camara/camara_apetito_especifico_ida_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+apetito_camara/camara_apetito_especifico_ida_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+crafter_her/crafter_her_31.json.gz: antes-despues 3074 dif | antes-main 3177 dif  ej: .atribucion.credito_medio.esqueleto: 0.5668 -> 0.5035
+crafter_her/crafter_her_32.json.gz: antes-despues 2957 dif | antes-main 2983 dif  ej: .atribucion.credito_medio.esqueleto: falta
+crafter_her/crafter_her_33.json.gz: antes-despues 2769 dif | antes-main 3136 dif  ej: .atribucion.credito_medio.esqueleto: 1.0 -> 0.5053
+eleccion_camara/camara_extincion_ida_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+eleccion_camara/camara_extincion_ida_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+eleccion_minigrid/extincion_ida_31.json.gz: antes-despues IDÉNTICO | antes-main 16198 dif
+eleccion_minigrid/extincion_ida_32.json.gz: antes-despues IDÉNTICO | antes-main 15443 dif
+extincion_camara/camara_extincion_ida_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+extincion_camara/camara_extincion_ida_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+extincion_camara/camara_extincion_ida_asistida_31.json.gz: antes-despues 75 dif | antes-main IDÉNTICO  ej: .condiciones.normal_asistida[0].saber_final.dispensador NUTRITIVO: 0.242 -> 0.236
+extincion_camara/camara_extincion_ida_asistida_32.json.gz: antes-despues 161 dif | antes-main IDÉNTICO  ej: .condiciones.normal_asistida[0].saber_final.dispensador NUTRITIVO: 0.238 -> 0.233
+extincion_minigrid/extincion_ida_31.json.gz: antes-despues IDÉNTICO | antes-main 15775 dif
+extincion_minigrid/extincion_ida_32.json.gz: antes-despues IDÉNTICO | antes-main 16398 dif
+extincion_minigrid/extincion_ida_asistida_31.json.gz: antes-despues 709 dif | antes-main 7719 dif  ej: .condiciones.normal_asistida[0].acciones.COGER caja: falta
+extincion_minigrid/extincion_ida_asistida_32.json.gz: antes-despues 731 dif | antes-main 8497 dif  ej: .condiciones.normal_asistida[0].saber_final.caja NUTRITIVO: 0.347 -> 0.343
+instinto_camara/camara_instinto_ida_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+instinto_camara/camara_instinto_ida_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+instinto_camara/camara_instinto_ida_sin_previo_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+instinto_camara/camara_instinto_ida_sin_previo_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+instinto_minigrid/instinto_ida_31.json.gz: antes-despues IDÉNTICO | antes-main 649 dif
+instinto_minigrid/instinto_ida_32.json.gz: antes-despues IDÉNTICO | antes-main 654 dif
+instinto_minigrid/instinto_ida_sin_previo_31.json.gz: antes-despues IDÉNTICO | antes-main 574 dif
+instinto_minigrid/instinto_ida_sin_previo_32.json.gz: antes-despues IDÉNTICO | antes-main 528 dif
+linajes/ctl_falso_201.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_202.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_203.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_204.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_205.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_206.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_207.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_208.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_209.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_falso_210.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/ctl_sin_201.json.gz: antes-despues IDÉNTICO | antes-main 936 dif
+linajes/ctl_sin_202.json.gz: antes-despues IDÉNTICO | antes-main 736 dif
+linajes/ctl_sin_203.json.gz: antes-despues IDÉNTICO | antes-main 1005 dif
+linajes/ctl_sin_204.json.gz: antes-despues IDÉNTICO | antes-main 1078 dif
+linajes/ctl_sin_205.json.gz: antes-despues IDÉNTICO | antes-main 1061 dif
+linajes/ctl_sin_206.json.gz: antes-despues IDÉNTICO | antes-main 925 dif
+linajes/ctl_sin_207.json.gz: antes-despues IDÉNTICO | antes-main 928 dif
+linajes/ctl_sin_208.json.gz: antes-despues IDÉNTICO | antes-main 1022 dif
+linajes/ctl_sin_209.json.gz: antes-despues IDÉNTICO | antes-main 975 dif
+linajes/ctl_sin_210.json.gz: antes-despues IDÉNTICO | antes-main 895 dif
+linajes/her_falso_201.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_202.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_203.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_204.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_205.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_206.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_207.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_208.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_falso_209.json.gz: antes-despues IDÉNTICO | antes-main 1 dif
+linajes/her_falso_210.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+linajes/her_sin_201.json.gz: antes-despues IDÉNTICO | antes-main 1053 dif
+linajes/her_sin_202.json.gz: antes-despues IDÉNTICO | antes-main 1045 dif
+linajes/her_sin_203.json.gz: antes-despues IDÉNTICO | antes-main 1204 dif
+linajes/her_sin_204.json.gz: antes-despues IDÉNTICO | antes-main 1172 dif
+linajes/her_sin_205.json.gz: antes-despues IDÉNTICO | antes-main 1211 dif
+linajes/her_sin_206.json.gz: antes-despues IDÉNTICO | antes-main 1357 dif
+linajes/her_sin_207.json.gz: antes-despues IDÉNTICO | antes-main 1137 dif
+linajes/her_sin_208.json.gz: antes-despues IDÉNTICO | antes-main 985 dif
+linajes/her_sin_209.json.gz: antes-despues IDÉNTICO | antes-main 843 dif
+linajes/her_sin_210.json.gz: antes-despues IDÉNTICO | antes-main 1067 dif
+olvido_camara/camara_olvido_ida_31.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+olvido_camara/camara_olvido_ida_32.json.gz: antes-despues IDÉNTICO | antes-main IDÉNTICO
+olvido_minigrid/olvido_ida_31.json.gz: antes-despues IDÉNTICO | antes-main 26139 dif
+olvido_minigrid/olvido_ida_32.json.gz: antes-despues IDÉNTICO | antes-main 25896 dif

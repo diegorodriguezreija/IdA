@@ -1,0 +1,5 @@
+azar {"veredictos": null, "criterio_instrumento": null}
+ida {"veredictos": null}
+nutritivo_general {"veredictos": null, "criterio_instrumento": null}
+positivo {"veredictos": null, "criterio_instrumento": null}
+INSTRUMENTO: OK · hash 108a3046cab1 · cortados 0

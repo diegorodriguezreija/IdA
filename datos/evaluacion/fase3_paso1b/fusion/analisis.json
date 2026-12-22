@@ -1,0 +1,1357 @@
+{
+ "rama": {
+  "a_fourrooms": {
+   "manual": {
+    "episodios": 200,
+    "exito_version": 180,
+    "exito_main": 151,
+    "diferencia_puntos": 14.5,
+    "ic95": [
+     9.0,
+     20.0
+    ],
+    "latidos_cortados": 0,
+    "cumple": true
+   },
+   "sinmanual": {
+    "episodios": 200,
+    "exito_version": 171,
+    "exito_main": 107,
+    "diferencia_puntos": 32.0,
+    "ic95": [
+     25.5,
+     38.5
+    ],
+    "latidos_cortados": 0,
+    "cumple": true
+   }
+  },
+  "b_crafter": {
+   "bajan": [],
+   "cambios": [],
+   "cumple": true,
+   "logros": {
+    "collect_coal": {
+     "diferencia": 2.459,
+     "ic": [
+      -0.6557377049180317,
+      5.409836065573771
+     ],
+     "b": 53,
+     "c": 38,
+     "p": 0.1418,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 22.7869,
+     "tasa_nueva": 25.2459
+    },
+    "collect_diamond": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "collect_drink": {
+     "diferencia": 0.0,
+     "ic": [
+      -1.967213114754088,
+      1.9672131147541023
+     ],
+     "b": 17,
+     "c": 17,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 79.5082,
+     "tasa_nueva": 79.5082
+    },
+    "collect_iron": {
+     "diferencia": -2.1311,
+     "ic": [
+      -3.7704918032786887,
+      -0.4918032786885247
+     ],
+     "b": 6,
+     "c": 19,
+     "p": 0.0146,
+     "p_holm": 0.3073,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 4.5902,
+     "tasa_nueva": 2.459
+    },
+    "collect_sapling": {
+     "diferencia": 3.1148,
+     "ic": [
+      -0.16393442622951682,
+      6.393442622950822
+     ],
+     "b": 64,
+     "c": 45,
+     "p": 0.0842,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.4262,
+     "tasa_nueva": 67.541
+    },
+    "collect_stone": {
+     "diferencia": 2.623,
+     "ic": [
+      -0.6557377049180317,
+      5.901639344262293
+     ],
+     "b": 57,
+     "c": 41,
+     "p": 0.1293,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 58.1967,
+     "tasa_nueva": 60.8197
+    },
+    "collect_wood": {
+     "diferencia": 1.4754,
+     "ic": [
+      -0.16393442622951682,
+      3.114754098360663
+     ],
+     "b": 19,
+     "c": 10,
+     "p": 0.136,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 91.1475,
+     "tasa_nueva": 92.623
+    },
+    "defeat_skeleton": {
+     "diferencia": 1.1475,
+     "ic": [
+      -1.4754098360655732,
+      3.770491803278688
+     ],
+     "b": 37,
+     "c": 30,
+     "p": 0.4638,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 9.8361,
+     "tasa_nueva": 10.9836
+    },
+    "defeat_zombie": {
+     "diferencia": 1.8033,
+     "ic": [
+      -2.7868852459016367,
+      6.229508196721312
+     ],
+     "b": 108,
+     "c": 97,
+     "p": 0.485,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 46.7213,
+     "tasa_nueva": 48.5246
+    },
+    "eat_cow": {
+     "diferencia": 0.4918,
+     "ic": [
+      -2.622950819672127,
+      3.4426229508196755
+     ],
+     "b": 45,
+     "c": 42,
+     "p": 0.8304,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 63.9344,
+     "tasa_nueva": 64.4262
+    },
+    "eat_plant": {
+     "diferencia": 0.1639,
+     "ic": [
+      -0.6557377049180328,
+      0.9836065573770492
+     ],
+     "b": 4,
+     "c": 3,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.4918,
+     "tasa_nueva": 0.6557
+    },
+    "make_iron_pickaxe": {
+     "diferencia": -0.3279,
+     "ic": [
+      -0.819672131147541,
+      0.0
+     ],
+     "b": 0,
+     "c": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.3279,
+     "tasa_nueva": 0.0
+    },
+    "make_iron_sword": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "make_stone_pickaxe": {
+     "diferencia": 2.9508,
+     "ic": [
+      0.0,
+      5.737704918032787
+     ],
+     "b": 54,
+     "c": 36,
+     "p": 0.0725,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 26.7213,
+     "tasa_nueva": 29.6721
+    },
+    "make_stone_sword": {
+     "diferencia": 2.1311,
+     "ic": [
+      -0.8196721311475414,
+      4.918032786885249
+     ],
+     "b": 52,
+     "c": 39,
+     "p": 0.2082,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 24.0984,
+     "tasa_nueva": 26.2295
+    },
+    "make_wood_pickaxe": {
+     "diferencia": 3.2787,
+     "ic": [
+      0.6557377049180246,
+      6.065573770491795
+     ],
+     "b": 48,
+     "c": 28,
+     "p": 0.0286,
+     "p_holm": 0.5725,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 72.1311,
+     "tasa_nueva": 75.4098
+    },
+    "make_wood_sword": {
+     "diferencia": 1.3115,
+     "ic": [
+      -1.639344262295083,
+      4.098360655737707
+     ],
+     "b": 46,
+     "c": 38,
+     "p": 0.4452,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 61.6393,
+     "tasa_nueva": 62.9508
+    },
+    "place_furnace": {
+     "diferencia": 3.2787,
+     "ic": [
+      0.0,
+      6.721311475409834
+     ],
+     "b": 66,
+     "c": 46,
+     "p": 0.0721,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 33.4426,
+     "tasa_nueva": 36.7213
+    },
+    "place_plant": {
+     "diferencia": 2.7869,
+     "ic": [
+      -0.491803278688522,
+      6.229508196721305
+     ],
+     "b": 61,
+     "c": 44,
+     "p": 0.118,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 63.7705,
+     "tasa_nueva": 66.5574
+    },
+    "place_stone": {
+     "diferencia": 2.623,
+     "ic": [
+      -0.6557377049180317,
+      5.901639344262293
+     ],
+     "b": 56,
+     "c": 40,
+     "p": 0.1253,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 55.7377,
+     "tasa_nueva": 58.3607
+    },
+    "place_table": {
+     "diferencia": 3.6066,
+     "ic": [
+      0.983606557377044,
+      6.393442622950829
+     ],
+     "b": 47,
+     "c": 25,
+     "p": 0.0128,
+     "p_holm": 0.281,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 80.9836,
+     "tasa_nueva": 84.5902
+    },
+    "wake_up": {
+     "diferencia": 3.2787,
+     "ic": [
+      -0.9836065573770476,
+      7.3770491803278695
+     ],
+     "b": 91,
+     "c": 71,
+     "p": 0.1352,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 27.0492,
+     "tasa_nueva": 30.3279
+    }
+   },
+   "episodios_pareados": 610,
+   "avisos": [],
+   "score": {
+    "main": [
+     20.66,
+     22.39,
+     19.08
+    ],
+    "version": [
+     20.93,
+     21.24,
+     20.26
+    ]
+   },
+   "vida": {
+    "episodios": {
+     "main": 631,
+     "version": 610
+    },
+    "mediana": {
+     "main": 235,
+     "version": 237.5
+    },
+    "razon_hodges_lehmann": 1.017
+   },
+   "muertes": {
+    "main": {
+     "None": 3,
+     "desgaste": 1,
+     "esqueleto": 1,
+     "flecha": 48,
+     "hambre": 68,
+     "lava": 2,
+     "sed": 69,
+     "zombi": 439
+    },
+    "version": {
+     "None": 3,
+     "desgaste": 1,
+     "esqueleto": 1,
+     "flecha": 53,
+     "hambre": 62,
+     "sed": 86,
+     "zombi": 404
+    }
+   },
+   "cadena_hierro_episodios": {
+    "collect_stone": {
+     "main": 371,
+     "version": 371
+    },
+    "make_stone_pickaxe": {
+     "main": 173,
+     "version": 181
+    },
+    "place_furnace": {
+     "main": 213,
+     "version": 224
+    },
+    "collect_iron": {
+     "main": 29,
+     "version": 15
+    }
+   },
+   "latidos_cortados": 0
+  },
+  "c_unlock": {
+   "episodios": 800,
+   "exito_rama": 401,
+   "exito_main": 432,
+   "diferencia_puntos": -3.88,
+   "ic95": [
+    -7.75,
+    0.0
+   ],
+   "discordantes_rama_si_main_no": 112,
+   "discordantes_rama_no_main_si": 143,
+   "mcnemar_p": 0.0601,
+   "cumple": true
+  },
+  "cumple": {
+   "a": true,
+   "b": true,
+   "c": true
+  },
+  "cumple_todo": true
+ },
+ "solo_i": {
+  "a_fourrooms": {
+   "manual": {
+    "episodios": 200,
+    "exito_version": 152,
+    "exito_main": 151,
+    "diferencia_puntos": 0.5,
+    "ic95": [
+     -3.0,
+     4.0
+    ],
+    "latidos_cortados": 0,
+    "cumple": false
+   },
+   "sinmanual": {
+    "episodios": 200,
+    "exito_version": 125,
+    "exito_main": 107,
+    "diferencia_puntos": 9.0,
+    "ic95": [
+     4.0,
+     14.0
+    ],
+    "latidos_cortados": 0,
+    "cumple": false
+   }
+  },
+  "b_crafter": {
+   "bajan": [
+    "collect_iron"
+   ],
+   "cambios": [
+    "collect_iron"
+   ],
+   "cumple": false,
+   "logros": {
+    "collect_coal": {
+     "diferencia": 2.9268,
+     "ic": [
+      0.0,
+      6.016260162601625
+     ],
+     "b": 53,
+     "c": 35,
+     "p": 0.0693,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 22.7642,
+     "tasa_nueva": 25.6911
+    },
+    "collect_diamond": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "collect_drink": {
+     "diferencia": 0.4878,
+     "ic": [
+      -1.3008130081300777,
+      2.2764227642276467
+     ],
+     "b": 17,
+     "c": 14,
+     "p": 0.7201,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 79.5122,
+     "tasa_nueva": 80.0
+    },
+    "collect_iron": {
+     "diferencia": -2.439,
+     "ic": [
+      -3.902439024390244,
+      -1.1382113821138211
+     ],
+     "b": 2,
+     "c": 17,
+     "p": 0.0007,
+     "p_holm": 0.016,
+     "cambio": true,
+     "baja": true,
+     "tasa_ref": 4.5528,
+     "tasa_nueva": 2.1138
+    },
+    "collect_sapling": {
+     "diferencia": 2.7642,
+     "ic": [
+      -0.8130081300813004,
+      6.178861788617894
+     ],
+     "b": 64,
+     "c": 47,
+     "p": 0.1285,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.5528,
+     "tasa_nueva": 67.3171
+    },
+    "collect_stone": {
+     "diferencia": 2.1138,
+     "ic": [
+      -0.9756097560975618,
+      5.365853658536587
+     ],
+     "b": 54,
+     "c": 41,
+     "p": 0.2181,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 58.5366,
+     "tasa_nueva": 60.6504
+    },
+    "collect_wood": {
+     "diferencia": 1.7886,
+     "ic": [
+      0.16260162601625439,
+      3.41463414634147
+     ],
+     "b": 19,
+     "c": 8,
+     "p": 0.0522,
+     "p_holm": 0.9925,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 91.2195,
+     "tasa_nueva": 93.0081
+    },
+    "defeat_skeleton": {
+     "diferencia": 0.813,
+     "ic": [
+      -1.6260162601626025,
+      3.414634146341463
+     ],
+     "b": 34,
+     "c": 29,
+     "p": 0.6147,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 9.9187,
+     "tasa_nueva": 10.7317
+    },
+    "defeat_zombie": {
+     "diferencia": 0.6504,
+     "ic": [
+      -3.5772357723577244,
+      4.878048780487809
+     ],
+     "b": 97,
+     "c": 93,
+     "p": 0.8278,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 46.8293,
+     "tasa_nueva": 47.4797
+    },
+    "eat_cow": {
+     "diferencia": 0.0,
+     "ic": [
+      -2.764227642276431,
+      2.9268292682926784
+     ],
+     "b": 44,
+     "c": 44,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.065,
+     "tasa_nueva": 64.065
+    },
+    "eat_plant": {
+     "diferencia": 0.0,
+     "ic": [
+      -0.8130081300813008,
+      0.8130081300813008
+     ],
+     "b": 3,
+     "c": 3,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.4878,
+     "tasa_nueva": 0.4878
+    },
+    "make_iron_pickaxe": {
+     "diferencia": -0.3252,
+     "ic": [
+      -0.8130081300813008,
+      0.0
+     ],
+     "b": 0,
+     "c": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.3252,
+     "tasa_nueva": 0.0
+    },
+    "make_iron_sword": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "make_stone_pickaxe": {
+     "diferencia": 3.0894,
+     "ic": [
+      0.16260162601625794,
+      6.016260162601629
+     ],
+     "b": 55,
+     "c": 36,
+     "p": 0.0586,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 26.9919,
+     "tasa_nueva": 30.0813
+    },
+    "make_stone_sword": {
+     "diferencia": 2.2764,
+     "ic": [
+      -0.6504065040650424,
+      5.365853658536583
+     ],
+     "b": 52,
+     "c": 38,
+     "p": 0.1702,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 24.3902,
+     "tasa_nueva": 26.6667
+    },
+    "make_wood_pickaxe": {
+     "diferencia": 3.0894,
+     "ic": [
+      0.48780487804877737,
+      5.853658536585357
+     ],
+     "b": 46,
+     "c": 27,
+     "p": 0.0344,
+     "p_holm": 0.6883,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 72.1951,
+     "tasa_nueva": 75.2846
+    },
+    "make_wood_sword": {
+     "diferencia": 1.1382,
+     "ic": [
+      -1.6260162601626078,
+      4.065040650406502
+     ],
+     "b": 46,
+     "c": 39,
+     "p": 0.5154,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 61.7886,
+     "tasa_nueva": 62.9268
+    },
+    "place_furnace": {
+     "diferencia": 2.1138,
+     "ic": [
+      -1.1382113821138233,
+      5.528455284552841
+     ],
+     "b": 61,
+     "c": 48,
+     "p": 0.2503,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 33.6585,
+     "tasa_nueva": 35.7724
+    },
+    "place_plant": {
+     "diferencia": 2.6016,
+     "ic": [
+      -0.8130081300813004,
+      6.016260162601618
+     ],
+     "b": 61,
+     "c": 45,
+     "p": 0.1448,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 63.9024,
+     "tasa_nueva": 66.5041
+    },
+    "place_stone": {
+     "diferencia": 2.439,
+     "ic": [
+      -0.6504065040650389,
+      5.6910569105691025
+     ],
+     "b": 54,
+     "c": 39,
+     "p": 0.1462,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 56.0976,
+     "tasa_nueva": 58.5366
+    },
+    "place_table": {
+     "diferencia": 3.7398,
+     "ic": [
+      0.975609756097569,
+      6.341463414634148
+     ],
+     "b": 45,
+     "c": 22,
+     "p": 0.0067,
+     "p_holm": 0.1416,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 81.1382,
+     "tasa_nueva": 84.878
+    },
+    "wake_up": {
+     "diferencia": 2.6016,
+     "ic": [
+      -1.4634146341463392,
+      6.666666666666668
+     ],
+     "b": 86,
+     "c": 70,
+     "p": 0.2297,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 27.1545,
+     "tasa_nueva": 29.7561
+    }
+   },
+   "episodios_pareados": 615,
+   "avisos": [],
+   "score": {
+    "main": [
+     20.66,
+     22.39,
+     19.08
+    ],
+    "version": [
+     20.13,
+     21.64,
+     20.14
+    ]
+   },
+   "vida": {
+    "episodios": {
+     "main": 631,
+     "version": 615
+    },
+    "mediana": {
+     "main": 235,
+     "version": 236
+    },
+    "razon_hodges_lehmann": 1.015
+   },
+   "muertes": {
+    "main": {
+     "None": 3,
+     "desgaste": 1,
+     "esqueleto": 1,
+     "flecha": 48,
+     "hambre": 68,
+     "lava": 2,
+     "sed": 69,
+     "zombi": 439
+    },
+    "version": {
+     "None": 3,
+     "desgaste": 1,
+     "esqueleto": 1,
+     "flecha": 51,
+     "hambre": 62,
+     "sed": 82,
+     "zombi": 415
+    }
+   },
+   "cadena_hierro_episodios": {
+    "collect_stone": {
+     "main": 371,
+     "version": 373
+    },
+    "make_stone_pickaxe": {
+     "main": 173,
+     "version": 185
+    },
+    "place_furnace": {
+     "main": 213,
+     "version": 220
+    },
+    "collect_iron": {
+     "main": 29,
+     "version": 13
+    }
+   },
+   "latidos_cortados": 0
+  },
+  "c_unlock": {
+   "episodios": 800,
+   "exito_rama": 401,
+   "exito_main": 432,
+   "diferencia_puntos": -3.88,
+   "ic95": [
+    -7.75,
+    0.0
+   ],
+   "discordantes_rama_si_main_no": 112,
+   "discordantes_rama_no_main_si": 143,
+   "mcnemar_p": 0.0601,
+   "cumple": true
+  },
+  "cumple": {
+   "a": false,
+   "b": false,
+   "c": true
+  },
+  "cumple_todo": false
+ },
+ "solo_ii": {
+  "a_fourrooms": {
+   "manual": {
+    "episodios": 200,
+    "exito_version": 180,
+    "exito_main": 151,
+    "diferencia_puntos": 14.5,
+    "ic95": [
+     9.5,
+     20.0
+    ],
+    "latidos_cortados": 0,
+    "cumple": true
+   },
+   "sinmanual": {
+    "episodios": 200,
+    "exito_version": 150,
+    "exito_main": 107,
+    "diferencia_puntos": 21.5,
+    "ic95": [
+     15.5,
+     28.0
+    ],
+    "latidos_cortados": 0,
+    "cumple": true
+   }
+  },
+  "b_crafter": {
+   "bajan": [],
+   "cambios": [],
+   "cumple": true,
+   "logros": {
+    "collect_coal": {
+     "diferencia": 3.2,
+     "ic": [
+      0.6400000000000006,
+      5.919999999999998
+     ],
+     "b": 44,
+     "c": 24,
+     "p": 0.0205,
+     "p_holm": 0.4516,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 22.88,
+     "tasa_nueva": 26.08
+    },
+    "collect_diamond": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "collect_drink": {
+     "diferencia": -0.32,
+     "ic": [
+      -1.9199999999999875,
+      1.1200000000000045
+     ],
+     "b": 11,
+     "c": 13,
+     "p": 0.8388,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 79.52,
+     "tasa_nueva": 79.2
+    },
+    "collect_iron": {
+     "diferencia": -1.12,
+     "ic": [
+      -2.5599999999999996,
+      0.16000000000000014
+     ],
+     "b": 6,
+     "c": 13,
+     "p": 0.1671,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 4.48,
+     "tasa_nueva": 3.36
+    },
+    "collect_sapling": {
+     "diferencia": 0.96,
+     "ic": [
+      -2.4000000000000057,
+      4.320000000000007
+     ],
+     "b": 57,
+     "c": 51,
+     "p": 0.6306,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.8,
+     "tasa_nueva": 65.76
+    },
+    "collect_stone": {
+     "diferencia": 3.04,
+     "ic": [
+      0.1599999999999966,
+      5.919999999999995
+     ],
+     "b": 54,
+     "c": 35,
+     "p": 0.0558,
+     "p_holm": 0.9541,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 58.4,
+     "tasa_nueva": 61.44
+    },
+    "collect_wood": {
+     "diferencia": 1.28,
+     "ic": [
+      -0.3200000000000074,
+      2.8799999999999955
+     ],
+     "b": 17,
+     "c": 9,
+     "p": 0.1686,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 91.36,
+     "tasa_nueva": 92.64
+    },
+    "defeat_skeleton": {
+     "diferencia": 1.28,
+     "ic": [
+      -0.9600000000000009,
+      3.6799999999999997
+     ],
+     "b": 31,
+     "c": 23,
+     "p": 0.3409,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 9.76,
+     "tasa_nueva": 11.04
+    },
+    "defeat_zombie": {
+     "diferencia": 3.84,
+     "ic": [
+      -0.3200000000000003,
+      8.160000000000004
+     ],
+     "b": 113,
+     "c": 89,
+     "p": 0.1054,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 46.72,
+     "tasa_nueva": 50.56
+    },
+    "eat_cow": {
+     "diferencia": 0.8,
+     "ic": [
+      -1.7600000000000051,
+      3.5200000000000102
+     ],
+     "b": 41,
+     "c": 36,
+     "p": 0.6488,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.0,
+     "tasa_nueva": 64.8
+    },
+    "eat_plant": {
+     "diferencia": 0.16,
+     "ic": [
+      -0.6400000000000001,
+      0.9600000000000001
+     ],
+     "b": 4,
+     "c": 3,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.48,
+     "tasa_nueva": 0.64
+    },
+    "make_iron_pickaxe": {
+     "diferencia": -0.16,
+     "ic": [
+      -0.64,
+      0.32
+     ],
+     "b": 1,
+     "c": 2,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.32,
+     "tasa_nueva": 0.16
+    },
+    "make_iron_sword": {
+     "diferencia": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ],
+     "b": 0,
+     "c": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0
+    },
+    "make_stone_pickaxe": {
+     "diferencia": 1.6,
+     "ic": [
+      -1.120000000000001,
+      4.16
+     ],
+     "b": 44,
+     "c": 34,
+     "p": 0.3082,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 27.04,
+     "tasa_nueva": 28.64
+    },
+    "make_stone_sword": {
+     "diferencia": 1.44,
+     "ic": [
+      -1.2800000000000011,
+      4.16
+     ],
+     "b": 44,
+     "c": 35,
+     "p": 0.3682,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 24.48,
+     "tasa_nueva": 25.92
+    },
+    "make_wood_pickaxe": {
+     "diferencia": 3.2,
+     "ic": [
+      0.480000000000004,
+      5.760000000000005
+     ],
+     "b": 45,
+     "c": 25,
+     "p": 0.0225,
+     "p_holm": 0.4717,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 72.32,
+     "tasa_nueva": 75.52
+    },
+    "make_wood_sword": {
+     "diferencia": 1.44,
+     "ic": [
+      -1.2800000000000011,
+      4.160000000000004
+     ],
+     "b": 46,
+     "c": 37,
+     "p": 0.38,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 61.76,
+     "tasa_nueva": 63.2
+    },
+    "place_furnace": {
+     "diferencia": 3.2,
+     "ic": [
+      0.1600000000000037,
+      6.080000000000002
+     ],
+     "b": 55,
+     "c": 35,
+     "p": 0.0446,
+     "p_holm": 0.8591,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 33.6,
+     "tasa_nueva": 36.8
+    },
+    "place_plant": {
+     "diferencia": 0.96,
+     "ic": [
+      -2.3999999999999986,
+      4.320000000000007
+     ],
+     "b": 56,
+     "c": 50,
+     "p": 0.6274,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 64.0,
+     "tasa_nueva": 64.96
+    },
+    "place_stone": {
+     "diferencia": 3.04,
+     "ic": [
+      0.1599999999999966,
+      5.920000000000002
+     ],
+     "b": 53,
+     "c": 34,
+     "p": 0.053,
+     "p_holm": 0.9541,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 55.84,
+     "tasa_nueva": 58.88
+    },
+    "place_table": {
+     "diferencia": 2.72,
+     "ic": [
+      0.1599999999999966,
+      5.280000000000001
+     ],
+     "b": 40,
+     "c": 23,
+     "p": 0.043,
+     "p_holm": 0.8591,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 81.28,
+     "tasa_nueva": 84.0
+    },
+    "wake_up": {
+     "diferencia": 1.6,
+     "ic": [
+      -1.7600000000000016,
+      5.120000000000001
+     ],
+     "b": 67,
+     "c": 57,
+     "p": 0.4191,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false,
+     "tasa_ref": 27.2,
+     "tasa_nueva": 28.8
+    }
+   },
+   "episodios_pareados": 625,
+   "avisos": [],
+   "score": {
+    "main": [
+     20.66,
+     22.39,
+     19.08
+    ],
+    "version": [
+     20.85,
+     22.21,
+     20.42
+    ]
+   },
+   "vida": {
+    "episodios": {
+     "main": 631,
+     "version": 625
+    },
+    "mediana": {
+     "main": 235,
+     "version": 238
+    },
+    "razon_hodges_lehmann": 1.016
+   },
+   "muertes": {
+    "main": {
+     "None": 3,
+     "desgaste": 1,
+     "esqueleto": 1,
+     "flecha": 48,
+     "hambre": 68,
+     "lava": 2,
+     "sed": 69,
+     "zombi": 439
+    },
+    "version": {
+     "None": 3,
+     "desgaste": 2,
+     "esqueleto": 1,
+     "flecha": 61,
+     "hambre": 56,
+     "sed": 75,
+     "zombi": 427
+    }
+   },
+   "cadena_hierro_episodios": {
+    "collect_stone": {
+     "main": 371,
+     "version": 384
+    },
+    "make_stone_pickaxe": {
+     "main": 173,
+     "version": 179
+    },
+    "place_furnace": {
+     "main": 213,
+     "version": 230
+    },
+    "collect_iron": {
+     "main": 29,
+     "version": 21
+    }
+   },
+   "latidos_cortados": 0
+  },
+  "c_unlock": {
+   "episodios": 800,
+   "exito_rama": 432,
+   "exito_main": 432,
+   "diferencia_puntos": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "discordantes_rama_si_main_no": 0,
+   "discordantes_rama_no_main_si": 0,
+   "mcnemar_p": 1.0,
+   "cumple": true
+  },
+  "cumple": {
+   "a": true,
+   "b": true,
+   "c": true
+  },
+  "cumple_todo": true
+ },
+ "decision": "se fusionan las dos caras"
+}

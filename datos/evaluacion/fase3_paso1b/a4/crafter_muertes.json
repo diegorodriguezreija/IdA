@@ -1,0 +1,99 @@
+{
+ "sed": {
+  "rama": "30/217",
+  "main": "23/210",
+  "fisher_p": 0.3825,
+  "por_semilla": {
+   "31": [
+    6,
+    8
+   ],
+   "32": [
+    11,
+    5
+   ],
+   "33": [
+    13,
+    10
+   ]
+  },
+  "muertes_rama": {
+   "n": 30,
+   "pasos_mediana": 354.5,
+   "con_idas_a_agua": 11,
+   "con_consumo_en_idas_a_agua": 5,
+   "busquedas_media": 1.23,
+   "sin_busqueda_registrada": 14,
+   "necesidad_alta_pasos_pct_mediana": 59.18
+  },
+  "muertes_main": {
+   "n": 23,
+   "pasos_mediana": 362,
+   "con_idas_a_agua": 11,
+   "con_consumo_en_idas_a_agua": 4,
+   "busquedas_media": 1.96,
+   "sin_busqueda_registrada": 9,
+   "necesidad_alta_pasos_pct_mediana": 52.22
+  }
+ },
+ "hambre": {
+  "rama": "20/217",
+  "main": "16/210",
+  "fisher_p": 0.6038,
+  "por_semilla": {
+   "31": [
+    7,
+    5
+   ],
+   "32": [
+    8,
+    5
+   ],
+   "33": [
+    5,
+    6
+   ]
+  },
+  "muertes_rama": {
+   "n": 20,
+   "pasos_mediana": 394.5,
+   "con_idas_a_vaca": 5,
+   "con_consumo_en_idas_a_vaca": 1,
+   "busquedas_media": 0.8,
+   "sin_busqueda_registrada": 8,
+   "necesidad_alta_pasos_pct_mediana": 57.58
+  },
+  "muertes_main": {
+   "n": 16,
+   "pasos_mediana": 439.0,
+   "con_idas_a_vaca": 1,
+   "con_consumo_en_idas_a_vaca": 0,
+   "busquedas_media": 1.06,
+   "sin_busqueda_registrada": 3,
+   "necesidad_alta_pasos_pct_mediana": 53.65
+  }
+ },
+ "zombi": {
+  "rama": "149/217",
+  "main": "152/210",
+  "fisher_p": 0.4577,
+  "por_semilla": {
+   "31": [
+    48,
+    51
+   ],
+   "32": [
+    47,
+    52
+   ],
+   "33": [
+    54,
+    49
+   ]
+  }
+ },
+ "idas_agua_con_consumo_por_episodio_rama": 0.465,
+ "pasos_mediana_rama": 240,
+ "idas_agua_con_consumo_por_episodio_main": 0.448,
+ "pasos_mediana_main": 236.5
+}

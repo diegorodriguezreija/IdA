@@ -1,0 +1,5 @@
+con ninguna 31000: pasos=269 causa=sed caras={'ii_a': 56} cortados=0 t=0.8s
+con ninguna 31001: pasos=319 causa=hambre caras={'ii_a': 173} cortados=0 t=0.7s
+con ninguna 31002: pasos=269 causa=sed caras={'ii_a': 146} cortados=0 t=0.4s
+con ninguna 31003: pasos=269 causa=sed caras={'ii_a': 142} cortados=0 t=0.5s
+con ninguna 31004: pasos=394 causa=hambre caras={'ii_a': 120} cortados=0 t=1.3s

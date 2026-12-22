@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 datos/*
+!datos/equivalencia/
+datos/equivalencia/*
+!datos/equivalencia/base_laboratorio_31.json.gz
 !datos/evaluacion/
 datos/evaluacion/*
 !datos/evaluacion/*.json
@@ -28,6 +31,8 @@ datos/evaluacion/*
 !datos/evaluacion/fase3_huir/
 !datos/evaluacion/fase3_materiales/
 !datos/evaluacion/pradera/
+!datos/evaluacion/fase3_paso1/
+!datos/evaluacion/fase3_paso1b/
 .env
 bin/
 .mypy_cache/

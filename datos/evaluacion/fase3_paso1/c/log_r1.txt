@@ -1,0 +1,16 @@
+N saciado {'pasos': 201, 'desplazamiento_max': 8, 'casillas_distintas': 49, 'nivel_min': 95.0, 'nivel_max': 95.32, 'contiguas': True, 'comedero_visto_pasos': 41, 'comedero_visto_paso_1': False, 'acceso_en': 47, 'latencia_acceso': 47, 'respondio': True, 'latencia_respuesta': 118, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {}, 'k': 1, 'semilla': 31, 't_segundos': 0.8}
+N privado {'pasos': 201, 'desplazamiento_max': 8, 'casillas_distintas': 42, 'nivel_min': 28.0, 'nivel_max': 28.32, 'contiguas': True, 'comedero_visto_pasos': 9, 'comedero_visto_paso_1': True, 'acceso_en': 8, 'latencia_acceso': 8, 'respondio': True, 'latencia_respuesta': 8, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {'i': 5, 'ii_b': 19}, 'k': 1, 'semilla': 31, 't_segundos': 1.0}
+N medio {'pasos': 201, 'desplazamiento_max': 8, 'casillas_distintas': 43, 'nivel_min': 50.0, 'nivel_max': 50.32, 'contiguas': True, 'comedero_visto_pasos': 55, 'comedero_visto_paso_1': False, 'acceso_en': 18, 'latencia_acceso': 18, 'respondio': True, 'latencia_respuesta': 127, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {'i': 15}, 'k': 1, 'semilla': 31, 't_segundos': 0.9}
+B moderada {'pasos': 150, 'desplazamiento_max': 21, 'casillas_distintas': 97, 'nivel_min': 28.0, 'nivel_max': 28.0, 'contiguas': True, 'comedero_visto_pasos': 0, 'comedero_visto_paso_1': False, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {'ii_b': 71, 'i': 5}, 'k': 1, 'semilla': 31, 't_segundos': 0.3}
+B alta {'pasos': 150, 'desplazamiento_max': 24, 'casillas_distintas': 103, 'nivel_min': 8.0, 'nivel_max': 8.0, 'contiguas': True, 'comedero_visto_pasos': 0, 'comedero_visto_paso_1': False, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {'ii_b': 91, 'i': 5}, 'k': 1, 'semilla': 31, 't_segundos': 0.3}
+B saciado {'pasos': 150, 'desplazamiento_max': 28, 'casillas_distintas': 88, 'nivel_min': 95.0, 'nivel_max': 95.0, 'contiguas': True, 'comedero_visto_pasos': 0, 'comedero_visto_paso_1': False, 'latidos_cortados': 0, 'causa_fin': 'tiempo', 'caras': {}, 'k': 1, 'semilla': 31, 't_segundos': 0.3}
+B moderada ninguna 31 1 {'desplazamiento_max': 21, 'caras': {'ii_b': 71, 'i': 5}, 'latidos_cortados': 0}
+B moderada ninguna 31 2 {'desplazamiento_max': 23, 'caras': {'ii_b': 58, 'i': 5}, 'latidos_cortados': 0}
+B moderada ninguna 31 3 {'desplazamiento_max': 19, 'caras': {'ii_b': 61, 'i': 5}, 'latidos_cortados': 0}
+B moderada ninguna 31 4 {'desplazamiento_max': 23, 'caras': {'ii_b': 65, 'i': 5}, 'latidos_cortados': 0}
+B moderada ninguna 31 5 {'desplazamiento_max': 23, 'caras': {'ii_b': 65, 'i': 5}, 'latidos_cortados': 0}
+B alta ninguna 31 1 {'desplazamiento_max': 24, 'caras': {'ii_b': 91, 'i': 5}, 'latidos_cortados': 0}
+B alta ninguna 31 2 {'desplazamiento_max': 23, 'caras': {'ii_b': 93, 'i': 5}, 'latidos_cortados': 0}
+B alta ninguna 31 3 {'desplazamiento_max': 24, 'caras': {'ii_b': 86, 'i': 5}, 'latidos_cortados': 0}
+B alta ninguna 31 4 {'desplazamiento_max': 25, 'caras': {'ii_b': 84, 'i': 5}, 'latidos_cortados': 0}
+B alta ninguna 31 5 {'desplazamiento_max': 23, 'caras': {'ii_b': 87, 'i': 5}, 'latidos_cortados': 0}
