@@ -2,12 +2,13 @@
 
 from typing import Any, Dict, List, Optional, Tuple
 
+from ida.core.memoria.memoria_episodica import MemoriaEpisodica
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Plan, Propuesta, estado_plan, paso_actual
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Relacion, Verbo
 from ida.s1.comun import SATISFACE_MIN, _hacia_pos
-from ida.s1.interpretar.apetencia import Aliestesia
+from ida.s1.interpretar.apetencia import Aliestesia, intensidades, satisface_de
 from ida.s1.sentir.valoracion import DESEABLE, Valoracion
 from ida.s2.comun import _peligro
 from ida.sistemas.piezas import lugares, objetos
@@ -35,6 +36,16 @@ class RecordarComida(Plan):
     prioridad = 10
 
     @staticmethod
+    def _por_necesidad(ctx: Contexto, impulso: str) -> bool:
+        """True si el mundo tiene 2+ necesidades nutritivas, ``impulso`` es una de ellas y el interruptor está activo."""
+        return (
+            MemoriaEpisodica.MEMORIA_POR_NECESIDAD
+            and bool(impulso)
+            and not Valoracion._nutritivo_sin_ambiguedad(ctx)
+            and any(n.nombre == impulso and n.rasgo == "nutritivo" for n in ctx.perfil.necesidades)
+        )
+
+    @staticmethod
     def _ordenar(ctx: Contexto, puerta: Pieza, clase: str, destino: str, impulso: str) -> Pieza:
         """La competición entre su destino y lo recordado (H.14): devuelve ``puerta`` o el lugar hacia la entrada que
         gana. Sin espacio, con ``nutritivo`` hecho por el mundo, con algo deseable en la percepción o sin entradas que
@@ -44,13 +55,19 @@ class RecordarComida(Plan):
         if not espacio.con_espacio or "nutritivo" in ctx.perfil.rasgos_declarados:
             return puerta
         percibidas = ctx.onda.ev("Exterocepcion")
-        if any(o.rasgo("lugar") < 0.5 and o.rasgo("nutritivo") > DESEABLE for o in percibidas.values()):
-            return puerta   # con algo a la vista, lo recordado entra por el gradiente (``Alimentarse``)
-        recordadas = [r for r in Valoracion.recordadas(ctx, set(percibidas)) if r[3] > DESEABLE]
-        if recordadas and not Valoracion._nutritivo_sin_ambiguedad(ctx):
-            seccion = ctx.memoria.seccion("satisface") if ctx.memoria.tiene_seccion("satisface") else None
-            recordadas = [r for r in recordadas if isinstance(seccion, Aliestesia)
-                          and (seccion.satisfaccion(r[1]) or {}).get(impulso, 0.0) >= SATISFACE_MIN]
+        por_nec = RecordarComida._por_necesidad(ctx, impulso)
+        if por_nec:
+            if any(o.rasgo("lugar") < 0.5 and satisface_de(ctx, o).get(impulso, 0.0) >= SATISFACE_MIN for o in percibidas.values()):
+                return puerta
+            recordadas = [r for r in Valoracion.recordadas(ctx, set(percibidas), necesidad=impulso) if r[3] > DESEABLE]
+        else:
+            if any(o.rasgo("lugar") < 0.5 and o.rasgo("nutritivo") > DESEABLE for o in percibidas.values()):
+                return puerta   # con algo a la vista, lo recordado entra por el gradiente (``Alimentarse``)
+            recordadas = [r for r in Valoracion.recordadas(ctx, set(percibidas)) if r[3] > DESEABLE]
+            if recordadas and not Valoracion._nutritivo_sin_ambiguedad(ctx):
+                seccion = ctx.memoria.seccion("satisface") if ctx.memoria.tiene_seccion("satisface") else None
+                recordadas = [r for r in recordadas if isinstance(seccion, Aliestesia)
+                              and (seccion.satisfaccion(r[1]) or {}).get(impulso, 0.0) >= SATISFACE_MIN]
         aqui = espacio.posicion(ctx.ubicacion())
         meta = espacio.posicion(destino)
         d_propio = espacio.distancia(aqui, meta) if aqui is not None and meta is not None else None
@@ -72,8 +89,14 @@ class RecordarComida(Plan):
     def _plan(ctx: Contexto, impulso: str = "") -> Optional[Tuple[Pieza, float, str]]:
         if not ctx.con_experiencia or not ctx.memoria.activa:
             return None
-        hambre = ctx.soma.hambre()
-        if _peligro(ctx) >= 0.4 or hambre < 0.35 or any(o.rasgo("nutritivo") >= 0.3 for o in objetos(ctx)):
+        por_nec = RecordarComida._por_necesidad(ctx, impulso)
+        hambre = intensidades(ctx).get(impulso, ctx.soma.hambre()) if por_nec else ctx.soma.hambre()
+        hay_vista = (
+            any(satisface_de(ctx, o).get(impulso, 0.0) >= SATISFACE_MIN for o in objetos(ctx))
+            if por_nec
+            else any(o.rasgo("nutritivo") >= 0.3 for o in objetos(ctx))
+        )
+        if _peligro(ctx) >= 0.4 or hambre < 0.35 or hay_vista:
             return None
         aqui = ctx.ubicacion()
         if not aqui:
@@ -87,6 +110,8 @@ class RecordarComida(Plan):
                  if rel == Relacion.NUTRITIVO and prop.confianza_en(ctx.latido) >= 0.55 and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)),
                 key=lambda item: -item[1],
             )
+        if por_nec:
+            candidatos = [c for c in candidatos if Valoracion._clase_satisface(ctx, c[0], impulso)]
         for clase, confianza, destino in candidatos:
             if destino == aqui and not any(o.clase == clase for o in objetos(ctx)):
                 ctx.memoria.olvidar_donde(clase, autor="RecordarComida")
@@ -100,12 +125,18 @@ class RecordarComida(Plan):
         return None
 
     @staticmethod
-    def _candidatos_plan(ctx: Contexto) -> List[Tuple[str, float, Optional[str]]]:
+    def _candidatos_plan(ctx: Contexto, impulso: str = "") -> List[Tuple[str, float, Optional[str]]]:
         """Con plan: los mismos candidatos, con la fuerza del nodo del grafo como desempate."""
         if not ctx.con_experiencia or not ctx.memoria.activa:
             return []
-        hambre = ctx.soma.hambre()
-        if _peligro(ctx) >= 0.4 or hambre < 0.35 or any(o.rasgo("nutritivo") >= 0.3 for o in objetos(ctx)):
+        por_nec = RecordarComida._por_necesidad(ctx, impulso)
+        hambre = intensidades(ctx).get(impulso, ctx.soma.hambre()) if por_nec else ctx.soma.hambre()
+        hay_vista = (
+            any(satisface_de(ctx, o).get(impulso, 0.0) >= SATISFACE_MIN for o in objetos(ctx))
+            if por_nec
+            else any(o.rasgo("nutritivo") >= 0.3 for o in objetos(ctx))
+        )
+        if _peligro(ctx) >= 0.4 or hambre < 0.35 or hay_vista:
             return []
         if ctx.perfil.mecanismos.evocacion:
             crudos = [(r.carga["clase"], r.confianza, r.carga["donde"]) for r in ctx.onda.ev("Recuerdo").values()
@@ -117,6 +148,8 @@ class RecordarComida(Plan):
                 if rel == Relacion.NUTRITIVO and prop.confianza_en(ctx.latido) >= 0.55
                 and not ctx.memoria.demostrada(clase, Relacion.PELIGROSO, ctx.latido)
             ]
+        if por_nec:
+            crudos = [c for c in crudos if Valoracion._clase_satisface(ctx, c[0], impulso)]
         grafo = ctx.memoria.grafo
         return sorted(crudos, key=lambda c: (-c[1], -float(grafo.get(f"Objeto:{c[0]}", {}).get("fuerza", 0.0)), c[0]))
 
@@ -124,7 +157,8 @@ class RecordarComida(Plan):
         aqui = ctx.ubicacion()
         if not aqui:
             return None
-        for clase, confianza, destino in self._candidatos_plan(ctx):
+        impulso = str(estrategia.carga.get("impulso", ""))
+        for clase, confianza, destino in self._candidatos_plan(ctx, impulso):
             if destino and destino != aqui:
                 camino = ctx.memoria.camino(aqui, destino)
                 if camino:
@@ -151,7 +185,7 @@ class RecordarComida(Plan):
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         if ctx.perfil.mecanismos.plan:
             aqui = ctx.ubicacion()
-            return bool(aqui) and any(d and d != aqui for _, _, d in self._candidatos_plan(ctx))
+            return bool(aqui) and any(d and d != aqui for _, _, d in self._candidatos_plan(ctx, impulso))
         return self._plan(ctx, impulso) is not None
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:

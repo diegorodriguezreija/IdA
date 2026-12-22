@@ -552,6 +552,7 @@ class Aprendizaje:
     valiosos: List[Tuple[str, Optional[Verbo]]] = field(default_factory=list)
     sin_valor: List[Tuple[str, Optional[Verbo]]] = field(default_factory=list)
     peligrosos: List[str] = field(default_factory=list)
+    subieron: Tuple[str, ...] = ()
 
 
 
@@ -700,7 +701,7 @@ class Proposiciones:
         refuerza el valor del par (``Registro.reforzar``); el fallo con evidencia alimenta lo inhibitorio de los dos.
         ``reloj``: el tiempo del cuerpo (primitivas ejecutadas) con el que se debilita lo inhibitorio; sin él, ``ahora``.
         Cada acto sobre una clase cuenta como intento de esta vida (``Registro.intentos``, 3c-c)."""
-        ap = Aprendizaje()
+        ap = Aprendizaje(subieron=tuple(subieron))
         if not self.activa:
             return ap
         self.reloj = ahora
