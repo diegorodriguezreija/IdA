@@ -73,3 +73,19 @@ def test_trinquete_piezas_propias_camara():
     assert len(propias) <= LIMITE_PIEZAS_CAMARA, (
         f"D18: las piezas propias de la cámara no pueden superar {LIMITE_PIEZAS_CAMARA}; hay {len(propias)}: {propias}"
     )
+
+
+LIMITE_PIEZAS_MINIHACK = 0   # encargo 63: la prueba de generalidad no admite piezas propias (solo adaptador y Perfil)
+
+
+def test_trinquete_piezas_propias_minihack():
+    pytest.importorskip("minihack")
+    for entorno in ("MiniHack-Room-Monster-15x15-v0", "MiniHack-KeyRoom-S5-v0"):
+        mundo = cargar("minihack")(entorno=entorno)
+        mundo.reiniciar(31)
+        org = Organismo(mundo, crear_sistemas(), Arquetipo(), Memoria(), Azar(31))
+        propias = [type(p).__name__ for p in _piezas_montadas(org) if _es_de_paquete(p, "ida.mundos.minihack")]
+        mundo.cerrar()
+        assert len(propias) <= LIMITE_PIEZAS_MINIHACK, (
+            f"D18: las piezas propias de MiniHack no pueden superar {LIMITE_PIEZAS_MINIHACK}; hay {len(propias)}: {propias}"
+        )
