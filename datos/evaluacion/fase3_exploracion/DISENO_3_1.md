@@ -76,3 +76,68 @@ Comprobado en `ida/sistemas/exploracion.py`: el módulo **no importa `random`**;
 4. **Identidad y equivalencia:**
    - Identidad 100 % en ajedrez, Snake, cámara operante, mundo mínimo y mundo de archivos.
    - `EQUIVALENCIA: OK` con `MODOS_EXPLORACION = False`.
+
+---
+
+## 4. Diagnóstico del encargo 61 A y diseño mínimo v2 (encargo 62, parte D; segunda y última iteración)
+
+> Redactado antes de modificar el código de `ida/` para v2. Datos: `medicion_3_1/datos/` (encargo 61 A, `a_on` frente a
+> `main`, semillas 31–32 en MiniGrid y 31–33 en pradera 2).
+
+### 4.1. Diagnóstico con cifras: se confirma la hipótesis
+
+1. **FourRooms empeora porque los modos sustituyen la navegación hacia la frontera del paso 1:**
+   - En `ida/s1/reaccionar/estrategias/seguir_en_movimiento.py:86–93`, el 3.1 v1 interceptaba `SeguirEnMovimiento.actuar`
+     **antes** de `self._frontera_por_necesidad(ctx, impulso)` (cara `ii_b` del paso 1) y antes de `self._mejores(ctx)`.
+   - Con ello apagó por completo la cara `ii_b` (`test_buscar_por_necesidad.py`, `ii_b = 0`) y sustituyó la ruta hacia la
+     frontera no vista por un rumbo local: los éxitos cayeron de **55/60 a 33/60** con manual (pasos medianos `46,0 → 90,0`,
+     casillas visitadas `29,0 → 47,0`) y de **50/60 a 23/60** sin manual (pasos medianos `63,0 → 100,0`, casillas
+     `32,0 → 50,5`). IdA visita más casillas locales pero agota el episodio sin alcanzar la meta.
+2. **Dynamic-Obstacles y LavaGap empeoran porque los modos interceptan `_mejores` sin filtrar peligro:**
+   - El 100 % de la caída en ambas tareas son **muertes tempranas**: en `Dynamic-Obstacles-8x8`, los éxitos caen
+     **57/60 → 36/60** (−21) y las muertes tempranas suben **3 → 24** (+21); en `LavaGapS7`, los éxitos caen
+     **60/60 → 54/60** (−6) y las muertes tempranas suben **0 → 6** (+6).
+   - `seguir_en_movimiento.py:91` pasaba `lugares(ctx)` a `elegir_paso_modo` **sin filtrar los lugares con
+     `peligro >= 0,5`** y antes de `_mejores` (que penaliza `-1,5 · peligro`), haciendo que los modos pisaran lava y
+     obstáculos dinámicos.
+3. **La mejora de la pradera 2 (mediana `359,5 → 854,5` pasos) sale de llenar el hueco de quietud:**
+   - En la pradera 2 (mundo con `Verbo.ESPERAR`), en `main` `Explorar` devuelve `[]` y deja a IdA quieta (`noop`) cuando
+     `_nuevo(ctx)` es `None` o falla el sorteo `probabilidad(u)`: en 30 vidas, `main` suma **1 157** pasos `noop` con
+     necesidad en 16 760 pasos despierta (**6,9 %** de la vida despierta) y solo **10** excursiones (`n_excursiones`).
+   - Con los modos, `a_on` reduce la quietud con necesidad a **944** en 23 201 pasos despierta (**4,1 %**), multiplica
+     las excursiones (**10 → 291**, mediana `0,0 → 7,0`) y evita morir quieta de sed: las muertes por sed caen de
+     **12 a 3**, las `vueltas_al_agua` suben de **109 a 260** (mediana `1,5 → 5,5`), los `tragos` de **735 a 1 211**
+     (mediana `11,0 → 29,0`), las `bayas` de **419 a 659** (mediana `3,5 → 15,5`) y las `vueltas_a_lo_recordado` de
+     **55 a 206** (mediana `0,0 → 4,0`).
+
+### 4.2. Diseño mínimo v2 (sin tocar los seis parámetros)
+
+- **Principio único:** los modos de exploración (`MODOS_EXPLORACION`) **solo actúan cuando nadie propone moverse (el
+  hueco de quietud)**, sin sustituir nunca el movimiento que ya existe.
+- **Cambios exactos:**
+  1. **`ida/s1/reaccionar/estrategias/seguir_en_movimiento.py`:** se retira la intercepción de `MODOS_EXPLORACION`
+     (queda idéntico a `main`). En mundos sin `Verbo.ESPERAR`, `SeguirEnMovimiento` siempre propone moverse
+     (`_frontera_por_necesidad` → `_mejores`); no hay hueco de quietud que llenar.
+  2. **`ida/s2/reaccionar/estrategias/explorar.py`:**
+     - Con necesidad (`impulso != EXPLORACION`): primero corre intacto el camino de `main` (`nuevo = self._nuevo(ctx)` y
+       `ctx.azar.probabilidad(urgente[1])`). Solo cuando ese camino **no propone moverse** (`nuevo is None` o el sorteo
+       sale `False`, el hueco de quietud con necesidad), se consulta `elegir_paso_modo(ctx, permitidos, urgente[1])` con
+       `permitidos` excluyendo `cautela(ctx)[1]` y cualquier lugar con `peligro >= 0,5`.
+     - Por curiosidad (`impulso == EXPLORACION`): primero corre `nuevo = self._nuevo(ctx)` (como `main`). Solo cuando
+       `nuevo is None` (hueco de quietud saciada), se consulta `elegir_paso_modo(ctx, permitidos, 0.0)` con los mismos
+       filtros de seguridad.
+  3. **`ida/sistemas/exploracion.py` (pureza D20 y seguridad):**
+     - Se sustituye `_manhattan` por la distancia del cuerpo (`ctx.espacio.distancia(a, b)`, regla C1), eliminando todo
+       concepto de cuerpo concreto de `ida/sistemas/`.
+     - `elegir_paso_modo` filtra siempre lugares con `peligro < 0,5`.
+     - **Los seis parámetros (`W_ARS`, `L_BUCLE`, `P_GIRO_M1..M4`) no se tocan.**
+- **Identidad y puerta actualizadas para v2:**
+  - **Identidad 100 % con `main`:** además de ajedrez, Snake, cámara operante, mundo mínimo y archivos, en v2 todos los
+    mundos sin `Verbo.ESPERAR` (**todo MiniGrid** —FourRooms, Dynamic-Obstacles, LavaGap, KeyCorridor, UnlockPickup— y
+    **laboratorio fases 1–2 en MiniGrid**) pasan a ser **100 % idénticos a `main`** (0 regresiones por construcción).
+  - **Nota transparente sobre las celdas M y ARS:** como `piloto_main.py` corre en el laboratorio de MiniGrid (sin
+    `Verbo.ESPERAR`), en v2 las firmas de los modos no se disparan en MiniGrid; se miden en mundos con `Verbo.ESPERAR`
+    (pradera 1 y 2 y Crafter).
+  - **Medida de resultado de v2:** mejora en pradera 2 (vida y reducción de muertes por sed / quietud con necesidad en
+    número absoluto y por tiempo vivido) + no inferioridad en Crafter (vida HL ≥ 0,95, ningún logro baja con Holm, Score
+    con IC 95 %) + 0 regresiones en MiniGrid + `EQUIVALENCIA: OK` con `MODOS_EXPLORACION = False`.
