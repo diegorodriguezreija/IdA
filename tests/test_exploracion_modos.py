@@ -40,6 +40,7 @@ def _ctx_en(
     peligro: float = 0.0,
     hallazgo: bool = False,
     con_esperar: bool = False,
+    novedad: float = 1.0,
 ) -> Contexto:
     perfil = Perfil(
         vitales_propios=True,
@@ -67,7 +68,7 @@ def _ctx_en(
             Pieza(
                 id=f"celda_{nx}_{ny}",
                 tipo="Exterocepcion",
-                carga={"clase": "baldosa", "rasgos": {"lugar": 1.0, "novedad": 1.0, "peligro": 0.0, "nutritivo": 0.0}},
+                carga={"clase": "baldosa", "rasgos": {"lugar": 1.0, "novedad": novedad, "peligro": 0.0, "nutritivo": 0.0}},
             ),
         )
     onda.reactiva.ef["Impulso"] = {
@@ -88,11 +89,9 @@ def _ctx_en(
 
 
 def _simular(urgencia: float, pasos: int, *, hallazgo_paso: Optional[int] = None, semilla: int = 31) -> Tuple[int, int, int]:
-    """Simula ``SeguirEnMovimiento`` sobre un plano 2D abierto y devuelve (desplaz_max, giros, distintas)."""
+    """Simula ``elegir_paso_modo`` sobre un plano 2D abierto y devuelve (desplaz_max, giros, distintas)."""
     mem = Memoria("completa")
     azar = Azar(semilla)
-    est = SeguirEnMovimiento()
-    pieza_est = Pieza(id="e_mov", tipo="Estrategia", carga={"impulso": "hambre"})
     pos = (62, 62)
     visitadas = {pos}
     desp_max = 0
@@ -100,9 +99,10 @@ def _simular(urgencia: float, pasos: int, *, hallazgo_paso: Optional[int] = None
     rumbo_prev: Optional[Tuple[int, int]] = None
     for t in range(1, pasos + 1):
         ctx = _ctx_en(pos, latido=t, mem=mem, azar=azar, urgencia=urgencia, hallazgo=(hallazgo_paso == t))
-        prop = est.actuar(ctx, pieza_est)
-        assert prop is not None and prop.verbo == Verbo.MOVER
-        _, xs, ys = prop.objetivo.split("_")
+        cands = list(ctx.onda.ev("Exterocepcion").values())
+        paso, _ = mod_exp.elegir_paso_modo(ctx, cands, urgencia)
+        assert paso is not None
+        _, xs, ys = paso.id.split("_")
         nueva = (int(xs), int(ys))
         rumbo = (nueva[0] - pos[0], nueva[1] - pos[1])
         if rumbo_prev is not None and rumbo != rumbo_prev:
@@ -171,22 +171,38 @@ def test_ars_reduce_desplazamiento_y_aumenta_giros() -> None:
     assert (g_con - g_sin) / 10.0 > 3.0
 
 
-def test_explorar_con_esperar_usa_modos_sin_noop_y_respeta_interruptor() -> None:
-    """En mundos con ``Verbo.ESPERAR``, ``Explorar`` propone movimiento bajo necesidad con modo y
-    al apagar ``MODOS_EXPLORACION`` vuelve a la ruta de ``main``."""
+def test_explorar_con_esperar_usa_modos_en_quietud_y_no_sustituye_main() -> None:
+    """En v2, ``Explorar`` no sustituye el movimiento existente cuando hay lugar nuevo; solo activa
+    los modos en quietud (``_nuevo is None``), y con ``MODOS_EXPLORACION = False`` vuelve a ``main``.
+    ``SeguirEnMovimiento`` queda sin interceptar."""
     mem = Memoria("completa")
     est = Explorar()
     pieza_est = Pieza(id="e_exp", tipo="Estrategia", carga={"impulso": "hambre"})
-    ctx = _ctx_en((20, 20), latido=1, mem=mem, azar=Azar(7), urgencia=0.60, con_esperar=True)
-    props = est.actuar(ctx, pieza_est)
+
+    # 1. Con lugar nuevo (novedad=1.0), no sustituye el movimiento de main
+    ctx_nuevo = _ctx_en((20, 20), latido=1, mem=mem, azar=Azar(7), urgencia=0.99, con_esperar=True, novedad=1.0)
+    props_nuevo = est.actuar(ctx_nuevo, pieza_est)
+    assert len(props_nuevo) == 1
+    assert props_nuevo[0].motivo == "buscar por necesidad"
+
+    # 2. En quietud (novedad=0.0, _nuevo is None), los modos llenan el hueco
+    ctx_quieto = _ctx_en((20, 20), latido=2, mem=mem, azar=Azar(7), urgencia=0.60, con_esperar=True, novedad=0.0)
+    props = est.actuar(ctx_quieto, pieza_est)
     assert len(props) == 1
     assert props[0].verbo == Verbo.MOVER
     assert "M3" in props[0].motivo
 
+    # 3. SeguirEnMovimiento no es interceptado por los modos
+    mov = SeguirEnMovimiento()
+    ctx_mov = _ctx_en((20, 20), latido=3, mem=mem, azar=Azar(7), urgencia=0.60, con_esperar=False, novedad=1.0)
+    prop_mov = mov.actuar(ctx_mov, Pieza(id="e_mov", tipo="Estrategia", carga={"impulso": "hambre"}))
+    assert prop_mov is not None and "M3" not in prop_mov.motivo
+
     previo = mod_exp.MODOS_EXPLORACION
     mod_exp.MODOS_EXPLORACION = False
     try:
-        ctx_off = _ctx_en((20, 20), latido=2, mem=mem, azar=Azar(7), urgencia=0.60, con_esperar=True)
+        ctx_off = _ctx_en((20, 20), latido=4, mem=mem, azar=Azar(7), urgencia=0.60, con_esperar=True, novedad=0.0)
+        assert est.actuar(ctx_off, pieza_est) == []
         paso, modo = mod_exp.elegir_paso_modo(ctx_off, list(ctx_off.onda.ev("Exterocepcion").values()), 0.60)
         assert paso is None and modo is None
     finally:

@@ -72,8 +72,12 @@ def _pos2d(ctx: Contexto, ubicacion: str) -> Optional[Pos2D]:
     return None
 
 
-def _manhattan(a: Pos2D, b: Pos2D) -> int:
-    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+def _distancia(ctx: Contexto, a: Pos2D, b: Pos2D) -> float:
+    """Distancia espacial delegada al cuerpo (C1)."""
+    d = ctx.espacio.distancia(a, b)
+    if d is not None:
+        return float(d)
+    return float(abs(a[0] - b[0]) + abs(a[1] - b[1]))
 
 
 def _estado(ctx: Contexto) -> _EstadoExploracion:
@@ -159,13 +163,13 @@ def _elegir_m1(
     """M1 (patrulla local): mantenerse dentro de ``R_PATRULLA`` del ancla y evitar repetir."""
     ancla = est.ancla or aqui
     r_patrulla = max(3, int(round(ctx.perfil.escala.alcance_gradiente / 2.0)))
-    if _manhattan(aqui, ancla) >= r_patrulla:
-        d_min = min(_manhattan(pos, ancla) for _, pos, _ in opciones)
-        acercan = [op for op in opciones if _manhattan(op[1], ancla) == d_min]
+    if _distancia(ctx, aqui, ancla) >= r_patrulla:
+        d_min = min(_distancia(ctx, pos, ancla) for _, pos, _ in opciones)
+        acercan = [op for op in opciones if _distancia(ctx, op[1], ancla) == d_min]
         mejor_rec = max(_recencia(est, pos, ctx.latido) for _, pos, _ in acercan)
         top = [p for p, pos, _ in acercan if _recencia(est, pos, ctx.latido) == mejor_rec]
         return top[0] if len(top) == 1 else ctx.azar.eleccion(top)
-    dentro = [op for op in opciones if _manhattan(op[1], ancla) <= r_patrulla] or opciones
+    dentro = [op for op in opciones if _distancia(ctx, op[1], ancla) <= r_patrulla] or opciones
     # En patrulla, girar con frecuencia y preferir casillas menos recientes
     sin_repetir = [op for op in dentro if _recencia(est, op[1], ctx.latido) > 4] or dentro
     if est.rumbo is not None and ctx.azar.probabilidad(P_GIRO_M1):
@@ -186,10 +190,10 @@ def _elegir_m2(
     """M2 (ARS): giros cerrados alrededor del punto de hallazgo."""
     centro = est.pos_hallazgo or est.ancla or aqui
     r_ars = max(2, int(ctx.perfil.escala.margen_lugar))
-    cerca = [op for op in opciones if _manhattan(op[1], centro) <= r_ars]
+    cerca = [op for op in opciones if _distancia(ctx, op[1], centro) <= r_ars]
     if not cerca:
-        d_min = min(_manhattan(pos, centro) for _, pos, _ in opciones)
-        cerca = [op for op in opciones if _manhattan(op[1], centro) == d_min]
+        d_min = min(_distancia(ctx, pos, centro) for _, pos, _ in opciones)
+        cerca = [op for op in opciones if _distancia(ctx, op[1], centro) == d_min]
     if est.rumbo is not None:
         # Favorecer giros de 90 grados (o vuelta si no queda otra) frente a seguir recto
         giros = [op for op in cerca if op[2] != est.rumbo]
@@ -239,8 +243,8 @@ def _elegir_persistente(
 
     if not bucle:
         # M4 (dispersión): alejarse del ancla y maximizar terreno nuevo
-        d_max = max(_manhattan(pos, ancla) for _, pos, _ in pool)
-        lejos = [op for op in pool if _manhattan(op[1], ancla) == d_max]
+        d_max = max(_distancia(ctx, pos, ancla) for _, pos, _ in pool)
+        lejos = [op for op in pool if _distancia(ctx, op[1], ancla) == d_max]
         mejor_rec = max(_recencia(est, pos, ctx.latido) for _, pos, _ in lejos)
         top = [op for op in lejos if _recencia(est, op[1], ctx.latido) == mejor_rec]
         elegido = top[0] if len(top) == 1 else ctx.azar.eleccion(top)

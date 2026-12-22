@@ -120,12 +120,11 @@ Comprobado en `ida/sistemas/exploracion.py`: el módulo **no importa `random`**;
      (`_frontera_por_necesidad` → `_mejores`); no hay hueco de quietud que llenar.
   2. **`ida/s2/reaccionar/estrategias/explorar.py`:**
      - Con necesidad (`impulso != EXPLORACION`): primero corre intacto el camino de `main` (`nuevo = self._nuevo(ctx)` y
-       `ctx.azar.probabilidad(urgente[1])`). Solo cuando ese camino **no propone moverse** (`nuevo is None` o el sorteo
-       sale `False`, el hueco de quietud con necesidad), se consulta `elegir_paso_modo(ctx, permitidos, urgente[1])` con
-       `permitidos` excluyendo `cautela(ctx)[1]` y cualquier lugar con `peligro >= 0,5`.
+       `ctx.azar.probabilidad(urgente[1])`). Solo cuando `nuevo is None` (no hay lugar con novedad suficiente —quietud
+       en casillas ya visitadas), se consulta `elegir_paso_modo(ctx, permitidos, urgente[1])` con `permitidos`
+       excluyendo `cautela(ctx)[1]` y cualquier lugar con `peligro >= 0,5`.
      - Por curiosidad (`impulso == EXPLORACION`): primero corre `nuevo = self._nuevo(ctx)` (como `main`). Solo cuando
-       `nuevo is None` (hueco de quietud saciada), se consulta `elegir_paso_modo(ctx, permitidos, 0.0)` con los mismos
-       filtros de seguridad.
+       `nuevo is None`, se consulta `elegir_paso_modo(ctx, permitidos, 0.0)` con los mismos filtros de seguridad.
   3. **`ida/sistemas/exploracion.py` (pureza D20 y seguridad):**
      - Se sustituye `_manhattan` por la distancia del cuerpo (`ctx.espacio.distancia(a, b)`, regla C1), eliminando todo
        concepto de cuerpo concreto de `ida/sistemas/`.

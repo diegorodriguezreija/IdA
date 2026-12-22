@@ -7,7 +7,6 @@ from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
 from ida.s1.sentir.valoracion import Valoracion
-from ida.sistemas import exploracion as mod_exp
 from ida.sistemas.motivacion import (
     CALMA_PELIGRO,
     algo_con_valor_a_la_vista,
@@ -83,14 +82,6 @@ class SeguirEnMovimiento(Definicion):
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
         impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
-        if mod_exp.MODOS_EXPLORACION and ctx.con_experiencia and peligro_presente(ctx) < CALMA_PELIGRO:
-            imp = ctx.onda.ef("Impulso").get(impulso) if impulso else None
-            rasgo = imp.carga.get("rasgo") if imp is not None else None
-            u = float(imp.carga.get("intensidad", 0.0)) if (imp is not None and rasgo) else 0.0
-            if rasgo is None or not algo_con_valor_a_la_vista(ctx, impulso, str(rasgo)):
-                paso_modo, modo = mod_exp.elegir_paso_modo(ctx, lugares(ctx), u)
-                if paso_modo is not None:
-                    return Propuesta(Verbo.MOVER, paso_modo.id, 0.3, 0.5, f"exploración ({modo})", clase=paso_modo.clase)
         frontera = self._frontera_por_necesidad(ctx, impulso) if impulso else None
         if frontera is not None:
             return Propuesta(Verbo.MOVER, frontera.id, 0.3, 0.5, "buscar por necesidad: hacia lo no visto",

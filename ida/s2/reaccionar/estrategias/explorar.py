@@ -98,7 +98,11 @@ class Explorar(Definicion):
         rasgo, _ = urgente
         if algo_con_valor_a_la_vista(ctx, impulso, rasgo) or self.recordado(ctx, impulso, rasgo):
             return None
-        return urgente if self._nuevo(ctx) is not None else None
+        if self._nuevo(ctx) is not None:
+            return urgente
+        if mod_exp.MODOS_EXPLORACION and ctx.espacio.con_espacio and ctx.espacio.posicion(ctx.ubicacion()) is not None and lugares(ctx):
+            return urgente
+        return None
 
     def agotable_para(self, impulso: str) -> bool:
         return impulso == EXPLORACION or not self.BUSCAR_POR_NECESIDAD
@@ -114,6 +118,14 @@ class Explorar(Definicion):
             urgente = self._por_necesidad(ctx, impulso)
             if urgente is None:
                 return []
+            nuevo = self._nuevo(ctx)
+            if nuevo is not None:
+                if not ctx.azar.probabilidad(urgente[1]):
+                    return []
+                anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
+                ganas = 0.25 + 0.75 * urgente[1]
+                return [Propuesta(Verbo.MOVER, nuevo.id, acotar(0.2 + 0.3 * ganas), 0.5, "buscar por necesidad",
+                                  clase=nuevo.clase)]
             if mod_exp.MODOS_EXPLORACION:
                 evitar = cautela(ctx)[1]
                 permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
@@ -123,22 +135,14 @@ class Explorar(Definicion):
                     ganas = 0.25 + 0.75 * urgente[1]
                     return [Propuesta(Verbo.MOVER, paso_modo.id, acotar(0.2 + 0.3 * ganas), 0.5,
                                       f"buscar por necesidad ({modo})", clase=paso_modo.clase)]
-            nuevo = self._nuevo(ctx)
-            if nuevo is None or not ctx.azar.probabilidad(urgente[1]):
-                return []
-            anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
-            ganas = 0.25 + 0.75 * urgente[1]
-            return [Propuesta(Verbo.MOVER, nuevo.id, acotar(0.2 + 0.3 * ganas), 0.5, "buscar por necesidad",
-                              clase=nuevo.clase)]
+            return []
         apertura = ctx.arquetipo.apertura
         propuestas = []
-        nuevo = None
-        if mod_exp.MODOS_EXPLORACION:
+        nuevo = self._nuevo(ctx)
+        if nuevo is None and mod_exp.MODOS_EXPLORACION:
             evitar = cautela(ctx)[1]
             permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
             nuevo, _ = mod_exp.elegir_paso_modo(ctx, permitidos, 0.0)
-        if nuevo is None:
-            nuevo = self._nuevo(ctx)
         if nuevo is not None:
             propuestas.append(Propuesta(Verbo.MOVER, nuevo.id, acotar(0.15 + 0.25 * apertura * nuevo.rasgo("novedad")), 0.5,
                                         "curiosidad: explorar", clase=nuevo.clase))
