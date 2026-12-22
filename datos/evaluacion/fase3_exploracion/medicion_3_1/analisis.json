@@ -1,0 +1,1301 @@
+{
+ "celdas": {
+  "a_on": {
+   "M_alta_menos_moderada": {
+    "n": 90,
+    "media": 39.2,
+    "ic99": [
+     36.794,
+     41.606
+    ],
+    "margen": 3.0,
+    "cumple": true,
+    "ic99_contiene_0": false,
+    "medias": [
+     57.2,
+     18.0
+    ]
+   },
+   "M_moderada_menos_saciado": {
+    "n": 90,
+    "media": 10.1,
+    "ic99": [
+     7.756,
+     12.444
+    ],
+    "margen": 3.0,
+    "cumple": true,
+    "ic99_contiene_0": false,
+    "medias": [
+     18.0,
+     7.9
+    ]
+   },
+   "ARS_hallazgos": {
+    "con_hallazgo": 90,
+    "de": 90
+   },
+   "ARS_desplazamiento_sin_menos_con": {
+    "n": 90,
+    "media": 4.333,
+    "ic99": [
+     3.049,
+     5.618
+    ],
+    "margen": 2.0,
+    "cumple": true,
+    "ic99_contiene_0": false,
+    "medias": [
+     8.856,
+     4.522
+    ]
+   },
+   "ARS_giros_con_menos_sin": {
+    "n": 90,
+    "media": 0.253,
+    "ic99": [
+     0.205,
+     0.302
+    ],
+    "margen": 0.1,
+    "cumple": true,
+    "ic99_contiene_0": false,
+    "medias": [
+     0.621,
+     0.368
+    ]
+   },
+   "cortados": 0
+  },
+  "a_off": {
+   "M_alta_menos_moderada": {
+    "n": 90,
+    "media": 1.556,
+    "ic99": [
+     0.624,
+     2.488
+    ],
+    "margen": 3.0,
+    "cumple": false,
+    "ic99_contiene_0": false,
+    "medias": [
+     22.989,
+     21.433
+    ]
+   },
+   "M_moderada_menos_saciado": {
+    "n": 90,
+    "media": 3.989,
+    "ic99": [
+     2.636,
+     5.341
+    ],
+    "margen": 3.0,
+    "cumple": false,
+    "ic99_contiene_0": false,
+    "medias": [
+     21.433,
+     17.444
+    ]
+   },
+   "ARS_hallazgos": {
+    "con_hallazgo": 90,
+    "de": 90
+   },
+   "ARS_desplazamiento_sin_menos_con": {
+    "n": 90,
+    "media": 0.856,
+    "ic99": [
+     0.001,
+     1.711
+    ],
+    "margen": 2.0,
+    "cumple": false,
+    "ic99_contiene_0": false,
+    "medias": [
+     9.278,
+     8.422
+    ]
+   },
+   "ARS_giros_con_menos_sin": {
+    "n": 90,
+    "media": 0.088,
+    "ic99": [
+     0.056,
+     0.121
+    ],
+    "margen": 0.1,
+    "cumple": false,
+    "ic99_contiene_0": false,
+    "medias": [
+     0.458,
+     0.369
+    ]
+   },
+   "cortados": 0
+  },
+  "puerta": {
+   "M": true,
+   "M_desaparece": true,
+   "ARS_100_hallazgos": true,
+   "ARS": true,
+   "ARS_desaparece": true,
+   "por_contraste": {
+    "M_alta_menos_moderada": {
+     "rama": true,
+     "apagado": false
+    },
+    "M_moderada_menos_saciado": {
+     "rama": true,
+     "apagado": false
+    },
+    "ARS_desplazamiento_sin_menos_con": {
+     "rama": true,
+     "apagado": false
+    },
+    "ARS_giros_con_menos_sin": {
+     "rama": true,
+     "apagado": false
+    }
+   }
+  }
+ },
+ "fourrooms": {
+  "con_manual": {
+   "rama": 33,
+   "main": 55,
+   "episodios": 60,
+   "diferencia": -22,
+   "mcnemar_b_c": [
+    2,
+    24
+   ],
+   "pareada": {
+    "n": 60,
+    "media": -0.367,
+    "ic95": [
+     -0.509,
+     -0.224
+    ],
+    "total": -22.0
+   },
+   "no_inferior": false,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    -30.54,
+    -13.44
+   ]
+  },
+  "sin_manual": {
+   "rama": 23,
+   "main": 50,
+   "episodios": 60,
+   "diferencia": -27,
+   "mcnemar_b_c": [
+    3,
+    30
+   ],
+   "pareada": {
+    "n": 60,
+    "media": -0.45,
+    "ic95": [
+     -0.604,
+     -0.296
+    ],
+    "total": -27.0
+   },
+   "no_inferior": false,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    -36.24,
+    -17.76
+   ]
+  }
+ },
+ "keycorridor_s3r2": {
+  "exitos": {
+   "rama": 24,
+   "main": 24,
+   "episodios": 60,
+   "diferencia": 0,
+   "mcnemar_b_c": [
+    10,
+    10
+   ],
+   "pareada": {
+    "n": 60,
+    "media": 0.0,
+    "ic95": [
+     -0.15,
+     0.15
+    ],
+    "total": 0.0
+   },
+   "no_inferior": true,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    -9.0,
+    9.0
+   ]
+  },
+  "casillas_visitadas": {
+   "rama": 282,
+   "main": 274,
+   "pareada": {
+    "n": 60,
+    "media": 0.133,
+    "ic95": [
+     -0.077,
+     0.343
+    ],
+    "total": 8.0
+   }
+  },
+  "tras_puerta_pasos": {
+   "rama": 3348,
+   "main": 3029,
+   "episodios_con_dato": [
+    51,
+    47
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 44,
+    "media": 3.477,
+    "ic95": [
+     -14.724,
+     21.678
+    ],
+    "total": 153.0
+   }
+  },
+  "tras_puerta_nuevas": {
+   "rama": 102,
+   "main": 94,
+   "episodios_con_dato": [
+    51,
+    47
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 44,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "total": 0.0
+   }
+  },
+  "tras_puerta_repetidos": {
+   "rama": 3246,
+   "main": 2935,
+   "episodios_con_dato": [
+    51,
+    47
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 44,
+    "media": 3.477,
+    "ic95": [
+     -14.724,
+     21.678
+    ],
+    "total": 153.0
+   }
+  },
+  "tras_puerta_repetidos_por_paso": {
+   "rama": 0.9695,
+   "main": 0.969
+  },
+  "tras_llave_pasos": {
+   "rama": 384,
+   "main": 389,
+   "episodios_con_dato": [
+    24,
+    25
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 15,
+    "media": 0.733,
+    "ic95": [
+     -0.84,
+     2.306
+    ],
+    "total": 11.0
+   }
+  },
+  "tras_llave_nuevas": {
+   "rama": 24,
+   "main": 25,
+   "episodios_con_dato": [
+    24,
+    25
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 15,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "total": 0.0
+   }
+  },
+  "tras_llave_repetidos": {
+   "rama": 360,
+   "main": 364,
+   "episodios_con_dato": [
+    24,
+    25
+   ],
+   "pareada_ambos_con_dato": {
+    "n": 15,
+    "media": 0.733,
+    "ic95": [
+     -0.84,
+     2.306
+    ],
+    "total": 11.0
+   }
+  },
+  "tras_llave_repetidos_por_paso": {
+   "rama": 0.9375,
+   "main": 0.9357
+  },
+  "puerta": {
+   "mas_casillas_nuevas_tras_puerta": true,
+   "menos_repetidos_tras_puerta": false,
+   "exitos_no_inferiores": true
+  }
+ },
+ "reservadas_informacion": {
+  "KeyCorridorS3R3-v0": {
+   "exitos": {
+    "rama": 61,
+    "main": 66,
+    "episodios": 250,
+    "diferencia": -5,
+    "mcnemar_b_c": [
+     42,
+     47
+    ],
+    "pareada": {
+     "n": 250,
+     "media": -0.02,
+     "ic95": [
+      -0.094,
+      0.054
+     ],
+     "total": -5.0
+    },
+    "no_inferior": false,
+    "cortados": [
+     0,
+     0
+    ],
+    "ic95_diferencia_absoluta": [
+     -23.5,
+     13.5
+    ]
+   },
+   "casillas_visitadas": {
+    "rama": 1705,
+    "main": 1721,
+    "pareada": {
+     "n": 250,
+     "media": -0.064,
+     "ic95": [
+      -0.152,
+      0.024
+     ],
+     "total": -16.0
+    }
+   },
+   "tras_puerta_pasos": {
+    "rama": 21486,
+    "main": 22197,
+    "episodios_con_dato": [
+     229,
+     238
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 219,
+     "media": -0.571,
+     "ic95": [
+      -12.547,
+      11.406
+     ],
+     "total": -125.0
+    }
+   },
+   "tras_puerta_nuevas": {
+    "rama": 455,
+    "main": 471,
+    "episodios_con_dato": [
+     229,
+     238
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 219,
+     "media": 0.005,
+     "ic95": [
+      -0.025,
+      0.034
+     ],
+     "total": 1.0
+    }
+   },
+   "tras_puerta_repetidos": {
+    "rama": 21031,
+    "main": 21726,
+    "episodios_con_dato": [
+     229,
+     238
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 219,
+     "media": -0.575,
+     "ic95": [
+      -12.553,
+      11.402
+     ],
+     "total": -126.0
+    }
+   },
+   "tras_puerta_repetidos_por_paso": {
+    "rama": 0.9788,
+    "main": 0.9788
+   },
+   "tras_llave_pasos": {
+    "rama": 1010,
+    "main": 1069,
+    "episodios_con_dato": [
+     64,
+     67
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 21,
+     "media": -0.381,
+     "ic95": [
+      -1.078,
+      0.316
+     ],
+     "total": -8.0
+    }
+   },
+   "tras_llave_nuevas": {
+    "rama": 64,
+    "main": 67,
+    "episodios_con_dato": [
+     64,
+     67
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 21,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "total": 0.0
+    }
+   },
+   "tras_llave_repetidos": {
+    "rama": 946,
+    "main": 1002,
+    "episodios_con_dato": [
+     64,
+     67
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 21,
+     "media": -0.381,
+     "ic95": [
+      -1.078,
+      0.316
+     ],
+     "total": -8.0
+    }
+   },
+   "tras_llave_repetidos_por_paso": {
+    "rama": 0.9366,
+    "main": 0.9373
+   },
+   "puerta": {
+    "mas_casillas_nuevas_tras_puerta": false,
+    "menos_repetidos_tras_puerta": true,
+    "exitos_no_inferiores": false
+   }
+  },
+  "BlockedUnlockPickup-v0": {
+   "exitos": {
+    "rama": 0,
+    "main": 0,
+    "episodios": 250,
+    "diferencia": 0,
+    "mcnemar_b_c": [
+     0,
+     0
+    ],
+    "pareada": {
+     "n": 250,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "total": 0.0
+    },
+    "no_inferior": true,
+    "cortados": [
+     0,
+     0
+    ],
+    "ic95_diferencia_absoluta": [
+     0.0,
+     0.0
+    ]
+   },
+   "casillas_visitadas": {
+    "rama": 3750,
+    "main": 3750,
+    "pareada": {
+     "n": 250,
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "total": 0.0
+    }
+   },
+   "tras_puerta_pasos": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_puerta_nuevas": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_puerta_repetidos": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_puerta_repetidos_por_paso": {
+    "rama": 0.0,
+    "main": 0.0
+   },
+   "tras_llave_pasos": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_llave_nuevas": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_llave_repetidos": {
+    "rama": 0,
+    "main": 0,
+    "episodios_con_dato": [
+     0,
+     0
+    ],
+    "pareada_ambos_con_dato": {
+     "n": 0
+    }
+   },
+   "tras_llave_repetidos_por_paso": {
+    "rama": 0.0,
+    "main": 0.0
+   },
+   "puerta": {
+    "mas_casillas_nuevas_tras_puerta": false,
+    "menos_repetidos_tras_puerta": false,
+    "exitos_no_inferiores": true
+   }
+  }
+ },
+ "resto_minigrid": {
+  "Dynamic-Obstacles-8x8-v0": {
+   "rama": 36,
+   "main": 57,
+   "episodios": 60,
+   "diferencia": -21,
+   "mcnemar_b_c": [
+    0,
+    21
+   ],
+   "pareada": {
+    "n": 60,
+    "media": -0.35,
+    "ic95": [
+     -0.474,
+     -0.226
+    ],
+    "total": -21.0
+   },
+   "no_inferior": false,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    -28.44,
+    -13.56
+   ]
+  },
+  "LavaGapS7-v0": {
+   "rama": 54,
+   "main": 60,
+   "episodios": 60,
+   "diferencia": -6,
+   "mcnemar_b_c": [
+    0,
+    6
+   ],
+   "pareada": {
+    "n": 60,
+    "media": -0.1,
+    "ic95": [
+     -0.178,
+     -0.022
+    ],
+    "total": -6.0
+   },
+   "no_inferior": false,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    -10.68,
+    -1.32
+   ]
+  },
+  "UnlockPickup-v0": {
+   "rama": 60,
+   "main": 60,
+   "episodios": 60,
+   "diferencia": 0,
+   "mcnemar_b_c": [
+    0,
+    0
+   ],
+   "pareada": {
+    "n": 60,
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "total": 0.0
+   },
+   "no_inferior": true,
+   "cortados": [
+    0,
+    0
+   ],
+   "ic95_diferencia_absoluta": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "pradera2": {
+  "vidas": [
+   30,
+   30
+  ],
+  "come_segunda_mancha": {
+   "rama": 15,
+   "main": 17,
+   "ic95_diferencia": [
+    -10.0,
+    5.0
+   ]
+  },
+  "noop_con_necesidad": {
+   "rama": 944,
+   "main": 1157,
+   "ic95_diferencia": [
+    -787.0,
+    298.0
+   ],
+   "cambio_relativo": -0.1841,
+   "por_100_pasos_con_necesidad": [
+    12.56,
+    14.2
+   ]
+  },
+  "pasos_despierta_con_necesidad": [
+   7515,
+   8146
+  ],
+  "vida_mediana": [
+   854.5,
+   359.5
+  ],
+  "vida_media": [
+   974.0,
+   708.8
+  ],
+  "causas": [
+   {
+    "hambre": 13,
+    "lobo": 10,
+    "sed": 3,
+    "viva": 4
+   },
+   {
+    "hambre": 10,
+    "lobo": 6,
+    "sed": 12,
+    "viva": 2
+   }
+  ],
+  "bayas": [
+   659,
+   419
+  ],
+  "cortados": [
+   0,
+   0
+  ],
+  "puerta": {
+   "mas_vidas_segunda_mancha": false,
+   "noop_fuerte_caida": false,
+   "noop_por_tiempo_baja": true
+  }
+ },
+ "pradera1_informacion": {
+  "vida_mediana": [
+   529.0,
+   299.5
+  ],
+  "vida_media": [
+   1077.6,
+   533.4
+  ],
+  "causas": [
+   {
+    "viva": 4,
+    "sed": 9,
+    "hambre": 6,
+    "lobo": 11
+   },
+   {
+    "sed": 14,
+    "hambre": 9,
+    "lobo": 6,
+    "viva": 1
+   }
+  ],
+  "noop_con_necesidad": [
+   1133,
+   1103
+  ],
+  "cortados": [
+   0,
+   0
+  ]
+ },
+ "identidad_y_laboratorio": {
+  "ajedrez_31.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "ajedrez_32.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "ext_camara_31.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "ext_camara_32.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "ext_minigrid_31.json.gz": {
+   "identico": false,
+   "n_diferencias": 16773,
+   "diferencias": [
+    "condiciones.efecto_continuo[0].acciones.COMER caja: 31 → 32",
+    "condiciones.efecto_continuo[0].acciones.MOVER suelo: 940 → 937",
+    "condiciones.efecto_continuo[0].ensayos[0].acceso_en: 5 → None",
+    "condiciones.efecto_continuo[0].ensayos[0].distancia_comedero: 2 → 3",
+    "condiciones.efecto_continuo[0].ensayos[1].acceso_en: 0 → None"
+   ]
+  },
+  "ext_minigrid_32.json.gz": {
+   "identico": false,
+   "n_diferencias": 17710,
+   "diferencias": [
+    "condiciones.efecto_continuo[0].acciones.COMER caja: 31 → 34",
+    "condiciones.efecto_continuo[0].acciones.MOVER suelo: 938 → 931",
+    "condiciones.efecto_continuo[0].ensayos[0].acceso_en: 5 → 7",
+    "condiciones.efecto_continuo[0].ensayos[0].alimentacion_respuesta: None → 59.52",
+    "condiciones.efecto_continuo[0].ensayos[0].distancia_comedero: 2 → 3"
+   ]
+  },
+  "rd_camara_31.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "rd_camara_32.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  },
+  "rd_minigrid_31.json.gz": {
+   "identico": false,
+   "n_diferencias": 32939,
+   "diferencias": [
+    "vidas_filas[0].acciones.MOVER suelo: 1164 → 1181",
+    "vidas_filas[0].ensayos[1].acceso_muestra.5: 5 → 13",
+    "vidas_filas[0].ensayos[1].aristas_nuevas: 7 → 8",
+    "vidas_filas[0].ensayos[1].dur_muestra: 6 → 14",
+    "vidas_filas[0].ensayos[1].fin_muestra: 25 → 33"
+   ]
+  },
+  "rd_minigrid_32.json.gz": {
+   "identico": false,
+   "n_diferencias": 32845,
+   "diferencias": [
+    "vidas_filas[0].acciones.MOVER suelo: 1172 → 1162",
+    "vidas_filas[0].ensayos[1].aristas_nuevas: 7 → 6",
+    "vidas_filas[0].ensayos[1].dur_muestra: 9 → 5",
+    "vidas_filas[0].ensayos[1].fin_muestra: 26 → 22",
+    "vidas_filas[0].ensayos[1].latidos_muestra.estrategia.alimentarse: <no presente en base> → 4"
+   ]
+  },
+  "snake.json.gz": {
+   "identico": true,
+   "n_diferencias": 0,
+   "diferencias": []
+  }
+ },
+ "crafter": {
+  "rama": {
+   "score_fichero": {
+    "31": 24.11,
+    "32": 21.4,
+    "33": 22.2
+   },
+   "score_conjunto": {
+    "score": 22.963,
+    "ic95": [
+     20.362,
+     25.314
+    ],
+    "episodios": 212
+   },
+   "score_por_semilla": {
+    "31": {
+     "score": 24.111,
+     "ic95": [
+      18.352,
+      29.046
+     ],
+     "episodios": 67
+    },
+    "32": {
+     "score": 21.404,
+     "ic95": [
+      18.649,
+      23.565
+     ],
+     "episodios": 74
+    },
+    "33": {
+     "score": 22.199,
+     "ic95": [
+      18.781,
+      24.782
+     ],
+     "episodios": 71
+    }
+   },
+   "vidas": 212,
+   "muertes": {
+    "zombi": 167,
+    "hambre": 16,
+    "flecha": 15,
+    "sed": 11,
+    "None": 3
+   },
+   "latidos_cortados": 0,
+   "pasos_entorno": [
+    20000,
+    20000,
+    20000
+   ]
+  },
+  "main": {
+   "score_fichero": {
+    "31": 23.15,
+    "32": 24.72,
+    "33": 19.64
+   },
+   "score_conjunto": {
+    "score": 22.699,
+    "ic95": [
+     20.346,
+     24.902
+    ],
+    "episodios": 202
+   },
+   "score_por_semilla": {
+    "31": {
+     "score": 23.153,
+     "ic95": [
+      19.479,
+      25.758
+     ],
+     "episodios": 63
+    },
+    "32": {
+     "score": 24.722,
+     "ic95": [
+      19.37,
+      28.857
+     ],
+     "episodios": 62
+    },
+    "33": {
+     "score": 19.643,
+     "ic95": [
+      16.672,
+      22.021
+     ],
+     "episodios": 77
+    }
+   },
+   "vidas": 202,
+   "muertes": {
+    "zombi": 137,
+    "sed": 24,
+    "hambre": 23,
+    "flecha": 15,
+    "None": 3
+   },
+   "latidos_cortados": 0,
+   "pasos_entorno": [
+    20000,
+    20000,
+    20000
+   ]
+  },
+  "rama_frente_a_main": {
+   "vida": {
+    "vidas": [
+     209,
+     199
+    ],
+    "mediana": [
+     229,
+     247
+    ],
+    "media": [
+     283.9,
+     300.1
+    ],
+    "razon_hl": 0.9677,
+    "ic95_razon_hl": [
+     0.9132,
+     1.0195
+    ],
+    "p_mannwhitney": 0.20694733130342458,
+    "razon_hl_todas_las_vidas": 0.9722,
+    "vidas_todas": [
+     212,
+     202
+    ]
+   },
+   "logros": {
+    "collect_coal": {
+     "tasa_ref": 26.53,
+     "tasa_nueva": 28.06,
+     "diferencia": 1.53,
+     "b": 21,
+     "c": 18,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_diamond": {
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.0,
+     "diferencia": 0.0,
+     "b": 0,
+     "c": 0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_drink": {
+     "tasa_ref": 85.71,
+     "tasa_nueva": 83.67,
+     "diferencia": -2.04,
+     "b": 18,
+     "c": 22,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_iron": {
+     "tasa_ref": 4.59,
+     "tasa_nueva": 3.57,
+     "diferencia": -1.02,
+     "b": 4,
+     "c": 6,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_sapling": {
+     "tasa_ref": 64.29,
+     "tasa_nueva": 72.96,
+     "diferencia": 8.67,
+     "b": 46,
+     "c": 29,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_stone": {
+     "tasa_ref": 63.78,
+     "tasa_nueva": 56.63,
+     "diferencia": -7.14,
+     "b": 23,
+     "c": 37,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "collect_wood": {
+     "tasa_ref": 94.9,
+     "tasa_nueva": 96.94,
+     "diferencia": 2.04,
+     "b": 9,
+     "c": 5,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "defeat_skeleton": {
+     "tasa_ref": 11.73,
+     "tasa_nueva": 11.22,
+     "diferencia": -0.51,
+     "b": 17,
+     "c": 18,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "defeat_zombie": {
+     "tasa_ref": 44.9,
+     "tasa_nueva": 45.92,
+     "diferencia": 1.02,
+     "b": 40,
+     "c": 38,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "eat_cow": {
+     "tasa_ref": 77.04,
+     "tasa_nueva": 76.02,
+     "diferencia": -1.02,
+     "b": 26,
+     "c": 28,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "eat_plant": {
+     "tasa_ref": 1.53,
+     "tasa_nueva": 1.53,
+     "diferencia": 0.0,
+     "b": 3,
+     "c": 3,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_iron_pickaxe": {
+     "tasa_ref": 0.51,
+     "tasa_nueva": 0.51,
+     "diferencia": 0.0,
+     "b": 1,
+     "c": 1,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_iron_sword": {
+     "tasa_ref": 0.0,
+     "tasa_nueva": 0.51,
+     "diferencia": 0.51,
+     "b": 1,
+     "c": 0,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_stone_pickaxe": {
+     "tasa_ref": 29.59,
+     "tasa_nueva": 32.14,
+     "diferencia": 2.55,
+     "b": 34,
+     "c": 29,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_stone_sword": {
+     "tasa_ref": 25.0,
+     "tasa_nueva": 28.57,
+     "diferencia": 3.57,
+     "b": 30,
+     "c": 23,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_wood_pickaxe": {
+     "tasa_ref": 78.06,
+     "tasa_nueva": 81.12,
+     "diferencia": 3.06,
+     "b": 25,
+     "c": 19,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "make_wood_sword": {
+     "tasa_ref": 70.41,
+     "tasa_nueva": 71.94,
+     "diferencia": 1.53,
+     "b": 31,
+     "c": 28,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "place_furnace": {
+     "tasa_ref": 38.27,
+     "tasa_nueva": 36.22,
+     "diferencia": -2.04,
+     "b": 28,
+     "c": 32,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "place_plant": {
+     "tasa_ref": 63.27,
+     "tasa_nueva": 72.45,
+     "diferencia": 9.18,
+     "b": 48,
+     "c": 30,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "place_stone": {
+     "tasa_ref": 60.71,
+     "tasa_nueva": 55.1,
+     "diferencia": -5.61,
+     "b": 24,
+     "c": 35,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "place_table": {
+     "tasa_ref": 88.78,
+     "tasa_nueva": 88.78,
+     "diferencia": 0.0,
+     "b": 15,
+     "c": 15,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    },
+    "wake_up": {
+     "tasa_ref": 29.08,
+     "tasa_nueva": 26.53,
+     "diferencia": -2.55,
+     "b": 29,
+     "c": 34,
+     "p_holm": 1.0,
+     "cambio": false,
+     "baja": false
+    }
+   },
+   "cambios": [],
+   "bajan": [],
+   "episodios_pareados": 196,
+   "score_diferencia": {
+    "diferencia": 0.438,
+    "ic95": [
+     -2.594,
+     3.463
+    ]
+   },
+   "puerta_no_inferioridad": {
+    "vida_hl_0.95": true,
+    "ningun_logro_baja": true
+   }
+  }
+ }
+}

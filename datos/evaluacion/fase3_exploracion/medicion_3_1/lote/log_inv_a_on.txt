@@ -1,0 +1,5 @@
+minimo: OK
+archivos: OK
+crafter: semilla 1, latido 1: objetivo 'celda_1_0' -> 'celda_0_1' | semilla 2, latido 1: decisión 'MOVER' -> 'COGER' | semilla 3, latido 27: decisión 'COGER' -> 'MOVER'
+ajedrez: OK
+snake: OK

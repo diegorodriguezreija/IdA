@@ -1,0 +1,13 @@
+Extinción en MiniGrid (laboratorio), semillas 31-32, 60 vidas por condición: tasa de respuesta por fase (media por vida), rama - main pareado por vida, IC 95 %
+  normal           fase A: rama 0.622  main 0.686  dif -0.064 [-0.158; +0.030]
+  normal           fase B: rama 0.511  main 0.627  dif -0.116 [-0.201; -0.031]
+  normal           fase D: rama 0.528  main 0.581  dif -0.053 [-0.151; +0.046]
+  efecto_continuo  fase A: rama 0.622  main 0.686  dif -0.064 [-0.158; +0.030]
+  efecto_continuo  fase B: rama 0.750  main 0.883  dif -0.133 [-0.254; -0.012]
+  efecto_continuo  fase D: rama 0.750  main 0.883  dif -0.133 [-0.254; -0.012]
+  pausa_corta      fase A: rama 0.622  main 0.686  dif -0.064 [-0.158; +0.030]
+  pausa_corta      fase B: rama 0.511  main 0.627  dif -0.116 [-0.201; -0.031]
+  pausa_corta      fase D: rama 0.464  main 0.492  dif -0.028 [-0.116; +0.061]
+  sin_efecto       fase A: rama 0.157  main 0.149  dif +0.008 [-0.003; +0.020]
+  sin_efecto       fase B: rama 0.006  main 0.009  dif -0.003 [-0.011; +0.004]
+  sin_efecto       fase D: rama 0.000  main 0.003  dif -0.003 [-0.008; +0.003]
