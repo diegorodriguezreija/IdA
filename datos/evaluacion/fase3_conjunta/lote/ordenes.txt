@@ -1,0 +1,18 @@
+despues_crafter_31 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 31 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/crafter_31.json
+despues_crafter_32 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 32 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/crafter_32.json
+despues_crafter_33 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 33 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/crafter_33.json
+despues_frm_31 <tmp>/wt_main herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 31 --episodios 100 --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/fr_manual_31.json
+despues_frs_31 <tmp>/wt_main herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 31 --episodios 100 --sin-manual --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/fr_sinmanual_31.json
+despues_aj_31 <tmp>/wt_main <tmp>/b/ajedrez_b.py main 31 100 <tmp>/b/datos/despues/ajedrez_31.json.gz
+despues_frm_32 <tmp>/wt_main herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 32 --episodios 100 --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/fr_manual_32.json
+despues_frs_32 <tmp>/wt_main herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 32 --episodios 100 --sin-manual --plazo-logico 40 --quiet --salida <tmp>/b/datos/despues/fr_sinmanual_32.json
+despues_aj_32 <tmp>/wt_main <tmp>/b/ajedrez_b.py main 32 100 <tmp>/b/datos/despues/ajedrez_32.json.gz
+antes_crafter_31 <tmp>/wt_a1 herramientas/evaluar_crafter.py --sin-herencia --semilla 31 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/crafter_31.json
+antes_crafter_32 <tmp>/wt_a1 herramientas/evaluar_crafter.py --sin-herencia --semilla 32 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/crafter_32.json
+antes_crafter_33 <tmp>/wt_a1 herramientas/evaluar_crafter.py --sin-herencia --semilla 33 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/crafter_33.json
+antes_frm_31 <tmp>/wt_a1 herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 31 --episodios 100 --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/fr_manual_31.json
+antes_frs_31 <tmp>/wt_a1 herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 31 --episodios 100 --sin-manual --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/fr_sinmanual_31.json
+antes_aj_31 <tmp>/wt_a1 <tmp>/b/ajedrez_b.py apagado 31 100 <tmp>/b/datos/antes/ajedrez_31.json.gz
+antes_frm_32 <tmp>/wt_a1 herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 32 --episodios 100 --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/fr_manual_32.json
+antes_frs_32 <tmp>/wt_a1 herramientas/evaluar_minigrid.py --entorno MiniGrid-FourRooms-v0 --semilla 32 --episodios 100 --sin-manual --plazo-logico 40 --quiet --salida <tmp>/b/datos/antes/fr_sinmanual_32.json
+antes_aj_32 <tmp>/wt_a1 <tmp>/b/ajedrez_b.py apagado 32 100 <tmp>/b/datos/antes/ajedrez_32.json.gz
