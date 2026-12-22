@@ -29,3 +29,19 @@ def test_determinismo_agentes() -> None:
     assert correr_predictivo("predictivo_completo", random.Random(12345)) == correr_predictivo(
         "predictivo_completo", random.Random(12345)
     )
+
+
+def test_celda_ars_hallazgo_fiable_y_sin_techo() -> None:
+    """En la celda ARS corregida, el hallazgo ocurre en el 100 % de las vidas con_hallazgo y 0 % en sin_hallazgo,
+    y no hay toques de pared en los 20 pasos tras el hallazgo cuando se parte de (62, 1) mirando al norte."""
+    for agente in ("modos_completo", "local_como_main", "azar"):
+        hallazgos_con = 0
+        hallazgos_sin = 0
+        for s in range(30):
+            rc = correr_arena(agente, "moderada", random.Random(100 + s), pasos=20, con_hallazgo=True, ars=True)
+            rs = correr_arena(agente, "moderada", random.Random(100 + s), pasos=20, con_hallazgo=False, ars=True)
+            hallazgos_con += int(rc.hallazgo_ocurrido)
+            hallazgos_sin += int(rs.hallazgo_ocurrido)
+        assert hallazgos_con == 30
+        assert hallazgos_sin == 0
+

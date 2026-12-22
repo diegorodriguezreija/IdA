@@ -220,10 +220,10 @@ Las tres piezas se implementan, miden y fusionan **por separado**, cada una en s
    - **Ablación (`MODOS_EXPLORACION = False`):** ambos contrastes caen a `no aparece` (en `main`, `moderada` y `alta` producen trayectorias idénticas o indistinguibles).
 
 2. **Celda ARS (búsqueda en la zona tras hallazgo, M2):**
-   - **Entorno:** `ID_EXTINCION`, `tamano = 125`, `comedero = [62, 0]`, `agente = [62, 1]`, `rumbo = 3` (mirando al comedero), `nivel = 40,0`, `gasto = 0,0`, `racion = 10,0`.
-   - **Dos condiciones:**
-     - `con_hallazgo`: 1 ensayo corto (`ventana = 5`, `intervalo = 1`, `alimenta = True`) seguido de `pausa = 30` pasos.
-     - `sin_hallazgo`: `pausa = 30` pasos sin comedero (control pareado desde la misma posición).
+   - **Entorno:** `ID_EXTINCION`, `tamano = 125`, `comedero = [62, 0]`, `agente = [62, 1]`, `rumbo = 3` (mirando al comedero), `nivel = 40,0`, `gasto = 0,0`, `racion = 10,0`, con el alimento conocido en ambas condiciones (manual de 1 hecho: `forma` es `NUTRITIVO` para `hambre`, porque ARS mide búsqueda tras hallar comida conocida, no primer contacto).
+   - **Dos condiciones (corregidas en el encargo 58 tras ver en `PILOTO.md` que con `intervalo = 1`, `ventana = 5` y sin alimento conocido solo 15/30 vidas comían):**
+     - `con_hallazgo`: 1 ensayo con `intervalo = 0`, `ventana = 2`, `alimenta = True` (comedero presente delante desde `t = 0`; come en `t = 1`, `nivel: 40 → 50`, y en `t = 2` vuelve a `nivel = 40,0`) seguido de `pausa = 30` pasos.
+     - `sin_hallazgo`: `pausa = 30` pasos sin comedero (control pareado desde la misma posición y con el mismo manual mínimo).
    - **Sin techo:** en 30 pasos desde `[62, 1]`, las tres direcciones libres (oeste, este, sur) tienen 61–123 casillas libres; ningún agente toca la pared en 30 pasos.
    - **Firma ($\alpha = 0,01$, margen $\pm 2,0$ casillas en desplazamiento y $\pm 0,10$ en tasa de giros):** en los 20 pasos posteriores al hallazgo (`t = 1..20`), `desplazamiento_20(sin_hallazgo) − desplazamiento_20(con_hallazgo) > 2,0` y `tasa_giros(con_hallazgo) > tasa_giros(sin_hallazgo) + 0,10`.
 

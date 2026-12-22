@@ -27,6 +27,8 @@ class ResultadoArena:
     giros: int
     casillas_distintas: int
     toques_pared: int
+    hallazgo_ocurrido: bool = False
+    hallazgo_en: int | None = None
 
     @property
     def rectitud(self) -> float:

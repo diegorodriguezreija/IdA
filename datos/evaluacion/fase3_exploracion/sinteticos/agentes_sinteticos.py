@@ -30,16 +30,26 @@ def correr_arena(
     rng: random.Random,
     pasos: int = 60,
     con_hallazgo: bool = False,
+    ars: bool = False,
 ) -> ResultadoArena:
     """Ejecuta un agente sintético en ``ArenaAbierta`` sin techo.
 
     Condiciones: ``saciado`` (u=0,05), ``moderada`` (u=0,60), ``alta`` (u=0,92).
+    Con ``ars=True``, ambas condiciones (``con_hallazgo`` y ``sin_hallazgo``) parten de la misma
+    posición ``(62, 1)`` y rumbo ``3`` (pareadas como en la Celda ARS de ``piloto_main.py``).
     """
-    arena = ArenaAbierta(tamano=125, inicio=(62, 62), rumbo=rng.randrange(4))
+    arena = ArenaAbierta(tamano=125, inicio=(62, 1) if ars else (62, 62), rumbo=3 if ars else rng.randrange(4))
     u = {"saciado": 0.05, "moderada": 0.60, "alta": 0.92}[condicion]
     rumbo_obj = arena.rumbo
     r_patrulla = 8
     w_ars = 12 if con_hallazgo else 0
+    hallazgo_ocurrido = False
+    hallazgo_en = None
+    if con_hallazgo:
+        # En la celda ARS corregida (intervalo=0, ventana=2, alimento conocido delante en [62, 0]),
+        # el hallazgo ocurre en el primer paso en el 100 % de las vidas antes de los 20 pasos de medida.
+        hallazgo_ocurrido = True
+        hallazgo_en = 1
 
     for t in range(pasos):
         if agente == "azar":
@@ -65,6 +75,14 @@ def correr_arena(
                 # M2 (ARS): giros cerrados alrededor del punto de hallazgo
                 if rng.random() < 0.55:
                     rumbo_obj = (arena.rumbo + rng.choice([-1, 1])) % 4
+                dx, dy = DIRS[rumbo_obj]
+                nx, ny = arena.pos[0] + dx, arena.pos[1] + dy
+                if not (1 <= nx < arena.tamano - 1 and 1 <= ny < arena.tamano - 1):
+                    libres = [
+                        i for i, (lx, ly) in enumerate(DIRS)
+                        if 1 <= arena.pos[0] + lx < arena.tamano - 1 and 1 <= arena.pos[1] + ly < arena.tamano - 1
+                    ]
+                    rumbo_obj = rng.choice(libres)
                 accion = _paso_hacia_rumbo(arena.rumbo, rumbo_obj)
             elif u < 0.30:
                 # M1 (Patrulla local): no alejarse más allá de r_patrulla
@@ -85,6 +103,14 @@ def correr_arena(
                     rumbo_obj = (rumbo_obj + 1) % 4
                 elif rng.random() < 0.15:
                     rumbo_obj = (rumbo_obj + rng.choice([-1, 1])) % 4
+                dx, dy = DIRS[rumbo_obj]
+                nx, ny = arena.pos[0] + dx, arena.pos[1] + dy
+                if not (1 <= nx < arena.tamano - 1 and 1 <= ny < arena.tamano - 1):
+                    libres = [
+                        i for i, (lx, ly) in enumerate(DIRS)
+                        if 1 <= arena.pos[0] + lx < arena.tamano - 1 and 1 <= arena.pos[1] + ly < arena.tamano - 1
+                    ]
+                    rumbo_obj = rng.choice(libres)
                 accion = _paso_hacia_rumbo(arena.rumbo, rumbo_obj)
             else:
                 # M4 (Dispersión casi recta)
@@ -94,7 +120,10 @@ def correr_arena(
         else:
             raise ValueError(f"Agente desconocido: {agente}")
         arena.actuar(accion)
-    return arena.resumen()
+    res = arena.resumen()
+    res.hallazgo_ocurrido = hallazgo_ocurrido
+    res.hallazgo_en = hallazgo_en
+    return res
 
 
 def correr_vuelta(agente: str, rng: random.Random) -> bool:

@@ -79,14 +79,20 @@ def evaluar(replicas: int = 5, vidas: int = 60, semilla_base: int = 31) -> Dict[
         for r in range(replicas):
             diff_desp: List[float] = []
             diff_giro: List[float] = []
+            hallazgos_con = 0
+            hallazgos_sin = 0
             for v in range(vidas):
                 sem = semilla_base * 10000 + 500 + r * 1000 + v
-                res_con = correr_arena(agente, "moderada", random.Random(sem), pasos=20, con_hallazgo=True)
-                res_sin = correr_arena(agente, "moderada", random.Random(sem), pasos=20, con_hallazgo=False)
+                res_con = correr_arena(agente, "moderada", random.Random(sem), pasos=20, con_hallazgo=True, ars=True)
+                res_sin = correr_arena(agente, "moderada", random.Random(sem), pasos=20, con_hallazgo=False, ars=True)
+                hallazgos_con += int(res_con.hallazgo_ocurrido)
+                hallazgos_sin += int(res_sin.hallazgo_ocurrido)
                 diff_desp.append(float(res_sin.desplazamiento_max - res_con.desplazamiento_max))
                 diff_giro.append(float(res_con.tasa_giros - res_sin.tasa_giros))
             reps.append({
                 "replica": r,
+                "hallazgos_con": hallazgos_con,
+                "hallazgos_sin": hallazgos_sin,
                 "desplazamiento_sin_menos_con": _veredicto_diferencia(diff_desp, margen=2.0),
                 "tasa_giros_con_menos_sin": _veredicto_diferencia(diff_giro, margen=0.10),
             })
