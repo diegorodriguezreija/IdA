@@ -11,6 +11,7 @@ from ida.s1.comun import SATISFACE_MIN, _hacia_pos
 from ida.s1.interpretar.apetencia import Aliestesia, intensidades, satisface_de
 from ida.s1.sentir.valoracion import DESEABLE, Valoracion
 from ida.s2.comun import _peligro
+from ida.sistemas.motivacion import CALMA_HAMBRE
 from ida.sistemas.piezas import lugares, objetos
 
 
@@ -34,6 +35,10 @@ class RecordarComida(Plan):
     nombre = "recordar_comida"
     rasgo = "nutritivo"
     prioridad = 10
+    # Fase 3, subpaso 3.2 (conducta/exploracion-casa): doble respaldo espacial (Nivel 2 por vector
+    # cuando no hay ruta corta en el grafo, inmune a la caducidad de 150 latidos) y retorno al hogar
+    # cuando la necesidad supera ``CALMA_HAMBRE`` sin destino específico.
+    VUELTA_CONOCIDO: bool = True
 
     @staticmethod
     def _por_necesidad(ctx: Contexto, impulso: str) -> bool:
@@ -86,6 +91,25 @@ class RecordarComida(Plan):
         return lugar if lugar is not None and lugar.rasgo("peligro") < 0.6 else puerta
 
     @staticmethod
+    def _paso_a_destino(ctx: Contexto, aqui: str, destino: str) -> Tuple[Optional[Pieza], bool]:
+        """Primer paso seguro hacia ``destino``: primero por ``Memoria.ruta``; si no hay ruta y
+        ``VUELTA_CONOCIDO`` está activo con espacio métrico, por vector espacial ``_hacia_pos``
+        (Nivel 2, inmune a la caducidad de 150 latidos). Devuelve ``(puerta, fue_por_vector)``."""
+        salto = ctx.memoria.ruta(aqui, destino)
+        puerta = next((lugar for lugar in lugares(ctx) if lugar.id == salto and lugar.rasgo("peligro") < 0.6), None) if salto else None
+        if puerta is not None:
+            return puerta, False
+        if not RecordarComida.VUELTA_CONOCIDO or not ctx.espacio.con_espacio:
+            return None, False
+        meta = ctx.espacio.posicion(destino)
+        if not (isinstance(meta, tuple) and all(isinstance(x, (int, float)) for x in meta)):
+            return None, False
+        paso = _hacia_pos(ctx, tuple(float(x) for x in meta))
+        if paso is not None and paso.rasgo("peligro") < 0.6:
+            return paso, True
+        return None, False
+
+    @staticmethod
     def _plan(ctx: Contexto, impulso: str = "") -> Optional[Tuple[Pieza, float, str]]:
         if not ctx.con_experiencia or not ctx.memoria.activa:
             return None
@@ -117,11 +141,20 @@ class RecordarComida(Plan):
                 ctx.memoria.olvidar_donde(clase, autor="RecordarComida")
                 continue
             if destino and destino != aqui:
-                salto = ctx.memoria.ruta(aqui, destino)
-                puerta = next((lugar for lugar in lugares(ctx) if lugar.id == salto and lugar.rasgo("peligro") < 0.6), None) if salto else None
+                puerta, por_vector = RecordarComida._paso_a_destino(ctx, aqui, destino)
                 if puerta is not None:
+                    if por_vector:
+                        ctx.onda.notas["vuelta_conocido"] = "vector"
                     puerta = RecordarComida._ordenar(ctx, puerta, clase, destino, impulso)   # orden (H.14)
                     return puerta, acotar(0.25 + 0.45 * hambre * confianza), clase
+        # Subpaso 3.2: sin destino específico válido, volver al hogar si la necesidad aprieta (>= CALMA_HAMBRE)
+        if RecordarComida.VUELTA_CONOCIDO and ctx.perfil.hogar and hambre >= CALMA_HAMBRE:
+            hogar = ctx.memoria.hogar()
+            if hogar and hogar != aqui:
+                puerta, _ = RecordarComida._paso_a_destino(ctx, aqui, hogar)
+                if puerta is not None:
+                    ctx.onda.notas["vuelta_conocido"] = "hogar"
+                    return puerta, acotar(0.25 + 0.45 * hambre * 0.7), "hogar"
         return None
 
     @staticmethod
