@@ -65,3 +65,42 @@ En `herramientas/evaluar_crafter.py` (`DiagnosticosCrafter`), controlado por el 
 4. `accesos_por_cerrar_al_morir`: si el episodio acaba fuera de recinto (`dentro=False`), número de accesos pendientes estimado del último plan de `Recinto` (`requiere` de cierres o pasos de cierre/cavar pendientes), o `0` si estaba dentro.
 5. `salidas_recinto`: lista de transiciones `dentro: True → False` con `paso`, `luz` (`daylight`), `peligro_exterior`, `deficit_max` y `pasos_hasta_fin`.
 6. Identidad verificada en test unitario: una vida corta de Crafter con `REGISTRAR_RECINTO = False` y `REGISTRAR_RECINTO = True` produce la **misma trayectoria bit a bit**.
+
+---
+
+## 5. Diagnóstico tras el encargo 54 (las 206 salidas con poca luz) y dónde debe vivir el arreglo
+
+> Añadido en el encargo 58 (22/12/2026) a partir de los datos guardados del encargo 54 (`datos/rama/crafter_31..33.json.gz`, medidos con el registro de `Recinto` corregido en `con_salir.py`) y la lectura del código. Sin cambios de conducta en este paso.
+
+### 5.1. Qué muestran los datos guardados (206 salidas con `luz < 0,85` de 221 totales, 66 episodios)
+
+- **Distribución por fase del ciclo (`paso % 300`):**
+  - Atardecer (`150–199`): **95 salidas** (1 con `peligro_exterior > 0`).
+  - Plena noche (`200–259`): **58 salidas** (5 con `peligro_exterior > 0`).
+  - Amanecer (`260–299`): **47 salidas** (**36** con `peligro_exterior > 0`, incluidas salidas con `peligro_exterior = 1,0`, p. ej. semilla 33 ep. 22 paso 279 y semilla 31 ep. 55 paso 582).
+  - Día (`0–149`, `luz < 0,85`): **6 salidas** (6 con `peligro_exterior > 0`).
+  - Mediana: `paso % 300 = 200`, `luz = 0,191`, `pasos_hasta_fin = 210`.
+- **Oscilador de periodo 2 pasos:** **64 de las 206 salidas** ocurren en ráfagas separadas por 2 pasos exactos (`t, t+2, t+4, ...`, p. ej. semilla 32 ep. 52 con 25 salidas entre los pasos 156 y 204; semilla 32 ep. 20 con 18 salidas entre 170 y 196; semilla 31 ep. 55 con 11 salidas entre 479 y 499). Las otras **142** son salidas aisladas (> 4 pasos de separación).
+
+### 5.2. Por dónde sale IdA en el código aunque `SalirDelRecinto` esté en 0 latidos
+
+El registro guardado no anota la estrategia ganadora ni `deficit_max` en cada salida (queda pendiente de añadir al registro), pero el código muestra las tres vías que siguen abiertas cuando `SalirDelRecinto.SALIR_SEGURO = True`:
+
+1. **`Proteger.decidir` (`ida/s1/reaccionar/estrategias/proteger.py:105-111`) abre el recinto sin ninguna guarda de luz ni peligro:**
+   - Mientras `cobijo > 0` (todo el atardecer, la noche y el amanecer), `Proteger` sigue activo y llama directamente a `_proponer_abrir` (línea 110) en cuanto `otras > max(cobijo, riesgo_exterior(ctx))`, sin comprobar `LUZ_MINIMA_SALIDA`, sin bloquear con `riesgo_exterior > 0` y sin exigir `DEFICIT_EMERGENCIA`.
+   - Además, al estar `dentro=True`, `Recinto` emite `coste = 0,0` (`ida/mundos/crafter/s1/interpretar/recinto.py:459`), de modo que `alostasis` quita la anticipación (`cobijo = 1 − luz`). Cuando `Proteger` abre (`dentro=False`), al latido siguiente `Recinto` vuelve a ver `coste = 1` y `alostasis` vuelve a sumar la anticipación, haciendo que `cobijo` vuelva a superar a `otras` y `Proteger` vuelva a cerrar → **oscilador abrir/cerrar de periodo 2 pasos** al atardecer y de noche.
+2. **Estrategias oportunistas de S3 y S2 pican una pared del recinto y derrotan a `Proteger: dentro, dormir` en el Tribunal:**
+   - Cuando `Proteger` decide quedarse dentro (`proteger.py:106-109`), propone `DORMIR`/`ESPERAR` con `arousal = cobijo` y `confianza = acotar(cobijo)` (línea 108), **sin incorporar `riesgo_exterior(ctx)` ni la necesidad de esperar a luz plena**. Su puntuación en el Tribunal (`ida/core/actuar/tribunal.py:50`, `arousal·estrés + confianza·(1 − estrés)`) es simplemente `cobijo` (p. ej. `0,43` a `luz = 0,57` aunque `peligro_exterior = 1,0`).
+   - Simultáneamente, las paredes del recinto (piedra, árbol, carbón) son objetos al alcance. **`PerseguirMetas`** (`ida/s3/reaccionar/estrategias/perseguir_metas.py:218-244`, impulso `progresar`: `arousal = 0,50`, `confianza = tasa_estimada ≈ 0,95`; y al servicio de una necesidad, líneas 201–208, `urgencia` hasta `0,85`), **`CogerLoUtil`** (`ida/s3/reaccionar/estrategias/coger_lo_util.py:19-27`, `arousal = 0,50`, `confianza ≈ 0,9`) y **`Explorar._util`** (`ida/s2/reaccionar/estrategias/explorar.py:72-76, 127-130`) proponen `COGER` sobre la pared adyacente. En calma (`estrés` bajo) puntúan `≈ 0,85`, y al amanecer incluso con `peligro = 1,0` (`estrés` alto) `0,50 > cobijo = 0,43`: pican la pared y rompen el recinto aunque ni `Proteger` ni `SalirDelRecinto` quieran salir. Es la única vía en el código que explica las salidas con `peligro_exterior = 1,0` (donde `max(cobijo, 1,0) >= otras` bloquea tanto a `Proteger` como a `SalirDelRecinto`).
+3. **`SalirDelRecinto` con `deficit >= DEFICIT_EMERGENCIA` (`0,90`)** (`salir_del_recinto.py:54-60`): salida de emergencia permitida por diseño (no contada en `salidas_con_peligro_o_poca_luz`).
+
+### 5.3. Dónde debe vivir de verdad el arreglo (propuesta, sin implementar)
+
+1. **Una sola regla de permanencia y apertura en `Proteger` (`ida/s1/reaccionar/estrategias/proteger.py`) compartida con `SalirDelRecinto`:**
+   - La decisión de si se puede abrir el recinto debe aplicar el mismo criterio tanto cuando `cobijo > 0` (`Proteger.decidir`, líneas 105–111) como cuando `cobijo == 0` (`SalirDelRecinto.elegible`, líneas 47–60): no abrir con `riesgo_exterior(ctx) > 0` ni con `luz < luz_minima_salida` salvo `otras >= DEFICIT_EMERGENCIA`.
+   - Para mantener la pureza de `ida/s1/` (D21(2)), `luz_minima_salida` debe declararse en el `Perfil.escala` (o parámetro del cuerpo/mundo, con defecto `0.0` en mundos sin ciclo de luz), en lugar de vivir solo como constante de `SalirDelRecinto`.
+2. **Fuerza de permanencia en el Tribunal (`proteger.py:108`):**
+   - Cuando `Proteger` decide permanecer dentro (`max(cobijo, riesgo_exterior) >= otras`, o cuando la guarda de luz/peligro retiene al individuo dentro), la propuesta de `DORMIR`/`ESPERAR` debe llevar como arousal y confianza la fuerza efectiva de quedarse a salvo (`max(cobijo, riesgo_exterior(ctx), suelo_espera_luz)`), no solo `cobijo`. Así el Tribunal mantiene la permanencia frente a `PerseguirMetas`, `CogerLoUtil` y `Explorar` mientras haya peligro exterior o poca luz, sin necesitar reglas ad hoc ni prohibiciones de verbos.
+3. **Diagnóstico antes de volver a medir:**
+   - Añadir al registro `salidas_recinto` de `herramientas/evaluar_crafter.py` la acción/motivo ganador del latido de salida y `deficit_max`, para verificar que las vías (1) y (2) desaparecen por completo.
+
