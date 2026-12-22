@@ -22,6 +22,18 @@ def ruta_bitacora(dir_estado: Path) -> Path:
     return dir_estado / "bitacora.jsonl"
 
 
+def estado_hito_inicial() -> Dict[str, Any]:
+    return {
+        "vueltas_gastadas": 0,
+        "reviertes_seguidos": 0,
+        "ultimo_veredicto": None,
+        "mejor": None,
+        "mejor_anterior": None,
+        "hito_pendiente": None,
+        "confirmado": None,
+    }
+
+
 def estado_inicial() -> Dict[str, Any]:
     return {
         "hito_actual": None,
@@ -31,9 +43,34 @@ def estado_inicial() -> Dict[str, Any]:
         "mejor": None,
         "mejor_anterior": None,
         "hito_pendiente": None,
+        "hitos": {},
         "hitos_confirmados": [],
         "actualizado": None,
     }
+
+
+def estado_de_hito(estado: Dict[str, Any], hito: str) -> Dict[str, Any]:
+    """Devuelve (creándolo si no existe) el subestado persistente de ``hito``."""
+    hitos = estado.setdefault("hitos", {})
+    if hito not in hitos or not isinstance(hitos[hito], dict):
+        hitos[hito] = estado_hito_inicial()
+    else:
+        for k, v in estado_hito_inicial().items():
+            hitos[hito].setdefault(k, v)
+    return dict(hitos[hito])
+
+
+def guardar_estado_de_hito(estado: Dict[str, Any], hito: str, datos_hito: Dict[str, Any]) -> None:
+    """Actualiza el subestado de ``hito`` y sincroniza los campos resumen de nivel superior."""
+    hitos = estado.setdefault("hitos", {})
+    hitos[hito] = datos_hito
+    estado["hito_actual"] = hito
+    estado["vueltas_gastadas"] = int(datos_hito.get("vueltas_gastadas", 0))
+    estado["reviertes_seguidos"] = int(datos_hito.get("reviertes_seguidos", 0))
+    estado["ultimo_veredicto"] = datos_hito.get("ultimo_veredicto")
+    estado["mejor"] = datos_hito.get("mejor")
+    estado["mejor_anterior"] = datos_hito.get("mejor_anterior")
+    estado["hito_pendiente"] = datos_hito.get("hito_pendiente")
 
 
 def cargar_estado(dir_estado: Path) -> Dict[str, Any]:
@@ -77,16 +114,31 @@ def leer_bitacora(dir_estado: Path) -> List[Dict[str, Any]]:
 def intentar_promover_hito_pendiente(raiz: Path, dir_estado: Path) -> bool:
     """Convierte ``HITO PENDIENTE`` en ``HITO`` si hay sello de ``comprobar --completo`` del mismo código."""
     estado = cargar_estado(dir_estado)
-    pend = estado.get("hito_pendiente")
-    if not pend or estado.get("ultimo_veredicto") != "HITO PENDIENTE":
+    hito = estado.get("hito_actual")
+    if hito:
+        eh = estado_de_hito(estado, str(hito))
+        pend = eh.get("hito_pendiente")
+        ultimo = eh.get("ultimo_veredicto")
+    else:
+        eh = None
+        pend = estado.get("hito_pendiente")
+        ultimo = estado.get("ultimo_veredicto")
+
+    if not pend or ultimo != "HITO PENDIENTE":
         return False
     ok, _msg, sello = verificar_sello(raiz, dir_estado, exigir_completo=True)
     if not ok or sello is None:
         return False
     if sello.get("sha256") != pend.get("sha256"):
         return False
-    estado["ultimo_veredicto"] = "HITO"
-    estado["hito_pendiente"] = None
+
+    if hito and eh is not None:
+        eh["ultimo_veredicto"] = "HITO"
+        eh["hito_pendiente"] = None
+        guardar_estado_de_hito(estado, str(hito), eh)
+    else:
+        estado["ultimo_veredicto"] = "HITO"
+        estado["hito_pendiente"] = None
     guardar_estado(dir_estado, estado)
     anotar_bitacora(
         dir_estado,
@@ -209,8 +261,8 @@ def formatear_resumen_ejecucion(
         )
 
     if trazas_peor and trazas_peor.get("fallos"):
-        lineas.append(f"\nPeor tarea ({trazas_peor['tarea']}, trazas de orientación semilla 33):")
-        for f in trazas_peor["fallos"][:3]:
+        lineas.append(f"\nPeor tarea ({trazas_peor['tarea']}, 3 últimas vidas fallidas del linaje de orientación semilla 33):")
+        for f in trazas_peor["fallos"][-3:]:
             ult = ", ".join(f["ultimos_5_actos"]) if f["ultimos_5_actos"] else "ninguno"
             lineas.append(
                 f"  - vida {f['vida']}: causa={f['causa_fin']}, más repetido={f['acto_mas_repetido']}, últimos 5=[{ult}]"

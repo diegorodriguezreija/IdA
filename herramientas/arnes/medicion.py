@@ -383,23 +383,23 @@ def trazas_peor_tarea(
     *,
     nucleo: str = "v2",
     ablaciones: Tuple[str, ...] = (),
-    max_vidas: int = 15,
+    n_vidas: int = 60,
     corredor_vida: Optional[CorredorVida] = None,
 ) -> List[Dict[str, Any]]:
-    """Extrae hasta 3 vidas fallidas de ``tarea`` usando solo la semilla de orientación (33)."""
+    """Ejecuta un linaje con herencia de ``n_vidas`` vidas (semilla 33) y devuelve las 3 últimas vidas fallidas."""
+    con_herencia = "herencia" not in ablaciones
     azar_base = Azar(semilla_orientacion)
+    legado: Dict[str, Any] = {}
     fallos: List[Dict[str, Any]] = []
     mundo: Any = None
     try:
         if corredor_vida is None:
             mundo = crear_mundo(tarea, contrato=CONTRATO_ARNES)
             mundo.perfil = preparar_perfil(mundo.perfil, nucleo=nucleo, ablaciones=ablaciones)
-        for g in range(1, max_vidas + 1):
-            if len(fallos) >= 3:
-                break
+        for g in range(1, n_vidas + 1):
             azar_vida = azar_base.derivar(10000 + g)
             if corredor_vida is not None:
-                res, _ = corredor_vida(
+                res, nuevo_legado = corredor_vida(
                     tarea,
                     int(azar_vida.semilla or 0),
                     1,
@@ -408,18 +408,19 @@ def trazas_peor_tarea(
                     nucleo,
                     ablaciones,
                     plazo_logico,
-                    {},
+                    legado if con_herencia else {},
                     True,
                 )
             else:
-                res, _ = _ejecutar_vida_real(
+                res, nuevo_legado = _ejecutar_vida_real(
                     mundo,
                     azar_vida,
-                    {},
-                    False,
+                    legado,
+                    con_herencia,
                     plazo_logico,
                     grabar_actos=True,
                 )
+            legado = nuevo_legado if con_herencia else {}
             if not res.get("exito"):
                 actos = list(res.get("actos", []))
                 mas_repetido = collections.Counter(actos).most_common(1)[0][0] if actos else "ninguno"
@@ -435,7 +436,7 @@ def trazas_peor_tarea(
     finally:
         if mundo is not None:
             mundo.cerrar()
-    return fallos
+    return fallos[-3:]
 
 
 def medir_pradera1(

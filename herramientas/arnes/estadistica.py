@@ -137,10 +137,12 @@ def evaluar_veredicto(
     vueltas_max: int,
     reviertes_seguidos: int,
     sin_mejora_max: int,
+    referencia_previas: Optional[Mapping[str, Mapping[str, Sequence[float]]]] = None,
 ) -> Dict[str, Any]:
     """Aplica la tabla de veredictos del encargo 67.
 
     ``actual`` y ``mejor`` tienen forma ``{tarea: {str(grupo): [media_linaje_1, ...]}}``.
+    ``referencia_previas`` lleva las tareas confirmadas de hitos anteriores (si no se pasa, cae en ``mejor``).
     ``vueltas_gastadas`` es el total incluyendo la vuelta actual.
     ``reviertes_seguidos`` es el número de REVIERTE seguidos ANTES de esta vuelta.
     """
@@ -154,8 +156,43 @@ def evaluar_veredicto(
         "motivo": "",
     }
 
-    # Caso 1: primera medida del hito (sin referencia previa)
+    # Comprobar siempre regresión en tareas de hitos anteriores (incluso en la primera medida del hito)
+    base_previas = referencia_previas if referencia_previas is not None else mejor
+    if base_previas is not None:
+        for t in tareas_previas:
+            if t not in actual or t not in base_previas:
+                continue
+            vals_act: List[float] = []
+            vals_ref: List[float] = []
+            for g in grupos:
+                g_key = str(g)
+                vals_act.extend(float(x) for x in actual[t][g_key])
+                vals_ref.extend(float(x) for x in base_previas[t][g_key])
+            media_d, li_d, ls_d = ic95_emparejado(vals_act, vals_ref)
+            if media_d < -5.0 and ls_d < 0.0:
+                detalle["regresiones"].append({"tarea": t, "media": round(media_d, 3), "ic95": [round(li_d, 3), round(ls_d, 3)]})
+
+    # Caso 1: primera medida del hito (sin referencia previa de este hito)
     if mejor is None:
+        if detalle["regresiones"]:
+            nuevos_reviertes = reviertes_seguidos + 1
+            if nuevos_reviertes >= sin_mejora_max:
+                veredicto = "PARA"
+                detalle["motivo"] = f"{nuevos_reviertes} REVIERTE seguidos (límite {sin_mejora_max})."
+            elif vueltas_gastadas >= vueltas_max:
+                veredicto = "PARA"
+                detalle["motivo"] = f"Alcanzado el límite de {vueltas_max} vueltas."
+            else:
+                veredicto = "REVIERTE"
+                detalle["motivo"] = "Regresión > 5 puntos con IC 95 % que excluye el cero en un hito anterior."
+            return {
+                "veredicto": veredicto,
+                "codigo_salida": _codigo_salida(veredicto),
+                "reviertes_seguidos": nuevos_reviertes,
+                "actualiza_mejor": False,
+                "detalle": detalle,
+            }
+
         if umbrales_cumplidos:
             veredicto = "HITO" if sello_completo else "HITO PENDIENTE"
             detalle["motivo"] = "Primera medida cumple todos los umbrales del hito."
@@ -173,21 +210,7 @@ def evaluar_veredicto(
             "detalle": detalle,
         }
 
-    # Caso 2: hay mejor versión guardada -> comprobar regresión en hitos anteriores
-    for t in tareas_previas:
-        if t not in actual or t not in mejor:
-            continue
-        vals_act: List[float] = []
-        vals_mej: List[float] = []
-        for g in grupos:
-            g_key = str(g)
-            vals_act.extend(float(x) for x in actual[t][g_key])
-            vals_mej.extend(float(x) for x in mejor[t][g_key])
-        media_d, li_d, ls_d = ic95_emparejado(vals_act, vals_mej)
-        if media_d < -5.0 and ls_d < 0.0:
-            detalle["regresiones"].append({"tarea": t, "media": round(media_d, 3), "ic95": [round(li_d, 3), round(ls_d, 3)]})
-
-    # Diferencia emparejada en las tareas del hito actual
+    # Caso 2: hay mejor versión guardada -> diferencia emparejada en las tareas del hito actual
     act_todos, act_grupos = _medias_linaje_agregadas(actual, tareas_hito, grupos)
     mej_todos, mej_grupos = _medias_linaje_agregadas(mejor, tareas_hito, grupos)
     media_h, li_h, ls_h = ic95_emparejado(act_todos, mej_todos)

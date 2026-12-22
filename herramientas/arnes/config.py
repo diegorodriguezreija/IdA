@@ -129,7 +129,7 @@ def validar_procesos(procesos: int) -> int:
 
 
 def dir_estado_defecto(raiz: Path) -> Path:
-    return raiz / "docs" / "arnes"
+    return raiz.parent / "tmp" / "arnes"
 
 
 def dir_tmp_defecto(raiz: Path) -> Path:

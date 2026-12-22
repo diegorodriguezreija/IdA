@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import datetime
 import subprocess
 import sys
@@ -10,13 +11,24 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from herramientas.arnes.estado import anotar_bitacora, leer_bitacora
 from herramientas.arnes.integridad import TurnoMaquina, guardar_sello, sha256_codigo
-from herramientas.arnes.medicion import CONTRATO_ARNES, EQUILIBRADO, crear_mundo
+from herramientas.arnes.medicion import CONTRATO_ARNES, EQUILIBRADO, crear_mundo, preparar_perfil
 
 TESTS_COMPROBAR = (
     "tests/test_pureza.py",
     "tests/test_trinquete_mundos.py",
     "tests/test_contrato_adaptadores.py",
 )
+TAREA_DETERMINISMO = "MiniGrid-DoorKey-8x8-v0"
+
+
+def tests_para_comprobar(raiz: Path) -> List[str]:
+    """Tests obligatorios de ``comprobar``, más ``tests/test_nucleo_v2*.py`` si existen."""
+    lista = list(TESTS_COMPROBAR)
+    carpeta_tests = raiz / "tests"
+    if carpeta_tests.is_dir():
+        extras = sorted(p.relative_to(raiz).as_posix() for p in carpeta_tests.glob("test_nucleo_v2*.py") if p.is_file())
+        lista.extend(extras)
+    return lista
 
 
 def _ejecutar_cmd(cmd: List[str], cwd: Path) -> Tuple[int, str]:
@@ -63,8 +75,16 @@ def contar_fallas_carga_ultima_semana(dir_estado: Path, ahora: Optional[datetime
     return total
 
 
-def comprobar_determinismo_vida(plazo_logico: float = 40.0) -> Tuple[bool, str]:
-    """Comprueba que una vida repetida con la misma semilla da exactamente lo mismo (pradera, 100 latidos)."""
+def _nucleo_para_determinismo(perfil: Any) -> str:
+    nombres = {f.name for f in dataclasses.fields(perfil)}
+    return "v2" if ("nucleo" in nombres and "nucleo_sin" in nombres) else "actual"
+
+
+def comprobar_determinismo_vida(
+    plazo_logico: float = 40.0,
+    tarea: str = TAREA_DETERMINISMO,
+) -> Tuple[bool, str]:
+    """Comprueba que una vida repetida con la misma semilla da lo mismo en MiniGrid (hito 1, contrato=2)."""
     from ida.core.latido import Organismo
     from ida.nucleo.azar import Azar
     from ida.nucleo.linaje import Arquetipo
@@ -73,14 +93,17 @@ def comprobar_determinismo_vida(plazo_logico: float = 40.0) -> Tuple[bool, str]:
 
     trazas: List[List[Tuple[int, str, str]]] = []
     cortados_total = 0
+    nucleo_usado = "actual"
     for _ in range(2):
-        m = crear_mundo("pradera", contrato=CONTRATO_ARNES)
+        m = crear_mundo(tarea, contrato=CONTRATO_ARNES)
         try:
+            nucleo_usado = _nucleo_para_determinismo(m.perfil)
+            m.perfil = preparar_perfil(m.perfil, nucleo=nucleo_usado)
             azar = Azar(33).derivar(1)
             m.reiniciar(azar.semilla)
             mem = Memoria(m.perfil.memoria)
             arq = Arquetipo(
-                linaje="Pradera",
+                linaje=m.nombre.capitalize(),
                 apertura=EQUILIBRADO["apertura"],
                 responsabilidad=EQUILIBRADO["responsabilidad"],
                 neuroticismo=EQUILIBRADO["neuroticismo"],
@@ -106,10 +129,10 @@ def comprobar_determinismo_vida(plazo_logico: float = 40.0) -> Tuple[bool, str]:
             m.cerrar()
 
     if cortados_total > 0:
-        return False, f"Latidos cortados en comprobación de determinismo: {cortados_total}"
+        return False, f"Latidos cortados en comprobación de determinismo ({tarea}, {nucleo_usado}): {cortados_total}"
     if not trazas[0] or trazas[0] != trazas[1]:
-        return False, "Una vida repetida con la misma semilla dio trazas distintas."
-    return True, "OK"
+        return False, f"Una vida repetida con la misma semilla dio trazas distintas ({tarea}, {nucleo_usado})."
+    return True, f"OK ({tarea}, contrato={CONTRATO_ARNES}, nucleo={nucleo_usado})"
 
 
 def ejecutar_comprobar(
@@ -129,7 +152,7 @@ def ejecutar_comprobar(
     todo_ok = True
 
     pasos = [
-        ("pytest", [py, "-m", "pytest", "-q", *TESTS_COMPROBAR]),
+        ("pytest", [py, "-m", "pytest", "-q", *tests_para_comprobar(raiz)]),
         ("ruff", [py, "-m", "ruff", "check", "ida", "tests"]),
         ("mypy", [py, "-m", "mypy", "ida"]),
     ]
