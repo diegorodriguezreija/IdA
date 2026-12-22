@@ -1,0 +1,9 @@
+main_crafter_132 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 132 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/main/crafter_132.json
+apagado_crafter_132 <tmp>/wt_apagado herramientas/evaluar_crafter.py --sin-herencia --semilla 132 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/apagado/crafter_132.json
+sin_memnec_crafter_132 <tmp>/wt_sin_memnec herramientas/evaluar_crafter.py --sin-herencia --semilla 132 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/sin_memnec/crafter_132.json
+main_crafter_133 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 133 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/main/crafter_133.json
+apagado_crafter_133 <tmp>/wt_apagado herramientas/evaluar_crafter.py --sin-herencia --semilla 133 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/apagado/crafter_133.json
+sin_memnec_crafter_133 <tmp>/wt_sin_memnec herramientas/evaluar_crafter.py --sin-herencia --semilla 133 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/sin_memnec/crafter_133.json
+main_crafter_134 <tmp>/wt_main herramientas/evaluar_crafter.py --sin-herencia --semilla 134 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/main/crafter_134.json
+apagado_crafter_134 <tmp>/wt_apagado herramientas/evaluar_crafter.py --sin-herencia --semilla 134 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/apagado/crafter_134.json
+sin_memnec_crafter_134 <tmp>/wt_sin_memnec herramientas/evaluar_crafter.py --sin-herencia --semilla 134 --pasos 20000 --plazo-logico 40 --quiet --salida <tmp>/c/datos/sin_memnec/crafter_134.json
