@@ -249,7 +249,7 @@ class DiagnosticosCrafter:
     def _recinto(self, onda: Any) -> None:
         """Registro de solo lectura del estado de ``Recinto`` y salidas (encargo 55)."""
         t = int(self.m.t)
-        r = onda.ev("Recinto").get("recinto")
+        r = onda.ef("Recinto").get("recinto")
         carga = r.carga if r is not None else {}
         dentro = bool(carga.get("dentro", False))
         coste = carga.get("coste")

@@ -171,3 +171,62 @@ def test_sin_cobijo_intensidad_alostasis_identica_a_main() -> None:
         assert out_off["seguridad"] == out_on["seguridad"]
     finally:
         s1_comun.SIN_INERCIA_TENDENCIA, s1_comun.TENDENCIA_RAPIDA_SUBIDA, s1_comun.ANTICIPAR_COBIJO = p_a, p_b, p_c
+
+
+def test_registro_recinto_identidad_y_lectura_ef() -> None:
+    """El registro de diagnóstico de Recinto en ``DiagnosticosCrafter`` es de solo lectura
+    (identidad apagado/encendido) y lee la pieza ``Recinto`` de ``onda.ef``."""
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    raiz = Path(__file__).resolve().parents[1]
+    if str(raiz) not in sys.path:
+        sys.path.insert(0, str(raiz))
+    from herramientas.evaluar_crafter import DiagnosticosCrafter
+    from ida.core.latido import Organismo
+    from ida.mundos.crafter import MundoCrafter
+    from ida.sistemas import crear_sistemas
+
+    def correr(registrar: bool):
+        m = MundoCrafter(manual="estricto")
+        m.reiniciar(31)
+        mem = Memoria(m.perfil.memoria)
+        mem.aplicar_manual(m.manual())
+        org = Organismo(m, crear_sistemas(), Arquetipo(), mem, Azar(31))
+        org.ops_por_ms = 40.0
+        diag = DiagnosticosCrafter(org, m, registrar_recinto=registrar)
+        acciones = []
+        for _ in range(15):
+            if m.terminado():
+                break
+            onda = org.latir()
+            diag.latir(org, onda)
+            acc = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            acciones.append((acc.carga.get("verbo") if acc else None, acc.carga.get("objetivo") if acc else None))
+        return acciones, diag.cerrar()
+
+    acc_off, d_off = correr(False)
+    acc_on, d_on = correr(True)
+    assert acc_off == acc_on
+    assert "recinto" not in d_off
+    assert "recinto" in d_on
+
+    # Lectura de pieza registrada solo en ef (no en ev)
+    m_fake = SimpleNamespace(t=50, jugador=SimpleNamespace(pos=(0, 0), inventory={"stone": 2}))
+    org_fake = SimpleNamespace(perfil=SimpleNamespace(necesidades=()))
+    diag = DiagnosticosCrafter(org_fake, m_fake, registrar_recinto=True)
+    onda1 = Onda(ciclo=50, amplitud_max=10, frecuencia_ms=1000.0)
+    onda1.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "coste": 0.0, "requiere": {"piedra": 1}}))
+    diag._recinto(onda1)
+    m_fake.t = 60
+    onda2 = Onda(ciclo=60, amplitud_max=10, frecuencia_ms=1000.0)
+    onda2.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.40}))
+    onda2.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": False, "coste": 4.0, "requiere": {}}))
+    diag._recinto(onda2)
+    rec = diag.cerrar()["recinto"]
+    assert rec["primer_plan_paso"] == 50
+    assert len(rec["salidas_recinto"]) == 1
+    assert rec["salidas_recinto"][0]["paso"] == 60
+    assert rec["salidas_recinto"][0]["luz"] == 0.4
+
