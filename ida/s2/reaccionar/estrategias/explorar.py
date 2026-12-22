@@ -8,6 +8,7 @@ from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
 from ida.s2.comun import EXPLORACION
 from ida.s2.reaccionar.estrategias.recordar_comida import RecordarComida
+from ida.sistemas import exploracion as mod_exp
 from ida.sistemas.motivacion import (
     CALMA_PELIGRO,
     algo_con_valor_a_la_vista,
@@ -111,8 +112,19 @@ class Explorar(Definicion):
         impulso = str(estrategia.carga.get("impulso", EXPLORACION))
         if impulso != EXPLORACION:
             urgente = self._por_necesidad(ctx, impulso)
-            nuevo = self._nuevo(ctx) if urgente is not None else None
-            if urgente is None or nuevo is None or not ctx.azar.probabilidad(urgente[1]):
+            if urgente is None:
+                return []
+            if mod_exp.MODOS_EXPLORACION:
+                evitar = cautela(ctx)[1]
+                permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
+                paso_modo, modo = mod_exp.elegir_paso_modo(ctx, permitidos, urgente[1])
+                if paso_modo is not None:
+                    anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
+                    ganas = 0.25 + 0.75 * urgente[1]
+                    return [Propuesta(Verbo.MOVER, paso_modo.id, acotar(0.2 + 0.3 * ganas), 0.5,
+                                      f"buscar por necesidad ({modo})", clase=paso_modo.clase)]
+            nuevo = self._nuevo(ctx)
+            if nuevo is None or not ctx.azar.probabilidad(urgente[1]):
                 return []
             anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
             ganas = 0.25 + 0.75 * urgente[1]
@@ -120,7 +132,13 @@ class Explorar(Definicion):
                               clase=nuevo.clase)]
         apertura = ctx.arquetipo.apertura
         propuestas = []
-        nuevo = self._nuevo(ctx)
+        nuevo = None
+        if mod_exp.MODOS_EXPLORACION:
+            evitar = cautela(ctx)[1]
+            permitidos = [lugar for lugar in lugares(ctx) if lugar.id not in evitar]
+            nuevo, _ = mod_exp.elegir_paso_modo(ctx, permitidos, 0.0)
+        if nuevo is None:
+            nuevo = self._nuevo(ctx)
         if nuevo is not None:
             propuestas.append(Propuesta(Verbo.MOVER, nuevo.id, acotar(0.15 + 0.25 * apertura * nuevo.rasgo("novedad")), 0.5,
                                         "curiosidad: explorar", clase=nuevo.clase))
