@@ -171,6 +171,7 @@ La curva de demora y la interferencia proactiva se informan; cuentan como firma 
 - **h) Horario:** las mediciones largas, de noche y en lote; el día, para diseñar y revisar.
 - **i) La Score de Crafter, siempre (22/12/2026, regla del autor):** siempre que se mida Crafter, se mide y se informa la Score con su intervalo de confianza, salvo que retrase mucho los tiempos; en ese caso, el informe lo dice.
 - **j) No inferioridad en números absolutos (22/12/2026, regla del autor):** los márgenes de no inferioridad se fijan en número absoluto o por tiempo vivido, nunca en proporciones que dependan de cuánto hace IdA.
+- **k) Una medida del resultado en cada puerta (22/12/2026, regla del autor):** cada puerta incluye al menos una medida del resultado que se busca (por ejemplo, las muertes de la mañana o las vidas con piedra al atardecer), no solo un contador del mecanismo.
 
 **2. Organización del resto de la fase:**
 - **Pasos 1 y 2 unidos.** La pregunta de lo apagado (E1, E5 y E6) va como comprobación rápida dentro del diseño del paso 2: se enciende, se mide con el piloto y, si no basta, se escribe lo nuevo, con la conclusión escrita (regla 5.0). La puerta que decide si lo apagado basta se fija **antes** de mirar el piloto.
