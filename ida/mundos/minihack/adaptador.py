@@ -34,6 +34,19 @@ Traducción al vocabulario común (observación simbólica, sin píxeles: ``glyp
 - **Diagnóstico, solo para medir** (``diagnostico()``): recompensa de MiniHack, causa del fin («meta», «muerte», «trampa»,
   «tiempo», «abortado») y pasos. El organismo no lo lee.
 - **Sin piezas propias** (trinquete en 0).
+
+**Contrato de adaptadores (encargo 65).** La opción ``contrato`` elige las reglas: 1 (por defecto) es lo descrito arriba,
+idéntico a la medición del encargo 63; 2, las reglas comunes que usará el núcleo nuevo:
+
+1. Proximidad 0,9 o más solo a distancia 1 o menos: ``1.0`` si ``d <= 1``; si no, ``0.89 · max(0, 1 − d / ALCANCE)``.
+2. La meta sacia (D19): ``comida`` y ``alimentacion`` = ``50 · (1 − pasos / max_pasos)`` (la menor si el hambre de
+   NetHack da menos); al llegar a la meta, 100. Llegar a cero no quita vitalidad (la vitalidad sigue siendo la de HP).
+3. Lo que hay bajo el cuerpo se percibe: una entidad con su clase, ``proximidad`` 1.0, su posición (la propia) en
+   ``datos["pos"]`` y ``datos["bajo"] = True``. Es lo último que se vio en esa casilla antes de pisarla.
+4. Un latido sin acción gasta un paso: ``noop`` ejecuta buscar (``s``) o esperar (``.``) si la tarea tiene esa acción; si
+   no la tiene (Room-Monster y KeyRoom no la tienen), no hace nada.
+5. Paredes y suelo son terreno: ``cuerpo["delante"]`` es None ante pared o suelo (siguen en ``cuerpo["casillas"]``).
+6. Sin recompensa de la tarea: ni la Observación ni el Efecto la llevan (tampoco con el contrato 1).
 """
 
 from __future__ import annotations
@@ -62,6 +75,9 @@ MOVIMIENTOS: Dict[str, Tuple[Pos, int]] = {"move_up": ((0, -1), ord("k")), "move
 COGER_NH = ord(",")      # Command.PICKUP
 APLICAR_NH = ord("a")    # Command.APPLY
 HACER, NADA = "do", "noop"
+BUSCAR_NH = ord("s")     # Command.SEARCH: con el contrato 2, lo que hace ``noop`` si la tarea lo tiene
+ESPERAR_NH = ord(".")    # MiscDirection.WAIT: si no tiene buscar
+CONTRATOS = (1, 2)
 
 # Índices de la tabla de símbolos del mapa de NetHack 3.6 (``defsym.h``, ``glyph_to_cmap``) -> clase.
 PARED = "pared"
@@ -88,6 +104,8 @@ INVENTARIO = ("llave",)
 HAMBRE_A_NUEVE = {0: 9, 1: 9, 2: 3, 3: 1, 4: 0, 5: 0, 6: 0}
 LLAVE_EN_INVENTARIO = re.compile(r"\bkey\b")
 ALCANCE = 30.0           # dos lados de la sala mayor de las tareas (15): escala de la proximidad
+LEJOS = 0.89             # contrato 2, regla 1: la proximidad máxima a más de una casilla
+SACIEDAD_INICIAL = 50.0  # contrato 2, regla 2: comida al empezar el episodio
 MAX_SINERGIA = 2
 LETRA = {PARED: "#", SUELO: ".", "puerta": "+", "puerta_abierta": "|", "escalera": ">", "escalera_arriba": "<",
          "monstruo": "M", "mascota": "m", "llave": "k", "trampa": "^"}
@@ -108,6 +126,10 @@ OPCIONES = [
     opcion("manual", "booleano", True, _t("Manual", "Manual"),
            _t("Carga al nacer el manual estricto de MiniHack (citas literales de la documentación).",
               "Loads at birth the strict MiniHack manual (literal quotes from the documentation).")),
+    opcion("contrato", "entero", 1, _t("Contrato", "Contract"),
+           _t("Reglas del adaptador: 1, las del encargo 63; 2, las comunes del núcleo nuevo (encargo 65).",
+              "Adapter rules: 1, those of task 63; 2, the common ones of the new core (task 65)."),
+           min=1, max=2),
 ]
 
 
@@ -123,11 +145,19 @@ def _dist(a: Pos, b: Pos) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
+def leer_contrato(contrato: Any) -> int:
+    """El contrato pedido (1 o 2); ValueError si es otro."""
+    c = int(contrato)
+    if c not in CONTRATOS:
+        raise ValueError(f"contrato desconocido: {contrato!r} (valen {CONTRATOS})")
+    return c
+
+
 class MundoMiniHack(Mundo):
     nombre = "minihack"
     perfil = PERFIL_MINIHACK
 
-    def __init__(self, entorno: str = TAREAS[0], manual: Any = True, **_: Any) -> None:
+    def __init__(self, entorno: str = TAREAS[0], manual: Any = True, contrato: Any = 1, **_: Any) -> None:
         import gymnasium                     # dependencias solo de este mundo
         import minihack                      # noqa: F401  (registra las tareas en gymnasium)
         from nle import nethack
@@ -135,6 +165,7 @@ class MundoMiniHack(Mundo):
         self._nh = nethack
         self.entorno = str(entorno)
         self.usar_manual = manual is True or str(manual).lower() in ("1", "si", "sí", "true", "estricto")
+        self.contrato = leer_contrato(contrato)
         self._manual: Dict[str, Any] = cargar_manual() if self.usar_manual else {}
         self.env: Any = None
         self._obs: Dict[str, Any] = {}
@@ -146,6 +177,7 @@ class MundoMiniHack(Mundo):
         self.orientacion: Pos = (0, 1)
         self._avance: Optional[bool] = None
         self._bajo_los_pies: Dict[Pos, str] = {}   # lo último visto en cada casilla (la propia la tapa el «@»)
+        self._datos_vistos: Dict[Pos, Dict[str, Any]] = {}   # contrato 2, regla 3: los datos de eso último visto
         self._ultimos_vitales: Optional[Dict[str, float]] = None
         self._ultimo_inventario: Dict[str, float] = {"llave": 0.0}
         self._ultima_pos: Pos = (0, 0)
@@ -175,6 +207,7 @@ class MundoMiniHack(Mundo):
         self.t, self.fin, self.causa_fin, self.recompensa = 0, False, None, 0.0
         self.orientacion, self._avance = (0, 1), None
         self._bajo_los_pies = {}
+        self._datos_vistos = {}
         self._ultimos_vitales = None
         self._recordar()
         self.hitos = {"coger": 0, "aplicar": 0, "ataques": 0, "primera_llave": None, "puerta_abierta": None,
@@ -240,8 +273,10 @@ class MundoMiniHack(Mundo):
 
     def _recordar(self) -> None:
         """Lo último visto en cada casilla, para saber qué hay bajo los pies (NetHack lo tapa con el «@»)."""
-        for pos, (clase, _) in self._pantalla().items():
+        for pos, (clase, datos) in self._pantalla().items():
             self._bajo_los_pies[pos] = clase
+            if self.contrato == 2:
+                self._datos_vistos[pos] = datos
 
     def _inventario(self) -> Dict[str, float]:
         if self.fin:
@@ -262,14 +297,34 @@ class MundoMiniHack(Mundo):
         muerto = self.causa_fin == "muerte"
         hp, hpmax = self._bl("NLE_BL_HP"), max(1, self._bl("NLE_BL_HPMAX"))
         comida = 100.0 * HAMBRE_A_NUEVE.get(self._bl("NLE_BL_HUNGER"), 9) / 9.0
+        if self.contrato == 2:
+            comida = min(comida, self._saciedad())
         return {"vitalidad": 0.0 if muerto else round(100.0 * hp / hpmax, 2), "comida": round(comida, 2),
                 "alimentacion": round(comida, 2), "energia": 100.0, "descanso": 100.0}
+
+    def _saciedad(self) -> float:
+        """Contrato 2, regla 2: la comida que da el tiempo del episodio, de 50 al empezar a 0 al agotarlo (D19)."""
+        max_pasos = max(1, int(self.env.unwrapped._max_episode_steps))
+        return SACIEDAD_INICIAL * max(0.0, 1.0 - self.t / max_pasos)
+
+    def _vitales_al_terminar(self, vitales: Dict[str, float]) -> Dict[str, float]:
+        """Contrato 2, regla 2: llegar a la meta sacia (comida y alimentación a 100)."""
+        if self.contrato == 2 and self.causa_fin == "meta":
+            return {**vitales, "comida": 100.0, "alimentacion": 100.0}
+        return vitales
+
+    def _proximidad(self, d: int) -> float:
+        if d <= 1:
+            return 1.0
+        if self.contrato == 2:
+            return LEJOS * max(0.0, 1.0 - d / ALCANCE)    # regla 1: menos de 0,9 a más de una casilla
+        return max(0.0, 1.0 - d / ALCANCE)
 
     def _delante(self) -> Optional[Dict[str, Any]]:
         x, y = self._pos()
         p = (x + self.orientacion[0], y + self.orientacion[1])
         c = self._pantalla().get(p)
-        if c is None:
+        if c is None or (self.contrato == 2 and c[0] in NO_COSAS):    # regla 5: pared y suelo son terreno
             return None
         return {"id": f"{c[0]}_{p[0]}_{p[1]}", "clase": c[0]}
 
@@ -284,17 +339,20 @@ class MundoMiniHack(Mundo):
                 continue
             d = _dist(aqui, pos)
             entidades.append(Entidad(f"{clase}_{pos[0]}_{pos[1]}", clase,
-                                     {"proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / ALCANCE),
-                                      "agente": 1.0 if clase in CRIATURAS else 0.0},
+                                     {"proximidad": self._proximidad(d), "agente": 1.0 if clase in CRIATURAS else 0.0},
                                      {"pos": pos, **datos}))
+        bajo = self._bajo_los_pies.get(aqui) if self.contrato == 2 and not self.fin else None
+        if bajo is not None and bajo not in NO_COSAS:    # regla 3: lo que hay bajo el cuerpo se percibe
+            entidades.append(Entidad(f"{bajo}_{aqui[0]}_{aqui[1]}", bajo, {"proximidad": 1.0, "agente": 0.0},
+                                     {**self._datos_vistos.get(aqui, {}), "pos": aqui, "bajo": True}))
         for (dx, dy), _ in MOVIMIENTOS.values():
             p = (aqui[0] + dx, aqui[1] + dy)
             c = vistas.get(p)
             if c is not None and (c[0] in TRANSITABLES or c[0] in OBJETOS):
                 entidades.append(Entidad(f"celda_{p[0]}_{p[1]}", SUELO, {"lugar": 1.0, "proximidad": 1.0}, {"pos": p}))
         mensaje = bytes(self._obs.get("message", b"")).split(b"\0", 1)[0].decode("utf-8", "replace")
-        return Observacion(ubicacion=f"celda_{aqui[0]}_{aqui[1]}", entidades=entidades, vitales=self._vitales(),
-                           inventario=self._inventario(),
+        return Observacion(ubicacion=f"celda_{aqui[0]}_{aqui[1]}", entidades=entidades,
+                           vitales=self._vitales_al_terminar(self._vitales()), inventario=self._inventario(),
                            cuerpo={"orientacion": self.orientacion, "delante": self._delante(),
                                    "casillas": {p: c[0] for p, c in vistas.items()}, "avance": self._avance},
                            mensaje=mensaje)
@@ -393,13 +451,20 @@ class MundoMiniHack(Mundo):
             self._letra(APLICAR_NH)
             if self.hitos["puerta_abierta"] is None and not self.fin and self._delante_es("puerta_abierta", "suelo"):
                 self.hitos["puerta_abierta"] = self.t
-        # ``noop``: no toca el juego (NetHack va por turnos; estas tareas no tienen la acción de esperar).
+        # ``noop``: con el contrato 1 no toca el juego (NetHack va por turnos; estas tareas no tienen la acción de
+        # esperar). Con el 2 (regla 4), busca o espera si la tarea tiene esa acción.
         elif primitiva == NADA:
             self.hitos["noop"] += 1
+            if self.contrato == 2:
+                espera = next((x for x in (BUSCAR_NH, ESPERAR_NH) if self._puede(x)), None)
+                if espera is not None:
+                    self._letra(espera)
 
     def _delante_es(self, *clases: str) -> bool:
-        d = self._delante()
-        return d is not None and d["clase"] in clases
+        """Solo para el diagnóstico: la clase de la casilla de delante tal como se ve (también pared o suelo)."""
+        x, y = self._pos()
+        c = self._pantalla().get((x + self.orientacion[0], y + self.orientacion[1]))
+        return c is not None and c[0] in clases
 
     def _coger(self) -> None:
         aqui = self._pos()
@@ -417,7 +482,7 @@ class MundoMiniHack(Mundo):
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
         """Ejecuta las primitivas en orden (hasta el fin del episodio) y mide antes y después. ``exito`` queda en True:
         juzga el Motor del cuerpo con ``medidas``."""
-        vitales_antes = self._vitales()
+        vitales_antes = self._vitales_al_terminar(self._vitales())
         inventario_antes = self._inventario()
         self._avance = None
         ejecutadas, delante_antes = 0, None
@@ -427,7 +492,7 @@ class MundoMiniHack(Mundo):
             delante_antes = self._cosa_delante()
             self._primitiva(primitiva)
             ejecutadas += 1
-        vitales = self._vitales()
+        vitales = self._vitales_al_terminar(self._vitales())
         delta = {k: round(vitales[k] - vitales_antes[k], 2) for k in ("vitalidad", "comida", "alimentacion")
                  if vitales[k] != vitales_antes[k]}
         inventario = self._inventario()

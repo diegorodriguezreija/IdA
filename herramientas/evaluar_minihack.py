@@ -97,12 +97,12 @@ def vida_azar(m: Any, semilla: int) -> Dict[str, Any]:
 
 def evaluar(entorno: str, condicion: str, episodios: int, semilla: int, plazo_logico: Optional[float] = None,
             desde: int = 1, latidos_por_paso: int = LATIDOS_POR_PASO, quiet: bool = False,
-            traza: Optional[List[Any]] = None) -> Dict[str, Any]:
+            traza: Optional[List[Any]] = None, contrato: int = 1) -> Dict[str, Any]:
     from ida.mundos.minihack import MundoMiniHack
 
     if condicion not in CONDICIONES:
         raise ValueError(f"condición desconocida: {condicion}")
-    m = MundoMiniHack(entorno=entorno, manual=condicion == "manual")
+    m = MundoMiniHack(entorno=entorno, manual=condicion == "manual", contrato=contrato)
     base = Azar(semilla)
     filas: List[Dict[str, Any]] = []
     t0 = time.perf_counter()
@@ -133,7 +133,7 @@ def evaluar(entorno: str, condicion: str, episodios: int, semilla: int, plazo_lo
         causas[f["causa_fin"]] = causas.get(f["causa_fin"], 0) + 1
     latidos = sum(f["latidos"] for f in filas)
     t_total = time.perf_counter() - t0
-    return {"entorno": entorno, "condicion": condicion, "episodios": len(filas), "exitos": exitos,
+    return {"entorno": entorno, "condicion": condicion, "contrato": contrato, "episodios": len(filas), "exitos": exitos,
             "tasa_exito": round(100.0 * exitos / max(1, len(filas)), 1), "ic95_exito": wilson(exitos, len(filas)),
             "causas_fin": dict(sorted(causas.items())), "latidos_cortados": sum(f["latidos_cortados"] for f in filas),
             "pasos_medios": round(sum(f["pasos"] for f in filas) / max(1, len(filas)), 1),
@@ -160,14 +160,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--desde", type=int, default=1)
     parser.add_argument("--plazo-logico", type=float, default=None, help="Guillotina lógica: operaciones por ms de plazo")
     parser.add_argument("--latidos-por-paso", type=int, default=LATIDOS_POR_PASO)
+    parser.add_argument("--contrato", type=int, choices=(1, 2), default=1,
+                        help="Reglas del adaptador (encargo 65): 1, las del encargo 63; 2, las del núcleo nuevo")
     parser.add_argument("--salida", default=None)
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
     if args.condicion != "azar" and args.plazo_logico is None:
         parser.error("las vidas de IdA se miden con plazo lógico (AGENTS.md): --plazo-logico")
     res = evaluar(args.entorno, args.condicion, args.episodios, args.semilla, args.plazo_logico, args.desde,
-                  args.latidos_por_paso, args.quiet)
-    print(f"{res['entorno']} {res['condicion']}: éxito {res['tasa_exito']} % ({res['exitos']}/{res['episodios']}, "
+                  args.latidos_por_paso, args.quiet, contrato=args.contrato)
+    print(f"{res['entorno']} {res['condicion']} contrato {res['contrato']}: éxito {res['tasa_exito']} % ({res['exitos']}/{res['episodios']}, "
           f"IC 95 % {res['ic95_exito']}), causas {res['causas_fin']}, latidos cortados {res['latidos_cortados']}, "
           f"{res['t_segundos']} s")
     if args.salida:
