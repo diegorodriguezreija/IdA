@@ -151,3 +151,65 @@ Lectura directa de `ida/mundos/crafter/s1/interpretar/recinto.py`, `ida/s1/comun
   **Nota de potencia:** solo se pueden detectar efectos grandes; un «sin diferencia» no demuestra que el arreglo no sirva.
   **Aviso:** la medida de resultado intermedia (vidas con piedra al atardecer) no se movió en estas ~200 vidas; la
   decisión de gastar la noche es del autor.
+
+---
+
+## 7. Diagnóstico de por qué la piedra no llega antes (encargo 62, parte A, sin implementar)
+
+> Datos guardados: encargo 61 B.1 (`encargo61/datos/`, semillas 31–33, 194 vidas terminadas en `encendida` y 199 en
+> `apagada = main`) y encargo 54 F (`datos/`, semillas 31–33, 196 vidas en `rama` y 193 en `main`).
+> Instrumentación adicional de solo lectura (sin cambiar conducta): 20 vidas de Crafter en `conducta/materiales-a-tiempo`,
+> semilla de desarrollo 31, `--sin-herencia --plazo-logico 40`, hasta el paso 160 (`m.env._step`).
+
+### 7.1. Qué dicen los datos guardados (61 B.1 y 54 F)
+
+- En `encendida` (61 B.1, 194 vidas terminadas), la petición de `Proteger` gana el Tribunal antes del paso 150 en
+  **148 de 194 vidas (76,3 %)** (mediana 7,5 latidos; 1 573 latidos en vidas terminadas / 1 602 totales), frente a
+  **68 de 199 (34,2 %)** (mediana 0,0; 393 latidos) en `apagada = main`.
+- Sin embargo, las vidas con piedra en el inventario al paso 150 (`piedras_paso_150 > 0`) no suben: **68 de 194 (35,1 %)**
+  en `encendida` frente a **70 de 199 (35,2 %)** en `apagada` (69 frente a 70 incluyendo las 3 vidas aún vivas al corte;
+  68/196 frente a 70/193 en el encargo 54 F).
+- Dentro de las 148 vidas de `encendida` en que la petición de `Proteger` gana antes del paso 150, **145** colocan mesa
+  (`place_table`), **132 (89,2 %)** fabrican pico de madera (`make_wood_pickaxe`) y **111 (75,0 %)** pican piedra
+  (`collect_stone`) en algún momento de la vida, pero solo **62 (41,9 %)** tienen piedra en el inventario al paso 150.
+
+### 7.2. Qué ocurre latido a latido (20 vidas instrumentadas, semilla 31, pasos 0–160)
+
+De las 20 vidas, **13** tienen al menos un latido ganado por `proteger: pide` antes del paso 150:
+
+| Indicador (vidas con `proteger: pide < 150`, $n = 13$) | Valor medido |
+|---|---|
+| Paso en que empieza a ganar `proteger: pide` | Mediana **51** (rango 15–119) |
+| Distancia Manhattan a la piedra más cercana al empezar | Mediana **6** casillas (media 7,8) |
+| Con mesa (`place_table`) / con pico de madera (`wood_pickaxe`) al empezar | **9 / 13** con mesa; **3 / 13** con pico de madera |
+| Con piedra a la vista al empezar | **6 / 13** |
+| Reparto de los 109 latidos ganados por `proteger: pide < 150` | **`wood_pickaxe` 53 (48,6 %)**, **`wood` 39 (35,8 %)**, **`stone` 17 (15,6 %)** |
+| Consiguen piedra antes del paso 150 (`collect_stone` o `stone > 0`) | **10 / 13 (76,9 %)** |
+| Pasos desde el primer `proteger: pide` hasta la 1.ª piedra ($n = 8$ sin piedra previa) | Mediana **35,5 pasos** (rango 15–69) |
+| Llegan al paso 150 con piedra en el inventario (`stone > 0`) | **7 / 13 (53,8 %)** |
+| Consiguen piedra < 150 pero la **gastan** antes del paso 150 (`stone == 0` en 150) | **3 / 13** (todas con `make_stone_pickaxe=1` y `place_stone=1` antes de 150) |
+| **Nunca** consiguen piedra antes del paso 150 | **3 / 13** (`g=3` inicio paso 112 sin pico, dist 4; `g=10` dist 15 sin pico; `g=12` dist 18 con pico) |
+
+### 7.3. Cuello de botella y arreglo mínimo
+
+El cuello de botella **no es que la petición empiece demasiado tarde** (mediana paso 51, con ~100 pasos de margen y
+mediana de 35,5 pasos hasta picar la 1.ª piedra) ni que se interrumpa en el Tribunal (cuando `Peticion("stone")` está
+activa, gana 17 de 26 latidos; los otros 9 son reflejo de sobresalto o hambre/sed). Hay **dos causas exactas** en las
+6 de 13 vidas que llegan sin piedra al paso 150:
+
+1. **Gasto de la piedra ya conseguida (3 de 6 vidas, el 50 % de los fallos):** `RESERVAR_PEDIDO` (`perseguir_metas.py:221-227`)
+   solo reserva los objetos que figuran en `onda.ef("Peticion")` en ese latido. Pero `Recinto._requisitos` solo incluye
+   en `requiere` lo que *falta* respecto al inventario actual: en cuanto IdA pica suficiente piedra para cerrar el sitio
+   elegido (o se aleja y `requiere` queda vacío un solo latido), `Peticion("stone")` desaparece y `PerseguirMetas` gasta
+   toda la piedra acumulada en `make_stone_pickaxe` o `place_stone` antes del paso 150.
+2. **Ausencia de petición de piedra o distancia a la piedra (3 de 6 vidas):** el 84,4 % de los latidos ganados por
+   `proteger: pide` piden `wood_pickaxe` o `wood` (para la cadena previa); en 2 de las 3 vidas que nunca pican piedra, la
+   piedra más cercana está a 15–18 casillas (fuera de vista) y `Recinto` nunca llega a emitir `Peticion("stone")`; en la
+   tercera (`g=3`) el primer `pide` llega tarde (paso 112) aún sin pico de madera.
+
+**Arreglo mínimo propuesto (sin implementar):**
+- Que `Recinto` exponga en su pieza el material **necesario para cerrar** el sitio elegido (no solo el faltante en
+  `requiere`), y que `Proteger` mantenga la **reserva** de ese material mientras `cobijo` esté activo —de modo que
+  `RESERVAR_PEDIDO` impida que las metas libres de `progresar` consuman la piedra ya reunida en `make_stone_pickaxe` o
+  `place_stone` antes de cerrar el recinto. Solo después de cerrar esa fuga tiene sentido evaluar si hace falta buscar
+  piedra cuando está a > 15 casillas.
