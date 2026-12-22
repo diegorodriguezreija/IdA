@@ -39,6 +39,8 @@ from herramientas.arnes.estado import (
 from herramientas.arnes.integridad import (
     ErrorTurnoMaquina,
     TurnoMaquina,
+    generar_protegidos,
+    leer_manifiesto_sha256,
     verificar_protegidos,
     verificar_sello,
 )
@@ -607,6 +609,36 @@ def cmd_aceptar(
     return codigo
 
 
+def cmd_proteger(
+    *,
+    raiz: Path = RAIZ_POR_DEFECTO,
+    ruta_protegidos: Optional[Path] = None,
+    salida: Any = None,
+) -> int:
+    """Recalcula ``docs/arnes/protegidos.sha256`` (solo Neon; no para el constructor)."""
+    out = salida or sys.stdout
+    destino = ruta_protegidos or ruta_protegidos_defecto(raiz)
+    anteriores: Dict[str, str] = leer_manifiesto_sha256(destino) if destino.exists() else {}
+    nuevos = generar_protegidos(raiz, destino)
+
+    anadidos = sorted(set(nuevos) - set(anteriores))
+    eliminados = sorted(set(anteriores) - set(nuevos))
+    modificados = sorted(k for k in (set(nuevos) & set(anteriores)) if nuevos[k] != anteriores[k])
+
+    print(
+        f"PROTEGIDOS RECALCULADOS: {len(nuevos)} ficheros en {destino} "
+        f"(+{len(anadidos)} añadidos, ~{len(modificados)} modificados, -{len(eliminados)} eliminados)",
+        file=out,
+    )
+    for k in anadidos:
+        print(f"  + {k}", file=out)
+    for k in modificados:
+        print(f"  ~ {k}", file=out)
+    for k in eliminados:
+        print(f"  - {k}", file=out)
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m herramientas.arnes", description="Arnés de medición y decisión de IdA.")
     sub = p.add_subparsers(dest="orden", required=True)
@@ -640,6 +672,9 @@ def construir_parser() -> argparse.ArgumentParser:
     p_acep.add_argument("--nucleo", choices=("v2", "actual"), default="v2")
     p_acep.add_argument("--dir-estado", type=Path, default=None)
 
+    p_prot = sub.add_parser("proteger", help="Recalcula docs/arnes/protegidos.sha256 (solo Neon; no para el constructor).")
+    p_prot.add_argument("--salida", type=Path, default=None)
+
     return p
 
 
@@ -672,6 +707,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 nucleo=args.nucleo,
                 dir_estado=args.dir_estado,
             )
+        if args.orden == "proteger":
+            return cmd_proteger(ruta_protegidos=args.salida)
     except (ErrorConfiguracion, NucleoNoDisponibleError, LatidoCortadoError, ErrorTurnoMaquina) as exc:
         print(f"PARA: {exc}", file=sys.stderr)
         return 2

@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pytest
 
-from herramientas.arnes.cli import cmd_aceptar, cmd_comprobar, cmd_ejecutar, cmd_estado, cmd_probar
+from herramientas.arnes.cli import cmd_aceptar, cmd_comprobar, cmd_ejecutar, cmd_estado, cmd_probar, cmd_proteger
 from herramientas.arnes.comprobar import fallo_solo_minimo_o_archivos
 from herramientas.arnes.config import ErrorConfiguracion, cargar_paradas, validar_semillas
 from herramientas.arnes.estadistica import evaluar_veredicto, ic95_emparejado
@@ -809,3 +809,19 @@ def test_comprobar_reintento_equivalencia_por_carga(tmp_path: Path) -> None:
 def test_ic95_emparejado_valores_exactos() -> None:
     m, li, ls = ic95_emparejado([10.0, 20.0, 30.0, 40.0], [10.0, 20.0, 30.0, 40.0])
     assert (m, li, ls) == (0.0, 0.0, 0.0)
+
+
+def test_proteger_recalcula_protegidos_sha256(tmp_path: Path) -> None:
+    env = _crear_repo_falso(tmp_path)
+    # Simular un cambio legítimo en ida/mundos/ (como nucleo/actos)
+    (env["raiz"] / "ida" / "mundos" / "demo" / "mundo.py").write_text("M = 2\n", encoding="utf-8", newline="\n")
+    ok_antes, _ = verificar_protegidos(env["raiz"], env["protegidos"])
+    assert ok_antes is False
+
+    buf = io.StringIO()
+    rc = cmd_proteger(raiz=env["raiz"], ruta_protegidos=env["protegidos"], salida=buf)
+    assert rc == 0
+    assert "~ ida/mundos/demo/mundo.py" in buf.getvalue()
+
+    ok_despues, errs = verificar_protegidos(env["raiz"], env["protegidos"])
+    assert ok_despues is True and errs == []
