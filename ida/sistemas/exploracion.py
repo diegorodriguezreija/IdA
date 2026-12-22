@@ -14,24 +14,36 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
+from weakref import WeakKeyDictionary
 
 from ida.nucleo.arquitectura import Contexto
+from ida.nucleo.memoria import Memoria
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.vocabulario import Verbo
-from ida.sistemas.motivacion import CALMA_PELIGRO, UMBRAL_NECESIDAD, peligro_presente
+from ida.s1.sentir.valoracion import Valoracion
+from ida.sistemas.motivacion import CALMA_HAMBRE, CALMA_PELIGRO, UMBRAL_NECESIDAD, peligro_presente
 
 # Interruptor de ablación (DISENO.md, B.5)
 MODOS_EXPLORACION: bool = True
 
-# Parámetros generales fijados antes de medir (DISENO.md, B.4)
-U_MODO_MEDIO: float = UMBRAL_NECESIDAD  # 0,30: transición M1 -> M3
-U_MODO_ALTO: float = 0.70               # transición M3 -> M4 (dispersión)
+# Umbrales reutilizados de IdA (D18, 0 parámetros nuevos):
+# - M0 (seguridad): peligro >= CALMA_PELIGRO (0,3, motivacion.py)
+# - M1 -> M3: urgencia >= UMBRAL_NECESIDAD (0,3, motivacion.py)
+# - M3 -> M4: urgencia > CALMA_HAMBRE (0,6, motivacion.py)
+# - Inhibición de retorno: int(Valoracion.OLVIDO_NOVEDAD) (50, valoracion.py)
+# - Radio M1 (patrulla): round(Perfil.escala.alcance_gradiente / 2) (8)
+# - Radio M2 (ARS): Perfil.escala.margen_lugar (3)
+U_MODO_MEDIO: float = UMBRAL_NECESIDAD
+U_MODO_ALTO: float = CALMA_HAMBRE
+VENTANA_RECIENTES: int = int(Valoracion.OLVIDO_NOVEDAD)
+
+# Parámetros nuevos del subpaso 3.1 (fijados antes de medir; justificados en DISENO_3_1.md)
 W_ARS: int = 12                         # latidos de búsqueda local tras hallazgo (M2)
 L_BUCLE: int = 25                       # pasos de excursión antes de girar en M3
+P_GIRO_M1: float = 0.35                 # probabilidad de giro en patrulla local (M1)
+P_GIRO_M2: float = 0.75                 # probabilidad de giro en búsqueda restringida (M2/ARS)
 P_GIRO_M3: float = 0.15                 # probabilidad de cambio de rumbo en M3
 P_GIRO_M4: float = 0.05                 # probabilidad de cambio de rumbo en M4
-VENTANA_RECIENTES: int = 60             # inhibición de retorno sobre casillas recientes
-R_ARS: int = 3                          # radio de búsqueda restringida tras hallazgo (M2)
 
 Pos2D = Tuple[int, int]
 
@@ -50,7 +62,7 @@ class _EstadoExploracion:
     visitadas: Dict[Pos2D, int] = field(default_factory=dict)
 
 
-_ESTADOS: Dict[int, _EstadoExploracion] = {}
+_ESTADOS: WeakKeyDictionary[Memoria, _EstadoExploracion] = WeakKeyDictionary()
 
 
 def _pos2d(ctx: Contexto, ubicacion: str) -> Optional[Pos2D]:
@@ -65,15 +77,10 @@ def _manhattan(a: Pos2D, b: Pos2D) -> int:
 
 
 def _estado(ctx: Contexto) -> _EstadoExploracion:
-    clave = id(ctx.memoria)
-    est = _ESTADOS.get(clave)
+    est = _ESTADOS.get(ctx.memoria)
     if est is None or ctx.latido < est.ultimo_latido:
         est = _EstadoExploracion()
-        _ESTADOS[clave] = est
-        if len(_ESTADOS) > 32:
-            for k in list(_ESTADOS)[: len(_ESTADOS) - 16]:
-                if k != clave:
-                    del _ESTADOS[k]
+        _ESTADOS[ctx.memoria] = est
     return est
 
 
@@ -133,7 +140,7 @@ def modo_actual(ctx: Contexto, urgencia: float, est: _EstadoExploracion) -> str:
         return "M2"
     if urgencia < U_MODO_MEDIO:
         return "M1"
-    if urgencia < U_MODO_ALTO:
+    if urgencia <= U_MODO_ALTO + 1e-9:
         return "M3"
     return "M4"
 
@@ -161,7 +168,7 @@ def _elegir_m1(
     dentro = [op for op in opciones if _manhattan(op[1], ancla) <= r_patrulla] or opciones
     # En patrulla, girar con frecuencia y preferir casillas menos recientes
     sin_repetir = [op for op in dentro if _recencia(est, op[1], ctx.latido) > 4] or dentro
-    if est.rumbo is not None and ctx.azar.probabilidad(0.35):
+    if est.rumbo is not None and ctx.azar.probabilidad(P_GIRO_M1):
         giros = [op for op in sin_repetir if op[2] != est.rumbo]
         if giros:
             sin_repetir = giros
@@ -178,14 +185,15 @@ def _elegir_m2(
 ) -> Pieza:
     """M2 (ARS): giros cerrados alrededor del punto de hallazgo."""
     centro = est.pos_hallazgo or est.ancla or aqui
-    cerca = [op for op in opciones if _manhattan(op[1], centro) <= R_ARS]
+    r_ars = max(2, int(ctx.perfil.escala.margen_lugar))
+    cerca = [op for op in opciones if _manhattan(op[1], centro) <= r_ars]
     if not cerca:
         d_min = min(_manhattan(pos, centro) for _, pos, _ in opciones)
         cerca = [op for op in opciones if _manhattan(op[1], centro) == d_min]
     if est.rumbo is not None:
         # Favorecer giros de 90 grados (o vuelta si no queda otra) frente a seguir recto
         giros = [op for op in cerca if op[2] != est.rumbo]
-        if giros and ctx.azar.probabilidad(0.75):
+        if giros and ctx.azar.probabilidad(P_GIRO_M2):
             cerca = giros
     mejor_rec = max(_recencia(est, pos, ctx.latido) for _, pos, _ in cerca)
     top = [p for p, pos, _ in cerca if _recencia(est, pos, ctx.latido) == mejor_rec]

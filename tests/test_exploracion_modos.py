@@ -191,3 +191,13 @@ def test_explorar_con_esperar_usa_modos_sin_noop_y_respeta_interruptor() -> None
         assert paso is None and modo is None
     finally:
         mod_exp.MODOS_EXPLORACION = previo
+
+
+def test_determinismo_azar_sembrado() -> None:
+    """Todas las probabilidades de giro usan ``ctx.azar``: misma semilla produce exactamente
+    la misma trayectoria (desplazamiento, giros y casillas distintas) en M1, M2, M3 y M4."""
+    for u, hp in ((0.05, None), (0.60, 1), (0.60, None), (0.92, None)):
+        r1 = _simular(u, 40, hallazgo_paso=hp, semilla=777)
+        r2 = _simular(u, 40, hallazgo_paso=hp, semilla=777)
+        assert r1 == r2
+
