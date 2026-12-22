@@ -47,6 +47,11 @@ idéntico a la medición del encargo 63; 2, las reglas comunes que usará el nú
    no la tiene (Room-Monster y KeyRoom no la tienen), no hace nada.
 5. Paredes y suelo son terreno: ``cuerpo["delante"]`` es None ante pared o suelo (siguen en ``cuerpo["casillas"]``).
 6. Sin recompensa de la tarea: ni la Observación ni el Efecto la llevan (tampoco con el contrato 1).
+7. Los actos que el contrato pide si el mundo los tiene (encargo 68, pieza 0), cada uno solo si la tarea trae su acción:
+   abrir (``OPEN``) y golpear (``KICK``) hacia una de las cuatro direcciones, como primitivas ``open_<dir>`` y
+   ``kick_<dir>`` (``<dir>``: ``up``, ``down``, ``left``, ``right``; si el juego pregunta la dirección, el adaptador la
+   contesta con la de la primitiva), que el cuerpo da con USAR y el acto en ``datos``; y esperar (``SEARCH`` o
+   ``WAIT``), que se declara como el verbo ESPERAR y el cuerpo da con ``noop`` (regla 4). Ningún verbo nuevo.
 """
 
 from __future__ import annotations
@@ -77,6 +82,9 @@ APLICAR_NH = ord("a")    # Command.APPLY
 HACER, NADA = "do", "noop"
 BUSCAR_NH = ord("s")     # Command.SEARCH: con el contrato 2, lo que hace ``noop`` si la tarea lo tiene
 ESPERAR_NH = ord(".")    # MiscDirection.WAIT: si no tiene buscar
+ABRIR_NH = ord("o")      # Command.OPEN: contrato 2, regla 7
+GOLPEAR_NH = 4           # Command.KICK (M-d / ^D): contrato 2, regla 7
+ACTOS_DIRIGIDOS = {"open": ABRIR_NH, "kick": GOLPEAR_NH}   # regla 7: primitiva ``<acto>_<dir>`` -> letra del acto
 CONTRATOS = (1, 2)
 
 # Índices de la tabla de símbolos del mapa de NetHack 3.6 (``defsym.h``, ``glyph_to_cmap``) -> clase.
@@ -157,7 +165,10 @@ class MundoMiniHack(Mundo):
     nombre = "minihack"
     perfil = PERFIL_MINIHACK
 
-    def __init__(self, entorno: str = TAREAS[0], manual: Any = True, contrato: Any = 1, **_: Any) -> None:
+    def __init__(self, entorno: str = TAREAS[0], manual: Any = True, contrato: Any = 1, des_file: Optional[str] = None,
+                 acciones: Optional[Tuple[int, ...]] = None, **_: Any) -> None:
+        """``des_file`` y ``acciones``, solo para los tests: una sala propia (``MiniHack-Navigation-Custom-v0``) con las
+        acciones de NetHack que se le den. No son opciones del mundo."""
         import gymnasium                     # dependencias solo de este mundo
         import minihack                      # noqa: F401  (registra las tareas en gymnasium)
         from nle import nethack
@@ -166,6 +177,8 @@ class MundoMiniHack(Mundo):
         self.entorno = str(entorno)
         self.usar_manual = manual is True or str(manual).lower() in ("1", "si", "sí", "true", "estricto")
         self.contrato = leer_contrato(contrato)
+        self._des_file = des_file
+        self._acciones_propias = tuple(acciones) if acciones is not None else None
         self._manual: Dict[str, Any] = cargar_manual() if self.usar_manual else {}
         self.env: Any = None
         self._obs: Dict[str, Any] = {}
@@ -193,7 +206,12 @@ class MundoMiniHack(Mundo):
 
     # --- ciclo de vida -------------------------------------------------------
     def _crear(self) -> None:
-        self.env = self._gym.make(self.entorno, observation_keys=CLAVES_OBS)
+        extra: Dict[str, Any] = {}
+        if self._des_file is not None:
+            extra["des_file"] = self._des_file
+        if self._acciones_propias is not None:
+            extra["actions"] = self._acciones_propias
+        self.env = self._gym.make(self.entorno, observation_keys=CLAVES_OBS, **extra)
         self._acciones = {int(a): i for i, a in enumerate(self.env.unwrapped.actions)}
 
     def reiniciar(self, semilla: Optional[int]) -> None:
@@ -361,7 +379,9 @@ class MundoMiniHack(Mundo):
     def registro(self) -> Registro:
         """El cuerpo cuadrícula de Crafter (con ``apply`` para USAR en las tareas que lo tienen) y los generales opcionales
         que monta Crafter. Sin Componentes ni estrategias propios."""
-        cuerpo = CuerpoMiniHack(MAX_SINERGIA) if APLICAR in self.primitivas() else Cuadricula(max_sinergia=MAX_SINERGIA)
+        prims = self.primitivas()
+        sobre_cosa = APLICAR in prims or any(p.split("_", 1)[0] in ACTOS_DIRIGIDOS for p in prims)
+        cuerpo = CuerpoMiniHack(MAX_SINERGIA) if sobre_cosa else Cuadricula(max_sinergia=MAX_SINERGIA)
         return Registro(cuerpo=cuerpo, opcionales=["Apetencia", "Amenaza", "Afrontar", "Proteger"])
 
     # --- acción --------------------------------------------------------------
@@ -369,9 +389,17 @@ class MundoMiniHack(Mundo):
         verbos = {Verbo.MOVER, Verbo.COMER, Verbo.ATACAR}
         if self._puede(COGER_NH):
             verbos.add(Verbo.COGER)
-        if self._puede(APLICAR_NH):
+        if self._puede(APLICAR_NH) or self._actos_dirigidos():
             verbos.add(Verbo.USAR)
+        if self.contrato == 2 and (self._puede(BUSCAR_NH) or self._puede(ESPERAR_NH)):
+            verbos.add(Verbo.ESPERAR)   # regla 7: el mundo tiene esperar (``noop`` busca o espera, regla 4)
         return verbos
+
+    def _actos_dirigidos(self) -> List[str]:
+        """Regla 7: los actos dirigidos (abrir, golpear) que la tarea trae, solo con el contrato 2."""
+        if self.contrato != 2:
+            return []
+        return [acto for acto, letra in ACTOS_DIRIGIDOS.items() if self._puede(letra)]
 
     def _puede(self, letra: int) -> bool:
         if self.env is None:
@@ -380,7 +408,8 @@ class MundoMiniHack(Mundo):
 
     def primitivas(self) -> List[str]:
         prims = list(MOVIMIENTOS) + [HACER, NADA]
-        return prims + ([APLICAR] if self._puede(APLICAR_NH) else [])
+        prims += [APLICAR] if self._puede(APLICAR_NH) else []
+        return prims + [f"{acto}_{m.split('_', 1)[1]}" for acto in self._actos_dirigidos() for m in MOVIMIENTOS]
 
     def acciones_nativas(self) -> int:
         """Solo para el agente aleatorio de la medición: cuántas acciones tiene la tarea (las de MiniHack, con diagonales)."""
@@ -451,6 +480,8 @@ class MundoMiniHack(Mundo):
             self._letra(APLICAR_NH)
             if self.hitos["puerta_abierta"] is None and not self.fin and self._delante_es("puerta_abierta", "suelo"):
                 self.hitos["puerta_abierta"] = self.t
+        elif "_" in primitiva and primitiva.split("_", 1)[0] in self._actos_dirigidos() and f"move_{primitiva.split('_', 1)[1]}" in MOVIMIENTOS:
+            self._acto_dirigido(primitiva)
         # ``noop``: con el contrato 1 no toca el juego (NetHack va por turnos; estas tareas no tienen la acción de
         # esperar). Con el 2 (regla 4), busca o espera si la tarea tiene esa acción.
         elif primitiva == NADA:
@@ -459,6 +490,21 @@ class MundoMiniHack(Mundo):
                 espera = next((x for x in (BUSCAR_NH, ESPERAR_NH) if self._puede(x)), None)
                 if espera is not None:
                     self._letra(espera)
+
+    def _acto_dirigido(self, primitiva: str) -> None:
+        """Regla 7: abrir o golpear hacia una dirección. El cuerpo queda mirando hacia ella; si el juego pregunta la
+        dirección (``In what direction?``), se contesta con la de la primitiva (un paso más de la tarea)."""
+        acto, direccion = primitiva.split("_", 1)
+        (dx, dy), letra_dir = MOVIMIENTOS[f"move_{direccion}"]
+        self.orientacion = (dx, dy)
+        self._letra(ACTOS_DIRIGIDOS[acto])
+        if not self.fin and "direction" in self._mensaje().lower():
+            self._letra(letra_dir)
+        if acto == "open" and self.hitos["puerta_abierta"] is None and not self.fin and self._delante_es("puerta_abierta", "suelo"):
+            self.hitos["puerta_abierta"] = self.t
+
+    def _mensaje(self) -> str:
+        return bytes(self._obs.get("message", b"")).split(b"\0", 1)[0].decode("utf-8", "replace")
 
     def _delante_es(self, *clases: str) -> bool:
         """Solo para el diagnóstico: la clase de la casilla de delante tal como se ve (también pared o suelo)."""
