@@ -266,6 +266,131 @@ def test_minihack_regla_4_contrato_1_noop_no_toca_el_juego(monkeypatch):
         m.cerrar()
 
 
+# --- regla 7 (encargo 68, pieza 0): abrir, golpear y esperar, si la tarea trae su acción ---------------------------
+
+SALA_CON_PUERTA = """
+MAZE: "mylevel", ' '
+FLAGS:premapped
+INIT_MAP: solidfill,' '
+GEOMETRY:center,center
+MAP
+-------
+|.....|
+|.....+
+|.....|
+-------
+ENDMAP
+REGION:(0,0,6,4),lit,"ordinary"
+DOOR:closed,(6,2)
+BRANCH:(5,2,5,2),(4,1,4,1)
+"""   # el formato de ``minihack.LevelGenerator`` (el nivel se llama «mylevel»): el cuerpo empieza junto a la puerta
+# Movimientos (k, l, j, h), abrir (o), golpear (^D) y buscar (s): las letras de NetHack.
+ACCIONES_SALA = (ord("k"), ord("l"), ord("j"), ord("h"), ord("o"), 4, ord("s"))
+
+
+def _sala(contrato: int = 2) -> Any:
+    pytest.importorskip("minihack")
+    pytest.importorskip("nle")
+    from ida.mundos.minihack import MundoMiniHack
+    return MundoMiniHack(entorno="MiniHack-Navigation-Custom-v0", manual=False, contrato=contrato,
+                         des_file=SALA_CON_PUERTA, acciones=ACCIONES_SALA)
+
+
+def _puerta(obs: Observacion, clase: str = "puerta") -> Optional[Pos]:
+    e = _cosa(obs, clase)
+    return (int(e.datos["pos"][0]), int(e.datos["pos"][1])) if e is not None else None
+
+
+def test_minihack_regla_7_actos_si_la_tarea_los_trae():
+    from ida.nucleo.vocabulario import Verbo
+    m = _sala(2)
+    try:
+        m.reiniciar(SEMILLA)
+        prims = m.primitivas()
+        for acto in ("open", "kick"):
+            assert {f"{acto}_{d}" for d in ("up", "down", "left", "right")} <= set(prims)
+        assert "apply" not in prims
+        assert {Verbo.USAR, Verbo.ESPERAR} <= m.verbos()
+        assert type(m.registro().cuerpo).__name__ == "CuerpoMiniHack"
+    finally:
+        m.cerrar()
+    m = _sala(1)
+    try:
+        m.reiniciar(SEMILLA)
+        assert not any(p.startswith(("open_", "kick_")) for p in m.primitivas())
+        assert Verbo.USAR not in m.verbos() and Verbo.ESPERAR not in m.verbos()
+    finally:
+        m.cerrar()
+    # En una tarea sin esas acciones (Room-Monster), nada cambia con el contrato 2.
+    m = _minihack(2)
+    try:
+        m.reiniciar(SEMILLA)
+        assert not any(p.startswith(("open_", "kick_")) for p in m.primitivas())
+        assert Verbo.ESPERAR not in m.verbos()
+    finally:
+        m.cerrar()
+
+
+def test_minihack_regla_7_abrir_la_puerta_contestando_la_direccion():
+    m = _sala(2)
+    try:
+        m.reiniciar(SEMILLA)
+        obs = m.observar()
+        aqui, puerta = _celda(obs.ubicacion), _puerta(obs)
+        assert puerta is not None and _dist(aqui, puerta) == 1, "la sala pone el cuerpo junto a la puerta cerrada"
+        direccion = {(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}[(puerta[0] - aqui[0], puerta[1] - aqui[1])]
+        for _ in range(20):            # en NetHack una puerta puede atascarse: se reintenta
+            t = m.t
+            m.ejecutar_primitivas([f"open_{direccion}"])
+            assert m.t == t + 2, "abrir y contestar la dirección: dos pasos de la tarea"
+            if _puerta(m.observar(), "puerta_abierta") == puerta:
+                break
+        else:
+            pytest.fail("la puerta no se abrió en 20 intentos")
+        assert m.orientacion == (puerta[0] - aqui[0], puerta[1] - aqui[1])
+        assert _celda(m.observar().ubicacion) == aqui, "abrir no mueve el cuerpo"
+    finally:
+        m.cerrar()
+
+
+def test_minihack_regla_7_golpear_y_esperar_gastan_pasos():
+    m = _sala(2)
+    try:
+        m.reiniciar(SEMILLA)
+        t = m.t
+        m.ejecutar_primitivas(["kick_up"])
+        assert m.t == t + 2 and m.orientacion == (0, -1)
+        t = m.t
+        m.ejecutar_primitivas(["noop"])
+        assert m.t == t + 1, "con buscar en la tarea, noop gasta un paso"
+    finally:
+        m.cerrar()
+
+
+def test_minihack_regla_7_el_motor_traduce_usar_con_acto():
+    from types import SimpleNamespace
+
+    from ida.mundos.minihack.cuerpo import MotorMiniHack
+    from ida.nucleo.pieza import Pieza
+    from ida.nucleo.vocabulario import Verbo
+
+    yo = Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": "celda_5_5", "cuerpo": {"orientacion": (0, 1)}})
+    piezas = {"Propiocepcion": {"yo": yo}, "Exterocepcion": {}}
+    ctx = SimpleNamespace(onda=SimpleNamespace(ev=lambda canal: piezas.get(canal, {})))
+    disponibles = ["move_up", "move_down", "move_left", "move_right", "do", "noop", "open_right", "kick_right"]
+    motor = MotorMiniHack(2)
+
+    def usar(acto: Optional[str]) -> List[str]:
+        datos = {"acto": acto} if acto is not None else {}
+        d = Pieza(id="decision", tipo="Decision", carga={"verbo": Verbo.USAR, "objetivo": "puerta_6_5", "datos": datos})
+        return motor.primitivas(d, ctx, disponibles)  # type: ignore[arg-type]
+
+    assert usar("abrir") == ["open_right"]
+    assert usar("golpear") == ["kick_right"]
+    assert usar("otro") == []
+    assert usar(None) == [], "sin acto es apply, que esta tarea no trae"
+
+
 def _contra_la_pared(m: Any) -> Pos:
     """Sube hasta tener la pared encima (según ``cuerpo["casillas"]``) y empuja contra ella: queda de cara a la pared."""
     for _ in range(40):
