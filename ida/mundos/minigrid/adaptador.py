@@ -63,6 +63,17 @@ con la recompensa, sacia el hambre, como llegar a la meta en G1 (referente: en l
 indica qué respuesta da comida). Con manual, la plantilla reconocida entra como una meta del episodio (``manual()``);
 sin manual, la señal no tiene significado para el organismo. No se interpreta lenguaje libre: una misión que no casa con
 ninguna plantilla queda en el diagnóstico (``mision_reconocida``) y el episodio cuenta como fallo.
+
+**Contrato de adaptadores (encargo 65).** La opción ``contrato`` elige las reglas: 1 (por defecto) es lo descrito arriba,
+la conducta de siempre; 2, las reglas comunes que usará el núcleo nuevo. En MiniGrid cambian dos:
+
+- Regla 2, la meta sacia (D19): la alimentación empieza en 50, no en 100: ``50 · (1 − pasos / max_steps)``; cumplir la
+  misión la pone a 100.
+- Regla 5, paredes y suelo son terreno: las paredes dejan de ser entidades; siguen en ``cuerpo["casillas"]``.
+
+Las demás ya se cumplen con el contrato 1: proximidad 0,9 o más solo a distancia 1 o menos (regla 1; el alcance es 10);
+un latido sin acción gasta un paso (regla 4, ``done``); sin recompensa de la tarea en la Observación ni en el Efecto
+(regla 6). La regla 3 (lo que hay bajo el cuerpo) no aplica: el cuerpo no pisa lo que se puede coger.
 """
 
 import copy
@@ -104,6 +115,8 @@ ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",
                "MiniGrid-UnlockPickup-v0", "MiniGrid-KeyCorridorS3R1-v0", "MiniGrid-KeyCorridorS3R2-v0")
 ENTORNOS = ENTORNOS_G1 + ENTORNOS_G3
+CONTRATOS = (1, 2)
+SACIEDAD_INICIAL = 50.0   # contrato 2, regla 2: alimentación al empezar el episodio
 LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", PUERTA_CON_LLAVE: "L", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
          "agente": "A", VACIO: "."}
 
@@ -129,6 +142,10 @@ OPCIONES = [
                               "MiniGrid-UnlockPickup-v0": _t("Abrir y coger", "Unlock and pick up"),
                               "MiniGrid-KeyCorridorS3R1-v0": _t("Pasillo con llave S3R1", "Key corridor S3R1"),
                               "MiniGrid-KeyCorridorS3R2-v0": _t("Pasillo con llave S3R2", "Key corridor S3R2")}),
+    opcion("contrato", "entero", 1, _t("Contrato", "Contract"),
+           _t("Reglas del adaptador: 1, las de siempre; 2, las comunes del núcleo nuevo (encargo 65).",
+              "Adapter rules: 1, the usual ones; 2, the common ones of the new core (task 65)."),
+           min=1, max=2),
 ]
 
 
@@ -220,6 +237,14 @@ def cosa_en_bruto(obj: Any) -> Optional[Dict[str, Optional[str]]]:
     return {"clase": clase_de_objeto(obj), "color": str(obj.color), "estado": estado}
 
 
+def leer_contrato(contrato: Any) -> int:
+    """El contrato pedido (1 o 2); ValueError si es otro."""
+    c = int(contrato)
+    if c not in CONTRATOS:
+        raise ValueError(f"contrato desconocido: {contrato!r} (valen {CONTRATOS})")
+    return c
+
+
 def _dist(a: Pos, b: Pos) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
@@ -232,7 +257,7 @@ class MundoMiniGrid(Mundo):
                     necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),),
                     rasgos_declarados=())
 
-    def __init__(self, entorno: str = ENTORNOS[0], **_: Any) -> None:
+    def __init__(self, entorno: str = ENTORNOS[0], contrato: Any = 1, **_: Any) -> None:
         import gymnasium                     # dependencias solo de este mundo
         import minigrid                      # noqa: F401  (registra los entornos en gymnasium)
         from minigrid.core.constants import IDX_TO_COLOR, IDX_TO_OBJECT
@@ -240,6 +265,7 @@ class MundoMiniGrid(Mundo):
         self._idx_objeto = dict(IDX_TO_OBJECT)
         self._idx_color = dict(IDX_TO_COLOR)
         self.entorno = str(entorno)
+        self.contrato = leer_contrato(contrato)
         self._manual = cargar_manual()
         self.env: Any = None
         self._obs: Dict[str, Any] = {}
@@ -343,7 +369,8 @@ class MundoMiniGrid(Mundo):
     def _alimentacion(self) -> float:
         if self.saciado:
             return 100.0
-        return max(0.0, 100.0 * (1.0 - self._base.step_count / self._base.max_steps))
+        inicial = SACIEDAD_INICIAL if self.contrato == 2 else 100.0
+        return max(0.0, inicial * (1.0 - self._base.step_count / self._base.max_steps))
 
     def _vitales(self) -> Dict[str, float]:
         return {"vitalidad": 0.0 if self.muerto else 100.0, "alimentacion": self._alimentacion(), "energia": 100.0,
@@ -369,7 +396,7 @@ class MundoMiniGrid(Mundo):
             clase = clase_vista(tipo, estado)
             casillas[pos] = clase
             d = abs(rel[0]) + abs(rel[1])
-            if tipo != "empty":
+            if tipo != "empty" and not (self.contrato == 2 and tipo == "wall"):   # contrato 2: la pared es terreno
                 datos: Dict[str, Any] = {"pos": pos, "rel": rel, "color": color}
                 if estado is not None:
                     datos["estado"] = estado
