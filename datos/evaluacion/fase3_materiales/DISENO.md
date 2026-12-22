@@ -74,3 +74,27 @@ Lectura directa de `ida/mundos/crafter/s1/interpretar/recinto.py`, `ida/s1/comun
     - El campo interno `Impulso.tendencia` **sí cambia** en los mundos con necesidades (`pradera 1 y 2`, `MiniGrid`, `cámara`, `Snake`, `mundo mínimo`, `archivos`), reflejando la detección rápida de deterioro y sin inercia negativa.
     - La **conducta (intensidades de impulso, decisiones y trayectorias)** es **100 % idéntica** a `main` en todos los mundos sin `cobijo` (`pradera 1 y 2`, `MiniGrid`, `laboratorio fases 1–2`, `cámara`, `ajedrez`, `Snake`, `mundo mínimo`, `archivos`), porque `horizonte == 0,0` hace que `intensidad == deficit`. Si en el futuro alguna necesidad de la pradera o de otro mundo recibe horizonte `h > 0`, heredará automáticamente (a) y (b).
 - **Puerta (3) — Equivalencia:** `EQUIVALENCIA: OK` con `SIN_INERCIA_TENDENCIA = False`, `TENDENCIA_RAPIDA_SUBIDA = False` y `ANTICIPAR_COBIJO = False`.
+
+---
+
+## 4. Diagnóstico tras el encargo 54 y propuesta de replanteamiento (encargo 58, sin implementar)
+
+> Añadido en el encargo 58 (22/12/2026) a partir de los datos guardados del encargo 54 (`datos/evaluacion/fase3_materiales/analisis.json` y `con_materiales.py`) y la lectura del código. Las cifras de F **sí son válidas** (`con_materiales.py:98-107` corrigió la lectura de `Recinto` a `onda.ef("Recinto")` durante la medición).
+
+### 4.1. Por qué la piedra no llega antes con el arreglo actual
+
+1. **¿Se activa la anticipación del cobijo antes?** **Sí.** Con la curva de luz de Crafter (`crafter/env.py`, `_update_time`: `daylight = 1 − |cos(π·(step/300 + 0,3))|³`) y `alostasis` (`ida/s1/comun.py:205-234`, con `h = 60`):
+   - En `main`, la tendencia `t` sigue negativa hasta el paso 96 y la intensidad anticipada cruza `0,50` en el paso 129 (`0,5298`).
+   - En `rama`, `t` pasa a positiva en el paso 61 (`step 100`: `0,2554`) y cruza `0,50` en el paso 114 (`step 120`: `0,6187`, `step 130`: `0,8273`, `step 140`: `1,000`).
+   - Que `primer_plan_paso` no cambiase (`46 → 46`) se debe a que `Recinto.reactiva` (`ida/mundos/crafter/s1/interpretar/recinto.py:432-475`) se ejecuta en `Interpretar` en todos los latidos sin consultar `Impulso("cobijo")` ni la luz: ese indicador no mide cuándo actúa `alostasis`.
+2. **¿Llegan las peticiones a `PerseguirMetas`?** **Sí.** Cuando `Recinto._elegir` no halla sitio completable con lo que se lleva (`recinto.py:471-474`) y `_requisitos` emite `requiere`, `Proteger.pedir` (`ida/s1/reaccionar/estrategias/proteger.py:75-87`) emite las peticiones sin silenciarse por `otras > cobijo`, `Peticion` (`ida/sistemas/peticion.py:22-35`) las registra en `ef("Peticion")` y `PerseguirMetas._atender_peticiones` (`ida/s3/reaccionar/estrategias/perseguir_metas.py:246-259`) las lee y propone en el mismo latido.
+3. **¿Las atiende o gana otra estrategia?** **Pierden en el Tribunal contra las metas propias de `PerseguirMetas` y el material conseguido se gasta en progreso:**
+   - **Competencia interna en `PerseguirMetas.decidir` (`perseguir_metas.py:239-244` vs `246-259`):** en el mismo latido, `PerseguirMetas` propone tanto su meta más barata de `progresar` (`arousal = 0,50`, `confianza ≈ 1,0`) como las peticiones de `Proteger` (`arousal = cobijo`, `confianza = paso.confianza`). Entre los pasos 61 y 114, `cobijo < 0,50` y la petición pierde siempre. Entre los pasos 114 y 130, en calma (`estrés ≈ 0,15`), el Tribunal (`ida/core/actuar/tribunal.py:50`: `arousal·estrés + confianza·(1 − estrés)`) da un peso de `0,85` a la confianza y solo `0,15` al arousal: `+0,12` de arousal aporta solo `+0,018` (por debajo de `Tribunal.EMPATE = 0,02`, `tribunal.py:27,59`), y cualquier diferencia mínima de confianza a favor de una meta barata de progreso derrota a la petición incluso con `cobijo = 1,0`.
+   - **Consumo del material antes del atardecer:** cuando sí se obtiene piedra antes del paso 150, `PerseguirMetas` (impulso `progresar`) no reserva los objetos pedidos por una `Peticion` activa y puede consumir la piedra en recetas baratas de progreso (en los datos de F, `make_stone_pickaxe` sube `+5,24 pp`, de `30,89 %` a `36,13 %`, mientras `piedras_150_media` baja de `0,953` a `0,764`, `collect_stone` de `66,49 %` a `63,87 %` y `place_stone` de `62,83 %` a `60,21 %`).
+
+### 4.2. Propuesta de replanteamiento (sin implementar)
+
+1. **Priorizar peticiones instrumentales sobre metas libres de `progresar` en `PerseguirMetas.decidir` (`perseguir_metas.py:218-244`):** cuando existan peticiones (`_peticiones`) atendibles cuya urgencia supere el umbral de progreso (o que provengan de una necesidad homeostática activa), `PerseguirMetas` debe atender las peticiones en lugar de emitir en paralelo una meta de `progresar` que compite y gana por confianza en calma.
+2. **Reservar el inventario pedido:** mientras exista una `Peticion` activa de `(objeto, cantidad)`, el planificador de `progresar` no debe elegir metas que consuman `objeto` dejando el inventario por debajo de `cantidad`.
+3. **Ajustar la puerta de mecanismo:** sustituir `primer_plan_paso` por el recuento de latidos antes del paso 150 en que el Tribunal ejecuta una acción originada en una `Peticion` de `Proteger`, junto a `vidas_con_piedra_al_atardecer` y `piedras_paso_150`.
+
