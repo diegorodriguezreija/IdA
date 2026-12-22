@@ -193,6 +193,7 @@ class DiagnosticosCrafter:
         self._rec_dentro_prev: bool = False
         self._rec_ultimo_pendiente: Optional[int] = None
         self._rec_salidas: List[Dict[str, Any]] = []
+        self._rec_latidos_peticion_antes_150: int = 0
 
     def _pos(self) -> Tuple[int, int]:
         p = self.m.jugador.pos
@@ -256,6 +257,11 @@ class DiagnosticosCrafter:
         requiere = carga.get("requiere") or {}
         if self._rec_primer_plan is None and (carga.get("accion") is not None or bool(requiere)):
             self._rec_primer_plan = t
+        if t < 150:
+            a_win = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            motivo_win = str(a_win.carga.get("motivo", "")) if a_win is not None else ""
+            if motivo_win.startswith("proteger: pide "):
+                self._rec_latidos_peticion_antes_150 += 1
         if not self._rec_atardecer_visto and t >= 150:
             self._rec_atardecer_visto = True
             inv = getattr(getattr(self.m, "jugador", None), "inventory", {}) or {}
@@ -355,6 +361,7 @@ class DiagnosticosCrafter:
                 "piedras_paso_150": self._rec_piedras_150,
                 "sitio_valido_15_al_atardecer": self._rec_sitio_15_atardecer,
                 "accesos_por_cerrar_al_morir": self._rec_ultimo_pendiente,
+                "latidos_peticion_proteger_antes_150": self._rec_latidos_peticion_antes_150,
                 "salidas_recinto": salidas,
             }
         return salida

@@ -226,7 +226,101 @@ def test_registro_recinto_identidad_y_lectura_ef() -> None:
     diag._recinto(onda2)
     rec = diag.cerrar()["recinto"]
     assert rec["primer_plan_paso"] == 50
+    assert rec["latidos_peticion_proteger_antes_150"] == 0
     assert len(rec["salidas_recinto"]) == 1
     assert rec["salidas_recinto"][0]["paso"] == 60
     assert rec["salidas_recinto"][0]["luz"] == 0.4
+
+
+def _ctx_metas_con_peticion(
+    *,
+    inv: Dict[str, float],
+    peticiones: Dict[str, Dict[str, Any]],
+) -> Contexto:
+    from ida.s3.interpretar.requisito import Meta, RequisitoAccion, Requisitos
+
+    perfil = Perfil(
+        vitales_propios=True,
+        necesidades=(Necesidad("hambre", ("comida",), 95.0, "nutritivo"),),
+        intenciones=("progresar",),
+        rasgos_declarados=(),
+    )
+    mem = Memoria(perfil.memoria)
+    sec = Requisitos()
+    sec.requisitos[(Verbo.COGER, "piedra")] = RequisitoAccion(Verbo.COGER, "piedra", efecto={"piedra": 1})
+    sec.requisitos[(Verbo.USAR, "hacer_pico_piedra")] = RequisitoAccion(
+        Verbo.USAR, "hacer_pico_piedra", requiere_inventario={"piedra": 1}, efecto={"pico_piedra": 1}
+    )
+    sec.requisitos[(Verbo.USAR, "hacer_espada_madera")] = RequisitoAccion(
+        Verbo.USAR, "hacer_espada_madera", requiere_inventario={"madera": 1}, efecto={"espada_madera": 1}
+    )
+    sec.metas[(Verbo.USAR, "hacer_pico_piedra")] = Meta(Verbo.USAR, "hacer_pico_piedra")
+    sec.metas[(Verbo.USAR, "hacer_espada_madera")] = Meta(Verbo.USAR, "hacer_espada_madera")
+    mem.registrar_seccion("requisitos", "Requisito", sec)
+
+    onda = Onda(ciclo=80, amplitud_max=20, frecuencia_ms=1000.0)
+    onda.percibir("Propiocepcion", Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": "celda_0_0", "inventario": dict(inv)}))
+    onda.percibir(
+        "Exterocepcion",
+        Pieza(id="piedra_1_0", tipo="Exterocepcion", carga={"clase": "piedra", "rasgos": {"proximidad": 1.0, "lugar": 0.0}}),
+    )
+    for obj, carga in peticiones.items():
+        onda.registrar("Peticion", Pieza(id=f"peticion:{obj}", tipo="Peticion", arousal=carga["urgencia"], carga=carga))
+    return Contexto(
+        onda=onda,
+        soma=Soma(vitalidad=100.0, alimentacion=80.0, energia=100.0),
+        arquetipo=Arquetipo(),
+        memoria=mem,
+        azar=Azar(1),
+        perfil=perfil,
+        con_experiencia=True,
+        verbos={Verbo.MOVER, Verbo.COGER, Verbo.USAR, Verbo.ESPERAR},
+    )
+
+
+def test_perseguir_metas_prioriza_peticion_sobre_metas_libres() -> None:
+    """Con ``PRIORIZAR_PETICIONES = True``, una ``Peticion`` atendible prevalece y no emite
+    metas libres de ``progresar`` en paralelo; con ``False`` emite ambas como en ``main``."""
+    from ida.s3.reaccionar.estrategias.perseguir_metas import PerseguirMetas
+
+    pet = {"piedra": {"objeto": "piedra", "cantidad": 2.0, "urgencia": 0.40, "origen": "proteger", "motivo": "cerrar"}}
+    est = PerseguirMetas()
+    pieza_est = Pieza(id="e_meta", tipo="Estrategia", carga={"impulso": "progresar"})
+
+    p_pri, p_res = PerseguirMetas.PRIORIZAR_PETICIONES, PerseguirMetas.RESERVAR_PEDIDO
+    try:
+        PerseguirMetas.PRIORIZAR_PETICIONES = True
+        PerseguirMetas.RESERVAR_PEDIDO = True
+        props_on = est.actuar(_ctx_metas_con_peticion(inv={"madera": 2.0}, peticiones=pet), pieza_est)
+        assert len(props_on) == 1
+        assert props_on[0].verbo == Verbo.COGER
+        assert props_on[0].motivo.startswith("proteger: pide piedra")
+
+        PerseguirMetas.PRIORIZAR_PETICIONES = False
+        PerseguirMetas.RESERVAR_PEDIDO = False
+        props_off = est.actuar(_ctx_metas_con_peticion(inv={"madera": 2.0}, peticiones=pet), pieza_est)
+        assert len(props_off) == 2
+        assert any(p.motivo.startswith("metas:") for p in props_off)
+        assert any(p.motivo.startswith("proteger: pide piedra") for p in props_off)
+    finally:
+        PerseguirMetas.PRIORIZAR_PETICIONES, PerseguirMetas.RESERVAR_PEDIDO = p_pri, p_res
+
+
+def test_perseguir_metas_reserva_inventario_pedido() -> None:
+    """Con ``RESERVAR_PEDIDO = True``, una receta libre de ``progresar`` no puede consumir
+    la piedra reservada por una ``Peticion`` activa (sí puede usar el excedente)."""
+    from ida.s3.reaccionar.estrategias.perseguir_metas import PerseguirMetas
+
+    pet = {"piedra": {"objeto": "piedra", "cantidad": 1.0, "urgencia": 0.60, "origen": "proteger", "motivo": "cerrar"}}
+    est = PerseguirMetas()
+    pieza_est = Pieza(id="e_meta", tipo="Estrategia", carga={"impulso": "progresar"})
+
+    # Con piedra=1 y peticion piedra=1 (ya cubierta, no pendiente): no debe gastar la piedra en hacer_pico_piedra
+    props_res = est.actuar(_ctx_metas_con_peticion(inv={"piedra": 1.0}, peticiones=pet), pieza_est)
+    assert all(p.objetivo != "hacer_pico_piedra" for p in props_res)
+
+    # Con piedra=2 (1 reservada + 1 libre): sí puede usar el excedente para hacer_pico_piedra
+    props_exc = est.actuar(_ctx_metas_con_peticion(inv={"piedra": 2.0}, peticiones=pet), pieza_est)
+    assert any(p.objetivo == "hacer_pico_piedra" for p in props_exc)
+
 

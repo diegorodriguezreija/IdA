@@ -75,6 +75,10 @@ class PerseguirMetas(ConPropuestas):
     # Paso 3 de la fase 1 (iteraciones 3 y 4): soltar para probar. El balbuceo suelta lo que se lleva si lo pedía un
     # requisito heredado que esta vida ha refutado (solo con legado). False: la conducta de main (ablación ``sin_previo``).
     SOLTAR_PARA_PROBAR = True
+    # Fase 3, paso 2 (encargo 59, conducta/materiales-a-tiempo): las peticiones instrumentales activas (``Peticion``)
+    # prevalecen sobre las metas libres de ``progresar``, y el inventario pedido queda reservado frente a recetas libres.
+    PRIORIZAR_PETICIONES = True
+    RESERVAR_PEDIDO = True
     VERBOS_PLAN = (Verbo.USAR, Verbo.COGER, Verbo.COMER)
     VERBOS_PROBAR = (Verbo.COGER, Verbo.USAR)   # G3-b: las acciones sobre una cosa cuyo efecto aprende S3 (requisitos)
     SIN_ACERCARSE = 8             # propuestas seguidas de MOVER al mismo destino sin que baje la distancia...
@@ -210,6 +214,17 @@ class PerseguirMetas(ConPropuestas):
                 self._explorar_efectos(ctx, alrededor=True)
             return
         inv = inventario(ctx)
+        if self.PRIORIZAR_PETICIONES:
+            if self._atender_peticiones(ctx, inv) > 0:
+                return
+        inv_progreso = inv
+        if self.RESERVAR_PEDIDO:
+            reservado: Dict[str, float] = {}
+            for p in ctx.onda.ef("Peticion").values():
+                obj = str(p.carga["objeto"])
+                reservado[obj] = max(reservado.get(obj, 0.0), float(p.carga["cantidad"]))
+            if reservado:
+                inv_progreso = {k: max(0.0, v - reservado.get(k, 0.0)) for k, v in inv.items()}
         mejor_paso: Optional[Paso] = None
         meta_mejor = ""
         resueltas: List[Tuple[Verbo, str]] = []
@@ -218,7 +233,7 @@ class PerseguirMetas(ConPropuestas):
         for meta in metas.values():
             if meta.conseguida or meta.verbo not in self.VERBOS_PLAN:
                 continue
-            paso = self._resolver(ctx, (meta.verbo, meta.objetivo), inv, frozenset(), 0)
+            paso = self._resolver(ctx, (meta.verbo, meta.objetivo), inv_progreso, frozenset(), 0)
             if paso is None:
                 continue
             resueltas.append((meta.verbo, meta.objetivo))
@@ -227,10 +242,10 @@ class PerseguirMetas(ConPropuestas):
         if mejor_paso is not None:
             # Deuda 14.2: un lote en curso sigue hasta tener todo su material junto a la estación (o hasta dejar de valer);
             # uno nuevo se elige si su coste por meta es menor que el de la meta suelta más barata.
-            lote = self._mejor_lote(ctx, resueltas, inv, self._lote_en_curso) if self._lote_en_curso else None
+            lote = self._mejor_lote(ctx, resueltas, inv_progreso, self._lote_en_curso) if self._lote_en_curso else None
             if lote is None:
                 self._lote_en_curso = None
-                lote = self._mejor_lote(ctx, resueltas, inv)
+                lote = self._mejor_lote(ctx, resueltas, inv_progreso)
                 if lote is not None and lote[1] >= mejor_paso.coste:
                     lote = None
             if lote is not None:
@@ -241,11 +256,13 @@ class PerseguirMetas(ConPropuestas):
             motivo = "metas: " + meta_mejor + "".join(f" ← {m}" for m in mejor_paso.motivo)
             self.proponer(ctx, mejor_paso.verbo, mejor_paso.objetivo, self.AROUSAL, mejor_paso.confianza, motivo,
                           clase=mejor_paso.clase, **mejor_paso.datos)
-        self._atender_peticiones(ctx, inv)
+        if not self.PRIORIZAR_PETICIONES:
+            self._atender_peticiones(ctx, inv)
 
-    def _atender_peticiones(self, ctx: Contexto, inv: Dict[str, float]) -> None:
+    def _atender_peticiones(self, ctx: Contexto, inv: Dict[str, float]) -> int:
         """Metas instrumentales (``Peticion``): para cada objeto pedido que falta, el primer paso para conseguirlo, con el
-        arousal de quien lo pide (la urgencia de su impulso). Compite en el Tribunal con lo demás."""
+        arousal de quien lo pide (la urgencia de su impulso). Devuelve cuántas peticiones se propusieron."""
+        propuestas = 0
         for p in self._peticiones(ctx, inv):
             objeto = str(p.carga["objeto"])
             sin = {**inv, objeto: 0.0}        # una unidad más, aunque ya se tenga alguna
@@ -257,6 +274,8 @@ class PerseguirMetas(ConPropuestas):
                 motivo += f" · {p.carga['motivo']}"
             self.proponer(ctx, paso.verbo, paso.objetivo, float(p.carga["urgencia"]), paso.confianza, motivo,
                           clase=paso.clase, **paso.datos)
+            propuestas += 1
+        return propuestas
 
     def _resolver(self, ctx: Contexto, accion: Tuple[Verbo, str], inv: Dict[str, float], visitado: frozenset,
                   prof: int) -> Optional[Paso]:
