@@ -1,0 +1,10 @@
+eq_b2 <tmp>/wt_b2eq herramientas/equivalencia.py
+main_crafter_31 <tmp>/wt_main <tmp>/scripts/envoltorio.py main herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 31 --salida <tmp>/datos61/main/crafter_31.json
+b2_on_crafter_31 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_on herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 31 --salida <tmp>/datos61/b2/b2_on/crafter_31.json
+b2_off_crafter_31 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_off herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 31 --salida <tmp>/datos61/b2/b2_off/crafter_31.json
+main_crafter_32 <tmp>/wt_main <tmp>/scripts/envoltorio.py main herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 32 --salida <tmp>/datos61/main/crafter_32.json
+b2_on_crafter_32 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_on herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 32 --salida <tmp>/datos61/b2/b2_on/crafter_32.json
+b2_off_crafter_32 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_off herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 32 --salida <tmp>/datos61/b2/b2_off/crafter_32.json
+main_crafter_33 <tmp>/wt_main <tmp>/scripts/envoltorio.py main herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 33 --salida <tmp>/datos61/main/crafter_33.json
+b2_on_crafter_33 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_on herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 33 --salida <tmp>/datos61/b2/b2_on/crafter_33.json
+b2_off_crafter_33 <tmp>/wt_b2 <tmp>/scripts/envoltorio.py b2_off herramienta herramientas/evaluar_crafter.py --sin-herencia --pasos 20000 --plazo-logico 40 --quiet --semilla 33 --salida <tmp>/datos61/b2/b2_off/crafter_33.json
