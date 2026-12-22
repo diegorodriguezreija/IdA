@@ -104,3 +104,36 @@ El registro guardado no anota la estrategia ganadora ni `deficit_max` en cada sa
 3. **Diagnóstico antes de volver a medir:**
    - Añadir al registro `salidas_recinto` de `herramientas/evaluar_crafter.py` la acción/motivo ganador del latido de salida y `deficit_max`, para verificar que las vías (1) y (2) desaparecen por completo.
 
+---
+
+## 6. Rediseño implementado (encargo 59) y puerta actualizada (reglas del 22/12/2026)
+
+> Rama `conducta/salir-seguro` con `origin/main` (`eb967853`) fusionado (`988a36f0`). Sin mediciones en este paso.
+
+### 6.1. Los tres arreglos y sus interruptores independientes
+
+1. **Fin del oscilador abrir/cerrar de periodo 2 (`ida/s1/comun.py`, `MANTENER_HORIZONTE_DENTRO = True`):**
+   - En `alostasis`, cuando `r.carga["dentro"]` es `True` y la tendencia del cobijo sigue positiva (`t > 0`, el deterioro continúa), se conserva el `horizonte` del latido anterior (mínimo `1,0`) en lugar de ponerlo a `0,0`. Así, entrar en un refugio no borra la razón alostática para seguir dentro mientras la causa siga empeorando. Sin parámetros nuevos.
+2. **Regla única de apertura compartida (`ida/s1/reaccionar/estrategias/proteger.py`, `puede_abrir_recinto`, `Proteger.SALIR_SEGURO = True` y `SalirDelRecinto.SALIR_SEGURO = True`):**
+   - `Proteger.decidir` y `SalirDelRecinto.elegible` llaman a la misma función `puede_abrir_recinto`: con `deficit < DEFICIT_EMERGENCIA` (`0,90`), no se abre si `riesgo_exterior(ctx) > 0` o si `Perfil.escala.luz_minima_salida > 0` y `luz < luz_minima_salida`.
+   - **Parámetro por mundo (D21(2)):** `Escala.luz_minima_salida = 0.0` por defecto en `ida/nucleo/mundo.py` y `0.85` en `MundoCrafter.perfil.escala` (`ida/mundos/crafter/adaptador.py`), manteniendo la transparencia declarada en §2 (elegido conociendo que en `crafter/env.py` el último zombi por chunk desaparece en `light > 5/6 ≈ 0,833`; heredable en la fase 4).
+3. **Fuerza de permanencia dentro del recinto (`Proteger.PROTEGER_PERMANENCIA = True`):**
+   - Cuando `Proteger` decide quedarse dentro (`proteger.py:143-156`), su propuesta de `DORMIR`/`ESPERAR` usa `fuerza = max(cobijo, riesgo_exterior(ctx), suelo_luz)` (reutilizando `luz_minima_salida` como `suelo_luz` cuando se espera luz plena) y `confianza = max(fuerza, 0,95)` si `fuerza > cobijo`, de modo que ninguna estrategia oportunista (`PerseguirMetas`, `CogerLoUtil`, `Explorar`) pique la pared en el Tribunal mientras tanto.
+4. **Registro ampliado (`herramientas/evaluar_crafter.py`):** cada entrada de `salidas_recinto` guarda además `deficit_max`, `estrategia` y `motivo` de la acción ganadora.
+
+- **Sobriedad (D18) y pureza (D20):** 0 Componentes nuevos, 0 estrategias nuevas, 0 piezas propias de mundo nuevas; 1 parámetro de escala por mundo ya anunciado (`Escala.luz_minima_salida`, `0,0` por defecto); 3 interruptores de ablación independientes.
+
+### 6.2. Puerta fijada antes de medir (reglas del autor del 22/12/2026)
+
+1. **Medidas de resultado (en número absoluto, semillas de desarrollo 31–33, 20 000 pasos/semilla, `--sin-herencia --plazo-logico 40`, 0 cortados):**
+   - **Salidas del recinto con poca luz (`luz < 0,85`) y `deficit_max < 0,90`:** reducción fuerte respecto a `main` (en número absoluto, objetivo cercano a 0; desaparecen las salidas por `Proteger` y por estrategias oportunistas).
+   - **Muertes por zombi en la mañana siguiente (`pasos 271–360`):** reducción en número absoluto frente a `main`.
+2. **No inferioridad en Crafter (en número absoluto o por tiempo vivido, nunca en proporciones) y Score:**
+   - Vida: razón de Hodges–Lehmann **≥ 0,95** (`rama / main`).
+   - Logros: ningún logro baja de forma significativa (D17 con Holm, $\alpha = 0,05$, evaluado en número absoluto / por tiempo vivido).
+   - **Score de Crafter:** informada siempre con su IC 95 % para `main` y `rama`.
+3. **Lista de identidad 100 % (mundos sin `cobijo` ni `Recinto`, donde `luz_minima_salida = 0,0`):**
+   - Pradera 1 y 2, MiniGrid (panel y peligro, sin las dos tareas reservadas G5), laboratorio animal fases 1–2 (MiniGrid y cámara), ajedrez, Snake, mundo mínimo y mundo de archivos.
+4. **Equivalencia:** `EQUIVALENCIA: OK` con `MANTENER_HORIZONTE_DENTRO = False`, `Proteger.SALIR_SEGURO = False`, `SalirDelRecinto.SALIR_SEGURO = False` y `Proteger.PROTEGER_PERMANENCIA = False`.
+
+
