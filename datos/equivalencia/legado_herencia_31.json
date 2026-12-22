@@ -2,42 +2,36 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.952,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.705,
-        "peso": 2.5
+        "confianza": 0.751,
+        "peso": 3.0
       },
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.886,
-        "peso": 5.5
+        "confianza": 0.779,
+        "peso": 3.5
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.814,
-        "peso": 4.0
+        "confianza": 0.783,
+        "peso": 3.5
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 220,
-        "media": -0.316
+        "n": 156,
+        "media": -0.231
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 8,
-        "media": 0.0
+        "n": 7,
+        "media": -0.794
       },
       {
         "verbo": "COGER",
@@ -48,19 +42,19 @@
       {
         "verbo": "USAR",
         "clase": "place_table",
-        "n": 4,
-        "media": -1.389
+        "n": 3,
+        "media": 0.0
       },
       {
         "verbo": "COMER",
         "clase": "agua",
-        "n": 17,
-        "media": 4.901
+        "n": 2,
+        "media": 4.166
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 11,
+        "n": 7,
         "media": 0.0
       },
       {
@@ -70,54 +64,36 @@
         "media": 0.0
       },
       {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 4,
-        "media": 0.0
-      },
-      {
         "verbo": "COMER",
         "clase": "vaca",
-        "n": 3,
-        "media": 16.667
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "hierba",
-        "n": 11,
-        "media": -0.505
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "camino",
-        "n": 9,
-        "media": 0.0
+        "n": 2,
+        "media": 8.332
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 4,
+        "n": 2,
         "media": -5.555
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "arena",
-        "n": 11,
-        "media": -0.253
       }
     ],
     "previos": [
       {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.495,
+        "peso": 1.0
+      },
+      {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.502,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.498,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "pico_madera",
@@ -146,43 +122,13 @@
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.638,
-        "peso": 2.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "place_furnace",
         "relacion": "UTIL",
         "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "pico_piedra",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "espada_piedra",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
         "peso": 0.5
       }
     ],
@@ -198,16 +144,15 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 1.0,
-        "exitos": 4,
+        "confianza": 0.9,
+        "exitos": 1,
         "fallos": 0,
         "aparece": [
           "piedra",
           "vaca"
         ],
         "requiere_delante": [
-          "camino",
-          "hierba"
+          "camino"
         ]
       },
       {
@@ -221,8 +166,8 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.8,
-        "exitos": 2,
+        "confianza": 0.7,
+        "exitos": 1,
         "fallos": 2,
         "aparece": [
           "mesa"
@@ -297,30 +242,6 @@
       },
       {
         "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.9,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
-          "mesa"
-        ]
-      },
-      {
-        "verbo": "USAR",
         "objetivo": "make_wood_sword",
         "requiere_inventario": {
           "wood": 1
@@ -342,30 +263,6 @@
         ]
       },
       {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.9,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
-          "mesa"
-        ]
-      },
-      {
         "verbo": "COGER",
         "objetivo": "piedra",
         "requiere_inventario": {
@@ -377,7 +274,7 @@
         },
         "fuente": "manual",
         "confianza": 1.0,
-        "exitos": 11,
+        "exitos": 7,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -392,7 +289,7 @@
         },
         "fuente": "experiencia",
         "confianza": 1.0,
-        "exitos": 8,
+        "exitos": 7,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -417,13 +314,6 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 17,
-        "sube": 17,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "hambre",
         "n": 2,
         "sube": 2,
         "esperado": 0.0
@@ -431,72 +321,44 @@
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 17,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 17,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 17,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 17,
+        "n": 2,
         "sube": 1,
-        "esperado": 1.9729
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "sed",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cansancio",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "salud",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cobijo",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0154
+        "esperado": 1.4905
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0254,
+      "salud": 0.0095,
       "cobijo": 0.0
     },
     "peligros": {
       "dano": {
         "zombi": {
-          "n": 2,
-          "media": 33.33
+          "n": 4,
+          "media": 22.22
         }
       },
       "dano_golpe": {
@@ -507,7 +369,7 @@
       },
       "tasa": {
         "zombi": {
-          "expuestos": 15,
+          "expuestos": 22,
           "eventos": 2
         }
       },
@@ -515,96 +377,25 @@
         {
           "x": "vaca",
           "y": "zombi",
+          "n": 4,
+          "junto": 1,
+          "esperado": 0.4787
+        },
+        {
+          "x": "zombi",
+          "y": "esqueleto",
           "n": 2,
           "junto": 0,
           "esperado": 0.1587
         },
         {
-          "x": "flecha",
+          "x": "zombi",
           "y": "vaca",
           "n": 2,
-          "junto": 0,
-          "esperado": 0.127
-        },
-        {
-          "x": "flecha",
-          "y": "zombi",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.2235
-        },
-        {
-          "x": "esqueleto",
-          "y": "flecha",
-          "n": 2,
-          "junto": 2,
-          "esperado": 0.1429
-        },
-        {
-          "x": "flecha",
-          "y": "esqueleto",
-          "n": 4,
-          "junto": 0,
-          "esperado": 0.64
-        },
-        {
-          "x": "zombi",
-          "y": "flecha",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.36
+          "junto": 1,
+          "esperado": 0.5994
         }
-      ],
-      "recorridos": {
-        "esqueleto": [
-          6,
-          4
-        ]
-      },
-      "derribos": {
-        "vaca": [
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ]
-        ]
-      }
+      ]
     }
   },
   {
@@ -612,57 +403,51 @@
       {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.779,
-        "peso": 2.5
+        "confianza": 0.726,
+        "peso": 3.0
       },
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.884,
-        "peso": 5.5
+        "confianza": 0.875,
+        "peso": 3.5
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.819,
-        "peso": 4.0
+        "confianza": 0.806,
+        "peso": 3.5
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 277,
-        "media": -0.386
+        "n": 246,
+        "media": -0.491
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 8,
-        "media": 0.0
+        "n": 7,
+        "media": -0.34
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 12,
-        "media": -0.206
+        "n": 13,
+        "media": -0.19
       },
       {
         "verbo": "USAR",
         "clase": "place_table",
-        "n": 3,
-        "media": -0.926
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 8,
-        "media": 4.901
+        "n": 2,
+        "media": 0.0
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 11,
+        "n": 10,
         "media": 0.0
       },
       {
@@ -672,40 +457,16 @@
         "media": 0.0
       },
       {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 6,
-        "media": -0.463
-      },
-      {
         "verbo": "COMER",
         "clase": "vaca",
         "n": 4,
-        "media": 4.861
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "hierba",
-        "n": 14,
-        "media": -0.18
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "camino",
-        "n": 6,
-        "media": 1.852
+        "media": 2.777
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 5,
-        "media": -3.333
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "arena",
-        "n": 5,
-        "media": -0.253
+        "n": 4,
+        "media": -2.777
       },
       {
         "verbo": "USAR",
@@ -718,27 +479,44 @@
         "clase": "make_wood_sword",
         "n": 2,
         "media": -1.389
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_stone",
+        "n": 4,
+        "media": -0.694
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 9,
+        "media": 0.0
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "camino",
+        "n": 2,
+        "media": 5.555
       }
     ],
     "previos": [
       {
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.952,
-        "peso": 8.5,
-        "demostrada": true
+        "confianza": 0.495,
+        "peso": 1.0
       },
       {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.47,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.467,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "pico_madera",
@@ -755,14 +533,8 @@
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.638,
+        "confianza": 0.591,
         "peso": 2.0
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
       },
       {
         "sujeto": "arbol",
@@ -777,7 +549,13 @@
         "peso": 0.5
       },
       {
-        "sujeto": "pico_piedra",
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -796,7 +574,7 @@
         },
         "fuente": "manual",
         "confianza": 1.0,
-        "exitos": 6,
+        "exitos": 5,
         "fallos": 0,
         "aparece": [
           "piedra"
@@ -817,7 +595,7 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.74,
+        "confianza": 0.66,
         "exitos": 2,
         "fallos": 1,
         "aparece": [
@@ -855,11 +633,15 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.72,
-        "exitos": 1,
+        "confianza": 0.82,
+        "exitos": 2,
         "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -881,30 +663,6 @@
         "aparece": [],
         "requiere_delante": [
           "mesa"
-        ]
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.82,
-        "exitos": 2,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
-          "hierba"
         ]
       },
       {
@@ -931,28 +689,6 @@
         ]
       },
       {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.72,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
         "verbo": "COGER",
         "objetivo": "piedra",
         "requiere_inventario": {
@@ -964,7 +700,7 @@
         },
         "fuente": "manual",
         "confianza": 1.0,
-        "exitos": 11,
+        "exitos": 10,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -979,202 +715,87 @@
         },
         "fuente": "experiencia",
         "confianza": 1.0,
-        "exitos": 8,
+        "exitos": 7,
         "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "hierba",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "sapling": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 0.1,
+        "exitos": 2,
+        "fallos": 8,
         "aparece": [],
         "requiere_delante": []
       }
     ],
-    "satisface": [
-      {
-        "clase": "agua",
-        "necesidad": "sed",
-        "n": 8,
-        "sube": 8,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "hambre",
-        "n": 2,
-        "sube": 2,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 8,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 8,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 8,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 8,
-        "sube": 0,
-        "esperado": 0.9284
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "sed",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cansancio",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "salud",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cobijo",
-        "n": 2,
-        "sube": 1,
-        "esperado": 1.0077
-      }
-    ],
-    "linea_base": {
-      "hambre": 0.0,
-      "sed": 0.0,
-      "cansancio": 0.0011,
-      "salud": 0.0,
-      "cobijo": 0.999
-    },
     "peligros": {
       "dano": {
         "zombi": {
-          "n": 2,
-          "media": 27.775
+          "n": 3,
+          "media": 22.22
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 5,
+          "n": 4,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 16,
-          "eventos": 2
+          "expuestos": 18,
+          "eventos": 1
         }
       },
       "emision": [
         {
-          "x": "flecha",
+          "x": "vaca",
           "y": "zombi",
-          "n": 4,
+          "n": 2,
           "junto": 0,
-          "esperado": 0.3657
+          "esperado": 0.2394
+        },
+        {
+          "x": "zombi",
+          "y": "esqueleto",
+          "n": 6,
+          "junto": 1,
+          "esperado": 0.4603
         },
         {
           "x": "esqueleto",
           "y": "flecha",
-          "n": 4,
-          "junto": 3,
-          "esperado": 0.2778
+          "n": 3,
+          "junto": 2,
+          "esperado": 0.1905
         },
         {
           "x": "flecha",
           "y": "esqueleto",
           "n": 4,
           "junto": 0,
-          "esperado": 0.4787
+          "esperado": 0.3016
         },
         {
           "x": "zombi",
           "y": "flecha",
           "n": 3,
           "junto": 0,
-          "esperado": 0.5229
+          "esperado": 0.3429
         }
       ],
       "recorridos": {
         "esqueleto": [
-          6,
-          4,
           2,
-          3
-        ]
-      },
-      "derribos": {
-        "vaca": [
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ]
+          5
         ]
       }
     }
@@ -1184,122 +805,98 @@
       {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.777,
-        "peso": 2.5
-      },
-      {
-        "sujeto": "madera",
-        "relacion": "UTIL",
-        "confianza": 0.79,
-        "peso": 4.0
+        "confianza": 0.812,
+        "peso": 3.0
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 305,
-        "media": -0.448
+        "n": 296,
+        "media": -0.373
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 7,
-        "media": -0.794
+        "n": 4,
+        "media": -1.644
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 14,
-        "media": -0.088
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 2,
-        "media": -0.463
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 5,
-        "media": 5.032
+        "n": 8,
+        "media": -0.143
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 5,
+        "n": 6,
         "media": 0.0
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 3,
-        "media": -0.463
       },
       {
         "verbo": "COMER",
         "clase": "vaca",
         "n": 2,
-        "media": 4.861
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "hierba",
-        "n": 7,
-        "media": -0.18
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "camino",
-        "n": 3,
-        "media": 1.852
+        "media": 2.777
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
+        "n": 7,
+        "media": -3.968
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_stone",
         "n": 2,
-        "media": -3.333
+        "media": -0.694
       },
       {
         "verbo": "MOVER",
-        "clase": "arena",
-        "n": 2,
-        "media": -0.253
+        "clase": "hierba",
+        "n": 4,
+        "media": 0.0
       },
       {
         "verbo": "COGER",
         "clase": "carbon",
-        "n": 6,
-        "media": -0.926
+        "n": 16,
+        "media": -0.694
       }
     ],
     "previos": [
       {
         "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.922,
-        "peso": 8.5,
-        "demostrada": true
+        "confianza": 0.495,
+        "peso": 1.0
       },
       {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.47,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.884,
-        "peso": 5.5,
+        "confianza": 0.875,
+        "peso": 1.75,
+        "demostrada": true
+      },
+      {
+        "sujeto": "madera",
+        "relacion": "UTIL",
+        "confianza": 0.793,
+        "peso": 3.5,
         "demostrada": true
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.446,
-        "peso": 1.0
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "pico_madera",
@@ -1316,14 +913,8 @@
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.638,
+        "confianza": 0.591,
         "peso": 2.0
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
       },
       {
         "sujeto": "arbol",
@@ -1338,7 +929,13 @@
         "peso": 0.5
       },
       {
-        "sujeto": "pico_piedra",
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -1357,7 +954,7 @@
         },
         "fuente": "manual",
         "confianza": 0.8,
-        "exitos": 3,
+        "exitos": 2,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -1373,15 +970,11 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.692,
-        "exitos": 2,
+        "confianza": 0.528,
+        "exitos": 1,
         "fallos": 0,
-        "aparece": [
-          "mesa"
-        ],
-        "requiere_delante": [
-          "hierba"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -1411,7 +1004,7 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.576,
+        "confianza": 0.656,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -1439,28 +1032,6 @@
       },
       {
         "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.656,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
         "objetivo": "make_wood_sword",
         "requiere_inventario": {
           "wood": 1,
@@ -1475,28 +1046,6 @@
         },
         "fuente": "manual",
         "confianza": 0.656,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.576,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -1528,190 +1077,80 @@
           "wood": 1
         },
         "fuente": "experiencia",
-        "confianza": 1.0,
-        "exitos": 7,
+        "confianza": 0.9,
+        "exitos": 4,
         "fallos": 0,
-        "aparece": [
-          "flecha"
-        ],
+        "aparece": [],
         "requiere_delante": []
       }
     ],
-    "satisface": [
-      {
-        "clase": "agua",
-        "necesidad": "sed",
-        "n": 5,
-        "sube": 5,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.473
-      }
-    ],
-    "linea_base": {
-      "hambre": 0.0,
-      "sed": 0.0,
-      "cansancio": 0.0,
-      "salud": 0.0656,
-      "cobijo": 0.0
-    },
     "peligros": {
       "dano": {
-        "flecha": {
+        "zombi": {
           "n": 2,
-          "media": 0.0
+          "media": 33.33
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 4,
+          "n": 7,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 17,
-          "eventos": 2
-        },
-        "flecha": {
-          "expuestos": 3,
-          "eventos": 0
+          "expuestos": 27,
+          "eventos": 3
         },
         "esqueleto": {
-          "expuestos": 6,
+          "expuestos": 7,
           "eventos": 0
         }
       },
       "emision": [
         {
-          "x": "flecha",
+          "x": "vaca",
           "y": "zombi",
-          "n": 5,
+          "n": 2,
           "junto": 0,
-          "esperado": 0.5416
+          "esperado": 0.2797
+        },
+        {
+          "x": "zombi",
+          "y": "esqueleto",
+          "n": 6,
+          "junto": 0,
+          "esperado": 0.7095
         },
         {
           "x": "esqueleto",
           "y": "flecha",
-          "n": 7,
-          "junto": 6,
-          "esperado": 0.4881
+          "n": 5,
+          "junto": 4,
+          "esperado": 0.3492
         },
         {
           "x": "flecha",
           "y": "esqueleto",
-          "n": 3,
+          "n": 4,
           "junto": 0,
-          "esperado": 0.3028
+          "esperado": 0.4302
         },
         {
           "x": "zombi",
           "y": "flecha",
           "n": 4,
-          "junto": 0,
-          "esperado": 0.6684
-        },
-        {
-          "x": "esqueleto",
-          "y": "zombi",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.127
+          "junto": 1,
+          "esperado": 0.7708
         }
       ],
       "recorridos": {
         "esqueleto": [
-          6,
-          4,
           2,
-          3,
-          14,
-          4,
-          8,
           5,
-          7
-        ]
-      },
-      "derribos": {
-        "vaca": [
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ]
+          5,
+          5,
+          5
         ]
       }
     }
@@ -1719,139 +1158,121 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.931,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.776,
-        "peso": 2.5
+        "confianza": 0.787,
+        "peso": 3.0
       },
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.965,
-        "peso": 12.0
+        "confianza": 0.93,
+        "peso": 7.5
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.907,
+        "confianza": 0.817,
         "peso": 4.0
       },
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.933,
-        "peso": 9.0
+        "confianza": 0.798,
+        "peso": 4.5
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 409,
-        "media": -0.452
+        "n": 341,
+        "media": -0.52
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 11,
-        "media": -0.722
+        "n": 10,
+        "media": -0.607
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
+        "n": 11,
+        "media": -0.304
+      },
+      {
+        "verbo": "COGER",
+        "clase": "piedra",
+        "n": 18,
+        "media": 0.0
+      },
+      {
+        "verbo": "COMER",
+        "clase": "vaca",
+        "n": 10,
+        "media": 1.944
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "zombi",
+        "n": 12,
+        "media": -0.992
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_stone",
+        "n": 10,
+        "media": -0.347
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 11,
+        "media": -0.505
+      },
+      {
+        "verbo": "COGER",
+        "clase": "carbon",
         "n": 8,
-        "media": -0.077
+        "media": -0.694
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 3,
+        "media": 5.555
       },
       {
         "verbo": "USAR",
         "clase": "place_table",
         "n": 3,
-        "media": -0.154
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 17,
-        "media": 5.33
-      },
-      {
-        "verbo": "COGER",
-        "clase": "piedra",
-        "n": 26,
-        "media": -0.534
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 19,
-        "media": -0.024
-      },
-      {
-        "verbo": "COMER",
-        "clase": "vaca",
-        "n": 8,
-        "media": 6.858
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "hierba",
-        "n": 3,
-        "media": -0.18
+        "media": 0.0
       },
       {
         "verbo": "MOVER",
         "clase": "camino",
-        "n": 20,
-        "media": -0.046
-      },
-      {
-        "verbo": "COGER",
-        "clase": "carbon",
         "n": 4,
-        "media": -0.695
-      },
-      {
-        "verbo": "USAR",
-        "clase": "make_wood_pickaxe",
-        "n": 2,
-        "media": 0.0
-      },
-      {
-        "verbo": "COMER",
-        "clase": "arbol",
-        "n": 2,
-        "media": 0.0
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "esqueleto",
-        "n": 2,
         "media": 0.0
       }
     ],
     "previos": [
       {
-        "sujeto": "vaca",
+        "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.537,
+        "confianza": 0.541,
         "peso": 1.5
       },
       {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
+        "sujeto": "vaca",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.533,
+        "peso": 1.5
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.475,
+        "confianza": 0.466,
         "peso": 1.0
       },
       {
@@ -1885,21 +1306,27 @@
         "peso": 0.5
       },
       {
-        "sujeto": "pico_piedra",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
         "sujeto": "arbol",
         "relacion": "NUTRITIVO",
         "confianza": 0.16,
         "peso": 0.5
       },
       {
-        "sujeto": "espada_piedra",
-        "relacion": "UTIL",
-        "confianza": 0.405,
+        "sujeto": "horno",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "carbon",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
         "peso": 0.5
       }
     ],
@@ -1916,13 +1343,14 @@
         },
         "fuente": "manual",
         "confianza": 1.0,
-        "exitos": 19,
+        "exitos": 10,
         "fallos": 0,
         "aparece": [
           "piedra"
         ],
         "requiere_delante": [
-          "camino"
+          "camino",
+          "hierba"
         ]
       },
       {
@@ -1936,9 +1364,9 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.754,
+        "confianza": 0.522,
         "exitos": 3,
-        "fallos": 0,
+        "fallos": 1,
         "aparece": [
           "mesa"
         ],
@@ -1978,7 +1406,7 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.561,
+        "confianza": 0.625,
         "exitos": 2,
         "fallos": 0,
         "aparece": [
@@ -2007,31 +1435,7 @@
         "fallos": 0,
         "aparece": [],
         "requiere_delante": [
-          "mesa"
-        ]
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.625,
-        "exitos": 2,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
-          "agua"
+          "hierba"
         ]
       },
       {
@@ -2054,30 +1458,6 @@
         "fallos": 0,
         "aparece": [],
         "requiere_delante": [
-          "hierba"
-        ]
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.561,
-        "exitos": 2,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
           "mesa"
         ]
       },
@@ -2093,7 +1473,7 @@
         },
         "fuente": "manual",
         "confianza": 1.0,
-        "exitos": 26,
+        "exitos": 17,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -2108,33 +1488,22 @@
         },
         "fuente": "experiencia",
         "confianza": 1.0,
-        "exitos": 11,
+        "exitos": 10,
         "fallos": 0,
-        "aparece": [],
+        "aparece": [
+          "vaca"
+        ],
         "requiere_delante": []
       },
       {
         "verbo": "COGER",
         "objetivo": "hierba",
-        "requiere_inventario": {},
+        "requiere_inventario": {
+          "wood_pickaxe": 1
+        },
         "requiere_cerca": [],
         "efecto": {
           "sapling": 1
-        },
-        "fuente": "experiencia",
-        "confianza": 0.9,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "COGER",
-        "objetivo": "carbon",
-        "requiere_inventario": {},
-        "requiere_cerca": [],
-        "efecto": {
-          "coal": 1
         },
         "fuente": "experiencia",
         "confianza": 0.9,
@@ -2148,8 +1517,8 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 17,
-        "sube": 17,
+        "n": 3,
+        "sube": 3,
         "esperado": 0.0
       },
       {
@@ -2162,30 +1531,30 @@
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 17,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 17,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 17,
+        "n": 3,
         "sube": 0,
-        "esperado": 0.0426
+        "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 17,
-        "sube": 0,
-        "esperado": 1.1154
+        "n": 3,
+        "sube": 2,
+        "esperado": 2.2313
       },
       {
         "clase": "vaca",
@@ -2206,123 +1575,106 @@
         "necesidad": "salud",
         "n": 3,
         "sube": 0,
-        "esperado": 0.0022
+        "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
         "n": 3,
-        "sube": 0,
-        "esperado": 0.7591
+        "sube": 1,
+        "esperado": 1.2859
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0787,
-      "cobijo": 0.0003
+      "salud": 0.0,
+      "cobijo": 0.0009
     },
     "peligros": {
       "dano": {
-        "flecha": {
+        "zombi": {
           "n": 4,
-          "media": 0.0
+          "media": 24.9975
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 4,
+          "n": 6,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 19,
-          "eventos": 2
-        },
-        "flecha": {
-          "expuestos": 4,
-          "eventos": 0
+          "expuestos": 22,
+          "eventos": 1
         },
         "esqueleto": {
-          "expuestos": 52,
+          "expuestos": 4,
           "eventos": 0
         }
       },
       "emision": [
         {
-          "x": "flecha",
+          "x": "vaca",
           "y": "zombi",
-          "n": 12,
+          "n": 3,
+          "junto": 1,
+          "esperado": 0.3779
+        },
+        {
+          "x": "zombi",
+          "y": "esqueleto",
+          "n": 3,
           "junto": 0,
-          "esperado": 1.2073
+          "esperado": 0.3548
         },
         {
           "x": "esqueleto",
           "y": "flecha",
-          "n": 15,
-          "junto": 14,
-          "esperado": 1.6498
+          "n": 3,
+          "junto": 3,
+          "esperado": 0.2381
         },
         {
           "x": "flecha",
           "y": "esqueleto",
-          "n": 10,
+          "n": 2,
           "junto": 0,
-          "esperado": 0.8657
+          "esperado": 0.2151
         },
         {
           "x": "zombi",
           "y": "flecha",
-          "n": 5,
+          "n": 2,
           "junto": 0,
-          "esperado": 0.5405
-        },
-        {
-          "x": "esqueleto",
-          "y": "zombi",
-          "n": 6,
-          "junto": 0,
-          "esperado": 0.6191
+          "esperado": 0.3854
         }
       ],
       "recorridos": {
         "esqueleto": [
-          3,
           2,
-          7,
-          3,
-          6,
-          3,
-          7,
-          2,
-          2,
-          15
+          5,
+          5,
+          5,
+          5,
+          8
         ]
       },
       "derribos": {
         "vaca": [
           [
             [
-              "wood_pickaxe",
-              "wood_sword"
+              "wood"
             ],
-            2
+            4
           ],
           [
             [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
+              "sapling",
+              "wood_pickaxe"
             ],
-            1
-          ],
-          [
-            [],
             3
           ],
           [
@@ -2331,50 +1683,29 @@
               "wood_sword"
             ],
             2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
           ]
         ],
         "zombi": [
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
+            3
           ],
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
+            3
           ],
           [
             [
               "stone",
+              "wood",
               "wood_pickaxe",
               "wood_sword"
             ],
@@ -2387,143 +1718,140 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.967,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.738,
-        "peso": 2.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 12.0
-      },
-      {
-        "sujeto": "madera",
-        "relacion": "UTIL",
-        "confianza": 0.914,
-        "peso": 4.0
-      },
-      {
-        "sujeto": "place_stone",
-        "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0
+        "confianza": 0.854,
+        "peso": 3.0
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 504,
-        "media": -0.481
+        "n": 217,
+        "media": -0.548
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 12,
-        "media": -0.301
+        "n": 5,
+        "media": -0.607
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 13,
-        "media": -0.024
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 4,
-        "media": -0.038
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 22,
-        "media": 5.473
+        "n": 5,
+        "media": -0.304
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 19,
-        "media": -0.658
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 10,
-        "media": -0.022
-      },
-      {
-        "verbo": "COMER",
-        "clase": "vaca",
-        "n": 7,
-        "media": 5.109
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "camino",
-        "n": 10,
-        "media": -0.046
-      },
-      {
-        "verbo": "COGER",
-        "clase": "carbon",
-        "n": 2,
-        "media": -0.695
-      },
-      {
-        "verbo": "USAR",
-        "clase": "make_wood_pickaxe",
-        "n": 3,
+        "n": 9,
         "media": 0.0
       },
       {
         "verbo": "COMER",
-        "clase": "arbol",
-        "n": 2,
-        "media": -2.777
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "esqueleto",
-        "n": 5,
-        "media": 2.222
+        "clase": "vaca",
+        "n": 9,
+        "media": 1.389
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
+        "n": 16,
+        "media": -3.67
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_stone",
         "n": 5,
-        "media": -4.444
+        "media": -0.347
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 5,
+        "media": -0.505
+      },
+      {
+        "verbo": "COGER",
+        "clase": "carbon",
+        "n": 4,
+        "media": -0.694
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 123,
+        "media": 0.203
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "camino",
+        "n": 2,
+        "media": 0.0
       }
     ],
     "previos": [
       {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.541,
+        "peso": 0.75
+      },
+      {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.504,
+        "confianza": 0.501,
         "peso": 1.5
       },
       {
-        "sujeto": "carbon",
+        "sujeto": "piedra",
+        "relacion": "UTIL",
+        "confianza": 0.93,
+        "peso": 7.5,
+        "demostrada": true
+      },
+      {
+        "sujeto": "madera",
+        "relacion": "UTIL",
+        "confianza": 0.817,
+        "peso": 4.0,
+        "demostrada": true
+      },
+      {
+        "sujeto": "place_stone",
+        "relacion": "UTIL",
+        "confianza": 0.798,
+        "peso": 4.5,
+        "demostrada": true
+      },
+      {
+        "sujeto": "place_table",
+        "relacion": "UTIL",
+        "confianza": 0.466,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "pico_madera",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
       },
       {
-        "sujeto": "place_table",
+        "sujeto": "espada_madera",
         "relacion": "UTIL",
-        "confianza": 0.535,
-        "peso": 1.5
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
-        "sujeto": "pico_madera",
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -2535,15 +1863,15 @@
         "peso": 0.5
       },
       {
-        "sujeto": "pico_piedra",
-        "relacion": "UTIL",
-        "confianza": 0.405,
+        "sujeto": "arbol",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
         "peso": 0.5
       },
       {
-        "sujeto": "arbol",
+        "sujeto": "horno",
         "relacion": "NUTRITIVO",
-        "confianza": 0.253,
+        "confianza": 0.16,
         "peso": 0.5
       },
       {
@@ -2553,13 +1881,7 @@
         "peso": 0.5
       },
       {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "horno",
+        "sujeto": "carbon",
         "relacion": "NUTRITIVO",
         "confianza": 0.16,
         "peso": 0.5
@@ -2577,15 +1899,11 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 0.9,
-        "exitos": 10,
+        "confianza": 0.8,
+        "exitos": 5,
         "fallos": 0,
-        "aparece": [
-          "piedra"
-        ],
-        "requiere_delante": [
-          "hierba"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -2598,16 +1916,11 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.903,
-        "exitos": 4,
+        "confianza": 0.418,
+        "exitos": 1,
         "fallos": 0,
-        "aparece": [
-          "mesa"
-        ],
-        "requiere_delante": [
-          "arena",
-          "hierba"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -2620,15 +1933,11 @@
           "stone": -4
         },
         "fuente": "manual",
-        "confianza": 0.426,
-        "exitos": 2,
+        "confianza": 0.326,
+        "exitos": 1,
         "fallos": 0,
-        "aparece": [
-          "horno"
-        ],
-        "requiere_delante": [
-          "camino"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -2641,7 +1950,7 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.449,
+        "confianza": 0.5,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -2661,37 +1970,11 @@
           "wood_pickaxe": 1
         },
         "fuente": "manual",
-        "confianza": 0.6,
-        "exitos": 2,
+        "confianza": 0.5,
+        "exitos": 1,
         "fallos": 0,
         "aparece": [],
-        "requiere_delante": [
-          "mesa"
-        ]
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.6,
-        "exitos": 2,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": [
-          "camino"
-        ]
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -2715,28 +1998,6 @@
         "requiere_delante": []
       },
       {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.449,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
         "verbo": "COGER",
         "objetivo": "piedra",
         "requiere_inventario": {
@@ -2747,8 +2008,8 @@
           "stone": 1
         },
         "fuente": "manual",
-        "confianza": 1.0,
-        "exitos": 19,
+        "confianza": 0.8,
+        "exitos": 8,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -2762,21 +2023,14 @@
           "wood": 1
         },
         "fuente": "experiencia",
-        "confianza": 1.0,
-        "exitos": 12,
+        "confianza": 0.8,
+        "exitos": 2,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
       }
     ],
     "satisface": [
-      {
-        "clase": "agua",
-        "necesidad": "sed",
-        "n": 22,
-        "sube": 22,
-        "esperado": 0.0
-      },
       {
         "clase": "vaca",
         "necesidad": "hambre",
@@ -2785,34 +2039,6 @@
         "esperado": 0.0
       },
       {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 22,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 22,
-        "sube": 0,
-        "esperado": 0.2582
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 22,
-        "sube": 0,
-        "esperado": 0.191
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 22,
-        "sube": 6,
-        "esperado": 5.9198
-      },
-      {
         "clase": "vaca",
         "necesidad": "sed",
         "n": 2,
@@ -2831,195 +2057,91 @@
         "necesidad": "salud",
         "n": 2,
         "sube": 0,
-        "esperado": 0.0438
+        "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
         "n": 2,
-        "sube": 0,
-        "esperado": 0.8501
+        "sube": 1,
+        "esperado": 1.4286
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0,
+      "salud": 0.0272,
       "cobijo": 0.0
     },
     "peligros": {
       "dano": {
-        "flecha": {
+        "zombi": {
           "n": 5,
-          "media": 0.0
-        },
-        "esqueleto": {
-          "n": 2,
-          "media": 0.0
+          "media": 36.663
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 4,
+          "n": 9,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 14,
-          "eventos": 2
-        },
-        "flecha": {
-          "expuestos": 12,
-          "eventos": 0
+          "expuestos": 33,
+          "eventos": 3
         },
         "esqueleto": {
-          "expuestos": 84,
+          "expuestos": 2,
           "eventos": 0
         }
       },
-      "emision": [
-        {
-          "x": "flecha",
-          "y": "zombi",
-          "n": 6,
-          "junto": 0,
-          "esperado": 0.6037
-        },
-        {
-          "x": "esqueleto",
-          "y": "flecha",
-          "n": 18,
-          "junto": 17,
-          "esperado": 1.6979
-        },
-        {
-          "x": "flecha",
-          "y": "esqueleto",
-          "n": 19,
-          "junto": 0,
-          "esperado": 1.9687
-        },
-        {
-          "x": "zombi",
-          "y": "flecha",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.2702
-        },
-        {
-          "x": "esqueleto",
-          "y": "zombi",
-          "n": 3,
-          "junto": 0,
-          "esperado": 0.3095
-        },
-        {
-          "x": "zombi",
-          "y": "vaca",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.1587
-        },
-        {
-          "x": "vaca",
-          "y": "esqueleto",
-          "n": 3,
-          "junto": 0,
-          "esperado": 0.2381
-        }
-      ],
       "recorridos": {
         "esqueleto": [
           2,
-          9,
-          13,
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3
+          5,
+          5,
+          5,
+          5,
+          8
         ]
       },
       "derribos": {
         "vaca": [
           [
             [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
               "wood_pickaxe",
               "wood_sword"
             ],
             2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
           ],
           [
             [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
+            4
           ]
         ],
         "zombi": [
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
+            3
           ],
           [
             [
@@ -3028,6 +2150,19 @@
               "wood_sword"
             ],
             3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
           ],
           [
             [],
@@ -3040,21 +2175,15 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.83,
-        "peso": 8.5
-      },
-      {
-        "sujeto": "zombi",
-        "relacion": "PELIGROSO",
-        "confianza": 0.762,
-        "peso": 2.5
+        "sujeto": "piedra",
+        "relacion": "UTIL",
+        "confianza": 0.893,
+        "peso": 7.5
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.772,
+        "confianza": 0.814,
         "peso": 4.0
       }
     ],
@@ -3062,123 +2191,135 @@
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 438,
-        "media": -0.397
+        "n": 402,
+        "media": -0.52
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 7,
-        "media": -0.258
+        "n": 10,
+        "media": -0.399
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 8,
-        "media": -0.018
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 2,
-        "media": -0.038
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 30,
-        "media": 2.007
+        "n": 4,
+        "media": -0.152
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 9,
-        "media": -0.658
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_stone",
-        "n": 5,
-        "media": -0.022
+        "n": 14,
+        "media": 0.0
       },
       {
         "verbo": "COMER",
         "clase": "vaca",
         "n": 10,
-        "media": 2.644
-      },
-      {
-        "verbo": "MOVER",
-        "clase": "camino",
-        "n": 5,
-        "media": -0.046
-      },
-      {
-        "verbo": "COGER",
-        "clase": "carbon",
-        "n": 3,
-        "media": -2.083
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "esqueleto",
-        "n": 5,
-        "media": 0.889
+        "media": 1.667
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 6,
-        "media": -9.814
+        "n": 8,
+        "media": -3.67
       },
       {
         "verbo": "USAR",
-        "clase": "place_plant",
+        "clase": "place_stone",
+        "n": 5,
+        "media": -1.25
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 19,
+        "media": -0.053
+      },
+      {
+        "verbo": "COGER",
+        "clase": "carbon",
+        "n": 2,
+        "media": -0.694
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 66,
+        "media": 0.608
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "camino",
+        "n": 4,
+        "media": 0.0
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_table",
         "n": 2,
         "media": 0.0
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_furnace",
+        "n": 3,
+        "media": 0.0
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierro",
+        "n": 8,
+        "media": -0.694
       }
     ],
     "previos": [
       {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.659,
+        "peso": 2.5
+      },
+      {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
-        "confianza": 0.501,
+        "confianza": 0.499,
         "peso": 1.5
       },
       {
-        "sujeto": "esqueleto",
+        "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 6.0,
+        "confianza": 0.854,
+        "peso": 3.0,
         "demostrada": true
-      },
-      {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
       },
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
+        "confianza": 0.742,
+        "peso": 4.5,
         "demostrada": true
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.535,
-        "peso": 1.5
+        "confianza": 0.483,
+        "peso": 1.0
       },
       {
         "sujeto": "pico_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -3196,33 +2337,15 @@
         "peso": 0.5
       },
       {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.25
+        "sujeto": "espada_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
       },
       {
         "sujeto": "piedra",
         "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
         "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "horno",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.16,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "reto\u00f1o",
-        "relacion": "UTIL",
-        "confianza": 0.405,
         "peso": 0.5
       }
     ],
@@ -3238,11 +2361,16 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 0.72,
+        "confianza": 0.94,
         "exitos": 5,
         "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
+        "aparece": [
+          "piedra"
+        ],
+        "requiere_delante": [
+          "camino",
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3255,11 +2383,15 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.722,
-        "exitos": 2,
+        "confianza": 0.534,
+        "exitos": 3,
         "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
+        "aparece": [
+          "mesa"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3272,11 +2404,15 @@
           "stone": -4
         },
         "fuente": "manual",
-        "confianza": 0.341,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
+        "confianza": 0.161,
+        "exitos": 2,
+        "fallos": 2,
+        "aparece": [
+          "horno"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3289,11 +2425,15 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.159,
-        "exitos": 1,
-        "fallos": 2,
-        "aparece": [],
-        "requiere_delante": []
+        "confianza": 0.5,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3309,11 +2449,13 @@
           "wood_pickaxe": 1
         },
         "fuente": "manual",
-        "confianza": 0.48,
-        "exitos": 1,
+        "confianza": 0.5,
+        "exitos": 2,
         "fallos": 0,
         "aparece": [],
-        "requiere_delante": []
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3331,11 +2473,13 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.48,
+        "confianza": 0.9,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
-        "requiere_delante": []
+        "requiere_delante": [
+          "mesa"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3374,11 +2518,13 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.359,
+        "confianza": 0.9,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
-        "requiere_delante": []
+        "requiere_delante": [
+          "mesa"
+        ]
       },
       {
         "verbo": "COGER",
@@ -3391,8 +2537,8 @@
           "stone": 1
         },
         "fuente": "manual",
-        "confianza": 0.8,
-        "exitos": 9,
+        "confianza": 1.0,
+        "exitos": 14,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -3406,8 +2552,8 @@
           "wood": 1
         },
         "fuente": "experiencia",
-        "confianza": 0.9,
-        "exitos": 7,
+        "confianza": 1.0,
+        "exitos": 9,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -3432,8 +2578,8 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 13,
-        "sube": 13,
+        "n": 5,
+        "sube": 5,
         "esperado": 0.0
       },
       {
@@ -3442,34 +2588,6 @@
         "n": 3,
         "sube": 3,
         "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 13,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 13,
-        "sube": 0,
-        "esperado": 0.1291
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 13,
-        "sube": 0,
-        "esperado": 0.0955
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 13,
-        "sube": 3,
-        "esperado": 3.0046
       },
       {
         "clase": "vaca",
@@ -3490,202 +2608,129 @@
         "necesidad": "salud",
         "n": 3,
         "sube": 0,
-        "esperado": 0.0219
+        "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
         "n": 3,
         "sube": 1,
-        "esperado": 1.5937
+        "esperado": 1.8661
+      },
+      {
+        "clase": "agua",
+        "necesidad": "hambre",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cansancio",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "salud",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cobijo",
+        "n": 5,
+        "sube": 2,
+        "esperado": 2.4458
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.09,
-      "cobijo": 0.7458
+      "salud": 0.0,
+      "cobijo": 0.0
     },
     "peligros": {
       "dano": {
-        "flecha": {
+        "zombi": {
           "n": 2,
-          "media": 0.0
-        },
-        "esqueleto": {
-          "n": 2,
-          "media": 5.5551
+          "media": 36.663
         }
       },
       "dano_golpe": {
         "zombi": {
-          "n": 4.499987499687492,
+          "n": 4,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 22,
-          "eventos": 3
-        },
-        "flecha": {
-          "expuestos": 6,
-          "eventos": 0
-        },
-        "esqueleto": {
-          "expuestos": 60,
-          "eventos": 0.5000125003125079
+          "expuestos": 16,
+          "eventos": 1
         }
       },
-      "emision": [
-        {
-          "x": "flecha",
-          "y": "zombi",
-          "n": 3,
-          "junto": 0,
-          "esperado": 0.3019
-        },
-        {
-          "x": "esqueleto",
-          "y": "flecha",
-          "n": 10,
-          "junto": 9,
-          "esperado": 1.009
-        },
-        {
-          "x": "flecha",
-          "y": "esqueleto",
-          "n": 10,
-          "junto": 0,
-          "esperado": 1.0637
-        },
-        {
-          "x": "esqueleto",
-          "y": "zombi",
-          "n": 3,
-          "junto": 0,
-          "esperado": 0.4748
-        },
-        {
-          "x": "zombi",
-          "y": "vaca",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.2793
-        },
-        {
-          "x": "vaca",
-          "y": "esqueleto",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.2619
-        }
-      ],
       "recorridos": {
         "esqueleto": [
-          9,
-          13,
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3,
-          2
+          2,
+          5,
+          5,
+          5,
+          5,
+          8
         ]
       },
       "derribos": {
         "vaca": [
           [
             [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
               "wood"
             ],
             4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
           ]
         ],
         "zombi": [
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
+            3
           ],
           [
             [
@@ -3694,6 +2739,19 @@
               "wood_sword"
             ],
             3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
           ],
           [
             [],
@@ -3706,101 +2764,95 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.9,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.771,
-        "peso": 2.5
+        "confianza": 0.786,
+        "peso": 3.0
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 430,
-        "media": -0.306
+        "n": 366,
+        "media": -0.339
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 4,
-        "media": -0.194
+        "n": 5,
+        "media": -0.399
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 10,
-        "media": -0.007
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 2,
-        "media": -1.408
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 23,
-        "media": 3.12
+        "n": 3,
+        "media": -0.101
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 4,
-        "media": -0.658
+        "n": 7,
+        "media": 0.0
+      },
+      {
+        "verbo": "COMER",
+        "clase": "vaca",
+        "n": 9,
+        "media": 0.309
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "zombi",
+        "n": 14,
+        "media": -3.032
       },
       {
         "verbo": "USAR",
         "clase": "place_stone",
         "n": 2,
-        "media": -0.022
+        "media": -1.25
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 9,
+        "media": -0.053
       },
       {
         "verbo": "COMER",
-        "clase": "vaca",
-        "n": 12,
-        "media": 3.648
+        "clase": "agua",
+        "n": 33,
+        "media": 0.608
       },
       {
         "verbo": "MOVER",
         "clase": "camino",
         "n": 2,
-        "media": -0.046
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "esqueleto",
-        "n": 2,
-        "media": 0.889
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "zombi",
-        "n": 7,
-        "media": -7.38
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_plant",
-        "n": 2,
         "media": 0.0
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierro",
+        "n": 20,
+        "media": -0.833
       }
     ],
     "previos": [
       {
-        "sujeto": "vaca",
+        "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.5,
-        "peso": 1.5
+        "confianza": 0.659,
+        "peso": 2.5
       },
       {
-        "sujeto": "esqueleto",
+        "sujeto": "vaca",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.499,
+        "peso": 0.75
+      },
+      {
+        "sujeto": "flecha",
         "relacion": "PELIGROSO",
         "confianza": 0.405,
         "peso": 0.5
@@ -3808,58 +2860,70 @@
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 3.0,
+        "confianza": 0.893,
+        "peso": 3.75,
         "demostrada": true
-      },
-      {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.761,
+        "confianza": 0.814,
         "peso": 4.0,
         "demostrada": true
       },
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
+        "confianza": 0.742,
+        "peso": 4.5,
         "demostrada": true
       },
       {
         "sujeto": "place_table",
         "relacion": "UTIL",
-        "confianza": 0.502,
-        "peso": 1.5
+        "confianza": 0.483,
+        "peso": 1.0
       },
       {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.291,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.284,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
+        "sujeto": "pico_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
         "peso": 0.5
       },
       {
         "sujeto": "reto\u00f1o",
         "relacion": "UTIL",
         "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "pico_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "espada_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.253,
         "peso": 0.5
       }
     ],
@@ -3875,7 +2939,7 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 0.576,
+        "confianza": 0.752,
         "exitos": 2,
         "fallos": 0,
         "aparece": [],
@@ -3892,15 +2956,11 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.678,
-        "exitos": 2,
+        "confianza": 0.427,
+        "exitos": 1,
         "fallos": 0,
-        "aparece": [
-          "mesa"
-        ],
-        "requiere_delante": [
-          "hierba"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -3913,9 +2973,9 @@
           "stone": -4
         },
         "fuente": "manual",
-        "confianza": 0.273,
+        "confianza": 0.129,
         "exitos": 1,
-        "fallos": 0,
+        "fallos": 1,
         "aparece": [],
         "requiere_delante": []
       },
@@ -3930,11 +2990,15 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.027,
-        "exitos": 1,
-        "fallos": 2,
-        "aparece": [],
-        "requiere_delante": []
+        "confianza": 0.5,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -3950,7 +3014,7 @@
           "wood_pickaxe": 1
         },
         "fuente": "manual",
-        "confianza": 0.384,
+        "confianza": 0.4,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -3972,7 +3036,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.384,
+        "confianza": 0.72,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4015,7 +3079,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.287,
+        "confianza": 0.72,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4032,8 +3096,8 @@
           "stone": 1
         },
         "fuente": "manual",
-        "confianza": 0.64,
-        "exitos": 4,
+        "confianza": 0.8,
+        "exitos": 7,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -4047,8 +3111,8 @@
           "wood": 1
         },
         "fuente": "experiencia",
-        "confianza": 0.82,
-        "exitos": 4,
+        "confianza": 0.8,
+        "exitos": 2,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -4062,9 +3126,9 @@
           "sapling": 1
         },
         "fuente": "experiencia",
-        "confianza": 0.32,
+        "confianza": 0.82,
         "exitos": 2,
-        "fallos": 5,
+        "fallos": 0,
         "aparece": [],
         "requiere_delante": []
       }
@@ -4073,249 +3137,132 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 14,
-        "sube": 14,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "hambre",
-        "n": 3,
-        "sube": 3,
+        "n": 2,
+        "sube": 2,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 14,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 14,
+        "n": 2,
         "sube": 0,
-        "esperado": 0.0596
+        "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 14,
+        "n": 2,
         "sube": 0,
-        "esperado": 0.0441
+        "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 14,
+        "n": 2,
         "sube": 1,
-        "esperado": 1.3868
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "sed",
-        "n": 3,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cansancio",
-        "n": 3,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "salud",
-        "n": 3,
-        "sube": 0,
-        "esperado": 0.0073
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cobijo",
-        "n": 3,
-        "sube": 0,
-        "esperado": 1.1283
+        "esperado": 0.9783
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
-      "cansancio": 0.0012,
-      "salud": 0.0629,
-      "cobijo": 0.9958
+      "cansancio": 0.0,
+      "salud": 0.0131,
+      "cobijo": 0.0
     },
     "peligros": {
+      "dano": {
+        "zombi": {
+          "n": 6,
+          "media": 22.7754
+        }
+      },
       "dano_golpe": {
         "zombi": {
-          "n": 3,
+          "n": 6.499981249296849,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 19,
-          "eventos": 1
+          "expuestos": 31,
+          "eventos": 2
         },
         "flecha": {
-          "expuestos": 3,
-          "eventos": 0
-        },
-        "esqueleto": {
-          "expuestos": 39,
-          "eventos": 0
+          "expuestos": 2,
+          "eventos": 0.5000187507031514
         }
       },
-      "emision": [
-        {
-          "x": "esqueleto",
-          "y": "flecha",
-          "n": 6,
-          "junto": 5,
-          "esperado": 0.568
-        },
-        {
-          "x": "flecha",
-          "y": "esqueleto",
-          "n": 5,
-          "junto": 0,
-          "esperado": 0.5319
-        },
-        {
-          "x": "vaca",
-          "y": "esqueleto",
-          "n": 3,
-          "junto": 0,
-          "esperado": 0.2897
-        },
-        {
-          "x": "vaca",
-          "y": "flecha",
-          "n": 3,
-          "junto": 1,
-          "esperado": 0.2222
-        }
-      ],
       "recorridos": {
         "esqueleto": [
-          13,
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3,
           2,
-          6
+          5,
+          5,
+          5,
+          5,
+          8
         ]
       },
       "derribos": {
         "vaca": [
           [
             [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
               "wood_pickaxe",
               "wood_sword"
             ],
             2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
           ],
           [
             [],
-            3
+            4
           ],
           [
             [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
               "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
+              "wood_pickaxe"
             ],
             3
           ],
           [
             [
-              "wood"
+              "stone",
+              "wood_pickaxe"
             ],
             3
           ],
           [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
+            [],
             4
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
           ]
         ],
         "zombi": [
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
+            3
           ],
           [
             [
@@ -4324,6 +3271,27 @@
               "wood_sword"
             ],
             3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
           ],
           [
             [],
@@ -4336,77 +3304,83 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.902,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.824,
-        "peso": 2.5
+        "confianza": 0.805,
+        "peso": 3.0
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 343,
-        "media": -0.297
+        "n": 217,
+        "media": -0.299
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 6,
-        "media": -0.065
+        "n": 3,
+        "media": -0.266
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 8,
-        "media": -0.004
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
         "n": 4,
-        "media": -0.352
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 37,
-        "media": 1.828
+        "media": -0.025
       },
       {
         "verbo": "COGER",
         "clase": "piedra",
-        "n": 2,
-        "media": -0.658
+        "n": 3,
+        "media": 0.0
       },
       {
         "verbo": "COMER",
         "clase": "vaca",
-        "n": 13,
-        "media": 2.538
+        "n": 4,
+        "media": 0.309
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 9,
-        "media": -7.706
+        "n": 17,
+        "media": -3.863
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 4,
+        "media": -0.053
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 174,
+        "media": -0.136
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierro",
+        "n": 10,
+        "media": -0.833
       }
     ],
     "previos": [
       {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.617,
+        "peso": 2.5
+      },
+      {
         "sujeto": "vaca",
         "relacion": "NUTRITIVO",
         "confianza": 0.499,
-        "peso": 1.5
+        "peso": 0.75
       },
       {
-        "sujeto": "esqueleto",
+        "sujeto": "flecha",
         "relacion": "PELIGROSO",
         "confianza": 0.405,
         "peso": 0.5
@@ -4414,56 +3388,32 @@
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 3.0,
+        "confianza": 0.893,
+        "peso": 3.75,
         "demostrada": true
-      },
-      {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
       },
       {
         "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.719,
+        "confianza": 0.769,
         "peso": 4.0,
         "demostrada": true
       },
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
+        "confianza": 0.742,
+        "peso": 4.5,
         "demostrada": true
       },
       {
-        "sujeto": "place_table",
-        "relacion": "UTIL",
-        "confianza": 0.5,
-        "peso": 1.5
-      },
-      {
-        "sujeto": "arbol",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.291,
-        "peso": 0.25
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.284,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.5
-      },
-      {
         "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -4481,7 +3431,7 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 0.461,
+        "confianza": 0.602,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4498,16 +3448,11 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.642,
-        "exitos": 3,
-        "fallos": 1,
-        "aparece": [
-          "mesa"
-        ],
-        "requiere_delante": [
-          "arena",
-          "hierba"
-        ]
+        "confianza": 0.342,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -4520,7 +3465,7 @@
           "stone": -4
         },
         "fuente": "manual",
-        "confianza": 0.218,
+        "confianza": 0.103,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4537,11 +3482,15 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.022,
-        "exitos": 1,
-        "fallos": 1,
-        "aparece": [],
-        "requiere_delante": []
+        "confianza": 0.5,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
       },
       {
         "verbo": "USAR",
@@ -4557,7 +3506,7 @@
           "wood_pickaxe": 1
         },
         "fuente": "manual",
-        "confianza": 0.307,
+        "confianza": 0.32,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4579,7 +3528,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.307,
+        "confianza": 0.576,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4622,7 +3571,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.23,
+        "confianza": 0.576,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -4639,8 +3588,8 @@
           "stone": 1
         },
         "fuente": "manual",
-        "confianza": 0.512,
-        "exitos": 2,
+        "confianza": 0.64,
+        "exitos": 3,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -4654,9 +3603,24 @@
           "wood": 1
         },
         "fuente": "experiencia",
-        "confianza": 1.0,
-        "exitos": 6,
+        "confianza": 0.74,
+        "exitos": 2,
         "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "hierba",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "sapling": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 0.556,
+        "exitos": 2,
+        "fallos": 2,
         "aparece": [],
         "requiere_delante": []
       }
@@ -4665,193 +3629,79 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 14,
-        "sube": 14,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "hambre",
-        "n": 3,
-        "sube": 3,
+        "n": 2,
+        "sube": 2,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 14,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 14,
-        "sube": 0,
-        "esperado": 0.0298
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 14,
-        "sube": 0,
-        "esperado": 0.022
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 14,
-        "sube": 0,
-        "esperado": 0.7127
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "sed",
-        "n": 3,
+        "n": 2,
         "sube": 0,
         "esperado": 0.0
       },
       {
-        "clase": "vaca",
-        "necesidad": "cansancio",
-        "n": 3,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
+        "clase": "agua",
         "necesidad": "salud",
-        "n": 3,
+        "n": 2,
         "sube": 0,
-        "esperado": 0.0024
+        "esperado": 0.0513
       },
       {
-        "clase": "vaca",
+        "clase": "agua",
         "necesidad": "cobijo",
-        "n": 3,
-        "sube": 1,
-        "esperado": 1.4568
+        "n": 2,
+        "sube": 0,
+        "esperado": 0.4892
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
-      "cansancio": 0.0,
-      "salud": 0.0349,
-      "cobijo": 0.0
+      "cansancio": 0.0776,
+      "salud": 0.0767,
+      "cobijo": 0.9114
     },
     "peligros": {
-      "dano_golpe": {
+      "dano": {
         "zombi": {
           "n": 5,
+          "media": 31.4412
+        }
+      },
+      "dano_golpe": {
+        "zombi": {
+          "n": 7,
           "media": 22.22
         }
       },
       "tasa": {
         "zombi": {
-          "expuestos": 21,
-          "eventos": 2
-        },
-        "esqueleto": {
-          "expuestos": 19,
-          "eventos": 0
+          "expuestos": 26,
+          "eventos": 3
         }
       },
-      "emision": [
-        {
-          "x": "esqueleto",
-          "y": "flecha",
-          "n": 3,
-          "junto": 2,
-          "esperado": 0.284
-        },
-        {
-          "x": "flecha",
-          "y": "esqueleto",
-          "n": 2,
-          "junto": 0,
-          "esperado": 0.266
-        }
-      ],
       "recorridos": {
         "esqueleto": [
-          13,
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3,
           2,
-          6
+          5,
+          5,
+          5,
+          5,
+          8
         ]
       },
       "derribos": {
         "vaca": [
           [
             [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
               "wood"
             ],
             4
@@ -4859,24 +3709,37 @@
           [
             [
               "sapling",
-              "wood"
+              "wood_pickaxe"
             ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ],
+          [
+            [],
             4
           ],
           [
             [
-              "sapling"
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
             ],
             3
           ],
           [
             [],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
             4
           ]
         ],
@@ -4884,26 +3747,23 @@
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
+            3
           ],
           [
             [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
+            3
           ],
           [
             [
               "stone",
+              "wood",
               "wood_pickaxe",
               "wood_sword"
             ],
@@ -4915,6 +3775,26 @@
           ],
           [
             [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
             5
           ]
         ]
@@ -4924,77 +3804,83 @@
   {
     "proposiciones": [
       {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.849,
-        "peso": 8.5
-      },
-      {
         "sujeto": "zombi",
         "relacion": "PELIGROSO",
-        "confianza": 0.839,
-        "peso": 2.5
-      },
-      {
-        "sujeto": "madera",
-        "relacion": "UTIL",
-        "confianza": 0.786,
-        "peso": 4.0
+        "confianza": 0.871,
+        "peso": 3.5
       }
     ],
     "registros": [
       {
         "verbo": "MOVER",
         "clase": "suelo",
-        "n": 324,
-        "media": -0.32
+        "n": 280,
+        "media": -0.155
       },
       {
         "verbo": "COGER",
         "clase": "arbol",
-        "n": 11,
-        "media": -0.018
+        "n": 3,
+        "media": -0.089
       },
       {
         "verbo": "COGER",
         "clase": "hierba",
-        "n": 10,
-        "media": -0.002
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 6,
-        "media": -0.117
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 22,
-        "media": 2.379
+        "n": 3,
+        "media": -0.017
       },
       {
         "verbo": "COMER",
         "clase": "vaca",
-        "n": 12,
-        "media": 2.195
+        "n": 10,
+        "media": 2.839
       },
       {
         "verbo": "ATACAR",
         "clase": "zombi",
-        "n": 9,
-        "media": -8.363
+        "n": 20,
+        "media": -6.267
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 2,
+        "media": -0.053
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 91,
+        "media": 0.114
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierro",
+        "n": 5,
+        "media": -0.833
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "esqueleto",
+        "n": 3,
+        "media": 3.703
       }
     ],
     "previos": [
       {
-        "sujeto": "vaca",
+        "sujeto": "agua",
         "relacion": "NUTRITIVO",
-        "confianza": 0.475,
-        "peso": 1.5
+        "confianza": 0.626,
+        "peso": 2.5
       },
       {
-        "sujeto": "esqueleto",
+        "sujeto": "vaca",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.497,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "flecha",
         "relacion": "PELIGROSO",
         "confianza": 0.405,
         "peso": 0.5
@@ -5002,43 +3888,32 @@
       {
         "sujeto": "piedra",
         "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 3.0,
+        "confianza": 0.893,
+        "peso": 3.75,
         "demostrada": true
       },
       {
-        "sujeto": "carbon",
+        "sujeto": "madera",
         "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
+        "confianza": 0.715,
+        "peso": 4.0,
+        "demostrada": true
       },
       {
         "sujeto": "place_stone",
         "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
+        "confianza": 0.742,
+        "peso": 4.5,
         "demostrada": true
       },
       {
-        "sujeto": "place_table",
-        "relacion": "UTIL",
-        "confianza": 0.581,
-        "peso": 2.0
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.284,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "mesa",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.253,
-        "peso": 0.5
-      },
-      {
         "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
         "relacion": "UTIL",
         "confianza": 0.405,
         "peso": 0.5
@@ -5056,7 +3931,7 @@
           "stone": -1
         },
         "fuente": "manual",
-        "confianza": 0.369,
+        "confianza": 0.482,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5073,15 +3948,11 @@
           "wood": -2
         },
         "fuente": "manual",
-        "confianza": 0.914,
-        "exitos": 5,
+        "confianza": 0.274,
+        "exitos": 1,
         "fallos": 0,
-        "aparece": [
-          "mesa"
-        ],
-        "requiere_delante": [
-          "hierba"
-        ]
+        "aparece": [],
+        "requiere_delante": []
       },
       {
         "verbo": "USAR",
@@ -5094,7 +3965,7 @@
           "stone": -4
         },
         "fuente": "manual",
-        "confianza": 0.174,
+        "confianza": 0.082,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5111,7 +3982,7 @@
           "sapling": -1
         },
         "fuente": "manual",
-        "confianza": 0.018,
+        "confianza": 0.4,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5131,7 +4002,7 @@
           "wood_pickaxe": 1
         },
         "fuente": "manual",
-        "confianza": 0.246,
+        "confianza": 0.256,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5153,7 +4024,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.246,
+        "confianza": 0.461,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5196,7 +4067,7 @@
           "wood": -1
         },
         "fuente": "manual",
-        "confianza": 0.184,
+        "confianza": 0.461,
         "exitos": 1,
         "fallos": 0,
         "aparece": [],
@@ -5213,8 +4084,1578 @@
           "stone": 1
         },
         "fuente": "manual",
-        "confianza": 0.41,
+        "confianza": 0.512,
         "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "arbol",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "wood": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 0.792,
+        "exitos": 3,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      }
+    ],
+    "satisface": [
+      {
+        "clase": "agua",
+        "necesidad": "sed",
+        "n": 5,
+        "sube": 5,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "hambre",
+        "n": 2,
+        "sube": 2,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "hambre",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cansancio",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "salud",
+        "n": 5,
+        "sube": 0,
+        "esperado": 0.1977
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cobijo",
+        "n": 5,
+        "sube": 1,
+        "esperado": 1.2876
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "sed",
+        "n": 2,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "cansancio",
+        "n": 2,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "salud",
+        "n": 2,
+        "sube": 0,
+        "esperado": 0.0555
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "cobijo",
+        "n": 2,
+        "sube": 0,
+        "esperado": 0.0013
+      }
+    ],
+    "linea_base": {
+      "hambre": 0.0,
+      "sed": 0.0,
+      "cansancio": 0.0,
+      "salud": 0.0425,
+      "cobijo": 0.0
+    },
+    "peligros": {
+      "dano": {
+        "zombi": {
+          "n": 5,
+          "media": 39.2405
+        }
+      },
+      "dano_golpe": {
+        "zombi": {
+          "n": 9,
+          "media": 22.22
+        }
+      },
+      "tasa": {
+        "zombi": {
+          "expuestos": 29,
+          "eventos": 5
+        },
+        "esqueleto": {
+          "expuestos": 19,
+          "eventos": 0
+        }
+      },
+      "emision": [
+        {
+          "x": "vaca",
+          "y": "zombi",
+          "n": 6,
+          "junto": 0,
+          "esperado": 0.8787
+        },
+        {
+          "x": "vaca",
+          "y": "esqueleto",
+          "n": 7,
+          "junto": 1,
+          "esperado": 0.9854
+        },
+        {
+          "x": "esqueleto",
+          "y": "flecha",
+          "n": 5,
+          "junto": 5,
+          "esperado": 0.3492
+        },
+        {
+          "x": "vaca",
+          "y": "flecha",
+          "n": 9,
+          "junto": 1,
+          "esperado": 1.32
+        },
+        {
+          "x": "flecha",
+          "y": "esqueleto",
+          "n": 3,
+          "junto": 0,
+          "esperado": 0.1746
+        },
+        {
+          "x": "flecha",
+          "y": "vaca",
+          "n": 5,
+          "junto": 0,
+          "esperado": 0.3492
+        },
+        {
+          "x": "esqueleto",
+          "y": "vaca",
+          "n": 2,
+          "junto": 0,
+          "esperado": 0.1429
+        },
+        {
+          "x": "zombi",
+          "y": "vaca",
+          "n": 5,
+          "junto": 0,
+          "esperado": 0.9581
+        },
+        {
+          "x": "zombi",
+          "y": "flecha",
+          "n": 3,
+          "junto": 0,
+          "esperado": 0.4635
+        },
+        {
+          "x": "flecha",
+          "y": "zombi",
+          "n": 2,
+          "junto": 1,
+          "esperado": 0.32
+        }
+      ],
+      "recorridos": {
+        "esqueleto": [
+          5,
+          5,
+          5,
+          5,
+          8,
+          3,
+          7,
+          3,
+          3,
+          4
+        ]
+      },
+      "derribos": {
+        "vaca": [
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            1
+          ]
+        ],
+        "zombi": [
+          [
+            [
+              "stone",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "proposiciones": [
+      {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.922,
+        "peso": 9.0
+      },
+      {
+        "sujeto": "zombi",
+        "relacion": "PELIGROSO",
+        "confianza": 0.784,
+        "peso": 3.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "UTIL",
+        "confianza": 0.838,
+        "peso": 4.0
+      },
+      {
+        "sujeto": "madera",
+        "relacion": "UTIL",
+        "confianza": 0.88,
+        "peso": 6.5
+      },
+      {
+        "sujeto": "place_table",
+        "relacion": "UTIL",
+        "confianza": 0.705,
+        "peso": 2.5
+      }
+    ],
+    "registros": [
+      {
+        "verbo": "MOVER",
+        "clase": "suelo",
+        "n": 415,
+        "media": -0.327
+      },
+      {
+        "verbo": "COGER",
+        "clase": "arbol",
+        "n": 14,
+        "media": -0.403
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierba",
+        "n": 2,
+        "media": -0.009
+      },
+      {
+        "verbo": "COMER",
+        "clase": "vaca",
+        "n": 13,
+        "media": 1.519
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "zombi",
+        "n": 10,
+        "media": -6.267
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 5,
+        "media": -0.011
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 63,
+        "media": 1.492
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierro",
+        "n": 2,
+        "media": -0.833
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "esqueleto",
+        "n": 3,
+        "media": 1.234
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_table",
+        "n": 5,
+        "media": 0.0
+      },
+      {
+        "verbo": "COGER",
+        "clase": "piedra",
+        "n": 8,
+        "media": -0.347
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_stone",
+        "n": 2,
+        "media": 0.0
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "arena",
+        "n": 10,
+        "media": -1.111
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "camino",
+        "n": 3,
+        "media": 3.703
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "flecha",
+        "n": 2,
+        "media": -11.11
+      }
+    ],
+    "previos": [
+      {
+        "sujeto": "vaca",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.497,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "flecha",
+        "relacion": "PELIGROSO",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "carbon",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_stone",
+        "relacion": "UTIL",
+        "confianza": 0.697,
+        "peso": 4.5,
+        "demostrada": true
+      },
+      {
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "pico_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "espada_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "pico_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "arbol",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "agua",
+        "relacion": "PELIGROSO",
+        "confianza": 0.494,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "mesa",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "carbon",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "espada_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "horno",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      }
+    ],
+    "requisitos": [
+      {
+        "verbo": "USAR",
+        "objetivo": "place_stone",
+        "requiere_inventario": {
+          "stone": 1
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.586,
+        "exitos": 3,
+        "fallos": 0,
+        "aparece": [
+          "piedra"
+        ],
+        "requiere_delante": [
+          "agua",
+          "arena"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_table",
+        "requiere_inventario": {
+          "wood": 2
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "wood": -2
+        },
+        "fuente": "manual",
+        "confianza": 0.719,
+        "exitos": 6,
+        "fallos": 0,
+        "aparece": [
+          "mesa",
+          "vaca"
+        ],
+        "requiere_delante": [
+          "camino",
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_furnace",
+        "requiere_inventario": {
+          "stone": 4
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": -4
+        },
+        "fuente": "manual",
+        "confianza": 0.166,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [
+          "horno"
+        ],
+        "requiere_delante": [
+          "camino"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_plant",
+        "requiere_inventario": {
+          "sapling": 1
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "sapling": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.42,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_wood_pickaxe",
+        "requiere_inventario": {
+          "wood": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "wood": -1,
+          "wood_pickaxe": 1
+        },
+        "fuente": "manual",
+        "confianza": 0.305,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_stone_pickaxe",
+        "requiere_inventario": {
+          "wood": 1,
+          "stone": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "stone": -1,
+          "stone_pickaxe": 1,
+          "wood": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.469,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_wood_sword",
+        "requiere_inventario": {
+          "wood": 1,
+          "wood_pickaxe": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "wood": -1,
+          "wood_sword": 1
+        },
+        "fuente": "manual",
+        "confianza": 0.264,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_stone_sword",
+        "requiere_inventario": {
+          "wood": 1,
+          "stone": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "stone": -1,
+          "stone_sword": 1,
+          "wood": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.469,
+        "exitos": 2,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": [
+          "camino"
+        ]
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "piedra",
+        "requiere_inventario": {
+          "wood_pickaxe": null
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": 1
+        },
+        "fuente": "manual",
+        "confianza": 1.0,
+        "exitos": 9,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "arbol",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "wood": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 1.0,
+        "exitos": 14,
+        "fallos": 0,
+        "aparece": [
+          "flecha"
+        ],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "hierba",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "sapling": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 0.9,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "carbon",
+        "requiere_inventario": {},
+        "requiere_cerca": [],
+        "efecto": {
+          "coal": 1
+        },
+        "fuente": "experiencia",
+        "confianza": 0.9,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      }
+    ],
+    "satisface": [
+      {
+        "clase": "agua",
+        "necesidad": "sed",
+        "n": 20,
+        "sube": 20,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "hambre",
+        "n": 3,
+        "sube": 3,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "hambre",
+        "n": 20,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cansancio",
+        "n": 20,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "agua",
+        "necesidad": "salud",
+        "n": 20,
+        "sube": 0,
+        "esperado": 0.0791
+      },
+      {
+        "clase": "agua",
+        "necesidad": "cobijo",
+        "n": 20,
+        "sube": 0,
+        "esperado": 0.5728
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "sed",
+        "n": 3,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "cansancio",
+        "n": 3,
+        "sube": 0,
+        "esperado": 0.0
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "salud",
+        "n": 3,
+        "sube": 0,
+        "esperado": 0.0278
+      },
+      {
+        "clase": "vaca",
+        "necesidad": "cobijo",
+        "n": 3,
+        "sube": 1,
+        "esperado": 1.0234
+      }
+    ],
+    "linea_base": {
+      "hambre": 0.0,
+      "sed": 0.0,
+      "cansancio": 0.0,
+      "salud": 0.0,
+      "cobijo": 0.0
+    },
+    "peligros": {
+      "dano": {
+        "zombi": {
+          "n": 4,
+          "media": 30.7302
+        },
+        "flecha": {
+          "n": 5,
+          "media": 4.444
+        }
+      },
+      "dano_golpe": {
+        "zombi": {
+          "n": 6,
+          "media": 22.22
+        }
+      },
+      "tasa": {
+        "zombi": {
+          "expuestos": 25,
+          "eventos": 3
+        },
+        "esqueleto": {
+          "expuestos": 39,
+          "eventos": 0
+        },
+        "flecha": {
+          "expuestos": 10,
+          "eventos": 1
+        }
+      },
+      "emision": [
+        {
+          "x": "vaca",
+          "y": "zombi",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.6394
+        },
+        {
+          "x": "vaca",
+          "y": "esqueleto",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.5562
+        },
+        {
+          "x": "esqueleto",
+          "y": "flecha",
+          "n": 6,
+          "junto": 6,
+          "esperado": 0.4444
+        },
+        {
+          "x": "vaca",
+          "y": "flecha",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.66
+        },
+        {
+          "x": "flecha",
+          "y": "esqueleto",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.3254
+        },
+        {
+          "x": "flecha",
+          "y": "vaca",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.3333
+        },
+        {
+          "x": "zombi",
+          "y": "vaca",
+          "n": 5,
+          "junto": 0,
+          "esperado": 0.9184
+        },
+        {
+          "x": "zombi",
+          "y": "flecha",
+          "n": 19,
+          "junto": 7,
+          "esperado": 3.6603
+        },
+        {
+          "x": "esqueleto",
+          "y": "zombi",
+          "n": 2,
+          "junto": 0,
+          "esperado": 0.1111
+        },
+        {
+          "x": "zombi",
+          "y": "esqueleto",
+          "n": 2,
+          "junto": 1,
+          "esperado": 0.1587
+        }
+      ],
+      "recorridos": {
+        "esqueleto": [
+          8,
+          3,
+          7,
+          3,
+          3,
+          4,
+          2,
+          5,
+          2,
+          7
+        ],
+        "zombi": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "derribos": {
+        "vaca": [
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            1
+          ],
+          [
+            [
+              "sapling"
+            ],
+            3
+          ],
+          [
+            [
+              "wood"
+            ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ]
+        ],
+        "zombi": [
+          [
+            [
+              "stone",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ]
+        ],
+        "flecha": [
+          [
+            [
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            1
+          ],
+          [
+            [
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "proposiciones": [
+      {
+        "sujeto": "agua",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.856,
+        "peso": 9.0
+      },
+      {
+        "sujeto": "zombi",
+        "relacion": "PELIGROSO",
+        "confianza": 0.742,
+        "peso": 3.5
+      },
+      {
+        "sujeto": "madera",
+        "relacion": "UTIL",
+        "confianza": 0.848,
+        "peso": 6.5
+      }
+    ],
+    "registros": [
+      {
+        "verbo": "MOVER",
+        "clase": "suelo",
+        "n": 288,
+        "media": -0.341
+      },
+      {
+        "verbo": "COGER",
+        "clase": "arbol",
+        "n": 11,
+        "media": -0.004
+      },
+      {
+        "verbo": "COGER",
+        "clase": "hierba",
+        "n": 6,
+        "media": -0.927
+      },
+      {
+        "verbo": "COMER",
+        "clase": "vaca",
+        "n": 12,
+        "media": 1.685
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "zombi",
+        "n": 10,
+        "media": -5.356
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "hierba",
+        "n": 2,
+        "media": -0.011
+      },
+      {
+        "verbo": "COMER",
+        "clase": "agua",
+        "n": 35,
+        "media": 1.956
+      },
+      {
+        "verbo": "ATACAR",
+        "clase": "esqueleto",
+        "n": 4,
+        "media": 0.308
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_table",
+        "n": 4,
+        "media": 0.0
+      },
+      {
+        "verbo": "COGER",
+        "clase": "piedra",
+        "n": 4,
+        "media": -0.347
+      },
+      {
+        "verbo": "MOVER",
+        "clase": "arena",
+        "n": 5,
+        "media": -1.111
+      },
+      {
+        "verbo": "USAR",
+        "clase": "place_plant",
+        "n": 2,
+        "media": 0.0
+      }
+    ],
+    "previos": [
+      {
+        "sujeto": "vaca",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.496,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "flecha",
+        "relacion": "PELIGROSO",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "UTIL",
+        "confianza": 0.838,
+        "peso": 4.0,
+        "demostrada": true
+      },
+      {
+        "sujeto": "carbon",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_table",
+        "relacion": "UTIL",
+        "confianza": 0.7,
+        "peso": 2.5,
+        "demostrada": true
+      },
+      {
+        "sujeto": "place_stone",
+        "relacion": "UTIL",
+        "confianza": 0.697,
+        "peso": 4.5,
+        "demostrada": true
+      },
+      {
+        "sujeto": "reto\u00f1o",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_plant",
+        "relacion": "UTIL",
+        "confianza": 0.465,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "pico_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "espada_madera",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "place_furnace",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "pico_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "arbol",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.25
+      },
+      {
+        "sujeto": "agua",
+        "relacion": "PELIGROSO",
+        "confianza": 0.494,
+        "peso": 1.0
+      },
+      {
+        "sujeto": "mesa",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "carbon",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "espada_piedra",
+        "relacion": "UTIL",
+        "confianza": 0.405,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "piedra",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      },
+      {
+        "sujeto": "horno",
+        "relacion": "NUTRITIVO",
+        "confianza": 0.16,
+        "peso": 0.5
+      }
+    ],
+    "requisitos": [
+      {
+        "verbo": "USAR",
+        "objetivo": "place_stone",
+        "requiere_inventario": {
+          "stone": 1
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.469,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_table",
+        "requiere_inventario": {
+          "wood": 2
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "wood": -2
+        },
+        "fuente": "manual",
+        "confianza": 0.775,
+        "exitos": 5,
+        "fallos": 0,
+        "aparece": [
+          "mesa"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_furnace",
+        "requiere_inventario": {
+          "stone": 4
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": -4
+        },
+        "fuente": "manual",
+        "confianza": 0.133,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "place_plant",
+        "requiere_inventario": {
+          "sapling": 1
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "sapling": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.336,
+        "exitos": 2,
+        "fallos": 1,
+        "aparece": [
+          "planta"
+        ],
+        "requiere_delante": [
+          "hierba"
+        ]
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_wood_pickaxe",
+        "requiere_inventario": {
+          "wood": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "wood": -1,
+          "wood_pickaxe": 1
+        },
+        "fuente": "manual",
+        "confianza": 0.244,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_stone_pickaxe",
+        "requiere_inventario": {
+          "wood": 1,
+          "stone": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "stone": -1,
+          "stone_pickaxe": 1,
+          "wood": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.375,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_wood_sword",
+        "requiere_inventario": {
+          "wood": 1,
+          "wood_pickaxe": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "wood": -1,
+          "wood_sword": 1
+        },
+        "fuente": "manual",
+        "confianza": 0.211,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "USAR",
+        "objetivo": "make_stone_sword",
+        "requiere_inventario": {
+          "wood": 1,
+          "stone": 1
+        },
+        "requiere_cerca": [
+          "mesa"
+        ],
+        "efecto": {
+          "stone": -1,
+          "stone_sword": 1,
+          "wood": -1
+        },
+        "fuente": "manual",
+        "confianza": 0.375,
+        "exitos": 1,
+        "fallos": 0,
+        "aparece": [],
+        "requiere_delante": []
+      },
+      {
+        "verbo": "COGER",
+        "objetivo": "piedra",
+        "requiere_inventario": {
+          "wood_pickaxe": null
+        },
+        "requiere_cerca": [],
+        "efecto": {
+          "stone": 1
+        },
+        "fuente": "manual",
+        "confianza": 0.8,
+        "exitos": 4,
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
@@ -5233,571 +5674,6 @@
         "fallos": 0,
         "aparece": [],
         "requiere_delante": []
-      }
-    ],
-    "satisface": [
-      {
-        "clase": "agua",
-        "necesidad": "sed",
-        "n": 11,
-        "sube": 11,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "hambre",
-        "n": 2,
-        "sube": 2,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 11,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 11,
-        "sube": 0,
-        "esperado": 0.0149
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 11,
-        "sube": 0,
-        "esperado": 0.011
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 11,
-        "sube": 2,
-        "esperado": 2.6415
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "sed",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cansancio",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "salud",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.0008
-      },
-      {
-        "clase": "vaca",
-        "necesidad": "cobijo",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.5061
-      }
-    ],
-    "linea_base": {
-      "hambre": 0.0,
-      "sed": 0.0,
-      "cansancio": 0.0,
-      "salud": 0.0,
-      "cobijo": 0.0
-    },
-    "peligros": {
-      "dano_golpe": {
-        "zombi": {
-          "n": 6,
-          "media": 22.22
-        }
-      },
-      "tasa": {
-        "zombi": {
-          "expuestos": 22,
-          "eventos": 4
-        },
-        "esqueleto": {
-          "expuestos": 9,
-          "eventos": 0
-        }
-      },
-      "recorridos": {
-        "esqueleto": [
-          13,
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3,
-          2,
-          6
-        ]
-      },
-      "derribos": {
-        "vaca": [
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "proposiciones": [
-      {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.873,
-        "peso": 8.5
-      },
-      {
-        "sujeto": "zombi",
-        "relacion": "PELIGROSO",
-        "confianza": 0.769,
-        "peso": 2.5
-      }
-    ],
-    "registros": [
-      {
-        "verbo": "MOVER",
-        "clase": "suelo",
-        "n": 353,
-        "media": -0.304
-      },
-      {
-        "verbo": "COGER",
-        "clase": "arbol",
-        "n": 6,
-        "media": -0.015
-      },
-      {
-        "verbo": "COGER",
-        "clase": "hierba",
-        "n": 6,
-        "media": -0.002
-      },
-      {
-        "verbo": "USAR",
-        "clase": "place_table",
-        "n": 3,
-        "media": -0.117
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 17,
-        "media": 3.337
-      },
-      {
-        "verbo": "COMER",
-        "clase": "vaca",
-        "n": 14,
-        "media": 0.544
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "zombi",
-        "n": 9,
-        "media": -6.186
-      }
-    ],
-    "previos": [
-      {
-        "sujeto": "vaca",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.457,
-        "peso": 1.5
-      },
-      {
-        "sujeto": "esqueleto",
-        "relacion": "PELIGROSO",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 1.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
-      },
-      {
-        "sujeto": "madera",
-        "relacion": "UTIL",
-        "confianza": 0.775,
-        "peso": 4.0,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_stone",
-        "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_table",
-        "relacion": "UTIL",
-        "confianza": 0.581,
-        "peso": 2.0
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.295,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "reto\u00f1o",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      }
-    ],
-    "requisitos": [
-      {
-        "verbo": "USAR",
-        "objetivo": "place_stone",
-        "requiere_inventario": {
-          "stone": 1
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.295,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_table",
-        "requiere_inventario": {
-          "wood": 2
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "wood": -2
-        },
-        "fuente": "manual",
-        "confianza": 0.731,
-        "exitos": 2,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_furnace",
-        "requiere_inventario": {
-          "stone": 4
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": -4
-        },
-        "fuente": "manual",
-        "confianza": 0.139,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_plant",
-        "requiere_inventario": {
-          "sapling": 1
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "sapling": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.014,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_wood_pickaxe",
-        "requiere_inventario": {
-          "wood": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "wood": -1,
-          "wood_pickaxe": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.197,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.197,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_wood_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "wood_pickaxe": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "wood": -1,
-          "wood_sword": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.164,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.147,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "COGER",
-        "objetivo": "piedra",
-        "requiere_inventario": {
-          "wood_pickaxe": null
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.328,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "COGER",
-        "objetivo": "arbol",
-        "requiere_inventario": {},
-        "requiere_cerca": [],
-        "efecto": {
-          "wood": 1
-        },
-        "fuente": "experiencia",
-        "confianza": 0.9,
-        "exitos": 6,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
       },
       {
         "verbo": "COGER",
@@ -5808,9 +5684,9 @@
           "sapling": 1
         },
         "fuente": "experiencia",
-        "confianza": 0.9,
-        "exitos": 1,
-        "fallos": 0,
+        "confianza": 0.42,
+        "exitos": 2,
+        "fallos": 4,
         "aparece": [],
         "requiere_delante": []
       }
@@ -5819,82 +5695,92 @@
       {
         "clase": "agua",
         "necesidad": "sed",
-        "n": 11,
-        "sube": 11,
+        "n": 14,
+        "sube": 14,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "hambre",
-        "n": 2,
-        "sube": 2,
+        "n": 3,
+        "sube": 3,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "hambre",
-        "n": 11,
+        "n": 14,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "cansancio",
-        "n": 11,
+        "n": 14,
         "sube": 0,
-        "esperado": 0.0068
+        "esperado": 0.0
       },
       {
         "clase": "agua",
         "necesidad": "salud",
-        "n": 11,
+        "n": 14,
         "sube": 0,
-        "esperado": 0.005
+        "esperado": 0.2828
       },
       {
         "clase": "agua",
         "necesidad": "cobijo",
-        "n": 11,
+        "n": 14,
         "sube": 1,
-        "esperado": 1.6272
+        "esperado": 1.4964
       },
       {
         "clase": "vaca",
         "necesidad": "sed",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "cansancio",
-        "n": 2,
+        "n": 3,
         "sube": 0,
         "esperado": 0.0
       },
       {
         "clase": "vaca",
         "necesidad": "salud",
-        "n": 2,
+        "n": 3,
         "sube": 0,
-        "esperado": 0.0004
+        "esperado": 0.0901
       },
       {
         "clase": "vaca",
         "necesidad": "cobijo",
-        "n": 2,
-        "sube": 0,
-        "esperado": 0.7367
+        "n": 3,
+        "sube": 1,
+        "esperado": 1.7329
       }
     ],
     "linea_base": {
       "hambre": 0.0,
       "sed": 0.0,
       "cansancio": 0.0,
-      "salud": 0.0656,
-      "cobijo": 0.9852
+      "salud": 0.0107,
+      "cobijo": 0.0012
     },
     "peligros": {
+      "dano": {
+        "zombi": {
+          "n": 3,
+          "media": 35.3001
+        },
+        "flecha": {
+          "n": 2,
+          "media": 4.444
+        }
+      },
       "dano_golpe": {
         "zombi": {
           "n": 5,
@@ -5903,575 +5789,168 @@
       },
       "tasa": {
         "zombi": {
-          "expuestos": 16,
-          "eventos": 3
+          "expuestos": 17,
+          "eventos": 2
         },
         "esqueleto": {
-          "expuestos": 4,
+          "expuestos": 27,
+          "eventos": 0
+        },
+        "flecha": {
+          "expuestos": 5,
           "eventos": 0
         }
       },
-      "recorridos": {
-        "esqueleto": [
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
-          3,
-          2,
-          6,
-          4
-        ]
-      },
-      "derribos": {
-        "vaca": [
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            1
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            5
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            5
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "proposiciones": [],
-    "registros": [
-      {
-        "verbo": "MOVER",
-        "clase": "suelo",
-        "n": 176,
-        "media": -0.304
-      },
-      {
-        "verbo": "COGER",
-        "clase": "arbol",
-        "n": 3,
-        "media": -0.015
-      },
-      {
-        "verbo": "COGER",
-        "clase": "hierba",
-        "n": 4,
-        "media": -0.002
-      },
-      {
-        "verbo": "COMER",
-        "clase": "agua",
-        "n": 8,
-        "media": 3.337
-      },
-      {
-        "verbo": "COMER",
-        "clase": "vaca",
-        "n": 7,
-        "media": 0.544
-      },
-      {
-        "verbo": "ATACAR",
-        "clase": "zombi",
-        "n": 4,
-        "media": -6.186
-      }
-    ],
-    "previos": [
-      {
-        "sujeto": "agua",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.873,
-        "peso": 8.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "vaca",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.457,
-        "peso": 1.5
-      },
-      {
-        "sujeto": "zombi",
-        "relacion": "PELIGROSO",
-        "confianza": 0.769,
-        "peso": 2.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "esqueleto",
-        "relacion": "PELIGROSO",
-        "confianza": 0.405,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "UTIL",
-        "confianza": 0.903,
-        "peso": 1.5,
-        "demostrada": true
-      },
-      {
-        "sujeto": "carbon",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.25
-      },
-      {
-        "sujeto": "madera",
-        "relacion": "UTIL",
-        "confianza": 0.775,
-        "peso": 4.0,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_stone",
-        "relacion": "UTIL",
-        "confianza": 0.784,
-        "peso": 9.0,
-        "demostrada": true
-      },
-      {
-        "sujeto": "place_table",
-        "relacion": "UTIL",
-        "confianza": 0.581,
-        "peso": 2.0
-      },
-      {
-        "sujeto": "piedra",
-        "relacion": "NUTRITIVO",
-        "confianza": 0.295,
-        "peso": 0.5
-      },
-      {
-        "sujeto": "reto\u00f1o",
-        "relacion": "UTIL",
-        "confianza": 0.405,
-        "peso": 0.5
-      }
-    ],
-    "requisitos": [
-      {
-        "verbo": "USAR",
-        "objetivo": "place_stone",
-        "requiere_inventario": {
-          "stone": 1
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.236,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_table",
-        "requiere_inventario": {
-          "wood": 2
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "wood": -2
-        },
-        "fuente": "manual",
-        "confianza": 0.585,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_furnace",
-        "requiere_inventario": {
-          "stone": 4
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": -4
-        },
-        "fuente": "manual",
-        "confianza": 0.111,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "place_plant",
-        "requiere_inventario": {
-          "sapling": 1
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "sapling": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.011,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_wood_pickaxe",
-        "requiere_inventario": {
-          "wood": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "wood": -1,
-          "wood_pickaxe": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.158,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_pickaxe",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_pickaxe": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.158,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_wood_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "wood_pickaxe": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "wood": -1,
-          "wood_sword": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.131,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "USAR",
-        "objetivo": "make_stone_sword",
-        "requiere_inventario": {
-          "wood": 1,
-          "stone": 1
-        },
-        "requiere_cerca": [
-          "mesa"
-        ],
-        "efecto": {
-          "stone": -1,
-          "stone_sword": 1,
-          "wood": -1
-        },
-        "fuente": "manual",
-        "confianza": 0.118,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "COGER",
-        "objetivo": "piedra",
-        "requiere_inventario": {
-          "wood_pickaxe": null
-        },
-        "requiere_cerca": [],
-        "efecto": {
-          "stone": 1
-        },
-        "fuente": "manual",
-        "confianza": 0.262,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      },
-      {
-        "verbo": "COGER",
-        "objetivo": "arbol",
-        "requiere_inventario": {},
-        "requiere_cerca": [],
-        "efecto": {
-          "wood": 1
-        },
-        "fuente": "experiencia",
-        "confianza": 0.72,
-        "exitos": 1,
-        "fallos": 0,
-        "aparece": [],
-        "requiere_delante": []
-      }
-    ],
-    "satisface": [
-      {
-        "clase": "agua",
-        "necesidad": "sed",
-        "n": 5,
-        "sube": 5,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "hambre",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cansancio",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0031
-      },
-      {
-        "clase": "agua",
-        "necesidad": "salud",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.0023
-      },
-      {
-        "clase": "agua",
-        "necesidad": "cobijo",
-        "n": 5,
-        "sube": 0,
-        "esperado": 0.7396
-      }
-    ],
-    "linea_base": {
-      "hambre": 0.0,
-      "sed": 0.0,
-      "cansancio": 0.0,
-      "salud": 0.0,
-      "cobijo": 1.0
-    },
-    "peligros": {
-      "dano_golpe": {
-        "zombi": {
+      "emision": [
+        {
+          "x": "vaca",
+          "y": "zombi",
           "n": 2,
-          "media": 22.22
-        }
-      },
-      "tasa": {
-        "zombi": {
-          "expuestos": 8,
-          "eventos": 1
+          "junto": 0,
+          "esperado": 0.3197
         },
-        "esqueleto": {
-          "expuestos": 2,
-          "eventos": 0
+        {
+          "x": "vaca",
+          "y": "esqueleto",
+          "n": 4,
+          "junto": 0,
+          "esperado": 0.421
+        },
+        {
+          "x": "esqueleto",
+          "y": "flecha",
+          "n": 4,
+          "junto": 4,
+          "esperado": 0.3016
+        },
+        {
+          "x": "vaca",
+          "y": "flecha",
+          "n": 2,
+          "junto": 0,
+          "esperado": 0.33
+        },
+        {
+          "x": "flecha",
+          "y": "esqueleto",
+          "n": 3,
+          "junto": 0,
+          "esperado": 0.2421
+        },
+        {
+          "x": "flecha",
+          "y": "vaca",
+          "n": 2,
+          "junto": 0,
+          "esperado": 0.1666
+        },
+        {
+          "x": "zombi",
+          "y": "vaca",
+          "n": 2,
+          "junto": 0,
+          "esperado": 0.4592
+        },
+        {
+          "x": "zombi",
+          "y": "flecha",
+          "n": 9,
+          "junto": 3,
+          "esperado": 1.8301
         }
-      },
+      ],
       "recorridos": {
         "esqueleto": [
-          12,
-          8,
-          6,
-          6,
-          6,
-          6,
           3,
+          7,
+          3,
+          3,
+          4,
           2,
-          6,
-          4
+          5,
+          2,
+          7,
+          2
+        ],
+        "zombi": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
         ]
       },
       "derribos": {
         "vaca": [
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "sapling",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            2
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe"
+            ],
+            3
+          ],
+          [
+            [],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [
+              "wood"
+            ],
+            1
+          ],
+          [
+            [
+              "sapling"
+            ],
+            3
+          ],
+          [
+            [
+              "wood"
+            ],
+            3
+          ],
           [
             [
               "wood_pickaxe",
@@ -6481,9 +5960,93 @@
           ],
           [
             [
+              "sapling",
+              "wood"
+            ],
+            3
+          ],
+          [
+            [
+              "sapling",
+              "wood"
+            ],
+            3
+          ]
+        ],
+        "zombi": [
+          [
+            [
               "stone",
-              "stone_pickaxe",
-              "stone_sword",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [
+              "stone",
+              "wood",
+              "wood_pickaxe",
+              "wood_sword"
+            ],
+            3
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            5
+          ],
+          [
+            [
+              "wood"
+            ],
+            4
+          ],
+          [
+            [],
+            5
+          ]
+        ],
+        "flecha": [
+          [
+            [
               "wood",
               "wood_pickaxe",
               "wood_sword"
@@ -6491,150 +6054,12 @@
             1
           ],
           [
-            [],
-            3
-          ],
-          [
-            [
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
             [
               "wood",
               "wood_pickaxe",
               "wood_sword"
             ],
-            2
-          ],
-          [
-            [
-              "coal",
-              "stone",
-              "wood",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
-          ],
-          [
-            [],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            4
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "wood"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling"
-            ],
-            3
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            5
-          ]
-        ],
-        "zombi": [
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "stone_pickaxe",
-              "stone_sword",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            2
-          ],
-          [
-            [
-              "stone",
-              "wood_pickaxe",
-              "wood_sword"
-            ],
-            3
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [],
-            5
-          ],
-          [
-            [
-              "sapling",
-              "wood"
-            ],
-            5
+            1
           ]
         ]
       }
