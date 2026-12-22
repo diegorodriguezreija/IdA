@@ -259,11 +259,12 @@ def test_locomocion_desconocida_o_incompleta() -> None:
 # --- lo que el organismo no lee ---------------------------------------------------------------------------------------
 
 def test_el_diagnostico_solo_lo_leen_las_herramientas() -> None:
-    """Ningún módulo de ``ida`` fuera del adaptador de MiniGrid llama a ``diagnostico()`` ni lee la recompensa del
-    entorno: son solo para medir (``herramientas/evaluar_minigrid.py``)."""
+    """Ningún módulo de ``ida`` fuera de los adaptadores de MiniGrid y MiniHack llama a ``diagnostico()`` ni lee la
+    recompensa del entorno: son solo para medir (``herramientas/evaluar_minigrid.py`` y
+    ``herramientas/evaluar_minihack.py``)."""
     patron = re.compile(r"\.diagnostico\(\)|\.recompensa\b")
     culpables = [str(p.relative_to(RAIZ)) for p in (RAIZ / "ida").rglob("*.py")
-                 if "minigrid" not in p.parts and patron.search(p.read_text(encoding="utf-8"))]
+                 if not ({"minigrid", "minihack"} & set(p.parts)) and patron.search(p.read_text(encoding="utf-8"))]
     assert culpables == []
     assert "diagnostico()" in (RAIZ / "herramientas" / "evaluar_minigrid.py").read_text(encoding="utf-8")
 

@@ -88,6 +88,18 @@ def test_observacion_en_bruto(room):
     assert type(room.registro().cuerpo) is Cuadricula
 
 
+def test_observacion_y_efecto_sin_recompensa(room):
+    """La recompensa del entorno solo va al diagnóstico: ni la Observación ni el Efecto la llevan."""
+    room.reiniciar(31)
+    obs = room.observar()
+    ef = room.ejecutar_primitivas(["move_right"])
+    obs2 = room.observar()
+    for o in (obs, obs2):
+        assert "recompensa" not in vars(o) and "recompensa" not in str(o.cuerpo)
+        assert all("recompensa" not in e.rasgos and "recompensa" not in e.datos for e in o.entidades)
+    assert "recompensa" not in vars(ef) and "recompensa" not in str(ef.medidas) and "recompensa" not in ef.delta
+
+
 def test_keyroom_coger_y_usar(keyroom):
     """COGER la llave ([mover hacia ella] + [do]) y USAR la puerta ([apply]) en un nivel con la llave y la puerta a la
     vista desde el nacimiento."""
