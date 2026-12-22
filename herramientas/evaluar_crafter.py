@@ -77,6 +77,7 @@ from ida.nucleo.linaje import Arquetipo, Linaje  # noqa: E402
 from ida.nucleo.memoria import Memoria  # noqa: E402
 from ida.nucleo.mundo import Alta, Registro  # noqa: E402
 from ida.nucleo.persistencia import Persistencia  # noqa: E402
+from ida.nucleo.vocabulario import Verbo  # noqa: E402
 from ida.mundos import cargar  # noqa: E402
 from ida.sistemas import crear_sistemas  # noqa: E402
 from ida.telemetria.constantes import Constantes, resumir  # noqa: E402
@@ -246,12 +247,50 @@ class DiagnosticosCrafter:
         if self.registrar_recinto:
             self._recinto(onda)
 
+    @staticmethod
+    def _coords_objetivo(objetivo: str) -> Optional[Tuple[int, int]]:
+        m = re.search(r"_(-?\d+)_(-?\d+)$", objetivo)
+        if m is None:
+            return None
+        return (int(m.group(1)), int(m.group(2)))
+
+    def _apertura_real(self, carga: Dict[str, Any], a_win: Any) -> Optional[str]:
+        """Devuelve ``"romper_pared"`` o ``"salir_hueco"`` si ``a_win`` es una apertura real del recinto en este
+        latido (estando ``dentro == True``); ``None`` en caso contrario."""
+        if not bool(carga.get("dentro", False)) or a_win is None or not bool(a_win.carga.get("exito", True)):
+            return None
+        verbo = a_win.carga.get("verbo")
+        objetivo = str(a_win.carga.get("objetivo", ""))
+        interior = {
+            (int(p[0]), int(p[1]))
+            for p in (carga.get("interior") or ())
+            if isinstance(p, (list, tuple)) and len(p) == 2
+        }
+        if verbo in (Verbo.COGER, "coger"):
+            abrir_objs = {
+                str(op.get("objetivo", ""))
+                for op in (carga.get("abrir") or ())
+                if isinstance(op, dict) and op.get("verbo") in (Verbo.COGER, "coger") and op.get("objetivo")
+            }
+            if objetivo and objetivo in abrir_objs:
+                return "romper_pared"
+            coords = self._coords_objetivo(objetivo)
+            if coords is not None and interior and coords not in interior:
+                if any(abs(coords[0] - ix) + abs(coords[1] - iy) == 1 for ix, iy in interior):
+                    return "romper_pared"
+            return None
+        if verbo in (Verbo.MOVER, "mover") and interior:
+            pos = self._pos()
+            if pos not in interior:
+                return "salir_hueco"
+        return None
+
     def _recinto(self, onda: Any) -> None:
-        """Registro de solo lectura del estado de ``Recinto`` y salidas (encargo 55)."""
+        """Registro de solo lectura del estado de ``Recinto`` y aperturas reales (encargos 55 y 62)."""
         t = int(self.m.t)
         r = onda.ef("Recinto").get("recinto")
         carga = r.carga if r is not None else {}
-        dentro = bool(carga.get("dentro", False))
+        dentro = bool(carga.get("dentro", False)) if r is not None else False
         coste = carga.get("coste")
         requiere = carga.get("requiere") or {}
         if self._rec_primer_plan is None and (carga.get("accion") is not None or bool(requiere)):
@@ -261,20 +300,23 @@ class DiagnosticosCrafter:
             inv = getattr(getattr(self.m, "jugador", None), "inventory", {}) or {}
             self._rec_piedras_150 = int(inv.get("stone", 0))
             self._rec_sitio_15_atardecer = coste is not None and float(coste) <= 15.0
+        if r is None:
+            return
         if dentro:
             self._rec_ultimo_pendiente = 0
         elif requiere:
             self._rec_ultimo_pendiente = sum(int(v) for v in requiere.values())
         elif coste is not None:
             self._rec_ultimo_pendiente = max(1, int(round(float(coste))))
-        if self._rec_dentro_prev and not dentro:
+        a_win = onda.reactiva.ef.get("Accion", {}).get("Accion")
+        tipo_apertura = self._apertura_real(carga, a_win)
+        if tipo_apertura is not None:
             amb = onda.ev("Ambiente").get("ambiente")
             luz = float(amb.carga["luz"]) if (amb is not None and "luz" in amb.carga) else None
             al = onda.ev("Supervivencia").get("alarma")
             peligro = float(al.carga["peligro"]) if al is not None else 0.0
-            a_win = onda.reactiva.ef.get("Accion", {}).get("Accion")
             origen = (a_win.carga.get("origen") or {}) if a_win is not None else {}
-            estrategia = str(origen.get("estrategia", ""))
+            estrategia = str(origen.get("estrategia", "")) if isinstance(origen, dict) else ""
             motivo = str(a_win.carga.get("motivo", "")) if a_win is not None else ""
             imp_ef = onda.ef("Impulso")
             defs_fuera = [
@@ -285,6 +327,7 @@ class DiagnosticosCrafter:
             deficit_max = max(defs_fuera) if defs_fuera else 0.0
             self._rec_salidas.append({
                 "paso": t,
+                "tipo": tipo_apertura,
                 "luz": round(luz, 4) if luz is not None else None,
                 "peligro_exterior": round(peligro, 4),
                 "deficit_max": round(deficit_max, 4),

@@ -164,8 +164,8 @@ def test_registro_recinto_identidad_apagado_y_encendido() -> None:
 
 
 def test_registro_recinto_lee_pieza_en_ef() -> None:
-    """``DiagnosticosCrafter._recinto`` debe leer ``Recinto`` de ``onda.ef`` (donde ``Recinto``
-    la registra), no de ``onda.ev``."""
+    """``DiagnosticosCrafter._recinto`` lee ``Recinto`` de ``onda.ef`` y registra una apertura real
+    cuando, estando dentro, la acción ganadora rompe una pared del recinto."""
     import sys
     from pathlib import Path
     from types import SimpleNamespace
@@ -180,18 +180,40 @@ def test_registro_recinto_lee_pieza_en_ef() -> None:
     diag = DiagnosticosCrafter(org, m, registrar_recinto=True)
 
     onda1 = Onda(ciclo=50, amplitud_max=10, frecuencia_ms=1000.0)
-    onda1.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "coste": 0.0, "requiere": {"piedra": 1}}))
+    onda1.registrar(
+        "Recinto",
+        Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "interior": [(0, 0)], "coste": 0.0, "requiere": {"piedra": 1}}),
+    )
     diag._recinto(onda1)
 
     m.t = 60
     onda2 = Onda(ciclo=60, amplitud_max=10, frecuencia_ms=1000.0)
     onda2.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.40}))
-    onda2.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": False, "coste": 4.0, "requiere": {}}))
+    onda2.registrar(
+        "Recinto",
+        Pieza(
+            id="recinto",
+            tipo="Recinto",
+            carga={
+                "dentro": True,
+                "interior": [(0, 0)],
+                "coste": 0.0,
+                "abrir": [{"verbo": Verbo.COGER, "objetivo": "piedra_1_0", "clase": "piedra"}],
+                "requiere": {},
+            },
+        ),
+    )
     onda2.reactiva.ef["Accion"] = {
         "Accion": Pieza(
             id="Accion",
             tipo="Accion",
-            carga={"verbo": Verbo.COGER, "objetivo": "piedra_1_0", "motivo": "metas: collect_stone", "origen": {"estrategia": "S3:perseguir_metas"}},
+            carga={
+                "verbo": Verbo.COGER,
+                "objetivo": "piedra_1_0",
+                "exito": True,
+                "motivo": "metas: collect_stone",
+                "origen": {"estrategia": "S3:perseguir_metas"},
+            },
         )
     }
     onda2.reactiva.ef["Impulso"] = {
@@ -204,10 +226,92 @@ def test_registro_recinto_lee_pieza_en_ef() -> None:
     assert rec["primer_plan_paso"] == 50
     assert len(rec["salidas_recinto"]) == 1
     assert rec["salidas_recinto"][0]["paso"] == 60
+    assert rec["salidas_recinto"][0]["tipo"] == "romper_pared"
     assert rec["salidas_recinto"][0]["luz"] == 0.4
     assert rec["salidas_recinto"][0]["deficit_max"] == 0.55
     assert rec["salidas_recinto"][0]["estrategia"] == "S3:perseguir_metas"
     assert rec["salidas_recinto"][0]["motivo"] == "metas: collect_stone"
+
+
+def test_registro_recinto_solo_cuenta_aperturas_reales() -> None:
+    """No cuenta cambios de ``dentro`` sin apertura real (latido dormido sin ``Recinto``,
+    ``sin candidatos``, ``Proteger`` cerrando, o ``COGER`` fallido); sí cuenta romper una pared
+    del recinto y salir por un hueco."""
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    raiz = Path(__file__).resolve().parents[1]
+    if str(raiz) not in sys.path:
+        sys.path.insert(0, str(raiz))
+    from herramientas.evaluar_crafter import DiagnosticosCrafter
+
+    m = SimpleNamespace(t=160, jugador=SimpleNamespace(pos=(5, 5), inventory={"stone": 2}))
+    org = SimpleNamespace(perfil=SimpleNamespace(necesidades=()))
+    diag = DiagnosticosCrafter(org, m, registrar_recinto=True)
+
+    def _accion(verbo: Verbo, objetivo: str, exito: bool, motivo: str, estrategia: str = "") -> dict[str, Pieza]:
+        carga: dict[str, object] = {"verbo": verbo, "objetivo": objetivo, "exito": exito, "motivo": motivo}
+        if estrategia:
+            carga["origen"] = {"estrategia": estrategia}
+        return {"Accion": Pieza(id="Accion", tipo="Accion", carga=carga)}
+
+    # 1. Dentro del recinto, decide DORMIR: no es salida
+    o1 = Onda(ciclo=160, amplitud_max=10, frecuencia_ms=1000.0)
+    o1.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "interior": [(5, 5)], "coste": 0.0, "abrir": []}))
+    o1.reactiva.ef["Accion"] = _accion(Verbo.DORMIR, "", True, "proteger: dentro")
+    diag._recinto(o1)
+
+    # 2. Latido dormido: S1 no corre, Recinto ausente, motivo "sigue dormido" -> NO cuenta
+    m.t = 161
+    o2 = Onda(ciclo=161, amplitud_max=10, frecuencia_ms=1000.0)
+    o2.reactiva.ef["Accion"] = _accion(Verbo.DORMIR, "", True, "sigue dormido")
+    diag._recinto(o2)
+
+    # 3. Latido al despertar: S1 no corre, Recinto ausente, "sin candidatos" -> NO cuenta
+    m.t = 162
+    o3 = Onda(ciclo=162, amplitud_max=10, frecuencia_ms=1000.0)
+    o3.reactiva.ef["Accion"] = _accion(Verbo.ESPERAR, "", True, "sin candidatos")
+    diag._recinto(o3)
+
+    # 4. Dentro, pero COGER sobre pared falla (exito=False) -> NO cuenta
+    m.t = 163
+    o4 = Onda(ciclo=163, amplitud_max=10, frecuencia_ms=1000.0)
+    abrir4 = [{"verbo": Verbo.COGER, "objetivo": "piedra_6_5"}]
+    o4.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "interior": [(5, 5)], "coste": 0.0, "abrir": abrir4}))
+    o4.reactiva.ef["Accion"] = _accion(Verbo.COGER, "piedra_6_5", False, "proteger: abrir")
+    diag._recinto(o4)
+
+    # 5. Fuera (dentro=False) con Proteger cerrando (place_stone) -> NO cuenta
+    m.t = 164
+    o5 = Onda(ciclo=164, amplitud_max=10, frecuencia_ms=1000.0)
+    o5.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": False, "interior": [], "coste": 1.0, "abrir": []}))
+    o5.reactiva.ef["Accion"] = _accion(Verbo.USAR, "place_stone", True, "proteger: cerrar place_stone")
+    diag._recinto(o5)
+
+    assert diag.cerrar()["recinto"]["salidas_recinto"] == []
+
+    # 6. Dentro, rompe pared vecina al interior (aunque no esté en abrir) con exito=True -> SÍ cuenta ("romper_pared")
+    m.t = 170
+    o6 = Onda(ciclo=170, amplitud_max=10, frecuencia_ms=1000.0)
+    o6.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.30}))
+    o6.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "interior": [(5, 5)], "coste": 0.0, "abrir": []}))
+    o6.reactiva.ef["Accion"] = _accion(Verbo.COGER, "piedra_5_6", True, "metas: collect_stone", "S3:perseguir_metas")
+    diag._recinto(o6)
+
+    # 7. Dentro, sale por un hueco (MOVER con exito=True y posición final fuera de interior) -> SÍ cuenta ("salir_hueco")
+    m.t = 180
+    m.jugador.pos = (6, 5)
+    o7 = Onda(ciclo=180, amplitud_max=10, frecuencia_ms=1000.0)
+    o7.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.90}))
+    o7.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "interior": [(5, 5)], "coste": 0.0, "abrir": []}))
+    o7.reactiva.ef["Accion"] = _accion(Verbo.MOVER, "celda_6_5", True, "explorar", "S1:explorar")
+    diag._recinto(o7)
+
+    salidas = diag.cerrar()["recinto"]["salidas_recinto"]
+    assert len(salidas) == 2
+    assert salidas[0]["paso"] == 170 and salidas[0]["tipo"] == "romper_pared"
+    assert salidas[1]["paso"] == 180 and salidas[1]["tipo"] == "salir_hueco"
 
 
 def test_reproduccion_oscilador_periodo_2_alostasis_dentro() -> None:
