@@ -1,0 +1,567 @@
+{
+ "mundo": "minihack",
+ "clases": {
+  "pared": {
+   "es": {
+    "el": "la pared",
+    "un": "una pared",
+    "g": "f"
+   },
+   "en": {
+    "el": "the wall",
+    "un": "a wall"
+   }
+  },
+  "suelo": {
+   "es": {
+    "el": "el suelo",
+    "un": "un suelo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the floor",
+    "un": "a floor"
+   }
+  },
+  "puerta": {
+   "es": {
+    "el": "la puerta",
+    "un": "una puerta",
+    "g": "f"
+   },
+   "en": {
+    "el": "the door",
+    "un": "a door"
+   }
+  },
+  "puerta_abierta": {
+   "es": {
+    "el": "la puerta abierta",
+    "un": "una puerta abierta",
+    "g": "f"
+   },
+   "en": {
+    "el": "the open door",
+    "un": "an open door"
+   }
+  },
+  "barrotes": {
+   "es": {
+    "el": "los barrotes",
+    "un": "unos barrotes",
+    "g": "m"
+   },
+   "en": {
+    "el": "the iron bars",
+    "un": "some iron bars"
+   }
+  },
+  "arbol": {
+   "es": {
+    "el": "el árbol",
+    "un": "un árbol",
+    "g": "m"
+   },
+   "en": {
+    "el": "the tree",
+    "un": "a tree"
+   }
+  },
+  "escalera": {
+   "es": {
+    "el": "la escalera",
+    "un": "una escalera",
+    "g": "f"
+   },
+   "en": {
+    "el": "the staircase",
+    "un": "a staircase"
+   }
+  },
+  "escalera_arriba": {
+   "es": {
+    "el": "la escalera de subida",
+    "un": "una escalera de subida",
+    "g": "f"
+   },
+   "en": {
+    "el": "the staircase up",
+    "un": "a staircase up"
+   }
+  },
+  "altar": {
+   "es": {
+    "el": "el altar",
+    "un": "un altar",
+    "g": "m"
+   },
+   "en": {
+    "el": "the altar",
+    "un": "an altar"
+   }
+  },
+  "tumba": {
+   "es": {
+    "el": "la tumba",
+    "un": "una tumba",
+    "g": "f"
+   },
+   "en": {
+    "el": "the grave",
+    "un": "a grave"
+   }
+  },
+  "trono": {
+   "es": {
+    "el": "el trono",
+    "un": "un trono",
+    "g": "m"
+   },
+   "en": {
+    "el": "the throne",
+    "un": "a throne"
+   }
+  },
+  "fregadero": {
+   "es": {
+    "el": "el fregadero",
+    "un": "un fregadero",
+    "g": "m"
+   },
+   "en": {
+    "el": "the sink",
+    "un": "a sink"
+   }
+  },
+  "fuente": {
+   "es": {
+    "el": "la fuente",
+    "un": "una fuente",
+    "g": "f"
+   },
+   "en": {
+    "el": "the fountain",
+    "un": "a fountain"
+   }
+  },
+  "agua": {
+   "es": {
+    "el": "el agua",
+    "un": "un agua",
+    "g": "f"
+   },
+   "en": {
+    "el": "the water",
+    "un": "some water"
+   }
+  },
+  "hielo": {
+   "es": {
+    "el": "el hielo",
+    "un": "un hielo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the ice",
+    "un": "some ice"
+   }
+  },
+  "lava": {
+   "es": {
+    "el": "la lava",
+    "un": "una lava",
+    "g": "f"
+   },
+   "en": {
+    "el": "the lava",
+    "un": "some lava"
+   }
+  },
+  "puente": {
+   "es": {
+    "el": "el puente",
+    "un": "un puente",
+    "g": "m"
+   },
+   "en": {
+    "el": "the bridge",
+    "un": "a bridge"
+   }
+  },
+  "puente_levadizo": {
+   "es": {
+    "el": "el puente levadizo",
+    "un": "un puente levadizo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the drawbridge",
+    "un": "a drawbridge"
+   }
+  },
+  "aire": {
+   "es": {
+    "el": "el aire",
+    "un": "un aire",
+    "g": "m"
+   },
+   "en": {
+    "el": "the air",
+    "un": "some air"
+   }
+  },
+  "nube": {
+   "es": {
+    "el": "la nube",
+    "un": "una nube",
+    "g": "f"
+   },
+   "en": {
+    "el": "the cloud",
+    "un": "a cloud"
+   }
+  },
+  "trampa": {
+   "es": {
+    "el": "la trampa",
+    "un": "una trampa",
+    "g": "f"
+   },
+   "en": {
+    "el": "the trap",
+    "un": "a trap"
+   }
+  },
+  "monstruo": {
+   "es": {
+    "el": "el monstruo",
+    "un": "un monstruo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the monster",
+    "un": "a monster"
+   }
+  },
+  "mascota": {
+   "es": {
+    "el": "la mascota",
+    "un": "una mascota",
+    "g": "f"
+   },
+   "en": {
+    "el": "the pet",
+    "un": "a pet"
+   }
+  },
+  "llave": {
+   "es": {
+    "el": "la llave",
+    "un": "una llave",
+    "g": "f"
+   },
+   "en": {
+    "el": "the key",
+    "un": "a key"
+   }
+  },
+  "arma": {
+   "es": {
+    "el": "el arma",
+    "un": "un arma",
+    "g": "f"
+   },
+   "en": {
+    "el": "the weapon",
+    "un": "a weapon"
+   }
+  },
+  "armadura": {
+   "es": {
+    "el": "la armadura",
+    "un": "una armadura",
+    "g": "f"
+   },
+   "en": {
+    "el": "the armour",
+    "un": "a piece of armour"
+   }
+  },
+  "anillo": {
+   "es": {
+    "el": "el anillo",
+    "un": "un anillo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the ring",
+    "un": "a ring"
+   }
+  },
+  "amuleto": {
+   "es": {
+    "el": "el amuleto",
+    "un": "un amuleto",
+    "g": "m"
+   },
+   "en": {
+    "el": "the amulet",
+    "un": "an amulet"
+   }
+  },
+  "herramienta": {
+   "es": {
+    "el": "la herramienta",
+    "un": "una herramienta",
+    "g": "f"
+   },
+   "en": {
+    "el": "the tool",
+    "un": "a tool"
+   }
+  },
+  "comestible": {
+   "es": {
+    "el": "la comida",
+    "un": "una comida",
+    "g": "f"
+   },
+   "en": {
+    "el": "the food",
+    "un": "some food"
+   }
+  },
+  "cadaver": {
+   "es": {
+    "el": "el cadáver",
+    "un": "un cadáver",
+    "g": "m"
+   },
+   "en": {
+    "el": "the corpse",
+    "un": "a corpse"
+   }
+  },
+  "estatua": {
+   "es": {
+    "el": "la estatua",
+    "un": "una estatua",
+    "g": "f"
+   },
+   "en": {
+    "el": "the statue",
+    "un": "a statue"
+   }
+  },
+  "pocion": {
+   "es": {
+    "el": "la poción",
+    "un": "una poción",
+    "g": "f"
+   },
+   "en": {
+    "el": "the potion",
+    "un": "a potion"
+   }
+  },
+  "pergamino": {
+   "es": {
+    "el": "el pergamino",
+    "un": "un pergamino",
+    "g": "m"
+   },
+   "en": {
+    "el": "the scroll",
+    "un": "a scroll"
+   }
+  },
+  "libro": {
+   "es": {
+    "el": "el libro",
+    "un": "un libro",
+    "g": "m"
+   },
+   "en": {
+    "el": "the spellbook",
+    "un": "a spellbook"
+   }
+  },
+  "varita": {
+   "es": {
+    "el": "la varita",
+    "un": "una varita",
+    "g": "f"
+   },
+   "en": {
+    "el": "the wand",
+    "un": "a wand"
+   }
+  },
+  "oro": {
+   "es": {
+    "el": "el oro",
+    "un": "un oro",
+    "g": "m"
+   },
+   "en": {
+    "el": "the gold",
+    "un": "some gold"
+   }
+  },
+  "gema": {
+   "es": {
+    "el": "la gema",
+    "un": "una gema",
+    "g": "f"
+   },
+   "en": {
+    "el": "the gem",
+    "un": "a gem"
+   }
+  },
+  "roca": {
+   "es": {
+    "el": "la roca",
+    "un": "una roca",
+    "g": "f"
+   },
+   "en": {
+    "el": "the rock",
+    "un": "a rock"
+   }
+  },
+  "bola": {
+   "es": {
+    "el": "la bola",
+    "un": "una bola",
+    "g": "f"
+   },
+   "en": {
+    "el": "the iron ball",
+    "un": "an iron ball"
+   }
+  },
+  "cadena": {
+   "es": {
+    "el": "la cadena",
+    "un": "una cadena",
+    "g": "f"
+   },
+   "en": {
+    "el": "the chain",
+    "un": "a chain"
+   }
+  },
+  "veneno": {
+   "es": {
+    "el": "el veneno",
+    "un": "un veneno",
+    "g": "m"
+   },
+   "en": {
+    "el": "the venom",
+    "un": "some venom"
+   }
+  },
+  "objeto": {
+   "es": {
+    "el": "el objeto",
+    "un": "un objeto",
+    "g": "m"
+   },
+   "en": {
+    "el": "the object",
+    "un": "an object"
+   }
+  }
+ },
+ "acciones": {
+  "COMER:escalera": {
+   "es": {
+    "inf": "llegar a {el}",
+    "pres": "llega a {el}"
+   },
+   "en": {
+    "inf": "reach {el}",
+    "pres": "reaches {el}"
+   }
+  },
+  "USAR:puerta": {
+   "es": {
+    "inf": "abrir {el}",
+    "pres": "abre {el}"
+   },
+   "en": {
+    "inf": "unlock {el}",
+    "pres": "unlocks {el}"
+   }
+  }
+ },
+ "logros": {},
+ "puntos": {
+  "exito": {
+   "es": "Llegó a la escalera",
+   "en": "Reached the staircase"
+  },
+  "recompensa": {
+   "es": "Recompensa de MiniHack (diagnóstico)",
+   "en": "MiniHack reward (diagnostic)"
+  },
+  "pasos": {
+   "es": "Pasos",
+   "en": "Steps"
+  },
+  "causa_fin": {
+   "es": "Causa del fin",
+   "en": "End cause"
+  }
+ },
+ "valores": {
+  "meta": {
+   "es": "Escalera",
+   "en": "Staircase"
+  },
+  "muerte": {
+   "es": "Muerte",
+   "en": "Death"
+  },
+  "trampa": {
+   "es": "Trampa",
+   "en": "Trap"
+  },
+  "tiempo": {
+   "es": "Tiempo agotado",
+   "en": "Time out"
+  },
+  "abortado": {
+   "es": "Abortado",
+   "en": "Aborted"
+  },
+  "otra": {
+   "es": "Otra",
+   "en": "Other"
+  }
+ },
+ "cuerpo": {
+  "vitalidad": {
+   "etiqueta": {
+    "es": "Vitalidad",
+    "en": "Vitality"
+   },
+   "ayuda": {
+    "es": "Puntos de vida de NetHack (HP sobre HP máximo); llega a 0 al morir.",
+    "en": "NetHack hit points (HP over max HP); reaches 0 on death."
+   }
+  },
+  "alimentacion": {
+   "etiqueta": {
+    "es": "Alimentación",
+    "en": "Food"
+   },
+   "ayuda": {
+    "es": "Estado de hambre de NetHack en la escala de 9 (saciado 100 %, hambriento 33 %, débil 11 %, inanición 0 %).",
+    "en": "NetHack hunger state on the 9-point scale (satiated 100%, hungry 33%, weak 11%, starving 0%)."
+   }
+  }
+ }
+}
