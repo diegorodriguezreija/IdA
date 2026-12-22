@@ -1,0 +1,6 @@
+azar {"veredictos": null, "criterio_instrumento": null}
+borrado {"veredictos": null, "criterio_instrumento": null}
+ida {"veredictos": null}
+positivo {"veredictos": null, "criterio_instrumento": null}
+sin_olvido {"veredictos": null, "criterio_instrumento": null}
+INSTRUMENTO: OK · hash 7ec009856fc4 · cortados 0

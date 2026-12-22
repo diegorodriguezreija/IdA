@@ -1,0 +1,7 @@
+rama 31 ep 70 muertes {'cortado por presupuesto': 1, 'flecha': 8, 'hambre': 7, 'sed': 6, 'zombi': 48} | sed: busquedas 146 pasos mediana 9.5 | hambre: busquedas 85 pasos mediana 27.0 | necesidad alta % pasos: sed 26.198 hambre 26.758
+rama 32 ep 71 muertes {'cortado por presupuesto': 1, 'flecha': 4, 'hambre': 8, 'sed': 11, 'zombi': 47} | sed: busquedas 158 pasos mediana 12.0 | hambre: busquedas 57 pasos mediana 36.0 | necesidad alta % pasos: sed 22.775 hambre 31.689
+rama 33 ep 76 muertes {'cortado por presupuesto': 1, 'flecha': 3, 'hambre': 5, 'sed': 13, 'zombi': 54} | sed: busquedas 137 pasos mediana 13.0 | hambre: busquedas 53 pasos mediana 20.0 | necesidad alta % pasos: sed 25.092 hambre 30.961
+main 31 ep 71 muertes {'cortado por presupuesto': 1, 'flecha': 6, 'hambre': 5, 'sed': 8, 'zombi': 51} | sed: busquedas 144 pasos mediana 12.0 | hambre: busquedas 81 pasos mediana 27.0 | necesidad alta % pasos: sed 27.236 hambre 26.036
+main 32 ep 67 muertes {'cortado por presupuesto': 1, 'flecha': 4, 'hambre': 5, 'sed': 5, 'zombi': 52} | sed: busquedas 183 pasos mediana 13.0 | hambre: busquedas 62 pasos mediana 36.0 | necesidad alta % pasos: sed 19.573 hambre 30.887
+main 33 ep 72 muertes {'cortado por presupuesto': 1, 'esqueleto': 1, 'flecha': 5, 'hambre': 6, 'sed': 10, 'zombi': 49} | sed: busquedas 136 pasos mediana 11.0 | hambre: busquedas 48 pasos mediana 19.0 | necesidad alta % pasos: sed 24.224 hambre 33.617
+vida (pasos por episodio): rama n 217 mediana 240 | main n 210 mediana 236.5 | razón Hodges-Lehmann (log, todos los pares, sin IC): 1.005

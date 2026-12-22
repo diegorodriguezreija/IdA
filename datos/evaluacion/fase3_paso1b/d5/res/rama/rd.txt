@@ -1,0 +1,2 @@
+ida {"K_R_med": 2.7824, "b": null, "c": "aparece", "pendiente": {"n": 120, "media": -0.0353, "ic95": [-0.04624, -0.02436], "p": 0.0, "pasa": true}, "pi": "aparece"}
+cortados 0

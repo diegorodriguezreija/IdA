@@ -3,7 +3,9 @@
 - En Crafter, latido a latido y con el manual recién cargado, da los mismos ``nutritivo``, ``recurso`` y ``novedad`` que
   daba ``ValoracionCrafter`` (``_valoracion_antigua``: su fórmula, con lo que el manual declara NUTRITIVO y UTIL y la
   planta nutritiva solo madura), con las claves de los rasgos en el mismo orden. La planta madura se percibe ahora como
-  otra clase («planta_madura»): el adaptador no da ``datos["madura"]``.
+  otra clase («planta_madura»): el adaptador no da ``datos["madura"]``. La única diferencia admitida es la de R2 (fase 1):
+  una clase sobre la que se acaba de ejecutar un COMER sin efecto deja de creerse NUTRITIVO mientras lo inhibitorio la
+  tenga por debajo de 0,5. ``ValoracionCrafter`` es anterior a R2 y no la conocía; el paso del tiempo solo (R10) no vale.
 - Lo que se cree nutritivo o útil sale de la memoria (manual y experiencia), con el criterio de ``Memoria.peligrosa``.
 - Sin espacio no toca los lugares; los rasgos que el mundo declara hechos no se tocan.
 - La cuenta de primitivas del Motor (copia eferente) coincide en cada latido con los pasos del entorno (``self.t``).
@@ -18,7 +20,7 @@ from ida.core.latido import Organismo
 from ida.nucleo.azar import Azar
 from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.memoria import Memoria
-from ida.nucleo.mundo import Observacion
+from ida.nucleo.mundo import SIN_EFECTO, Observacion
 from ida.nucleo.vocabulario import Relacion, Verbo
 from ida.s1.sentir.valoracion import ORDEN_COSA as COSA, ORDEN_LUGAR as LUGAR, Valoracion, _ordenados
 from ida.sistemas import crear_sistemas
@@ -45,10 +47,11 @@ def _sujetos(manual: Dict[str, Any], relacion: str) -> Set[str]:
             if h.get("tipo") == "proposicion" and h.get("relacion") == relacion and h.get("veredicto", "afirma") == "afirma"}
 
 
-def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int]) -> Dict[str, Dict[str, float]]:
-    """La valoración de ``ValoracionCrafter`` (y antes del adaptador), con el manual: id -> rasgos."""
+def _valoracion_antigua(m: Any, visitas: Dict[Tuple[int, int], int], dudosas: Set[str]) -> Dict[str, Dict[str, float]]:
+    """La valoración de ``ValoracionCrafter`` (y antes del adaptador), con el manual: id -> rasgos.
+    ``dudosas``: las clases que un COMER fallido ha puesto en duda (R2), que no se creen nutritivas."""
     from ida.mundos.crafter import MOVIMIENTOS, _dist
-    nutritivos, utiles = _sujetos(m.manual(), "NUTRITIVO"), _sujetos(m.manual(), "UTIL")
+    nutritivos, utiles = _sujetos(m.manual(), "NUTRITIVO") - dudosas, _sujetos(m.manual(), "UTIL")
 
     def nutritivo_de(clase: str, obj: Any) -> float:
         if clase == "planta_madura":           # antes: «planta» con ``datos["madura"]``
@@ -95,6 +98,12 @@ def _motor(org: Organismo) -> Any:
 def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
     vistas: List[Tuple[Observacion, Dict[str, Dict[str, float]]]] = []
     visitas: Dict[Tuple[int, int], int] = {}
+    fallidas: Set[str] = set()    # clases con un COMER ejecutado sin efecto y sin excusa, visto en la pieza ``Accion``
+
+    def dudosas() -> Set[str]:
+        ahora = org.ciclo if fallidas else 0      # el latido en curso, el que lee ``Valoracion``
+        ps = {c: org.memoria.proposicion(c, Relacion.NUTRITIVO) for c in fallidas}
+        return {c for c, p in ps.items() if p is not None and p.inhibicion_en(ahora) > 0.0 and p.confianza_en(ahora) < 0.5}
     ultimo: Dict[str, Any] = {}   # verbo de la intención que el Actuador acaba de pasar al Motor
 
     def espiar(mundo: Any) -> None:
@@ -102,7 +111,7 @@ def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
 
         def observar_y_valorar() -> Observacion:
             obs = observar()
-            vistas.append((obs, _valoracion_antigua(mundo, visitas)))
+            vistas.append((obs, _valoracion_antigua(mundo, visitas, dudosas())))
             return obs
 
         def ejecutar_y_visitar(primitivas: List[str]) -> Any:
@@ -146,6 +155,10 @@ def test_misma_valoracion_que_valoracion_crafter(semilla: int) -> None:
                 comparadas["nutritiva"] += r["nutritivo"] > 0.0
                 comparadas["recurso"] += r["recurso"] > 0.0
             assert list(r)[4:] in ([], ["peligro"])
+        accion = onda.ef("Accion").get("Accion")
+        if accion is not None and accion.carga["verbo"] == Verbo.COMER and accion.carga.get("juicio") == SIN_EFECTO \
+                and accion.carga.get("sin_evidencia") is None:
+            fallidas.add(str(accion.carga["clase"]))
         if not org.soma.esta_vivo or mundo.terminado():
             break
     assert all(v > 0 for v in comparadas.values()), comparadas

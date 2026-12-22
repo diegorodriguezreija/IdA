@@ -1,0 +1,27 @@
+{
+ "MiniGrid-Unlock-v0": {
+  "episodios": 800,
+  "exito_rama": 401,
+  "exito_main": 432,
+  "diferencia_puntos": -3.88,
+  "ic95": [
+   -7.75,
+   0.0
+  ],
+  "discordantes_rama_si_main_no": 112,
+  "discordantes_rama_no_main_si": 143,
+  "mcnemar_p": 0.0601,
+  "grupos": {
+   "rama fallo, main fallo | con cara i": 150,
+   "rama fallo, main fallo | idéntico": 9,
+   "rama fallo, main fallo | sin cara i": 97,
+   "rama fallo, main éxito | con cara i": 85,
+   "rama fallo, main éxito | sin cara i": 58,
+   "rama éxito, main fallo | con cara i": 38,
+   "rama éxito, main fallo | sin cara i": 74,
+   "rama éxito, main éxito | con cara i": 68,
+   "rama éxito, main éxito | idéntico": 41,
+   "rama éxito, main éxito | sin cara i": 180
+  }
+ }
+}

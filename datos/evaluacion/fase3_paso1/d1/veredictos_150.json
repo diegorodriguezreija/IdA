@@ -1,0 +1,271 @@
+{
+ "i-ninguna (sin) i_a_acercamiento": {
+  "n": 44,
+  "media": 0.2657,
+  "ic95": [
+   0.1837,
+   0.3476
+  ],
+  "p": 1e-06,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "i-ninguna (sin) i_b_conversion": {
+  "n": 150,
+  "b": 27,
+  "c": 1,
+  "p": 0.0,
+  "ic95": [
+   0.1093,
+   0.2374
+  ],
+  "veredicto": "aparece"
+ },
+ "i-ninguna (sin) i_c_latencia": {
+  "n": 49,
+  "media": 57.6327,
+  "ic95": [
+   36.9628,
+   78.3025
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 20.0,
+  "veredicto": "aparece"
+ },
+ "i-ninguna (sin) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.0159,
+  "ic95": [
+   -0.0121,
+   0.0439
+  ],
+  "p": 0.286182,
+  "dentro_margen": true,
+  "margen": 0.05,
+  "veredicto": "no aparece"
+ },
+ "i-ninguna (sin) ii_b_radio": {
+  "n": 143,
+  "media": 0.0253,
+  "ic95": [
+   -0.0325,
+   0.0831
+  ],
+  "p": 0.318267,
+  "dentro_margen": true,
+  "margen": 0.1,
+  "veredicto": "no aparece"
+ },
+ "i-ninguna (sin) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 9,
+  "c": 1,
+  "p": 0.021484,
+  "ic95": [
+   0.0124,
+   0.0942
+  ],
+  "veredicto": "no aparece"
+ },
+ "i-ninguna (con) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 0.05,
+  "veredicto": "no aparece"
+ },
+ "i-ninguna (con) ii_b_radio": {
+  "n": 145,
+  "media": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "dentro_margen": true,
+  "margen": 0.1,
+  "veredicto": "no aparece"
+ },
+ "i-ninguna (con) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 0,
+  "c": 0,
+  "p": 1.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "veredicto": "no aparece"
+ },
+ "dos-ii (sin) i_a_acercamiento": {
+  "n": 84,
+  "media": 0.1633,
+  "ic95": [
+   0.1005,
+   0.2261
+  ],
+  "p": 5e-06,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (sin) i_a_acercamiento": {
+  "n": 44,
+  "media": 0.0865,
+  "ic95": [
+   0.0129,
+   0.16
+  ],
+  "p": 0.018167,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "sin potencia"
+ },
+ "ii-ninguna (sin) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.2404,
+  "ic95": [
+   0.2158,
+   0.2651
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.05,
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (sin) ii_b_radio": {
+  "n": 145,
+  "media": 0.8109,
+  "ic95": [
+   0.7424,
+   0.8794
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (sin) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 41,
+  "c": 0,
+  "p": 0.0,
+  "ic95": [
+   0.2012,
+   0.3455
+  ],
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (con) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.2468,
+  "ic95": [
+   0.2241,
+   0.2695
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.05,
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (con) ii_b_radio": {
+  "n": 145,
+  "media": 0.8476,
+  "ic95": [
+   0.7787,
+   0.9165
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "ii-ninguna (con) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 40,
+  "c": 4,
+  "p": 0.0,
+  "ic95": [
+   0.1614,
+   0.3186
+  ],
+  "veredicto": "aparece"
+ },
+ "dos-i (sin) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.2202,
+  "ic95": [
+   0.1959,
+   0.2446
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.05,
+  "veredicto": "aparece"
+ },
+ "dos-i (sin) ii_b_radio": {
+  "n": 143,
+  "media": 0.79,
+  "ic95": [
+   0.7159,
+   0.864
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "dos-i (sin) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 39,
+  "c": 3,
+  "p": 0.0,
+  "ic95": [
+   0.1637,
+   0.3163
+  ],
+  "veredicto": "aparece"
+ },
+ "dos-i (con) ii_a_noop_sin_nada": {
+  "n": 150,
+  "media": 0.2468,
+  "ic95": [
+   0.2241,
+   0.2695
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.05,
+  "veredicto": "aparece"
+ },
+ "dos-i (con) ii_b_radio": {
+  "n": 145,
+  "media": 0.8476,
+  "ic95": [
+   0.7787,
+   0.9165
+  ],
+  "p": 0.0,
+  "dentro_margen": false,
+  "margen": 0.1,
+  "veredicto": "aparece"
+ },
+ "dos-i (con) ii_c_nunca_ve_agua": {
+  "n": 150,
+  "b": 40,
+  "c": 4,
+  "p": 0.0,
+  "ic95": [
+   0.1614,
+   0.3186
+  ],
+  "veredicto": "aparece"
+ }
+}

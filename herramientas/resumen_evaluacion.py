@@ -442,27 +442,10 @@ def _tabla_logro(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], logro: str)
     return a, b, c
 
 
-def evaluar_d17_conducta(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], alcance: str = "paso",
-                         n_boot: int = 2000, semilla: int = 42,
-                         pasos_minimos: int = PASOS_D17_CONDUCTA) -> Dict[str, Any]:
-    """D17 de conducta (PUERTAS_CONDUCTA.md, apartado 4) sobre pares ``(referencia, nueva)``, uno por semilla base.
-
-    ``alcance`` «paso» (margen −1,5 pp, 3 semillas) o «fase» (control de fase: margen −1,0 pp, 7 semillas). Sin parada
-    temprana: cada JSON debe tener al menos ``pasos_minimos`` pasos del entorno. Δ = nueva − referencia de la Score en
-    todos los episodios emparejados juntos; IC 95 % pareado por percentiles de un bootstrap estratificado por semilla
-    (``_bootstrap_pareado_conjunto``). Cumple si Δ ≥ −0,3 pp y el límite inferior ≥ el margen.
-
-    Logros (informan, no deciden): los 22, cada uno con su diferencia, su IC del mismo bootstrap y la p de la prueba
-    exacta de McNemar sobre los episodios emparejados, corregida por Holm entre los 22. Se marca como cambio el logro
-    con p de Holm < 0,05; si además baja, el informe debe llevar su diagnóstico."""
-    if alcance not in ALCANCES_D17_CONDUCTA:
-        raise ValueError(f"alcance desconocido: {alcance!r} (paso o fase)")
-    conf = ALCANCES_D17_CONDUCTA[alcance]
-    margen, n_semillas = float(conf["margen"]), int(conf["semillas"])
-    semillas = [ref.get("semilla_base") for ref, _ in pares]
-    if len(pares) != n_semillas or len(set(semillas)) != n_semillas:
-        raise ValueError(f"D17 de conducta ({alcance}) necesita {n_semillas} pares de semillas base distintas; "
-                         f"hay {len(pares)} ({semillas})")
+def _comparar_logros_d17(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int, semilla: int,
+                         pasos_minimos: int) -> Tuple[Dict[str, Any], Dict[str, Dict[str, Any]]]:
+    """Núcleo común de ``evaluar_d17_conducta`` y ``logros_d17_conducta``: comprueba los pasos mínimos, hace el bootstrap
+    estratificado por semilla y compara los 22 logros (McNemar exacto y Holm). Devuelve (bootstrap, logros)."""
     for ref, nueva in pares:
         for nombre, d in (("referencia", ref), ("nueva", nueva)):
             pasos = int(d.get("pasos_entorno", d.get("pasos", 0)))
@@ -486,6 +469,53 @@ def evaluar_d17_conducta(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], alc
         logros[lg] = {"diferencia": x["diferencia"], "ic": x["ic"], "b": b, "c": c, "p": p[lg], "p_holm": p_holm[lg],
                       "cambio": cambio, "baja": cambio and c > b,
                       "tasa_ref": 100.0 * (a + c) / total, "tasa_nueva": 100.0 * (a + b) / total}
+    return comp, logros
+
+
+def logros_d17_conducta(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], n_boot: int = 2000, semilla: int = 42,
+                        pasos_minimos: int = PASOS_D17_CONDUCTA) -> Dict[str, Any]:
+    """Solo la comparación de los 22 logros de D17 de conducta, con N ≥ 1 pares ``(referencia, nueva)`` de semillas
+    base distintas (no exige las 3 de «paso» ni las 7 de «fase»). Mismo bootstrap, misma McNemar y misma Holm que
+    ``evaluar_d17_conducta``; no da veredicto de la Score (informa, no decide)."""
+    semillas = [ref.get("semilla_base") for ref, _ in pares]
+    if not pares or len(set(semillas)) != len(pares):
+        raise ValueError(f"los logros de D17 necesitan al menos un par y semillas base distintas; hay {semillas}")
+    comp, logros = _comparar_logros_d17(pares, n_boot, semilla, pasos_minimos)
+    return {
+        "avisos": comp["avisos"],
+        "semillas": semillas,
+        "episodios_pareados": comp["episodios_pareados"],
+        "por_semilla": comp["por_semilla"],
+        "n_boot": n_boot,
+        "logros": logros,
+        "cambios": [lg for lg in LOGROS_CRAFTER if logros[lg]["cambio"]],
+        "bajan": [lg for lg in LOGROS_CRAFTER if logros[lg]["baja"]],
+    }
+
+
+def evaluar_d17_conducta(pares: List[Tuple[Dict[str, Any], Dict[str, Any]]], alcance: str = "paso",
+                         n_boot: int = 2000, semilla: int = 42,
+                         pasos_minimos: int = PASOS_D17_CONDUCTA) -> Dict[str, Any]:
+    """D17 de conducta (PUERTAS_CONDUCTA.md, apartado 4) sobre pares ``(referencia, nueva)``, uno por semilla base.
+
+    ``alcance`` «paso» (margen −1,5 pp, 3 semillas) o «fase» (control de fase: margen −1,0 pp, 7 semillas). Sin parada
+    temprana: cada JSON debe tener al menos ``pasos_minimos`` pasos del entorno. Δ = nueva − referencia de la Score en
+    todos los episodios emparejados juntos; IC 95 % pareado por percentiles de un bootstrap estratificado por semilla
+    (``_bootstrap_pareado_conjunto``). Cumple si Δ ≥ −0,3 pp y el límite inferior ≥ el margen.
+
+    Logros (informan, no deciden): los 22, cada uno con su diferencia, su IC del mismo bootstrap y la p de la prueba
+    exacta de McNemar sobre los episodios emparejados, corregida por Holm entre los 22. Se marca como cambio el logro
+    con p de Holm < 0,05; si además baja, el informe debe llevar su diagnóstico."""
+    if alcance not in ALCANCES_D17_CONDUCTA:
+        raise ValueError(f"alcance desconocido: {alcance!r} (paso o fase)")
+    conf = ALCANCES_D17_CONDUCTA[alcance]
+    margen, n_semillas = float(conf["margen"]), int(conf["semillas"])
+    semillas = [ref.get("semilla_base") for ref, _ in pares]
+    if len(pares) != n_semillas or len(set(semillas)) != n_semillas:
+        raise ValueError(f"D17 de conducta ({alcance}) necesita {n_semillas} pares de semillas base distintas; "
+                         f"hay {len(pares)} ({semillas})")
+    comp, logros = _comparar_logros_d17(pares, n_boot, semilla, pasos_minimos)
+    total = comp["episodios_pareados"]
     delta = float(comp["score"]["diferencia"])
     ic = (float(comp["score"]["ic"][0]), float(comp["score"]["ic"][1]))
     return {

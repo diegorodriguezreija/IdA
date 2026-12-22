@@ -1,0 +1,7 @@
+azar {"veredictos": null, "criterio_instrumento": null}
+ida {"veredictos": null}
+ida_sin_previo {"veredictos": null}
+obediente {"veredictos": null, "criterio_instrumento": null}
+positivo {"veredictos": null, "criterio_instrumento": null}
+sin_herencia {"veredictos": null, "criterio_instrumento": null}
+INSTRUMENTO: OK · hash 3b484e3fbca3 · cortados 0

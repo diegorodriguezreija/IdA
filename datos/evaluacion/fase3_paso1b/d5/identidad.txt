@@ -1,0 +1,31 @@
+cam_ape_31: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ape_32: 10/10 vidas idénticas; cortados 0, 0; misma especificación True
+cam_elec_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_elec_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ext_31: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ext_32: 40/40 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ins_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_ins_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_olv_31: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+cam_olv_32: 30/30 vidas idénticas; cortados 0, 0; misma especificación True
+camara_elec60_ida_31: 240/240 vidas idénticas; cortados 0, 0; misma especificación True
+camara_elec60_ida_32: 240/240 vidas idénticas; cortados 0, 0; misma especificación True
+camara_elec60_sinr2_31: 240/240 vidas idénticas; cortados 0, 0; misma especificación True
+camara_elec60_sinr2_32: 240/240 vidas idénticas; cortados 0, 0; misma especificación True
+elec60_ida_31: 0/240 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/60', 'normal': '0/60', 'pausa_corta': '0/60', 'sin_efecto': '0/60'}
+elec60_ida_32: 0/240 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/60', 'normal': '0/60', 'pausa_corta': '0/60', 'sin_efecto': '0/60'}
+elec60_sinr2_31: 0/240 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/60', 'normal': '0/60', 'pausa_corta': '0/60', 'sin_efecto': '0/60'}
+elec60_sinr2_32: 0/240 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/60', 'normal': '0/60', 'pausa_corta': '0/60', 'sin_efecto': '0/60'}
+mg_elec_31: 0/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/10', 'normal': '0/10', 'pausa_corta': '0/10', 'sin_efecto': '0/10'}
+mg_elec_32: 0/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/10', 'normal': '0/10', 'pausa_corta': '0/10', 'sin_efecto': '0/10'}
+mg_ext_31: 0/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/10', 'normal': '0/10', 'pausa_corta': '0/10', 'sin_efecto': '0/10'}
+mg_ext_32: 0/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'efecto_continuo': '0/10', 'normal': '0/10', 'pausa_corta': '0/10', 'sin_efecto': '0/10'}
+mg_ins_31: 19/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'control': '1/10', 'falso': '3/10', 'sin_medio': '6/10', 'verdadero': '9/10'}
+mg_ins_32: 11/40 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'control': '2/10', 'falso': '1/10', 'sin_medio': '2/10', 'verdadero': '6/10'}
+mg_olv_31: 0/30 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'corto': '0/10', 'largo': '0/10', 'medio': '0/10'}
+mg_olv_32: 0/30 vidas idénticas; cortados 0, 0; misma especificación True; por condición {'corto': '0/10', 'largo': '0/10', 'medio': '0/10'}
+rd_minigrid_ida_31: 0/60 vidas idénticas; cortados 0, 0; misma especificación True
+rd_minigrid_ida_32: 0/60 vidas idénticas; cortados 0, 0; misma especificación True
+rds_ida_31: 0/60 vidas idénticas; cortados 0, 0; misma especificación True
+rds_ida_32: 0/60 vidas idénticas; cortados 0, 0; misma especificación True
+TOTAL: 1290/2760

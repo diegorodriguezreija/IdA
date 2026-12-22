@@ -90,7 +90,8 @@ class Estrategia(Componente):
                 self.enfriando[(c["impulso"], c["nombre"])] = ctx.latido + perfil.enfriamiento_estrategia
                 self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad, ctx.latido)
                 notas["abandonos"].append(c["nombre"])
-            elif c["agotamiento"] >= 1.0 and ctx.latido - c["inicio"] >= perfil.gracia_estrategia and (definicion is None or definicion.agotable):
+            elif c["agotamiento"] >= 1.0 and ctx.latido - c["inicio"] >= perfil.gracia_estrategia and (
+                    definicion is None or definicion.agotable_para(c["impulso"])):
                 self._cerrar(ctx, p, est.AGOTADA)
                 self.enfriando[(c["impulso"], c["nombre"])] = ctx.latido + perfil.enfriamiento_estrategia
                 self.frustracion[(c["impulso"], c["nombre"])] = (float(c["agotamiento"]), intensidad, ctx.latido)
