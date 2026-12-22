@@ -90,9 +90,10 @@ ENTORNOS_G4A = ("MiniGrid-LavaGapS7-v0", "MiniGrid-DistShift1-v0", "MiniGrid-Dis
                 "MiniGrid-Dynamic-Obstacles-8x8-v0")
 NIVELES = {1: ENTORNOS_G1, 2: ENTORNOS_G3, 3: ENTORNOS_G4A}
 # Tareas reservadas (PROTOCOLO_MINIGRID.md, apartado 4): no están en NIVELES y solo se ejecutan con --reservada (G5).
-TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0", "MiniGrid-KeyCorridorS3R3-v0",
+# 22/12/2026: KeyCorridorS3R3 y BlockedUnlockPickup salen de TAREAS_RESERVADAS (G5 cerrado; usadas en pilotos y cierre de fase 2).
+TAREAS_RESERVADAS = ("MiniGrid-MultiRoom-N2-S4-v0", "MiniGrid-DoorKey-16x16-v0",
                      "MiniGrid-LavaCrossingS9N1-v0", "MiniGrid-MemoryS13Random-v0", "MiniGrid-ObstructedMaze-1Dl-v0",
-                     "MiniGrid-BlockedUnlockPickup-v0", "MiniGrid-LockedRoom-v0",
+                     "MiniGrid-LockedRoom-v0",
                      "MiniGrid-LavaCrossingS9N2-v0")   # reservada para la evaluación reservada del linaje (3100–3109, tras T y M)
 HITOS = ("mision", "mision_reconocida", "objetivo", "coger", "soltar", "activar", "primera_llave", "puerta_abierta",
          "llevado_al_final", "casillas_visitadas", "casillas_ultimas_60")

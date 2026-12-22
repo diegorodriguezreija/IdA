@@ -41,12 +41,13 @@ Las semillas 1000–1009 son las de M7 de Crafter y las 2000–2009 las reservad
 | Nivel | Tareas de desarrollo | Tareas reservadas | Qué mide la reservada |
 |---|---|---|---|
 | 1 · Navegación | Empty-5x5, Empty-8x8, Empty-16x16, FourRooms | `MiniGrid-MultiRoom-N2-S4-v0` | Tarea distinta (habitaciones encadenadas por puertas) |
-| 2 · Objetos | DoorKey-5x5, 6x6 y 8x8, Unlock, UnlockPickup, KeyCorridorS3R1 y S3R2 | `MiniGrid-DoorKey-16x16-v0` | **Escala:** la misma tarea, más grande |
-| 2 · Objetos | | `MiniGrid-KeyCorridorS3R3-v0` | Tarea más profunda: más habitaciones que S3R2, mismo tamaño de habitación |
+| 2 · Objetos | DoorKey-5x5, 6x6 y 8x8, Unlock, UnlockPickup, KeyCorridorS3R1, S3R2 y S3R3 *(salió de reservadas el 22/12/2026)* | `MiniGrid-DoorKey-16x16-v0` | **Escala:** la misma tarea, más grande |
 | 3 · Peligro | Las que fije el diseño de G4 (LavaGap, DistShift, Dynamic-Obstacles) | `MiniGrid-LavaCrossingS9N1-v0` | Tarea distinta (cruzar ríos de lava) |
 | 3 · Peligro | | `MiniGrid-LavaCrossingS9N2-v0` | Reservada nueva (7/12/2026, paso del linaje) para el futuro bloque C: herencia sin manual sobre lava. Nunca se ha ejecutado |
 | 4 · Memoria | La que fije el diseño de G4 (Memory) | `MiniGrid-MemoryS13Random-v0` | Escala y posición inicial al azar |
-| 5 · Difícil | Ninguna: todo el nivel es reservado | `MiniGrid-ObstructedMaze-1Dl-v0`, `MiniGrid-BlockedUnlockPickup-v0`, `MiniGrid-LockedRoom-v0` | Generalización a planes largos con obstáculos |
+| 5 · Difícil | `MiniGrid-BlockedUnlockPickup-v0` *(salió de reservadas el 22/12/2026)* | `MiniGrid-ObstructedMaze-1Dl-v0`, `MiniGrid-LockedRoom-v0` | Generalización a planes largos con obstáculos |
+
+> **22/12/2026 (decisión del autor):** `MiniGrid-KeyCorridorS3R3-v0` y `MiniGrid-BlockedUnlockPickup-v0` salen de `TAREAS_RESERVADAS` de G5 (G5 está cerrado y ambas ya se usaron en pilotos y en el cierre de la fase 2). Las demás tareas reservadas (`MultiRoom-N2-S4`, `DoorKey-16x16`, `LavaCrossingS9N1`, `LavaCrossingS9N2`, `MemoryS13Random`, `ObstructedMaze-1Dl` y `LockedRoom`) se mantienen reservadas.
 
 En KeyCorridorS3R3 hay riesgo de suelo: si S3R2 sigue en el 2 %, saldrá cerca de 0. Se mantiene porque los pasos 4 a 6 atacan precisamente S3R2, y esta reservada dirá si lo resuelto generaliza.
 
