@@ -135,3 +135,19 @@ Lectura directa de `ida/mundos/crafter/s1/interpretar/recinto.py`, `ida/s1/comun
 4. **Equivalencia:** `EQUIVALENCIA: OK` con `SIN_INERCIA_TENDENCIA = False`, `TENDENCIA_RAPIDA_SUBIDA = False`, `ANTICIPAR_COBIJO = False`, `PRIORIZAR_PETICIONES = False` y `RESERVAR_PEDIDO = False`.
 
 
+
+---
+
+## 6. Resultado del encargo 61 y propuesta (22/12/2026)
+
+> Datos e informe: `datos/evaluacion/fase3_materiales/encargo61/` (semillas 31–33, 20 000 pasos, ~200 vidas por versión).
+
+- **Mecanismo:** los latidos ganados por la Peticion de Proteger antes del paso 150 pasan de 393 (apagada, idéntica a
+  `main`) a 1602 (+1209, IC 95 % [+907; +1542]): cambian con claridad según la regla del encargo 61.
+- **Resultado:** las vidas con piedra al atardecer no cambian (70 → 69, IC [−20; +18]); las muertes por zombi en la
+  primera noche tampoco (110 → 112, IC [−18; +21]).
+- **Propuesta (por la regla del encargo 61):** medir las muertes por zombi en la primera noche con 600 vidas (60 000
+  pasos por versión) en otra noche, rama frente a `main`, sin herencia, con la Score y su IC.
+  **Nota de potencia:** solo se pueden detectar efectos grandes; un «sin diferencia» no demuestra que el arreglo no sirva.
+  **Aviso:** la medida de resultado intermedia (vidas con piedra al atardecer) no se movió en estas ~200 vidas; la
+  decisión de gastar la noche es del autor.
