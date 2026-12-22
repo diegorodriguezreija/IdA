@@ -272,8 +272,25 @@ class DiagnosticosCrafter:
             luz = float(amb.carga["luz"]) if (amb is not None and "luz" in amb.carga) else None
             al = onda.ev("Supervivencia").get("alarma")
             peligro = float(al.carga["peligro"]) if al is not None else 0.0
-            self._rec_salidas.append({"paso": t, "luz": round(luz, 4) if luz is not None else None,
-                                      "peligro_exterior": round(peligro, 4)})
+            a_win = onda.reactiva.ef.get("Accion", {}).get("Accion")
+            origen = (a_win.carga.get("origen") or {}) if a_win is not None else {}
+            estrategia = str(origen.get("estrategia", ""))
+            motivo = str(a_win.carga.get("motivo", "")) if a_win is not None else ""
+            imp_ef = onda.ef("Impulso")
+            defs_fuera = [
+                float(p.carga.get("deficit", p.carga.get("intensidad", 0.0)))
+                for n, p in imp_ef.items()
+                if p.carga.get("rasgo") and n != "cobijo"
+            ]
+            deficit_max = max(defs_fuera) if defs_fuera else 0.0
+            self._rec_salidas.append({
+                "paso": t,
+                "luz": round(luz, 4) if luz is not None else None,
+                "peligro_exterior": round(peligro, 4),
+                "deficit_max": round(deficit_max, 4),
+                "estrategia": estrategia,
+                "motivo": motivo,
+            })
         self._rec_dentro_prev = dentro
 
     def _idas(self, a: Any, pasos: int) -> None:

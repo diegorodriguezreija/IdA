@@ -281,6 +281,7 @@ class Escala:
     coste_por_proximidad: float = 10.0       # S3: escala del coste por proximidad (en pasos)
     coste_sin_productor: float = 30.0        # S3: coste de reponer algo sin acción conocida (2 * coste_recordado)
     alcance_gradiente: float = 16.0          # Valoracion (B12): distancia del cuerpo a la que se apaga el gradiente hacia lo nutritivo a la vista
+    luz_minima_salida: float = 0.0           # Proteger / SalirDelRecinto (D21(2)): luz mínima para abandonar un refugio (0 en mundos sin ciclo de luz)
 
 
 @dataclass

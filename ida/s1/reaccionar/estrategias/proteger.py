@@ -24,6 +24,40 @@ def riesgo_exterior(ctx: Contexto) -> float:
     return peligro if peligro >= ctx.arquetipo.umbral_miedo else 0.0
 
 
+def luz_actual(ctx: Contexto) -> Optional[float]:
+    """Nivel de luz percibido en el canal ``Ambiente``, o None si el mundo no lo entrega."""
+    amb = ctx.onda.ev("Ambiente").get("ambiente")
+    if amb is None or "luz" not in amb.carga:
+        return None
+    return float(amb.carga["luz"])
+
+
+def espera_luz(ctx: Contexto) -> bool:
+    """True si el mundo declara una luz mínima de salida (> 0) y la luz actual está por debajo."""
+    minima = float(ctx.perfil.escala.luz_minima_salida)
+    if minima <= 0.0:
+        return False
+    luz = luz_actual(ctx)
+    return luz is not None and luz < minima
+
+
+def puede_abrir_recinto(ctx: Contexto, deficit: float, cobijo: float, *, salir_seguro: Optional[bool] = None) -> bool:
+    """Regla única de apertura del recinto compartida por ``Proteger`` y ``SalirDelRecinto`` (encargo 59).
+
+    Con ``salir_seguro`` activo y ``deficit < Proteger.DEFICIT_EMERGENCIA``:
+    - no abre si hay peligro exterior (``riesgo_exterior(ctx) > 0``);
+    - no abre si la luz actual está por debajo de ``Perfil.escala.luz_minima_salida``.
+    Con emergencia vital (``deficit >= DEFICIT_EMERGENCIA``) o con el interruptor apagado, rige
+    ``deficit > max(cobijo, riesgo_exterior(ctx))``.
+    """
+    activo = Proteger.SALIR_SEGURO if salir_seguro is None else bool(salir_seguro)
+    riesgo = riesgo_exterior(ctx)
+    if activo and deficit < Proteger.DEFICIT_EMERGENCIA:
+        if riesgo > 0.0 or espera_luz(ctx):
+            return False
+    return deficit > max(cobijo, riesgo)
+
+
 def _proponer_abrir(estrategia: ConPropuestas, ctx: Contexto, c: Dict[str, Any], origen: str, necesidad: str, deficit: float,
                     cobijo: float) -> None:
     """Abrir el recinto: la primera pared que se puede cavar (``Recinto``, ``abrir``), con arousal = déficit de la necesidad que
@@ -58,6 +92,10 @@ class Proteger(ConPropuestas):
     prioridad = 10
     opcional = True          # D3, D15: solo la monta el mundo que la registra
     agotable = False         # protegerse no baja el déficit del cobijo (la noche sigue): no se agota por falta de progreso
+    # Fase 3 (encargo 59, conducta/salir-seguro): interruptores de ablación independientes
+    SALIR_SEGURO = True
+    PROTEGER_PERMANENCIA = True
+    DEFICIT_EMERGENCIA = 0.90
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         r = recinto(ctx)
@@ -103,9 +141,18 @@ class Proteger(ConPropuestas):
         c = r.carga
         cobijo, otra, otras = self._intensidades(ctx)
         if c["dentro"]:
-            if max(cobijo, riesgo_exterior(ctx)) >= otras or not c["abrir"]:
+            if not c["abrir"] or not puede_abrir_recinto(ctx, otras, cobijo):
                 verbo = Verbo.DORMIR if Verbo.DORMIR in ctx.verbos else Verbo.ESPERAR
-                self.proponer(ctx, verbo, "", cobijo, acotar(cobijo), f"proteger: dentro, {verbo.value.lower()}")
+                arousal = cobijo
+                confianza = acotar(cobijo)
+                if self.PROTEGER_PERMANENCIA:
+                    riesgo = riesgo_exterior(ctx)
+                    suelo_luz = float(ctx.perfil.escala.luz_minima_salida) if espera_luz(ctx) else 0.0
+                    fuerza = acotar(max(cobijo, riesgo, suelo_luz))
+                    if fuerza > cobijo:
+                        arousal = fuerza
+                        confianza = acotar(max(fuerza, 0.95))
+                self.proponer(ctx, verbo, "", arousal, confianza, f"proteger: dentro, {verbo.value.lower()}")
                 return
             _proponer_abrir(self, ctx, c, "proteger", otra, otras, cobijo)
             return

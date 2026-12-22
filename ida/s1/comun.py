@@ -19,6 +19,9 @@ VENTANA_TENDENCIA = 50
 # Encargo 49 (conducta/huir-valor): entre salidas igual de seguras, desempatar por valoración y novedad.
 # Con False, reproduce exactamente el orden de percepción de main (ablación / equivalencia).
 DESEMPATAR_SALIDA = True
+# Encargo 59 (conducta/salir-seguro): estando dentro de un recinto, no borrar el horizonte alostático mientras
+# la necesidad siga empeorando (t > 0), evitando el oscilador abrir/cerrar de periodo 2.
+MANTENER_HORIZONTE_DENTRO = True
 
 
 def recinto(ctx: Contexto) -> Optional[Pieza]:
@@ -210,7 +213,12 @@ def alostasis(ctx: Contexto, defs: Dict[str, float]) -> Dict[str, Tuple[float, f
     coste = None if r is None or r.carga["coste"] is None else max(0.0, float(r.carga["coste"]))
     horizontes: Dict[str, float] = dict.fromkeys(defs, 0.0)
     if COBIJO in defs and r is not None:
-        horizontes[COBIJO] = coste if coste is not None else (0.0 if r.carga["dentro"] else float(ctx.perfil.escala.coste_sin_sitio))
+        if r.carga["dentro"] and MANTENER_HORIZONTE_DENTRO and tendencias.get(COBIJO, 0.0) > 0.0:
+            p_ant = previos.get(COBIJO)
+            h_ant = float(p_ant.carga.get("horizonte", 0.0)) if p_ant is not None else 0.0
+            horizontes[COBIJO] = h_ant if h_ant > 0.0 else 1.0
+        else:
+            horizontes[COBIJO] = coste if coste is not None else (0.0 if r.carga["dentro"] else float(ctx.perfil.escala.coste_sin_sitio))
     salida: Dict[str, Tuple[float, float, float]] = {}
     for nombre, d in defs.items():
         t, h = tendencias[nombre], horizontes[nombre]

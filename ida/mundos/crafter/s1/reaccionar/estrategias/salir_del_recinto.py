@@ -5,36 +5,38 @@ from typing import Optional
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import ConPropuestas
 from ida.nucleo.pieza import Pieza
-from ida.s1.reaccionar.estrategias.proteger import COBIJO, Proteger, _proponer_abrir, recinto, riesgo_exterior
+from ida.s1.reaccionar.estrategias.proteger import (
+    COBIJO,
+    Proteger,
+    _proponer_abrir,
+    luz_actual,
+    puede_abrir_recinto,
+    recinto as recinto,
+    riesgo_exterior as riesgo_exterior,
+)
 
 
 class SalirDelRecinto(ConPropuestas):
     """Estrategia general de las necesidades «de fuera» (las que declaran un ``rasgo``: se satisfacen con algo del mundo):
     dentro de un recinto, abrirlo cuando el déficit de la necesidad pesa más que quedarse.
 
-    Quedarse pesa lo que el cobijo y lo que el riesgo de salir (``riesgo_exterior``: el peligro percibido, si llega al umbral
-    de miedo). Es la misma regla con la que ``Proteger`` abre de noche, pero desde la necesidad. De día el cobijo no pide
-    nada y ``Proteger`` se cierra, y dentro de un recinto las estrategias de la necesidad no ven lo que buscan. Sin esta
-    estrategia, nadie abre: se sale tarde o por azar (``docs/DIAGNOSTICO_PASO3.md``, punto 3). Una necesidad apurada saca
-    del recinto en cuanto el riesgo de fuera baja del umbral de miedo, o antes si pesa más que ese riesgo.
+    Comparte con ``Proteger`` la regla única de apertura ``puede_abrir_recinto`` (encargo 59), usando
+    ``Perfil.escala.luz_minima_salida`` y ``Proteger.DEFICIT_EMERGENCIA``.
     """
 
     nombre = "salir_del_recinto"
     cualquier_impulso = True
     prioridad = 60
 
-    # Fase 3 (salir-seguro, D21(2)): interruptor de ablación y parámetro ecológico (luz mínima para abandonar
-    # un refugio, heredable en la fase 4; muchas presas esperan a luz plena cuando se retiran los depredadores).
+    # Interruptor de ablación propio (si cualquiera de ``SALIR_SEGURO`` o ``Proteger.SALIR_SEGURO`` es False,
+    # reproduce la regla de main).
     SALIR_SEGURO = True
     LUZ_MINIMA_SALIDA = 0.85
-    DEFICIT_EMERGENCIA = 0.90
+    DEFICIT_EMERGENCIA = Proteger.DEFICIT_EMERGENCIA
 
     @staticmethod
     def _luz(ctx: Contexto) -> Optional[float]:
-        amb = ctx.onda.ev("Ambiente").get("ambiente")
-        if amb is None or "luz" not in amb.carga:
-            return None
-        return float(amb.carga["luz"])
+        return luz_actual(ctx)
 
     @staticmethod
     def _deficit(ctx: Contexto, impulso: str) -> Optional[float]:
@@ -50,14 +52,7 @@ class SalirDelRecinto(ConPropuestas):
         if r is None or not r.carga["dentro"] or not r.carga["abrir"] or deficit is None:
             return False
         cobijo, _, _ = Proteger._intensidades(ctx)
-        riesgo = riesgo_exterior(ctx)
-        if self.SALIR_SEGURO and deficit < self.DEFICIT_EMERGENCIA:
-            if riesgo > 0.0:
-                return False
-            luz = self._luz(ctx)
-            if luz is not None and luz < self.LUZ_MINIMA_SALIDA:
-                return False
-        return deficit > max(cobijo, riesgo)
+        return puede_abrir_recinto(ctx, deficit, cobijo, salir_seguro=self.SALIR_SEGURO and Proteger.SALIR_SEGURO)
 
     def decidir(self, ctx: Contexto, estrategia: Optional[Pieza] = None) -> None:
         r = recinto(ctx)

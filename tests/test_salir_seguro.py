@@ -15,11 +15,13 @@ from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.azar import Azar
 from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.memoria import Memoria
-from ida.nucleo.mundo import Necesidad, Perfil
+from ida.nucleo.mundo import Escala, Necesidad, Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.soma import Soma
 from ida.nucleo.vocabulario import Verbo
+from ida.s1 import comun as s1_comun
+from ida.s1.reaccionar.estrategias.proteger import Proteger
 
 
 def _ctx_en_refugio(
@@ -28,9 +30,11 @@ def _ctx_en_refugio(
     deficit_hambre: float = 0.50,
     cobijo: float = 0.29,
     peligro: float = 0.0,
+    luz_minima_salida: float = 0.85,
 ) -> Contexto:
     perfil = Perfil(
         vitales_propios=True,
+        escala=Escala(luz_minima_salida=luz_minima_salida),
         necesidades=(
             Necesidad("hambre", ("comida",), 95.0, "nutritivo"),
             Necesidad("cobijo", ("cobijo",), 100.0),
@@ -183,6 +187,17 @@ def test_registro_recinto_lee_pieza_en_ef() -> None:
     onda2 = Onda(ciclo=60, amplitud_max=10, frecuencia_ms=1000.0)
     onda2.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.40}))
     onda2.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": False, "coste": 4.0, "requiere": {}}))
+    onda2.reactiva.ef["Accion"] = {
+        "Accion": Pieza(
+            id="Accion",
+            tipo="Accion",
+            carga={"verbo": Verbo.COGER, "objetivo": "piedra_1_0", "motivo": "metas: collect_stone", "origen": {"estrategia": "S3:perseguir_metas"}},
+        )
+    }
+    onda2.reactiva.ef["Impulso"] = {
+        "hambre": Pieza(id="hambre", tipo="Impulso", carga={"intensidad": 0.55, "deficit": 0.55, "rasgo": "nutritivo"}),
+        "cobijo": Pieza(id="cobijo", tipo="Impulso", carga={"intensidad": 0.60, "deficit": 0.60, "rasgo": None}),
+    }
     diag._recinto(onda2)
 
     rec = diag.cerrar()["recinto"]
@@ -190,6 +205,85 @@ def test_registro_recinto_lee_pieza_en_ef() -> None:
     assert len(rec["salidas_recinto"]) == 1
     assert rec["salidas_recinto"][0]["paso"] == 60
     assert rec["salidas_recinto"][0]["luz"] == 0.4
+    assert rec["salidas_recinto"][0]["deficit_max"] == 0.55
+    assert rec["salidas_recinto"][0]["estrategia"] == "S3:perseguir_metas"
+    assert rec["salidas_recinto"][0]["motivo"] == "metas: collect_stone"
+
+
+def test_reproduccion_oscilador_periodo_2_alostasis_dentro() -> None:
+    """Reproduce el oscilador abrir/cerrar de periodo 2: al entrar en el recinto (``coste=0``)
+    con tendencia positiva (la noche avanza), ``main`` borra el horizonte y la intensidad cae
+    de golpe; con ``MANTENER_HORIZONTE_DENTRO = True`` se conserva el horizonte mientras ``t > 0``."""
+    perfil = Perfil(
+        vitales_propios=True,
+        necesidades=(Necesidad("cobijo", ("cobijo",), 100.0),),
+        rasgos_declarados=(),
+    )
+    ef_ant = {
+        "Impulso": {
+            "cobijo": Pieza(
+                id="cobijo",
+                tipo="Impulso",
+                carga={"deficit": 0.50, "tendencia": 0.01, "horizonte": 20.0, "intensidad": 0.70},
+            )
+        }
+    }
+    onda = Onda(ciclo=160, amplitud_max=10, frecuencia_ms=1000.0, ef_anterior=ef_ant)
+    onda.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "coste": 0.0, "abrir": []}))
+    ctx = Contexto(
+        onda=onda,
+        soma=Soma(vitalidad=100.0, alimentacion=50.0, energia=100.0),
+        arquetipo=Arquetipo(),
+        memoria=Memoria(perfil.memoria),
+        azar=Azar(1),
+        perfil=perfil,
+        con_experiencia=True,
+        verbos={Verbo.MOVER, Verbo.COGER, Verbo.DORMIR},
+    )
+    prev = s1_comun.MANTENER_HORIZONTE_DENTRO
+    try:
+        s1_comun.MANTENER_HORIZONTE_DENTRO = False
+        int_off, _, h_off = s1_comun.alostasis(ctx, {"cobijo": 0.51})["cobijo"]
+        assert h_off == 0.0 and int_off == 0.51  # caída brusca: permite abrir en el siguiente latido
+
+        s1_comun.MANTENER_HORIZONTE_DENTRO = True
+        int_on, _, h_on = s1_comun.alostasis(ctx, {"cobijo": 0.51})["cobijo"]
+        assert h_on == 20.0 and int_on > 0.70  # mantiene la razón para seguir dentro
+    finally:
+        s1_comun.MANTENER_HORIZONTE_DENTRO = prev
+
+
+def test_proteger_comparte_regla_apertura_y_fuerza_permanencia() -> None:
+    """``Proteger.decidir`` no abre con poca luz ni con peligro (salvo emergencia >= 0,90) y
+    propone quedarse dentro con fuerza suficiente para derrotar a estrategias oportunistas."""
+    est = Proteger()
+    # Amanecer (luz=0,57, cobijo=0,43) con hambre=0,60 y peligro=1,0: Proteger no debe abrir y debe proponer DORMIR fuerte
+    ctx = _ctx_en_refugio(luz=0.57, deficit_hambre=0.60, cobijo=0.43, peligro=1.0)
+    props = est.actuar(ctx, Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"}))
+    assert len(props) == 1
+    assert props[0].verbo == Verbo.DORMIR
+    assert props[0].arousal >= 0.85
+    assert props[0].confianza >= 0.95
+
+    # Poca luz sin peligro (luz=0,71, cobijo=0,29) con hambre=0,50: tampoco abre y propone DORMIR fuerte
+    ctx_luz = _ctx_en_refugio(luz=0.71, deficit_hambre=0.50, cobijo=0.29, peligro=0.0)
+    props_luz = est.actuar(ctx_luz, Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"}))
+    assert len(props_luz) == 1
+    assert props_luz[0].verbo == Verbo.DORMIR
+    assert props_luz[0].arousal >= 0.85
+
+    # Emergencia vital (hambre=0,95 >= 0,90): Proteger sí abre
+    ctx_em = _ctx_en_refugio(luz=0.71, deficit_hambre=0.95, cobijo=0.29, peligro=0.0)
+    props_em = est.actuar(ctx_em, Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"}))
+    assert len(props_em) == 1
+    assert props_em[0].verbo == Verbo.COGER
+
+    # En mundos sin ciclo de luz (luz_minima_salida=0,0), la guarda de luz no actúa
+    ctx_sin_ciclo = _ctx_en_refugio(luz=0.71, deficit_hambre=0.50, cobijo=0.29, peligro=0.0, luz_minima_salida=0.0)
+    props_sc = est.actuar(ctx_sin_ciclo, Pieza(id="e_prot", tipo="Estrategia", carga={"impulso": "cobijo"}))
+    assert len(props_sc) == 1
+    assert props_sc[0].verbo == Verbo.COGER
+
 
 
 

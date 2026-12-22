@@ -234,7 +234,8 @@ class MundoCrafter(Mundo):
                                   coste_sin_sitio=float(3 * ALCANCE_SITIO),   # sin sitio: ir y volver al alcance de búsqueda
                                   coste_recordado=15.0,               # ir a algo recordado no visible
                                   coste_por_proximidad=10.0,          # cruzar el alcance visible
-                                  coste_sin_productor=30.0))          # reponer sin acción conocida
+                                  coste_sin_productor=30.0,           # reponer sin acción conocida
+                                  luz_minima_salida=0.85))            # D21(2): luz plena tras retirarse depredadores nocturnos
 
     def __init__(self, radio: Any = 4, ventana: Any = 0, vista: str = "cuadrada", longitud: int = 100000,
                  manual: str = "estricto", mapa: Any = LADO_MAPA, semilla_mapa: Any = None, **_):
