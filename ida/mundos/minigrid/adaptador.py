@@ -69,7 +69,8 @@ la conducta de siempre; 2, las reglas comunes que usará el núcleo nuevo. En Mi
 
 - Regla 2, la meta sacia (D19): la alimentación empieza en 50, no en 100: ``50 · (1 − pasos / max_steps)``; cumplir la
   misión la pone a 100.
-- Regla 5, paredes y suelo son terreno: las paredes dejan de ser entidades; siguen en ``cuerpo["casillas"]``.
+- Regla 5, paredes y suelo son terreno: las paredes dejan de ser entidades y ``cuerpo["delante"]`` es None ante una
+  pared o una casilla vacía, como en MiniHack; siguen en ``cuerpo["casillas"]``.
 
 Las demás ya se cumplen con el contrato 1: proximidad 0,9 o más solo a distancia 1 o menos (regla 1; el alcance es 10);
 un latido sin acción gasta un paso (regla 4, ``done``); sin recompensa de la tarea en la Observación ni en el Efecto
@@ -117,6 +118,7 @@ ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-D
 ENTORNOS = ENTORNOS_G1 + ENTORNOS_G3
 CONTRATOS = (1, 2)
 SACIEDAD_INICIAL = 50.0   # contrato 2, regla 2: alimentación al empezar el episodio
+TERRENO = {"pared", VACIO}   # contrato 2, regla 5: ante ellas, ``cuerpo["delante"]`` es None
 LETRA = {"pared": "#", "baldosa": ",", "puerta": "D", PUERTA_CON_LLAVE: "L", "llave": "k", "bola": "o", "caja": "b", "meta": "G", "lava": "~",
          "agente": "A", VACIO: "."}
 
@@ -410,7 +412,7 @@ class MundoMiniGrid(Mundo):
             if d == 1 and self._transitable(tipo, estado):
                 lugares.append(Entidad(f"celda_{pos[0]}_{pos[1]}", LUGAR, {"lugar": 1.0, "proximidad": 1.0},
                                        {"pos": pos, "rel": rel}))
-            if rel == (1, 0):
+            if rel == (1, 0) and not (self.contrato == 2 and clase in TERRENO):   # contrato 2: el terreno no es una cosa
                 delante = {"id": f"{clase}_{pos[0]}_{pos[1]}", "clase": clase}
         for pos in self.odometria.por_ver(casillas):  # percepción activa (G3): vecinas fuera de la vista, para mirarlas
             if self.odometria.mapa.get(pos) == CLASES["wall"] or pos in self._obstaculos:

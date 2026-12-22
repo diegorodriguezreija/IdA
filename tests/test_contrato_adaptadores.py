@@ -355,6 +355,29 @@ def test_minigrid_regla_5_las_paredes_son_terreno(contrato):
         m.cerrar()
 
 
+@pytest.mark.parametrize("contrato", [1, 2])
+def test_minigrid_regla_5_delante_es_none_ante_pared_o_vacio(contrato):
+    """Empty-5x5: nace en (1, 1) mirando al este, con la casilla vacía delante; tras dos avances, la pared."""
+    m = _minigrid(contrato, "MiniGrid-Empty-5x5-v0")
+    try:
+        m.reiniciar(SEMILLA)
+        vistos = []
+        for _ in range(3):
+            obs = m.observar()
+            x, y = _celda(obs.ubicacion)
+            dx, dy = obs.cuerpo["orientacion"]
+            vistos.append((obs.cuerpo["casillas"].get((x + dx, y + dy)), obs.cuerpo["delante"]))
+            m.ejecutar_primitivas(["forward"])
+        assert [c for c, _ in vistos] == ["vacio", "vacio", "pared"]
+        for clase, delante in vistos:
+            if contrato == 2:
+                assert delante is None
+            else:
+                assert delante is not None and delante["clase"] == clase
+    finally:
+        m.cerrar()
+
+
 def test_minigrid_regla_4_un_latido_sin_accion_gasta_un_paso():
     m = _minigrid(2)
     try:
