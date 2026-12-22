@@ -98,3 +98,40 @@ Lectura directa de `ida/mundos/crafter/s1/interpretar/recinto.py`, `ida/s1/comun
 2. **Reservar el inventario pedido:** mientras exista una `Peticion` activa de `(objeto, cantidad)`, el planificador de `progresar` no debe elegir metas que consuman `objeto` dejando el inventario por debajo de `cantidad`.
 3. **Ajustar la puerta de mecanismo:** sustituir `primer_plan_paso` por el recuento de latidos antes del paso 150 en que el Tribunal ejecuta una acción originada en una `Peticion` de `Proteger`, junto a `vidas_con_piedra_al_atardecer` y `piedras_paso_150`.
 
+---
+
+## 5. Rediseño implementado (encargo 59) y puerta actualizada (reglas del 22/12/2026)
+
+> Rama `conducta/materiales-a-tiempo` con `origin/main` (`eb967853`) fusionado (`08ff3ae8`). Sin mediciones en este paso.
+
+### 5.1. Dos piezas generales en `PerseguirMetas` (S3)
+
+- **Base biológica:** un animal que prepara el refugio/nido prioriza la obtención de los materiales instrumentales frente a actividades exploratorias o de progreso libres y no consume los materiales reunidos para el nido (*un animal que prepara el nido no se come las ramas*).
+- **Piezas e interruptores (`ida/s3/reaccionar/estrategias/perseguir_metas.py`):**
+  1. **`PRIORIZAR_PETICIONES = True`:** en `PerseguirMetas.decidir`, se atienden primero las peticiones instrumentales pendientes (`_atender_peticiones`); si al menos una tiene plan y se propone, no se emite en paralelo la meta libre de `progresar` en ese latido.
+  2. **`RESERVAR_PEDIDO = True`:** para las metas libres de `progresar` (y lotes), se resta del inventario disponible la cantidad pedida por cualquier pieza `Peticion` activa (`inv_libre[k] = max(0, inv[k] − reservado[k])`), de modo que las recetas libres solo pueden usar el excedente por encima de lo pedido.
+- **Sobriedad (D18) y pureza (D20):** 0 Componentes nuevos, 0 estrategias nuevas, 0 piezas propias de mundo nuevas, 0 parámetros numéricos nuevos; 2 interruptores de ablación independientes (`PRIORIZAR_PETICIONES`, `RESERVAR_PEDIDO`), sin nombrar mundos ni clases.
+- **Registro ampliado (`herramientas/evaluar_crafter.py`):** `latidos_peticion_proteger_antes_150` cuenta en solo lectura los latidos con `t < 150` en que la acción ganadora tiene motivo `proteger: pide ...`.
+
+### 5.2. Predicción con signo y lista de identidad verificada
+
+- **Predicción con su signo (Crafter):** al dar prioridad a la petición de materiales y reservar la piedra, **se espera menos progreso de día (el pico de piedra `make_stone_pickaxe` y la Score de Crafter pueden bajar algo) y más vida de noche (menos muertes por zombi en la primera noche, `pasos 150–270`, y más vidas con piedra al atardecer en número absoluto)**.
+- **Generalidad (D20) y lista de identidad (verificada con `git grep "def pedir" ida/`):**
+  - En todo `ida/`, solo dos estrategias opcionales implementan `pedir()`: `Proteger.pedir` (`ida/s1/reaccionar/estrategias/proteger.py:75`) y `Afrontar.pedir` (`ida/s1/reaccionar/estrategias/afrontar.py:155`), y ambas solo se montan en Crafter (`ida/mundos/crafter/adaptador.py:500`).
+  - Por tanto, en **MiniGrid** (panel y peligro, sin las dos tareas reservadas G5), **laboratorio animal fases 1–2** (MiniGrid y cámara), **pradera 1 y 2**, **ajedrez**, **Snake**, **mundo mínimo** y **mundo de archivos**, `ef("Peticion")` está siempre vacío y la conducta es **100 % idéntica** a `main`.
+  - Si otro mundo futuro monta `Proteger` o `Afrontar` (o cualquier estrategia que emita `Peticion`), heredará automáticamente la prioridad y la reserva.
+
+### 5.3. Puerta fijada antes de medir (reglas del autor del 22/12/2026)
+
+1. **Medidas de resultado y mecanismo en Crafter (en número absoluto, semillas 31–33, 20 000 pasos/semilla, `--sin-herencia --plazo-logico 40`, `REGISTRAR_RECINTO = True`, 0 cortados):**
+   - **Vidas con piedra al atardecer (`piedras_paso_150 > 0`):** mayor **en número absoluto** que `main`.
+   - **Muertes por zombi en la primera noche (`pasos 150–270`):** menor **en número absoluto** que `main`.
+   - **Latidos ganados por `Peticion` de `Proteger` antes del paso 150 (`latidos_peticion_proteger_antes_150`):** mayor **en número absoluto** que `main`.
+2. **No inferioridad (en número absoluto o por tiempo vivido, nunca en proporciones) y Score:**
+   - Vida: razón de Hodges–Lehmann **≥ 0,95** (`rama / main`).
+   - Logros: ningún logro baja de forma significativa (D17 con Holm, $\alpha = 0,05$, en número absoluto / por tiempo vivido).
+   - **Score de Crafter:** informada siempre con su IC 95 % para `main` y `rama`.
+3. **Identidad 100 %:** MiniGrid (sin reservadas G5), laboratorio fases 1–2 (MiniGrid y cámara), pradera 1 y 2, ajedrez, Snake, mundo mínimo y archivos.
+4. **Equivalencia:** `EQUIVALENCIA: OK` con `SIN_INERCIA_TENDENCIA = False`, `TENDENCIA_RAPIDA_SUBIDA = False`, `ANTICIPAR_COBIJO = False`, `PRIORIZAR_PETICIONES = False` y `RESERVAR_PEDIDO = False`.
+
+
