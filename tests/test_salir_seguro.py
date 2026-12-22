@@ -159,3 +159,37 @@ def test_registro_recinto_identidad_apagado_y_encendido() -> None:
     }
 
 
+def test_registro_recinto_lee_pieza_en_ef() -> None:
+    """``DiagnosticosCrafter._recinto`` debe leer ``Recinto`` de ``onda.ef`` (donde ``Recinto``
+    la registra), no de ``onda.ev``."""
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    raiz = Path(__file__).resolve().parents[1]
+    if str(raiz) not in sys.path:
+        sys.path.insert(0, str(raiz))
+    from herramientas.evaluar_crafter import DiagnosticosCrafter
+
+    m = SimpleNamespace(t=50, jugador=SimpleNamespace(pos=(0, 0), inventory={"stone": 2}))
+    org = SimpleNamespace(perfil=SimpleNamespace(necesidades=()))
+    diag = DiagnosticosCrafter(org, m, registrar_recinto=True)
+
+    onda1 = Onda(ciclo=50, amplitud_max=10, frecuencia_ms=1000.0)
+    onda1.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": True, "coste": 0.0, "requiere": {"piedra": 1}}))
+    diag._recinto(onda1)
+
+    m.t = 60
+    onda2 = Onda(ciclo=60, amplitud_max=10, frecuencia_ms=1000.0)
+    onda2.percibir("Ambiente", Pieza(id="ambiente", tipo="Ambiente", carga={"luz": 0.40}))
+    onda2.registrar("Recinto", Pieza(id="recinto", tipo="Recinto", carga={"dentro": False, "coste": 4.0, "requiere": {}}))
+    diag._recinto(onda2)
+
+    rec = diag.cerrar()["recinto"]
+    assert rec["primer_plan_paso"] == 50
+    assert len(rec["salidas_recinto"]) == 1
+    assert rec["salidas_recinto"][0]["paso"] == 60
+    assert rec["salidas_recinto"][0]["luz"] == 0.4
+
+
+
