@@ -1,0 +1,479 @@
+"""MiniHack (minihack 1.0.2 sobre NLE 1.3.0): la prueba de generalidad del cierre de la fase 2 (encargo 63).
+
+Mundo no visto durante el diseño de IdA. Solo se escriben el adaptador y el Perfil (``perfil.py``, congelado antes de la
+primera ejecución); sin Componentes de nicho y sin tocar la base (D20). NetHack corre solo en Linux: este mundo se ejecuta
+en WSL.
+
+Traducción al vocabulario común (observación simbólica, sin píxeles: ``glyphs``, ``chars`` y ``blstats``):
+
+- **Exterocepción.** Cada casilla de la pantalla de NetHack (``glyphs``, 21×79) con algo que no es suelo, pared ni roca es
+  una entidad con su clase, según el tipo de glifo de NLE: «monstruo» (cualquier criatura, con su especie en
+  ``datos["especie"]``), «mascota», «llave» (la *skeleton key*), los demás objetos por su clase de objeto de NetHack
+  («arma», «armadura», «comestible», «cadaver», «herramienta»...), «puerta» (cerrada; NetHack no distingue a la vista la
+  cerrada con llave), «puerta_abierta», «escalera» (la de bajada), «escalera_arriba», «trampa» y los demás elementos del
+  terreno. Posición alocéntrica: (columna, fila) de la rejilla de NetHack (``datos["pos"]``). Rasgos en bruto:
+  ``proximidad`` y ``agente`` (1 en los monstruos y la mascota: la criatura se ve como criatura). El suelo, el pasillo y
+  las paredes no son cosas: van en ``cuerpo["casillas"]`` (como la hierba de Crafter y el terreno de la pradera). Lo que se
+  entrega es lo que muestra la pantalla de NetHack, incluido lo que el juego recuerda de lo ya visto (el mapa dibujado).
+  El mundo no ordena por valor, no recorta y no valora.
+- **Lugares.** Las cuatro casillas vecinas (no las diagonales: el cuerpo cuadrícula es de cuatro vecinos) en las que se
+  puede entrar: suelo, pasillo, vano, puerta abierta, escaleras, objetos y trampas vistas; no las ocupadas por una
+  criatura, la pared, la roca ni la puerta cerrada.
+- **Propiocepción.** Posición (``blstats``), orientación (la del último movimiento, como en Crafter: NetHack no tiene),
+  lo de delante, las casillas a la vista y el inventario (``{"llave": n}``, de ``inv_strs``).
+- **Constantes vitales** (desde blstats, encargo): ``vitalidad`` = 100 · HP / HPmax; ``comida`` y ``alimentacion``, del
+  estado de hambre de NetHack en la escala de 9 de Crafter (sin hambre o saciado 9, *Hungry* 3, *Weak* 1, desmayo o
+  inanición 0). ``energia`` y ``descanso``, 100 (no se marcan).
+- **Acción.** Locomoción directa del cuerpo cuadrícula (los cuatro movimientos cardinales de los ocho de NetHack) y
+  ``do``, el acto sobre la casilla de delante, resuelto aquí (coste declarado de la prueba): si hay un objeto bajo los pies
+  y la tarea permite coger, coger (``,``); si no, moverse hacia delante, que en NetHack es atacar si hay una criatura,
+  entrar si está libre o empujar la puerta (si había un objeto en esa casilla y se entró, cogerlo también). USAR sobre una
+  cosa vecina es ``apply`` (``cuerpo.py``); el propio MiniHack elige la llave y la dirección y confirma. ``noop`` no toca
+  el juego: NetHack va por turnos y estas tareas no tienen la acción de esperar, así que un latido sin acción no gasta
+  tiempo (un atasco se ve en los latidos agotados).
+- **Diagnóstico, solo para medir** (``diagnostico()``): recompensa de MiniHack, causa del fin («meta», «muerte», «trampa»,
+  «tiempo», «abortado») y pasos. El organismo no lo lee.
+- **Sin piezas propias** (trinquete en 0).
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+import re
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+from ida.cuerpos.cuadricula import Cuadricula
+from ida.mundos.minihack.cuerpo import APLICAR, CuerpoMiniHack
+from ida.mundos.minihack.perfil import PERFIL_MINIHACK
+from ida.mundos.opciones import opcion
+from ida.nucleo.mundo import Efecto, Entidad, Mundo, Observacion, Registro
+from ida.nucleo.vocabulario import Verbo
+
+Pos = Tuple[int, int]
+
+TAREAS = ("MiniHack-Room-Monster-15x15-v0", "MiniHack-KeyRoom-S5-v0", "MiniHack-Memento-Short-F2-v0")
+CLAVES_OBS = ("glyphs", "chars", "blstats", "message", "inv_strs", "inv_letters")
+
+# Primitivas del cuerpo -> letra de NetHack (``nle.nethack.CompassDirection``: k norte, j sur, h oeste, l este).
+MOVIMIENTOS: Dict[str, Tuple[Pos, int]] = {"move_up": ((0, -1), ord("k")), "move_down": ((0, 1), ord("j")),
+                                           "move_left": ((-1, 0), ord("h")), "move_right": ((1, 0), ord("l"))}
+COGER_NH = ord(",")      # Command.PICKUP
+APLICAR_NH = ord("a")    # Command.APPLY
+HACER, NADA = "do", "noop"
+
+# Índices de la tabla de símbolos del mapa de NetHack 3.6 (``defsym.h``, ``glyph_to_cmap``) -> clase.
+PARED = "pared"
+SUELO = "suelo"
+CMAP: Dict[int, str] = {**dict.fromkeys(range(1, 12), PARED), 12: SUELO, 13: "puerta_abierta", 14: "puerta_abierta",
+                        15: "puerta", 16: "puerta", 17: "barrotes", 18: "arbol", 19: SUELO, 20: SUELO, 21: SUELO,
+                        22: SUELO, 23: "escalera_arriba", 24: "escalera", 25: "escalera_arriba", 26: "escalera",
+                        27: "altar", 28: "tumba", 29: "trono", 30: "fregadero", 31: "fuente", 32: "agua", 33: "hielo",
+                        34: "lava", 35: "puente", 36: "puente", 37: "puente_levadizo", 38: "puente_levadizo",
+                        39: "aire", 40: "nube", 41: "agua"}
+NO_COSAS = {PARED, SUELO}                                  # van en las casillas, no como entidades
+TRANSITABLES = {SUELO, "puerta_abierta", "escalera", "escalera_arriba", "altar", "tumba", "trono", "fregadero",
+                "fuente", "hielo", "puente", "aire", "nube", "trampa"}
+# Clases de objeto de NetHack 3.6 (``objclass.h``: WEAPON_CLASS = 2 ... CHAIN_CLASS = 16) -> clase.
+CLASES_OBJETO = {2: "arma", 3: "armadura", 4: "anillo", 5: "amuleto", 6: "herramienta", 7: "comestible", 8: "pocion",
+                 9: "pergamino", 10: "libro", 11: "varita", 12: "oro", 13: "gema", 14: "roca", 15: "bola", 16: "cadena",
+                 17: "veneno"}
+OBJETOS = {"llave", "arma", "armadura", "anillo", "amuleto", "herramienta", "comestible", "cadaver", "estatua", "pocion",
+           "pergamino", "libro", "varita", "oro", "gema", "roca", "bola", "cadena", "veneno", "objeto"}
+CRIATURAS = {"monstruo", "mascota"}
+INVENTARIO = ("llave",)
+# Hambre de NetHack (``NLE_BL_HUNGER``: 0 saciado, 1 sin hambre, 2 Hungry, 3 Weak, 4 Fainting, 5 Fainted, 6 Starved) ->
+# comida en la escala de 9 de Crafter.
+HAMBRE_A_NUEVE = {0: 9, 1: 9, 2: 3, 3: 1, 4: 0, 5: 0, 6: 0}
+LLAVE_EN_INVENTARIO = re.compile(r"\bkey\b")
+ALCANCE = 30.0           # dos lados de la sala mayor de las tareas (15): escala de la proximidad
+MAX_SINERGIA = 2
+LETRA = {PARED: "#", SUELO: ".", "puerta": "+", "puerta_abierta": "|", "escalera": ">", "escalera_arriba": "<",
+         "monstruo": "M", "mascota": "m", "llave": "k", "trampa": "^"}
+
+
+def _t(es: str, en: str) -> Dict[str, str]:
+    return {"es": es, "en": en}
+
+
+OPCIONES = [
+    opcion("entorno", "opcion", TAREAS[0], _t("Tarea", "Task"),
+           _t("Tarea de MiniHack (prueba de generalidad del cierre de la fase 2).",
+              "MiniHack task (generality test of the phase 2 closure)."),
+           valores=list(TAREAS),
+           etiquetas_valores={TAREAS[0]: _t("Sala 15×15 con monstruos", "Room 15×15 with monsters"),
+                              TAREAS[1]: _t("Sala con llave S5", "Key room S5"),
+                              TAREAS[2]: _t("Memento corto (informativa)", "Short Memento (informative)")}),
+    opcion("manual", "booleano", True, _t("Manual", "Manual"),
+           _t("Carga al nacer el manual estricto de MiniHack (citas literales de la documentación).",
+              "Loads at birth the strict MiniHack manual (literal quotes from the documentation).")),
+]
+
+
+def cargar_manual() -> Dict[str, Any]:
+    """Manual estricto de MiniHack: hechos de su documentación, cada uno con su cita literal."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minihack_manual.json"), encoding="utf-8") as f:
+        datos = dict(json.load(f))
+    return {"nombre": datos["nombre"], "fuentes": datos.get("fuentes", {}), "hechos": list(datos["hechos"]),
+            "inventario": list(datos.get("inventario", INVENTARIO))}
+
+
+def _dist(a: Pos, b: Pos) -> int:
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+class MundoMiniHack(Mundo):
+    nombre = "minihack"
+    perfil = PERFIL_MINIHACK
+
+    def __init__(self, entorno: str = TAREAS[0], manual: Any = True, **_: Any) -> None:
+        import gymnasium                     # dependencias solo de este mundo
+        import minihack                      # noqa: F401  (registra las tareas en gymnasium)
+        from nle import nethack
+        self._gym = gymnasium
+        self._nh = nethack
+        self.entorno = str(entorno)
+        self.usar_manual = manual is True or str(manual).lower() in ("1", "si", "sí", "true", "estricto")
+        self._manual: Dict[str, Any] = cargar_manual() if self.usar_manual else {}
+        self.env: Any = None
+        self._obs: Dict[str, Any] = {}
+        self._acciones: Dict[int, int] = {}     # letra de NetHack -> índice de la acción en la tarea
+        self.t = 0
+        self.fin = False
+        self.causa_fin: Optional[str] = None
+        self.recompensa = 0.0
+        self.orientacion: Pos = (0, 1)
+        self._avance: Optional[bool] = None
+        self._bajo_los_pies: Dict[Pos, str] = {}   # lo último visto en cada casilla (la propia la tapa el «@»)
+        self._ultimos_vitales: Optional[Dict[str, float]] = None
+        self._ultimo_inventario: Dict[str, float] = {"llave": 0.0}
+        self._ultima_pos: Pos = (0, 0)
+        self._cache: Optional[Tuple[Any, Dict[Pos, Tuple[str, Dict[str, Any]]]]] = None
+        self.hitos: Dict[str, Any] = {}
+
+    @classmethod
+    def opciones(cls) -> List[Dict[str, Any]]:
+        return copy.deepcopy(OPCIONES)
+
+    def manual(self) -> Dict[str, Any]:
+        return copy.deepcopy(self._manual)
+
+    # --- ciclo de vida -------------------------------------------------------
+    def _crear(self) -> None:
+        self.env = self._gym.make(self.entorno, observation_keys=CLAVES_OBS)
+        self._acciones = {int(a): i for i, a in enumerate(self.env.unwrapped.actions)}
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        """Siembra NetHack (``seed(core, disp, reseed=False)``: misma semilla, mismo nivel y misma vida) y empieza."""
+        if self.env is None:
+            self._crear()
+        if semilla is not None:
+            s = int(semilla) % (2 ** 63)
+            self.env.unwrapped.seed(s, s, reseed=False)
+        self._obs, _ = self.env.reset()
+        self.t, self.fin, self.causa_fin, self.recompensa = 0, False, None, 0.0
+        self.orientacion, self._avance = (0, 1), None
+        self._bajo_los_pies = {}
+        self._ultimos_vitales = None
+        self._recordar()
+        self.hitos = {"coger": 0, "aplicar": 0, "ataques": 0, "primera_llave": None, "puerta_abierta": None,
+                      "visitadas": {self._pos()}, "recientes": [self._pos()], "dano": 0.0, "noop": 0}
+
+    def cerrar(self) -> None:
+        if self.env is not None:
+            self.env.close()
+            self.env = None
+
+    # --- lectura de la observación --------------------------------------------
+    def _bl(self, nombre: str) -> int:
+        return int(self._obs["blstats"][getattr(self._nh, nombre)])
+
+    def _pos(self) -> Pos:
+        if self.fin:
+            return self._ultima_pos      # al terminar, blstats está a cero
+        return self._bl("NLE_BL_X"), self._bl("NLE_BL_Y")
+
+    def clase_de_glifo(self, g: int) -> Optional[Tuple[str, Dict[str, Any]]]:
+        """(clase, datos) con que se ve un glifo de NetHack, o None si no es nada (roca sin explorar, efectos)."""
+        nh = self._nh
+        if nh.glyph_is_pet(g):
+            return "mascota", {"especie": str(nh.permonst(nh.glyph_to_mon(g)).mname)}
+        if nh.glyph_is_invisible(g):
+            return "monstruo", {"especie": "invisible"}
+        if nh.glyph_is_monster(g):
+            return "monstruo", {"especie": str(nh.permonst(nh.glyph_to_mon(g)).mname)}
+        if nh.glyph_is_body(g):
+            return "cadaver", {}
+        if nh.glyph_is_statue(g):
+            return "estatua", {}
+        if nh.glyph_is_object(g):
+            clase = nh.objclass(nh.glyph_to_obj(g))
+            nombre = str(nh.OBJ_NAME(clase) or "")
+            if nombre == "skeleton key":
+                return "llave", {"objeto": nombre}
+            return CLASES_OBJETO.get(ord(clase.oc_class), "objeto"), {"objeto": nombre}
+        if nh.glyph_is_trap(g):
+            return "trampa", {}
+        if nh.glyph_is_cmap(g):
+            c = int(nh.glyph_to_cmap(g))
+            return (CMAP[c], {}) if c in CMAP else None
+        return None
+
+    def _pantalla(self) -> Dict[Pos, Tuple[str, Dict[str, Any]]]:
+        """Cada casilla dibujada (sin la propia): (clase, datos). Se calcula una vez por observación."""
+        if self._cache is not None and self._cache[0] is self._obs:
+            return self._cache[1]
+        glifos = self._obs["glyphs"]
+        chars = self._obs["chars"]
+        yo = self._pos()
+        vistas: Dict[Pos, Tuple[str, Dict[str, Any]]] = {}
+        filas, columnas = (chars != 32).nonzero()
+        for fila, col in zip(filas.tolist(), columnas.tolist(), strict=True):
+            if (col, fila) == yo:
+                continue
+            c = self.clase_de_glifo(int(glifos[fila, col]))
+            if c is not None:
+                vistas[(col, fila)] = c
+        self._cache = (self._obs, vistas)
+        return vistas
+
+    def _recordar(self) -> None:
+        """Lo último visto en cada casilla, para saber qué hay bajo los pies (NetHack lo tapa con el «@»)."""
+        for pos, (clase, _) in self._pantalla().items():
+            self._bajo_los_pies[pos] = clase
+
+    def _inventario(self) -> Dict[str, float]:
+        if self.fin:
+            return dict(self._ultimo_inventario)
+        llaves = 0
+        for linea in self._obs.get("inv_strs", []):
+            texto = bytes(linea).split(b"\0", 1)[0].decode("utf-8", "replace")
+            if not texto:
+                break
+            if LLAVE_EN_INVENTARIO.search(texto):    # sin identificar se lee «key» (identificada, «skeleton key»)
+                llaves += 1
+        return {"llave": float(llaves)}
+
+    def _vitales(self) -> Dict[str, float]:
+        """Al terminar, NLE pone blstats a cero: se conservan las últimas constantes (salvo la vitalidad, a 0 si murió)."""
+        if self.fin and self._ultimos_vitales is not None:
+            return {**self._ultimos_vitales, **({"vitalidad": 0.0} if self.causa_fin == "muerte" else {})}
+        muerto = self.causa_fin == "muerte"
+        hp, hpmax = self._bl("NLE_BL_HP"), max(1, self._bl("NLE_BL_HPMAX"))
+        comida = 100.0 * HAMBRE_A_NUEVE.get(self._bl("NLE_BL_HUNGER"), 9) / 9.0
+        return {"vitalidad": 0.0 if muerto else round(100.0 * hp / hpmax, 2), "comida": round(comida, 2),
+                "alimentacion": round(comida, 2), "energia": 100.0, "descanso": 100.0}
+
+    def _delante(self) -> Optional[Dict[str, Any]]:
+        x, y = self._pos()
+        p = (x + self.orientacion[0], y + self.orientacion[1])
+        c = self._pantalla().get(p)
+        if c is None:
+            return None
+        return {"id": f"{c[0]}_{p[0]}_{p[1]}", "clase": c[0]}
+
+    # --- percepción ----------------------------------------------------------
+    def observar(self) -> Observacion:
+        aqui = self._pos()
+        vistas = self._pantalla()
+        entidades: List[Entidad] = []
+        orden = sorted(vistas.items(), key=lambda kv: (_dist(aqui, kv[0]), kv[0]))
+        for pos, (clase, datos) in orden:
+            if clase in NO_COSAS:
+                continue
+            d = _dist(aqui, pos)
+            entidades.append(Entidad(f"{clase}_{pos[0]}_{pos[1]}", clase,
+                                     {"proximidad": 1.0 if d <= 1 else max(0.0, 1.0 - d / ALCANCE),
+                                      "agente": 1.0 if clase in CRIATURAS else 0.0},
+                                     {"pos": pos, **datos}))
+        for (dx, dy), _ in MOVIMIENTOS.values():
+            p = (aqui[0] + dx, aqui[1] + dy)
+            c = vistas.get(p)
+            if c is not None and (c[0] in TRANSITABLES or c[0] in OBJETOS):
+                entidades.append(Entidad(f"celda_{p[0]}_{p[1]}", SUELO, {"lugar": 1.0, "proximidad": 1.0}, {"pos": p}))
+        mensaje = bytes(self._obs.get("message", b"")).split(b"\0", 1)[0].decode("utf-8", "replace")
+        return Observacion(ubicacion=f"celda_{aqui[0]}_{aqui[1]}", entidades=entidades, vitales=self._vitales(),
+                           inventario=self._inventario(),
+                           cuerpo={"orientacion": self.orientacion, "delante": self._delante(),
+                                   "casillas": {p: c[0] for p, c in vistas.items()}, "avance": self._avance},
+                           mensaje=mensaje)
+
+    # --- registro (D3) y cuerpo (D10) ----------------------------------------
+    def registro(self) -> Registro:
+        """El cuerpo cuadrícula de Crafter (con ``apply`` para USAR en las tareas que lo tienen) y los generales opcionales
+        que monta Crafter. Sin Componentes ni estrategias propios."""
+        cuerpo = CuerpoMiniHack(MAX_SINERGIA) if APLICAR in self.primitivas() else Cuadricula(max_sinergia=MAX_SINERGIA)
+        return Registro(cuerpo=cuerpo, opcionales=["Apetencia", "Amenaza", "Afrontar", "Proteger"])
+
+    # --- acción --------------------------------------------------------------
+    def verbos(self) -> Set[Verbo]:
+        verbos = {Verbo.MOVER, Verbo.COMER, Verbo.ATACAR}
+        if self._puede(COGER_NH):
+            verbos.add(Verbo.COGER)
+        if self._puede(APLICAR_NH):
+            verbos.add(Verbo.USAR)
+        return verbos
+
+    def _puede(self, letra: int) -> bool:
+        if self.env is None:
+            self._crear()
+        return letra in self._acciones
+
+    def primitivas(self) -> List[str]:
+        prims = list(MOVIMIENTOS) + [HACER, NADA]
+        return prims + ([APLICAR] if self._puede(APLICAR_NH) else [])
+
+    def acciones_nativas(self) -> int:
+        """Solo para el agente aleatorio de la medición: cuántas acciones tiene la tarea (las de MiniHack, con diagonales)."""
+        if self.env is None:
+            self._crear()
+        return len(self._acciones)
+
+    def paso_nativo(self, indice: int) -> None:
+        """Solo para el agente aleatorio de la medición: una acción de la tarea por su índice."""
+        self._paso_nh(indice)
+
+    def _paso_nh(self, indice: int) -> None:
+        if self.fin:
+            return
+        antes_hp = self._bl("NLE_BL_HP")
+        self._ultimos_vitales = self._vitales()
+        self._ultimo_inventario = self._inventario()
+        self._ultima_pos = self._pos()
+        self._obs, recompensa, terminado, truncado, info = self.env.step(indice)
+        self.t += 1
+        self.recompensa += float(recompensa)
+        if not terminado:
+            self.hitos["dano"] += max(0, antes_hp - self._bl("NLE_BL_HP"))
+        estado = info.get("end_status")
+        if terminado:
+            self.fin = True
+            muerte = estado == self.env.unwrapped.StepStatus.DEATH
+            abortado = estado == self.env.unwrapped.StepStatus.ABORTED
+            # NLE termina con ABORTED al agotar ``max_episode_steps`` (no lo da como truncado): es el tiempo.
+            tiempo = abortado and self.t >= int(self.env.unwrapped._max_episode_steps)
+            self.causa_fin = ("muerte" if muerte else "tiempo" if tiempo else "abortado" if abortado else "meta" if recompensa > 0
+                              else "trampa" if recompensa < 0 else "otra")
+        elif truncado:
+            self.fin, self.causa_fin = True, "tiempo"
+        if not self.fin:
+            self._recordar()
+            p = self._pos()
+            self.hitos["visitadas"].add(p)
+            self.hitos["recientes"] = (self.hitos["recientes"] + [p])[-60:]
+
+    def _letra(self, letra: int) -> None:
+        self._paso_nh(self._acciones[letra])
+
+    def _primitiva(self, primitiva: str) -> None:
+        """Una primitiva del cuerpo en el juego. ``do`` y ``apply`` se resuelven aquí (ver el docstring del módulo)."""
+        if primitiva in MOVIMIENTOS:
+            (dx, dy), letra = MOVIMIENTOS[primitiva]
+            self.orientacion = (dx, dy)
+            desde = self._pos()
+            delante = self._pantalla().get((desde[0] + dx, desde[1] + dy))
+            if delante is not None and delante[0] in CRIATURAS:
+                self.hitos["ataques"] += 1
+            self._letra(letra)
+            self._avance = not self.fin and self._pos() != desde
+        elif primitiva == HACER:
+            aqui = self._pos()
+            if self._puede(COGER_NH) and self._bajo_los_pies.get(aqui) in OBJETOS:
+                self._coger()
+                return
+            frente = (aqui[0] + self.orientacion[0], aqui[1] + self.orientacion[1])
+            cosa = self._pantalla().get(frente)
+            nombre = next(k for k, v in MOVIMIENTOS.items() if v[0] == self.orientacion)
+            self._primitiva(nombre)
+            if not self.fin and self._puede(COGER_NH) and cosa is not None and cosa[0] in OBJETOS and self._pos() == frente:
+                self._coger()
+        elif primitiva == APLICAR and self._puede(APLICAR_NH):
+            self.hitos["aplicar"] += 1
+            self._letra(APLICAR_NH)
+            if self.hitos["puerta_abierta"] is None and not self.fin and self._delante_es("puerta_abierta", "suelo"):
+                self.hitos["puerta_abierta"] = self.t
+        # ``noop``: no toca el juego (NetHack va por turnos; estas tareas no tienen la acción de esperar).
+        elif primitiva == NADA:
+            self.hitos["noop"] += 1
+
+    def _delante_es(self, *clases: str) -> bool:
+        d = self._delante()
+        return d is not None and d["clase"] in clases
+
+    def _coger(self) -> None:
+        aqui = self._pos()
+        self.hitos["coger"] += 1
+        self._letra(COGER_NH)
+        if not self.fin and self._inventario()["llave"] > 0:
+            self._bajo_los_pies.pop(aqui, None)
+            if self.hitos["primera_llave"] is None:
+                self.hitos["primera_llave"] = self.t
+
+    def _cosa_delante(self) -> Optional[Dict[str, Any]]:
+        d = self._delante()
+        return None if d is None else {"clase": d["clase"]}
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        """Ejecuta las primitivas en orden (hasta el fin del episodio) y mide antes y después. ``exito`` queda en True:
+        juzga el Motor del cuerpo con ``medidas``."""
+        vitales_antes = self._vitales()
+        inventario_antes = self._inventario()
+        self._avance = None
+        ejecutadas, delante_antes = 0, None
+        for primitiva in primitivas:
+            if self.fin:
+                break
+            delante_antes = self._cosa_delante()
+            self._primitiva(primitiva)
+            ejecutadas += 1
+        vitales = self._vitales()
+        delta = {k: round(vitales[k] - vitales_antes[k], 2) for k in ("vitalidad", "comida", "alimentacion")
+                 if vitales[k] != vitales_antes[k]}
+        inventario = self._inventario()
+        obtenido = "llave" if inventario["llave"] > inventario_antes["llave"] else None
+        return Efecto(True, delta, obtenido=obtenido, muerte=self.causa_fin == "muerte",
+                      medidas={"inventario_antes": inventario_antes, "inventario_despues": inventario,
+                               "objetos": list(INVENTARIO), "avance": self._avance, "ejecutadas": ejecutadas,
+                               "delante_antes": delante_antes, "delante_despues": self._cosa_delante()})
+
+    def terminado(self) -> bool:
+        return self.fin
+
+    # --- diagnóstico, solo para medir ----------------------------------------
+    def diagnostico(self) -> Dict[str, Any]:
+        """Solo para medir: el organismo no lo lee."""
+        h = self.hitos
+        return {"pos": list(self._pos()), "recompensa": round(self.recompensa, 4), "causa_fin": self.causa_fin,
+                "exito": self.causa_fin == "meta", "pasos": self.t,
+                "max_pasos": int(self.env.unwrapped._max_episode_steps) if self.env is not None else None,
+                "coger": h.get("coger", 0), "aplicar": h.get("aplicar", 0), "ataques": h.get("ataques", 0),
+                "primera_llave": h.get("primera_llave"), "puerta_abierta": h.get("puerta_abierta"),
+                "dano": h.get("dano", 0.0), "noop": h.get("noop", 0),
+                "casillas_visitadas": len(h.get("visitadas", ())), "casillas_ultimas_60": len(set(h.get("recientes", ())))}
+
+    def error_posicion(self) -> int:
+        return 0     # la posición la da blstats: no hay integración de trayectoria
+
+    def puntuacion(self) -> Dict[str, Any]:
+        return {"exito": self.causa_fin == "meta", "recompensa": round(self.recompensa, 4), "pasos": self.t,
+                "causa_fin": self.causa_fin}
+
+    def vista(self) -> str:
+        vistas = self._pantalla()
+        if not vistas:
+            return f"paso {self.t}"
+        xs = [p[0] for p in vistas] + [self._pos()[0]]
+        ys = [p[1] for p in vistas] + [self._pos()[1]]
+        filas = []
+        for y in range(min(ys), max(ys) + 1):
+            fila = ""
+            for x in range(min(xs), max(xs) + 1):
+                if (x, y) == self._pos():
+                    fila += "@"
+                else:
+                    c = vistas.get((x, y))
+                    fila += " " if c is None else LETRA.get(c[0], "o" if c[0] in OBJETOS else "?")
+            filas.append(fila)
+        v = self._vitales()
+        return "\n".join(filas) + f"\n{self.entorno} · paso {self.t} · vitalidad {v['vitalidad']}"

@@ -26,6 +26,9 @@ crafter = ["crafter>=1.8"]
 snake = ["playwright>=1.40"]
 ajedrez = ["chess>=1.10"]   # GPL-3.0-or-later: solo se importa en ida/mundos/ajedrez/ (ver NOTICE)
 minigrid = ["minigrid==3.3.0", "gymnasium==1.4.0"]   # G1 (docs/DISENO_MINIGRID.md, decisión 5 del autor): versiones fijadas
+# Prueba de generalidad del cierre de la fase 2 (encargo 63). Solo Linux (WSL en Windows). No va en `todos`: minihack 1.0.2
+# y nle 1.3.0 instalan gymnasium 1.2.0, que choca con el gymnasium==1.4.0 fijado para minigrid.
+minihack = ["minihack==1.0.2", "nle==1.3.0", "setuptools<81"]
 observabilidad = [
     "opentelemetry-api>=1.30",
     "opentelemetry-sdk>=1.30",
@@ -61,6 +64,7 @@ namespaces = false
 "ida.mundos.minigrid.laboratorio" = ["pruebas/*.json"]   # laboratorio animal: especificaciones y manual de laboratorio
 "ida.mundos.camara" = ["pruebas/*.json"]   # cámara operante: especificación y manual asistido
 "ida.mundos.pradera" = ["*.json"]          # manual estricto de la pradera (adaptador.cargar_manual)
+"ida.mundos.minihack" = ["*.json"]         # manual estricto de MiniHack (adaptador.cargar_manual)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
