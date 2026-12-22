@@ -36,6 +36,7 @@ class MemoriaEpisodica(Componente):
     fase_plasticidad = "general"   # D6: tras el juicio del efecto del Core (``_aprender``), en cada latido, también dormido
 
     ACTIVA = True
+    MEMORIA_POR_NECESIDAD = True   # fase 3: guarda qué necesidades subieron y filtra valoración/recordar por necesidad
 
     def __init__(self) -> None:
         super().__init__()
@@ -81,4 +82,5 @@ class MemoriaEpisodica(Componente):
         else:
             return
         pos = antes.get(objetivo, ahora.get(objetivo, (clase, None)))[1]
-        almacen.registrar(Episodio(objetivo, clase, previa.carga.get("verbo"), Relacion.NUTRITIVO, pos, ctx.latido, resultado))
+        necs = tuple(ap.subieron) if self.MEMORIA_POR_NECESIDAD else ()
+        almacen.registrar(Episodio(objetivo, clase, previa.carga.get("verbo"), Relacion.NUTRITIVO, pos, ctx.latido, resultado, necs))
