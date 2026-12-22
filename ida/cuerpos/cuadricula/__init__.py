@@ -31,7 +31,7 @@ from ida.cuerpos.cuadricula.geometria import (
     entorno,
     pos_de,
 )
-from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera, ir_por_el_mapa
+from ida.cuerpos.cuadricula.mapa import barrera_abrible, ir_a_la_frontera, ir_por_el_mapa
 from ida.cuerpos.cuadricula.core.actuar.modelo_directo import ModeloDirecto
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.cuerpos.cuadricula.s1.interpretar.mapa_local import MapaLocal
@@ -163,4 +163,23 @@ class Cuadricula(Cuerpo):
             pos = p.carga.get("datos", {}).get("pos")
             if p.rasgo("lugar") >= 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == primero:
                 return p.id
+        return None
+
+    def barrera_abrible(self, ctx: Contexto) -> Optional[Tuple[Verbo, str, str, bool]]:
+        """Fase 3 (conducta/puertas): cuando no hay frontera transitable, devuelve ``(verbo, objetivo_id, clase,
+        es_apertura)`` para abrir o acercarse a la barrera no transitable más cercana que linda con espacio desconocido."""
+        res = barrera_abrible(ctx)
+        if res is None:
+            return None
+        verbo, objetivo_pos, pos_barrera, clase, al_alcance = res
+        if al_alcance:
+            for p in ctx.onda.ev("Exterocepcion").values():
+                pos = p.carga.get("datos", {}).get("pos")
+                if p.rasgo("lugar") < 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == pos_barrera:
+                    return verbo, p.id, clase, True
+            return verbo, f"{clase}_{pos_barrera[0]}_{pos_barrera[1]}", clase, True
+        for p in ctx.onda.ev("Exterocepcion").values():
+            pos = p.carga.get("datos", {}).get("pos")
+            if p.rasgo("lugar") >= 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == objetivo_pos:
+                return Verbo.MOVER, p.id, p.clase, False
         return None

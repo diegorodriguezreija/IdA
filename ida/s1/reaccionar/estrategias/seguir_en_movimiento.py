@@ -41,6 +41,7 @@ class SeguirEnMovimiento(Definicion):
     cualquier_impulso = True
     ultimo_recurso = True
     BUSCAR_POR_NECESIDAD = True   # fase 3, paso 1 (False: la ablación de la cara ii en los mundos que no dejan esperar)
+    ABRIR_BARRERAS = True         # fase 3 (conducta/puertas): sin frontera transitable, abrir o acercarse a una barrera abrible
 
     @staticmethod
     def _clave(lugar: Pieza, orden: Dict[str, float]) -> Tuple[float, float]:
@@ -80,12 +81,34 @@ class SeguirEnMovimiento(Definicion):
         anotar_cara(ctx, "ii_b", impulso, recordado=recordado)
         return paso
 
+    def _barrera_abrible(self, ctx: Contexto) -> Optional[Propuesta]:
+        """Fase 3 (conducta/puertas): sin frontera transitable alcanzable y en calma, propone abrir o acercarse
+        a la barrera abrible más cercana que linde con espacio desconocido (mismas fuerzas 0,3 / 0,5)."""
+        if not self.ABRIR_BARRERAS or not ctx.con_experiencia or peligro_presente(ctx) >= CALMA_PELIGRO:
+            return None
+        if ctx.espacio.ir_a_la_frontera(ctx) is not None:
+            return None
+        res = ctx.espacio.barrera_abrible(ctx)
+        if res is None:
+            return None
+        verbo, objetivo, clase, es_apertura = res
+        ctx.onda.notas["barrera_propuesta"] = {
+            "tipo": "abrir" if es_apertura else "acercar",
+            "verbo": verbo.value,
+            "clase": clase,
+        }
+        motivo = "explorar: abrir barrera" if es_apertura else "explorar: acercarse a barrera"
+        return Propuesta(verbo, objetivo, 0.3, 0.5, motivo, clase=clase)
+
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
         impulso = str(estrategia.carga.get("impulso", "")) if estrategia is not None else ""
         frontera = self._frontera_por_necesidad(ctx, impulso) if impulso else None
         if frontera is not None:
             return Propuesta(Verbo.MOVER, frontera.id, 0.3, 0.5, "buscar por necesidad: hacia lo no visto",
                              clase=frontera.clase)
+        barrera = self._barrera_abrible(ctx)
+        if barrera is not None:
+            return barrera
         mejores = self._mejores(ctx)
         if not mejores:
             return None

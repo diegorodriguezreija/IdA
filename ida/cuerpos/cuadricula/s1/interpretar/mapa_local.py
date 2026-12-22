@@ -66,6 +66,22 @@ class MapaLocal(Componente):
                 ocupadas.add(p)          # algo encima de la casilla (no es la propia casilla)
                 if e.rasgo("peligro") >= 0.5 and e.rasgo("agente") >= 0.5:
                     peligros.add(p)
+        if c is not None and v is not None:
+            _, destino, _ = v
+            verbo = c["verbo"]
+            antes = mapa.casillas.get(destino)
+            despues = s.casillas.get(destino)
+            if verbo in (Verbo.COGER, Verbo.USAR) and antes is not None and destino not in mapa.libres_vistas:
+                objetivo = str(c.get("clase") or c.get("objetivo") or "")
+                abrio = (destino in libres) or (
+                    despues is not None and despues != antes and mapa.transitable(despues) is True
+                )
+                mapa.aprender_apertura(verbo, objetivo, abrio=abrio)
+                ctx.onda.notas["barrera_resultado"] = {
+                    "resultado": "apertura" if abrio else "fallo",
+                    "verbo": verbo.value,
+                    "clase": objetivo,
+                }
         actuadas: Set[Pos] = set()
         if c is not None and c.get("verbo") in (Verbo.COGER, Verbo.USAR, Verbo.SOLTAR, Verbo.ATACAR):
             if v is not None:

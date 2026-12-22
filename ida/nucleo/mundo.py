@@ -106,6 +106,12 @@ class Cuerpo:
         hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
         return None
 
+    def barrera_abrible(self, ctx: "Contexto") -> Optional[Tuple[Verbo, str, str, bool]]:
+        """Fase 3 (apertura general de barreras), si el cuerpo la ofrece: cuando no hay frontera transitable,
+        devuelve ``(verbo, objetivo_id, clase, es_apertura)`` para abrir o acercarse a la barrera no transitable más
+        cercana que linda con espacio desconocido, o None."""
+        return None
+
     def paso_que_persiste(self, ctx: "Contexto") -> Optional[str]:
         """Fase 2, paso 0c (persistencia de la elección): el id del lugar elegido en el latido anterior que el cuerpo pide
         mantener mientras siga siendo un mejor paso, o None. ``lugares`` lo pone el primero, así que gana los empates y

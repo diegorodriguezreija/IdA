@@ -25,6 +25,10 @@ class MapaCuadricula(Seccion):
         self.pisadas: Set[str] = set()              # paso 4b: clases de casilla sobre las que ha estado el propio cuerpo
         self.descritas: Set[str] = set()            # paso 4c: lo que nombra algún hecho del manual (D19: no se tantea)
         self.dinamico: bool = False                 # G4a: si alguna casilla vista cambió sola sin acción propia sobre ella
+        # Fase 3 (conducta/puertas): aperturas aprendidas por (verbo, clase) y posiciones vistas libres
+        self.aperturas_ok: Dict[Tuple[Verbo, str], int] = {}
+        self.aperturas_fallo: Dict[Tuple[Verbo, str], int] = {}
+        self.libres_vistas: Set[Pos] = set()
 
     def aplicar_manual(self, manual: Dict[str, Any]) -> None:
         """Paso 4c (D19): las cadenas que nombra algún hecho del manual. El conocimiento de partida es un previo: una clase
@@ -107,11 +111,22 @@ class MapaCuadricula(Seccion):
                 continue
             if v in libres:
                 self.paso_libre[vecina] = self.paso_libre.get(vecina, 0) + 1
+                self.libres_vistas.add(v)
             elif v not in ocupadas:
                 self.paso_bloqueado[vecina] = self.paso_bloqueado.get(vecina, 0) + 1
+                self.libres_vistas.discard(v)
+        self.libres_vistas.add(aqui)
         for p in peligros:
             if p in casillas:
                 self.peligro_sobre.add(casillas[p])
+
+    def aprender_apertura(self, verbo: Verbo, clase: str, abrio: bool) -> None:
+        """Registra si aplicar ``verbo`` sobre una casilla cerrada de ``clase`` la dejó libre (``abrio=True``) o no."""
+        clave = (verbo, clase)
+        if abrio:
+            self.aperturas_ok[clave] = self.aperturas_ok.get(clave, 0) + 1
+        else:
+            self.aperturas_fallo[clave] = self.aperturas_fallo.get(clave, 0) + 1
 
     def aprender_transformacion(self, verbo: Verbo, objetivo: str, antes: str, despues: str) -> None:
         """La acción cambió la clase de la casilla sobre la que actuó."""

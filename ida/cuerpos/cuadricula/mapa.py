@@ -1,8 +1,9 @@
 """Navegación y búsqueda de materiales por el mapa local de cuadrícula (D16)."""
 
-from typing import Dict, Optional, Tuple, cast
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Contexto
+from ida.nucleo.vocabulario import Verbo
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 
 MAX_RUTA_MAPA = 40         # pasos máximos de una ruta por el mapa local hasta algo recordado
@@ -166,3 +167,101 @@ def ir_a_la_frontera(ctx: Contexto, persiste: Optional[Tuple[int, int]] = None) 
         if optima:
             return persiste, d
     return primero, d
+
+
+def barrera_abrible(ctx: Contexto) -> Optional[Tuple[Verbo, Tuple[int, int], Tuple[int, int], str, bool]]:
+    """Fase 3 (conducta/puertas): cuando no hay frontera transitable, busca la casilla no transitable más cercana
+    alcanzable que linde con espacio desconocido y cuya clase se sepa abrir con un verbo disponible o aún no se haya
+    probado con ``USAR``. Devuelve ``(verbo, paso_o_barrera, pos_barrera, clase, al_alcance)``, o ``None``."""
+    if not ctx.memoria.tiene_seccion("cuadricula"):
+        return None
+    mem = cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
+    aqui = _pos_propia(ctx)
+    if aqui is None or not ctx.con_experiencia or not mem.casillas:
+        return None
+
+    req: Any = ctx.memoria.seccion("requisitos") if ctx.memoria.tiene_seccion("requisitos") else None
+    yo = ctx.onda.ev("Propiocepcion").get("yo")
+    inv: Dict[str, float] = dict(yo.carga.get("inventario") or {}) if yo is not None else {}
+
+    def _bloqueada_o_falta_inv(verbo: Verbo, clase: str) -> bool:
+        if req is None:
+            return False
+        if req.bloqueada(verbo, clase):
+            return True
+        r = req.requisitos.get((verbo, clase))
+        if r is None:
+            return False
+        return any(inv.get(k, 0.0) < max(1, n or 1) for k, n in r.requiere_inventario.items())
+
+    def _verbo_para(clase: str) -> Optional[Tuple[int, Verbo]]:
+        if ctx.memoria.peligrosa(clase):
+            return None
+        for verbo in (Verbo.USAR, Verbo.COGER):
+            if verbo not in ctx.verbos or _bloqueada_o_falta_inv(verbo, clase):
+                continue
+            if mem.aperturas_ok.get((verbo, clase), 0) > 0:
+                return 0, verbo
+            res = mem.resultado(verbo, clase, clase)
+            if res is not None and res != clase and mem.transitable(res) is True:
+                return 0, verbo
+        if (Verbo.USAR in ctx.verbos and not _bloqueada_o_falta_inv(Verbo.USAR, clase)
+                and mem.aperturas_ok.get((Verbo.USAR, clase), 0) == 0
+                and mem.aperturas_fallo.get((Verbo.USAR, clase), 0) == 0
+                and not mem.transformaciones.get((Verbo.USAR, clase))):
+            return 1, Verbo.USAR
+        return None
+
+    def _linda_desconocido(p: Tuple[int, int]) -> bool:
+        return any((p[0] + dx, p[1] + dy) not in mem.casillas for dx, dy in VECINAS)
+
+    def _es_libre(p: Tuple[int, int]) -> bool:
+        if p in mem.libres_vistas:
+            return True
+        clase = mem.casillas.get(p)
+        return mem.transitable(clase) is True and not ctx.memoria.peligrosa(str(clase))
+
+    # Frecuencia por clase en el mapa: entre clases no probadas, priorizar la barrera menos común (saliencia)
+    freq: Dict[str, int] = {}
+    for cl in mem.casillas.values():
+        freq[cl] = freq.get(cl, 0) + 1
+
+    # BFS sobre casillas libres para encontrar todas las barreras alcanzables (hasta quedar al lado)
+    previo: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    dist_map: Dict[Tuple[int, int], int] = {aqui: 0}
+    cola: List[Tuple[int, int]] = [aqui]
+    mejor: Optional[Tuple[int, int, int, Tuple[int, int], Verbo, Tuple[int, int], str]] = None
+
+    idx = 0
+    while idx < len(cola):
+        x, y = cola[idx]
+        idx += 1
+        d = dist_map[(x, y)]
+        for dx, dy in VECINAS:
+            v = (x + dx, y + dy)
+            clase_v = mem.casillas.get(v)
+            if clase_v is None:
+                continue
+            if not _es_libre(v):
+                if _linda_desconocido(v):
+                    cand = _verbo_para(clase_v)
+                    if cand is not None:
+                        prio, verbo = cand
+                        clave = (prio, d, freq.get(clase_v, 0) if prio > 0 else 0, v)
+                        if mejor is None or clave < (mejor[0], mejor[1], mejor[2], mejor[3]):
+                            mejor = (prio, d, clave[2], v, verbo, (x, y), clase_v)
+                continue
+            if v not in dist_map and d < MAX_RUTA_MAPA:
+                dist_map[v] = d + 1
+                previo[v] = (x, y)
+                cola.append(v)
+
+    if mejor is None:
+        return None
+    _, d_vec, _, pos_barrera, verbo, pos_junto, clase = mejor
+    if d_vec == 0:
+        return verbo, pos_barrera, pos_barrera, clase, True
+    primero = pos_junto
+    while previo[primero] != aqui:
+        primero = previo[primero]
+    return Verbo.MOVER, primero, pos_barrera, clase, False
