@@ -1,0 +1,90 @@
+{
+ "M": {
+  "saciado": {
+   "desplazamiento_max": 19.367,
+   "desplazamiento_final": 17.8,
+   "rectitud": 0.507,
+   "cobertura": 0.952,
+   "avances": 35.133,
+   "toca_pared": 0,
+   "cortados": 0,
+   "vidas": 30
+  },
+  "moderada": {
+   "desplazamiento_max": 21.667,
+   "desplazamiento_final": 21.1,
+   "rectitud": 0.598,
+   "cobertura": 0.923,
+   "avances": 35.3,
+   "toca_pared": 0,
+   "cortados": 0,
+   "vidas": 30
+  },
+  "alta": {
+   "desplazamiento_max": 22.7,
+   "desplazamiento_final": 22.433,
+   "rectitud": 0.635,
+   "cobertura": 0.908,
+   "avances": 35.3,
+   "toca_pared": 0,
+   "cortados": 0,
+   "vidas": 30
+  },
+  "alta_menos_moderada_desplazamiento": {
+   "n": 30,
+   "media": 1.033,
+   "ic99": [
+    -0.217,
+    2.284
+   ]
+  },
+  "moderada_menos_saciado_desplazamiento": {
+   "n": 30,
+   "media": 2.3,
+   "ic99": [
+    0.24,
+    4.36
+   ]
+  },
+  "alta_menos_moderada_rectitud": {
+   "n": 30,
+   "media": 0.037,
+   "ic99": [
+    -0.006,
+    0.079
+   ]
+  }
+ },
+ "ARS": {
+  "con_hallazgo": {
+   "vidas": 30,
+   "con_hallazgo_real": 15,
+   "desplazamiento_20": 10.133,
+   "tasa_giros": 0.4,
+   "cortados": 0
+  },
+  "sin_hallazgo": {
+   "vidas": 30,
+   "con_hallazgo_real": 0,
+   "desplazamiento_20": 9.733,
+   "tasa_giros": 0.357,
+   "cortados": 0
+  },
+  "desplaz_sin_menos_con": {
+   "n": 30,
+   "media": -0.4,
+   "ic99": [
+    -1.353,
+    0.553
+   ]
+  },
+  "giros_con_menos_sin": {
+   "n": 30,
+   "media": 0.043,
+   "ic99": [
+    -0.001,
+    0.088
+   ]
+  }
+ }
+}

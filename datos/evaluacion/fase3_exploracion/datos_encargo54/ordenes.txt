@@ -1,0 +1,15 @@
+d_M_saciado_1 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M saciado 31 1 10 <tmp>/d/datos/M_saciado_k1.jsonl
+d_M_saciado_11 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M saciado 31 11 20 <tmp>/d/datos/M_saciado_k11.jsonl
+d_M_saciado_21 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M saciado 31 21 30 <tmp>/d/datos/M_saciado_k21.jsonl
+d_M_moderada_1 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M moderada 31 1 10 <tmp>/d/datos/M_moderada_k1.jsonl
+d_M_moderada_11 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M moderada 31 11 20 <tmp>/d/datos/M_moderada_k11.jsonl
+d_M_moderada_21 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M moderada 31 21 30 <tmp>/d/datos/M_moderada_k21.jsonl
+d_M_alta_1 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M alta 31 1 10 <tmp>/d/datos/M_alta_k1.jsonl
+d_M_alta_11 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M alta 31 11 20 <tmp>/d/datos/M_alta_k11.jsonl
+d_M_alta_21 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py M alta 31 21 30 <tmp>/d/datos/M_alta_k21.jsonl
+d_ARS_con_hallazgo_1 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS con_hallazgo 31 1 10 <tmp>/d/datos/ARS_con_hallazgo_k1.jsonl
+d_ARS_con_hallazgo_11 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS con_hallazgo 31 11 20 <tmp>/d/datos/ARS_con_hallazgo_k11.jsonl
+d_ARS_con_hallazgo_21 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS con_hallazgo 31 21 30 <tmp>/d/datos/ARS_con_hallazgo_k21.jsonl
+d_ARS_sin_hallazgo_1 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS sin_hallazgo 31 1 10 <tmp>/d/datos/ARS_sin_hallazgo_k1.jsonl
+d_ARS_sin_hallazgo_11 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS sin_hallazgo 31 11 20 <tmp>/d/datos/ARS_sin_hallazgo_k11.jsonl
+d_ARS_sin_hallazgo_21 <tmp>/wt_main <tmp>/wt_d/datos/evaluacion/fase3_exploracion/piloto_main.py ARS sin_hallazgo 31 21 30 <tmp>/d/datos/ARS_sin_hallazgo_k21.jsonl
