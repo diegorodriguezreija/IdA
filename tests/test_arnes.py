@@ -9,27 +9,28 @@ import random
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import numpy as np
 import pytest
 
-from herramientas.arnes.cli import cmd_aceptar, cmd_comprobar, cmd_ejecutar, cmd_estado, cmd_probar, cmd_proteger
-from herramientas.arnes.comprobar import (
+np = pytest.importorskip("numpy")
+
+from herramientas.arnes.cli import cmd_aceptar, cmd_comprobar, cmd_ejecutar, cmd_estado, cmd_probar, cmd_proteger  # noqa: E402
+from herramientas.arnes.comprobar import (  # noqa: E402
     TAREA_DETERMINISMO,
     _nucleo_para_determinismo,
     comprobar_determinismo_vida,
     fallo_solo_minimo_o_archivos,
     tests_para_comprobar as obtener_tests_comprobar,
 )
-from herramientas.arnes.config import (
+from herramientas.arnes.config import (  # noqa: E402
     ErrorConfiguracion,
     cargar_paradas,
     dir_estado_defecto,
     tareas_de_hito,
     validar_semillas,
 )
-from herramientas.arnes.estadistica import evaluar_veredicto, ic95_emparejado
-from herramientas.arnes.estado import cargar_estado, estado_de_hito, leer_bitacora
-from herramientas.arnes.integridad import (
+from herramientas.arnes.estadistica import evaluar_veredicto, ic95_emparejado  # noqa: E402
+from herramientas.arnes.estado import cargar_estado, estado_de_hito, leer_bitacora  # noqa: E402
+from herramientas.arnes.integridad import (  # noqa: E402
     escribir_hash_retenidas,
     generar_protegidos,
     guardar_sello,
@@ -37,7 +38,7 @@ from herramientas.arnes.integridad import (
     sha256_codigo,
     verificar_protegidos,
 )
-from herramientas.arnes.medicion import (
+from herramientas.arnes.medicion import (  # noqa: E402
     LatidoCortadoError,
     NucleoNoDisponibleError,
     medir_pradera1,
@@ -45,7 +46,7 @@ from herramientas.arnes.medicion import (
     preparar_perfil,
     trazas_peor_tarea,
 )
-from ida.nucleo.mundo import Perfil
+from ida.nucleo.mundo import Perfil  # noqa: E402
 
 
 # --- Organismo falso picklable (para 1 y 3 procesos en Windows/WSL) ----------
