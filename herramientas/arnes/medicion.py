@@ -448,7 +448,7 @@ def medir_pradera1(
     corredor_vida: Optional[CorredorVida] = None,
     cronometrar: bool = True,
 ) -> Dict[str, Any]:
-    """Compara ``nucleo_nuevo`` vs ``actual`` en Pradera 1, emparejado por linaje (sección A)."""
+    """Compara ``nucleo_nuevo`` frente a la mejor IdA actual (con y sin herencia) en Pradera 1, emparejado por linaje."""
     n_linajes = int(config_pradera["linajes"])
     n_vidas = int(config_pradera["vidas"])
     deciden = (int(config_pradera["deciden"][0]), int(config_pradera["deciden"][1]))
@@ -484,12 +484,26 @@ def medir_pradera1(
             (),
             plazo_logico,
             nucleo="actual",
+            ablaciones=(),
+            corredor_vida=corredor_vida,
+            metrica="pasos",
+        )
+        ejecutar_linaje(
+            "pradera",
+            int(grupos[0]),
+            1,
+            5,
+            (1, 5),
+            (),
+            plazo_logico,
+            nucleo="actual",
+            ablaciones=("herencia",),
             corredor_vida=corredor_vida,
             metrica="pasos",
         )
         dt_piloto = time.perf_counter() - t0
-        vidas_piloto = 10.0
-        vidas_totales_lote = 2.0 * len(grupos) * n_linajes * n_vidas
+        vidas_piloto = 15.0
+        vidas_totales_lote = 3.0 * len(grupos) * n_linajes * n_vidas
         estimacion_h = (dt_piloto / vidas_piloto) * vidas_totales_lote / 3600.0
         if estimacion_h > umbral_h and reserva:
             uso_reserva = True
@@ -507,10 +521,11 @@ def medir_pradera1(
         cortados_max=cortados_max,
         procesos=procesos,
         nucleo=nucleo_nuevo,
+        ablaciones=(),
         corredor_vida=corredor_vida,
         metrica="pasos",
     )
-    res_actual = medir_tarea(
+    res_actual_con = medir_tarea(
         "pradera",
         grupos,
         n_linajes,
@@ -521,13 +536,36 @@ def medir_pradera1(
         cortados_max=cortados_max,
         procesos=procesos,
         nucleo="actual",
+        ablaciones=(),
+        corredor_vida=corredor_vida,
+        metrica="pasos",
+    )
+    res_actual_sin = medir_tarea(
+        "pradera",
+        grupos,
+        n_linajes,
+        n_vidas,
+        deciden,
+        informa,
+        plazo_logico,
+        cortados_max=cortados_max,
+        procesos=procesos,
+        nucleo="actual",
+        ablaciones=("herencia",),
         corredor_vida=corredor_vida,
         metrica="pasos",
     )
 
+    if float(res_actual_sin["media"]) > float(res_actual_con["media"]):
+        comparado_con = "actual_sin_herencia"
+        res_ref = res_actual_sin
+    else:
+        comparado_con = "actual_con_herencia"
+        res_ref = res_actual_con
+
     vals_nuevo = [float(f["media_deciden"]) for f in res_nuevo["linajes_detalle"]]
-    vals_actual = [float(f["media_deciden"]) for f in res_actual["linajes_detalle"]]
-    diff, li, ls = ic95_emparejado(vals_nuevo, vals_actual)
+    vals_ref = [float(f["media_deciden"]) for f in res_ref["linajes_detalle"]]
+    diff, li, ls = ic95_emparejado(vals_nuevo, vals_ref)
     cumple = li > margen_abs
 
     def _resumen_info(res: Dict[str, Any]) -> Dict[str, Any]:
@@ -553,8 +591,11 @@ def medir_pradera1(
             "vidas_deciden": n_dec,
         }
 
+    info_con = _resumen_info(res_actual_con)
+    info_sin = _resumen_info(res_actual_sin)
     return {
         "cumple": cumple,
+        "comparado_con": comparado_con,
         "diferencia_pasos": round(diff, 3),
         "ic95_pasos": [round(li, 3), round(ls, 3)],
         "margen_abs": margen_abs,
@@ -564,5 +605,7 @@ def medir_pradera1(
         "estimacion_horas": round(estimacion_h, 3),
         "uso_reserva": uso_reserva,
         "nuevo": _resumen_info(res_nuevo),
-        "actual": _resumen_info(res_actual),
+        "actual": info_sin if comparado_con == "actual_sin_herencia" else info_con,
+        "actual_con_herencia": info_con,
+        "actual_sin_herencia": info_sin,
     }

@@ -114,6 +114,8 @@ def evaluar_retenidas(
                 retrocesos_privados.append({"tarea": t, "diff": round(media_d, 3), "ic95": [round(li_d, 3), round(ls_d, 3)]})
 
     # 2. Superar a «sin aprender» en al menos la mitad de las tareas con «sin aprender» < 85 %
+    #    En hito 1: basta media_completo > media_sin_aprender. Desde hito 2: margen >= 5 puntos.
+    margen_supera = 0.0 if hito == "hito1" else 5.0
     evaluables = 0
     superadas = 0
     comparaciones_privadas: Dict[str, Any] = {}
@@ -121,7 +123,7 @@ def evaluar_retenidas(
         m_comp = float(res_completo[t]["media"])
         m_sin = float(res_sin_aprender[t]["media"])
         evaluable = m_sin < 85.0
-        supera = m_comp > m_sin
+        supera = (m_comp > m_sin) if margen_supera == 0.0 else ((m_comp - m_sin) >= margen_supera)
         if evaluable:
             evaluables += 1
             if supera:
@@ -129,6 +131,7 @@ def evaluar_retenidas(
         comparaciones_privadas[t] = {
             "completo": m_comp,
             "sin_aprender": m_sin,
+            "margen_requerido": margen_supera,
             "evaluable": evaluable,
             "supera": supera,
         }
