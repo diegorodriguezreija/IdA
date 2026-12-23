@@ -32,7 +32,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -55,6 +55,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -94,6 +95,7 @@ flowchart TB
       S2Reaccionar_Feedback["Feedback"]:::general
       S2Reaccionar_Estrategia["Estrategia"]:::general
       S2Reaccionar_Peticion["Peticion"]:::general
+      S2Reaccionar_ValorLlevado["ValorLlevado"]:::general
       subgraph S2Reaccionar_est["estrategias"]
         direction TB
         S2Reaccionar_Explorar(["Explorar"]):::general
@@ -132,6 +134,7 @@ flowchart TB
       S3Reaccionar_Impulso["Impulso"]:::general
       S3Reaccionar_Feedback["Feedback"]:::general
       S3Reaccionar_Estrategia["Estrategia"]:::general
+      S3Reaccionar_ValorPlan["ValorPlan"]:::general
       subgraph S3Reaccionar_est["estrategias"]
         direction TB
         S3Reaccionar_EvitarLoPeligroso(["EvitarLoPeligroso"]):::general
@@ -153,6 +156,7 @@ flowchart TB
     direction TB
     COREActuar_Tribunal["Tribunal"]:::general
     COREActuar_Actuador["Actuador"]:::general
+    COREActuar_TribunalV2["TribunalV2"]:::general
   end
   P8["8 · Cierre: marcar para guardar, episodios, indicadores<br/>→ siguiente latido (paso 1)"]:::paso
   P1 -->|"la Onda"| P2
@@ -192,7 +196,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -215,6 +219,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -255,6 +260,7 @@ flowchart TB
       S2Reaccionar_Feedback["Feedback"]:::general
       S2Reaccionar_Estrategia["Estrategia"]:::general
       S2Reaccionar_Peticion["Peticion"]:::general
+      S2Reaccionar_ValorLlevado["ValorLlevado"]:::general
       subgraph S2Reaccionar_est["estrategias"]
         direction TB
         S2Reaccionar_Explorar(["Explorar"]):::general
@@ -293,6 +299,7 @@ flowchart TB
       S3Reaccionar_Impulso["Impulso"]:::general
       S3Reaccionar_Feedback["Feedback"]:::general
       S3Reaccionar_Estrategia["Estrategia"]:::general
+      S3Reaccionar_ValorPlan["ValorPlan"]:::general
       subgraph S3Reaccionar_est["estrategias"]
         direction TB
         S3Reaccionar_EvitarLoPeligroso(["EvitarLoPeligroso"]):::general
@@ -314,6 +321,7 @@ flowchart TB
     direction TB
     COREActuar_Tribunal["Tribunal"]:::general
     COREActuar_Actuador["Actuador"]:::general
+    COREActuar_TribunalV2["TribunalV2"]:::general
   end
   P8["8 · Cierre: marcar para guardar, episodios, indicadores<br/>→ siguiente latido (paso 1)"]:::paso
   P1 -->|"la Onda"| P2
@@ -356,7 +364,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -379,6 +387,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -419,6 +428,7 @@ flowchart TB
       S2Reaccionar_Feedback["Feedback"]:::general
       S2Reaccionar_Estrategia["Estrategia"]:::general
       S2Reaccionar_Peticion["Peticion"]:::general
+      S2Reaccionar_ValorLlevado["ValorLlevado"]:::general
       subgraph S2Reaccionar_est["estrategias"]
         direction TB
         S2Reaccionar_Explorar(["Explorar"]):::general
@@ -458,6 +468,7 @@ flowchart TB
       S3Reaccionar_Feedback["Feedback"]:::general
       S3Reaccionar_Estrategia["Estrategia"]:::general
       S3Reaccionar_Prudencia["Prudencia"]:::mundo
+      S3Reaccionar_ValorPlan["ValorPlan"]:::general
       subgraph S3Reaccionar_est["estrategias"]
         direction TB
         S3Reaccionar_EvitarLoPeligroso(["EvitarLoPeligroso"]):::general
@@ -480,6 +491,7 @@ flowchart TB
     direction TB
     COREActuar_Tribunal["Tribunal"]:::general
     COREActuar_Actuador["Actuador"]:::general
+    COREActuar_TribunalV2["TribunalV2"]:::general
   end
   P8["8 · Cierre: marcar para guardar, episodios, indicadores<br/>→ siguiente latido (paso 1)"]:::paso
   P1 -->|"la Onda"| P2
@@ -522,6 +534,7 @@ Añade al núcleo:
 - `BuscadorPosturas` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Motor` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Odometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
+- `Repertorio` (componente, cuerpo: cuadricula) en 2 · Core · Sentir (en bruto)
 
 ```mermaid
 flowchart TB
@@ -532,6 +545,7 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_Repertorio["Repertorio"]:::cuerpo
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -539,7 +553,7 @@ flowchart TB
     PREATENCION_Amenaza["Amenaza ✱"]:::opcional
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito · ValorActos"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -565,6 +579,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -607,6 +622,7 @@ flowchart TB
       S2Reaccionar_Feedback["Feedback"]:::general
       S2Reaccionar_Estrategia["Estrategia"]:::general
       S2Reaccionar_Peticion["Peticion"]:::general
+      S2Reaccionar_ValorLlevado["ValorLlevado"]:::general
       subgraph S2Reaccionar_est["estrategias"]
         direction TB
         S2Reaccionar_Explorar(["Explorar"]):::general
@@ -645,6 +661,7 @@ flowchart TB
       S3Reaccionar_Impulso["Impulso"]:::general
       S3Reaccionar_Feedback["Feedback"]:::general
       S3Reaccionar_Estrategia["Estrategia"]:::general
+      S3Reaccionar_ValorPlan["ValorPlan"]:::general
       subgraph S3Reaccionar_est["estrategias"]
         direction TB
         S3Reaccionar_EvitarLoPeligroso(["EvitarLoPeligroso"]):::general
@@ -667,6 +684,7 @@ flowchart TB
     COREActuar_Tribunal["Tribunal"]:::general
     COREActuar_Actuador["Actuador"]:::general
     COREActuar_ModeloDirecto["ModeloDirecto ✱"]:::cuerpo
+    COREActuar_TribunalV2["TribunalV2"]:::general
   end
   P8["8 · Cierre: marcar para guardar, episodios, indicadores<br/>→ siguiente latido (paso 1)"]:::paso
   P1 -->|"la Onda"| P2
@@ -678,7 +696,7 @@ flowchart TB
   S2 --> S3
   S3 -->|"Actuaciones (guillotina si se agota el plazo)"| P7
   P7 -->|"una primitiva ejecutada"| P8
-  subgraph CU["Cuerpo · cuadricula: bibliotecas que usan ModeloDirecto y MapaLocal"]
+  subgraph CU["Cuerpo · cuadricula: bibliotecas que usan ModeloDirecto y MapaLocal y Repertorio"]
     direction TB
     cuerpo_Geometria[["Geometria"]]:::cuerpo
     cuerpo_BuscadorPosturas[["BuscadorPosturas"]]:::cuerpo
@@ -703,6 +721,7 @@ Añade al núcleo:
 - `BuscadorPosturas` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Motor` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
 - `Odometria` (biblioteca, cuerpo: cuadricula) en Bibliotecas de los cuerpos
+- `Repertorio` (componente, cuerpo: cuadricula) en 2 · Core · Sentir (en bruto)
 
 ```mermaid
 flowchart TB
@@ -713,13 +732,14 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_Repertorio["Repertorio"]:::cuerpo
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · MapaLocal · Requisito"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · MapaLocal · Requisito · ValorActos"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -743,6 +763,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -782,6 +803,7 @@ flowchart TB
       S2Reaccionar_Feedback["Feedback"]:::general
       S2Reaccionar_Estrategia["Estrategia"]:::general
       S2Reaccionar_Peticion["Peticion"]:::general
+      S2Reaccionar_ValorLlevado["ValorLlevado"]:::general
       subgraph S2Reaccionar_est["estrategias"]
         direction TB
         S2Reaccionar_Explorar(["Explorar"]):::general
@@ -820,6 +842,7 @@ flowchart TB
       S3Reaccionar_Impulso["Impulso"]:::general
       S3Reaccionar_Feedback["Feedback"]:::general
       S3Reaccionar_Estrategia["Estrategia"]:::general
+      S3Reaccionar_ValorPlan["ValorPlan"]:::general
       subgraph S3Reaccionar_est["estrategias"]
         direction TB
         S3Reaccionar_EvitarLoPeligroso(["EvitarLoPeligroso"]):::general
@@ -842,6 +865,7 @@ flowchart TB
     COREActuar_Tribunal["Tribunal"]:::general
     COREActuar_Actuador["Actuador"]:::general
     COREActuar_ModeloDirecto["ModeloDirecto ✱"]:::cuerpo
+    COREActuar_TribunalV2["TribunalV2"]:::general
   end
   P8["8 · Cierre: marcar para guardar, episodios, indicadores<br/>→ siguiente latido (paso 1)"]:::paso
   P1 -->|"la Onda"| P2
@@ -853,7 +877,7 @@ flowchart TB
   S2 --> S3
   S3 -->|"Actuaciones (guillotina si se agota el plazo)"| P7
   P7 -->|"una primitiva ejecutada"| P8
-  subgraph CU["Cuerpo · cuadricula: bibliotecas que usan ModeloDirecto y MapaLocal"]
+  subgraph CU["Cuerpo · cuadricula: bibliotecas que usan ModeloDirecto y MapaLocal y Repertorio"]
     direction TB
     cuerpo_Geometria[["Geometria"]]:::cuerpo
     cuerpo_BuscadorPosturas[["BuscadorPosturas"]]:::cuerpo
