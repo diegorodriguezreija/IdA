@@ -51,7 +51,7 @@ El arnés (`python -m herramientas.arnes`) comprueba el código, mide cada hito 
 - El estado vivo (`estado.json`, `ESTADO.md`, `sello.json`, `bitacora.jsonl`) se guarda por defecto en `../tmp/arnes/`, común a todos los worktrees. Al confirmar un hito, `bitacora.jsonl` se copia a `docs/arnes/`.
 - Cada hito conserva sus propios contadores y su mejor versión; no se puede ejecutar `hitoN` hasta que el hito anterior esté confirmado.
 - Todas las órdenes que miden (`probar`, `ejecutar` con sus trazas y `comprobar --completo`) toman y liberan `OCUPADO.txt` en `../tmp/`.
-- No modifiques ficheros protegidos (`herramientas/arnes/`, `paradas.toml`, `ida/mundos/`, tests existentes). Puedes añadir tests nuevos.
+- No modifiques ficheros protegidos (`herramientas/arnes/`, `paradas.toml`, `ida/mundos/`, tests existentes). Puedes actualizar `tests/test_nucleo_v2*.py` y añadir tests nuevos.
 - En `comprobar --completo`, el determinismo se comprueba en MiniGrid (hito 1, `contrato=2`) y, si `equivalencia.py` falla solo en `minimo` o `archivos` por carga, el arnés lo anota en `bitacora.jsonl` y repite hasta obtener dos OK seguidos.
 
 ## Referencia de sensibilidad (50 % → 60 %, 200 simulaciones, semilla 12345)
