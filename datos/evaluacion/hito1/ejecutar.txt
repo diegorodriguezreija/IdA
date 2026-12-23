@@ -1,0 +1,22 @@
+/home/diego/ida-venv/lib/python3.12/site-packages/minihack/base.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/diego/ida-venv/lib/python3.12/site-packages/minihack/base.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/diego/ida-venv/lib/python3.12/site-packages/minihack/base.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+=== VEREDICTO: HITO (hito1, vuelta 1, tipo=mejora) ===
+Motivo: Primera medida cumple todos los umbrales del hito.
+Hipótesis: El núcleo v2 cumple el hito 1 sin cambios
+Espera: KeyRoom >= 90, DoorKey >= 95, UnlockPickup >= 70
+
+Tarea | G31 | G32 | Total (IC 95 %) | <=25%
+--- | --- | --- | --- | ---
+MiniHack-KeyRoom-S5-v0 | 97.5% | 97.2% | 97.3% [96.3; 98.4] | 0/60
+MiniGrid-DoorKey-8x8-v0 | 100.0% | 100.0% | 100.0% [100.0; 100.0] | 0/60
+MiniGrid-UnlockPickup-v0 | 87.5% | 75.5% | 81.5% [76.4; 86.6] | 2/60
+
+Peor tarea (MiniGrid-UnlockPickup-v0, 3 últimas vidas fallidas del linaje de orientación semilla 33):
+  - vida 13: causa=tiempo, más repetido=SOLTAR, últimos 5=[MOVER(celda_5_0), MOVER(celda_6_0), MOVER(celda_4_0), MOVER(celda_3_0), MOVER(celda_3_-1)]
+  - vida 14: causa=tiempo, más repetido=MOVER(celda_0_1), últimos 5=[MOVER(celda_3_2), MOVER(celda_3_0), MOVER(celda_3_-1), MOVER(celda_3_0), MOVER(celda_3_-1)]
+  - vida 15: causa=tiempo, más repetido=MOVER(celda_3_-2), últimos 5=[MOVER(celda_3_-1), MOVER(celda_3_-2), MOVER(celda_4_-2), MOVER(celda_5_-2), MOVER(celda_6_-2)]
+salida=0
