@@ -445,3 +445,106 @@ def test_recorrer_va_a_lo_no_pisado_que_toca_lo_nunca_visto():
     assert rep.por_recorrer(libres, set()) == {(0, 0), (2, 2), (3, 1)}   # todo visto: lo no pisado, como hoy
     assert rep.por_recorrer(libres, {(2, 2)}) == {(0, 0), (3, 1)}        # nunca donde hay un agente
 
+
+# --- encargo 70 (hito 2), pieza 2: el peligro, de S1 ---------------------------------------------------------------------------
+
+def _peligro(org: Organismo) -> Any:
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    return org.memoria.seccion(SECCION_PELIGRO)
+
+
+def test_que_causo_el_daño():
+    """La cosa no agente hacia la que iba el acto; si no, la de debajo; si no, los agentes cercanos; si no, nada."""
+    from ida.s1.reaccionar.valor_presente import culpables
+    hacia = {"ir:lava": ["lava", False], "tocar:lobo": ["lobo", True]}
+    assert culpables((100.0, hacia, "", ["lobo"]), "ir:lava") == (["lava"], False)
+    assert culpables((100.0, hacia, "trampa", ["lobo"]), "recorrer") == (["trampa"], False)
+    assert culpables((100.0, hacia, "", ["lobo", "oso"]), "tocar:lobo") == (["lobo", "oso"], True)
+    assert culpables((100.0, hacia, "", []), "recorrer") == ([], True)
+
+
+def test_el_daño_es_el_mayor_y_morir_cuenta_la_vitalidad_que_quedaba():
+    from ida.s1.reaccionar.valor_presente import Peligro, ValorPresente
+    sec = Peligro()
+    sec.anotar(["lobo"], 0.1)
+    sec.anotar(["lobo"], 0.05)
+    assert sec.dano == {"lobo": 0.1}
+    assert ValorPresente.DANO_MINIMO_AGENTE == 0.2
+    # Morir en la lava desde vitalidad 100: la lava queda con daño 1, de una sola experiencia.
+    m = Pasillo(largo=4, inicio=1, cosas={0: "lava"})
+    for s in range(1, 40):
+        m.reiniciar(s)
+        org = _organismo(m, semilla=s)
+        org.vivir(60)
+        if m.muerto:
+            assert _peligro(org).dano == {"lava": 1.0}
+            return
+    pytest.fail("ninguna semilla acabó en la lava")
+
+
+def test_morir_por_un_agente_cuenta_al_menos_0_2():
+    from ida.s1.reaccionar.valor_presente import ValorPresente, dano_de_muerte
+    hacia = {"ir:lava": ["lava", False]}
+    assert dano_de_muerte((10.0, hacia, "", ["lobo"]), "recorrer", ValorPresente.DANO_MINIMO_AGENTE) == (["lobo"], 0.2)
+    assert dano_de_muerte((60.0, hacia, "", ["lobo"]), "recorrer", 0.2) == (["lobo"], 0.6)
+    assert dano_de_muerte((10.0, hacia, "", ["lobo"]), "ir:lava", 0.2) == (["lava"], 0.1)
+
+
+def test_s1_resta_el_peligro_a_ir_y_a_los_actos_sobre_la_clase_y_se_siguen_ofreciendo():
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    legado = {SECCION_PELIGRO: {"lava": 0.4}, SECCION: {"ir:lava|sesgo": 0.3}}
+    m = Pasillo(largo=6, inicio=1, cosas={0: "lava", 5: "meta"})
+    onda = _organismo(m, legado=legado).latir()
+    val = onda.notas["valoraciones"]
+    assert "tocar:lava" in val and "ir:lava" in val   # se siguen ofreciendo
+    assert val["ir:lava"][0] == pytest.approx(0.3 - 2 * 0.5 * 0.4)   # 2 · neuroticismo · daño
+    assert val["tocar:lava"][0] == pytest.approx(-0.4)
+    assert val["ir:meta"][0] == pytest.approx(0.0) and val["recorrer"][0] == pytest.approx(0.0)
+
+
+def test_el_camino_no_pisa_lo_inmovil_peligroso():
+    """Con la lava heredada (daño 1), recorrer, ir y los pasos al azar nunca van a la casilla de la lava."""
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    m = Pasillo(largo=6, inicio=1, cosas={0: "lava", 5: "meta"})
+    org = _organismo(m, legado={SECCION_PELIGRO: {"lava": 1.0}})
+    vistos = 0
+    for _ in range(40):
+        onda = org.latir()
+        rep = onda.ev("Repertorio").get("repertorio")
+        if rep is not None:
+            for a in rep.carga["actos"]:
+                if a["clave"] in ("recorrer", "ir:lava", "ir:meta"):
+                    vistos += 1
+                    assert a["objetivo"] != "celda_0_0", a
+        if m.fin:
+            break
+    assert vistos > 0 and not m.muerto
+
+
+def test_el_camino_evita_lo_contiguo_a_un_agente_que_hizo_daño_si_hay_otro():
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
+
+    class _Ctx:
+        azar = Azar(5)
+
+    rep = Repertorio()
+    libres = {(x, y) for x in range(3) for y in range(3)}
+    rodean = {(x, y) for x in range(0, 3) for y in range(-2, 1)}   # un lobo en (1, -1)
+    assert rep._camino(_Ctx(), (0, 0), {(2, 0)}, set(), libres, set()) == (1, 0)
+    assert rep._camino(_Ctx(), (0, 0), {(2, 0)}, set(), libres, rodean) == (0, 1)   # rodea
+    pasillo = {(0, 0), (1, 0), (2, 0)}
+    assert rep._camino(_Ctx(), (0, 0), {(2, 0)}, set(), pasillo, rodean) == (1, 0)   # no hay otro camino
+
+
+def test_el_peligro_se_hereda_y_con_la_ablacion_no_existe():
+    from ida.nucleo.mundo import ABLACIONES_V2
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    assert "peligro" in ABLACIONES_V2
+    m = Pasillo(largo=4, inicio=1, cosas={0: "lava"})
+    hijo = _organismo(m, legado={SECCION_PELIGRO: {"lava": 1.0}})
+    assert _peligro(hijo).dano == {"lava": 1.0}
+    assert hijo.memoria.legado(hijo.ciclo)[SECCION_PELIGRO] == {"lava": 1.0}
+    sin = _organismo(_con(Pasillo(largo=4, inicio=1, cosas={0: "lava"}), nucleo_sin=("peligro",)),
+                     legado={SECCION_PELIGRO: {"lava": 1.0}})
+    assert not sin.memoria.tiene_seccion(SECCION_PELIGRO)
+

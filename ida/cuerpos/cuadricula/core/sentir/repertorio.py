@@ -25,6 +25,12 @@ Rasgos: uno constante («sesgo»), las clases percibidas o recordadas («veo:»)
 Lo que se recuerda en esta vida (el mapa de casillas, las cosas vistas y dónde, lo pisado) es del cuerpo, que nace con
 cada vida. Qué casillas son libres lo aprende de los lugares que percibe: una clase de casilla por la que el mundo ofrece
 lugar es transitable; una casilla contigua a la vista que no se ofrece como lugar está bloqueada mientras no se ofrezca.
+
+El peligro (encargo 70): con el daño por clase que S1 aprende (la sección «peligro» de la Memoria), recorrer, ir y los
+pasos al azar no pisan las casillas de una clase inmóvil con daño de ``DANO_EVITAR`` o más, y recorrer e ir evitan las
+contiguas a un agente que haya hecho daño si hay otro camino. Los actos se siguen ofreciendo. Para que S1 sepa qué causó
+un daño, cada acto lleva la cosa que había en su casilla de destino (``hacia``: clase y si es agente) y la pieza lleva la
+clase de debajo (``bajo``) y las clases agente a ``CERCA_AGENTE`` casillas o menos (``cerca``).
 """
 
 from collections import deque
@@ -36,6 +42,7 @@ from ida.nucleo.vocabulario import Verbo
 from ida.cuerpos.cuadricula.geometria import Pos, _manhattan, pos_de
 
 DIRECCIONES: Tuple[Pos, ...] = ((0, -1), (0, 1), (-1, 0), (1, 0))
+SECCION_PELIGRO = "peligro"   # la sección de S1 con el daño aprendido por clase (encargo 70); se lee, no se escribe
 
 
 def _par(v: Any) -> Optional[Pos]:
@@ -50,6 +57,8 @@ def _id(nombre: str, p: Pos) -> str:
 class Repertorio(Componente):
     tipo = "Repertorio"
     RECORRER_NUEVO = 0.8   # fracción de los pasos de recorrer que van hacia lo no pisado (encargo 68)
+    DANO_EVITAR = 0.5      # daño aprendido desde el que no se pisa una clase inmóvil (encargo 70)
+    CERCA_AGENTE = 2       # casillas (en distancia de Chebyshev) a las que un agente puede haber causado el daño (encargo 70)
 
     def __init__(self, motor: Optional[Motor] = None) -> None:
         super().__init__()
@@ -59,6 +68,7 @@ class Repertorio(Componente):
         self.pisado: Set[Pos] = set()
         self.pasables: Set[str] = set()                # clases de casilla por las que el mundo ha ofrecido lugar
         self.bloqueadas: Set[Pos] = set()              # contiguas a la vista que no se ofrecían como lugar
+        self.malas: Set[Pos] = set()                   # casillas de una clase inmóvil peligrosa (encargo 70)
 
     # --- lo que el cuerpo sabe de esta vida ------------------------------------------------------------------------
     def _recordar(self, ctx: Contexto, aqui: Pos, casillas: Dict[Pos, str]) -> Optional[str]:
@@ -129,9 +139,29 @@ class Repertorio(Componente):
         nuevas = {p for p in libres if p not in self.pisado and p not in agentes}
         return {p for p in nuevas if any((p[0] + d[0], p[1] + d[1]) not in self.mapa for d in DIRECCIONES)} or nuevas
 
+    def _camino(self, ctx: Contexto, aqui: Pos, metas: Set[Pos], agentes: Set[Pos], libres: Set[Pos],
+                rodean: Set[Pos]) -> Optional[Pos]:
+        """El paso del camino más corto que evita lo contiguo a un agente que ha hecho daño (``rodean``); si no lo hay,
+        el que solo evita a los agentes."""
+        paso = self._paso_hacia(ctx, aqui, metas, agentes | rodean, libres) if rodean else None
+        return paso or self._paso_hacia(ctx, aqui, metas, agentes, libres)
+
+    @staticmethod
+    def _danos(ctx: Contexto) -> Dict[str, float]:
+        """El daño aprendido por clase (la sección «peligro» de S1, si está montada)."""
+        if not ctx.memoria.tiene_seccion(SECCION_PELIGRO):
+            return {}
+        return dict(getattr(ctx.memoria.seccion(SECCION_PELIGRO), "dano", {}) or {})
+
     def _al_azar(self, ctx: Contexto, aqui: Pos) -> Pos:
+        """Una casilla vecina al azar; si es de una clase inmóvil peligrosa (``malas``), otra que no lo sea."""
         d = ctx.azar.eleccion(DIRECCIONES)
-        return (aqui[0] + d[0], aqui[1] + d[1])
+        p = (aqui[0] + d[0], aqui[1] + d[1])
+        if p in self.malas:
+            otras = [q for q in ((aqui[0] + e[0], aqui[1] + e[1]) for e in DIRECCIONES) if q not in self.malas]
+            if otras:
+                p = ctx.azar.eleccion(otras)
+        return p
 
     # --- la pieza ----------------------------------------------------------------------------------------------------
     def reactiva(self, ctx: Contexto) -> None:
@@ -158,20 +188,30 @@ class Repertorio(Componente):
         actos: List[Dict[str, Any]] = []
         vistos: Set[str] = set()
 
-        def ofrecer(clave: str, verbo: Verbo, objetivo: str, clase: str = "", **datos: Any) -> None:
+        def ofrecer(clave: str, verbo: Verbo, objetivo: str, clase: str = "", destino: Optional[Pos] = None,
+                    datos: Optional[Dict[str, Any]] = None) -> None:
             if verbo in ctx.verbos and clave not in vistos:
                 vistos.add(clave)
-                actos.append({"clave": clave, "verbo": verbo, "objetivo": objetivo, "clase": clase, "datos": dict(datos)})
+                cosa = self.cosas.get(destino) if destino is not None else None
+                actos.append({"clave": clave, "verbo": verbo, "objetivo": objetivo, "clase": clase, "datos": dict(datos or {}),
+                              "hacia": [cosa[0], cosa[1]] if cosa is not None else None})
 
-        libres = self._libres(aqui)
+        # El peligro (encargo 70): no se pisan las casillas de una clase inmóvil con daño de DANO_EVITAR o más, y se evitan
+        # las contiguas a un agente que haya hecho daño si hay otro camino
+        dano = self._danos(ctx)
+        self.malas = {p for p, (k, g) in self.cosas.items() if not g and dano.get(k, 0.0) >= self.DANO_EVITAR}
+        rodean = {(p[0] + i, p[1] + j) for p, (k, g) in self.cosas.items() if g and dano.get(k, 0.0) > 0.0
+                  for i in (-1, 0, 1) for j in (-1, 0, 1)}
+        libres = self._libres(aqui) - self.malas
         agentes = {p for p, (_, g) in self.cosas.items() if g}
         nuevas = self.por_recorrer(libres, agentes)
-        paso = self._paso_hacia(ctx, aqui, nuevas, agentes, libres) if nuevas and ctx.azar.probabilidad(self.RECORRER_NUEVO) else None
-        ofrecer("recorrer", Verbo.MOVER, _id("celda", paso or self._al_azar(ctx, aqui)))
+        paso = self._camino(ctx, aqui, nuevas, agentes, libres, rodean) if nuevas and ctx.azar.probabilidad(self.RECORRER_NUEVO) else None
+        paso = paso or self._al_azar(ctx, aqui)
+        ofrecer("recorrer", Verbo.MOVER, _id("celda", paso), destino=paso)
         for c in clases:
-            metas = {p for p, (k, _) in self.cosas.items() if k == c}
-            paso = self._paso_hacia(ctx, aqui, metas, agentes, libres)
-            ofrecer(f"ir:{c}", Verbo.MOVER, _id("celda", paso or self._al_azar(ctx, aqui)), c)
+            metas = {p for p, (k, _) in self.cosas.items() if k == c} - self.malas
+            paso = (self._camino(ctx, aqui, metas, agentes, libres, rodean) if metas else None) or self._al_azar(ctx, aqui)
+            ofrecer(f"ir:{c}", Verbo.MOVER, _id("celda", paso), c, destino=paso)
         for c in agentes_cl:
             de = [p for p, (k, _) in self.cosas.items() if k == c]
             opciones = [p for p in vecinas if p in libres and p not in agentes]
@@ -180,19 +220,21 @@ class Repertorio(Componente):
                 paso = ctx.azar.eleccion([p for p in opciones if min(_manhattan(p, q) for q in de) == lejos])
             else:
                 paso = self._al_azar(ctx, aqui)
-            ofrecer(f"alejarse:{c}", Verbo.MOVER, _id("celda", paso), c)
+            ofrecer(f"alejarse:{c}", Verbo.MOVER, _id("celda", paso), c, destino=paso)
         sobre_cosa = self.motor.actos_sobre_cosa() if self.motor is not None and hasattr(self.motor, "actos_sobre_cosa") else []
         for c in junto:
             donde = ctx.azar.eleccion([p for p in vecinas if p in self.cosas and self.cosas[p][0] == c])
-            ofrecer(f"tocar:{c}", Verbo.MOVER, _id(c, donde), c)
+            ofrecer(f"tocar:{c}", Verbo.MOVER, _id(c, donde), c, destino=donde)
             for nombre, verbo, datos in sobre_cosa:
-                ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, **datos)
+                ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, destino=donde, datos=datos)
         if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
             ofrecer(f"coger:{bajo}", Verbo.COGER, _id(bajo, aqui), bajo)
         if llevo:
             ofrecer("soltar", Verbo.SOLTAR, "")
         ofrecer("esperar", Verbo.ESPERAR, "")
+        cerca = sorted({k for p, (k, g) in self.cosas.items()
+                        if g and max(abs(p[0] - aqui[0]), abs(p[1] - aqui[1])) <= self.CERCA_AGENTE})
 
         carga = {"actos": actos, "rasgos": rasgos, "firma": [list(aqui), list(rasgos)],
-                 "contexto": [r for r in rasgos if r.startswith(("junto:", "llevo:"))]}
+                 "contexto": [r for r in rasgos if r.startswith(("junto:", "llevo:"))], "bajo": bajo or "", "cerca": cerca}
         self.percibir(ctx, self.pieza(ctx, "repertorio", arousal=0.0, carga=carga))

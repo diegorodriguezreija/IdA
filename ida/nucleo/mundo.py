@@ -328,8 +328,9 @@ class Perfil:
 
 NUCLEOS = ("actual", "v2")   # D23
 # D23: lo que apaga ``Perfil.nucleo_sin``: «aprender» (los pesos no cambian), «valores» (no se heredan los pesos), «s1»,
-# «s2» y «s3» (su valoración vale 0) y «plan» (sin efecto por ahora).
-ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan")
+# «s2» y «s3» (su valoración vale 0), «plan» (sin efecto por ahora) y «peligro» (encargo 70: S1 no aprende ni hereda el
+# daño por clase, que entonces no cambia ni el valor ni el camino).
+ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro")
 
 
 class Mundo(ABC):
