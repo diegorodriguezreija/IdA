@@ -111,7 +111,7 @@ class Pasillo(Mundo):
         return self.fin
 
 
-EQUILIBRADO = dict(apertura=0.5, responsabilidad=0.5, neuroticismo=0.5, extraversion=0.5, umbral_miedo=0.6)
+EQUILIBRADO = {"apertura": 0.5, "responsabilidad": 0.5, "neuroticismo": 0.5, "extraversion": 0.5, "umbral_miedo": 0.6}
 
 
 def _organismo(m: Any, semilla: int = 31, legado: Optional[Dict[str, Any]] = None) -> Organismo:
