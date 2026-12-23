@@ -1,0 +1,47 @@
+[comun]
+grupos              = [31, 32]
+orientacion         = 33          # probar y trazas; nunca decide
+linajes             = 30          # por grupo
+linajes_diagnostico = 10          # por grupo, para ablaciones diagnósticas de aceptar hito1 y retenidas
+vidas          = 100
+deciden        = [81, 100]
+informa        = [[1, 1], [16, 25], [41, 50]]
+refutacion     = [34, 35]
+plazo_logico   = 40
+cortados_max   = 0
+vueltas_max    = 8
+sin_mejora_max = 3
+prohibidas     = [[63, 68], [89, 92], [125, 134], [3000, 3009], [3100, 3119], [4000, 4009], [5070, 5189], [6000, 6019], [6100, 6109], [6200, 6219]]
+
+[hito1.umbral]
+"MiniHack-KeyRoom-S5-v0"      = 90
+"MiniGrid-DoorKey-8x8-v0"     = 95
+"MiniGrid-UnlockPickup-v0"    = 70
+
+[hito2.umbral]
+"MiniGrid-LavaGapS7-v0"            = 90
+"MiniHack-Room-Monster-15x15-v0"   = 70
+[hito2.sobre_sin_aprender]
+"MiniHack-Room-Monster-15x15-v0"   = 15
+
+[hito2.pradera1]
+comparacion   = "nucleo_v2_vs_actual"   # mismo commit, interruptor del Perfil
+grupos        = [31, 32]
+linajes       = 20                      # por grupo; 40 en total
+vidas         = 50
+deciden       = [31, 50]
+informa       = [[1, 1], [11, 20]]
+manual        = false
+mundo         = { nombre = "pradera" }  # valores por defecto de main
+refutacion    = [34, 35]
+metrica       = "pasos_vividos_media_por_linaje"
+emparejado    = "linaje"
+margen_abs    = -100                    # LI del IC 95 % > -100 pasos (regla j)
+reserva       = { si_estimacion_h_mayor = 10, vidas = 30, deciden = [11, 30] }
+plazo_logico  = 40
+cortados_max  = 0
+
+[hito3.umbral]
+"MiniGrid-KeyCorridorS3R2-v0"      = 40
+[hito3.sobre_sin_plan]
+"MiniGrid-KeyCorridorS3R2-v0"      = 20
