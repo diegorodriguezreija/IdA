@@ -1420,3 +1420,203 @@ def test_67b_9_linajes_30_y_diagnostico_10(tmp_path: Path, monkeypatch: pytest.M
     # Retenidas (completo y sin aprender): 10 linajes por grupo
     assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ())] == set(range(1, 11))
     assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ("aprender",))] == set(range(1, 11))
+
+
+def test_67d_1_margen_5_puntos_desde_hito2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from herramientas.arnes.retenidas import evaluar_retenidas
+
+    priv_dir = tmp_path / "priv_67d"
+    priv_dir.mkdir()
+    ruta_ret = priv_dir / "retenidas_67d.toml"
+    ruta_ret.write_text(
+        'sal = "11223344556677889900aabbccddeeff"\n'
+        "grupos = [34, 35]\n"
+        'tareas = ["MiniGrid-DoorKey-5x5-v0"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    sha_ret = tmp_path / "retenidas.sha256"
+    escribir_hash_retenidas(ruta_ret, sha_ret)
+    monkeypatch.setenv("IDA_RETENIDAS", str(ruta_ret))
+
+    def corredor_fino(pct_comp: int, pct_sin: int):
+        def _run(
+            tarea: str,
+            semilla_vida: int,
+            idx_linaje: int,
+            num_vida: int,
+            grupo: int,
+            nucleo: str,
+            ablaciones: Tuple[str, ...],
+            plazo_logico: float,
+            legado: Dict[str, Any],
+            grabar_actos: bool,
+        ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+            umbral = pct_sin if "aprender" in ablaciones else pct_comp
+            exito = num_vida <= umbral
+            return {"exito": exito, "causa_fin": "meta" if exito else "tiempo", "latidos_cortados": 0}, {}
+
+        return _run
+
+    # Hito 1 con +3 puntos (53% vs 50%): PASA (conserva criterio estricto > 0)
+    pasa_h1, _, _ = evaluar_retenidas(
+        hito="hito1",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(53, 50),
+    )
+    assert pasa_h1 is True
+
+    # Hito 2 con +4 puntos (54% vs 50%): NO PASA (necesita >= 5 puntos)
+    pasa_h2_4, _, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(54, 50),
+    )
+    assert pasa_h2_4 is False
+
+    # Hito 2 con +5 puntos (55% vs 50%): PASA
+    pasa_h2_5, _, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(55, 50),
+    )
+    assert pasa_h2_5 is True
+
+    # Si se sustituye la tarea en hito2, el retroceso solo se aplica a las tareas que siguen
+    ruta_ret.write_text(
+        'sal = "ffeeddccbbaa00998877665544332211"\n'
+        "grupos = [34, 35]\n"
+        'tareas = ["MiniGrid-DoorKey-6x6-v0"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    escribir_hash_retenidas(ruta_ret, sha_ret)
+    pasa_sust, linea_sust, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(60, 50),
+    )
+    assert pasa_sust is True
+    assert "retroceso: no" in linea_sust
+
+
+def test_67e_pradera1_contra_mejor_ida_actual() -> None:
+    from herramientas.arnes.estado import formatear_resumen_ejecucion
+
+    cfg = cargar_paradas()["hito2"]["pradera1"]
+    cfg_rapido = {**cfg, "linajes": 5, "vidas": 10, "deciden": [6, 10], "informa": [[1, 1]]}
+
+    def corredor_pradera(pasos_v2: float, pasos_con: float, pasos_sin: float, registros: Optional[List[Tuple[str, Tuple[str, ...]]]] = None):
+        def _run(
+            tarea: str,
+            semilla_vida: int,
+            idx_linaje: int,
+            num_vida: int,
+            grupo: int,
+            nucleo: str,
+            ablaciones: Tuple[str, ...],
+            plazo_logico: float,
+            legado: Dict[str, Any],
+            grabar_actos: bool,
+        ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+            if registros is not None:
+                registros.append((nucleo, ablaciones))
+            if nucleo == "v2":
+                base = pasos_v2
+            elif "herencia" in ablaciones:
+                base = pasos_sin
+            else:
+                base = pasos_con
+            rng = random.Random(semilla_vida)
+            pasos = max(10, int(round(base + rng.gauss(0.0, 10.0))))
+            return {
+                "exito": pasos >= 3000,
+                "pasos": pasos,
+                "vivo": pasos >= 3000,
+                "causa_fin": "vivo" if pasos >= 3000 else "hambre",
+                "causa_muerte": None if pasos >= 3000 else "hambre",
+                "muerte_necesidad": "hambre" if pasos < 3000 else None,
+                "latidos": pasos,
+                "latidos_cortados": 0,
+            }, {}
+
+        return _run
+
+    # 1. Gana la IdA actual CON herencia (720 vs 580); v2 en 700 cumple
+    res_con = medir_pradera1(
+        cfg_rapido,
+        grupos=[31, 32],
+        nucleo_nuevo="v2",
+        corredor_vida=corredor_pradera(pasos_v2=700.0, pasos_con=720.0, pasos_sin=580.0),
+        cronometrar=False,
+    )
+    assert res_con["comparado_con"] == "actual_con_herencia"
+    assert res_con["cumple"] is True
+    assert res_con["actual_con_herencia"]["pasos_medios"] > res_con["actual_sin_herencia"]["pasos_medios"]
+
+    # 2. Gana la IdA actual SIN herencia (750 vs 550); v2 en 720 cumple
+    res_sin = medir_pradera1(
+        cfg_rapido,
+        grupos=[31, 32],
+        nucleo_nuevo="v2",
+        corredor_vida=corredor_pradera(pasos_v2=720.0, pasos_con=550.0, pasos_sin=750.0),
+        cronometrar=False,
+    )
+    assert res_sin["comparado_con"] == "actual_sin_herencia"
+    assert res_sin["cumple"] is True
+    assert res_sin["actual_sin_herencia"]["pasos_medios"] > res_sin["actual_con_herencia"]["pasos_medios"]
+
+    # 3. El núcleo nuevo (600) pasa contra la peor (550: +50 > -100), pero NO contra la mejor (780: -180 < -100)
+    registros_crono: List[Tuple[str, Tuple[str, ...]]] = []
+    res_falla = medir_pradera1(
+        cfg_rapido,
+        grupos=[31, 32],
+        nucleo_nuevo="v2",
+        corredor_vida=corredor_pradera(pasos_v2=600.0, pasos_con=550.0, pasos_sin=780.0, registros=registros_crono),
+        cronometrar=True,
+    )
+    assert res_falla["comparado_con"] == "actual_sin_herencia"
+    assert res_falla["cumple"] is False
+    assert res_falla["ic95_pasos"][0] <= -100.0
+    # Cronometraje + lote ejecutan las 3 versiones (v2, actual con herencia y actual sin herencia)
+    assert set(registros_crono) == {("v2", ()), ("actual", ()), ("actual", ("herencia",))}
+    # El resumen muestra ambas cifras de IdA actual y con cuál se compara
+    resumen = formatear_resumen_ejecucion(
+        hito="hito2",
+        vuelta=1,
+        tipo="mejora",
+        hipotesis="h",
+        espera="e",
+        veredicto="ACEPTA",
+        motivo="m",
+        grupos=[31, 32],
+        resultados_tareas={},
+        detalle_veredicto={},
+        pradera=res_falla,
+    )
+    assert "actual_sin_herencia" in resumen
+    assert "con herencia" in resumen and "sin herencia" in resumen

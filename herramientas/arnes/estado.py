@@ -250,15 +250,23 @@ def formatear_resumen_ejecucion(
 
     if pradera:
         ic_p = pradera["ic95_pasos"]
+        comp_con = pradera.get("comparado_con", "actual_con_herencia")
         lineas.append(
-            f"\nPradera 1: diff {pradera['diferencia_pasos']:+.1f} pasos [{ic_p[0]:+.1f}; {ic_p[1]:+.1f}] "
+            f"\nPradera 1 (vs {comp_con}): diff {pradera['diferencia_pasos']:+.1f} pasos [{ic_p[0]:+.1f}; {ic_p[1]:+.1f}] "
             f"(margen > {pradera['margen_abs']}) -> {'CUMPLE' if pradera['cumple'] else 'NO CUMPLE'}"
         )
         info_n = pradera["nuevo"]
+        info_con = pradera.get("actual_con_herencia", pradera.get("actual", {}))
+        info_sin = pradera.get("actual_sin_herencia")
         lineas.append(
             f"  Info nuevo: {info_n['pasos_medios']:.1f} pasos, muertes necesidad/1000={info_n['muertes_necesidad_por_1000_pasos']}, "
             f"vivas={info_n['vivas_al_final']}/{info_n['vidas_deciden']}, causas={info_n['causas_muerte']}"
         )
+        if info_sin is not None:
+            lineas.append(
+                f"  IdA actual: con herencia {info_con['pasos_medios']:.1f} pasos, "
+                f"sin herencia {info_sin['pasos_medios']:.1f} pasos (comparado con: {comp_con})"
+            )
 
     if trazas_peor and trazas_peor.get("fallos"):
         lineas.append(f"\nPeor tarea ({trazas_peor['tarea']}, 3 últimas vidas fallidas del linaje de orientación semilla 33):")
