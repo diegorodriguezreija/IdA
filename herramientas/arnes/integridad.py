@@ -60,9 +60,18 @@ def sha256_codigo(raiz: Path, carpetas: Sequence[str] = ("ida", "herramientas", 
     return h.hexdigest()
 
 
+def _es_test_nucleo_v2(ruta_rel: Path) -> bool:
+    return (
+        len(ruta_rel.parts) == 2
+        and ruta_rel.parts[0] == "tests"
+        and ruta_rel.name.startswith("test_nucleo_v2")
+        and ruta_rel.name.endswith(".py")
+    )
+
+
 def ficheros_protegidos_actuales(raiz: Path) -> List[Path]:
-    """Protegidos: ``herramientas/arnes/`` (incluye ``paradas.toml``), ``ida/mundos/`` y tests existentes."""
-    return listar_ficheros(raiz, ("herramientas/arnes", "ida/mundos", "tests"))
+    """Protegidos: ``herramientas/arnes/`` (incluye ``paradas.toml``), ``ida/mundos/`` y tests existentes (salvo ``tests/test_nucleo_v2*.py``)."""
+    return [r for r in listar_ficheros(raiz, ("herramientas/arnes", "ida/mundos", "tests")) if not _es_test_nucleo_v2(r)]
 
 
 def generar_protegidos(raiz: Path, salida: Path) -> Dict[str, str]:

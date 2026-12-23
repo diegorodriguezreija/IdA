@@ -110,7 +110,7 @@ def comprobar_determinismo_vida(
                 extraversion=EQUILIBRADO["extraversion"],
                 umbral_miedo=EQUILIBRADO["umbral_miedo"],
             )
-            org = Organismo(m, crear_sistemas(), arq, mem, azar, con_experiencia=True)
+            org = Organismo(m, crear_sistemas(m.perfil), arq, mem, azar, con_experiencia=True)
             org.ops_por_ms = plazo_logico
             traza: List[Tuple[int, str, str]] = []
 

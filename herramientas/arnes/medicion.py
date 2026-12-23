@@ -100,7 +100,7 @@ def _ejecutar_vida_real(
         extraversion=EQUILIBRADO["extraversion"],
         umbral_miedo=EQUILIBRADO["umbral_miedo"],
     )
-    org = Organismo(mundo, crear_sistemas(), arquetipo, memoria, azar_vida, con_experiencia=True)
+    org = Organismo(mundo, crear_sistemas(mundo.perfil), arquetipo, memoria, azar_vida, con_experiencia=True)
     org.ops_por_ms = float(plazo_logico)
 
     actos: List[str] = []
