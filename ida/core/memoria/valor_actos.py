@@ -15,7 +15,9 @@ Perfil usa ``energia`` o ``descanso``: no es energía, no se agota ni se recuper
 Q(actual); la traza del par (acto, rasgo) de lo que se hizo se pone a 1 y todas decaen con ``GAMMA`` · ``LAMBDA``; paso
 ``ALFA`` dividido entre el número de rasgos; pesos entre −``TOPE`` y ``TOPE``. El error es la dopamina fásica: va a
 ``soma.error_prediccion`` (Schultz, Dayan y Montague, 1997). El último acto de la vida también se aprende, sin valor
-siguiente, al morir o al terminar (``aprender_ultimo``).
+siguiente, al morir o al terminar (``aprender_ultimo``). El sueño es un solo acto (encargo 70): el acto que llevó a dormir
+se aprende al despertar, con todo lo que bajó el impulso mientras el Core seguía el ciclo de sueño (o al final de la vida,
+si acaba dormida).
 
 **Cansancio de lo inútil.** Un acto que deja igual la posición, los rasgos percibidos y lo que se lleva (la ``firma`` del
 ``Repertorio``) suma 1 a su cuenta; uno que cambia algo la pone a 0 (como el prototipo del encargo 68). Las demás cuentas
@@ -72,6 +74,8 @@ class PesosActos(Seccion):
         self.cansancio: Dict[str, float] = {}         # acto -> cuenta de lo inútil
         self.veces: Dict[Tuple[str, Tuple[str, ...]], int] = {}   # (acto, contexto) -> veces en esta vida
         self.previo: Optional[Tuple[List[str], float, Any]] = None   # (rasgos, impulso, firma) del latido anterior
+        # El acto que llevó al sueño, con lo de cuando se eligió (acto, rasgos, impulso, pasos): se aprende al despertar
+        self.dormido_desde: Optional[Tuple[str, List[str], float, int]] = None
 
     @staticmethod
     def par(acto: str, rasgo: str) -> str:
@@ -174,6 +178,10 @@ class ValorActos(Componente):
         ahora = impulso(ctx.perfil, self._valores(ctx))
         previa = ctx.onda.ei("Accion").get("Accion")
         acto = self._acto(previa)
+        if ctx.soma.dormido or sec.dormido_desde is not None:
+            if self._sueño(ctx, sec, previa, acto, rasgos, ahora, rep.carga["actos"]):
+                sec.previo = (rasgos, ahora, rep.carga["firma"])
+                return
         if sec.previo is not None and previa is not None and acto is not None:
             rasgos_antes, impulso_antes, firma_antes = sec.previo
             sec.contar(acto, contexto(rasgos_antes))
@@ -187,12 +195,34 @@ class ValorActos(Componente):
             self._td(ctx, sec, acto, rasgos_antes, r, siguiente)
         sec.previo = (rasgos, ahora, rep.carga["firma"])
 
+    def _sueño(self, ctx: Contexto, sec: PesosActos, previa: Optional[Pieza], acto: Optional[str], rasgos: List[str],
+               ahora: float, actos: List[Dict[str, Any]]) -> bool:
+        """Encargo 70: el sueño es un solo acto. El que llevó a dormir (el primer latido dormido tras un acto del
+        repertorio) se aparta y no se aprende mientras el Core sigue el ciclo de sueño; al despertar se aprende con todo
+        lo que bajó el impulso durante el sueño. Devuelve si este latido ya está aprendido."""
+        if ctx.soma.dormido:
+            if sec.dormido_desde is None and sec.previo is not None and previa is not None and acto is not None:
+                sec.dormido_desde = (acto, sec.previo[0], sec.previo[1], self._pasos(previa))
+            return sec.dormido_desde is not None
+        if sec.dormido_desde is None or acto is not None:   # despierto y ya con un acto propio: nada pendiente
+            sec.dormido_desde = None
+            return False
+        acto_s, rasgos_s, impulso_s, pasos_s = sec.dormido_desde
+        sec.dormido_desde = None
+        r = impulso_s - ahora - self.esfuerzo(ctx.perfil, acto_s, pasos_s)
+        siguiente = max((sec.q(a["clave"], rasgos) for a in actos), default=0.0)
+        self._td(ctx, sec, acto_s, rasgos_s, r, siguiente)
+        return True
+
     def aprender_ultimo(self, ctx: Contexto) -> None:
         """El último acto de la vida, sin valor siguiente: el impulso después es el de la ``Interocepcion`` del último
         latido con el efecto de su acción (``delta``); si el cuerpo murió, sin vitalidad."""
         sec = self._seccion(ctx)
         accion = ctx.onda.ef("Accion").get("Accion")
         acto = self._acto(accion)
+        if sec is not None and sec.dormido_desde is not None and accion is not None and acto is None:
+            acto, rasgos_s, impulso_s, _ = sec.dormido_desde   # la vida acaba dormida: se aprende el acto que llevó al sueño
+            sec.previo, sec.dormido_desde = (rasgos_s, impulso_s, None), None
         if sec is None or sec.previo is None or accion is None or acto is None:
             return
         rasgos_antes, impulso_antes, _ = sec.previo

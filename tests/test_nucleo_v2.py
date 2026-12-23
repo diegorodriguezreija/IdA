@@ -615,3 +615,109 @@ def test_el_peligro_se_hereda_y_con_la_ablacion_no_existe():
                      legado={SECCION_PELIGRO: {"lava": 1.0}})
     assert not sin.memoria.tiene_seccion(SECCION_PELIGRO)
 
+
+# --- encargo 70 (hito 2), pieza 3: vivir con varias necesidades ------------------------------------------------------------------
+
+PERFIL_DOS = dataclasses.replace(PERFIL_PASILLO, duerme=True, necesidades=(
+    Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"), Necesidad("cansancio", ("energia",), 60.0)))
+
+
+class PasilloConSueño(Pasillo):
+    """El pasillo con comer y dormir. La energía empieza en 20 y dormir la sube 30 por paso hasta 100; el mundo decide el
+    sueño (``Observacion.dormido``) y despierta al llegar a 100."""
+
+    def __init__(self, **kw: Any) -> None:
+        super().__init__(**kw)
+        self.perfil = PERFIL_DOS
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        super().reiniciar(semilla)
+        self.energia, self.dormido = 20.0, False
+
+    def observar(self) -> Observacion:
+        o = super().observar()
+        o.vitales["energia"] = o.vitales["descanso"] = self.energia
+        o.dormido = self.dormido
+        return o
+
+    def verbos(self) -> Set[Verbo]:
+        return {Verbo.MOVER, Verbo.COGER, Verbo.COMER, Verbo.DORMIR}
+
+    def primitivas(self) -> List[str]:
+        return super().primitivas() + ["sleep"]
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        if "sleep" in primitivas or self.dormido:
+            self.t += 1
+            antes = self.energia
+            self.energia = min(100.0, self.energia + 30.0)
+            self.dormido = self.energia < 100.0
+            return Efecto(True, {"energia": self.energia - antes}, medidas={})
+        return super().ejecutar_primitivas(primitivas)
+
+
+def _actos(onda: Any) -> List[str]:
+    return [a["clave"] for a in onda.ev("Repertorio")["repertorio"].carga["actos"]]
+
+
+def test_comer_cada_clase_contigua_y_dormir_si_el_mundo_los_tiene():
+    onda = _organismo(PasilloConSueño(largo=6, inicio=1, cosas={0: "roca", 2: "meta"})).latir()
+    assert {"comer:roca", "comer:meta", "dormir"} <= set(_actos(onda))   # sin filtrar por si alimenta
+    sin = _organismo(Pasillo(largo=6, inicio=1, cosas={0: "roca", 2: "meta"})).latir()
+    assert not [a for a in _actos(sin) if a.startswith(("comer:", "dormir"))]
+
+
+def test_siento_una_necesidad_cuando_su_deficit_pasa_de_0_5_y_s1_la_valora():
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
+    assert Repertorio.APRIETA == 0.5
+    org = _organismo(PasilloConSueño(largo=9, inicio=4, cosas={8: "meta"}),
+                     legado={SECCION: {"dormir|siento:cansancio": 0.7, "ir:meta|siento:hambre": 0.4}})
+    onda = org.latir()   # hambre 0,5 (no pasa), cansancio (60 − 20) / 60 = 0,67
+    rasgos = onda.ev("Repertorio")["repertorio"].carga["rasgos"]
+    assert "siento:cansancio" in rasgos and "siento:hambre" not in rasgos
+    assert onda.notas["valoraciones"]["dormir"][0] == pytest.approx(0.7)   # S1
+    assert onda.notas["valoraciones"]["ir:meta"][0] == pytest.approx(0.0)
+    # Y no cuenta para el cansancio de lo inútil: no está en la firma.
+    assert not [r for r in onda.ev("Repertorio")["repertorio"].carga["firma"][1] if r.startswith("siento:")]
+
+
+def test_dormido_sigue_el_ciclo_del_core_y_el_sueño_se_aprende_entero_al_despertar():
+    """Dormir desde energía 20 (déficit 0,67) a 100 (0) en tres pasos: el acto «dormir» se aprende una vez, al despertar,
+    con todo lo que bajó el impulso (sin esfuerzo: hay necesidad de cansancio)."""
+    legado = {SECCION: {"dormir|sesgo": 1.5}}
+    org = _organismo(PasilloConSueño(largo=9, inicio=4, cosas={8: "meta"}), legado=legado)
+    sec = _seccion(org)
+    onda = org.latir()
+    assert onda.notas["elegido"] == "dormir"
+    rasgos = onda.ev("Repertorio")["repertorio"].carga["rasgos"]
+    impulso_antes = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 20.0})
+    errores = []
+    for _ in range(2):   # 50 y 80 de energía: el mundo lo tiene dormido
+        onda = org.latir()
+        assert org.soma.dormido and "valoraciones" not in onda.notas   # decide el Core («sigue dormido»), no el repertorio
+        errores.append(onda.notas.get("error_v2"))
+    assert errores == [None, None]   # mientras duerme no se aprende nada
+    onda = org.latir()               # despierto (energía 100): se aprende el sueño entero
+    impulso_despues = impulso(PERFIL_DOS, {"alimentacion": 50.0 - 3, "energia": 100.0})
+    q = siguiente = 1.5   # «dormir|sesgo» es el único peso: Q del sueño y, antes de aprender, el mejor Q de ahora
+    assert onda.notas["error_v2"] == pytest.approx(impulso_antes - impulso_despues + 0.97 * siguiente - q, abs=1e-4)
+    assert sec.peso("dormir", "sesgo") > 1.5 and rasgos
+
+
+def test_la_señal_de_la_pradera_cuenta_sus_cuatro_necesidades_y_no_tiene_esfuerzo():
+    from ida.mundos.pradera.perfil import PERFIL_PRADERA
+    assert {n.nombre for n in PERFIL_PRADERA.necesidades} == {"hambre", "sed", "cansancio", "salud"}
+    valores = {"comida": 50.0, "agua": 19.0, "energia": 30.0, "vitalidad": 80.0}
+    esperado = (95 - 50) / 95 + (95 - 19) / 95 + (60 - 30) / 60 + (100 - 80) / 100
+    assert impulso(PERFIL_PRADERA, valores) == pytest.approx(esperado)
+    assert not con_esfuerzo(PERFIL_PRADERA)
+
+
+def test_ninguna_regla_del_hito_2_nombra_cosas_de_un_mundo():
+    from ida.core.memoria import valor_actos
+    from ida.cuerpos.cuadricula.core.sentir import repertorio
+    from ida.s1.reaccionar import valor_presente
+    for modulo in (valor_actos, repertorio, valor_presente):
+        fuente = inspect.getsource(modulo).lower()
+        for palabra in ("agua", "fruta", "lobo", "lava", "monstruo", "rio", "arbusto"):
+            assert not re.search(rf"\b{palabra}\b", fuente), (modulo.__name__, palabra)

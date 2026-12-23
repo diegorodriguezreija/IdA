@@ -13,14 +13,18 @@ su objetivo y su clase, listos para el Motor:
 - **tocar**, y los actos del cuerpo sobre una cosa (coger, usar, abrir, golpear: los que el Motor sabe hacer con las
   primitivas del mundo, ``MotorCuadricula.actos_sobre_cosa``), por cada clase contigua; **coger** lo que hay debajo
   del cuerpo si el cuerpo puede (locomoción directa);
-- **soltar**, si lleva algo; **esperar**, si el mundo tiene esa acción.
+- **comer** cada clase contigua, si el mundo tiene ese verbo, sin filtrar por si alimenta (encargo 70);
+- **soltar**, si lleva algo; **esperar** y **dormir**, si el mundo tiene esa acción. Dormido, el Tribunal sigue el ciclo
+  de sueño del Core (encargo 70).
 
 Un acto se ofrece solo si el mundo tiene su verbo. Su clave (``clave``, p. ej. «ir:llave») es lo que se valora; la
 posición nunca entra en ella.
 
 Rasgos: uno constante («sesgo»), las clases percibidas o recordadas («veo:»), las contiguas («junto:»), la de debajo
-(«bajo:») y lo que se lleva («llevo:»). Nunca posiciones. ``firma`` (posición, rasgos) dice si un acto cambió algo;
-``contexto`` (lo contiguo y lo que se lleva) es con lo que se cuenta la novedad.
+(«bajo:»), las necesidades del Perfil que aprietan («siento:», su ``deficit`` pasa de ``APRIETA``; encargo 70) y lo que se
+lleva («llevo:»). Nunca posiciones. ``firma`` (la posición, los rasgos percibidos y lo que se lleva; sin «siento:», que no
+se percibe fuera) dice si un acto cambió algo; ``contexto`` (lo contiguo y lo que se lleva) es con lo que se cuenta la
+novedad.
 
 Lo que se recuerda en esta vida (el mapa de casillas, las cosas vistas y dónde, lo pisado) es del cuerpo, que nace con
 cada vida. Qué casillas son libres lo aprende de los lugares que percibe: una clase de casilla por la que el mundo ofrece
@@ -59,6 +63,7 @@ class Repertorio(Componente):
     tipo = "Repertorio"
     RECORRER_NUEVO = 0.8   # fracción de los pasos de recorrer que van hacia lo no pisado (encargo 68)
     DANO_EVITAR = 0.5      # daño aprendido desde el que no se pisa una clase inmóvil (encargo 70)
+    APRIETA = 0.5          # déficit desde el que una necesidad del Perfil es un rasgo («siento:») (encargo 70)
     ALCANCE_CUERPO = 1     # casillas a las que el cuerpo alcanza (y le alcanzan) en un paso (encargo 70-B)
     PASO_AGENTE = 1        # casillas que se mueve un agente en un paso del mundo (encargo 70-B)
     CERCA_AGENTE = ALCANCE_CUERPO + PASO_AGENTE   # a qué distancia (de Chebyshev) un agente pudo causar el daño
@@ -149,6 +154,13 @@ class Repertorio(Componente):
         paso = self._paso_hacia(ctx, aqui, metas, agentes | rodean, libres) if rodean else None
         return paso or self._paso_hacia(ctx, aqui, metas, agentes, libres)
 
+    @classmethod
+    def _aprietan(cls, ctx: Contexto) -> List[str]:
+        """Las necesidades del Perfil que aprietan (encargo 70): su ``deficit``, con los valores de la ``Interocepcion``,
+        pasa de ``APRIETA``."""
+        valores = {n: float(p.carga.get("valor", 0.0)) for n, p in ctx.onda.ev("Interocepcion").items()}
+        return [n.nombre for n in ctx.perfil.necesidades for d in [n.deficit(valores)] if d is not None and d > cls.APRIETA]
+
     @staticmethod
     def _danos(ctx: Contexto) -> Dict[str, float]:
         """El daño aprendido por clase (la sección «peligro» de S1, si está montada)."""
@@ -186,7 +198,8 @@ class Repertorio(Componente):
         inventario = yo.carga.get("inventario") or {}
         llevo = sorted(str(k) for k, v in inventario.items() if float(v) > 0)
         rasgos = (["sesgo"] + [f"veo:{c}" for c in clases] + [f"junto:{c}" for c in junto]
-                  + ([f"bajo:{bajo}"] if bajo else []) + [f"llevo:{k}" for k in llevo])
+                  + ([f"bajo:{bajo}"] if bajo else []) + [f"siento:{n}" for n in self._aprietan(ctx)]
+                  + [f"llevo:{k}" for k in llevo])
 
         actos: List[Dict[str, Any]] = []
         vistos: Set[str] = set()
@@ -228,6 +241,7 @@ class Repertorio(Componente):
         for c in junto:
             donde = ctx.azar.eleccion([p for p in vecinas if p in self.cosas and self.cosas[p][0] == c])
             ofrecer(f"tocar:{c}", Verbo.MOVER, _id(c, donde), c, destino=donde)
+            ofrecer(f"comer:{c}", Verbo.COMER, _id(c, donde), c, destino=donde)   # encargo 70: sin filtrar por si alimenta
             for nombre, verbo, datos in sobre_cosa:
                 ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, destino=donde, datos=datos)
         if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
@@ -235,9 +249,10 @@ class Repertorio(Componente):
         if llevo:
             ofrecer("soltar", Verbo.SOLTAR, "")
         ofrecer("esperar", Verbo.ESPERAR, "")
+        ofrecer("dormir", Verbo.DORMIR, "")   # encargo 70; dormido, sigue el ciclo de sueño del Core
         cerca = sorted({k for p, (k, g) in self.cosas.items()
                         if g and max(abs(p[0] - aqui[0]), abs(p[1] - aqui[1])) <= self.CERCA_AGENTE})
 
-        carga = {"actos": actos, "rasgos": rasgos, "firma": [list(aqui), list(rasgos)],
+        carga = {"actos": actos, "rasgos": rasgos, "firma": [list(aqui), [r for r in rasgos if not r.startswith("siento:")]],
                  "contexto": [r for r in rasgos if r.startswith(("junto:", "llevo:"))], "bajo": bajo or "", "cerca": cerca}
         self.percibir(ctx, self.pieza(ctx, "repertorio", arousal=0.0, carga=carga))
