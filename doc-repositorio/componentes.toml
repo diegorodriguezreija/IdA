@@ -905,7 +905,7 @@ hoy_en = []
 registran = ["crafter", "minigrid"]
 paso = "V2"
 decision = "D23"
-nota = "ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, coger, usar, abrir, golpear, soltar, esperar) y los rasgos de la situación, sin posiciones; los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo)"
+nota = "ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, comer, coger, usar, abrir, golpear, soltar, esperar, dormir) y los rasgos de la situación, sin posiciones (también siento:<necesidad> cuando su déficit pasa de 0,5); los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo). Encargo 70: recorrer va a lo no pisado que toca lo nunca visto, y con el peligro de S1 el camino no pisa lo inmóvil peligroso y evita lo contiguo a un agente que hizo daño"
 analogo = { es = "Affordances: lo que el entorno permite hacer al cuerpo, especificado en paralelo en la corteza parietal y premotora antes de elegir (Gibson; hipótesis de la competición de affordances, Cisek)", en = "Affordances: what the environment lets the body do, specified in parallel in parietal and premotor cortex before choosing (Gibson; affordance competition hypothesis, Cisek)" }
 descripcion = { es = "Del cuerpo cuadrícula, con el núcleo nuevo: en cada latido, la lista de todo lo que puede hacer (ir hacia cada cosa vista, tocarla, cogerla, usarla, recorrer lo no pisado...), sin decidir si sirve.", en = "From the grid body, with the new core: on each heartbeat, the list of everything it can do (go towards each thing seen, touch it, pick it up, use it, walk the unvisited...), without deciding whether it helps." }
 
@@ -932,7 +932,8 @@ hoy = "S1.Reaccionar"
 hoy_en = []
 paso = "V2"
 decision = "D23"
-nota = "ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo y debajo)"
+aprende = true
+nota = "ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (el mayor daño por clase, de una sola experiencia, heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo"
 analogo = { es = "Valor de acción aprendido de lo presente en el estriado (actor de los ganglios basales)", en = "Action value learned from what is present, in the striatum (basal ganglia actor)" }
 descripcion = { es = "Con el núcleo nuevo, S1 puntúa cada acto posible por lo que ha aprendido de lo que tiene delante y alrededor.", en = "With the new core, S1 scores each possible act by what it has learned about what is in front of it and around." }
 

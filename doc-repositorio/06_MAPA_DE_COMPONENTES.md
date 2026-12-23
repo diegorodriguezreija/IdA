@@ -17,7 +17,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Propiocepcion` | componente | general | ✓ |  | previo |  |
 | `Ambiente` | componente | general | ✓ |  | previo |  |
 | `Exterocepcion` | componente | general | ✓ |  | previo | En bruto: emite con arousal 0; la saliencia la pone Saliencia en la preatención (D5) |
-| `Repertorio` | componente | cuerpo: cuadricula | CORE.Sentir · en  | V2 | D23 | ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, coger, usar, abrir, golpear, soltar, esperar) y los rasgos de la situación, sin posiciones; los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo) |
+| `Repertorio` | componente | cuerpo: cuadricula | CORE.Sentir · en  | V2 | D23 | ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, comer, coger, usar, abrir, golpear, soltar, esperar, dormir) y los rasgos de la situación, sin posiciones (también siento:<necesidad> cuando su déficit pasa de 0,5); los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo). Encargo 70: recorrer va a lo no pisado que toca lo nunca visto, y con el peligro de S1 el camino no pisa lo inmóvil peligroso y evita lo contiguo a un agente que hizo daño |
 
 ## 3 · Preatención (S1 · Sentir, no paga atención, también dormido)
 
@@ -80,7 +80,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Defensa` | estrategia | mundo: minimo | ✓ |  | previo | plantar_cara |
 | `Defensa` | estrategia | mundo: archivos | ✓ |  | previo | plantar_cara |
 | `AlimentarseConPrudencia` | estrategia | mundo: archivos | ✓ |  | previo |  Sustituye a `Alimentarse`. |
-| `ValorPresente` | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo y debajo) |
+| `ValorPresente` ✱ | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (el mayor daño por clase, de una sola experiencia, heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo |
 
 ## S1 · Actuar
 
