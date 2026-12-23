@@ -4,19 +4,26 @@
 percibidas o recordadas, las contiguas y la de debajo: todos los rasgos del ``Repertorio`` menos lo que se lleva (eso es
 de S2).
 
-**Peligro (encargo 70, hito 2).** Se aprende de una sola experiencia (el condicionamiento del miedo de un solo ensayo;
-LeDoux, 2000) y se hereda. Es dueño de la sección «peligro» de la Memoria: por clase, el mayor daño sufrido, como
-fracción de la vitalidad.
+**Peligro (encargo 70, hito 2; regla del encargo 70-C).** Se aprende de la experiencia y se hereda. Es dueño de la
+sección «peligro» de la Memoria: por clase, el daño esperado por contacto ``d`` (fracción de la vitalidad) y las veces en
+contacto ``n``.
 
-- *Qué causó el daño* (encargo 70-B; cuando la vitalidad de la ``Interocepcion`` baja de un latido al siguiente), en este
-  orden: (a) el propio cuerpo: si tras el paso alguna necesidad del Perfil que no mide la vitalidad está agotada, no se
-  aprende nada; (b) la clase de la cosa no agente de la casilla contigua hacia la que dio el último paso (``hacia`` del
-  acto en el ``Repertorio``, recordada antes del paso) o de la casilla en la que está ahora (``bajo``, percibida después);
-  nunca el objetivo lejano de ``ir``; (c) si no hay, las clases con el rasgo ``agente`` a distancia de alcance del cuerpo
-  más un paso de agente (``cerca``); (d) si tampoco, nada.
-- *Cuánto:* lo que bajó la vitalidad, sobre 100. Morir (``aprender_ultimo``) cuenta como la vitalidad que quedaba; si fue
-  un agente, como ``DANO_MINIMO_AGENTE`` como mínimo.
-- *Efecto en el valor:* resta ese daño, por 2 · ``neuroticismo`` (1 en el Equilibrado), a ``ir`` y a los actos sobre esa
+- *En contacto* (``presentes``), en cada paso despierto (si tras el paso el cuerpo duerme, no se aprende): la cosa de
+  la casilla contigua hacia la que dio el paso (``hacia`` del acto en el ``Repertorio``, recordada antes del paso; nunca
+  el objetivo lejano de ``ir``), la cosa de la casilla en la que está después (``bajo``) y las clases con el rasgo
+  ``agente`` a distancia de alcance del cuerpo más un paso de agente (``cerca``, de antes del paso).
+- *El propio cuerpo* (encargo 70-B, a): si tras el paso alguna necesidad del Perfil que no mide la vitalidad está
+  agotada, no se aprende nada.
+- *Cuánto:* tras cada paso, con daño o sin él, error = daño sufrido (lo que bajó la vitalidad, sobre 100) − suma de ``d``
+  de las clases en contacto; para cada una, a = 1 / (n + 1), ``d`` cambia en error · a · (a / suma de las a), entre 0 y
+  1, y ``n`` suma 1. Morir (``aprender_ultimo``) cuenta como la vitalidad que quedaba. Es la regla de Rescorla y Wagner
+  (1972) con ganancia 1/n: ``d`` es la media del daño por contacto, sin constantes; se aprende de una vez ante algo
+  nuevo, cuesta temer lo que siempre fue inofensivo y el miedo injustificado se extingue.
+- *Límite conocido:* algo inofensivo muchas veces que se vuelve peligroso casi no se aprende a temer (en los animales la
+  sorpresa devuelve la capacidad de aprender: Pearce y Hall, 1980). Queda para después del hito 2.
+- *Herencia:* ``d`` y ``n`` juntos; con ``tasa_herencia`` menor que 1 pasan las clases de mayor ``d``, cada una con su
+  ``n``.
+- *Efecto en el valor:* resta ``d``, por 2 · ``neuroticismo`` (1 en el Equilibrado), a ``ir`` y a los actos sobre esa
   clase (todos los que la llevan menos ``alejarse``). Los actos se siguen ofreciendo.
 - *Efecto en el camino:* lo lee el ``Repertorio`` del cuerpo (ver su docstring).
 
@@ -36,22 +43,32 @@ from ida.nucleo.mundo import Perfil
 from ida.sistemas.valor_actos import ValoracionActos
 
 SECCION_PELIGRO = "peligro"
+SECCION_PELIGRO_VECES = "peligro_n"   # clave del legado con las veces en contacto
 Previo = Tuple[float, Dict[str, Any], str, List[str]]   # vitalidad, acto -> [clase, agente] hacia la que iba, debajo, agentes cerca
 
 
 class Peligro(Seccion):
-    """La sección «peligro»: el mayor daño sufrido por clase (heredable) y lo del latido anterior (de esta vida)."""
+    """La sección «peligro»: por clase, el daño esperado por contacto y las veces en contacto (heredables), y lo del latido
+    anterior (de esta vida)."""
 
     def __init__(self) -> None:
         self.dano: Dict[str, float] = {}
+        self.n: Dict[str, float] = {}
         self.previo: Optional[Previo] = None
 
-    def anotar(self, clases: Sequence[str], dano: float) -> None:
+    def contacto(self, clases: Sequence[str], dano: float) -> None:
+        """Rescorla y Wagner con ganancia 1/n (encargo 70-C): reparte el error entre las clases en contacto."""
+        if not clases:
+            return
+        error = dano - sum(self.dano.get(c, 0.0) for c in clases)
+        a = {c: 1.0 / (self.n.get(c, 0.0) + 1.0) for c in clases}
+        total = sum(a.values())
         for c in clases:
-            self.dano[c] = max(self.dano.get(c, 0.0), round(min(1.0, max(0.0, dano)), 6))
+            self.dano[c] = min(1.0, max(0.0, self.dano.get(c, 0.0) + error * a[c] * a[c] / total))
+            self.n[c] = self.n.get(c, 0.0) + 1.0
 
     def legado(self, ahora: int) -> Dict[str, Any]:
-        return {SECCION_PELIGRO: dict(self.dano)} if self.dano else {}
+        return {SECCION_PELIGRO: dict(self.dano), SECCION_PELIGRO_VECES: dict(self.n)} if self.dano else {}
 
     def heredar(self, legado: Dict[str, Any], tasa: float = 1.0) -> int:
         if not self.activa:
@@ -60,38 +77,22 @@ class Peligro(Seccion):
         if tasa < 1.0:
             k = math.ceil(max(0.0, tasa) * len(dano))
             dano = dict(sorted(dano.items(), key=lambda kv: (-kv[1], kv[0]))[:k])
+        self.n.update({str(c): float(v) for c, v in (legado.get(SECCION_PELIGRO_VECES) or {}).items() if str(c) in dano})
         for c, d in dano.items():
             self.dano[c] = max(self.dano.get(c, 0.0), d)
         return len(dano)
 
 
-def culpables(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> Tuple[List[str], bool]:
-    """Qué causó el daño tras ``acto`` (encargo 70-B, b a d), con lo del latido en que se eligió: (clases, si son agentes).
-
-    b. La clase de la cosa no agente de la casilla contigua hacia la que dio el último paso (recordada antes del paso:
-       ``hacia``; nunca el objetivo lejano de ``ir``) o de la casilla en la que está ahora (percibida después:
-       ``bajo_ahora``). c. Si no hay, las clases agente cercanas (``cerca``, a alcance más un paso de agente). d. Si
-       tampoco, ninguna."""
+def presentes(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> List[str]:
+    """Lo que estuvo en contacto en el paso de ``acto`` (encargo 70-C): la cosa de la casilla contigua hacia la que dio el
+    paso (recordada antes), la de debajo después del paso y los agentes cercanos de antes del paso."""
     _, hacia, _, cerca = previo
     destino = hacia.get(acto) if acto else None
-    if destino and not destino[1]:
-        return [str(destino[0])], False
-    if bajo_ahora:
-        return [bajo_ahora], False
-    return list(cerca), True
-
-
-def dano_de_muerte(previo: Previo, acto: Optional[str], minimo_agente: float) -> Tuple[List[str], float]:
-    """Morir tras ``acto``: las clases que lo causaron y la vitalidad que quedaba (si fue un agente, al menos
-    ``minimo_agente``). La observación final ya no muestra lo de debajo: vale lo recordado antes del paso."""
-    clases, agentes = culpables(previo, acto)
-    dano = previo[0] / 100.0
-    return clases, max(dano, minimo_agente) if agentes else dano
+    return sorted(({str(destino[0])} if destino else set()) | ({bajo_ahora} if bajo_ahora else set()) | set(cerca))
 
 
 class ValorPresente(ValoracionActos):
     fase_plasticidad = "general"
-    DANO_MINIMO_AGENTE = 0.2   # morir por un agente cuenta al menos esto (encargo 70)
 
     def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
         return None if "peligro" in perfil.nucleo_sin else (SECCION_PELIGRO, Peligro())
@@ -124,27 +125,27 @@ class ValorPresente(ValoracionActos):
         return str(acto) if acto else None
 
     def aprender(self, ctx: Contexto) -> None:
-        """En cada latido, antes de valorar: si la vitalidad bajó desde el latido anterior, anota el daño a lo que lo
-        causó; después guarda lo de este latido."""
+        """En cada latido, antes de valorar: aprende del paso anterior lo que hizo (o no) lo que estuvo en contacto;
+        después guarda lo de este latido."""
         sec = self._peligro(ctx)
         rep = ctx.onda.ev("Repertorio").get("repertorio")
         vit = self._vitalidad(ctx)
         if sec is None or rep is None or vit is None:
             return
-        if sec.previo is not None and vit < sec.previo[0] - 1e-9 and not self._agotada(ctx):
-            clases, _ = culpables(sec.previo, self._acto(ctx.onda.ei("Accion").get("Accion")), str(rep.carga.get("bajo") or ""))
-            sec.anotar(clases, (sec.previo[0] - vit) / 100.0)
+        if sec.previo is not None and not ctx.soma.dormido and not self._agotada(ctx):
+            acto = self._acto(ctx.onda.ei("Accion").get("Accion"))
+            sec.contacto(presentes(sec.previo, acto, str(rep.carga.get("bajo") or "")), max(0.0, (sec.previo[0] - vit) / 100.0))
         hacia = {a["clave"]: a["hacia"] for a in rep.carga["actos"] if a.get("hacia")}
         sec.previo = (vit, hacia, str(rep.carga.get("bajo") or ""), list(rep.carga.get("cerca") or []))
 
     def aprender_ultimo(self, ctx: Contexto) -> None:
-        """Morir: la vitalidad que quedaba, a lo que causó la muerte (si fue un agente, al menos ``DANO_MINIMO_AGENTE``)."""
+        """Morir: la vitalidad que quedaba, a lo que estuvo en contacto. La observación final ya no muestra lo de debajo."""
         sec = self._peligro(ctx)
         accion = ctx.onda.ef("Accion").get("Accion")
         if sec is None or sec.previo is None or ctx.soma.esta_vivo:
             return
         if not self._agotada(ctx, (accion.carga.get("delta") or {}) if accion is not None else None):
-            sec.anotar(*dano_de_muerte(sec.previo, self._acto(accion), self.DANO_MINIMO_AGENTE))
+            sec.contacto(presentes(sec.previo, self._acto(accion)), sec.previo[0] / 100.0)
         sec.previo = None
 
     def valorar(self, ctx: Contexto, sec: PesosActos, actos: List[Dict[str, Any]], rasgos: List[str],

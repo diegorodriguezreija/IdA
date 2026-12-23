@@ -80,7 +80,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Defensa` | estrategia | mundo: minimo | ✓ |  | previo | plantar_cara |
 | `Defensa` | estrategia | mundo: archivos | ✓ |  | previo | plantar_cara |
 | `AlimentarseConPrudencia` | estrategia | mundo: archivos | ✓ |  | previo |  Sustituye a `Alimentarse`. |
-| `ValorPresente` ✱ | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (el mayor daño por clase, de una sola experiencia, heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo |
+| `ValorPresente` ✱ | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (por clase, el daño esperado por contacto y las veces en contacto, con la regla de Rescorla y Wagner y ganancia 1/n del encargo 70-C; heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo |
 
 ## S1 · Actuar
 

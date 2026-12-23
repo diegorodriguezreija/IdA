@@ -933,7 +933,7 @@ hoy_en = []
 paso = "V2"
 decision = "D23"
 aprende = true
-nota = "ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (el mayor daño por clase, de una sola experiencia, heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo"
+nota = "ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (por clase, el daño esperado por contacto y las veces en contacto, con la regla de Rescorla y Wagner y ganancia 1/n del encargo 70-C; heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo"
 analogo = { es = "Valor de acción aprendido de lo presente en el estriado (actor de los ganglios basales)", en = "Action value learned from what is present, in the striatum (basal ganglia actor)" }
 descripcion = { es = "Con el núcleo nuevo, S1 puntúa cada acto posible por lo que ha aprendido de lo que tiene delante y alrededor.", en = "With the new core, S1 scores each possible act by what it has learned about what is in front of it and around." }
 

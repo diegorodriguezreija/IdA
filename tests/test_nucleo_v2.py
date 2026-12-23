@@ -453,18 +453,59 @@ def _peligro(org: Organismo) -> Any:
     return org.memoria.seccion(SECCION_PELIGRO)
 
 
-def test_que_causo_el_daño():
-    """Encargo 70-B: la cosa no agente de la casilla contigua del último paso (recordada antes) o la de la casilla en que
-    está ahora (percibida después); si no, los agentes cercanos; si no, nada."""
+def test_lo_que_estuvo_en_contacto():
+    """Encargo 70-C: la cosa de la casilla contigua del último paso (recordada antes, agente o no), la de debajo después
+    del paso y los agentes cercanos de antes del paso; todo a la vez."""
     from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
-    from ida.s1.reaccionar.valor_presente import culpables
+    from ida.s1.reaccionar.valor_presente import presentes
     assert Repertorio.CERCA_AGENTE == Repertorio.ALCANCE_CUERPO + Repertorio.PASO_AGENTE == 2
     hacia = {"ir:lava": ["lava", False], "tocar:lobo": ["lobo", True]}
-    assert culpables((100.0, hacia, "", ["lobo"]), "ir:lava") == (["lava"], False)
-    assert culpables((100.0, hacia, "", ["lobo"]), "recorrer", "trampa") == (["trampa"], False)
-    assert culpables((100.0, hacia, "trampa", ["lobo"]), "recorrer") == (["lobo"], True)   # lo de antes, ya dejado atrás
-    assert culpables((100.0, hacia, "", ["lobo", "oso"]), "tocar:lobo") == (["lobo", "oso"], True)
-    assert culpables((100.0, hacia, "", []), "recorrer") == ([], True)
+    assert presentes((100.0, hacia, "", ["lobo"]), "ir:lava") == ["lava", "lobo"]
+    assert presentes((100.0, hacia, "", []), "recorrer", "trampa") == ["trampa"]
+    assert presentes((100.0, hacia, "trampa", []), "recorrer") == []   # lo de debajo de antes, ya dejado atrás
+    assert presentes((100.0, hacia, "", ["lobo", "oso"]), "tocar:lobo") == ["lobo", "oso"]
+    assert presentes((100.0, hacia, "", []), None) == []
+
+
+def test_el_miedo_es_la_media_del_daño_por_contacto():
+    """Rescorla y Wagner con ganancia 1/n (encargo 70-C): de una vez ante lo nuevo, la media de lo vivido, el error se
+    reparte por la novedad de cada clase y el miedo injustificado se extingue."""
+    from ida.s1.reaccionar.valor_presente import Peligro
+    sec = Peligro()
+    sec.contacto(["lava"], 1.0)
+    assert sec.dano == {"lava": 1.0} and sec.n == {"lava": 1.0}   # una sola experiencia
+    sec = Peligro()
+    for d in (0.3, 0.1, 0.2):
+        sec.contacto(["lobo"], d)
+    assert sec.dano["lobo"] == pytest.approx(0.2) and sec.n["lobo"] == 3.0   # la media
+    # Lo conocido e inofensivo (n = 3) con lo nuevo: el error va sobre todo a lo nuevo.
+    sec = Peligro()
+    for _ in range(3):
+        sec.contacto(["roca"], 0.0)
+    sec.contacto(["roca", "lobo"], 0.4)   # a: roca 1/4, lobo 1; total 5/4
+    assert sec.dano["roca"] == pytest.approx(0.4 * 0.25 * 0.25 / 1.25)
+    assert sec.dano["lobo"] == pytest.approx(0.4 * 1.0 * 1.0 / 1.25)
+    # Extinción: lo temido sin daño baja hacia la media.
+    sec = Peligro()
+    sec.contacto(["rio"], 0.3)
+    for _ in range(9):
+        sec.contacto(["rio"], 0.0)
+    assert sec.dano["rio"] == pytest.approx(0.03)
+    sec.contacto(["rio"], 5.0)
+    assert sec.dano["rio"] <= 1.0
+    sec.contacto([], 1.0)   # sin nada en contacto no cambia nada
+    assert set(sec.dano) == {"rio"}
+
+
+def test_limite_conocido_lo_inofensivo_muchas_veces_casi_no_se_aprende_a_temer():
+    """El límite declarado del encargo 70-C (la sorpresa no devuelve la capacidad de aprender; Pearce y Hall, 1980,
+    queda para después del hito 2): 500 contactos inofensivos y un daño de 0,3 dejan un miedo casi nulo."""
+    from ida.s1.reaccionar.valor_presente import Peligro
+    sec = Peligro()
+    for _ in range(500):
+        sec.contacto(["perro"], 0.0)
+    sec.contacto(["perro"], 0.3)
+    assert sec.dano["perro"] == pytest.approx(0.3 / 501) and sec.dano["perro"] < 0.001
 
 
 class PasilloConDaño(Pasillo):
@@ -517,7 +558,7 @@ def test_pisar_una_casilla_sin_cosa_camino_de_una_meta_lejana_no_hace_temer_la_m
         org = _organismo(m, semilla=s)
         org.vivir(40)
         if m.vit < 100.0:
-            assert "meta" not in _peligro(org).dano and _peligro(org).dano == {}
+            assert not [c for c, d in _peligro(org).dano.items() if d > 0.0]
             return
     pytest.fail("ninguna semilla pisó las casillas que queman")
 
@@ -530,31 +571,47 @@ def test_el_ataque_de_un_agente_contiguo_enseña_a_temerlo():
     assert _peligro(org).dano.get("lobo") == pytest.approx(0.1)
 
 
-def test_morir_en_la_lava_enseña_a_temer_la_lava_y_el_daño_es_el_mayor():
-    from ida.s1.reaccionar.valor_presente import Peligro, ValorPresente
-    sec = Peligro()
-    sec.anotar(["lobo"], 0.1)
-    sec.anotar(["lobo"], 0.05)
-    assert sec.dano == {"lobo": 0.1}
-    assert ValorPresente.DANO_MINIMO_AGENTE == 0.2
-    # Morir en la lava desde vitalidad 100: la lava queda con daño 1, de una sola experiencia.
+def test_morir_en_la_lava_enseña_a_temer_la_lava():
+    """Morir en la lava desde vitalidad 100: la lava queda con daño 1, de una sola experiencia."""
     m = Pasillo(largo=4, inicio=1, cosas={0: "lava"})
     for s in range(1, 40):
         m.reiniciar(s)
         org = _organismo(m, semilla=s)
         org.vivir(60)
         if m.muerto:
-            assert _peligro(org).dano == {"lava": 1.0}
+            assert _peligro(org).dano["lava"] == 1.0
+            assert not [c for c, d in _peligro(org).dano.items() if d > 0.0 and c != "lava"]
             return
     pytest.fail("ninguna semilla acabó en la lava")
 
 
-def test_morir_por_un_agente_cuenta_al_menos_0_2():
-    from ida.s1.reaccionar.valor_presente import ValorPresente, dano_de_muerte
-    hacia = {"ir:lava": ["lava", False]}
-    assert dano_de_muerte((10.0, hacia, "", ["lobo"]), "recorrer", ValorPresente.DANO_MINIMO_AGENTE) == (["lobo"], 0.2)
-    assert dano_de_muerte((60.0, hacia, "", ["lobo"]), "recorrer", 0.2) == (["lobo"], 0.6)
-    assert dano_de_muerte((10.0, hacia, "", ["lobo"]), "ir:lava", 0.2) == (["lava"], 0.1)
+class PasilloQueMata(PasilloConDaño):
+    """Nace con vitalidad ``vit0`` y muere al llegar a 0."""
+
+    def __init__(self, vit0: float = 100.0, **kw: Any) -> None:
+        self.vit0 = vit0
+        super().__init__(**kw)
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        super().reiniciar(semilla)
+        self.vit = self.vit0
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        ef = super().ejecutar_primitivas(primitivas)
+        if self.vit <= 0.0:
+            self.fin = self.muerto = ef.muerte = True
+        return ef
+
+
+def test_morir_cuenta_la_vitalidad_que_quedaba_sin_minimo_para_los_agentes():
+    """Con vitalidad 10, el mordisco del lobo contiguo mata: cuenta 0,1 (el mínimo de 0,2 del encargo 70 desaparece)."""
+    from ida.s1.reaccionar.valor_presente import ValorPresente
+    assert not hasattr(ValorPresente, "DANO_MINIMO_AGENTE")
+    m = PasilloQueMata(vit0=10.0, largo=9, inicio=4, cosas={8: "meta"}, lobo=5, mordisco=10.0)
+    org = _organismo(m, semilla=2)
+    org.vivir(5)
+    assert m.muerto
+    assert _peligro(org).dano == {"lobo": pytest.approx(0.1)}
 
 
 def test_s1_resta_el_peligro_a_ir_y_a_los_actos_sobre_la_clase_y_se_siguen_ofreciendo():
@@ -611,6 +668,18 @@ def test_el_peligro_se_hereda_y_con_la_ablacion_no_existe():
     hijo = _organismo(m, legado={SECCION_PELIGRO: {"lava": 1.0}})
     assert _peligro(hijo).dano == {"lava": 1.0}
     assert hijo.memoria.legado(hijo.ciclo)[SECCION_PELIGRO] == {"lava": 1.0}
+    # Encargo 70-C: d y n se heredan juntos; con tasa menor que 1, n pasa solo en las clases cuyo d pasa.
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO_VECES, Peligro
+    padre = Peligro()
+    for c, d in (("lava", 1.0), ("rio", 0.0), ("rio", 0.0), ("lobo", 0.3)):
+        padre.contacto([c], d)
+    legado = padre.legado(0)
+    assert legado == {SECCION_PELIGRO: {"lava": 1.0, "rio": 0.0, "lobo": 0.3},
+                      SECCION_PELIGRO_VECES: {"lava": 1.0, "rio": 2.0, "lobo": 1.0}}
+    todo, parte = Peligro(), Peligro()
+    assert todo.heredar(legado) == 3 and todo.n == legado[SECCION_PELIGRO_VECES]
+    assert parte.heredar(legado, tasa=0.5) == 2   # las de mayor d: lava y lobo
+    assert parte.dano == {"lava": 1.0, "lobo": 0.3} and parte.n == {"lava": 1.0, "lobo": 1.0}
     sin = _organismo(_con(Pasillo(largo=4, inicio=1, cosas={0: "lava"}), nucleo_sin=("peligro",)),
                      legado={SECCION_PELIGRO: {"lava": 1.0}})
     assert not sin.memoria.tiene_seccion(SECCION_PELIGRO)
