@@ -5,8 +5,9 @@ Una sola pieza ``Repertorio`` por latido, en ``CORE.Sentir`` (exenta), después 
 (la ``Propiocepcion`` «yo» y las ``Exterocepcion``) y lo que el cuerpo recuerda de esta vida. Cada acto lleva su verbo,
 su objetivo y su clase, listos para el Motor:
 
-- **recorrer**, siempre: un paso hacia la casilla libre no pisada más cercana el 80 % de las veces (``RECORRER_NUEVO``);
-  el resto, a una casilla vecina al azar;
+- **recorrer**, siempre: un paso hacia la casilla libre no pisada más cercana que toque alguna casilla nunca vista (si no
+  queda ninguna, hacia la no pisada más cercana) el 80 % de las veces (``RECORRER_NUEVO``); el resto, a una casilla
+  vecina al azar. La curiosidad busca información, no movimiento (encargo 70);
 - **ir hacia** cada clase de cosa percibida o recordada en esta vida: un paso del camino más corto;
 - **alejarse** de cada clase con el rasgo ``agente``;
 - **tocar**, y los actos del cuerpo sobre una cosa (coger, usar, abrir, golpear: los que el Motor sabe hacer con las
@@ -122,6 +123,12 @@ class Repertorio(Componente):
                 cola.append(n)
         return None
 
+    def por_recorrer(self, libres: Set[Pos], agentes: Set[Pos]) -> Set[Pos]:
+        """Las metas de recorrer: las casillas libres no pisadas que tocan alguna casilla nunca vista (encargo 70); si no
+        queda ninguna, todas las libres no pisadas. Nunca donde hay un agente."""
+        nuevas = {p for p in libres if p not in self.pisado and p not in agentes}
+        return {p for p in nuevas if any((p[0] + d[0], p[1] + d[1]) not in self.mapa for d in DIRECCIONES)} or nuevas
+
     def _al_azar(self, ctx: Contexto, aqui: Pos) -> Pos:
         d = ctx.azar.eleccion(DIRECCIONES)
         return (aqui[0] + d[0], aqui[1] + d[1])
@@ -158,7 +165,7 @@ class Repertorio(Componente):
 
         libres = self._libres(aqui)
         agentes = {p for p, (_, g) in self.cosas.items() if g}
-        nuevas = {p for p in libres if p not in self.pisado and p not in agentes}
+        nuevas = self.por_recorrer(libres, agentes)
         paso = self._paso_hacia(ctx, aqui, nuevas, agentes, libres) if nuevas and ctx.azar.probabilidad(self.RECORRER_NUEVO) else None
         ofrecer("recorrer", Verbo.MOVER, _id("celda", paso or self._al_azar(ctx, aqui)))
         for c in clases:

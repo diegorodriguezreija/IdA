@@ -425,3 +425,23 @@ def test_heredar_respeta_memoria_apagada():
     sec.activa = False
     assert sec.heredar({SECCION: {"a|b": 1.0}}) == 0 and sec.pesos == {}
     assert os.path.basename(__file__) == "test_nucleo_v2.py"
+
+
+# --- encargo 70 (hito 2), pieza 1: recorrer hacia lo no visto ---------------------------------------------------------------
+
+def test_recorrer_va_a_lo_no_pisado_que_toca_lo_nunca_visto():
+    """Una sala de 3 × 3 vista entera más un pasillo hacia lo no visto: la casilla no pisada más cercana está dentro de
+    la sala, pero la meta de recorrer es la del pasillo que toca lo nunca visto. Sin nada sin ver, como antes."""
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
+    rep = Repertorio()
+    sala = {(x, y) for x in range(3) for y in range(3)}
+    rep.mapa = dict.fromkeys(sala, "suelo") | {(x, y): "pared" for x in range(-1, 4) for y in (-1, 3) if (x, y) != (3, 1)}
+    rep.mapa.update({(-1, 0): "pared", (-1, 1): "pared", (-1, 2): "pared", (3, 0): "pared", (3, 2): "pared", (3, 1): "suelo"})
+    rep.pisado = sala - {(0, 0), (2, 2)}
+    libres = sala | {(3, 1)}
+    assert rep.por_recorrer(libres, set()) == {(3, 1)}   # (4, 1) nunca se ha visto
+    rep.mapa[(4, 1)] = "pared"
+    rep.mapa.update({(4, 0): "pared", (4, 2): "pared"})
+    assert rep.por_recorrer(libres, set()) == {(0, 0), (2, 2), (3, 1)}   # todo visto: lo no pisado, como hoy
+    assert rep.por_recorrer(libres, {(2, 2)}) == {(0, 0), (3, 1)}        # nunca donde hay un agente
+
