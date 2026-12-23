@@ -1,0 +1,427 @@
+"""El núcleo v2 (D23, encargo 68, parte A): la puerta de ``tests/test_nucleo_v2.py``.
+
+- La suma del Tribunal es Q + novedad − cansancio (caso calculado a mano).
+- Llegar a la meta sube el valor del último acto y morir lo baja.
+- Los pesos pasan al hijo; con «valores» en ``Perfil.nucleo_sin``, no.
+- Con «aprender» apagado no cambia ningún peso.
+- Sin necesidad de cansancio hay coste de esfuerzo; en la pradera, no.
+- Un acto sin efecto repetido pierde fuerza y la recupera.
+- Misma semilla, misma vida.
+- Ninguna pieza de v2 lee atributos del mundo: todo llega por la Onda, la Memoria o el cuerpo.
+
+Casi todo se prueba en un pasillo sintético de este fichero (cuerpo cuadrícula, una necesidad, «meta», «lava» y «roca»),
+donde las cuentas se pueden hacer a mano; el determinismo y la lectura del mundo, también en MiniGrid (UnlockPickup) y,
+en WSL, en MiniHack (KeyRoom).
+"""
+
+import dataclasses
+import inspect
+import math
+import os
+import re
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+import pytest
+
+from ida.core.actuar.tribunal_v2 import TribunalV2
+from ida.core.latido import Organismo
+from ida.core.memoria.valor_actos import SECCION, PesosActos, ValorActos, con_esfuerzo, contexto, impulso
+from ida.cuerpos.cuadricula import Cuadricula
+from ida.nucleo.azar import Azar
+from ida.nucleo.linaje import Arquetipo
+from ida.nucleo.memoria import Memoria
+from ida.nucleo.mundo import Efecto, Entidad, Mundo, Necesidad, Observacion, Perfil, Registro
+from ida.nucleo.vocabulario import Verbo
+from ida.sistemas import crear_sistemas
+
+Pos = Tuple[int, int]
+MOVS = {"move_left": (-1, 0), "move_right": (1, 0), "move_up": (0, -1), "move_down": (0, 1)}
+PERFIL_PASILLO = Perfil(tiempo_real=False, frecuencia_ms=1000.0, duerme=False, hogar=False, vitales_propios=True,
+                        necesidades=(Necesidad("hambre", ("alimentacion",), 100.0, "nutritivo"),), nucleo="v2")
+
+
+class Pasillo(Mundo):
+    """Un pasillo de ``largo`` casillas (y = 0) entre paredes. «meta» sacia y termina; «lava» mata; «roca» no se deja
+    pisar. El hambre baja 1 por paso del mundo desde 50. Lleva lo que diga ``inventario``."""
+
+    nombre = "pasillo"
+
+    def __init__(self, largo: int = 5, inicio: int = 2, cosas: Optional[Dict[int, str]] = None,
+                 inventario: Optional[Dict[str, float]] = None) -> None:
+        self.largo, self.inicio = largo, inicio
+        self.cosas0 = dict(cosas or {})
+        self.inventario = dict(inventario or {})
+        self.perfil = PERFIL_PASILLO
+        self.reiniciar(None)
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        self.x, self.t, self.fin, self.muerto, self.saciado = self.inicio, 0, False, False, False
+        self.cosas = dict(self.cosas0)
+
+    def _clase(self, x: int) -> str:
+        return self.cosas.get(x, "suelo") if 0 <= x < self.largo else "pared"
+
+    def observar(self) -> Observacion:
+        ents = [Entidad(f"{c}_{x}_0", c, {"proximidad": 1.0 if abs(x - self.x) <= 1 else 0.5}, {"pos": (x, 0)})
+                for x, c in sorted(self.cosas.items())]
+        for d in (-1, 1):
+            x = self.x + d
+            if 0 <= x < self.largo and self._clase(x) != "roca":
+                ents.append(Entidad(f"celda_{x}_0", "suelo", {"lugar": 1.0, "proximidad": 1.0}, {"pos": (x, 0)}))
+        casillas = {(x, y): (self._clase(x) if y == 0 else "pared") for x in range(-1, self.largo + 1) for y in (-1, 0, 1)}
+        casillas.pop((self.x, 0))
+        ali = 100.0 if self.saciado else max(0.0, 50.0 - self.t)
+        return Observacion(ubicacion=f"celda_{self.x}_0", entidades=ents,
+                           vitales={"vitalidad": 0.0 if self.muerto else 100.0, "alimentacion": ali, "energia": 100.0,
+                                    "descanso": 100.0},
+                           inventario=dict(self.inventario), cuerpo={"orientacion": (1, 0), "casillas": casillas})
+
+    def verbos(self) -> Set[Verbo]:
+        return {Verbo.MOVER, Verbo.COGER}
+
+    def primitivas(self) -> List[str]:
+        return list(MOVS) + ["do", "noop"]
+
+    def registro(self) -> Registro:
+        return Registro(cuerpo=Cuadricula(max_sinergia=2))
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        antes = 100.0 if self.saciado else max(0.0, 50.0 - self.t)
+        for p in primitivas:
+            if self.fin:
+                break
+            self.t += 1
+            if p in MOVS and MOVS[p][1] == 0:
+                x = self.x + MOVS[p][0]
+                c = self._clase(x)
+                if c in ("pared", "roca"):
+                    continue
+                self.x = x
+                if c == "meta":
+                    self.fin, self.saciado = True, True
+                elif c == "lava":
+                    self.fin, self.muerto = True, True
+        despues = 100.0 if self.saciado else max(0.0, 50.0 - self.t)
+        delta = {"alimentacion": despues - antes}
+        if self.muerto:
+            delta["vitalidad"] = -100.0
+        return Efecto(True, delta, muerte=self.muerto, medidas={})
+
+    def terminado(self) -> bool:
+        return self.fin
+
+
+EQUILIBRADO = dict(apertura=0.5, responsabilidad=0.5, neuroticismo=0.5, extraversion=0.5, umbral_miedo=0.6)
+
+
+def _organismo(m: Any, semilla: int = 31, legado: Optional[Dict[str, Any]] = None) -> Organismo:
+    memoria = Memoria(m.perfil.memoria)
+    memoria.heredar(legado or {}, m.perfil.mecanismos.tasa_herencia)
+    org = Organismo(m, crear_sistemas(m.perfil), Arquetipo(linaje="v2", **EQUILIBRADO), memoria, Azar(semilla))
+    org.ops_por_ms = 40.0
+    return org
+
+
+def _seccion(org: Organismo) -> PesosActos:
+    return org.memoria.seccion(SECCION)   # type: ignore[return-value]
+
+
+def _con(m: Mundo, **cambios: Any) -> Mundo:
+    m.perfil = dataclasses.replace(m.perfil, **cambios)
+    return m
+
+
+# --- montaje ---------------------------------------------------------------------------------------------------------
+
+def test_monta_el_nucleo_v2_y_el_actual_no_cambia():
+    org = _organismo(Pasillo(cosas={4: "meta"}))
+    assert isinstance(org.tribunal, TribunalV2)
+    assert any(isinstance(c, ValorActos) for c in org.memoria_core)
+    reaccionar = [type(c).__name__ for s in org.sistemas for c in s.modulo("Reaccionar").componentes]
+    assert reaccionar == ["ValorPresente", "ValorLlevado", "ValorPlan"]
+    assert {type(c).__name__ for s in org.sistemas for c in s.componentes()} == set(reaccionar) | {"MapaLocal"}   # y el cuerpo
+    assert [type(c).__name__ for c in org.sentir.componentes][-1] == "Repertorio"
+    assert not org.preatencion.componentes
+    actual = _con(Pasillo(), nucleo="actual")
+    org = Organismo(actual, crear_sistemas(actual.perfil), Arquetipo(linaje="v2", **EQUILIBRADO), Memoria("completa"), Azar(1))
+    assert type(org.tribunal).__name__ == "Tribunal"
+    assert not any(isinstance(c, ValorActos) for c in org.memoria_core)
+    assert "Repertorio" not in [type(c).__name__ for c in org.sentir.componentes]
+
+
+def test_sistemas_de_otro_nucleo_y_ablaciones_desconocidas_son_un_error():
+    m = Pasillo()
+    with pytest.raises(ValueError, match="crear_sistemas"):
+        Organismo(m, crear_sistemas(), Arquetipo(linaje="v2", **EQUILIBRADO), Memoria("completa"), Azar(1))
+    m = _con(Pasillo(), nucleo_sin=("nada",))
+    with pytest.raises(ValueError, match="Ablaciones"):
+        _organismo(m)
+
+
+# --- 1. la suma del Tribunal -------------------------------------------------------------------------------------------
+
+def test_la_suma_del_tribunal_es_q_mas_novedad_menos_cansancio():
+    legado = {SECCION: {"ir:meta|sesgo": 0.3, "ir:meta|veo:meta": 0.5, "ir:meta|llevo:llave": -0.2,
+                        "recorrer|sesgo": 0.1, "recorrer|llevo:llave": 0.4}}
+    m = Pasillo(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0})
+    org = _organismo(m, legado=legado)
+    onda = org.latir()
+    val = onda.notas["valoraciones"]
+    # Latido 1, a mano: S1 = pesos de lo presente; S2 = pesos de lo llevado + 0,5 · 0,5 / √1 − 0; S3 = 0.
+    assert val["ir:meta"] == pytest.approx([0.3 + 0.5, -0.2 + 0.25, 0.0])
+    assert val["recorrer"] == pytest.approx([0.1, 0.4 + 0.25, 0.0])
+    assert sum(val["ir:meta"]) == pytest.approx(0.85)
+    # Y en cualquier latido: la suma es Q + novedad − cansancio con el estado de la sección.
+    sec = _seccion(org)
+    for _ in range(6):
+        onda = org.latir()
+        if org.mundo.terminado():
+            break
+        rep = onda.ev("Repertorio")["repertorio"]
+        rasgos, ctxt = rep.carga["rasgos"], rep.carga["contexto"]
+        for clave, fila in onda.notas["valoraciones"].items():
+            cans = sec.cansancio.get(clave, 0.0)
+            nov = 0.25 / math.sqrt(1 + sec.novedad(clave, ctxt)) * (0.5 if cans > 0 else 1.0)
+            assert sum(fila) == pytest.approx(sec.q(clave, rasgos) + nov - 0.15 * cans, abs=2e-4)   # notas: 4 decimales
+
+
+# --- 2. meta y muerte ----------------------------------------------------------------------------------------------------
+
+def _vida_hasta(m: Pasillo, causa: str, semillas: range) -> Tuple[Organismo, str]:
+    for s in semillas:
+        m.reiniciar(s)
+        org = _organismo(m, semilla=s)
+        org.vivir(60)
+        if (causa == "meta" and m.saciado) or (causa == "muerte" and m.muerto):
+            ultimo = org._ctx.onda.ef("Accion")["Accion"].carga["origen"]["acto"]   # type: ignore[union-attr]
+            return org, ultimo
+    pytest.fail(f"ninguna semilla acabó en {causa}")
+
+
+def test_llegar_a_la_meta_sube_el_valor_del_ultimo_acto():
+    org, ultimo = _vida_hasta(Pasillo(largo=4, inicio=2, cosas={3: "meta"}), "meta", range(1, 40))
+    assert _seccion(org).peso(ultimo, "sesgo") > 0.0 and _seccion(org).peso(ultimo, "junto:meta") > 0.0
+
+
+def test_morir_baja_el_valor_del_ultimo_acto():
+    org, ultimo = _vida_hasta(Pasillo(largo=4, inicio=1, cosas={0: "lava"}), "muerte", range(1, 40))
+    assert _seccion(org).peso(ultimo, "sesgo") < 0.0 and _seccion(org).peso(ultimo, "junto:lava") < 0.0
+
+
+def test_el_ultimo_acto_se_aprende_con_la_señal_del_impulso():
+    """A mano: un paso hasta la meta desde alimentación 50 (impulso 0,5) a 100 (impulso 0), con esfuerzo 0,01: r = 0,49;
+    sin pesos previos, error 0,49 y cada peso del acto sube 0,15 · 0,49 / n.º de rasgos."""
+    m = Pasillo(largo=4, inicio=2, cosas={3: "meta"})
+    for s in range(1, 40):
+        m.reiniciar(s)
+        org = _organismo(m, semilla=s)
+        org.latir()
+        if m.fin:
+            rasgos = org._ctx.onda.ev("Repertorio")["repertorio"].carga["rasgos"]   # type: ignore[union-attr]
+            ultimo = org._ctx.onda.ef("Accion")["Accion"].carga["origen"]["acto"]   # type: ignore[union-attr]
+            org._aprender_ultimo()
+            assert org._ctx.onda.notas["error_v2"] == pytest.approx(0.49)   # type: ignore[union-attr]
+            assert _seccion(org).peso(ultimo, "sesgo") == pytest.approx(0.15 * 0.49 / len(rasgos))
+            return
+    pytest.fail("ninguna semilla llegó a la meta en el primer latido")
+
+
+# --- 3 y 4. herencia y ablación del aprendizaje ---------------------------------------------------------------------------
+
+def test_los_pesos_pasan_al_hijo_y_con_valores_no():
+    m = Pasillo(largo=6, inicio=2, cosas={5: "meta"})
+    padre = _organismo(m)
+    padre.vivir(60)
+    legado = padre.memoria.legado(padre.ciclo)
+    assert legado[SECCION] and legado[SECCION] == _seccion(padre).pesos
+    hijo = _organismo(m, legado=legado)
+    assert _seccion(hijo).pesos == legado[SECCION]
+    sin = _organismo(_con(Pasillo(largo=6, inicio=2, cosas={5: "meta"}), nucleo_sin=("valores",)), legado=legado)
+    assert _seccion(sin).pesos == {}
+    mitad = _organismo(_con(Pasillo(largo=6, inicio=2, cosas={5: "meta"}),
+                            mecanismos=dataclasses.replace(PERFIL_PASILLO.mecanismos, tasa_herencia=0.5)), legado=legado)
+    fuertes = sorted(legado[SECCION].items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:math.ceil(len(legado[SECCION]) / 2)]
+    assert _seccion(mitad).pesos == dict(fuertes)
+
+
+def test_con_aprender_apagado_no_cambia_ningun_peso():
+    legado = {SECCION: {"recorrer|sesgo": 0.2, "ir:meta|veo:meta": 0.7, "tocar:meta|junto:meta": 1.1}}
+    m = _con(Pasillo(largo=6, inicio=0, cosas={5: "meta"}), nucleo_sin=("aprender",))
+    org = _organismo(m, legado=legado)
+    org.vivir(60)
+    assert _seccion(org).pesos == legado[SECCION]
+    assert org.ciclo > 1
+
+
+@pytest.mark.parametrize("sistema", ["s1", "s2", "s3"])
+def test_ablacion_de_un_sistema_vale_cero(sistema):
+    legado = {SECCION: {"ir:meta|sesgo": 0.3, "ir:meta|llevo:llave": 0.2}}
+    m = _con(Pasillo(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0}), nucleo_sin=(sistema,))
+    onda = _organismo(m, legado=legado).latir()
+    assert all(fila[int(sistema[1]) - 1] == 0.0 for fila in onda.notas["valoraciones"].values())
+
+
+# --- 5. el coste de esfuerzo ------------------------------------------------------------------------------------------------
+
+def test_sin_necesidad_de_cansancio_hay_esfuerzo_y_en_la_pradera_no():
+    from ida.mundos.pradera.perfil import PERFIL_PRADERA
+    v = ValorActos()
+    assert con_esfuerzo(PERFIL_PASILLO)
+    assert v.esfuerzo(PERFIL_PASILLO, "ir:meta", 2) == pytest.approx(0.02)
+    assert v.esfuerzo(PERFIL_PASILLO, "tocar:roca", 1) == pytest.approx(0.01)
+    assert v.esfuerzo(PERFIL_PASILLO, "coger:llave", 1) == pytest.approx(0.005)
+    assert v.esfuerzo(PERFIL_PASILLO, "esperar", 0) == pytest.approx(0.005)
+    assert not con_esfuerzo(PERFIL_PRADERA)
+    assert v.esfuerzo(PERFIL_PRADERA, "ir:meta", 3) == 0.0
+
+
+def test_un_paso_cuesta_el_hambre_y_el_esfuerzo():
+    """A mano: un paso sin llegar a nada sube el hambre 0,01 y cuesta 0,01 de esfuerzo: r = −0,02; sin pesos, error −0,02."""
+    m = Pasillo(largo=9, inicio=4)
+    org = _organismo(m)
+    org.latir()
+    onda = org.latir()
+    assert onda.notas["error_v2"] == pytest.approx(-0.02)
+
+
+def test_impulso_suma_deficits_y_la_vitalidad_si_no_se_declara():
+    assert impulso(PERFIL_PASILLO, {"alimentacion": 50.0, "vitalidad": 100.0}) == pytest.approx(0.5)
+    assert impulso(PERFIL_PASILLO, {"alimentacion": 50.0, "vitalidad": 30.0}) == pytest.approx(1.2)
+    con_salud = dataclasses.replace(PERFIL_PASILLO, necesidades=PERFIL_PASILLO.necesidades + (Necesidad("salud", ("vitalidad",)),))
+    assert impulso(con_salud, {"alimentacion": 50.0, "vitalidad": 30.0}) == pytest.approx(1.2)
+
+
+# --- 6. el cansancio de lo inútil ---------------------------------------------------------------------------------------------
+
+def test_un_acto_sin_efecto_repetido_pierde_fuerza_y_la_recupera():
+    """Tocar la roca no mueve nada: con un peso heredado que lo hace el mejor y sin aprender, se repite hasta que el
+    cansancio lo deja por debajo de lo demás; al hacer otra cosa, el cansancio se olvida y su valor vuelve a subir."""
+    legado = {SECCION: {"tocar:roca|sesgo": 0.6}}
+    m = _con(Pasillo(largo=9, inicio=4, cosas={5: "roca"}), nucleo_sin=("aprender",))
+    org = _organismo(m, legado=legado)
+    sec = _seccion(org)
+    cuentas: List[float] = []
+    valores: List[float] = []
+    for _ in range(40):
+        onda = org.latir()
+        cuentas.append(sec.cansancio.get("tocar:roca", 0.0))
+        if "tocar:roca" in onda.notas["valoraciones"]:
+            valores.append(sum(onda.notas["valoraciones"]["tocar:roca"]))
+    assert cuentas[:3] == [0.0, 1.0, 2.0], "tocar la roca se repite sin efecto y suma cansancio"
+    assert min(valores) < valores[0] - 0.3, "pierde fuerza"
+    # Recupera: tras pasar de 2, haciendo otra cosa la cuenta baja (× 0,9 por latido) tres latidos seguidos.
+    bajadas = [i for i in range(3, len(cuentas)) if cuentas[i - 3] >= 2.0
+               and all(cuentas[j] == pytest.approx(0.9 * cuentas[j - 1]) for j in range(i - 2, i + 1))]
+    assert bajadas, "haciendo otra cosa, el cansancio se olvida"
+
+
+# --- 7. misma semilla, misma vida ---------------------------------------------------------------------------------------------
+
+def _traza(m: Any, semilla: int, latidos: int, legado: Optional[Dict[str, Any]] = None) -> List[Any]:
+    org = _organismo(m, semilla=semilla, legado=legado)
+    traza: List[Any] = []
+
+    def anotar(o: Any, onda: Any) -> None:
+        a = onda.ef("Accion").get("Accion")
+        traza.append((o.ciclo, a.carga.get("origen", {}).get("acto"), a.carga["objetivo"], onda.notas.get("error_v2")))
+
+    org.vivir(latidos, al_latir=anotar)
+    traza.append(sorted(_seccion(org).pesos.items()))
+    assert org.contadores["guillotinas"] == 0
+    return traza
+
+
+def test_misma_semilla_misma_vida_en_el_pasillo():
+    a = _traza(Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}), 7, 80)
+    b = _traza(Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}), 7, 80)
+    assert len(a) > 2 and a == b
+
+
+def _minigrid() -> Any:
+    pytest.importorskip("minigrid")
+    from ida.mundos.minigrid import MundoMiniGrid
+    return _con(MundoMiniGrid(entorno="MiniGrid-UnlockPickup-v0", contrato=2), nucleo="v2")
+
+
+def _minihack() -> Any:
+    pytest.importorskip("minihack")
+    pytest.importorskip("nle")
+    from ida.mundos.minihack import MundoMiniHack
+    return _con(MundoMiniHack(entorno="MiniHack-KeyRoom-S5-v0", contrato=2, manual=False), nucleo="v2")
+
+
+def _linaje(m: Any, vidas: int = 3) -> List[Any]:
+    """Tres vidas seguidas de un linaje, con la herencia, en los niveles de la semilla 33."""
+    base, legado, salida = Azar(33), {}, []
+    try:
+        for g in range(1, vidas + 1):
+            az = base.derivar(10000 + g)
+            m.reiniciar(az.semilla)
+            org = _organismo(m, semilla=int(az.semilla or 0), legado=legado)
+            traza: List[Any] = []
+            org.vivir(400, al_latir=lambda o, onda, t=traza: t.append(onda.ef("Accion")["Accion"].carga["objetivo"]))
+            legado = org.memoria.legado(org.ciclo)
+            salida.append((traza, org.contadores["guillotinas"], sorted(_seccion(org).pesos.items())))
+    finally:
+        m.cerrar()
+    return salida
+
+
+@pytest.mark.parametrize("crear", [_minigrid, _minihack], ids=["minigrid", "minihack"])
+def test_misma_semilla_misma_vida(crear):
+    a, b = _linaje(crear()), _linaje(crear())
+    assert a == b
+    assert all(cortados == 0 for _, cortados, _ in a)
+
+
+# --- 8. nada de v2 lee el mundo -------------------------------------------------------------------------------------------------
+
+INTERFAZ_MUNDO = {"nombre", "perfil", "reiniciar", "observar", "ejecutar", "primitivas", "ejecutar_primitivas", "verbos",
+                  "terminado", "registro", "manual", "puntuacion", "vista", "escena", "opciones", "cerrar"}
+
+
+class SoloInterfaz:
+    """Envuelve un mundo y solo deja usar el contrato ``Mundo``: cualquier otro atributo es un error."""
+
+    def __init__(self, mundo: Any) -> None:
+        object.__setattr__(self, "_mundo", mundo)
+
+    def __getattr__(self, nombre: str) -> Any:
+        if nombre not in INTERFAZ_MUNDO:
+            raise AssertionError(f"se leyó el atributo del mundo «{nombre}»")
+        return getattr(object.__getattribute__(self, "_mundo"), nombre)
+
+
+@pytest.mark.parametrize("crear", [lambda: Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}, inventario={"llave": 1.0}),
+                                   _minigrid], ids=["pasillo", "minigrid"])
+def test_el_nucleo_v2_solo_usa_el_contrato_del_mundo(crear):
+    m = crear()
+    m.reiniciar(31)
+    org = _organismo(SoloInterfaz(m))
+    org.vivir(150)
+    assert org.ciclo > 1
+
+
+def test_las_piezas_de_v2_no_leen_la_observacion_ni_importan_mundos():
+    from ida.core.actuar import tribunal_v2
+    from ida.core.memoria import valor_actos
+    from ida.cuerpos.cuadricula.core.sentir import repertorio
+    from ida.s1.reaccionar import valor_presente
+    from ida.s2.reaccionar import valor_llevado
+    from ida.s3.reaccionar import valor_plan
+    from ida.sistemas import valor_actos as valoracion
+    for modulo in (tribunal_v2, valor_actos, repertorio, valor_presente, valor_llevado, valor_plan, valoracion):
+        fuente = inspect.getsource(modulo)
+        assert "ida.mundos" not in fuente, modulo.__name__
+        assert not re.search(r"\.observacion\b|\bmundo\.|\.mundo\b(?!\s+import)", fuente), modulo.__name__
+
+
+def test_contexto_de_la_novedad():
+    assert contexto(["sesgo", "veo:x", "junto:y", "bajo:z", "llevo:k"]) == ("junto:y", "llevo:k")
+
+
+def test_heredar_respeta_memoria_apagada():
+    sec = PesosActos()
+    sec.activa = False
+    assert sec.heredar({SECCION: {"a|b": 1.0}}) == 0 and sec.pesos == {}
+    assert os.path.basename(__file__) == "test_nucleo_v2.py"
