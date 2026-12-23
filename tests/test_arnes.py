@@ -1420,3 +1420,105 @@ def test_67b_9_linajes_30_y_diagnostico_10(tmp_path: Path, monkeypatch: pytest.M
     # Retenidas (completo y sin aprender): 10 linajes por grupo
     assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ())] == set(range(1, 11))
     assert linajes_vistos[("MiniGrid-DoorKey-5x5-v0", ("aprender",))] == set(range(1, 11))
+
+
+def test_67d_1_margen_5_puntos_desde_hito2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from herramientas.arnes.retenidas import evaluar_retenidas
+
+    priv_dir = tmp_path / "priv_67d"
+    priv_dir.mkdir()
+    ruta_ret = priv_dir / "retenidas_67d.toml"
+    ruta_ret.write_text(
+        'sal = "11223344556677889900aabbccddeeff"\n'
+        "grupos = [34, 35]\n"
+        'tareas = ["MiniGrid-DoorKey-5x5-v0"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    sha_ret = tmp_path / "retenidas.sha256"
+    escribir_hash_retenidas(ruta_ret, sha_ret)
+    monkeypatch.setenv("IDA_RETENIDAS", str(ruta_ret))
+
+    def corredor_fino(pct_comp: int, pct_sin: int):
+        def _run(
+            tarea: str,
+            semilla_vida: int,
+            idx_linaje: int,
+            num_vida: int,
+            grupo: int,
+            nucleo: str,
+            ablaciones: Tuple[str, ...],
+            plazo_logico: float,
+            legado: Dict[str, Any],
+            grabar_actos: bool,
+        ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+            umbral = pct_sin if "aprender" in ablaciones else pct_comp
+            exito = num_vida <= umbral
+            return {"exito": exito, "causa_fin": "meta" if exito else "tiempo", "latidos_cortados": 0}, {}
+
+        return _run
+
+    # Hito 1 con +3 puntos (53% vs 50%): PASA (conserva criterio estricto > 0)
+    pasa_h1, _, _ = evaluar_retenidas(
+        hito="hito1",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(53, 50),
+    )
+    assert pasa_h1 is True
+
+    # Hito 2 con +4 puntos (54% vs 50%): NO PASA (necesita >= 5 puntos)
+    pasa_h2_4, _, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(54, 50),
+    )
+    assert pasa_h2_4 is False
+
+    # Hito 2 con +5 puntos (55% vs 50%): PASA
+    pasa_h2_5, _, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(55, 50),
+    )
+    assert pasa_h2_5 is True
+
+    # Si se sustituye la tarea en hito2, el retroceso solo se aplica a las tareas que siguen
+    ruta_ret.write_text(
+        'sal = "ffeeddccbbaa00998877665544332211"\n'
+        "grupos = [34, 35]\n"
+        'tareas = ["MiniGrid-DoorKey-6x6-v0"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    escribir_hash_retenidas(ruta_ret, sha_ret)
+    pasa_sust, linea_sust, _ = evaluar_retenidas(
+        hito="hito2",
+        ruta_sha256=sha_ret,
+        grupos=[34, 35],
+        n_linajes=2,
+        n_vidas=100,
+        deciden=(1, 100),
+        informa=(),
+        plazo_logico=40.0,
+        corredor_vida=corredor_fino(60, 50),
+    )
+    assert pasa_sust is True
+    assert "retroceso: no" in linea_sust

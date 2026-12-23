@@ -36,7 +36,7 @@ El arnés (`python -m herramientas.arnes`) comprueba el código, mide cada hito 
    ```powershell
    ..\IdA\.venv\Scripts\python.exe -m herramientas.arnes comprobar --completo
    ```
-   y luego `python -m herramientas.arnes estado` (sin volver a medir ni gastar vuelta): `HITO PENDIENTE` pasa a `HITO`. Con el hito cerrado, se solicita la confirmación final.
+   y luego `python -m herramientas.arnes estado` (sin volver a medir ni gastar vuelta): `HITO PENDIENTE` pasa a `HITO`. Con el hito cerrado, se solicita la confirmación final (`aceptar`). Tras `aceptar`, tanto A1 como el constructor reciben solo las dos líneas públicas; el informe privado queda solo para Diego.
 
 ## Códigos de salida y paradas
 
