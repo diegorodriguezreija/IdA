@@ -144,7 +144,7 @@ def ejecutar(
                     org_biblioteca = BibliotecaErronea(semilla=semilla_bib)
             elif biblioteca is not None:
                 org_biblioteca = biblioteca
-            org = Organismo(m, crear_sistemas(), arq, memoria, azar_g, con_experiencia=not sin_experiencia, biblioteca=org_biblioteca)
+            org = Organismo(m, crear_sistemas(m.perfil), arq, memoria, azar_g, con_experiencia=not sin_experiencia, biblioteca=org_biblioteca)
             if plazo_logico is not None:
                 org.ops_por_ms = plazo_logico   # O11: plazo lógico (la misma semilla da la misma vida)
             heredados = memoria.heredados   # D7: con lo que tomaron las secciones al montarse sus dueños

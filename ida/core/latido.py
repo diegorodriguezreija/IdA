@@ -30,7 +30,6 @@ from ida.nucleo.mundo import Cuerpo, Efecto, Mundo
 from ida.nucleo.onda import CANALES_SENSORES, AutorCore, Canales, LatidoAgotado, Onda
 from ida.nucleo.pieza import Episodio, Pieza
 from ida.core.actuar.actuador import aplicar_efecto
-from ida.core.actuar.tribunal import Tribunal
 from ida.core.montaje import montar, sistema_por_nombre
 from ida.core.regulacion import Regulacion
 from ida.nucleo.soma import Soma, VITALES
@@ -42,7 +41,7 @@ class Organismo:
     verbos: Set[Verbo]
     regulacion: Regulacion          # CORE.Regulacion (D12): fija frecuencia, amplitud y potencia de cada latido
     memoria_core: List[Componente]  # CORE.Memoria (D6, D7): Componentes del Core que solo aprenden, fuera de los módulos
-    tribunal: Tribunal
+    tribunal: Componente            # Tribunal o, con el núcleo v2 (D23), TribunalV2
     sentir: Modulo
     actuar: Modulo
     cuerpo: Optional[Cuerpo]
@@ -288,13 +287,21 @@ class Organismo:
                                    sin_evidencia=c.get("sin_evidencia"), subieron=self._subieron(c.get("delta", {}), ctx.onda),
                                    persistencia=self.arquetipo.responsabilidad, activas=self._activas(ctx.onda))
         ctx.extra["aprendizaje"] = ap   # fase 2, paso 2: el juicio del efecto, para la fase «general» (MemoriaTrabajo)
-        if ap.rpe:
+        if ap.rpe and self.perfil.nucleo != "v2":   # D23: en el núcleo v2 la dopamina fásica es el error de ValorActos
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
             s = Pieza(id=f"sorpresa_{ctx.latido}", tipo="Sorpresa", arousal=0.85, carga={"rpe": round(ap.rpe, 2)}, sistema="CORE", creada=ctx.latido)
             ctx.onda.percibir("Sorpresa", s, autor=AutorCore("Sorpresa"))   # el Core la pone en el foco sin peaje
         if ap.textos:
             ctx.onda.notas["aprendizaje"] = ap.textos
+
+    def _aprender_ultimo(self) -> None:
+        """D23: el último efecto de la vida llega a lo montado (``Componente.aprender_ultimo``), con experiencia y el
+        contexto del último latido, al morir o al terminar el mundo."""
+        if self._ctx is None or not self.con_experiencia:
+            return
+        for c in self.montados():
+            c.aprender_ultimo(self._ctx)
 
     def _causa_de_muerte(self, onda: Onda) -> str:
         """Siempre una causa: la que dio el mundo (``Efecto.causa``); si no la da y la última acción quitó vitalidad, la que
@@ -476,9 +483,11 @@ class Organismo:
             if not self.soma.esta_vivo:
                 self.causa_muerte = self._causa_de_muerte(onda)
                 self._aprender_de_la_muerte(onda)
+                self._aprender_ultimo()
                 break
             if self.mundo.terminado():
                 self._aprender_del_final(onda)
+                self._aprender_ultimo()
                 break
             # Cautela 1: si hay una lectura completando y espera respuesta en modo no-tiempo-real,
             # la espera bloqueante ocurre aquí, entre un latido y otro, fuera de la guillotina.

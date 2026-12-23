@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 79 · **en su destino:** 79 · **pendientes:** 0
+**Total:** 85 · **en su destino:** 79 · **pendientes:** 6 (V2: 6)
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -17,6 +17,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Propiocepcion` | componente | general | ✓ |  | previo |  |
 | `Ambiente` | componente | general | ✓ |  | previo |  |
 | `Exterocepcion` | componente | general | ✓ |  | previo | En bruto: emite con arousal 0; la saliencia la pone Saliencia en la preatención (D5) |
+| `Repertorio` | componente | cuerpo: cuadricula | CORE.Sentir · en  | V2 | D23 | ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, coger, usar, abrir, golpear, soltar, esperar) y los rasgos de la situación, sin posiciones; los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo) |
 
 ## 3 · Preatención (S1 · Sentir, no paga atención, también dormido)
 
@@ -34,6 +35,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Consolidacion` ✱ | componente | general | ✓ |  | D6 | Fase «descanso» (ida/core/memoria/consolidacion.py), antes en Organismo.vivir (fase 2, paso 0): al dormirse, Memoria.consolidar y, con E2, consolidar_dia; en los mundos sin sueño, consolidar_dia al final de la vida |
 | `MemoriaTrabajo` ✱ | componente | general | ✓ |  | D7 | Fase «general» (ida/core/memoria/memoria_trabajo.py; fase 2, paso 2): dueño de la sección «activo» de la Memoria (ida/nucleo/memoria/activo.py), lo que acaba de dar un efecto valioso por el id de su pieza; capacidad Regulacion.AMPLITUD_ACCION (4), la borran un efecto nulo y el sueño. La lee Valoracion (nutritivo). Ablación: MemoriaTrabajo.ACTIVA |
 | `MemoriaEpisodica` ✱ | componente | general | ✓ |  | D7 | Fase «general» (ida/core/memoria/memoria_episodica.py; fase 2, paso 3): dueño de la sección «episodios» de la Memoria (ida/nucleo/memoria/episodios.py), cada suceso con su pieza, su posición, su latido y su resultado; caduca a los 150 latidos y sobrevive al sueño. La lee Valoracion, para el orden entre candidatos. Ablación: MemoriaEpisodica.ACTIVA |
+| `ValorActos` ✱ | componente | general | CORE.Memoria · en  | V2 | D23 | ida/core/memoria/valor_actos.py: dueño de la sección «valor_actos» (pesos por par acto y rasgo, heredables sin demostrar; traza, cansancio y novedad de la vida). TD(λ) con la bajada del impulso de las necesidades menos el esfuerzo; el error, a soma.error_prediccion. Aprende en la fase «general» y el último acto de la vida con aprender_ultimo |
 
 ## 5 · Regulación de la Onda (Core)
 
@@ -78,6 +80,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Defensa` | estrategia | mundo: minimo | ✓ |  | previo | plantar_cara |
 | `Defensa` | estrategia | mundo: archivos | ✓ |  | previo | plantar_cara |
 | `AlimentarseConPrudencia` | estrategia | mundo: archivos | ✓ |  | previo |  Sustituye a `Alimentarse`. |
+| `ValorPresente` | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo y debajo) |
 
 ## S1 · Actuar
 
@@ -113,6 +116,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Explorar` | estrategia | general | ✓ |  | previo |  |
 | `Refugiarse` | estrategia | general | ✓ |  | previo |  |
 | `RecordarComida` | estrategia | general | ✓ |  | previo |  |
+| `ValorLlevado` | componente | general | S2.Reaccionar · en  | V2 | D23 | ida/s2/reaccionar/valor_llevado.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que se lleva, más la novedad (0,5 · apertura / √(1 + veces)) y menos el cansancio de lo inútil (0,15 por unidad) |
 
 ## S2 · Actuar
 
@@ -154,6 +158,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Estudio` | estrategia | general | ✓ |  | previo |  |
 | `PerseguirMetas` | estrategia | general | ✓ |  | previo | General; resuelto en A6b: la búsqueda de material en el mapa es geometría de cuadrícula (ida/cuerpos/cuadricula/mapa.py) y la ofrece el cuerpo (Contexto.cuerpo); sin cuerpo no la hay |
 | `BuscarEnOtraCarpeta` | estrategia | mundo: archivos | ✓ |  | previo |  |
+| `ValorPlan` | componente | general | S3.Reaccionar · en  | V2 | D23 | ida/s3/reaccionar/valor_plan.py: con el núcleo v2, una pieza ValorActo con 0 en todos los actos; los efectos y el plan llegan en el hito 3 |
 
 ## S3 · Actuar
 
@@ -168,6 +173,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Tribunal` | componente | general | ✓ |  | previo |  |
 | `Actuador` | componente | general | ✓ |  | previo | Ejecuta primitivas del mundo (A5, D9) |
 | `ModeloDirecto` ✱ | componente | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/core/actuar/modelo_directo.py: qué hace cada acción con el cuerpo (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b). Aprende en la fase «cuerpo» (D6, C4) |
+| `TribunalV2` | componente | general | CORE.Actuar · en  | V2 | D23 | ida/core/actuar/tribunal_v2.py: con el núcleo v2 sustituye al Tribunal; suma las valoraciones de S1, S2 y S3 con el mismo peso y elige con probabilidad proporcional a exp(suma / 0,03); deja las tres valoraciones de cada acto en onda.notas |
 
 ## Bibliotecas de los cuerpos
 
