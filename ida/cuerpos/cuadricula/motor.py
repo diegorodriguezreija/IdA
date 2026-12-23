@@ -8,8 +8,9 @@ Traduce la intención decidida a las primitivas del mundo leyendo piezas:
 Locomoción (parámetro del cuerpo ``locomocion``, G1):
 
 - ``directa`` (Crafter, la de la fase A): MOVER a una vecina → [mover hacia ella]; COMER, ATACAR o COGER a una vecina →
-  [girar hacia ella si no la mira] + [do] (girar contra lo que ocupa la casilla no mueve); USAR → [receta] si está
-  disponible; DORMIR → [sleep]; el resto → [noop].
+  [girar hacia ella si no la mira] + [do] (girar contra lo que ocupa la casilla no mueve); COGER lo que está en la propia
+  casilla → [do] (D23: lo que hay debajo del cuerpo); USAR → [receta] si está disponible; DORMIR → [sleep]; el resto →
+  [noop].
 - ``giro`` (un cuerpo orientado, como el de un vehículo: MiniGrid): el cuerpo solo gira a izquierda o derecha sin
   moverse y avanza hacia donde mira. MOVER a una vecina → [los giros que hagan falta] + [avanzar]; COMER, ATACAR, COGER o
   USAR sobre una vecina → [los giros] + [la primitiva de ese verbo]; SOLTAR → [la de soltar] (delante). Los nombres de
@@ -33,7 +34,7 @@ ejecutada, ejecutada sin efecto y ejecutada con efecto, que aprende la memoria (
 otros lo leen como «la acción salió» (``MapaLocal``).
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Efecto, Motor
@@ -99,6 +100,8 @@ class MotorCuadricula(Motor):
             yo = ctx.onda.ev("Propiocepcion").get("yo")
             aqui = pos_de(yo.carga.get("ubicacion")) if yo is not None else None
             destino = self.posicion(objetivo, ctx)
+            if verbo == Verbo.COGER and aqui is not None and destino == aqui:
+                return [INTERACTUAR]   # D23: coger lo que hay debajo del cuerpo
             if aqui is None or destino is None or abs(destino[0] - aqui[0]) + abs(destino[1] - aqui[1]) != 1:
                 return []
             direccion = (destino[0] - aqui[0], destino[1] - aqui[1])
@@ -160,6 +163,22 @@ class MotorCuadricula(Motor):
         else:
             secuencia = giros + [final]
         return secuencia if all(p in disponibles for p in secuencia) else []
+
+    @property
+    def coge_debajo(self) -> bool:
+        """D23: si el cuerpo puede coger lo que está en su propia casilla (con locomoción directa, [do] sobre ella)."""
+        return self.locomocion == "directa"
+
+    def actos_sobre_cosa(self) -> List[Tuple[str, Verbo, Dict[str, Any]]]:
+        """D23 (``Repertorio``): los actos que el cuerpo sabe hacer sobre una cosa vecina con las primitivas del mundo
+        (``disponibles``, copia del montaje), como (nombre, verbo, datos). Tocarla (MOVER hacia ella) no está aquí: lo
+        ofrece siempre el repertorio. Directa: coger ([do]). Giro: coger y usar, si el mundo declara su primitiva."""
+        actos: List[Tuple[str, Verbo, Dict[str, Any]]] = []
+        for nombre, verbo in (("coger", Verbo.COGER), ("usar", Verbo.USAR)):
+            final = self.primitiva_del_verbo(verbo)
+            if final is not None and (self.disponibles is None or final in self.disponibles):
+                actos.append((nombre, verbo, {}))
+        return actos
 
     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
         """G3-b: con giro, los verbos de interacción con primitiva declarada; directa, los que se hacen con [do] (USAR es

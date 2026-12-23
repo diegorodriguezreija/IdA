@@ -149,6 +149,13 @@ class Componente:
     def aprender(self, ctx: Contexto) -> None:
         pass
 
+    # El último efecto de la vida (D23): el último latido no tiene sucesor, así que el efecto de su acción no llega a la
+    # fase «aprender» de ningún latido. ``Organismo.vivir`` llama a este gancho de todo lo montado, con experiencia, al
+    # morir o al terminar el mundo, con el contexto de ese último latido (su ``ef["Accion"]`` lleva el efecto). Por
+    # defecto no hace nada.
+    def aprender_ultimo(self, ctx: Contexto) -> None:
+        pass
+
     # Traza de elegibilidad (D6): el Core lo llama para todo lo montado justo antes de actuar, también dormido. Lo que
     # estaba presente al actuar queda marcado para que el efecto lo refuerce en el latido siguiente (``aprender``). Por
     # defecto no marca nada.
@@ -280,9 +287,11 @@ class Sistema:
     vuelven a correr cuando el sistema late en la cognición. Solo S1 tiene preatención.
     """
 
-    def __init__(self, nombre: str, meta: str, modulos: List[Modulo], preatencion: Optional[List[Componente]] = None):
+    def __init__(self, nombre: str, meta: str, modulos: List[Modulo], preatencion: Optional[List[Componente]] = None,
+                 nucleo: str = "actual"):
         self.nombre = nombre
         self.meta = meta
+        self.nucleo = nucleo   # D23: el núcleo para el que se creó («actual» o «v2»); debe ser el del Perfil
         self.modulos = modulos
         self.preatencion: List[Componente] = []
         for m in modulos:

@@ -85,6 +85,12 @@ class Cuerpo:
     def componentes(self) -> Dict[str, List["Componente"]]:
         return {}
 
+    def repertorio(self) -> Optional["Componente"]:
+        """D23: con el núcleo v2 (``Perfil.nucleo``), el Componente del cuerpo que ofrece en cada latido todos los actos
+        posibles (una pieza ``Repertorio``, exenta, en ``CORE.Sentir``), o None si el cuerpo no lo tiene. Con el núcleo
+        actual no se monta."""
+        return None
+
     def seccion_memoria(self, perfil: "Perfil") -> Optional[Tuple[str, Any]]:
         """Memoria (D7): la sección de la que el cuerpo es dueño, como (nombre, sección), o None."""
         return None
@@ -123,6 +129,9 @@ class Motor:
 
     def __init__(self) -> None:
         self.ejecutadas: Dict[str, int] = {}
+        # D23: las primitivas que el mundo declara (``Mundo.primitivas()``), copia que deja el montaje al nacer. Con ellas
+        # el cuerpo sabe qué actos tiene (``Repertorio``, núcleo v2). None hasta montarse.
+        self.disponibles: Optional[List[str]] = None
 
     def primitivas(self, intencion: "Pieza", ctx: "Contexto", disponibles: List[str]) -> List[str]:
         """Las primitivas para la intención, o [] si no se cumple su precondición (no se toca el mundo)."""
@@ -311,6 +320,16 @@ class Perfil:
     rasgos_declarados: Tuple[str, ...] = ()
     escala: Escala = Escala()   # la escala declarada del mundo (D15)
     # La aliestesia (paso 0b) ya no es una perilla: la tiene el mundo que registra ``Apetencia`` (D3, D15).
+    # D23: el núcleo, «actual» (por defecto) o «v2», y las piezas del v2 que se apagan para medir qué aporta cada una
+    # (``ABLACIONES_V2``). Ningún mundo cambia de núcleo hasta que el nuevo iguale ahí al actual.
+    nucleo: str = "actual"
+    nucleo_sin: Tuple[str, ...] = ()
+
+
+NUCLEOS = ("actual", "v2")   # D23
+# D23: lo que apaga ``Perfil.nucleo_sin``: «aprender» (los pesos no cambian), «valores» (no se heredan los pesos), «s1»,
+# «s2» y «s3» (su valoración vale 0) y «plan» (sin efecto por ahora).
+ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan")
 
 
 class Mundo(ABC):
