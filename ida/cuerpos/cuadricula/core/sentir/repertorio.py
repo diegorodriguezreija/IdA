@@ -1,0 +1,191 @@
+"""Repertorio (D23, núcleo v2): los actos que el cuerpo cuadrícula puede hacer en este latido, todos, sin filtrar por si
+«sirven», y los rasgos de la situación con los que se aprende su valor.
+
+Una sola pieza ``Repertorio`` por latido, en ``CORE.Sentir`` (exenta), después de los sensores del Core: lee solo piezas
+(la ``Propiocepcion`` «yo» y las ``Exterocepcion``) y lo que el cuerpo recuerda de esta vida. Cada acto lleva su verbo,
+su objetivo y su clase, listos para el Motor:
+
+- **recorrer**, siempre: un paso hacia la casilla libre no pisada más cercana el 80 % de las veces (``RECORRER_NUEVO``);
+  el resto, a una casilla vecina al azar;
+- **ir hacia** cada clase de cosa percibida o recordada en esta vida: un paso del camino más corto;
+- **alejarse** de cada clase con el rasgo ``agente``;
+- **tocar**, y los actos del cuerpo sobre una cosa (coger, usar, abrir, golpear: los que el Motor sabe hacer con las
+  primitivas del mundo, ``MotorCuadricula.actos_sobre_cosa``), por cada clase contigua; **coger** lo que hay debajo
+  del cuerpo si el cuerpo puede (locomoción directa);
+- **soltar**, si lleva algo; **esperar**, si el mundo tiene esa acción.
+
+Un acto se ofrece solo si el mundo tiene su verbo. Su clave (``clave``, p. ej. «ir:llave») es lo que se valora; la
+posición nunca entra en ella.
+
+Rasgos: uno constante («sesgo»), las clases percibidas o recordadas («veo:»), las contiguas («junto:»), la de debajo
+(«bajo:») y lo que se lleva («llevo:»). Nunca posiciones. ``firma`` (posición, rasgos) dice si un acto cambió algo;
+``contexto`` (lo contiguo y lo que se lleva) es con lo que se cuenta la novedad.
+
+Lo que se recuerda en esta vida (el mapa de casillas, las cosas vistas y dónde, lo pisado) es del cuerpo, que nace con
+cada vida. Qué casillas son libres lo aprende de los lugares que percibe: una clase de casilla por la que el mundo ofrece
+lugar es transitable; una casilla contigua a la vista que no se ofrece como lugar está bloqueada mientras no se ofrezca.
+"""
+
+from collections import deque
+from typing import Any, Deque, Dict, List, Optional, Set, Tuple
+
+from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.mundo import Motor
+from ida.nucleo.vocabulario import Verbo
+from ida.cuerpos.cuadricula.geometria import Pos, _manhattan, pos_de
+
+DIRECCIONES: Tuple[Pos, ...] = ((0, -1), (0, 1), (-1, 0), (1, 0))
+
+
+def _par(v: Any) -> Optional[Pos]:
+    return (int(v[0]), int(v[1])) if isinstance(v, (list, tuple)) and len(v) == 2 else None
+
+
+def _id(nombre: str, p: Pos) -> str:
+    """Identificador ``<nombre>_x_y`` (la convención de posición de los mundos de cuadrícula)."""
+    return f"{nombre}_{p[0]}_{p[1]}"
+
+
+class Repertorio(Componente):
+    tipo = "Repertorio"
+    RECORRER_NUEVO = 0.8   # fracción de los pasos de recorrer que van hacia lo no pisado (encargo 68)
+
+    def __init__(self, motor: Optional[Motor] = None) -> None:
+        super().__init__()
+        self.motor = motor
+        self.mapa: Dict[Pos, str] = {}                 # clase de cada casilla vista en esta vida
+        self.cosas: Dict[Pos, Tuple[str, bool]] = {}   # cosa recordada en cada casilla: (clase, agente)
+        self.pisado: Set[Pos] = set()
+        self.pasables: Set[str] = set()                # clases de casilla por las que el mundo ha ofrecido lugar
+        self.bloqueadas: Set[Pos] = set()              # contiguas a la vista que no se ofrecían como lugar
+
+    # --- lo que el cuerpo sabe de esta vida ------------------------------------------------------------------------
+    def _recordar(self, ctx: Contexto, aqui: Pos, casillas: Dict[Pos, str]) -> Optional[str]:
+        """Actualiza el mapa, las cosas, lo pisado y lo transitable con lo percibido; devuelve la clase de debajo."""
+        self.mapa.update(casillas)
+        for p in casillas:                 # lo que se ve ahora sustituye a lo recordado en esas casillas
+            self.cosas.pop(p, None)
+        lugares: Set[Pos] = set()
+        bajo: Optional[str] = None
+        for e in ctx.onda.ev("Exterocepcion").values():
+            datos = e.carga.get("datos") or {}
+            pos = _par(datos.get("pos"))
+            if pos is None:
+                continue
+            if e.rasgo("lugar") >= 0.5:
+                if not datos.get("por_ver"):
+                    lugares.add(pos)
+            elif pos == aqui:
+                bajo = e.clase if bajo is None else min(bajo, e.clase)
+            elif e.clase:
+                self.cosas[pos] = (e.clase, e.rasgo("agente") >= 0.5)
+        self.cosas.pop(aqui, None)
+        self.pisado.add(aqui)
+        for p in lugares:
+            if p in self.mapa:
+                self.pasables.add(self.mapa[p])
+        for d in DIRECCIONES:
+            p = (aqui[0] + d[0], aqui[1] + d[1])
+            if p in lugares:
+                self.bloqueadas.discard(p)
+            elif p in casillas:
+                self.bloqueadas.add(p)
+        return bajo
+
+    def _libres(self, aqui: Pos) -> Set[Pos]:
+        return {p for p, c in self.mapa.items() if c in self.pasables and p not in self.bloqueadas} | {aqui}
+
+    @staticmethod
+    def _orden(ctx: Contexto) -> List[Pos]:
+        """Las cuatro direcciones en orden al azar (desempate entre caminos igual de cortos)."""
+        claves = [ctx.azar.uniforme() for _ in DIRECCIONES]
+        return [d for _, d in sorted(zip(claves, DIRECCIONES, strict=True))]
+
+    def _paso_hacia(self, ctx: Contexto, aqui: Pos, metas: Set[Pos], bloqueo: Set[Pos], libres: Set[Pos]) -> Optional[Pos]:
+        """La primera casilla del camino más corto (búsqueda en anchura por lo libre) hasta una meta, o None."""
+        orden = self._orden(ctx)
+        previa: Dict[Pos, Optional[Pos]] = {aqui: None}
+        cola: Deque[Pos] = deque([aqui])
+        while cola:
+            p = cola.popleft()
+            if p in metas and p != aqui:
+                while previa[p] != aqui:
+                    p = previa[p]   # type: ignore[assignment]
+                return p
+            for d in orden:
+                n = (p[0] + d[0], p[1] + d[1])
+                if n in previa:
+                    continue
+                if n not in metas and (n not in libres or n in bloqueo):
+                    continue
+                previa[n] = p
+                cola.append(n)
+        return None
+
+    def _al_azar(self, ctx: Contexto, aqui: Pos) -> Pos:
+        d = ctx.azar.eleccion(DIRECCIONES)
+        return (aqui[0] + d[0], aqui[1] + d[1])
+
+    # --- la pieza ----------------------------------------------------------------------------------------------------
+    def reactiva(self, ctx: Contexto) -> None:
+        yo = ctx.onda.ev("Propiocepcion").get("yo")
+        aqui = pos_de(yo.carga.get("ubicacion")) if yo is not None else None
+        if yo is None or aqui is None:
+            return
+        cuerpo = yo.carga.get("cuerpo") or {}
+        casillas: Dict[Pos, str] = {}
+        for k, v in (cuerpo.get("casillas") or {}).items():
+            p = _par(k)
+            if p is not None:
+                casillas[p] = str(v)
+        bajo = self._recordar(ctx, aqui, casillas)
+        vecinas = [(aqui[0] + d[0], aqui[1] + d[1]) for d in DIRECCIONES]
+        clases = sorted({c for c, _ in self.cosas.values()})
+        agentes_cl = sorted({c for c, g in self.cosas.values() if g})
+        junto = sorted({self.cosas[p][0] for p in vecinas if p in self.cosas})
+        inventario = yo.carga.get("inventario") or {}
+        llevo = sorted(str(k) for k, v in inventario.items() if float(v) > 0)
+        rasgos = (["sesgo"] + [f"veo:{c}" for c in clases] + [f"junto:{c}" for c in junto]
+                  + ([f"bajo:{bajo}"] if bajo else []) + [f"llevo:{k}" for k in llevo])
+
+        actos: List[Dict[str, Any]] = []
+        vistos: Set[str] = set()
+
+        def ofrecer(clave: str, verbo: Verbo, objetivo: str, clase: str = "", **datos: Any) -> None:
+            if verbo in ctx.verbos and clave not in vistos:
+                vistos.add(clave)
+                actos.append({"clave": clave, "verbo": verbo, "objetivo": objetivo, "clase": clase, "datos": dict(datos)})
+
+        libres = self._libres(aqui)
+        agentes = {p for p, (_, g) in self.cosas.items() if g}
+        nuevas = {p for p in libres if p not in self.pisado and p not in agentes}
+        paso = self._paso_hacia(ctx, aqui, nuevas, agentes, libres) if nuevas and ctx.azar.probabilidad(self.RECORRER_NUEVO) else None
+        ofrecer("recorrer", Verbo.MOVER, _id("celda", paso or self._al_azar(ctx, aqui)))
+        for c in clases:
+            metas = {p for p, (k, _) in self.cosas.items() if k == c}
+            paso = self._paso_hacia(ctx, aqui, metas, agentes, libres)
+            ofrecer(f"ir:{c}", Verbo.MOVER, _id("celda", paso or self._al_azar(ctx, aqui)), c)
+        for c in agentes_cl:
+            de = [p for p, (k, _) in self.cosas.items() if k == c]
+            opciones = [p for p in vecinas if p in libres and p not in agentes]
+            if opciones:
+                lejos = max(min(_manhattan(p, q) for q in de) for p in opciones)
+                paso = ctx.azar.eleccion([p for p in opciones if min(_manhattan(p, q) for q in de) == lejos])
+            else:
+                paso = self._al_azar(ctx, aqui)
+            ofrecer(f"alejarse:{c}", Verbo.MOVER, _id("celda", paso), c)
+        sobre_cosa = self.motor.actos_sobre_cosa() if self.motor is not None and hasattr(self.motor, "actos_sobre_cosa") else []
+        for c in junto:
+            donde = ctx.azar.eleccion([p for p in vecinas if p in self.cosas and self.cosas[p][0] == c])
+            ofrecer(f"tocar:{c}", Verbo.MOVER, _id(c, donde), c)
+            for nombre, verbo, datos in sobre_cosa:
+                ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, **datos)
+        if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
+            ofrecer(f"coger:{bajo}", Verbo.COGER, _id(bajo, aqui), bajo)
+        if llevo:
+            ofrecer("soltar", Verbo.SOLTAR, "")
+        ofrecer("esperar", Verbo.ESPERAR, "")
+
+        carga = {"actos": actos, "rasgos": rasgos, "firma": [list(aqui), list(rasgos)],
+                 "contexto": [r for r in rasgos if r.startswith(("junto:", "llevo:"))]}
+        self.percibir(ctx, self.pieza(ctx, "repertorio", arousal=0.0, carga=carga))

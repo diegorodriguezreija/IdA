@@ -4,6 +4,7 @@
 Componentes, en orden de montaje (y de ``aprender``):
 - ``ModeloDirecto`` (CORE.Actuar): qué hace cada acción con el propio cuerpo;
 - ``MapaLocal`` (S1.Interpretar): mapa métrico de las casillas vistas, transformaciones y cierres.
+Con el núcleo v2 (D23), además ``Repertorio`` (CORE.Sentir, ``repertorio()``): los actos posibles en cada latido.
 
 Y su capa motora (D9), ``MotorCuadricula`` (una biblioteca, no un Componente): traduce la intención a primitivas del
 mundo, con como mucho ``max_sinergia`` primitivas por Actuación, y juzga su éxito. Cómo se mueve el cuerpo es un
@@ -33,6 +34,7 @@ from ida.cuerpos.cuadricula.geometria import (
 )
 from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera, ir_por_el_mapa
 from ida.cuerpos.cuadricula.core.actuar.modelo_directo import ModeloDirecto
+from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.cuerpos.cuadricula.s1.interpretar.mapa_local import MapaLocal
 from ida.cuerpos.cuadricula.motor import MotorCuadricula
@@ -43,6 +45,7 @@ __all__ = [
     "MapaLocal",
     "ModeloDirecto",
     "MotorCuadricula",
+    "Repertorio",
     "RADIO_PRUEBA",
     "_bfs",
     "_manhattan",
@@ -119,6 +122,10 @@ class Cuadricula(Cuerpo):
 
     def componentes(self) -> Dict[str, List[Componente]]:
         return {"CORE.Actuar": [ModeloDirecto()], "S1.Interpretar": [MapaLocal()]}
+
+    def repertorio(self) -> Optional[Componente]:
+        """D23 (núcleo v2): los actos posibles en cada latido (``Repertorio``, CORE.Sentir), con los de su Motor."""
+        return Repertorio(self._motor)
 
     def ir_por_el_mapa(
         self, ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset()

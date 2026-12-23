@@ -16,7 +16,7 @@ Solo se monta donde el mundo tiene ``apply`` (KeyRoom) o algún acto dirigido; e
 cuadrícula de siempre.
 """
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.cuerpos.cuadricula.geometria import pos_de
@@ -59,6 +59,16 @@ class MotorMiniHack(MotorCuadricula):
 
     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
         return verbo == Verbo.USAR or super().actua_sobre_cosa(verbo)
+
+    def actos_sobre_cosa(self) -> List[Tuple[str, Verbo, Dict[str, Any]]]:
+        """D23: los de la cuadrícula directa (coger; usar si la tarea trae ``apply``, ``primitiva_del_verbo``) y, con
+        las primitivas que trae la tarea, abrir (``open_<dir>``) y golpear (``kick_<dir>``)."""
+        actos = super().actos_sobre_cosa()
+        hay = self.disponibles or []
+        for acto, prefijo in ACTOS.items():
+            if any(p.startswith(prefijo + "_") for p in hay):
+                actos.append((acto, Verbo.USAR, {"acto": acto}))
+        return actos
 
     def primitiva_del_verbo(self, verbo: Verbo) -> Optional[str]:
         return APLICAR if verbo == Verbo.USAR else super().primitiva_del_verbo(verbo)
