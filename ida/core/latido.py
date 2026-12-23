@@ -30,7 +30,6 @@ from ida.nucleo.mundo import Cuerpo, Efecto, Mundo
 from ida.nucleo.onda import CANALES_SENSORES, AutorCore, Canales, LatidoAgotado, Onda
 from ida.nucleo.pieza import Episodio, Pieza
 from ida.core.actuar.actuador import aplicar_efecto
-from ida.core.actuar.tribunal import Tribunal
 from ida.core.montaje import montar, sistema_por_nombre
 from ida.core.regulacion import Regulacion
 from ida.nucleo.soma import Soma, VITALES
@@ -42,7 +41,7 @@ class Organismo:
     verbos: Set[Verbo]
     regulacion: Regulacion          # CORE.Regulacion (D12): fija frecuencia, amplitud y potencia de cada latido
     memoria_core: List[Componente]  # CORE.Memoria (D6, D7): Componentes del Core que solo aprenden, fuera de los módulos
-    tribunal: Tribunal
+    tribunal: Componente            # Tribunal o, con el núcleo v2 (D23), TribunalV2
     sentir: Modulo
     actuar: Modulo
     cuerpo: Optional[Cuerpo]

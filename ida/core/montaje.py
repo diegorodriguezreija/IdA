@@ -2,6 +2,8 @@
 
 En este orden, el mismo que tenía ``Organismo.__init__``:
 1. Core: verbos del mundo, Regulación (D12), Memoria del Core (D6, D7), Tribunal, Sentir y Actuar con su capa motora (D9).
+   Con el núcleo v2 (``Perfil.nucleo``, D23): el Tribunal v2 y ``ValorActos`` en la Memoria del Core; sin opcionales ni
+   estrategias, y del registro del mundo solo sus sensores (CORE.Sentir); el ``Repertorio`` del cuerpo, en CORE.Sentir.
 2. Opcionales (D3, D15): se quitan los generales con ``opcional`` que el mundo no nombra.
 3. Cuerpo (D10): sus Componentes, antes que los del mundo, con las reglas de ``añade`` y la fase de plasticidad
    «cuerpo» (D6).
@@ -19,17 +21,19 @@ from typing import TYPE_CHECKING, Any, List, Optional, Set, Tuple
 
 from ida.core.actuar.actuador import Actuador
 from ida.core.actuar.tribunal import Tribunal
+from ida.core.actuar.tribunal_v2 import TribunalV2
 from ida.core.memoria.consolidacion import Consolidacion
 from ida.core.memoria.localizacion import Localizacion
 from ida.core.memoria.memoria_episodica import MemoriaEpisodica
 from ida.core.memoria.memoria_trabajo import MemoriaTrabajo
+from ida.core.memoria.valor_actos import ValorActos
 from ida.core.regulacion import Regulacion
 from ida.core.sentir.ambiente import Ambiente
 from ida.core.sentir.exterocepcion import Exterocepcion
 from ida.core.sentir.interocepcion import Interocepcion
 from ida.core.sentir.propiocepcion import Propiocepcion
 from ida.nucleo.arquitectura import FASES_PLASTICIDAD, Componente, Modulo, Preatencion, Sistema
-from ida.nucleo.mundo import Cuerpo
+from ida.nucleo.mundo import ABLACIONES_V2, NUCLEOS, Cuerpo
 from ida.nucleo.vocabulario import Verbo
 
 if TYPE_CHECKING:
@@ -49,6 +53,7 @@ def montar(org: "Organismo") -> None:
     ``memoria_core``, ``tribunal``, ``sentir``, ``actuar``, ``cuerpo``, ``componentes_cuerpo``, ``preatencion`` y ``registrados``, y
     registra en ``org.memoria`` las secciones de sus dueños."""
     mundo = org.mundo
+    v2 = _nucleo(org)
     verbos_mundo = sorted(set(mundo.verbos()), key=lambda v: v.value)
     org.verbos = set(verbos_mundo)
     if Verbo.ESPERAR in org.verbos:
@@ -59,9 +64,11 @@ def montar(org: "Organismo") -> None:
     # CORE.Memoria (D6, D7): los Componentes del Core que solo aprenden, fuera de los módulos (exentos de atención y de la
     # guillotina), en todos los mundos; el Core los llama en su fase de plasticidad
     org.memoria_core = [Localizacion(), Consolidacion(), MemoriaTrabajo(), MemoriaEpisodica()]
+    if v2:
+        org.memoria_core.append(ValorActos())   # D23: el valor de los actos y su sección de la Memoria
     for c in org.memoria_core:
         c.sistema = "CORE"
-    org.tribunal = Tribunal()
+    org.tribunal = TribunalV2() if v2 else Tribunal()
     org.sentir = Modulo("Sentir", [Interocepcion(), Propiocepcion(), Exterocepcion(), Ambiente()], exento=True)
     # Montaje declarado por el registro del mundo (D3)
     reg = mundo.registro()
@@ -80,11 +87,17 @@ def montar(org: "Organismo") -> None:
 
     org.cuerpo = reg.cuerpo
 
-    # Opcionales (D3, D15): los generales con ``opcional`` que el mundo no nombra se quitan en su sitio, antes que nada
-    _montar_opcionales(org, reg.opcionales)
-    _montar_cuerpo(org, reg.cuerpo)
-    _montar_componentes(org, reg.componentes)
-    _montar_estrategias(org, reg.estrategias)
+    if v2:
+        # D23: el núcleo v2 no monta opcionales ni estrategias; del registro del mundo, solo sus sensores
+        _montar_cuerpo(org, reg.cuerpo)
+        _montar_componentes(org, {d: a for d, a in reg.componentes.items() if d == "CORE.Sentir"})
+        _montar_repertorio(org, reg.cuerpo)   # tras todos los sensores: lee sus piezas
+    else:
+        # Opcionales (D3, D15): los generales con ``opcional`` que el mundo no nombra se quitan en su sitio, antes que nada
+        _montar_opcionales(org, reg.opcionales)
+        _montar_cuerpo(org, reg.cuerpo)
+        _montar_componentes(org, reg.componentes)
+        _montar_estrategias(org, reg.estrategias)
 
     # Preatención (D5): los preatentivos de S1 · Sentir, en un módulo exento que corre tras Core · Sentir. Los
     # integradores (``Saliencia``) corren siempre los últimos, sea cual sea el orden de registro (orden estable)
@@ -106,6 +119,34 @@ def montar(org: "Organismo") -> None:
     _comprobar_espacio(org)
     _comprobar_plasticidad(org)
     _registrar_secciones(org, reg.cuerpo)
+
+
+def _nucleo(org: "Organismo") -> bool:
+    """D23: si el Organismo nace con el núcleo v2. Comprueba el núcleo y las ablaciones del Perfil y que los sistemas se
+    crearon para ese núcleo (``crear_sistemas(perfil)``)."""
+    perfil = org.perfil
+    if perfil.nucleo not in NUCLEOS:
+        raise ValueError(f"Núcleo desconocido: {perfil.nucleo!r} (valen {NUCLEOS})")
+    desconocidas = sorted(set(perfil.nucleo_sin) - set(ABLACIONES_V2))
+    if desconocidas:
+        raise ValueError(f"Ablaciones desconocidas en Perfil.nucleo_sin: {desconocidas} (valen {ABLACIONES_V2})")
+    distintos = sorted({s.nucleo for s in org.sistemas} - {perfil.nucleo})
+    if distintos:
+        raise ValueError(f"El Perfil pide el núcleo {perfil.nucleo!r} y los sistemas son del {distintos}: "
+                         f"créalos con crear_sistemas(perfil)")
+    return perfil.nucleo == "v2"
+
+
+def _montar_repertorio(org: "Organismo", cuerpo: Optional[Cuerpo]) -> None:
+    """D23: el ``Repertorio`` del cuerpo, en CORE.Sentir tras los sensores del Core (exento), como un Componente más del
+    cuerpo (fase de plasticidad «cuerpo»)."""
+    comp = cuerpo.repertorio() if cuerpo is not None else None
+    if cuerpo is None or comp is None:
+        return
+    comp.de_cuerpo = cuerpo.nombre
+    comp.fase_plasticidad = "cuerpo"
+    _añadir(org.sentir, None, "CORE.Sentir", comp, "MUNDO")
+    org.componentes_cuerpo.append(comp)
 
 
 def sistema_por_nombre(sistemas: List[Sistema], nombre: str) -> Sistema:
