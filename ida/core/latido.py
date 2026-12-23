@@ -296,6 +296,14 @@ class Organismo:
         if ap.textos:
             ctx.onda.notas["aprendizaje"] = ap.textos
 
+    def _aprender_ultimo(self) -> None:
+        """D23: el último efecto de la vida llega a lo montado (``Componente.aprender_ultimo``), con experiencia y el
+        contexto del último latido, al morir o al terminar el mundo."""
+        if self._ctx is None or not self.con_experiencia:
+            return
+        for c in self.montados():
+            c.aprender_ultimo(self._ctx)
+
     def _causa_de_muerte(self, onda: Onda) -> str:
         """Siempre una causa: la que dio el mundo (``Efecto.causa``); si no la da y la última acción quitó vitalidad, la que
         cree el organismo (B7, ``_causa``): la «sospecha» de Amenaza, el reparto sobre lo que tenía junto a sí antes de esa
@@ -476,9 +484,11 @@ class Organismo:
             if not self.soma.esta_vivo:
                 self.causa_muerte = self._causa_de_muerte(onda)
                 self._aprender_de_la_muerte(onda)
+                self._aprender_ultimo()
                 break
             if self.mundo.terminado():
                 self._aprender_del_final(onda)
+                self._aprender_ultimo()
                 break
             # Cautela 1: si hay una lectura completando y espera respuesta en modo no-tiempo-real,
             # la espera bloqueante ocurre aquí, entre un latido y otro, fuera de la guillotina.

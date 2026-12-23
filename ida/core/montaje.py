@@ -70,6 +70,8 @@ def montar(org: "Organismo") -> None:
     disponibles = mundo.primitivas() if motor is not None else None
     if disponibles is None:
         motor = None
+    if motor is not None:
+        motor.disponibles = list(disponibles or [])   # D23: el cuerpo sabe qué primitivas tiene el mundo
     actuadores: List[Componente] = [Actuador(v, mundo.ejecutar, motor, mundo.ejecutar_primitivas if motor else None, disponibles)
                                     for v in verbos_mundo]
     org.actuar = Modulo("Actuar", [org.tribunal, *actuadores], exento=True)
