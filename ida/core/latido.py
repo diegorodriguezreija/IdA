@@ -288,7 +288,7 @@ class Organismo:
                                    sin_evidencia=c.get("sin_evidencia"), subieron=self._subieron(c.get("delta", {}), ctx.onda),
                                    persistencia=self.arquetipo.responsabilidad, activas=self._activas(ctx.onda))
         ctx.extra["aprendizaje"] = ap   # fase 2, paso 2: el juicio del efecto, para la fase «general» (MemoriaTrabajo)
-        if ap.rpe:
+        if ap.rpe and self.perfil.nucleo != "v2":   # D23: en el núcleo v2 la dopamina fásica es el error de ValorActos
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
         if ap.sorpresa:
             s = Pieza(id=f"sorpresa_{ctx.latido}", tipo="Sorpresa", arousal=0.85, carga={"rpe": round(ap.rpe, 2)}, sistema="CORE", creada=ctx.latido)
