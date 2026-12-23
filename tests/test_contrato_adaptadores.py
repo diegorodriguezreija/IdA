@@ -130,7 +130,7 @@ def test_regla_1_proximidad_alta_solo_al_lado(caso):
 @pytest.mark.xfail(strict=True, reason="Snake incumple la regla 1 (escala 36: proximidad 0,9 o más hasta tres casillas). "
                                        "No se arregla en el encargo 65: cambiaría su conducta y no entra en este plan.")
 def test_regla_1_snake_la_incumple():
-    malas = _violaciones("snake", lambda: cargar("snake")())
+    malas = _violaciones("snake", lambda: cargar("snake")(simulado=True))
     assert malas == []
 
 

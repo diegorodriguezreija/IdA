@@ -769,11 +769,23 @@ def test_puerta_8_refutacion_fallida_revierte_sin_cifras(tmp_path: Path, monkeyp
 
 
 def test_nucleo_v2_ausente_da_error_claro() -> None:
-    p = Perfil()
+    @dataclasses.dataclass
+    class PerfilSinV2:
+        memoria: str = "completa"
+
+    p_sin = PerfilSinV2()
     with pytest.raises(NucleoNoDisponibleError, match="encargo 68"):
-        preparar_perfil(p, nucleo="v2", ablaciones=("aprender",))
+        preparar_perfil(p_sin, nucleo="v2", ablaciones=("aprender",))
     # nucleo="actual" funciona sin los campos nuevos
-    assert preparar_perfil(p, nucleo="actual") is p
+    assert preparar_perfil(p_sin, nucleo="actual") is p_sin
+
+    # Con el Perfil real (ya incluye nucleo y nucleo_sin del encargo 68)
+    p_real = Perfil()
+    p_v2 = preparar_perfil(p_real, nucleo="v2", ablaciones=("aprender", "herencia"))
+    assert p_v2.nucleo == "v2"
+    assert p_v2.nucleo_sin == ("aprender",)
+    p_act = preparar_perfil(p_real, nucleo="actual")
+    assert p_act.nucleo == "actual"
 
 
 def test_latido_cortado_reintenta_y_para() -> None:
@@ -1181,17 +1193,30 @@ def test_67b_5_determinismo_usa_minigrid_hito1_contrato2() -> None:
     assert TAREA_DETERMINISMO.startswith("MiniGrid-")
 
     @dataclasses.dataclass
-    class PerfilV2:
-        nucleo: str = "actual"
-        nucleo_sin: Tuple[str, ...] = ()
+    class PerfilSinV2:
+        memoria: str = "completa"
 
-    assert _nucleo_para_determinismo(Perfil()) == "actual"
-    assert _nucleo_para_determinismo(PerfilV2()) == "v2"
+    assert _nucleo_para_determinismo(PerfilSinV2()) == "actual"
+    assert _nucleo_para_determinismo(Perfil()) == "v2"
 
     ok, detalle = comprobar_determinismo_vida(plazo_logico=40.0)
     assert ok is True
     assert TAREA_DETERMINISMO in detalle
     assert "contrato=2" in detalle
+    assert "nucleo=v2" in detalle
+
+
+def test_67c_4_test_nucleo_v2_no_esta_protegido(tmp_path: Path) -> None:
+    env = _crear_repo_falso(tmp_path)
+    test_v2 = env["raiz"] / "tests" / "test_nucleo_v2.py"
+    test_v2.write_text("def test_v2():\n    assert True\n", encoding="utf-8", newline="\n")
+    regs = generar_protegidos(env["raiz"], env["protegidos"])
+    assert "tests/test_nucleo_v2.py" not in regs
+
+    # Modificarlo después NO debe romper verificar_protegidos
+    test_v2.write_text("def test_v2():\n    assert 1 + 1 == 2\n", encoding="utf-8", newline="\n")
+    ok, errs = verificar_protegidos(env["raiz"], env["protegidos"])
+    assert ok is True and errs == []
 
 
 def test_67b_6_comprobar_incluye_tests_nucleo_v2(tmp_path: Path) -> None:
