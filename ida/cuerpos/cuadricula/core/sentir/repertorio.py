@@ -30,7 +30,8 @@ El peligro (encargo 70): con el daño por clase que S1 aprende (la sección «pe
 pasos al azar no pisan las casillas de una clase inmóvil con daño de ``DANO_EVITAR`` o más, y recorrer e ir evitan las
 contiguas a un agente que haya hecho daño si hay otro camino. Los actos se siguen ofreciendo. Para que S1 sepa qué causó
 un daño, cada acto lleva la cosa que había en su casilla de destino (``hacia``: clase y si es agente) y la pieza lleva la
-clase de debajo (``bajo``) y las clases agente a ``CERCA_AGENTE`` casillas o menos (``cerca``).
+clase de debajo (``bajo``) y las clases agente a ``CERCA_AGENTE`` casillas o menos (``cerca``: el alcance del cuerpo más
+lo que se mueve un agente en un paso; encargo 70-B).
 """
 
 from collections import deque
@@ -58,7 +59,9 @@ class Repertorio(Componente):
     tipo = "Repertorio"
     RECORRER_NUEVO = 0.8   # fracción de los pasos de recorrer que van hacia lo no pisado (encargo 68)
     DANO_EVITAR = 0.5      # daño aprendido desde el que no se pisa una clase inmóvil (encargo 70)
-    CERCA_AGENTE = 2       # casillas (en distancia de Chebyshev) a las que un agente puede haber causado el daño (encargo 70)
+    ALCANCE_CUERPO = 1     # casillas a las que el cuerpo alcanza (y le alcanzan) en un paso (encargo 70-B)
+    PASO_AGENTE = 1        # casillas que se mueve un agente en un paso del mundo (encargo 70-B)
+    CERCA_AGENTE = ALCANCE_CUERPO + PASO_AGENTE   # a qué distancia (de Chebyshev) un agente pudo causar el daño
 
     def __init__(self, motor: Optional[Motor] = None) -> None:
         super().__init__()

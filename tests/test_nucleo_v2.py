@@ -454,16 +454,83 @@ def _peligro(org: Organismo) -> Any:
 
 
 def test_que_causo_el_daño():
-    """La cosa no agente hacia la que iba el acto; si no, la de debajo; si no, los agentes cercanos; si no, nada."""
+    """Encargo 70-B: la cosa no agente de la casilla contigua del último paso (recordada antes) o la de la casilla en que
+    está ahora (percibida después); si no, los agentes cercanos; si no, nada."""
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
     from ida.s1.reaccionar.valor_presente import culpables
+    assert Repertorio.CERCA_AGENTE == Repertorio.ALCANCE_CUERPO + Repertorio.PASO_AGENTE == 2
     hacia = {"ir:lava": ["lava", False], "tocar:lobo": ["lobo", True]}
     assert culpables((100.0, hacia, "", ["lobo"]), "ir:lava") == (["lava"], False)
-    assert culpables((100.0, hacia, "trampa", ["lobo"]), "recorrer") == (["trampa"], False)
+    assert culpables((100.0, hacia, "", ["lobo"]), "recorrer", "trampa") == (["trampa"], False)
+    assert culpables((100.0, hacia, "trampa", ["lobo"]), "recorrer") == (["lobo"], True)   # lo de antes, ya dejado atrás
     assert culpables((100.0, hacia, "", ["lobo", "oso"]), "tocar:lobo") == (["lobo", "oso"], True)
     assert culpables((100.0, hacia, "", []), "recorrer") == ([], True)
 
 
-def test_el_daño_es_el_mayor_y_morir_cuenta_la_vitalidad_que_quedaba():
+class PasilloConDaño(Pasillo):
+    """El pasillo con vitalidad: cada paso del mundo quita ``hambre_dana`` si la alimentación está a 0, ``quema`` al pisar
+    las casillas de ``quemadas`` y ``mordisco`` si hay un «lobo» (agente) contiguo. ``t0``: pasos ya vividos al nacer."""
+
+    def __init__(self, quemadas: Tuple[int, ...] = (), mordisco: float = 0.0, lobo: Optional[int] = None,
+                 hambre_dana: float = 0.0, t0: int = 0, **kw: Any) -> None:
+        self.quemadas, self.mordisco, self.lobo, self.hambre_dana, self.t0 = set(quemadas), mordisco, lobo, hambre_dana, t0
+        super().__init__(**kw)
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        super().reiniciar(semilla)
+        self.t, self.vit = self.t0, 100.0
+
+    def observar(self) -> Observacion:
+        o = super().observar()
+        if self.lobo is not None:
+            o.entidades.append(Entidad(f"lobo_{self.lobo}_0", "lobo", {"proximidad": 1.0, "agente": 1.0}, {"pos": (self.lobo, 0)}))
+        o.vitales["vitalidad"] = 0.0 if self.muerto else self.vit
+        return o
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        ef = super().ejecutar_primitivas(primitivas)
+        antes = self.vit
+        if self.hambre_dana and max(0.0, 50.0 - self.t) <= 0.0 and not self.saciado:
+            self.vit -= self.hambre_dana
+        if self.x in self.quemadas:
+            self.vit -= 10.0
+        if self.lobo is not None and abs(self.lobo - self.x) <= 1:
+            self.vit -= self.mordisco
+        ef.delta["vitalidad"] = self.vit - antes
+        return ef
+
+
+def test_el_daño_por_hambre_junto_a_una_cosa_no_enseña_nada():
+    """Con la alimentación agotada la vitalidad baja en cada paso, también al tocar la roca contigua (como quien busca
+    agua con sed): el daño es del propio cuerpo y no se aprende a temer nada (encargo 70-B, a)."""
+    m = PasilloConDaño(largo=4, inicio=1, cosas={2: "roca"}, hambre_dana=2.0, t0=50)
+    org = _organismo(m, semilla=3, legado={SECCION: {"tocar:roca|sesgo": 1.0}})
+    org.vivir(10)
+    assert m.vit < 100.0
+    assert _peligro(org).dano == {}
+
+
+def test_pisar_una_casilla_sin_cosa_camino_de_una_meta_lejana_no_hace_temer_la_meta():
+    m = PasilloConDaño(largo=9, inicio=0, cosas={8: "meta"}, quemadas=(1, 2, 3, 4, 5, 6))
+    for s in range(1, 30):
+        m.reiniciar(s)
+        org = _organismo(m, semilla=s)
+        org.vivir(40)
+        if m.vit < 100.0:
+            assert "meta" not in _peligro(org).dano and _peligro(org).dano == {}
+            return
+    pytest.fail("ninguna semilla pisó las casillas que queman")
+
+
+def test_el_ataque_de_un_agente_contiguo_enseña_a_temerlo():
+    m = PasilloConDaño(largo=9, inicio=4, cosas={8: "meta"}, lobo=5, mordisco=10.0)
+    org = _organismo(m, semilla=2)
+    for _ in range(3):
+        org.latir()
+    assert _peligro(org).dano.get("lobo") == pytest.approx(0.1)
+
+
+def test_morir_en_la_lava_enseña_a_temer_la_lava_y_el_daño_es_el_mayor():
     from ida.s1.reaccionar.valor_presente import Peligro, ValorPresente
     sec = Peligro()
     sec.anotar(["lobo"], 0.1)

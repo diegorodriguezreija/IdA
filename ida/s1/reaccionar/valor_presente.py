@@ -8,10 +8,12 @@ de S2).
 LeDoux, 2000) y se hereda. Es dueño de la sección «peligro» de la Memoria: por clase, el mayor daño sufrido, como
 fracción de la vitalidad.
 
-- *Qué causó el daño* (cuando la vitalidad de la ``Interocepcion`` baja de un latido al siguiente): si el acto del latido
-  anterior iba hacia una cosa que no es agente (``hacia`` del acto en el ``Repertorio``), o el cuerpo estaba encima de una
-  (``bajo``), esa clase; si no, las clases con el rasgo ``agente`` a dos casillas o menos (``cerca``). Si no hay ninguna,
-  no se aprende nada.
+- *Qué causó el daño* (encargo 70-B; cuando la vitalidad de la ``Interocepcion`` baja de un latido al siguiente), en este
+  orden: (a) el propio cuerpo: si tras el paso alguna necesidad del Perfil que no mide la vitalidad está agotada, no se
+  aprende nada; (b) la clase de la cosa no agente de la casilla contigua hacia la que dio el último paso (``hacia`` del
+  acto en el ``Repertorio``, recordada antes del paso) o de la casilla en la que está ahora (``bajo``, percibida después);
+  nunca el objetivo lejano de ``ir``; (c) si no hay, las clases con el rasgo ``agente`` a distancia de alcance del cuerpo
+  más un paso de agente (``cerca``); (d) si tampoco, nada.
 - *Cuánto:* lo que bajó la vitalidad, sobre 100. Morir (``aprender_ultimo``) cuenta como la vitalidad que quedaba; si fue
   un agente, como ``DANO_MINIMO_AGENTE`` como mínimo.
 - *Efecto en el valor:* resta ese daño, por 2 · ``neuroticismo`` (1 en el Equilibrado), a ``ir`` y a los actos sobre esa
@@ -63,20 +65,25 @@ class Peligro(Seccion):
         return len(dano)
 
 
-def culpables(previo: Previo, acto: Optional[str]) -> Tuple[List[str], bool]:
-    """Qué causó el daño tras ``acto``, con lo del latido en que se eligió: (clases, si son agentes)."""
-    _, hacia, bajo, cerca = previo
+def culpables(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> Tuple[List[str], bool]:
+    """Qué causó el daño tras ``acto`` (encargo 70-B, b a d), con lo del latido en que se eligió: (clases, si son agentes).
+
+    b. La clase de la cosa no agente de la casilla contigua hacia la que dio el último paso (recordada antes del paso:
+       ``hacia``; nunca el objetivo lejano de ``ir``) o de la casilla en la que está ahora (percibida después:
+       ``bajo_ahora``). c. Si no hay, las clases agente cercanas (``cerca``, a alcance más un paso de agente). d. Si
+       tampoco, ninguna."""
+    _, hacia, _, cerca = previo
     destino = hacia.get(acto) if acto else None
     if destino and not destino[1]:
         return [str(destino[0])], False
-    if bajo:
-        return [bajo], False
+    if bajo_ahora:
+        return [bajo_ahora], False
     return list(cerca), True
 
 
 def dano_de_muerte(previo: Previo, acto: Optional[str], minimo_agente: float) -> Tuple[List[str], float]:
     """Morir tras ``acto``: las clases que lo causaron y la vitalidad que quedaba (si fue un agente, al menos
-    ``minimo_agente``)."""
+    ``minimo_agente``). La observación final ya no muestra lo de debajo: vale lo recordado antes del paso."""
     clases, agentes = culpables(previo, acto)
     dano = previo[0] / 100.0
     return clases, max(dano, minimo_agente) if agentes else dano
@@ -100,6 +107,18 @@ class ValorPresente(ValoracionActos):
         return float(p.carga.get("valor", 0.0)) if p is not None else None
 
     @staticmethod
+    def _agotada(ctx: Contexto, delta: Optional[Dict[str, Any]] = None) -> bool:
+        """Encargo 70-B, a (el propio cuerpo): si tras el paso alguna necesidad del Perfil está agotada (déficit 1), la
+        vitalidad que se pierde es del propio cuerpo y no se culpa a nada de fuera. No cuenta la que mide la vitalidad
+        (al morir siempre está agotada). ``delta``: el efecto del último paso, si la Interocepcion es de antes."""
+        valores = {n: float(p.carga.get("valor", 0.0)) for n, p in ctx.onda.ev("Interocepcion").items()}
+        for k, v in (delta or {}).items():
+            if k in valores:
+                valores[k] += float(v)
+        return any(d is not None and d >= 1.0 for n in ctx.perfil.necesidades if "vitalidad" not in n.constantes
+                   for d in [n.deficit(valores)])
+
+    @staticmethod
     def _acto(accion: Any) -> Optional[str]:
         acto = (accion.carga.get("origen") or {}).get("acto") if accion is not None else None
         return str(acto) if acto else None
@@ -112,8 +131,8 @@ class ValorPresente(ValoracionActos):
         vit = self._vitalidad(ctx)
         if sec is None or rep is None or vit is None:
             return
-        if sec.previo is not None and vit < sec.previo[0] - 1e-9:
-            clases, _ = culpables(sec.previo, self._acto(ctx.onda.ei("Accion").get("Accion")))
+        if sec.previo is not None and vit < sec.previo[0] - 1e-9 and not self._agotada(ctx):
+            clases, _ = culpables(sec.previo, self._acto(ctx.onda.ei("Accion").get("Accion")), str(rep.carga.get("bajo") or ""))
             sec.anotar(clases, (sec.previo[0] - vit) / 100.0)
         hacia = {a["clave"]: a["hacia"] for a in rep.carga["actos"] if a.get("hacia")}
         sec.previo = (vit, hacia, str(rep.carga.get("bajo") or ""), list(rep.carga.get("cerca") or []))
@@ -121,9 +140,11 @@ class ValorPresente(ValoracionActos):
     def aprender_ultimo(self, ctx: Contexto) -> None:
         """Morir: la vitalidad que quedaba, a lo que causó la muerte (si fue un agente, al menos ``DANO_MINIMO_AGENTE``)."""
         sec = self._peligro(ctx)
+        accion = ctx.onda.ef("Accion").get("Accion")
         if sec is None or sec.previo is None or ctx.soma.esta_vivo:
             return
-        sec.anotar(*dano_de_muerte(sec.previo, self._acto(ctx.onda.ef("Accion").get("Accion")), self.DANO_MINIMO_AGENTE))
+        if not self._agotada(ctx, (accion.carga.get("delta") or {}) if accion is not None else None):
+            sec.anotar(*dano_de_muerte(sec.previo, self._acto(accion), self.DANO_MINIMO_AGENTE))
         sec.previo = None
 
     def valorar(self, ctx: Contexto, sec: PesosActos, actos: List[Dict[str, Any]], rasgos: List[str],
