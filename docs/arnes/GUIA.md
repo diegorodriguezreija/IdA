@@ -53,6 +53,7 @@ El arnés (`python -m herramientas.arnes`) comprueba el código, mide cada hito 
 - Todas las órdenes que miden (`probar`, `ejecutar` con sus trazas y `comprobar --completo`) toman y liberan `OCUPADO.txt` en `../tmp/`.
 - No modifiques ficheros protegidos (`herramientas/arnes/`, `paradas.toml`, `ida/mundos/`, tests existentes). Puedes actualizar `tests/test_nucleo_v2*.py` y añadir tests nuevos.
 - En `comprobar --completo`, el determinismo se comprueba en MiniGrid (hito 1, `contrato=2`) y, si `equivalencia.py` falla solo en `minimo` o `archivos` por carga, el arnés lo anota en `bitacora.jsonl` y repite hasta obtener dos OK seguidos.
+- En Pradera 1 (hito 2 y `aceptar` de hitos 2 y 3), la IdA actual se mide con herencia y sin herencia, y el núcleo nuevo se compara emparejado por linaje contra la de mayor media (límite inferior del IC 95 % > −100 pasos); la estimación de tiempo y la reserva cuentan las tres medidas.
 
 ## Referencia de sensibilidad (50 % → 60 %, 200 simulaciones, semilla 12345)
 
