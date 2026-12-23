@@ -713,6 +713,51 @@ def test_la_señal_de_la_pradera_cuenta_sus_cuatro_necesidades_y_no_tiene_esfuer
     assert not con_esfuerzo(PERFIL_PRADERA)
 
 
+# --- encargo 70-C, 1: aliviar una necesidad es un efecto ----------------------------------------------------------------------
+
+class PasilloConFuente(PasilloConSueño):
+    """Comer la «fuente» contigua (a la derecha, hacia donde mira) devuelve ``alivio`` pasos de hambre y no cambia nada
+    más: ni la posición, ni lo percibido, ni lo que se lleva. Nace con 20 pasos de hambre."""
+
+    def __init__(self, alivio: int = 5, **kw: Any) -> None:
+        self.alivio = alivio
+        super().__init__(**kw)
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        super().reiniciar(semilla)
+        self.t = 20
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        antes = max(0.0, 50.0 - self.t)
+        ef = super().ejecutar_primitivas(primitivas)
+        if "do" in primitivas and self.cosas.get(self.x + 1) == "fuente":
+            self.t = max(0, self.t - self.alivio)
+            ef.delta["alimentacion"] = max(0.0, 50.0 - self.t) - antes
+        return ef
+
+
+def _cansancio_de_comer(alivio: int) -> Tuple[List[str], List[float]]:
+    m = _con(PasilloConFuente(alivio=alivio, largo=9, inicio=4, cosas={5: "fuente"}), nucleo_sin=("aprender",))
+    org = _organismo(m, legado={SECCION: {"comer:fuente|sesgo": 1.0}})
+    sec = _seccion(org)
+    elegidos, cuentas = [], []
+    for _ in range(4):
+        elegidos.append(org.latir().notas["elegido"])
+        cuentas.append(sec.cansancio.get("comer:fuente", 0.0))
+    return elegidos, cuentas
+
+
+def test_aliviar_una_necesidad_cuenta_como_efecto():
+    """Comer la fuente no cambia la firma; si el hambre baja, no suma cansancio (encargo 70-C, 1). Si no alivia, suma
+    como tocar una pared. Los actos de desplazarse no se salvan por aliviar."""
+    from ida.core.memoria.valor_actos import ACTOS_DE_DESPLAZARSE
+    assert ACTOS_DE_DESPLAZARSE == ("recorrer", "ir", "alejarse")
+    elegidos, cuentas = _cansancio_de_comer(alivio=5)
+    assert elegidos == ["comer:fuente"] * 4 and cuentas == [0.0] * 4
+    elegidos, cuentas = _cansancio_de_comer(alivio=0)
+    assert elegidos[:3] == ["comer:fuente"] * 3 and cuentas[:3] == [0.0, 1.0, 2.0]
+
+
 def test_ninguna_regla_del_hito_2_nombra_cosas_de_un_mundo():
     from ida.core.memoria import valor_actos
     from ida.cuerpos.cuadricula.core.sentir import repertorio

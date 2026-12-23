@@ -20,7 +20,10 @@ se aprende al despertar, con todo lo que bajó el impulso mientras el Core segu�
 si acaba dormida).
 
 **Cansancio de lo inútil.** Un acto que deja igual la posición, los rasgos percibidos y lo que se lleva (la ``firma`` del
-``Repertorio``) suma 1 a su cuenta; uno que cambia algo la pone a 0 (como el prototipo del encargo 68). Las demás cuentas
+``Repertorio``) suma 1 a su cuenta; uno que cambia algo la pone a 0 (como el prototipo del encargo 68). Aliviar una
+necesidad también es un efecto (encargo 70-C): si el impulso bajó, el acto no suma, salvo que sea de desplazarse
+(``ACTOS_DE_DESPLAZARSE``), para que chocar contra una pared mientras la salud se regenera sola siga siendo inútil. El
+esfuerzo no cuenta para esto. Las demás cuentas
 se multiplican por ``OLVIDO_CANSANCIO``. Lo lee S2 (``ValorLlevado``): resta ``CANSANCIO`` por unidad y deja la novedad a
 la mitad.
 
@@ -44,6 +47,7 @@ from ida.nucleo.pieza import Pieza
 
 SECCION = "valor_actos"
 ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar")   # los que cobran el esfuerzo de moverse o tocar
+ACTOS_DE_DESPLAZARSE = ("recorrer", "ir", "alejarse")   # los que aliviar no salva del cansancio (encargo 70-C)
 
 
 def tipo_de_acto(clave: str) -> str:
@@ -185,7 +189,8 @@ class ValorActos(Componente):
         if sec.previo is not None and previa is not None and acto is not None:
             rasgos_antes, impulso_antes, firma_antes = sec.previo
             sec.contar(acto, contexto(rasgos_antes))
-            sin_efecto = firma_antes == rep.carga["firma"]
+            alivia = impulso_antes - ahora > 1e-9 and tipo_de_acto(acto) not in ACTOS_DE_DESPLAZARSE
+            sin_efecto = firma_antes == rep.carga["firma"] and not alivia
             sec.cansancio[acto] = sec.cansancio.get(acto, 0.0) + 1.0 if sin_efecto else 0.0
             for otro in list(sec.cansancio):
                 if otro != acto:
