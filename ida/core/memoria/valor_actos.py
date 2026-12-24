@@ -34,14 +34,16 @@ hizo por curiosidad no se carga a la cadena de actos que llevó hasta ahí. Vale
 ``Perfil.nucleo_sin``.
 
 **Novedad.** Cuántas veces se ha hecho cada acto con lo contiguo y lo que se lleva (el ``contexto`` del ``Repertorio``).
-Lo lee S2. No entra en el error.
+Lo lee S2. No entra en el error. Referente: la habituación dentro de la vida (lo repetido deja de atraer; Thompson y
+Spencer, 1966).
 
 **Familiaridad heredada (F, encargo 76).** Las ``veces`` pasan en el legado (``SECCION_VECES``) y el hijo las suma a las
 suyas: lo que el linaje ya ha hecho mucho no le parece nuevo. Con ``tasa_herencia`` menor que 1 pasan las de más veces.
 Sigue a los pesos: con «valores» en ``Perfil.nucleo_sin`` tampoco se heredan. Se apaga con «familiaridad» o con
 «aprender». Debilidad conocida: los recuentos se suman sin límite entre generaciones, así que la curiosidad por lo
 conocido no se recupera aunque el mundo cambie; no se corrige ahora. Un legado sin ``SECCION_VECES`` (anterior al
-encargo 76) se hereda igual, sin veces.
+encargo 76) se hereda igual, sin veces. Referente: es una aproximación técnica a la transmisión social de lo que el grupo
+ya ha explorado (Galef y Laland, 2005, BioScience 55(6), 489–499), no una habituación heredada.
 
 **Herencia.** Los pesos pasan al linaje aunque no estén demostrados (D23, excepción a la barrera del legado, solo para
 esta sección), con ``tasa_herencia`` (los de mayor valor absoluto). Con «valores» en ``Perfil.nucleo_sin`` no se
