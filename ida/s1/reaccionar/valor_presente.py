@@ -28,9 +28,20 @@ contacto ``n``.
 - *Efecto en el camino:* lo lee el ``Repertorio`` del cuerpo (ver su docstring).
 
 Con «peligro» en ``Perfil.nucleo_sin`` la sección no se registra: ni se aprende, ni se hereda, ni cambia el valor ni el
-camino.
+camino. «aprender» no lo apaga: esa ablación es de los pesos de ``ValorActos``; el peligro tiene la suya.
 
-Rasgo del arquetipo que lo modula: el neuroticismo (el peso del peligro en el valor).
+**Defensa innata (B, encargo 76).** Si el mundo tiene el verbo ``ATACAR``, S1 suma ``empuje_defensa()`` al acto
+``tocar:<clase>`` cuando la cosa contigua hacia la que va (``hacia`` del acto) es un agente y su clase tiene ``d`` mayor
+que 0. Es el empuje de la novedad máxima: ``ValorLlevado.CURIOSIDAD`` por la apertura de partida (la del ``Arquetipo``
+por defecto, el Equilibrado), no la del individuo: lo innato es igual para todos. Es innata, no aprendida: no cambia con
+la experiencia ni se hereda, solo se dispara con el daño aprendido; así que mejora «supera al azar», no «es porque
+aprende». Por eso «aprender» no la apaga (la comparación «sin aprender» se hace con lo mismo innato). Se apaga con
+«defensa» (y con «s1» o «peligro», que la dejan sin efecto). Referente: la agresión defensiva ante un agente que daña y
+está al alcance (Blanchard y Blanchard, 1988). Si se pierde contra un rival más fuerte, los valores aprendidos deben
+poder anularla: el empuje es menor que el tope de los pesos (``ValorActos.TOPE``) y el miedo ya resta 2 ·
+``neuroticismo`` · ``d`` al mismo acto.
+
+Rasgo del arquetipo que lo modula: el neuroticismo (el peso del peligro en el valor). La defensa innata, ninguno.
 """
 
 import math
@@ -39,7 +50,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from ida.core.memoria.valor_actos import PesosActos
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.memoria.secciones import Seccion
+from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.mundo import Perfil
+from ida.nucleo.vocabulario import Verbo
+from ida.s2.reaccionar.valor_llevado import ValorLlevado
 from ida.sistemas.valor_actos import ValoracionActos
 
 SECCION_PELIGRO = "peligro"
@@ -89,6 +103,19 @@ def presentes(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> List
     _, hacia, _, cerca = previo
     destino = hacia.get(acto) if acto else None
     return sorted(({str(destino[0])} if destino else set()) | ({bajo_ahora} if bajo_ahora else set()) | set(cerca))
+
+
+def empuje_defensa() -> float:
+    """B (encargo 76): el empuje de la novedad máxima con la apertura de partida, igual para todos."""
+    return ValorLlevado.CURIOSIDAD * Arquetipo().apertura
+
+
+def defiende(acto: Dict[str, Any], dano: Dict[str, float]) -> bool:
+    """B: si ``acto`` es tocar una cosa contigua que es un agente de una clase con daño aprendido."""
+    hacia = acto.get("hacia")
+    if not str(acto["clave"]).startswith("tocar:") or not hacia or not hacia[1]:
+        return False
+    return dano.get(str(hacia[0]), 0.0) > 0.0
 
 
 class ValorPresente(ValoracionActos):
@@ -154,6 +181,8 @@ class ValorPresente(ValoracionActos):
         peligro = ctx.memoria.seccion(SECCION_PELIGRO) if ctx.memoria.tiene_seccion(SECCION_PELIGRO) else None
         dano: Dict[str, float] = getattr(peligro, "dano", {})
         miedo = 2.0 * float(ctx.arquetipo.neuroticismo)
+        defensa = empuje_defensa() if "defensa" not in ctx.perfil.nucleo_sin and Verbo.ATACAR in ctx.verbos else 0.0
         return {a["clave"]: sec.q(a["clave"], presentes)
                 - (0.0 if a["clave"].startswith("alejarse:") else miedo * dano.get(a.get("clase", ""), 0.0))
+                + (defensa if defensa and defiende(a, dano) else 0.0)
                 for a in actos}

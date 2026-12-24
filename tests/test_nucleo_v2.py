@@ -846,9 +846,81 @@ class PasilloConLobo(PasilloConDaño):
         return super().verbos() | {Verbo.ATACAR}
 
 
+def _s1(m: Mundo, legado: Dict[str, Any]) -> Dict[str, float]:
+    """La valoración de S1 de cada acto en el primer latido."""
+    return {k: v[0] for k, v in _organismo(m, legado=legado).latir().notas["valoraciones"].items()}
+
+
 def test_las_tres_piezas_tienen_su_ablacion():
     from ida.nucleo.mundo import ABLACIONES_V2
     assert {"familiaridad", "trazas", "defensa"} <= set(ABLACIONES_V2)
+
+
+def test_la_defensa_suma_el_empuje_innato_a_tocar_un_agente_contiguo_que_ha_hecho_daño():
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO, empuje_defensa
+    from ida.s2.reaccionar.valor_llevado import ValorLlevado
+    assert empuje_defensa() == pytest.approx(ValorLlevado.CURIOSIDAD * Arquetipo().apertura) == pytest.approx(0.25)
+    legado = {SECCION_PELIGRO: {"lobo": 0.4}}
+    con = _s1(PasilloConLobo(largo=6, inicio=1, lobo=2), legado)
+    sin = _s1(_con(PasilloConLobo(largo=6, inicio=1, lobo=2), nucleo_sin=("defensa",)), legado)
+    assert sin["tocar:lobo"] == pytest.approx(-2 * 0.5 * 0.4)
+    assert con["tocar:lobo"] == pytest.approx(-2 * 0.5 * 0.4 + 0.25)
+    assert {k: v for k, v in con.items() if k != "tocar:lobo"} == {k: v for k, v in sin.items() if k != "tocar:lobo"}
+
+
+def test_la_defensa_es_igual_para_todos_los_caracteres():
+    """Lo innato no depende de la apertura del individuo (la de partida del Equilibrado)."""
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    m = PasilloConLobo(largo=6, inicio=1, lobo=2)
+    memoria = Memoria(m.perfil.memoria)
+    memoria.heredar({SECCION_PELIGRO: {"lobo": 0.4}}, 1.0)
+    curioso = dict(EQUILIBRADO, apertura=0.9)
+    org = Organismo(m, crear_sistemas(m.perfil), Arquetipo(linaje="v2", **curioso), memoria, Azar(31))
+    org.ops_por_ms = 40.0
+    assert org.latir().notas["valoraciones"]["tocar:lobo"][0] == pytest.approx(-2 * 0.5 * 0.4 + 0.25)
+
+
+def test_con_aprender_apagado_la_defensa_sigue():
+    """«aprender» apaga los pesos, F y W, no la defensa innata ni el peligro (que tiene su ablación, «peligro»)."""
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    m = _con(PasilloConLobo(largo=6, inicio=1, lobo=2), nucleo_sin=("aprender",))
+    assert _s1(m, {SECCION_PELIGRO: {"lobo": 0.4}})["tocar:lobo"] == pytest.approx(-2 * 0.5 * 0.4 + 0.25)
+    m = _con(PasilloConLobo(largo=6, inicio=1, lobo=2, mordisco=10.0), nucleo_sin=("aprender",))
+    org = _organismo(m, semilla=2)
+    for _ in range(3):
+        org.latir()
+    assert _peligro(org).dano.get("lobo") == pytest.approx(0.1)   # el peligro se sigue aprendiendo
+
+
+def test_la_defensa_no_actua_sin_daño_ni_a_distancia_ni_sin_atacar():
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    # Algo que nunca ha hecho daño
+    assert _s1(PasilloConLobo(largo=6, inicio=1, lobo=2), {})["tocar:lobo"] == pytest.approx(0.0)
+    assert _s1(PasilloConLobo(largo=6, inicio=1, lobo=2), {SECCION_PELIGRO: {"lobo": 0.0}})["tocar:lobo"] == pytest.approx(0.0)
+    # A distancia: no se ofrece tocar y ningún acto cambia
+    legado = {SECCION_PELIGRO: {"lobo": 0.4}}
+    lejos = _s1(PasilloConLobo(largo=6, inicio=1, lobo=4), legado)
+    assert "tocar:lobo" not in lejos
+    assert lejos == _s1(_con(PasilloConLobo(largo=6, inicio=1, lobo=4), nucleo_sin=("defensa",)), legado)
+    # Un mundo sin ATACAR
+    assert _s1(PasilloConDaño(largo=6, inicio=1, lobo=2), legado)["tocar:lobo"] == pytest.approx(-2 * 0.5 * 0.4)
+    # Tocar algo contiguo que no es un agente, aunque haya hecho daño
+    assert _s1(PasilloConLobo(largo=6, inicio=1, cosas={2: "lava"}), {SECCION_PELIGRO: {"lava": 0.4}})["tocar:lava"] \
+        == pytest.approx(-2 * 0.5 * 0.4)
+
+
+def test_la_defensa_no_actua_en_la_pradera():
+    from ida.mundos.pradera import MundoPradera
+    from ida.mundos.pradera.adaptador import LOBO
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO
+    assert Verbo.ATACAR not in MundoPradera(manual=False).verbos()
+    legado = {SECCION_PELIGRO: {LOBO: 1.0}}
+    trazas = []
+    for sin in ((), ("defensa",)):
+        m = _con(MundoPradera(manual=False), nucleo="v2", nucleo_sin=sin)
+        m.reiniciar(5)
+        trazas.append(_traza(m, 5, 300, legado=legado))
+    assert trazas[0] == trazas[1]
 
 
 def test_la_familiaridad_pasa_al_hijo_y_se_suma_a_la_suya():
@@ -908,3 +980,39 @@ def test_trazas_cortadas_tras_un_acto_que_no_era_el_de_mayor_q():
     sec.traza = {"a|sesgo": 0.5}
     ValorActos()._td(ctx(), sec, "b", ["sesgo"], 0.0, 0.0, cortar=False)
     assert set(sec.traza) == {"a|sesgo", "b|sesgo"}
+
+
+def test_tocar_un_agente_contiguo_en_minihack_es_atacar():
+    """A2 (encargo 76): en MiniHack, tocar un agente contiguo es un ataque de verdad: el cuerpo no entra en su casilla y
+    NetHack responde con un golpe, un fallo o una muerte; nunca pregunta si de verdad se quiere atacar."""
+    pytest.importorskip("minihack")
+    pytest.importorskip("nle")
+    from ida.mundos.minihack import MundoMiniHack
+    m = _con(MundoMiniHack(entorno="MiniHack-Room-Monster-15x15-v0", contrato=2, manual=False), nucleo="v2")
+    assert Verbo.ATACAR in m.verbos()
+    tocados, con_golpe = 0, 0
+    previo: Dict[str, Any] = {}
+
+    def anotar(o: Any, onda: Any) -> None:
+        nonlocal tocados, con_golpe
+        a = onda.ef("Accion").get("Accion")
+        acto = (a.carga.get("origen") or {}).get("acto") if a is not None else None
+        rep = onda.ev("Repertorio")["repertorio"]
+        hacia = next((x["hacia"] for x in rep.carga["actos"] if x["clave"] == acto), None)
+        if acto and acto.startswith("tocar:") and hacia and hacia[1]:
+            tocados += 1
+            mensaje = m._mensaje()
+            assert "Really attack" not in mensaje
+            assert m._pos() == previo["pos"], (o.ciclo, mensaje)   # no entró en la casilla
+            con_golpe += bool(re.search(r"\bYou (hit|miss|kill|destroy)\b", mensaje))
+        previo["pos"] = m._pos()
+
+    try:
+        for semilla in (1, 2, 3):
+            m.reiniciar(semilla)
+            org = _organismo(m, semilla=semilla, legado={SECCION: {"tocar:monstruo|sesgo": 2.0}})
+            previo["pos"] = m._pos()
+            org.vivir(300, al_latir=anotar)
+    finally:
+        m.cerrar()
+    assert tocados >= 5 and con_golpe >= 1
