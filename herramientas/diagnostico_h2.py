@@ -684,12 +684,102 @@ def resumen_b(filas: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {"medias_31_50": medias, "grupos": grupos, "b1": b1, "b2": b2, "b2_por_grupo": por_grupo}
 
 
+def _suma(dicts: Sequence[Dict[str, Any]], *claves: str) -> float:
+    total = 0.0
+    for d in dicts:
+        x: Any = d
+        for c in claves:
+            x = (x or {}).get(c, 0) if isinstance(x, dict) else 0
+        total += float(x or 0)
+    return total
+
+
+def remedios(vidas: Sequence[Dict[str, Any]], necesidades: Dict[str, str]) -> Dict[str, str]:
+    """Necesidad -> el acto con más subida total de su constante en el latido siguiente (``necesidades``: nombre ->
+    constante)."""
+    total: Dict[str, Dict[str, float]] = {}
+    for v in vidas:
+        for acto, sube in v.get("alivio", {}).items():
+            for k, x in sube.items():
+                total.setdefault(k, {})
+                total[k][acto] = total[k].get(acto, 0.0) + float(x)
+    return {n: max(total[k].items(), key=lambda kv: kv[1])[0] for n, k in necesidades.items() if total.get(k)}
+
+
+def resumen_secciones(filas: List[Dict[str, Any]], dir_legados: Path, necesidades: Dict[str, str],
+                      b2: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Encargo 72, segundo paso: medias por condición y grupo, remedios y recuentos con cada necesidad que aprieta."""
+    res: Dict[str, Any] = {"condiciones": {}, "recuentos": {}}
+    por_grupo: Dict[str, List[Dict[str, Any]]] = {}
+    for r in filas:
+        if r["parte"] == "S":
+            por_grupo.setdefault(r["grupo"], []).append(r)
+    todas = [v for r in filas if r["parte"] == "S" for c in ("todo", "sin") for v in r["condiciones"].get(c, [])]
+    rem = remedios(todas, necesidades)
+    res["remedios"] = rem
+    for g, rs in sorted(por_grupo.items()):
+        rs.sort(key=lambda r: int(r["linaje"]))
+        conds = list(rs[0]["condiciones"])
+        tabla: Dict[str, Any] = {}
+        for c in conds:
+            n = len(rs[0]["condiciones"][c])
+            ref = [_media([float(v["pasos"]) for v in r["condiciones"]["todo"][:n]]) for r in rs] if "todo" in conds else []
+            vals = [_media([float(v["pasos"]) for v in r["condiciones"][c]]) for r in rs]
+            fila: Dict[str, Any] = {"hijos": n, "media": ic95_t(vals), "por_linaje": dict(zip([r["linaje"] for r in rs], vals, strict=True))}
+            if ref and c != "todo":
+                fila["menos_todo"] = ic95_emparejado(vals, ref)
+            if "sin" in conds and c != "sin" and n == len(rs[0]["condiciones"]["sin"]):
+                fila["menos_sin"] = ic95_emparejado(vals, [_media([float(v["pasos"]) for v in r["condiciones"]["sin"]]) for r in rs])
+            fila["beben"] = _media([1.0 if v.get("tragos", 0) > 0 else 0.0 for r in rs for v in r["condiciones"][c]])
+            tabla[c] = fila
+        res["condiciones"][g] = tabla
+        rec: Dict[str, Any] = {}
+        for nec, acto in rem.items():
+            clase = acto.split(":", 1)[1] if ":" in acto else ""
+            ir = f"ir:{clase}" if clase else ""
+            por_lin = []
+            for r in rs:
+                leg = json.loads((dir_legados / f"pradera_base_L{int(r['linaje']):02d}_v{VIDA_LEGADO}.json").read_text(encoding="utf-8"))
+                w = leg.get(SECCION_PESOS) or {}
+                rasgos = ["sesgo", f"siento:{nec}"] + ([f"junto:{clase}"] if clase else [])
+                peso = sum(float(w.get(f"{acto}|{x}", 0.0)) for x in rasgos)
+                fila = {"linaje": r["linaje"], "peso": peso, "miedo": float((leg.get("peligro") or {}).get(clase, 0.0))}
+                for c in ("todo", "sin"):
+                    vs = r["condiciones"].get(c, [])
+                    fila[f"{c}_prueba"] = [_suma(vs, "elegido", nec, acto), _suma(vs, "ofrecido", nec, acto)]
+                    fila[f"{c}_va"] = [_suma(vs, "elegido", nec, ir), _suma(vs, "ofrecido", nec, ir)] if ir else [0.0, 0.0]
+                por_lin.append(fila)
+            agg: Dict[str, Any] = {"acto": acto, "peso_medio": _media([f["peso"] for f in por_lin]),
+                                   "peso_le_0": sum(1 for f in por_lin if f["peso"] <= 0.0),
+                                   "miedo_gt_0": sum(1 for f in por_lin if f["miedo"] > 0.0), "linajes": por_lin}
+            for k in ("todo_prueba", "todo_va", "sin_prueba", "sin_va"):
+                el, of = sum(f[k][0] for f in por_lin), sum(f[k][1] for f in por_lin)
+                agg[k] = [el, of, el / of if of else float("nan")]
+            rec[nec] = agg
+        res["recuentos"][g] = rec
+    if b2:
+        iguales, total = 0, 0
+        idx = {(r["grupo"], int(r["linaje"])): r for r in filas if r["parte"] == "S"}
+        for r in b2:
+            s_ = idx.get((r["grupo"], int(r["linaje"])))
+            if s_ is None:
+                continue
+            for c, cb in (("todo", "con"), ("sin", "sin")):
+                a = [v["pasos"] for v in s_["condiciones"].get(c, [])]
+                b = [v["pasos"] for v in r[cb]]
+                total += 1
+                iguales += int(a == b)
+        res["repite_b2"] = f"{iguales} de {total}"
+    return res
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Línea de órdenes
 # ---------------------------------------------------------------------------------------------------------------------
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("orden", choices=("a", "b2", "secciones", "resumen"))
+    p.add_argument("orden", choices=("a", "b2", "secciones", "resumen", "resumen_s"))
+    p.add_argument("--b2", default="", help="resumen_s: trasplante.jsonl de B2, para comprobar que se repite")
     p.add_argument("--lista", default="", help="secciones: linajes, p. ej. 1,3,4")
     p.add_argument("--grupo", default="", help="secciones: etiqueta del grupo")
     p.add_argument("--condiciones", default="todo,sin,pesos,peligro")
@@ -746,6 +836,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             ruta = Path(a.legados) / f"pradera_base_L{idx:02d}_v{VIDA_LEGADO}.json"
             trabajos.append(("S", idx, a.grupo, json.loads(ruta.read_text(encoding="utf-8")), conds, a.semilla, a.hijos))
         _correr(trabajos, datos, a.procesos, registrar)
+    elif a.orden == "resumen_s":
+        from ida.mundos.pradera import MundoPradera   # solo para leer los nombres de las necesidades y sus constantes
+
+        necesidades = {n.nombre: n.constantes[0] for n in MundoPradera(manual=False).perfil.necesidades if n.constantes}
+        filas = leer_jsonl(datos) + [r for extra in a.entrada for r in leer_jsonl(Path(extra))]
+        res = resumen_secciones(filas, Path(a.legados), necesidades, leer_jsonl(Path(a.b2)) if a.b2 else None)
+        (salida / "resumen_secciones.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str),
+                                                      encoding="utf-8")
     else:
         filas = leer_jsonl(datos) + [r for extra in a.entrada for r in leer_jsonl(Path(extra))]
         res = {"A": resumen_a(filas), "B": resumen_b(filas) if linajes_por_variante(filas, "pradera").get("base") else {}}
