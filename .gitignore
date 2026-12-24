@@ -40,6 +40,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase3_conjunta/
 !datos/evaluacion/nucleo_v2/
 !datos/evaluacion/diagnostico_h2/
+!datos/evaluacion/transmision/
 .env
 bin/
 .mypy_cache/
