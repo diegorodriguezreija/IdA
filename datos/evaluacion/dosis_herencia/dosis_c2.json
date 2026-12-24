@@ -31,6 +31,26 @@
       ]
     ]
   },
+  "room_monster_a_keyroom": {
+    "curiosidad_c2": 0.200713,
+    "elecciones_F": 52332,
+    "elecciones_R": 80947,
+    "empuje_F": 0.060823,
+    "empuje_R": 0.151517,
+    "etiqueta": "Room-Monster → KeyRoom-S5",
+    "proporcion": 0.401427,
+    "tarea_clave": "room_monster_a_keyroom",
+    "ventanas_cuentan": [
+      [
+        1,
+        20
+      ],
+      [
+        41,
+        60
+      ]
+    ]
+  },
   "unlockpickup": {
     "curiosidad_c2": 0.068102,
     "elecciones_F": 88907,
