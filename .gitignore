@@ -41,6 +41,7 @@ datos/evaluacion/*
 !datos/evaluacion/nucleo_v2/
 !datos/evaluacion/generalidad/
 !datos/evaluacion/dosis_herencia/
+!datos/evaluacion/combinaciones/
 .env
 bin/
 .mypy_cache/
