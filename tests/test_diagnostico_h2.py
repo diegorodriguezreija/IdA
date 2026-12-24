@@ -109,3 +109,30 @@ def test_vivir_base_da_lo_mismo_que_el_arnes():
             r2, leg2 = dh.vivir(m2, az, leg2, True)
         assert (r1["pasos"], r1["latidos"]) == (r2["pasos"], r2["latidos"])
         assert leg1 == leg2
+
+
+def test_legado_por_condiciones():
+    leg = {"valor_actos": {"comer:rio|sesgo": 0.3, "ir:rio|veo:rio": 0.2, "esperar|sesgo": -0.1},
+           "peligro": {"rio": 0.09}, "peligro_n": {"rio": 5.0}, "registros": [1]}
+    assert dh.legado_condicion(leg, "todo") == leg
+    assert dh.legado_condicion(leg, "sin") == {}
+    assert dh.legado_condicion(leg, "pesos") == {"valor_actos": leg["valor_actos"]}
+    assert dh.legado_condicion(leg, "peligro") == {"peligro": {"rio": 0.09}, "peligro_n": {"rio": 5.0}}
+    sin_comer = dh.legado_condicion(leg, "sin_comer")
+    assert sin_comer["valor_actos"] == {"ir:rio|veo:rio": 0.2, "esperar|sesgo": -0.1} and sin_comer["registros"] == [1]
+    assert dh.legado_condicion(leg, "sin_resto")["valor_actos"] == {"comer:rio|sesgo": 0.3, "ir:rio|veo:rio": 0.2}
+    assert dh.familia("esperar|sesgo") == "resto" and dh.familia("ir:rio|veo:rio") == "ir"
+
+
+def test_condiciones_se_viven_y_cuentan():
+    """Un legado parcial se hereda sin error, y la vida anota lo ofrecido y elegido con cada necesidad que aprieta."""
+    from ida.mundos.pradera import MundoPradera
+
+    m = MundoPradera(manual=False, longitud=300)
+    m.perfil = preparar_perfil(m.perfil, nucleo="v2")
+    base = Azar(33)
+    _, leg = dh.vivir(m, base.derivar(10001), {}, True)
+    for c in ("pesos", "peligro", "sin_comer"):
+        fila, _ = dh.vivir(m, base.derivar(10002), dh.legado_condicion(leg, c), True)
+        assert fila["hecho"] and fila["pasos"] > 0
+    assert any(fila["ofrecido"].values()) and sum(fila["hecho"].values()) > 0

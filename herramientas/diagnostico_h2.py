@@ -210,10 +210,41 @@ class Registro:
         self.cerca_final: Optional[List[str]] = None
         # por clase temida: decisiones, suma de lo que resta el miedo, suma de la novedad, veces que el miedo pasa a la novedad
         self.miedo: Dict[str, List[float]] = {}
+        # encargo 72-bis: con cada necesidad que aprieta («siento:»), cuántas veces se ofrece y se elige cada acto
+        self.ofrecido: Dict[str, Dict[str, int]] = {}
+        self.elegido: Dict[str, Dict[str, int]] = {}
+        # por acto elegido: veces y suma de lo que sube cada constante de la Interocepcion en el latido siguiente
+        self.hecho: Dict[str, int] = {}
+        self.alivio: Dict[str, Dict[str, float]] = {}
+        self._antes: Optional[Tuple[str, Dict[str, float]]] = None
+
+    def latido(self, rasgos: Sequence[str], ofrecidos: Sequence[str], elegido: Optional[str],
+               valores: Dict[str, float]) -> None:
+        """Solo cuenta: no cambia nada del organismo."""
+        if self._antes is not None:
+            acto, previos = self._antes
+            self.hecho[acto] = self.hecho.get(acto, 0) + 1
+            for k, v in valores.items():
+                sube = v - previos.get(k, v)
+                if sube > 0:
+                    fila = self.alivio.setdefault(acto, {})
+                    fila[k] = fila.get(k, 0.0) + sube
+        for r in rasgos:
+            if r.startswith("siento:"):
+                nec = r[len("siento:"):]
+                of = self.ofrecido.setdefault(nec, {})
+                for a in ofrecidos:
+                    of[a] = of.get(a, 0) + 1
+                if elegido:
+                    el = self.elegido.setdefault(nec, {})
+                    el[elegido] = el.get(elegido, 0) + 1
+        self._antes = (elegido, dict(valores)) if elegido else None
 
     def a_dict(self) -> Dict[str, Any]:
         return {"agentes": sorted(self.agentes), "cerca_final": self.cerca_final,
-                "miedo": {c: [round(x, 6) for x in v] for c, v in sorted(self.miedo.items())}}
+                "miedo": {c: [round(x, 6) for x in v] for c, v in sorted(self.miedo.items())},
+                "ofrecido": self.ofrecido, "elegido": self.elegido, "hecho": self.hecho,
+                "alivio": {a: {k: round(x, 3) for k, x in v.items()} for a, v in self.alivio.items()}}
 
 
 _REGISTRO: Optional[Registro] = None
@@ -293,6 +324,10 @@ def vivir(mundo: Any, azar_vida: Azar, legado: Dict[str, Any], heredar: bool,
         if rep is not None:
             reg.agentes.update(str(c) for c in rep.carga.get("cerca") or [])
             reg.agentes.update(str(a["hacia"][0]) for a in rep.carga.get("actos", []) if a.get("hacia") and a["hacia"][1])
+            elegido = onda.notas.get("elegido")
+            valores = {str(n): float(x.carga.get("valor", 0.0)) for n, x in onda.ev("Interocepcion").items()}
+            reg.latido(list(rep.carga.get("rasgos") or []), [str(a["clave"]) for a in rep.carga.get("actos", [])],
+                       str(elegido) if elegido else None, valores)
 
     diag0 = mundo.diagnostico()
     max_pasos = int(diag0.get("max_pasos") or getattr(mundo, "longitud", 3000) or 3000)
@@ -389,9 +424,68 @@ def ejecutar_trasplante(idx: int, grupo: str, legado: Dict[str, Any], semilla: i
             "segundos": round(time.perf_counter() - t0, 1), **salida}
 
 
+FAMILIAS: Tuple[str, ...] = ("comer", "ir", "tocar", "dormir", "recorrer", "alejarse")
+SECCION_PESOS = "valor_actos"
+SECCIONES_PELIGRO = ("peligro", "peligro_n")
+
+
+def familia(clave_peso: str) -> str:
+    """La familia de un peso «acto|rasgo»: el verbo del acto si es una de ``FAMILIAS``; si no, «resto»."""
+    verbo = clave_peso.split("|", 1)[0].split(":", 1)[0]
+    return verbo if verbo in FAMILIAS else "resto"
+
+
+def legado_condicion(legado: Dict[str, Any], condicion: str) -> Dict[str, Any]:
+    """El legado de una condición del trasplante por secciones (encargo 72-bis).
+
+    ``todo``: entero. ``sin``: nada. ``pesos``: solo los pesos de los actos (``valor_actos``). ``peligro``: solo
+    ``peligro`` y ``peligro_n``. ``sin_<familia>``: entero menos los pesos de esa familia de actos (``FAMILIAS`` o
+    ``resto``)."""
+    if condicion == "todo":
+        return dict(legado)
+    if condicion == "sin":
+        return {}
+    if condicion == "pesos":
+        return {SECCION_PESOS: dict(legado.get(SECCION_PESOS) or {})}
+    if condicion == "peligro":
+        return {k: dict(legado[k]) for k in SECCIONES_PELIGRO if k in legado}
+    if condicion.startswith("sin_"):
+        fam = condicion[len("sin_"):]
+        if fam not in FAMILIAS + ("resto",):
+            raise ValueError(f"Familia desconocida: {fam!r}")
+        nuevo = dict(legado)
+        nuevo[SECCION_PESOS] = {k: v for k, v in (legado.get(SECCION_PESOS) or {}).items() if familia(k) != fam}
+        return nuevo
+    raise ValueError(f"Condición desconocida: {condicion!r}")
+
+
+def ejecutar_condiciones(idx: int, grupo: str, legado: Dict[str, Any], condiciones: Sequence[str],
+                         semilla: int = SEMILLA_ENCARGO, hijos: int = HIJOS_TRASPLANTE) -> Dict[str, Any]:
+    """Encargo 72-bis: ``hijos`` vidas independientes por condición, con las semillas de B2 (las mismas en todas)."""
+    base = Azar(semilla)
+    t0 = time.perf_counter()
+    salida: Dict[str, List[Dict[str, Any]]] = {c: [] for c in condiciones}
+    legados = {c: legado_condicion(legado, c) for c in condiciones}
+    mundo = _mundo("pradera")
+    try:
+        with con_variante("base"):
+            for k in range(1, hijos + 1):
+                for c in condiciones:
+                    fila, _ = vivir(mundo, base.derivar(10000 * idx + DESFASE_HIJOS + k), legados[c], bool(legados[c]))
+                    fila["hijo"] = k
+                    salida[c].append(fila)
+                    _comprobar_cortados(fila, f"secciones/L{idx}/{c}/hijo {k}")
+    finally:
+        mundo.cerrar()
+    return {"parte": "S", "tarea": "pradera", "linaje": idx, "grupo": grupo, "semilla": semilla,
+            "segundos": round(time.perf_counter() - t0, 1), "condiciones": salida}
+
+
 def _trabajo(args: Tuple[Any, ...]) -> Dict[str, Any]:
     if args[0] == "A":
         return ejecutar_linaje(*args[1:])
+    if args[0] == "S":
+        return ejecutar_condiciones(*args[1:])
     return ejecutar_trasplante(*args[1:])
 
 
@@ -407,7 +501,7 @@ def leer_jsonl(ruta: Path) -> List[Dict[str, Any]]:
 def _clave_hecha(r: Dict[str, Any]) -> Tuple[Any, ...]:
     if r["parte"] == "A":
         return ("A", r["tarea"], r["variante"], r["linaje"])
-    return ("B2", r["linaje"])
+    return (r["parte"], r["linaje"])
 
 
 def _correr(trabajos: List[Tuple[Any, ...]], salida: Path, procesos: int, registrar: Callable[[str], None]) -> None:
@@ -421,7 +515,8 @@ def _correr(trabajos: List[Tuple[Any, ...]], salida: Path, procesos: int, regist
     def guardar(r: Dict[str, Any]) -> None:
         with salida.open("a", encoding="utf-8") as f:
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-        cort = sum(int(v.get("latidos_cortados", 0)) for v in r.get("vidas", r.get("con", []) + r.get("sin", [])))
+        vidas = r.get("vidas") or r.get("con", []) + r.get("sin", []) or [v for c in r.get("condiciones", {}).values() for v in c]
+        cort = sum(int(v.get("latidos_cortados", 0)) for v in vidas)
         registrar(f"hecho {_clave_hecha(r)} en {r['segundos']} s, latidos cortados {cort}")
 
     if procesos == 1:
@@ -594,7 +689,12 @@ def resumen_b(filas: List[Dict[str, Any]]) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------------------------------------------------
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("orden", choices=("a", "b2", "resumen"))
+    p.add_argument("orden", choices=("a", "b2", "secciones", "resumen"))
+    p.add_argument("--lista", default="", help="secciones: linajes, p. ej. 1,3,4")
+    p.add_argument("--grupo", default="", help="secciones: etiqueta del grupo")
+    p.add_argument("--condiciones", default="todo,sin,pesos,peligro")
+    p.add_argument("--hijos", type=int, default=HIJOS_TRASPLANTE)
+    p.add_argument("--legados", default="", help="secciones: carpeta con los legados de la vida 30")
     p.add_argument("--salida", required=True, help="carpeta de datos (fuera del repositorio mientras se mide)")
     p.add_argument("--procesos", type=int, default=1)
     p.add_argument("--semilla", type=int, default=SEMILLA_ENCARGO)
@@ -636,6 +736,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for idx in ids:
                 ruta = salida / "legados" / f"pradera_base_L{idx:02d}_v{VIDA_LEGADO}.json"
                 trabajos.append(("B2", idx, grupo, json.loads(ruta.read_text(encoding="utf-8")), a.semilla))
+        _correr(trabajos, datos, a.procesos, registrar)
+    elif a.orden == "secciones":
+        conds = [c for c in a.condiciones.split(",") if c]
+        ids = [int(x) for x in a.lista.split(",") if x]
+        registrar(f"secciones: grupo {a.grupo}, linajes {ids}, condiciones {conds}, {a.hijos} hijos, semilla {a.semilla}")
+        trabajos = []
+        for idx in ids:
+            ruta = Path(a.legados) / f"pradera_base_L{idx:02d}_v{VIDA_LEGADO}.json"
+            trabajos.append(("S", idx, a.grupo, json.loads(ruta.read_text(encoding="utf-8")), conds, a.semilla, a.hijos))
         _correr(trabajos, datos, a.procesos, registrar)
     else:
         filas = leer_jsonl(datos) + [r for extra in a.entrada for r in leer_jsonl(Path(extra))]
