@@ -1,0 +1,36 @@
+2026-12-24 12:58:16 secciones: grupo hundidos, linajes [1, 3, 4, 7, 9, 15, 16, 17, 24], condiciones ['todo', 'sin', 'pesos', 'peligro'], 20 hijos, semilla 38
+2026-12-24 12:58:16 0 hechos, 9 pendientes
+2026-12-24 12:59:09 hecho ('S', 1) en 53.4 s, latidos cortados 0
+2026-12-24 13:00:06 hecho ('S', 3) en 56.6 s, latidos cortados 0
+2026-12-24 13:01:00 hecho ('S', 4) en 54.4 s, latidos cortados 0
+2026-12-24 13:02:00 hecho ('S', 7) en 59.9 s, latidos cortados 0
+2026-12-24 13:02:42 hecho ('S', 9) en 41.9 s, latidos cortados 0
+2026-12-24 13:03:35 hecho ('S', 15) en 52.7 s, latidos cortados 0
+2026-12-24 13:04:44 hecho ('S', 16) en 69.3 s, latidos cortados 0
+2026-12-24 13:05:45 hecho ('S', 17) en 60.7 s, latidos cortados 0
+2026-12-24 13:06:40 hecho ('S', 24) en 55.7 s, latidos cortados 0
+FIN 0
+2026-12-24 12:58:16 secciones: grupo sanos, linajes [2, 5, 6, 8, 10, 11, 12, 13, 14], condiciones ['todo', 'sin', 'pesos', 'peligro'], 20 hijos, semilla 38
+2026-12-24 12:58:16 0 hechos, 9 pendientes
+2026-12-24 13:01:10 hecho ('S', 2) en 174.0 s, latidos cortados 0
+2026-12-24 13:02:58 hecho ('S', 5) en 108.3 s, latidos cortados 0
+2026-12-24 13:05:16 hecho ('S', 6) en 137.6 s, latidos cortados 0
+2026-12-24 13:07:20 hecho ('S', 8) en 124.0 s, latidos cortados 0
+2026-12-24 13:08:14 hecho ('S', 10) en 54.1 s, latidos cortados 0
+2026-12-24 13:09:16 hecho ('S', 11) en 61.5 s, latidos cortados 0
+2026-12-24 13:12:23 hecho ('S', 12) en 187.5 s, latidos cortados 0
+2026-12-24 13:13:54 hecho ('S', 13) en 90.5 s, latidos cortados 0
+2026-12-24 13:15:16 hecho ('S', 14) en 82.5 s, latidos cortados 0
+FIN 0
+2026-12-24 13:07:07 secciones: grupo hundidos, linajes [1, 3, 4, 7, 9, 15, 16, 17, 24], condiciones ['todo', 'sin_comer', 'sin_ir', 'sin_tocar', 'sin_dormir', 'sin_recorrer', 'sin_alejarse', 'sin_resto'], 10 hijos, semilla 38
+2026-12-24 13:07:07 0 hechos, 9 pendientes
+2026-12-24 13:08:04 hecho ('S', 1) en 57.3 s, latidos cortados 0
+2026-12-24 13:08:58 hecho ('S', 3) en 53.3 s, latidos cortados 0
+2026-12-24 13:09:45 hecho ('S', 4) en 47.3 s, latidos cortados 0
+2026-12-24 13:10:46 hecho ('S', 7) en 61.2 s, latidos cortados 0
+2026-12-24 13:11:31 hecho ('S', 9) en 45.3 s, latidos cortados 0
+2026-12-24 13:12:11 hecho ('S', 15) en 40.0 s, latidos cortados 0
+2026-12-24 13:13:16 hecho ('S', 16) en 64.5 s, latidos cortados 0
+2026-12-24 13:14:07 hecho ('S', 17) en 51.1 s, latidos cortados 0
+2026-12-24 13:15:01 hecho ('S', 24) en 54.0 s, latidos cortados 0
+FIN 0
