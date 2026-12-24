@@ -303,6 +303,8 @@ def _guardar(ruta: Path, fila: Dict[str, Any]) -> None:
         f.write(json.dumps(fila, ensure_ascii=False) + "\n")
     print(f"{fila['tarea']} linaje {fila['linaje']}: éxitos {sum(v['exito'] for v in fila['vidas'])}/{len(fila['vidas'])}, "
           f"latidos cortados {fila['latidos_cortados']}", flush=True)
+    if int(fila["latidos_cortados"]) > 0:   # regla de medición: con un latido cortado se para (lo guardado queda)
+        raise SystemExit(f"PARADA: {fila['tarea']} linaje {fila['linaje']} con {fila['latidos_cortados']} latidos cortados")
 
 
 if __name__ == "__main__":
