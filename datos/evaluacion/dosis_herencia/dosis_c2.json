@@ -15,6 +15,22 @@
       ]
     ]
   },
+  "room_monster": {
+    "curiosidad_c2": 0.1291,
+    "elecciones_F": 20269,
+    "elecciones_R": 39921,
+    "empuje_F": 0.028337,
+    "empuje_R": 0.109748,
+    "etiqueta": "Room-Monster-15x15",
+    "proporcion": 0.258201,
+    "tarea_clave": "room_monster",
+    "ventanas_cuentan": [
+      [
+        41,
+        60
+      ]
+    ]
+  },
   "unlockpickup": {
     "curiosidad_c2": 0.068102,
     "elecciones_F": 88907,
