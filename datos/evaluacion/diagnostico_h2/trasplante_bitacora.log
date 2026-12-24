@@ -1,0 +1,15 @@
+2026-12-24 11:33:14 trasplante: hundidos [1, 3, 4, 7, 9, 15], sanos [2, 5, 6, 8, 10, 11]
+2026-12-24 11:33:14 0 hechos, 12 pendientes
+2026-12-24 11:33:38 hecho ('B2', 1) en 23.8 s, latidos cortados 0
+2026-12-24 11:34:05 hecho ('B2', 3) en 26.7 s, latidos cortados 0
+2026-12-24 11:34:31 hecho ('B2', 4) en 26.1 s, latidos cortados 0
+2026-12-24 11:35:00 hecho ('B2', 7) en 29.3 s, latidos cortados 0
+2026-12-24 11:35:21 hecho ('B2', 9) en 20.5 s, latidos cortados 0
+2026-12-24 11:35:48 hecho ('B2', 15) en 27.1 s, latidos cortados 0
+2026-12-24 11:37:10 hecho ('B2', 2) en 82.8 s, latidos cortados 0
+2026-12-24 11:38:02 hecho ('B2', 5) en 51.6 s, latidos cortados 0
+2026-12-24 11:39:06 hecho ('B2', 6) en 64.1 s, latidos cortados 0
+2026-12-24 11:40:11 hecho ('B2', 8) en 64.4 s, latidos cortados 0
+2026-12-24 11:40:34 hecho ('B2', 10) en 23.4 s, latidos cortados 0
+2026-12-24 11:40:59 hecho ('B2', 11) en 24.6 s, latidos cortados 0
+FIN b2 0
