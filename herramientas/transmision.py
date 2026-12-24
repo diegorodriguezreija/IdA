@@ -312,6 +312,44 @@ def resumen(filas: List[Dict[str, Any]], clave: str) -> Dict[str, Any]:
     return res
 
 
+def por_linaje(filas: List[Dict[str, Any]], clave: str) -> Dict[str, Any]:
+    """Descriptivo (no decide): diferencia por linaje con R, y por separado los linajes de R que nacen hundidos (también
+    en las vidas 1-10 de la tarea que cuenta) y los que se hunden después (vidas 1-10 por encima del umbral)."""
+    tareas, ventanas, metrica = TAREAS[clave]
+    ultima = tareas[-1][0]
+    a, b = ventanas[-1]
+    umbral = UMBRAL_HUNDIDO_PASOS if metrica == "pasos" else UMBRAL_HUNDIDO_EXITO
+
+    def hundido(m: float) -> bool:
+        return m < umbral if metrica == "pasos" else m <= umbral
+
+    medias: Dict[str, Dict[int, float]] = {}
+    inicio: Dict[int, float] = {}
+    for r in filas:
+        if r["tarea"] != clave:
+            continue
+        for i, v in r["linajes"].items():
+            medias.setdefault(r["condicion"], {})[int(i)] = media_linaje(v, ultima, a, b, metrica)
+            if r["condicion"] == "R":
+                inicio[int(i)] = media_linaje(v, ultima, 1, BLOQUE, metrica)
+    ref = medias.get("R", {})
+    clase = {i: ("nace_hundido" if hundido(inicio[i]) else "se_hunde") if hundido(m) else "sano" for i, m in ref.items()}
+    res: Dict[str, Any] = {"ventana": f"{a}-{b}", "clase": {str(i): c for i, c in sorted(clase.items())}, "diferencias": {}}
+    for c, ms in medias.items():
+        if c == "R":
+            continue
+        comunes = sorted(set(ms) & set(ref))
+        d = {i: ms[i] - ref[i] for i in comunes}
+        grupos = {g: [d[i] for i in comunes if clase[i] == g] for g in ("nace_hundido", "se_hunde", "sano")}
+        res["diferencias"][c] = {
+            "todos": ic95_t(list(d.values())) if len(d) > 1 else None,
+            **{g: {"n": len(x), "media": _media(x), "hundidos_despues": sum(
+                1 for i in comunes if clase[i] == g and hundido(ms[i]))} for g, x in grupos.items()},
+            "por_linaje": {str(i): round(x, 3) for i, x in d.items()},
+        }
+    return res
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Línea de órdenes
 # ---------------------------------------------------------------------------------------------------------------------
@@ -343,7 +381,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             registrar(f"tarea {clave} terminada")
         return 0
     filas = leer_jsonl(salida / "resultados.jsonl") + [r for e in a.entrada for r in leer_jsonl(Path(e))]
-    res = {clave: resumen(filas, clave) for clave in tareas}
+    res = {clave: {**resumen(filas, clave), "por_linaje": por_linaje(filas, clave)} for clave in tareas}
     (salida / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:20000])
     return 0
