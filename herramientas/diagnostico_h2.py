@@ -50,6 +50,7 @@ PLAZO_LOGICO = 40.0
 N_LINAJES = 24
 UMBRAL_HUNDIDO = 400.0
 VIDA_LEGADO = 30
+TEMIDA = 0.01            # d desde el que una clase cuenta como temida en el resumen (como el diagnóstico del 70-C)
 N_TRASPLANTE = 6          # hundidos y sanos de los que se toma el legado
 HIJOS_TRASPLANTE = 20     # vidas independientes por legado, con y sin él
 DESFASE_HIJOS = 1000      # semilla de cada hijo: derivar(10000 · linaje + 1000 + k), fuera de las de las vidas 1-50
@@ -489,6 +490,10 @@ def resumen_a(filas: List[Dict[str, Any]]) -> Dict[str, Any]:
             fila["d_final"] = {c: _media([v["d"].get(c, 0.0) for v in ultimas]) for c in agentes}
             fila["n_final"] = {c: _media([v["n"].get(c, 0.0) for v in ultimas]) for c in agentes}
             fila["d_ventana"] = {c: _media([v["d"].get(c, 0.0) for v in tramo]) for c in agentes}
+            clases = sorted({c for v in ultimas for c in v["d"]})
+            fila["temidas_final"] = {c: {"linajes": sum(1 for v in ultimas if v["d"].get(c, 0.0) > TEMIDA),
+                                         "d_media": _media([v["d"].get(c, 0.0) for v in ultimas]),
+                                         "d_max": max(v["d"].get(c, 0.0) for v in ultimas)} for c in clases}
             fila["n_ganado_ventana"] = {c: _media([_n_ganado(lins[i], v, c) for i in comunes for v in _ventana(lins[i], a, b)])
                                         for c in agentes}
             muertes = [v for v in tramo if v["muere"]]
@@ -596,6 +601,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--linajes", type=int, default=N_LINAJES)
     p.add_argument("--tareas", default=",".join(TAREAS))
     p.add_argument("--variantes", default=",".join(VARIANTES))
+    p.add_argument("--entrada", action="append", default=[], help="resumen: otros resultados.jsonl que se juntan")
     p.add_argument("--vidas", type=int, default=0, help="solo para pilotos: menos vidas por linaje")
     a = p.parse_args(argv)
     salida = Path(a.salida)
@@ -632,7 +638,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 trabajos.append(("B2", idx, grupo, json.loads(ruta.read_text(encoding="utf-8")), a.semilla))
         _correr(trabajos, datos, a.procesos, registrar)
     else:
-        filas = leer_jsonl(datos)
+        filas = leer_jsonl(datos) + [r for extra in a.entrada for r in leer_jsonl(Path(extra))]
         res = {"A": resumen_a(filas), "B": resumen_b(filas) if linajes_por_variante(filas, "pradera").get("base") else {}}
         (salida / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
         print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:20000])
