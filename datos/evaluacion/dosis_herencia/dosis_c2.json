@@ -1,0 +1,18 @@
+{
+  "pradera": {
+    "curiosidad_c2": 0.09413,
+    "elecciones_F": 217877,
+    "elecciones_R": 225935,
+    "empuje_F": 0.010982,
+    "empuje_R": 0.058334,
+    "etiqueta": "Pradera 1",
+    "proporcion": 0.188261,
+    "tarea_clave": "pradera",
+    "ventanas_cuentan": [
+      [
+        31,
+        50
+      ]
+    ]
+  }
+}
