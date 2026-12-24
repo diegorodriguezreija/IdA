@@ -1,0 +1,525 @@
+{
+ "A": {
+  "room_monster": {
+   "base": {
+    "n_linajes": 24,
+    "media": 61.458333333333336,
+    "ic95": [
+     55.374765029532824,
+     67.54190163713385
+    ],
+    "agentes": [
+     "monstruo"
+    ],
+    "d_final": {
+     "monstruo": 0.02061691666666667
+    },
+    "n_final": {
+     "monstruo": 1606.25
+    },
+    "d_ventana": {
+     "monstruo": 0.020800754166666668
+    },
+    "temidas_final": {
+     "amuleto": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "anillo": {
+      "linajes": 1,
+      "d_media": 0.0005575833333333333,
+      "d_max": 0.013382
+     },
+     "arma": {
+      "linajes": 11,
+      "d_media": 0.015037875,
+      "d_max": 0.065064
+     },
+     "armadura": {
+      "linajes": 1,
+      "d_media": 0.002894958333333333,
+      "d_max": 0.069479
+     },
+     "cadaver": {
+      "linajes": 12,
+      "d_media": 0.017293,
+      "d_max": 0.052478
+     },
+     "comestible": {
+      "linajes": 2,
+      "d_media": 0.004034541666666666,
+      "d_max": 0.069406
+     },
+     "escalera": {
+      "linajes": 3,
+      "d_media": 0.032192875,
+      "d_max": 0.393874
+     },
+     "escalera_arriba": {
+      "linajes": 7,
+      "d_media": 0.007488541666666667,
+      "d_max": 0.018684
+     },
+     "gema": {
+      "linajes": 1,
+      "d_media": 0.0027045,
+      "d_max": 0.064908
+     },
+     "herramienta": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "monstruo": {
+      "linajes": 24,
+      "d_media": 0.02061691666666667,
+      "d_max": 0.027137
+     },
+     "pergamino": {
+      "linajes": 1,
+      "d_media": 0.004533083333333333,
+      "d_max": 0.108794
+     },
+     "pocion": {
+      "linajes": 4,
+      "d_media": 0.015377458333333335,
+      "d_max": 0.131719
+     },
+     "varita": {
+      "linajes": 1,
+      "d_media": 0.005999999999999999,
+      "d_max": 0.144
+     }
+    },
+    "n_ganado_ventana": {
+     "monstruo": 26.935416666666665
+    },
+    "muertes": 153,
+    "muertes_con_agente": 151,
+    "vidas_ventana": 480,
+    "causas": {
+     "meta": 295,
+     "muerte": 153,
+     "tiempo": 32
+    },
+    "miedo_vs_novedad": {
+     "arma": {
+      "actos": 339.0,
+      "miedo_medio": 0.04901289380530973,
+      "novedad_media": 0.2334257197640118,
+      "frac_miedo_mayor": 0.0
+     },
+     "cadaver": {
+      "actos": 2988.0,
+      "miedo_medio": 0.020995857764390898,
+      "novedad_media": 0.19182347456492646,
+      "frac_miedo_mayor": 0.0
+     },
+     "escalera": {
+      "actos": 7657.0,
+      "miedo_medio": 0.3010222231944625,
+      "novedad_media": 0.21656270602063468,
+      "frac_miedo_mayor": 0.8421052631578947
+     },
+     "escalera_arriba": {
+      "actos": 33738.0,
+      "miedo_medio": 0.006514143725176357,
+      "novedad_media": 0.13571152015531449,
+      "frac_miedo_mayor": 0.0
+     },
+     "monstruo": {
+      "actos": 37238.0,
+      "miedo_medio": 0.020442922444814417,
+      "novedad_media": 0.17195268435469147,
+      "frac_miedo_mayor": 8.056286588968258e-05
+     },
+     "pergamino": {
+      "actos": 6.0,
+      "miedo_medio": 0.23539449999999998,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "pocion": {
+      "actos": 3.0,
+      "miedo_medio": 0.21174733333333332,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     }
+    },
+    "latidos_cortados": 0
+   },
+   "encuentro": {
+    "n_linajes": 24,
+    "media": 55.416666666666664,
+    "ic95": [
+     51.29076604503311,
+     59.54256728830022
+    ],
+    "dif": [
+     -6.041666666666667,
+     -13.434000108227442,
+     1.3506667748941084
+    ],
+    "agentes": [
+     "monstruo"
+    ],
+    "d_final": {
+     "monstruo": 0.34588941666666667
+    },
+    "n_final": {
+     "monstruo": 121.41666666666667
+    },
+    "d_ventana": {
+     "monstruo": 0.34366653541666664
+    },
+    "temidas_final": {
+     "arma": {
+      "linajes": 3,
+      "d_media": 0.009261125,
+      "d_max": 0.1111
+     },
+     "armadura": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "cadaver": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "comestible": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "escalera_arriba": {
+      "linajes": 1,
+      "d_media": 0.0033190416666666668,
+      "d_max": 0.016129
+     },
+     "herramienta": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "monstruo": {
+      "linajes": 24,
+      "d_media": 0.34588941666666667,
+      "d_max": 0.498167
+     },
+     "pergamino": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "pocion": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     }
+    },
+    "n_ganado_ventana": {
+     "monstruo": 1.9520833333333334
+    },
+    "muertes": 213,
+    "muertes_con_agente": 212,
+    "vidas_ventana": 480,
+    "causas": {
+     "meta": 266,
+     "muerte": 213,
+     "tiempo": 1
+    },
+    "miedo_vs_novedad": {
+     "arma": {
+      "actos": 15.0,
+      "miedo_medio": 0.07505,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "escalera_arriba": {
+      "actos": 12584.0,
+      "miedo_medio": 0.005794713922441198,
+      "novedad_media": 0.15807011204704388,
+      "frac_miedo_mayor": 0.0
+     },
+     "monstruo": {
+      "actos": 41456.0,
+      "miedo_medio": 0.3364475104689311,
+      "novedad_media": 0.24760456252412202,
+      "frac_miedo_mayor": 0.8989531069085295
+     }
+    },
+    "latidos_cortados": 0
+   },
+   "azar": {
+    "n_linajes": 24,
+    "media": 59.375,
+    "ic95": [
+     52.48943630546189,
+     66.2605636945381
+    ],
+    "dif": [
+     -2.0833333333333335,
+     -10.995693315224003,
+     6.829026648557335
+    ],
+    "agentes": [
+     "monstruo"
+    ],
+    "d_final": {
+     "monstruo": 0.018742666666666668
+    },
+    "n_final": {
+     "monstruo": 1726.875
+    },
+    "d_ventana": {
+     "monstruo": 0.018886008333333332
+    },
+    "temidas_final": {
+     "amuleto": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "anillo": {
+      "linajes": 1,
+      "d_media": 0.0014194166666666667,
+      "d_max": 0.034066
+     },
+     "arma": {
+      "linajes": 8,
+      "d_media": 0.024060083333333333,
+      "d_max": 0.152481
+     },
+     "armadura": {
+      "linajes": 3,
+      "d_media": 0.011121583333333332,
+      "d_max": 0.153084
+     },
+     "cadaver": {
+      "linajes": 20,
+      "d_media": 0.024580333333333333,
+      "d_max": 0.08905
+     },
+     "comestible": {
+      "linajes": 2,
+      "d_media": 0.0019114583333333334,
+      "d_max": 0.031499
+     },
+     "escalera": {
+      "linajes": 8,
+      "d_media": 0.05200266666666667,
+      "d_max": 0.294285
+     },
+     "escalera_arriba": {
+      "linajes": 4,
+      "d_media": 0.006184583333333334,
+      "d_max": 0.022268
+     },
+     "gema": {
+      "linajes": 2,
+      "d_media": 0.0032016666666666665,
+      "d_max": 0.05048
+     },
+     "herramienta": {
+      "linajes": 2,
+      "d_media": 0.00873225,
+      "d_max": 0.144934
+     },
+     "monstruo": {
+      "linajes": 24,
+      "d_media": 0.018742666666666668,
+      "d_max": 0.027088
+     },
+     "pergamino": {
+      "linajes": 3,
+      "d_media": 0.013517083333333332,
+      "d_max": 0.154065
+     },
+     "pocion": {
+      "linajes": 4,
+      "d_media": 0.011420916666666668,
+      "d_max": 0.146681
+     },
+     "varita": {
+      "linajes": 1,
+      "d_media": 0.0021259583333333334,
+      "d_max": 0.051023
+     }
+    },
+    "n_ganado_ventana": {
+     "monstruo": 29.35
+    },
+    "muertes": 145,
+    "muertes_con_agente": 145,
+    "vidas_ventana": 480,
+    "causas": {
+     "meta": 285,
+     "muerte": 145,
+     "tiempo": 50
+    },
+    "miedo_vs_novedad": {
+     "anillo": {
+      "actos": 3.0,
+      "miedo_medio": 0.06813233333333334,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "arma": {
+      "actos": 310.0,
+      "miedo_medio": 0.03816183548387096,
+      "novedad_media": 0.2128305129032258,
+      "frac_miedo_mayor": 0.0
+     },
+     "armadura": {
+      "actos": 17.0,
+      "miedo_medio": 0.15968229411764703,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "cadaver": {
+      "actos": 4656.0,
+      "miedo_medio": 0.0263206329467354,
+      "novedad_media": 0.18236926782646054,
+      "frac_miedo_mayor": 0.000859106529209622
+     },
+     "comestible": {
+      "actos": 32.0,
+      "miedo_medio": 0.02156371875,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "escalera": {
+      "actos": 17539.0,
+      "miedo_medio": 0.16239492228747354,
+      "novedad_media": 0.1632710698443469,
+      "frac_miedo_mayor": 0.6159416158275842
+     },
+     "escalera_arriba": {
+      "actos": 44678.0,
+      "miedo_medio": 0.005472985563364521,
+      "novedad_media": 0.1280439249518779,
+      "frac_miedo_mayor": 0.0
+     },
+     "gema": {
+      "actos": 13.0,
+      "miedo_medio": 0.026359846153846154,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     },
+     "monstruo": {
+      "actos": 40048.0,
+      "miedo_medio": 0.018610882241310415,
+      "novedad_media": 0.16239637465041953,
+      "frac_miedo_mayor": 0.0
+     },
+     "pergamino": {
+      "actos": 35.0,
+      "miedo_medio": 0.06700488571428571,
+      "novedad_media": 0.25,
+      "frac_miedo_mayor": 0.0
+     }
+    },
+    "latidos_cortados": 0
+   },
+   "ambos": {
+    "n_linajes": 24,
+    "media": 52.5,
+    "ic95": [
+     49.08991891390163,
+     55.91008108609837
+    ],
+    "dif": [
+     -8.958333333333334,
+     -16.35066677489411,
+     -1.5659998917725586
+    ],
+    "agentes": [
+     "monstruo"
+    ],
+    "d_final": {
+     "monstruo": 0.3742064583333333
+    },
+    "n_final": {
+     "monstruo": 115.875
+    },
+    "d_ventana": {
+     "monstruo": 0.3694260458333333
+    },
+    "temidas_final": {
+     "arma": {
+      "linajes": 2,
+      "d_media": 0.004339916666666666,
+      "d_max": 0.083333
+     },
+     "armadura": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "cadaver": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "comestible": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     },
+     "escalera_arriba": {
+      "linajes": 2,
+      "d_media": 0.0039477083333333335,
+      "d_max": 0.019838
+     },
+     "monstruo": {
+      "linajes": 24,
+      "d_media": 0.3742064583333333,
+      "d_max": 0.505098
+     },
+     "pocion": {
+      "linajes": 0,
+      "d_media": 0.0,
+      "d_max": 0.0
+     }
+    },
+    "n_ganado_ventana": {
+     "monstruo": 1.7895833333333333
+    },
+    "muertes": 219,
+    "muertes_con_agente": 219,
+    "vidas_ventana": 480,
+    "causas": {
+     "meta": 252,
+     "muerte": 219,
+     "tiempo": 9
+    },
+    "miedo_vs_novedad": {
+     "arma": {
+      "actos": 64.0,
+      "miedo_medio": 0.037754156250000004,
+      "novedad_media": 0.208395484375,
+      "frac_miedo_mayor": 0.0
+     },
+     "escalera_arriba": {
+      "actos": 14752.0,
+      "miedo_medio": 0.006595292570498918,
+      "novedad_media": 0.14903223556127976,
+      "frac_miedo_mayor": 0.004270607375271149
+     },
+     "monstruo": {
+      "actos": 48476.0,
+      "miedo_medio": 0.3688717139202902,
+      "novedad_media": 0.24658802566218346,
+      "frac_miedo_mayor": 0.9233435101906098
+     }
+    },
+    "latidos_cortados": 0
+   }
+  },
+  "veredicto": "incompleto"
+ },
+ "B": {}
+}
