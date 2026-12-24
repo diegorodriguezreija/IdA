@@ -655,6 +655,7 @@ def ejecutar_bloque(
     bloque: Optional[str] = None,
     solo_tareas: Optional[Sequence[str]] = None,
     solo_condiciones: Optional[Sequence[str]] = None,
+    base_semilla: int = SEMILLA_ENCARGO,
     procesos: int = 1,
     n_linajes: int = N_LINAJES_DEFECTO,
     umbral_disparos_xb: float = 0.05,
@@ -680,8 +681,8 @@ def ejecutar_bloque(
 
         conds = list(spec["condiciones"])
         if solo_condiciones:
-            permitidas_c = set(solo_condiciones)
-            conds = [c for c in conds if c in permitidas_c]
+            validas = set(conds)
+            conds = [c for c in solo_condiciones if c in validas]
 
         for cond in conds:
             if (clave, cond) in registros:
@@ -708,6 +709,7 @@ def ejecutar_bloque(
                     res_orig = ejecutar_condicion(
                         tarea_origen,
                         cond,
+                        base_semilla=base_semilla,
                         n_linajes=n_linajes,
                         n_vidas=n_v,
                         deciden=dec,
@@ -723,10 +725,11 @@ def ejecutar_bloque(
                     log(f"  -> origen {tarea_origen}/{cond}: media={res_orig['media']} t={t_origen:.1f}s")
 
             registrar_rachas = clave == "room_monster" and cond in CONDICIONES_RACHAS
-            log(f"[EJECUTAR] {clave} / {cond} ({n_linajes}×{n_v}, procesos={procesos})")
+            log(f"[EJECUTAR] {clave} / {cond} (s={base_semilla}, {n_linajes}×{n_v}, procesos={procesos})")
             res = ejecutar_condicion(
                 tarea,
                 cond,
+                base_semilla=base_semilla,
                 n_linajes=n_linajes,
                 n_vidas=n_v,
                 deciden=dec,
@@ -1021,6 +1024,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Carpeta temporal para legados de vida 60 en transferencias.",
     )
     parser.add_argument("--procesos", type=int, default=1, help="Procesos por bloque (1 en WSL + 1 en Windows = 2).")
+    parser.add_argument("--semilla", type=int, default=SEMILLA_ENCARGO, help="Semilla base (41 por defecto).")
     parser.add_argument("--linajes", type=int, default=N_LINAJES_DEFECTO, help="Número de linajes (24).")
     parser.add_argument(
         "--tarea",
@@ -1066,6 +1070,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         bloque=args.bloque,
         solo_tareas=args.tarea,
         solo_condiciones=args.condicion,
+        base_semilla=args.semilla,
         procesos=args.procesos,
         n_linajes=args.linajes,
     )
