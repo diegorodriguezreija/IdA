@@ -28,3 +28,18 @@
 - **Pradera:** S supera a R con el IC por encima de 0. Frente a A, la diferencia es positiva, pero con el IC en el límite: es probable que salga «seleccionar funciona», aunque no es seguro.
 - **T:** no supera a R con el IC por encima de 0 en ninguna tarea, y no se acerca a S en la pradera. En UnlockPickup, T empeora un poco: descartar vidas malas también tira lo que enseñan.
 - **En MiniGrid y MiniHack** las diferencias son pequeñas (≤ 8 puntos) y ninguna excluye el 0.
+
+## Precisiones de A2 (añadidas tras lanzar la medida, sin haber mirado ningún resultado)
+
+1. **Duración posible de una vida para `B`:** en la pradera, 3000 pasos (`LONGITUD_DEFECTO`; el diagnóstico de la pradera no da `max_pasos`, y se usa `mundo.longitud`). En MiniGrid y MiniHack, el `max_pasos` del diagnóstico del episodio, leído tras `reiniciar`. Es lo que ya hacía el código (`herramientas/transmision.py`, `vivir`).
+2. **El legado:** exactamente lo que devuelve `memoria.legado()` al acabar la vida, completo y sin tocar, en R, T, S y A. T guarda tal cual el que recibió el padre; S y A copian el legado entero. El arquetipo es fijo (el Equilibrado) y no forma parte del legado. También es lo que ya hacía el código.
+
+## Linajes que nacen hundidos y linajes que se hunden después (descriptivo)
+
+- **Clasificación,** con R y por linaje (los sorteos son los mismos en todas las condiciones):
+  - **hundido:** media de la ventana que cuenta por debajo de 400 pasos (o del 25 % de éxito o menos);
+  - **nace hundido:** hundido y con la media de las vidas 1–10 de la tarea que cuenta también por debajo del umbral;
+  - **se hunde después:** hundido y con las vidas 1–10 por encima del umbral.
+- **Diferencia por linaje** (condición menos R) como dato descriptivo, sin que decida.
+- **Predicción de A2:** T solo ayuda a los que se hunden después, y S queda por encima de T.
+- **Mi predicción,** en la pradera: de unos 18 hundidos en R, unos 12 nacen hundidos y unos 6 se hunden después. T: +30 pasos de media por linaje en los dos grupos. S: +150 en los que nacen hundidos y +200 en los que se hunden después.
