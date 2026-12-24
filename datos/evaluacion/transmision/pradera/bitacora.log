@@ -1,0 +1,34 @@
+2026-12-24 13:30:45 medir ['pradera'] × ['R', 'T', 'S', 'A'] × 8 poblaciones de 6, semilla 40
+2026-12-24 13:35:11 hecho pradera/R/población 1 en 265.4 s, latidos cortados 0, copias 0
+2026-12-24 13:41:20 hecho pradera/R/población 2 en 369.4 s, latidos cortados 0, copias 0
+2026-12-24 13:45:07 hecho pradera/R/población 3 en 227.1 s, latidos cortados 0, copias 0
+2026-12-24 13:50:32 hecho pradera/R/población 4 en 324.9 s, latidos cortados 0, copias 0
+2026-12-24 13:57:45 hecho pradera/R/población 5 en 432.6 s, latidos cortados 0, copias 0
+2026-12-24 14:03:12 hecho pradera/R/población 6 en 327.3 s, latidos cortados 0, copias 0
+2026-12-24 14:08:32 hecho pradera/R/población 7 en 320.0 s, latidos cortados 0, copias 0
+2026-12-24 14:13:08 hecho pradera/R/población 8 en 275.4 s, latidos cortados 0, copias 0
+2026-12-24 14:17:03 hecho pradera/T/población 1 en 235.3 s, latidos cortados 0, copias 0
+2026-12-24 14:21:27 hecho pradera/T/población 2 en 264.2 s, latidos cortados 0, copias 0
+2026-12-24 14:25:04 hecho pradera/T/población 3 en 217.1 s, latidos cortados 0, copias 0
+2026-12-24 14:29:40 hecho pradera/T/población 4 en 275.7 s, latidos cortados 0, copias 0
+2026-12-24 14:35:10 hecho pradera/T/población 5 en 330.3 s, latidos cortados 0, copias 0
+2026-12-24 14:38:58 hecho pradera/T/población 6 en 227.6 s, latidos cortados 0, copias 0
+2026-12-24 14:44:02 hecho pradera/T/población 7 en 303.6 s, latidos cortados 0, copias 0
+2026-12-24 14:47:36 hecho pradera/T/población 8 en 214.1 s, latidos cortados 0, copias 0
+2026-12-24 14:54:53 hecho pradera/S/población 1 en 437.7 s, latidos cortados 0, copias 8
+2026-12-24 15:01:26 hecho pradera/S/población 2 en 393.0 s, latidos cortados 0, copias 8
+2026-12-24 15:06:32 hecho pradera/S/población 3 en 305.7 s, latidos cortados 0, copias 8
+2026-12-24 15:15:32 hecho pradera/S/población 4 en 540.0 s, latidos cortados 0, copias 8
+2026-12-24 15:21:38 hecho pradera/S/población 5 en 366.3 s, latidos cortados 0, copias 8
+2026-12-24 15:30:45 hecho pradera/S/población 6 en 546.6 s, latidos cortados 0, copias 8
+2026-12-24 15:37:58 hecho pradera/S/población 7 en 432.7 s, latidos cortados 0, copias 8
+2026-12-24 15:44:05 hecho pradera/S/población 8 en 367.2 s, latidos cortados 0, copias 8
+2026-12-24 15:49:50 hecho pradera/A/población 1 en 345.2 s, latidos cortados 0, copias 8
+2026-12-24 15:55:05 hecho pradera/A/población 2 en 314.7 s, latidos cortados 0, copias 8
+2026-12-24 15:58:48 hecho pradera/A/población 3 en 223.1 s, latidos cortados 0, copias 8
+2026-12-24 16:02:10 hecho pradera/A/población 4 en 202.1 s, latidos cortados 0, copias 8
+2026-12-24 16:08:33 hecho pradera/A/población 5 en 383.1 s, latidos cortados 0, copias 8
+2026-12-24 16:12:27 hecho pradera/A/población 6 en 233.5 s, latidos cortados 0, copias 8
+2026-12-24 16:18:54 hecho pradera/A/población 7 en 387.6 s, latidos cortados 0, copias 8
+2026-12-24 16:22:01 hecho pradera/A/población 8 en 187.4 s, latidos cortados 0, copias 8
+2026-12-24 16:22:01 tarea pradera terminada
