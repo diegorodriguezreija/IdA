@@ -1,23 +1,27 @@
-"""Encargo 73 · ¿Dosis de curiosidad, herencia o estabilidad?
+"""Encargo 73 · ¿Dosis de curiosidad, herencia o estabilidad? (con añadidos de A2)
 
-Compara cinco condiciones sobre el núcleo v2 (``contrato=2``, sin manual, plazo lógico 40,
+Compara seis condiciones sobre el núcleo v2 (``contrato=2``, sin manual, plazo lógico 40,
 0 latidos cortados, semilla 39, 24 linajes), sin tocar ``ida/`` ni ``herramientas/arnes/``:
 
 - ``R`` (Referencia): núcleo v2 sin cambios.
 - ``F`` (Familiaridad heredada): el hijo recibe las ``veces`` de ``PesosActos`` acumuladas
   por su linaje y las suma a las suyas al calcular la novedad.
-- ``C`` (Media curiosidad): ``CURIOSIDAD = 0,25``, sin heredar nada nuevo.
+- ``C`` (Media curiosidad): ``CURIOSIDAD = 0,25``, sin heredar nada nuevo (información).
+- ``C2`` (Dosis igualada, añadido A2): ``CURIOSIDAD = 0,5 × (empuje_F / empuje_R)`` para
+  cada tarea, sin heredar nada nuevo; la proporción se calcula solo desde el empuje medio
+  de la novedad sobre los actos elegidos en las vidas que cuentan (sin mirar resultados de F)
+  y se fija en ``datos/evaluacion/dosis_herencia/dosis_c2.json`` antes de lanzar C2.
 - ``W`` (Trazas cortadas, Watkins): si el acto elegido no era el de mayor Q en el momento de
-  elegirlo, la traza anterior se borra antes de añadir la suya.
+  elegirlo, la traza anterior se borra antes de añadir la suya. Registra la frecuencia de corte.
 - ``N`` (Sin herencia): cada vida empieza sin legado.
 
 Tareas (en este orden, acabando todas las condiciones de una tarea antes de pasar a la
 siguiente):
-1. Pradera 1 (50 vidas; cuentan 31–50; R, F, C, W, N)
-2. UnlockPickup (100 vidas; cuentan 41–60 y 81–100; R, F, C, W, N)
-3. Room-Monster-15x15 (60 vidas; cuentan 41–60; R, F, C, W, N)
-4. Room-Monster → KeyRoom-S5 (60 → 60 vidas; cuentan 1–20 y 41–60 de la segunda; R, F, C, W)
-5. DoorKey-8x8 → UnlockPickup (60 → 60 vidas; cuentan 1–20 y 41–60 de la segunda; R, F, C, W)
+1. Pradera 1 (50 vidas; cuentan 31–50; R, F, C2, W, N, C)
+2. UnlockPickup (100 vidas; cuentan 41–60 y 81–100; R, F, C2, W, N, C)
+3. Room-Monster-15x15 (60 vidas; cuentan 41–60; R, F, C2, W, N, C)
+4. Room-Monster → KeyRoom-S5 (60 → 60 vidas; cuentan 1–20 y 41–60 de la segunda; R, F, C2, W, C)
+5. DoorKey-8x8 → UnlockPickup (60 → 60 vidas; cuentan 1–20 y 41–60 de la segunda; R, F, C2, W, C)
 """
 
 from __future__ import annotations
@@ -46,20 +50,24 @@ from herramientas.arnes.medicion import (
     preparar_perfil,
 )
 from herramientas.generalidad import con_constantes
+from ida.core.actuar.tribunal_v2 import TribunalV2
 from ida.core.memoria.valor_actos import PesosActos, ValorActos
 from ida.nucleo.azar import Azar
+from ida.s2.reaccionar.valor_llevado import ValorLlevado
 
 SEMILLA_ENCARGO = 39
 PLAZO_LOGICO = 40.0
 N_LINAJES_DEFECTO = 24
+CURIOSIDAD_BASE = 0.5
 
 CLAVE_VECES_LEGADO = "valor_actos_veces"
 
-CONDICIONES_TODAS: Tuple[str, ...] = ("R", "F", "C", "W", "N")
-CONDICIONES_TRANSFERENCIA: Tuple[str, ...] = ("R", "F", "C", "W")
+CONDICIONES_TODAS: Tuple[str, ...] = ("R", "F", "C2", "W", "N", "C")
+CONDICIONES_TRANSFERENCIA: Tuple[str, ...] = ("R", "F", "C2", "W", "C")
 ETIQUETA_CONDICION: Dict[str, str] = {
     "R": "Referencia",
     "F": "Familiaridad heredada",
+    "C2": "Dosis igualada",
     "C": "Media curiosidad (0,25)",
     "W": "Trazas cortadas (Watkins)",
     "N": "Sin herencia",
@@ -136,7 +144,7 @@ TAREAS_POR_CLAVE: Dict[str, Dict[str, Any]] = {str(s["clave"]): s for s in TAREA
 
 
 # ---------------------------------------------------------------------------
-# Variantes en memoria (sin editar ida/; se restauran siempre al salir)
+# Variantes y observadores en memoria (sin editar ida/; restaurados al salir)
 # ---------------------------------------------------------------------------
 @contextlib.contextmanager
 def con_familiaridad_heredada() -> Iterator[None]:
@@ -197,7 +205,7 @@ def _es_max_q(
 
 
 @contextlib.contextmanager
-def con_trazas_watkins() -> Iterator[None]:
+def con_trazas_watkins(contador: Optional[Dict[str, int]] = None) -> Iterator[None]:
     """Condición W: borra la traza anterior antes de añadir la del acto elegido si este no era el de mayor Q."""
     orig_td = ValorActos._td
     orig_aprender = ValorActos.aprender
@@ -221,7 +229,17 @@ def con_trazas_watkins() -> Iterator[None]:
         siguiente: float,
     ) -> float:
         st = estados.get(sec)
-        if st is not None and st.get("cortar_td"):
+        cortar = bool(st is not None and st.get("cortar_td"))
+        tenia_traza = bool(sec.traza)
+        if contador is not None:
+            contador["td_llamadas"] = contador.get("td_llamadas", 0) + 1
+            if tenia_traza:
+                contador["td_con_traza_previa"] = contador.get("td_con_traza_previa", 0) + 1
+            if cortar:
+                contador["cortes"] = contador.get("cortes", 0) + 1
+                if tenia_traza:
+                    contador["cortes_efectivos"] = contador.get("cortes_efectivos", 0) + 1
+        if cortar and st is not None:
             sec.traza.clear()
             st["cortar_td"] = False
         return orig_td(self, ctx, sec, acto, rasgos, r, siguiente)
@@ -282,8 +300,52 @@ def con_trazas_watkins() -> Iterator[None]:
 
 
 @contextlib.contextmanager
-def con_condicion(condicion: str) -> Iterator[None]:
-    """Activa en memoria la condición ``R``, ``F``, ``C``, ``W`` o ``N`` y la retira al salir."""
+def con_observador_empuje(acumulador: Dict[str, Any]) -> Iterator[None]:
+    """Observador de solo lectura que suma la novedad calculada por ``ValorLlevado`` del acto elegido por ``TribunalV2``.
+
+    No altera ningún cálculo, azar ni presupuesto de la Onda: la vida sale idéntica acto a acto.
+    """
+    orig_novedad = ValorLlevado.novedad
+    orig_reactiva = TribunalV2.reactiva
+    ultimo_mapa: Dict[str, float] = {}
+    acumulador["ultimo_mapa"] = ultimo_mapa
+
+    def novedad_obs(
+        self: ValorLlevado,
+        ctx: Any,
+        sec: PesosActos,
+        acto: str,
+        contexto: List[str],
+    ) -> float:
+        val = orig_novedad(self, ctx, sec, acto, contexto)
+        ultimo_mapa[acto] = float(val)
+        return val
+
+    def reactiva_obs(self: TribunalV2, ctx: Any) -> None:
+        orig_reactiva(self, ctx)
+        elegido = ctx.onda.notas.get("elegido")
+        if elegido is not None and elegido in ultimo_mapa:
+            acumulador["suma"] = float(acumulador.get("suma", 0.0)) + ultimo_mapa[elegido]
+            acumulador["n"] = int(acumulador.get("n", 0)) + 1
+        ultimo_mapa.clear()
+
+    ValorLlevado.novedad = novedad_obs  # type: ignore[method-assign]
+    TribunalV2.reactiva = reactiva_obs  # type: ignore[method-assign]
+    try:
+        yield
+    finally:
+        ValorLlevado.novedad = orig_novedad  # type: ignore[method-assign]
+        TribunalV2.reactiva = orig_reactiva  # type: ignore[method-assign]
+
+
+@contextlib.contextmanager
+def con_condicion(
+    condicion: str,
+    *,
+    curiosidad_c2: Optional[float] = None,
+    contador_watkins: Optional[Dict[str, int]] = None,
+) -> Iterator[None]:
+    """Activa en memoria la condición ``R``, ``F``, ``C``, ``C2``, ``W`` o ``N`` y la retira al salir."""
     if condicion in ("R", "N"):
         yield
         return
@@ -295,8 +357,14 @@ def con_condicion(condicion: str) -> Iterator[None]:
         with con_constantes({"CURIOSIDAD": 0.25}):
             yield
         return
+    if condicion == "C2":
+        if curiosidad_c2 is None or curiosidad_c2 < 0.0:
+            raise ValueError(f"C2 requiere un valor válido de curiosidad_c2 (recibido: {curiosidad_c2!r})")
+        with con_constantes({"CURIOSIDAD": float(curiosidad_c2)}):
+            yield
+        return
     if condicion == "W":
-        with con_trazas_watkins():
+        with con_trazas_watkins(contador=contador_watkins):
             yield
         return
     raise ValueError(f"Condición desconocida: {condicion!r} (esperada una de {CONDICIONES_TODAS})")
@@ -305,6 +373,69 @@ def con_condicion(condicion: str) -> Iterator[None]:
 # ---------------------------------------------------------------------------
 # Ejecución de linajes (reutilizando ejecutar_linaje del arnés)
 # ---------------------------------------------------------------------------
+def _indices_ventanas(ventanas: Sequence[Tuple[int, int]], n_vidas: int) -> List[int]:
+    indices = sorted({g for a, b in ventanas for g in range(max(1, a), min(n_vidas, b) + 1)})
+    return indices
+
+
+def _agregar_empuje_vidas(
+    empuje_por_vida: Sequence[Tuple[float, int]],
+    ventanas: Sequence[Tuple[int, int]],
+) -> Dict[str, Any]:
+    n_vidas = len(empuje_por_vida)
+    cuentan = _indices_ventanas(ventanas, n_vidas)
+    suma_c = sum(empuje_por_vida[g - 1][0] for g in cuentan)
+    n_c = sum(empuje_por_vida[g - 1][1] for g in cuentan)
+    por_ventana: Dict[str, Dict[str, Any]] = {}
+    for a, b in ventanas:
+        tramo = empuje_por_vida[max(0, a - 1) : b]
+        s_w = sum(x[0] for x in tramo)
+        n_w = sum(x[1] for x in tramo)
+        por_ventana[f"{a}-{b}"] = {
+            "suma": round(s_w, 6),
+            "n": n_w,
+            "media": round(s_w / n_w, 6) if n_w > 0 else 0.0,
+        }
+    return {
+        "suma_cuentan": round(suma_c, 6),
+        "elecciones_cuentan": n_c,
+        "media_cuentan": round(suma_c / n_c, 6) if n_c > 0 else 0.0,
+        "por_ventana": por_ventana,
+    }
+
+
+def _agregar_watkins_vidas(
+    watkins_por_vida: Sequence[Dict[str, int]],
+    ventanas: Sequence[Tuple[int, int]],
+) -> Dict[str, Any]:
+    n_vidas = len(watkins_por_vida)
+    cuentan = _indices_ventanas(ventanas, n_vidas)
+
+    def _sumar(indices: Sequence[int]) -> Dict[str, Any]:
+        td = sum(watkins_por_vida[g - 1]["td_llamadas"] for g in indices)
+        td_tr = sum(watkins_por_vida[g - 1]["td_con_traza_previa"] for g in indices)
+        cortes = sum(watkins_por_vida[g - 1]["cortes"] for g in indices)
+        ef = sum(watkins_por_vida[g - 1]["cortes_efectivos"] for g in indices)
+        return {
+            "td_llamadas": td,
+            "td_con_traza_previa": td_tr,
+            "cortes": cortes,
+            "cortes_efectivos": ef,
+            "tasa_cortes": round(cortes / td, 6) if td > 0 else 0.0,
+            "tasa_cortes_efectivos": round(ef / td_tr, 6) if td_tr > 0 else 0.0,
+        }
+
+    por_ventana = {
+        f"{a}-{b}": _sumar(list(range(max(1, a), min(n_vidas, b) + 1)))
+        for a, b in ventanas
+    }
+    return {
+        "cuentan": _sumar(cuentan),
+        "todas": _sumar(list(range(1, n_vidas + 1))),
+        "por_ventana": por_ventana,
+    }
+
+
 def _worker_linaje(args: Tuple[Any, ...]) -> Dict[str, Any]:
     (
         tarea,
@@ -313,22 +444,35 @@ def _worker_linaje(args: Tuple[Any, ...]) -> Dict[str, Any]:
         idx_linaje,
         n_vidas,
         deciden,
+        ventanas_cuentan,
         informa,
         plazo_logico,
         metrica,
         legado_inicial,
         guardar_legado_vida,
+        curiosidad_c2,
     ) = args
 
     con_herencia = condicion != "N"
     ablaciones: Tuple[str, ...] = () if con_herencia else ("herencia",)
+    acum_empuje: Dict[str, Any] = {"suma": 0.0, "n": 0}
+    contador_w: Dict[str, int] = {"td_llamadas": 0, "td_con_traza_previa": 0, "cortes": 0, "cortes_efectivos": 0}
 
-    with con_condicion(condicion):
+    with (
+        con_condicion(
+            condicion,
+            curiosidad_c2=curiosidad_c2,
+            contador_watkins=contador_w if condicion == "W" else None,
+        ),
+        con_observador_empuje(acum_empuje),
+    ):
         mundo = crear_mundo(tarea, contrato=CONTRATO_ARNES)
         mundo.perfil = preparar_perfil(mundo.perfil, nucleo="v2", ablaciones=ablaciones)
         legado_capturado: Dict[str, Any] = {}
         tragos_por_vida: List[int] = []
         bayas_por_vida: List[int] = []
+        empuje_por_vida: List[Tuple[float, int]] = []
+        watkins_por_vida: List[Dict[str, int]] = []
 
         def corredor(
             _tarea: str,
@@ -342,6 +486,15 @@ def _worker_linaje(args: Tuple[Any, ...]) -> Dict[str, Any]:
             legado: Dict[str, Any],
             grabar_actos: bool,
         ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+            acum_empuje["suma"] = 0.0
+            acum_empuje["n"] = 0
+            if "ultimo_mapa" in acum_empuje:
+                acum_empuje["ultimo_mapa"].clear()
+            contador_w["td_llamadas"] = 0
+            contador_w["td_con_traza_previa"] = 0
+            contador_w["cortes"] = 0
+            contador_w["cortes_efectivos"] = 0
+
             if not con_herencia:
                 leg_entrada: Dict[str, Any] = {}
             else:
@@ -354,6 +507,9 @@ def _worker_linaje(args: Tuple[Any, ...]) -> Dict[str, Any]:
                 plazo,
                 grabar_actos=grabar_actos,
             )
+            empuje_por_vida.append((float(acum_empuje["suma"]), int(acum_empuje["n"])))
+            if condicion == "W":
+                watkins_por_vida.append(dict(contador_w))
             if tarea == "pradera":
                 diag = mundo.diagnostico()
                 tragos_por_vida.append(int(diag.get("tragos_bebidos", 0)))
@@ -380,6 +536,9 @@ def _worker_linaje(args: Tuple[Any, ...]) -> Dict[str, Any]:
         finally:
             mundo.cerrar()
 
+        fila["empuje_novedad"] = _agregar_empuje_vidas(empuje_por_vida, ventanas_cuentan)
+        if condicion == "W":
+            fila["watkins_cortes"] = _agregar_watkins_vidas(watkins_por_vida, ventanas_cuentan)
         if tarea == "pradera":
             tramo_dec = tragos_por_vida[max(0, deciden[0] - 1) : deciden[1]]
             beben_dec = sum(1 for t in tramo_dec if t > 0)
@@ -406,6 +565,72 @@ def es_hundido(valor: float, metrica: str) -> bool:
     return float(valor) <= 25.0
 
 
+def _agregar_empuje_condicion(
+    filas: Sequence[Dict[str, Any]],
+    ventanas_cuentan: Sequence[Tuple[int, int]],
+) -> Dict[str, Any]:
+    suma_tot = sum(float(f["empuje_novedad"]["suma_cuentan"]) for f in filas)
+    n_tot = sum(int(f["empuje_novedad"]["elecciones_cuentan"]) for f in filas)
+    medias_lin = [float(f["empuje_novedad"]["media_cuentan"]) for f in filas]
+    por_ventana: Dict[str, Dict[str, Any]] = {}
+    for a, b in ventanas_cuentan:
+        k = f"{a}-{b}"
+        s_w = sum(float(f["empuje_novedad"]["por_ventana"][k]["suma"]) for f in filas)
+        n_w = sum(int(f["empuje_novedad"]["por_ventana"][k]["n"]) for f in filas)
+        por_ventana[k] = {
+            "suma": round(s_w, 6),
+            "elecciones": n_w,
+            "media": round(s_w / n_w, 6) if n_w > 0 else 0.0,
+        }
+    return {
+        "suma_cuentan": round(suma_tot, 6),
+        "elecciones_cuentan": n_tot,
+        "media_cuentan": round(suma_tot / n_tot, 6) if n_tot > 0 else 0.0,
+        "media_por_linaje": round(sum(medias_lin) / len(medias_lin), 6) if medias_lin else 0.0,
+        "por_ventana": por_ventana,
+    }
+
+
+def _agregar_watkins_condicion(
+    filas: Sequence[Dict[str, Any]],
+    ventanas_cuentan: Sequence[Tuple[int, int]],
+) -> Dict[str, Any]:
+    def _agg(clave_bloque: str) -> Dict[str, Any]:
+        td = sum(int(f["watkins_cortes"][clave_bloque]["td_llamadas"]) for f in filas)
+        td_tr = sum(int(f["watkins_cortes"][clave_bloque]["td_con_traza_previa"]) for f in filas)
+        cortes = sum(int(f["watkins_cortes"][clave_bloque]["cortes"]) for f in filas)
+        ef = sum(int(f["watkins_cortes"][clave_bloque]["cortes_efectivos"]) for f in filas)
+        return {
+            "td_llamadas": td,
+            "td_con_traza_previa": td_tr,
+            "cortes": cortes,
+            "cortes_efectivos": ef,
+            "tasa_cortes": round(cortes / td, 6) if td > 0 else 0.0,
+            "tasa_cortes_efectivos": round(ef / td_tr, 6) if td_tr > 0 else 0.0,
+        }
+
+    por_ventana: Dict[str, Dict[str, Any]] = {}
+    for a, b in ventanas_cuentan:
+        k = f"{a}-{b}"
+        td = sum(int(f["watkins_cortes"]["por_ventana"][k]["td_llamadas"]) for f in filas)
+        td_tr = sum(int(f["watkins_cortes"]["por_ventana"][k]["td_con_traza_previa"]) for f in filas)
+        cortes = sum(int(f["watkins_cortes"]["por_ventana"][k]["cortes"]) for f in filas)
+        ef = sum(int(f["watkins_cortes"]["por_ventana"][k]["cortes_efectivos"]) for f in filas)
+        por_ventana[k] = {
+            "td_llamadas": td,
+            "td_con_traza_previa": td_tr,
+            "cortes": cortes,
+            "cortes_efectivos": ef,
+            "tasa_cortes": round(cortes / td, 6) if td > 0 else 0.0,
+            "tasa_cortes_efectivos": round(ef / td_tr, 6) if td_tr > 0 else 0.0,
+        }
+    return {
+        "cuentan": _agg("cuentan"),
+        "todas": _agg("todas"),
+        "por_ventana": por_ventana,
+    }
+
+
 def ejecutar_condicion(
     tarea: str,
     condicion: str,
@@ -414,15 +639,18 @@ def ejecutar_condicion(
     n_linajes: int = N_LINAJES_DEFECTO,
     n_vidas: int,
     deciden: Tuple[int, int],
+    ventanas_cuentan: Optional[Sequence[Tuple[int, int]]] = None,
     informa: Sequence[Tuple[int, int]],
     plazo_logico: float = PLAZO_LOGICO,
     metrica: str,
     procesos: int = 1,
     legados_iniciales: Optional[Dict[int, Dict[str, Any]]] = None,
     guardar_legado_vida: Optional[int] = None,
+    curiosidad_c2: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Mide ``n_linajes`` linajes de ``tarea`` bajo ``condicion``. Exige 0 latidos cortados."""
     validar_procesos(procesos)
+    ventanas_eff = tuple(ventanas_cuentan) if ventanas_cuentan is not None else (deciden,)
     trabajos = [
         (
             tarea,
@@ -431,11 +659,13 @@ def ejecutar_condicion(
             idx,
             int(n_vidas),
             (int(deciden[0]), int(deciden[1])),
+            tuple((int(a), int(b)) for a, b in ventanas_eff),
             tuple((int(a), int(b)) for a, b in informa),
             float(plazo_logico),
             metrica,
             (legados_iniciales or {}).get(idx),
             guardar_legado_vida,
+            curiosidad_c2,
         )
         for idx in range(1, n_linajes + 1)
     ]
@@ -483,8 +713,13 @@ def ejecutar_condicion(
         "linajes_hundidos": hundidos,
         "latidos_cortados": cortados,
         "t_segundos": round(dt, 3),
+        "empuje_novedad": _agregar_empuje_condicion(filas_limpias, ventanas_eff),
         "linajes_detalle": filas_limpias,
     }
+    if condicion == "C2" and curiosidad_c2 is not None:
+        res["curiosidad_c2"] = round(float(curiosidad_c2), 6)
+    if condicion == "W":
+        res["watkins_cortes"] = _agregar_watkins_condicion(filas_limpias, ventanas_eff)
     if tarea == "pradera":
         beben_dec = sum(int(f["pradera_bebida"]["vidas_beben_deciden"]) for f in filas_limpias)
         n_dec_tot = sum(int(f["pradera_bebida"]["n_deciden"]) for f in filas_limpias)
@@ -503,7 +738,7 @@ def ejecutar_condicion(
 
 
 # ---------------------------------------------------------------------------
-# Persistencia JSONL con reanudación y caché de legados
+# Persistencia JSONL, caché de legados y dosis C2
 # ---------------------------------------------------------------------------
 def clave_registro(reg: Dict[str, Any]) -> Tuple[str, str]:
     return (str(reg["tarea_clave"]), str(reg["condicion"]))
@@ -553,6 +788,125 @@ def cargar_legados(dir_legados: Path, tarea: str, condicion: str) -> Optional[Di
     return {int(k): v for k, v in datos.items()}
 
 
+def cargar_dosis_c2(ruta: Path) -> Dict[str, Dict[str, Any]]:
+    if not ruta.exists():
+        return {}
+    with ruta.open("r", encoding="utf-8") as f:
+        return dict(json.load(f))
+
+
+def guardar_dosis_c2(ruta: Path, datos: Dict[str, Dict[str, Any]]) -> Path:
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with ruta.open("w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+    return ruta
+
+
+def fijar_dosis_c2_a_ciegas(
+    ruta_jsonl: Path,
+    ruta_c2: Path,
+    tarea_clave: str,
+) -> Dict[str, Any]:
+    """Calcula ``CURIOSIDAD`` de C2 para ``tarea_clave`` leyendo SOLO el empuje de novedad de R y F.
+
+    No lee ni devuelve las puntuaciones ni los éxitos de F.
+    """
+    registros = cargar_jsonl(ruta_jsonl)
+    reg_r = registros.get((tarea_clave, "R"))
+    reg_f = registros.get((tarea_clave, "F"))
+    if reg_r is None or "empuje_novedad" not in reg_r:
+        raise RuntimeError(f"Falta registro con empuje_novedad para ({tarea_clave}, 'R') en {ruta_jsonl}")
+    if reg_f is None or "empuje_novedad" not in reg_f:
+        raise RuntimeError(f"Falta registro con empuje_novedad para ({tarea_clave}, 'F') en {ruta_jsonl}")
+
+    emp_r = float(reg_r["empuje_novedad"]["media_cuentan"])
+    emp_f = float(reg_f["empuje_novedad"]["media_cuentan"])
+    if emp_r <= 0.0:
+        raise RuntimeError(f"Empuje de R no positivo en {tarea_clave}: {emp_r}")
+    proporcion = emp_f / emp_r
+    curiosidad = CURIOSIDAD_BASE * proporcion
+    entrada: Dict[str, Any] = {
+        "tarea_clave": tarea_clave,
+        "etiqueta": TAREAS_POR_CLAVE[tarea_clave]["etiqueta"],
+        "ventanas_cuentan": [list(w) for w in TAREAS_POR_CLAVE[tarea_clave]["ventanas"]],
+        "empuje_R": round(emp_r, 6),
+        "elecciones_R": int(reg_r["empuje_novedad"]["elecciones_cuentan"]),
+        "empuje_F": round(emp_f, 6),
+        "elecciones_F": int(reg_f["empuje_novedad"]["elecciones_cuentan"]),
+        "proporcion": round(proporcion, 6),
+        "curiosidad_c2": round(curiosidad, 6),
+    }
+    datos = cargar_dosis_c2(ruta_c2)
+    datos[tarea_clave] = entrada
+    guardar_dosis_c2(ruta_c2, datos)
+    return entrada
+
+
+def completar_empuje_existente(
+    *,
+    ruta_jsonl: Path,
+    dir_legados: Path,
+    tarea_clave: str,
+    condicion: str,
+    procesos: int = 1,
+    n_linajes: int = N_LINAJES_DEFECTO,
+    log: Callable[[str], None] = print,
+) -> Dict[str, Any]:
+    """Repite una condición ya medida sin ``empuje_novedad``, comprueba que es idéntica y guarda el empuje."""
+    registros = cargar_jsonl(ruta_jsonl)
+    prev = registros.get((tarea_clave, condicion))
+    if prev is None:
+        raise RuntimeError(f"No existe ({tarea_clave}, {condicion}) en {ruta_jsonl}")
+    spec = TAREAS_POR_CLAVE[tarea_clave]
+    tarea = str(spec["tarea"])
+    tarea_origen: Optional[str] = spec["tarea_origen"]
+    legados_init = cargar_legados(dir_legados, tarea_origen, condicion) if tarea_origen else None
+
+    log(f"[COMPLETAR-EMPUJE] {tarea_clave} / {condicion} ({n_linajes}×{spec['n_vidas']}, procesos={procesos})")
+    res = ejecutar_condicion(
+        tarea,
+        condicion,
+        n_linajes=n_linajes,
+        n_vidas=int(spec["n_vidas"]),
+        deciden=spec["deciden"],
+        ventanas_cuentan=spec["ventanas"],
+        informa=spec["informa"],
+        metrica=str(spec["metrica"]),
+        procesos=procesos,
+        legados_iniciales=legados_init,
+        guardar_legado_vida=spec["guardar_legado_vida"] if condicion in CONDICIONES_TRANSFERENCIA else None,
+    )
+    if res["valores"] != prev["valores"]:
+        raise AssertionError(
+            f"La repetición para medir empuje en {tarea_clave}/{condicion} NO salió idéntica: "
+            f"{res['valores']} != {prev['valores']}"
+        )
+    lat_prev = [int(f["latidos"]) for f in prev["linajes_detalle"]]
+    lat_new = [int(f["latidos"]) for f in res["linajes_detalle"]]
+    if lat_new != lat_prev:
+        raise AssertionError(
+            f"Los latidos no coinciden al repetir {tarea_clave}/{condicion}: {lat_new} != {lat_prev}"
+        )
+    if tarea == "pradera" and res.get("vidas_beben_deciden") != prev.get("vidas_beben_deciden"):
+        raise AssertionError(
+            f"vidas_beben_deciden no coincide en {tarea_clave}/{condicion}: "
+            f"{res.get('vidas_beben_deciden')} != {prev.get('vidas_beben_deciden')}"
+        )
+
+    res["tarea_clave"] = tarea_clave
+    res["etiqueta"] = spec["etiqueta"]
+    res["tarea_origen"] = tarea_origen
+    res["empuje_verificado_identico"] = True
+    escribir_jsonl(ruta_jsonl, res)
+    log(
+        f"  -> IDENTICO confirmado ({tarea_clave}/{condicion}): "
+        f"empuje_novedad={res['empuje_novedad']['media_cuentan']:.6f} "
+        f"(n={res['empuje_novedad']['elecciones_cuentan']}) t={res['t_segundos']}s"
+    )
+    return res
+
+
 # ---------------------------------------------------------------------------
 # Orquestación
 # ---------------------------------------------------------------------------
@@ -568,15 +922,19 @@ def ejecutar_todo(
     *,
     ruta_jsonl: Path,
     dir_legados: Path,
+    ruta_c2: Path,
     procesos: int = 1,
     n_linajes: int = N_LINAJES_DEFECTO,
     vidas_override: Optional[int] = None,
     solo_tareas: Optional[Sequence[str]] = None,
     solo_condiciones: Optional[Sequence[str]] = None,
+    sin_c: bool = False,
     sin_ultima_fila: bool = False,
+    ocultar_f: bool = True,
     log: Callable[[str], None] = print,
 ) -> Dict[Tuple[str, str], Dict[str, Any]]:
     registros = cargar_jsonl(ruta_jsonl)
+    dosis_c2 = cargar_dosis_c2(ruta_c2)
     specs = list(TAREAS_SPEC[:-1] if sin_ultima_fila else TAREAS_SPEC)
     if solo_tareas:
         permitidas_t = set(solo_tareas)
@@ -589,27 +947,44 @@ def ejecutar_todo(
         metrica = str(spec["metrica"])
         n_v = int(vidas_override if vidas_override is not None else spec["n_vidas"])
         dec = _ajustar_ventana(spec["deciden"], n_v) if vidas_override is not None else spec["deciden"]
+        ventanas = (
+            tuple(_ajustar_ventana(w, n_v) for w in spec["ventanas"])
+            if vidas_override is not None
+            else spec["ventanas"]
+        )
         inf = tuple(_ajustar_ventana(w, n_v) for w in spec["informa"]) if vidas_override is not None else spec["informa"]
         guardar_vida: Optional[int] = (
             min(n_v, int(spec["guardar_legado_vida"])) if spec["guardar_legado_vida"] is not None else None
         )
 
-        conds = list(spec["condiciones"])
+        conds = [c for c in spec["condiciones"] if not (sin_c and c == "C")]
         if solo_condiciones:
             permitidas_c = set(solo_condiciones)
             conds = [c for c in conds if c in permitidas_c]
 
         for cond in conds:
             necesita_guardar_leg = guardar_vida is not None and cond in CONDICIONES_TRANSFERENCIA
-            if (clave, cond) in registros:
+            if (clave, cond) in registros and "empuje_novedad" in registros[(clave, cond)]:
                 if not necesita_guardar_leg or cargar_legados(dir_legados, tarea, cond) is not None:
                     log(f"[SALTAR] {clave} / {cond}")
                     continue
 
+            curiosidad_c2_val: Optional[float] = None
+            clave_leg_cond = cond
+            if cond == "C2":
+                if clave not in dosis_c2:
+                    raise RuntimeError(
+                        f"Falta la dosis de C2 para '{clave}' en {ruta_c2}. "
+                        f"Ejecuta primero --fijar-c2 {clave} y súbela en un commit antes de lanzar C2."
+                    )
+                curiosidad_c2_val = float(dosis_c2[clave]["curiosidad_c2"])
+                # Para transferencias, el origen de C2 usa la dosis propia de esta tarea
+                clave_leg_cond = f"C2_{clave}" if tarea_origen is not None else cond
+
             legados_init: Optional[Dict[int, Dict[str, Any]]] = None
             t_origen = 0.0
             if tarea_origen is not None:
-                legados_init = cargar_legados(dir_legados, tarea_origen, cond)
+                legados_init = cargar_legados(dir_legados, tarea_origen, clave_leg_cond)
                 if legados_init is None:
                     log(f"[ORIGEN] {clave} / {cond}: generando legados de {tarea_origen} ({n_linajes}×{n_v})")
                     res_orig = ejecutar_condicion(
@@ -618,28 +993,36 @@ def ejecutar_todo(
                         n_linajes=n_linajes,
                         n_vidas=n_v,
                         deciden=dec,
+                        ventanas_cuentan=ventanas,
                         informa=inf,
                         metrica="exito",
                         procesos=procesos,
                         guardar_legado_vida=n_v,
+                        curiosidad_c2=curiosidad_c2_val,
                     )
                     legados_init = res_orig["_legados_capturados"]
                     t_origen = float(res_orig["t_segundos"])
-                    guardar_legados(dir_legados, tarea_origen, cond, legados_init)
-                    log(f"  -> origen {tarea_origen}/{cond}: media={res_orig['media']} t={t_origen:.1f}s")
+                    guardar_legados(dir_legados, tarea_origen, clave_leg_cond, legados_init)
+                    if ocultar_f and cond == "F":
+                        log(f"  -> origen {tarea_origen}/F completado (t={t_origen:.1f}s)")
+                    else:
+                        log(f"  -> origen {tarea_origen}/{cond}: media={res_orig['media']} t={t_origen:.1f}s")
 
-            log(f"[EJECUTAR] {clave} / {cond} ({n_linajes}×{n_v}, procesos={procesos})")
+            extra_c2 = f", CURIOSIDAD={curiosidad_c2_val:.6f}" if curiosidad_c2_val is not None else ""
+            log(f"[EJECUTAR] {clave} / {cond} ({n_linajes}×{n_v}, procesos={procesos}{extra_c2})")
             res = ejecutar_condicion(
                 tarea,
                 cond,
                 n_linajes=n_linajes,
                 n_vidas=n_v,
                 deciden=dec,
+                ventanas_cuentan=ventanas,
                 informa=inf,
                 metrica=metrica,
                 procesos=procesos,
                 legados_iniciales=legados_init,
                 guardar_legado_vida=guardar_vida if necesita_guardar_leg else None,
+                curiosidad_c2=curiosidad_c2_val,
             )
             if necesita_guardar_leg and "_legados_capturados" in res:
                 guardar_legados(dir_legados, tarea, cond, res["_legados_capturados"])
@@ -650,15 +1033,27 @@ def ejecutar_todo(
             if t_origen > 0.0:
                 res["t_segundos_origen"] = round(t_origen, 3)
 
-            if (clave, cond) not in registros:
-                escribir_jsonl(ruta_jsonl, res)
-                registros[(clave, cond)] = {k: v for k, v in res.items() if not k.startswith("_")}
+            escribir_jsonl(ruta_jsonl, res)
+            registros[(clave, cond)] = {k: v for k, v in res.items() if not k.startswith("_")}
 
-            extra_beb = f" beben={res['fraccion_beben']:.3f}" if "fraccion_beben" in res else ""
-            log(
-                f"  -> {clave}/{cond}: media={res['media']} mediana={res['mediana']} "
-                f"hundidos={res['linajes_hundidos']}/{n_linajes}{extra_beb} t={res['t_segundos']}s"
-            )
+            if ocultar_f and cond == "F":
+                emp = res["empuje_novedad"]["media_cuentan"]
+                log(
+                    f"  -> {clave}/F completado (resultados ocultos hasta fijar C2; "
+                    f"empuje_novedad={emp:.6f}, cortados=0, t={res['t_segundos']}s)"
+                )
+            else:
+                extra_beb = f" beben={res['fraccion_beben']:.3f}" if "fraccion_beben" in res else ""
+                extra_w = (
+                    f" cortes_W={res['watkins_cortes']['cuentan']['tasa_cortes']:.3f}"
+                    if "watkins_cortes" in res
+                    else ""
+                )
+                log(
+                    f"  -> {clave}/{cond}: media={res['media']} mediana={res['mediana']} "
+                    f"hundidos={res['linajes_hundidos']}/{n_linajes}{extra_beb}{extra_w} "
+                    f"empuje={res['empuje_novedad']['media_cuentan']:.6f} t={res['t_segundos']}s"
+                )
 
     return registros
 
@@ -698,7 +1093,7 @@ def comparar_par(a: Sequence[float], b: Sequence[float]) -> Dict[str, Any]:
 
 
 def generar_resumen(registros: Dict[Tuple[str, str], Dict[str, Any]]) -> Dict[str, Any]:
-    """Calcula todas las métricas del informe y las lecturas de 'Cómo se lee'."""
+    """Calcula todas las métricas del informe y las lecturas (F − C2 principal, F − C información, W, N)."""
     bloques: List[Dict[str, Any]] = []
     for spec in TAREAS_SPEC:
         clave = str(spec["clave"])
@@ -710,6 +1105,7 @@ def generar_resumen(registros: Dict[Tuple[str, str], Dict[str, Any]]) -> Dict[st
             vals_r = extraer_valores_ventana(ref_reg, ventana)
             filas_cond: Dict[str, Dict[str, Any]] = {}
             vals_por_cond: Dict[str, List[float]] = {}
+            w_key = f"{ventana[0]}-{ventana[1]}"
             for cond in spec["condiciones"]:
                 reg = registros.get((clave, cond))
                 if reg is None:
@@ -719,10 +1115,26 @@ def generar_resumen(registros: Dict[Tuple[str, str], Dict[str, Any]]) -> Dict[st
                 info = resumir_muestra(vals, metrica)
                 if cond != "R":
                     info["vs_R"] = comparar_par(vals, vals_r)
+                if "empuje_novedad" in reg:
+                    pv = reg["empuje_novedad"].get("por_ventana", {}).get(w_key)
+                    info["empuje_novedad"] = pv["media"] if pv else reg["empuje_novedad"]["media_cuentan"]
+                if cond == "C2" and "curiosidad_c2" in reg:
+                    info["curiosidad_c2"] = reg["curiosidad_c2"]
+                if cond == "W" and "watkins_cortes" in reg:
+                    pv_w = reg["watkins_cortes"].get("por_ventana", {}).get(w_key)
+                    info["watkins_tasa_cortes"] = pv_w["tasa_cortes"] if pv_w else reg["watkins_cortes"]["cuentan"]["tasa_cortes"]
+                    info["watkins_tasa_cortes_efectivos"] = (
+                        pv_w["tasa_cortes_efectivos"] if pv_w else reg["watkins_cortes"]["cuentan"]["tasa_cortes_efectivos"]
+                    )
                 if clave == "pradera":
                     info["fraccion_beben"] = reg.get("fraccion_beben")
                     info["fraccion_beben_todas"] = reg.get("fraccion_beben_todas")
                 filas_cond[cond] = info
+            comp_fc2 = (
+                comparar_par(vals_por_cond["F"], vals_por_cond["C2"])
+                if ("F" in vals_por_cond and "C2" in vals_por_cond)
+                else None
+            )
             comp_fc = (
                 comparar_par(vals_por_cond["F"], vals_por_cond["C"])
                 if ("F" in vals_por_cond and "C" in vals_por_cond)
@@ -735,6 +1147,7 @@ def generar_resumen(registros: Dict[Tuple[str, str], Dict[str, Any]]) -> Dict[st
                     "ventana": f"{ventana[0]}–{ventana[1]}",
                     "metrica": metrica,
                     "condiciones": filas_cond,
+                    "F_menos_C2": comp_fc2,
                     "F_menos_C": comp_fc,
                 }
             )
@@ -760,28 +1173,37 @@ def renderizar_resumen_md(resumen: Dict[str, Any]) -> str:
         es_pradera = b["tarea_clave"] == "pradera"
         lineas.append(f"### {b['etiqueta']} (vidas {b['ventana']})")
         if es_pradera:
-            lineas.append("| Cond. | Media | Mediana | Dif. vs R [IC 95 %] | Hundidos (<400) | Frac. beben |")
-            lineas.append("| --- | ---: | ---: | ---: | :---: | ---: |")
+            lineas.append("| Cond. | Media | Mediana | Dif. vs R [IC 95 %] | Hundidos (<400) | Frac. beben | Empuje nov. |")
+            lineas.append("| --- | ---: | ---: | ---: | :---: | ---: | ---: |")
         else:
-            lineas.append("| Cond. | Media | Mediana | Dif. vs R [IC 95 %] | Hundidos (≤25 %) |")
-            lineas.append("| --- | ---: | ---: | ---: | :---: |")
+            lineas.append("| Cond. | Media | Mediana | Dif. vs R [IC 95 %] | Hundidos (≤25 %) | Empuje nov. |")
+            lineas.append("| --- | ---: | ---: | ---: | :---: | ---: |")
         for cond, info in b["condiciones"].items():
             dif_txt = "ref." if cond == "R" else _fmt_diff(info["vs_R"], met)
             hund_txt = f"{info['hundidos']}/{info['n']}"
+            emp = info.get("empuje_novedad")
+            emp_txt = f"{emp:.4f}" if emp is not None else "—"
+            et_cond = cond
+            if cond == "C2" and "curiosidad_c2" in info:
+                et_cond = f"C2 ({info['curiosidad_c2']:.3f})"
+            elif cond == "W" and "watkins_tasa_cortes" in info:
+                et_cond = f"W (corta {100.0 * info['watkins_tasa_cortes']:.1f}%)"
             if es_pradera:
                 beb = info.get("fraccion_beben")
                 beb_txt = f"{beb:.3f}" if beb is not None else "—"
                 lineas.append(
-                    f"| {cond} | {_fmt_val(info['media'], met)} | {_fmt_val(info['mediana'], met)} "
-                    f"| {dif_txt} | {hund_txt} | {beb_txt} |"
+                    f"| {et_cond} | {_fmt_val(info['media'], met)} | {_fmt_val(info['mediana'], met)} "
+                    f"| {dif_txt} | {hund_txt} | {beb_txt} | {emp_txt} |"
                 )
             else:
                 lineas.append(
-                    f"| {cond} | {_fmt_val(info['media'], met)} | {_fmt_val(info['mediana'], met)} "
-                    f"| {dif_txt} | {hund_txt} |"
+                    f"| {et_cond} | {_fmt_val(info['media'], met)} | {_fmt_val(info['mediana'], met)} "
+                    f"| {dif_txt} | {hund_txt} | {emp_txt} |"
                 )
+        if b["F_menos_C2"] is not None:
+            lineas.append(f"- **F − C2 (decide):** {_fmt_diff(b['F_menos_C2'], met)}")
         if b["F_menos_C"] is not None:
-            lineas.append(f"- **F − C:** {_fmt_diff(b['F_menos_C'], met)}")
+            lineas.append(f"- **F − C (info):** {_fmt_diff(b['F_menos_C'], met)}")
         lineas.append("")
     return "\n".join(lineas)
 
@@ -801,6 +1223,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=raiz.parent / "tmp" / "dosis_herencia_73" / "legados",
         help="Carpeta temporal para legados de vida 60 en transferencias.",
     )
+    parser.add_argument(
+        "--archivo-c2",
+        type=Path,
+        default=raiz / "datos" / "evaluacion" / "dosis_herencia" / "dosis_c2.json",
+        help="Fichero JSON versionado con las dosis de CURIOSIDAD de C2 por tarea.",
+    )
     parser.add_argument("--procesos", type=int, default=1, help="Procesos en paralelo (máximo mitad de CPUs − 1).")
     parser.add_argument("--linajes", type=int, default=N_LINAJES_DEFECTO, help="Número de linajes (24).")
     parser.add_argument("--vidas", type=int, default=None, help="Sobrescribe el número de vidas (solo pruebas).")
@@ -819,9 +1247,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Ejecuta solo la(s) condición(es) indicada(s).",
     )
     parser.add_argument(
+        "--sin-c",
+        action="store_true",
+        help="Omite la condición C (0,25) en tareas no medidas si la estimación supera 5 horas.",
+    )
+    parser.add_argument(
         "--sin-ultima-fila",
         action="store_true",
         help="Omite la última fila (DoorKey-8x8 -> UnlockPickup) si la estimación supera 5 horas.",
+    )
+    parser.add_argument(
+        "--fijar-c2",
+        choices=tuple(TAREAS_POR_CLAVE.keys()),
+        default=None,
+        help="Calcula a ciegas la dosis de C2 para la tarea indicada y la guarda en --archivo-c2.",
+    )
+    parser.add_argument(
+        "--completar-empuje",
+        nargs=2,
+        metavar=("TAREA", "COND"),
+        default=None,
+        help="Repite una condición ya medida sin empuje_novedad, verifica identidad exacta y guarda el empuje.",
     )
     parser.add_argument(
         "--resumen",
@@ -829,6 +1275,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="No mide nada: lee el JSONL e imprime las tablas en Markdown.",
     )
     args = parser.parse_args(argv)
+
+    if args.fijar_c2 is not None:
+        entrada = fijar_dosis_c2_a_ciegas(args.salida, args.archivo_c2, args.fijar_c2)
+        print(json.dumps(entrada, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.completar_empuje is not None:
+        t_clave, cond = args.completar_empuje
+        completar_empuje_existente(
+            ruta_jsonl=args.salida,
+            dir_legados=args.legados,
+            tarea_clave=t_clave,
+            condicion=cond,
+            procesos=args.procesos,
+            n_linajes=args.linajes,
+        )
+        return 0
 
     if args.resumen:
         regs = cargar_jsonl(args.salida)
@@ -838,11 +1301,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ejecutar_todo(
         ruta_jsonl=args.salida,
         dir_legados=args.legados,
+        ruta_c2=args.archivo_c2,
         procesos=args.procesos,
         n_linajes=args.linajes,
         vidas_override=args.vidas,
         solo_tareas=args.tarea,
         solo_condiciones=args.condicion,
+        sin_c=args.sin_c,
         sin_ultima_fila=args.sin_ultima_fila,
     )
     return 0

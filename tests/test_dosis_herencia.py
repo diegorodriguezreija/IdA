@@ -1,4 +1,4 @@
-"""Tests de herramientas/dosis_herencia.py (encargo 73)."""
+"""Tests de herramientas/dosis_herencia.py (encargo 73, con añadidos de A2)."""
 
 from __future__ import annotations
 
@@ -14,10 +14,13 @@ from herramientas.dosis_herencia import (
     CLAVE_VECES_LEGADO,
     cargar_jsonl,
     con_condicion,
+    con_observador_empuje,
     ejecutar_condicion,
     es_hundido,
     escribir_jsonl,
+    fijar_dosis_c2_a_ciegas,
 )
+from ida.core.actuar.tribunal_v2 import TribunalV2
 from ida.core.memoria.valor_actos import PesosActos, ValorActos
 from ida.nucleo.azar import Azar
 from ida.s2.reaccionar.valor_llevado import ValorLlevado
@@ -31,8 +34,12 @@ def _correr_vida_actos(
     legado: Dict[str, Any] | None = None,
     con_herencia: bool = True,
     longitud_pradera: int | None = None,
-) -> Tuple[List[str], Dict[str, Any], Dict[str, Any]]:
-    def _hacer() -> Tuple[List[str], Dict[str, Any], Dict[str, Any]]:
+    curiosidad_c2: float | None = None,
+    observar_empuje: bool = False,
+) -> Tuple[List[str], Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    acum: Dict[str, Any] = {"suma": 0.0, "n": 0}
+
+    def _hacer() -> Tuple[List[str], Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
         mundo = crear_mundo(tarea, contrato=CONTRATO_ARNES)
         if tarea == "pradera" and longitud_pradera is not None:
             mundo.longitud = longitud_pradera
@@ -47,69 +54,128 @@ def _correr_vida_actos(
                 plazo_logico=40.0,
                 grabar_actos=True,
             )
-            return list(res["actos"]), res, nuevo_legado
+            return list(res["actos"]), res, nuevo_legado, {"suma": acum["suma"], "n": acum["n"]}
         finally:
             mundo.cerrar()
 
-    if condicion is None:
+    if condicion is None and not observar_empuje:
         return _hacer()
-    with con_condicion(condicion):
+    if condicion is None and observar_empuje:
+        with con_observador_empuje(acum):
+            return _hacer()
+    assert condicion is not None
+    if observar_empuje:
+        with con_condicion(condicion, curiosidad_c2=curiosidad_c2), con_observador_empuje(acum):
+            return _hacer()
+    with con_condicion(condicion, curiosidad_c2=curiosidad_c2):
         return _hacer()
 
 
 # ---------------------------------------------------------------------------
-# 1. Con R, la vida sale idéntica acto a acto a la del núcleo sin el guion
+# 1. Con R (y observador de empuje), la vida sale idéntica acto a acto al núcleo puro
 # ---------------------------------------------------------------------------
 def test_referencia_identica_acto_a_acto_minigrid() -> None:
-    actos_puro, res_puro, leg_puro = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion=None)
-    actos_r, res_r, leg_r = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="R")
+    actos_puro, res_puro, leg_puro, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion=None)
+    actos_r, res_r, leg_r, emp = _correr_vida_actos(
+        "MiniGrid-DoorKey-8x8-v0", 390001, condicion="R", observar_empuje=True
+    )
     assert len(actos_puro) > 0
     assert actos_r == actos_puro
     assert res_r["exito"] == res_puro["exito"]
     assert res_r["pasos"] == res_puro["pasos"]
     assert leg_r == leg_puro
+    assert emp["n"] > 0
+    assert emp["suma"] > 0.0
 
 
 def test_referencia_identica_acto_a_acto_pradera() -> None:
-    actos_puro, res_puro, leg_puro = _correr_vida_actos(
+    actos_puro, res_puro, leg_puro, _ = _correr_vida_actos(
         "pradera", 390001, condicion=None, longitud_pradera=120
     )
-    actos_r, res_r, leg_r = _correr_vida_actos(
-        "pradera", 390001, condicion="R", longitud_pradera=120
+    actos_r, res_r, leg_r, emp = _correr_vida_actos(
+        "pradera", 390001, condicion="R", longitud_pradera=120, observar_empuje=True
     )
     assert len(actos_puro) > 0
     assert actos_r == actos_puro
     assert res_r["pasos"] == res_puro["pasos"]
     assert leg_r == leg_puro
+    assert emp["n"] > 0
+    assert emp["suma"] > 0.0
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="MiniHack solo corre en Linux/WSL")
 def test_referencia_identica_acto_a_acto_minihack() -> None:
-    actos_puro, res_puro, leg_puro = _correr_vida_actos("MiniHack-KeyRoom-S5-v0", 390001, condicion=None)
-    actos_r, res_r, leg_r = _correr_vida_actos("MiniHack-KeyRoom-S5-v0", 390001, condicion="R")
+    actos_puro, res_puro, leg_puro, _ = _correr_vida_actos("MiniHack-KeyRoom-S5-v0", 390001, condicion=None)
+    actos_r, res_r, leg_r, emp = _correr_vida_actos(
+        "MiniHack-KeyRoom-S5-v0", 390001, condicion="R", observar_empuje=True
+    )
     assert len(actos_puro) > 0
     assert actos_r == actos_puro
     assert res_r["exito"] == res_puro["exito"]
     assert res_r["pasos"] == res_puro["pasos"]
     assert leg_r == leg_puro
+    assert emp["n"] > 0
 
 
 # ---------------------------------------------------------------------------
-# 2. Condición C: solo cambia CURIOSIDAD a 0,25 y se restaura al salir
+# 2. Condiciones C y C2: solo cambian CURIOSIDAD y se restauran al salir
 # ---------------------------------------------------------------------------
-def test_condicion_c_solo_cambia_curiosidad_y_restaura() -> None:
+def test_condiciones_c_y_c2_solo_cambian_curiosidad_y_restauran() -> None:
     orig_curiosidad = ValorLlevado.CURIOSIDAD
     orig_cansancio = ValorLlevado.CANSANCIO
     orig_legado = PesosActos.legado
     orig_td = ValorActos._td
+    orig_nov = ValorLlevado.novedad
+    orig_trib = TribunalV2.reactiva
 
     with con_condicion("C"):
         assert ValorLlevado.CURIOSIDAD == pytest.approx(0.25)
         assert ValorLlevado.CANSANCIO == orig_cansancio
         assert PesosActos.legado is orig_legado
         assert ValorActos._td is orig_td
-
     assert ValorLlevado.CURIOSIDAD == orig_curiosidad
+
+    with con_condicion("C2", curiosidad_c2=0.137):
+        assert ValorLlevado.CURIOSIDAD == pytest.approx(0.137)
+        assert ValorLlevado.CANSANCIO == orig_cansancio
+        assert PesosActos.legado is orig_legado
+        assert ValorActos._td is orig_td
+    assert ValorLlevado.CURIOSIDAD == orig_curiosidad
+    assert ValorLlevado.novedad is orig_nov
+    assert TribunalV2.reactiva is orig_trib
+
+    with pytest.raises(ValueError):
+        with con_condicion("C2"):
+            pass
+
+
+def test_fijar_dosis_c2_a_ciegas(tmp_path: Path) -> None:
+    ruta_jsonl = tmp_path / "res.jsonl"
+    ruta_c2 = tmp_path / "dosis_c2.json"
+    escribir_jsonl(
+        ruta_jsonl,
+        {
+            "tarea_clave": "pradera",
+            "condicion": "R",
+            "media": 600.0,
+            "empuje_novedad": {"media_cuentan": 0.10, "elecciones_cuentan": 1000},
+        },
+    )
+    escribir_jsonl(
+        ruta_jsonl,
+        {
+            "tarea_clave": "pradera",
+            "condicion": "F",
+            "media": 999.0,
+            "empuje_novedad": {"media_cuentan": 0.03, "elecciones_cuentan": 1000},
+        },
+    )
+    entrada = fijar_dosis_c2_a_ciegas(ruta_jsonl, ruta_c2, "pradera")
+    assert entrada["proporcion"] == pytest.approx(0.3)
+    assert entrada["curiosidad_c2"] == pytest.approx(0.15)
+    assert "media" not in entrada
+    guardado = json.loads(ruta_c2.read_text(encoding="utf-8"))
+    assert guardado["pradera"]["curiosidad_c2"] == pytest.approx(0.15)
 
 
 # ---------------------------------------------------------------------------
@@ -133,7 +199,6 @@ def test_condicion_f_hereda_y_acumula_veces_y_restaura() -> None:
 
         leg1 = padre.legado(ahora=10)
         assert CLAVE_VECES_LEGADO in leg1
-        # Debe ser serializable a JSON para las transferencias
         leg1_json = json.loads(json.dumps(leg1))
 
         hijo = PesosActos()
@@ -143,11 +208,9 @@ def test_condicion_f_hereda_y_acumula_veces_y_restaura() -> None:
         assert hijo.novedad("recorrer", ()) == 1
         assert hijo.novedad("esperar", ()) == 0
 
-        # El hijo suma sus propias veces a las heredadas
         hijo.contar("ir:llave", ("junto:puerta",))
         assert hijo.novedad("ir:llave", ("junto:puerta",)) == 3
 
-        # Y el legado del nieto conserva la suma acumulada del linaje
         leg2 = hijo.legado(ahora=20)
         nieto = PesosActos()
         nieto.heredar(leg2, tasa=1.0)
@@ -159,20 +222,19 @@ def test_condicion_f_hereda_y_acumula_veces_y_restaura() -> None:
 
 
 def test_condicion_f_vida1_identica_a_r_y_vida2_recibe_veces() -> None:
-    actos_r1, _, leg_r1 = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="R")
-    actos_f1, _, leg_f1 = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="F")
+    actos_r1, _, leg_r1, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="R")
+    actos_f1, _, leg_f1, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="F")
 
-    # En la vida 1 no hay legado previo: los actos deben ser idénticos
     assert actos_f1 == actos_r1
     assert CLAVE_VECES_LEGADO not in leg_r1
     assert CLAVE_VECES_LEGADO in leg_f1
     assert len(leg_f1[CLAVE_VECES_LEGADO]) > 0
-    # Los pesos heredables de la vida 1 deben coincidir con R
     assert leg_f1.get("valor_actos") == leg_r1.get("valor_actos")
 
 
 # ---------------------------------------------------------------------------
 # 4. Condición W: borra la traza anterior solo si el acto elegido no era de mayor Q
+#    y cuenta la frecuencia de corte
 # ---------------------------------------------------------------------------
 class _PiezaFalsa:
     def __init__(self, carga: Dict[str, Any]) -> None:
@@ -231,7 +293,7 @@ class _CtxFalso:
         self.perfil = _PerfilFalso()
 
 
-def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
+def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_cuenta_cortes() -> None:
     orig_td = ValorActos._td
     orig_aprender = ValorActos.aprender
     orig_aprender_ultimo = ValorActos.aprender_ultimo
@@ -250,11 +312,12 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
     def _acc(acto: str) -> _PiezaFalsa:
         return _PiezaFalsa({"origen": {"acto": acto}, "primitivas": ["move_up"]})
 
-    with con_condicion("W"):
+    contador: Dict[str, int] = {}
+    with con_condicion("W", contador_watkins=contador):
         assert ValorLlevado.CURIOSIDAD == orig_curiosidad
         assert PesosActos.legado is orig_legado
 
-        # Caso 1: el acto elegido ES el de mayor Q -> se conserva la traza anterior
+        # Caso 1: el acto elegido ES el de mayor Q -> se conserva la traza anterior (0 cortes)
         sec_g = PesosActos()
         sec_g.pesos["a_bueno|sesgo"] = 0.5
         sec_g.pesos["a_malo|sesgo"] = 0.1
@@ -264,15 +327,15 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
         mem_g = _MemoriaFalsa(sec_g)
         soma_g = _SomaFalso()
 
-        # Latido 1: registra estado previo y actos disponibles
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [0, 0])), mem_g, soma_g)))
-        # Latido 2: se ejecutó a_bueno (el de mayor Q)
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [1, 0]), accion_ei=_acc("a_bueno")), mem_g, soma_g)))
         assert "previo|sesgo" in sec_g.traza
         assert sec_g.pesos["previo|sesgo"] != 0.0
         assert "a_bueno|sesgo" in sec_g.traza
+        assert contador.get("td_llamadas", 0) == 1
+        assert contador.get("cortes", 0) == 0
 
-        # Caso 2: el acto elegido NO es el de mayor Q -> se borra la traza anterior antes de añadir la suya
+        # Caso 2: el acto elegido NO es el de mayor Q -> se borra la traza anterior (1 corte)
         sec_e = PesosActos()
         sec_e.pesos["a_bueno|sesgo"] = 0.5
         sec_e.pesos["a_malo|sesgo"] = 0.1
@@ -283,14 +346,15 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
 
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [0, 0])), mem_e, soma_e)))
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [1, 0]), accion_ei=_acc("a_malo")), mem_e, soma_e)))
-        # La traza anterior fue borrada antes de actualizar: previo|sesgo no se tocó ni queda en traza
         assert "previo|sesgo" not in sec_e.traza
         assert sec_e.pesos["previo|sesgo"] == 0.0
-        # La traza del acto exploratorio sí se añadió y se actualizó su peso
         assert "a_malo|sesgo" in sec_e.traza
         assert sec_e.pesos["a_malo|sesgo"] != 0.1
+        assert contador.get("td_llamadas", 0) == 2
+        assert contador.get("cortes", 0) == 1
+        assert contador.get("cortes_efectivos", 0) == 1
 
-        # Caso 3: empate en el máximo Q -> se considera de mayor Q y se conserva la traza
+        # Caso 3: empate en el máximo Q -> no corta
         sec_emp = PesosActos()
         sec_emp.pesos["a_bueno|sesgo"] = 0.5
         sec_emp.pesos["a_malo|sesgo"] = 0.5
@@ -303,8 +367,9 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [1, 0]), accion_ei=_acc("a_malo")), mem_emp, soma_emp)))
         assert "previo|sesgo" in sec_emp.traza
         assert sec_emp.pesos["previo|sesgo"] != 0.0
+        assert contador.get("cortes", 0) == 1
 
-        # Caso 4: aprender_ultimo con acto no máximo también borra la traza anterior
+        # Caso 4: aprender_ultimo con acto no máximo también corta
         sec_ult = PesosActos()
         sec_ult.pesos["a_bueno|sesgo"] = 0.5
         sec_ult.pesos["a_malo|sesgo"] = 0.1
@@ -315,10 +380,13 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
         soma_ult.esta_vivo = False
 
         va.aprender(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [0, 0])), mem_ult, soma_ult)))
-        va.aprender_ultimo(cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [0, 0]), accion_ef=_acc("a_malo")), mem_ult, soma_ult)))
+        va.aprender_ultimo(
+            cast(Any, _CtxFalso(_OndaFalsa(_rep(["sesgo"], [0, 0]), accion_ef=_acc("a_malo")), mem_ult, soma_ult))
+        )
         assert "previo|sesgo" not in sec_ult.traza
         assert sec_ult.pesos["previo|sesgo"] == 0.0
         assert sec_ult.pesos["a_malo|sesgo"] != 0.1
+        assert contador.get("cortes", 0) == 2
 
     assert ValorActos._td is orig_td
     assert ValorActos.aprender is orig_aprender
@@ -329,14 +397,14 @@ def test_condicion_w_corta_traza_solo_cuando_no_es_max_q_y_restaura() -> None:
 # 5. Condición N: sin herencia (vida 1 idéntica a R, sin legado entre vidas)
 # ---------------------------------------------------------------------------
 def test_condicion_n_sin_herencia() -> None:
-    actos_r1, _, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="R", con_herencia=True)
-    actos_n1, _, leg_n1 = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="N", con_herencia=False)
+    actos_r1, _, _, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="R", con_herencia=True)
+    actos_n1, _, leg_n1, _ = _correr_vida_actos("MiniGrid-DoorKey-8x8-v0", 390001, condicion="N", con_herencia=False)
     assert actos_n1 == actos_r1
     assert leg_n1 == {}
 
 
 # ---------------------------------------------------------------------------
-# 6. Métricas de Pradera 1 (beben, hundidos) y reanudación JSONL
+# 6. Métricas de Pradera 1 (beben, hundidos, empuje), W y reanudación JSONL
 # ---------------------------------------------------------------------------
 def test_hundidos_y_jsonl_reanudacion(tmp_path: Path) -> None:
     assert es_hundido(25.0, "exito") is True
@@ -352,7 +420,7 @@ def test_hundidos_y_jsonl_reanudacion(tmp_path: Path) -> None:
     assert "_privado" not in cargados[("pradera", "R")]
 
 
-def test_ejecutar_condicion_pradera_registra_bebida() -> None:
+def test_ejecutar_condicion_pradera_registra_bebida_y_empuje() -> None:
     res = ejecutar_condicion(
         "pradera",
         "R",
@@ -360,6 +428,7 @@ def test_ejecutar_condicion_pradera_registra_bebida() -> None:
         n_linajes=1,
         n_vidas=2,
         deciden=(1, 2),
+        ventanas_cuentan=((1, 2),),
         informa=((1, 2),),
         metrica="pasos",
         procesos=1,
@@ -368,3 +437,23 @@ def test_ejecutar_condicion_pradera_registra_bebida() -> None:
     assert "fraccion_beben" in res
     assert 0.0 <= float(res["fraccion_beben"]) <= 1.0
     assert res["n_vidas_deciden"] == 2
+    assert res["empuje_novedad"]["elecciones_cuentan"] > 0
+    assert res["empuje_novedad"]["media_cuentan"] > 0.0
+
+
+def test_ejecutar_condicion_w_registra_cortes() -> None:
+    res = ejecutar_condicion(
+        "MiniGrid-DoorKey-8x8-v0",
+        "W",
+        base_semilla=39,
+        n_linajes=1,
+        n_vidas=3,
+        deciden=(1, 3),
+        ventanas_cuentan=((1, 3),),
+        informa=((1, 3),),
+        metrica="exito",
+        procesos=1,
+    )
+    assert res["latidos_cortados"] == 0
+    assert res["watkins_cortes"]["cuentan"]["td_llamadas"] > 0
+    assert 0.0 <= float(res["watkins_cortes"]["cuentan"]["tasa_cortes"]) <= 1.0
