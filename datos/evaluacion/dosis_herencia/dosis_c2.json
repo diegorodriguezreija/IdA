@@ -1,4 +1,24 @@
 {
+  "doorkey_a_unlockpickup": {
+    "curiosidad_c2": 0.103022,
+    "elecciones_F": 113262,
+    "elecciones_R": 142769,
+    "empuje_F": 0.027109,
+    "empuje_R": 0.131569,
+    "etiqueta": "DoorKey-8x8 → UnlockPickup",
+    "proporcion": 0.206044,
+    "tarea_clave": "doorkey_a_unlockpickup",
+    "ventanas_cuentan": [
+      [
+        1,
+        20
+      ],
+      [
+        41,
+        60
+      ]
+    ]
+  },
   "pradera": {
     "curiosidad_c2": 0.09413,
     "elecciones_F": 217877,
