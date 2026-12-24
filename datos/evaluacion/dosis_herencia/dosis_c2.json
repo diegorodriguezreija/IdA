@@ -14,5 +14,25 @@
         50
       ]
     ]
+  },
+  "unlockpickup": {
+    "curiosidad_c2": 0.068102,
+    "elecciones_F": 88907,
+    "elecciones_R": 118796,
+    "empuje_F": 0.018337,
+    "empuje_R": 0.134629,
+    "etiqueta": "UnlockPickup",
+    "proporcion": 0.136204,
+    "tarea_clave": "unlockpickup",
+    "ventanas_cuentan": [
+      [
+        41,
+        60
+      ],
+      [
+        81,
+        100
+      ]
+    ]
   }
 }
