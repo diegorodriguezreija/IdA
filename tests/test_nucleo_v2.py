@@ -835,3 +835,76 @@ def test_ninguna_regla_del_hito_2_nombra_cosas_de_un_mundo():
         fuente = inspect.getsource(modulo).lower()
         for palabra in ("agua", "fruta", "lobo", "lava", "monstruo", "rio", "arbusto"):
             assert not re.search(rf"\b{palabra}\b", fuente), (modulo.__name__, palabra)
+
+
+# --- encargo 76: familiaridad heredada (F), trazas cortadas (W) y defensa innata (B) ------------------------------------------
+
+class PasilloConLobo(PasilloConDaño):
+    """El pasillo con un «lobo» (agente) y el verbo ATACAR."""
+
+    def verbos(self) -> Set[Verbo]:
+        return super().verbos() | {Verbo.ATACAR}
+
+
+def test_las_tres_piezas_tienen_su_ablacion():
+    from ida.nucleo.mundo import ABLACIONES_V2
+    assert {"familiaridad", "trazas", "defensa"} <= set(ABLACIONES_V2)
+
+
+def test_la_familiaridad_pasa_al_hijo_y_se_suma_a_la_suya():
+    from ida.core.memoria.valor_actos import SECCION_VECES
+    padre = _organismo(Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}), semilla=7)
+    padre.vivir(20)
+    veces = dict(_seccion(padre).veces)
+    legado = padre.memoria.legado(padre.ciclo)
+    assert veces and SECCION_VECES in legado
+    hijo = _organismo(Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}), legado=legado)
+    assert _seccion(hijo).veces == veces
+    nieto = PesosActos(familiaridad=True)
+    nieto.veces[next(iter(veces))] = 1
+    nieto.heredar(legado)
+    assert nieto.veces[next(iter(veces))] == veces[next(iter(veces))] + 1
+    for sin in (("familiaridad",), ("aprender",), ("valores",)):
+        otro = _organismo(_con(Pasillo(largo=9, inicio=4, cosas={0: "lava", 8: "meta", 6: "roca"}), nucleo_sin=sin), legado=legado)
+        assert _seccion(otro).veces == {}, sin
+    sin_f = _organismo(_con(Pasillo(largo=9, inicio=4), nucleo_sin=("familiaridad",)), semilla=7)
+    sin_f.vivir(20)
+    assert SECCION_VECES not in sin_f.memoria.legado(sin_f.ciclo)
+
+
+def test_la_familiaridad_con_tasa_pasa_las_de_mas_veces():
+    from ida.core.memoria.valor_actos import SECCION_VECES
+    legado = {SECCION_VECES: [["a", [], 5], ["b", ["junto:x"], 1], ["c", [], 3], ["d", [], 0]]}
+    sec = PesosActos(familiaridad=True)
+    sec.heredar(legado, tasa=0.5)
+    assert sec.veces == {("a", ()): 5, ("c", ()): 3}
+
+
+def test_un_legado_sin_veces_se_carga_sin_error():
+    org = _organismo(Pasillo(largo=6, inicio=1, cosas={5: "meta"}), legado={SECCION: {"recorrer|sesgo": 0.1}})
+    assert _seccion(org).pesos == {"recorrer|sesgo": 0.1} and _seccion(org).veces == {}
+    org.vivir(5)
+
+
+def test_trazas_cortadas_tras_un_acto_que_no_era_el_de_mayor_q():
+    from types import SimpleNamespace
+    sec = PesosActos()
+    sec.pesos = {"a|sesgo": 1.0, "b|sesgo": 0.2}
+    assert sec.mayor_q("a", ["sesgo"], ["a", "b"]) and not sec.mayor_q("b", ["sesgo"], ["a", "b"])
+    assert sec.mayor_q("b", ["sesgo"], [])
+
+    def ctx(sin: Tuple[str, ...] = ()) -> Any:
+        return SimpleNamespace(perfil=dataclasses.replace(PERFIL_PASILLO, nucleo_sin=sin), onda=SimpleNamespace(notas={}),
+                               soma=SimpleNamespace(error_prediccion=lambda e: None))
+
+    sec.actos_previos = ["a", "b"]
+    assert ValorActos._fuera_de_politica(ctx(), sec, "b", ["sesgo"])
+    assert not ValorActos._fuera_de_politica(ctx(), sec, "a", ["sesgo"])
+    for sin in (("trazas",), ("aprender",)):
+        assert not ValorActos._fuera_de_politica(ctx(sin), sec, "b", ["sesgo"]), sin
+    sec.traza = {"a|sesgo": 0.5, "a|veo:x": 0.3}
+    ValorActos()._td(ctx(), sec, "b", ["sesgo"], 0.0, 0.0, cortar=True)
+    assert set(sec.traza) == {"b|sesgo"}
+    sec.traza = {"a|sesgo": 0.5}
+    ValorActos()._td(ctx(), sec, "b", ["sesgo"], 0.0, 0.0, cortar=False)
+    assert set(sec.traza) == {"a|sesgo", "b|sesgo"}

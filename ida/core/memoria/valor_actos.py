@@ -27,12 +27,26 @@ esfuerzo no cuenta para esto. Las demás cuentas
 se multiplican por ``OLVIDO_CANSANCIO``. Lo lee S2 (``ValorLlevado``): resta ``CANSANCIO`` por unidad y deja la novedad a
 la mitad.
 
-**Novedad.** Cuántas veces se ha hecho en esta vida cada acto con lo contiguo y lo que se lleva (el ``contexto`` del
-``Repertorio``). Lo lee S2. No se hereda ni entra en el error.
+**Trazas cortadas (W, encargo 76; Watkins, 1989).** Si el acto elegido no era el de mayor Q entre los que se ofrecían
+al elegirlo (con los rasgos y los pesos de ese momento), la traza anterior se borra antes de añadir la suya: lo que se
+hizo por curiosidad no se carga a la cadena de actos que llevó hasta ahí. Vale también para el acto que llevó al sueño
+(se juzga al dormirse y se corta al despertar) y para el último de la vida. Se apaga con «trazas» o con «aprender» en
+``Perfil.nucleo_sin``.
+
+**Novedad.** Cuántas veces se ha hecho cada acto con lo contiguo y lo que se lleva (el ``contexto`` del ``Repertorio``).
+Lo lee S2. No entra en el error.
+
+**Familiaridad heredada (F, encargo 76).** Las ``veces`` pasan en el legado (``SECCION_VECES``) y el hijo las suma a las
+suyas: lo que el linaje ya ha hecho mucho no le parece nuevo. Con ``tasa_herencia`` menor que 1 pasan las de más veces.
+Sigue a los pesos: con «valores» en ``Perfil.nucleo_sin`` tampoco se heredan. Se apaga con «familiaridad» o con
+«aprender». Debilidad conocida: los recuentos se suman sin límite entre generaciones, así que la curiosidad por lo
+conocido no se recupera aunque el mundo cambie; no se corrige ahora. Un legado sin ``SECCION_VECES`` (anterior al
+encargo 76) se hereda igual, sin veces.
 
 **Herencia.** Los pesos pasan al linaje aunque no estén demostrados (D23, excepción a la barrera del legado, solo para
 esta sección), con ``tasa_herencia`` (los de mayor valor absoluto). Con «valores» en ``Perfil.nucleo_sin`` no se
-heredan; con «aprender», no cambian.
+heredan; con «aprender», no cambian, y se apagan también F y W, que son experiencia. «aprender» no apaga el aprendizaje
+del peligro de S1, que tiene su propia ablación, «peligro», ni la defensa innata de S1 (B), que no se aprende.
 
 Rasgo del arquetipo que lo modula: ninguno (la apertura modula la novedad, en S2).
 """
@@ -46,6 +60,7 @@ from ida.nucleo.mundo import Perfil
 from ida.nucleo.pieza import Pieza
 
 SECCION = "valor_actos"
+SECCION_VECES = "valor_actos_veces"   # clave del legado con las veces (F, encargo 76)
 ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar")   # los que cobran el esfuerzo de moverse o tocar
 ACTOS_DE_DESPLAZARSE = ("recorrer", "ir", "alejarse")   # los que aliviar no salva del cansancio (encargo 70-C)
 
@@ -63,6 +78,16 @@ def impulso(perfil: Perfil, valores: Dict[str, float]) -> float:
     return float(total)
 
 
+def con_familiaridad(perfil: Perfil) -> bool:
+    """F (encargo 76): si las veces pasan al linaje. La apagan «familiaridad» y «aprender»."""
+    return not {"familiaridad", "aprender"} & set(perfil.nucleo_sin)
+
+
+def con_trazas_cortadas(perfil: Perfil) -> bool:
+    """W (encargo 76): si se corta la traza tras un acto que no era el de mayor Q. La apagan «trazas» y «aprender»."""
+    return not {"trazas", "aprender"} & set(perfil.nucleo_sin)
+
+
 def con_esfuerzo(perfil: Perfil) -> bool:
     """El coste de esfuerzo solo se cobra si ninguna necesidad del Perfil usa ``energia`` o ``descanso``."""
     return not any(c in ("energia", "descanso") for n in perfil.necesidades for c in n.constantes)
@@ -71,15 +96,20 @@ def con_esfuerzo(perfil: Perfil) -> bool:
 class PesosActos(Seccion):
     """La sección «valor_actos»: los pesos (heredables) y lo de esta vida (traza, cansancio, novedad, el latido previo)."""
 
-    def __init__(self, hereda: bool = True) -> None:
+    def __init__(self, hereda: bool = True, familiaridad: bool = False) -> None:
         self.pesos: Dict[str, float] = {}             # «acto|rasgo» -> peso
         self.hereda = hereda
+        self.familiaridad = familiaridad              # F: las veces pasan al linaje (encargo 76)
         self.traza: Dict[str, float] = {}
         self.cansancio: Dict[str, float] = {}         # acto -> cuenta de lo inútil
         self.veces: Dict[Tuple[str, Tuple[str, ...]], int] = {}   # (acto, contexto) -> veces en esta vida
         self.previo: Optional[Tuple[List[str], float, Any]] = None   # (rasgos, impulso, firma) del latido anterior
         # El acto que llevó al sueño, con lo de cuando se eligió (acto, rasgos, impulso, pasos): se aprende al despertar
         self.dormido_desde: Optional[Tuple[str, List[str], float, int]] = None
+        # W (encargo 76): los actos que se ofrecían en el latido anterior (para saber si el elegido era el de mayor Q) y
+        # si el acto que llevó al sueño no lo era
+        self.actos_previos: Optional[List[str]] = None
+        self.cortar_al_despertar = False
 
     @staticmethod
     def par(acto: str, rasgo: str) -> str:
@@ -91,15 +121,25 @@ class PesosActos(Seccion):
     def q(self, acto: str, rasgos: Sequence[str]) -> float:
         return sum(self.pesos.get(self.par(acto, r), 0.0) for r in rasgos)
 
+    def mayor_q(self, acto: str, rasgos: Sequence[str], actos: Sequence[str]) -> bool:
+        """W: si ``acto`` alcanza (salvo error numérico) el mayor Q entre ``actos``. Sin actos, sí."""
+        if not actos:
+            return True
+        return self.q(acto, rasgos) >= max(self.q(a, rasgos) for a in actos) - 1e-12
+
     def novedad(self, acto: str, contexto: Sequence[str]) -> int:
-        """Cuántas veces se ha hecho ``acto`` en esta vida con ese contexto (lo contiguo y lo que se lleva)."""
+        """Cuántas veces se ha hecho ``acto`` con ese contexto (lo contiguo y lo que se lleva): en esta vida y, con F, las
+        que heredó del linaje."""
         return self.veces.get((acto, tuple(contexto)), 0)
 
     def contar(self, acto: str, contexto: Sequence[str]) -> None:
         self.veces[(acto, tuple(contexto))] = self.novedad(acto, contexto) + 1
 
     def legado(self, ahora: int) -> Dict[str, Any]:
-        return {SECCION: dict(self.pesos)} if self.pesos else {}
+        salida: Dict[str, Any] = {SECCION: dict(self.pesos)} if self.pesos else {}
+        if self.familiaridad and self.veces:
+            salida[SECCION_VECES] = [[acto, list(ctx), int(n)] for (acto, ctx), n in sorted(self.veces.items()) if int(n) > 0]
+        return salida
 
     def heredar(self, legado: Dict[str, Any], tasa: float = 1.0) -> int:
         if not self.activa or not self.hereda:
@@ -109,7 +149,18 @@ class PesosActos(Seccion):
             k = math.ceil(max(0.0, tasa) * len(pesos))
             pesos = dict(sorted(pesos.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:k])
         self.pesos.update(pesos)
+        if self.familiaridad:
+            self._heredar_veces(legado.get(SECCION_VECES) or [], tasa)
         return len(pesos)
+
+    def _heredar_veces(self, brutos: Sequence[Any], tasa: float) -> None:
+        """F: suma a las suyas las veces del linaje; con ``tasa`` menor que 1, las de más veces."""
+        entradas = [((str(e[0]), tuple(str(x) for x in e[1])), int(e[2])) for e in brutos if int(e[2]) > 0]
+        if tasa < 1.0 and entradas:
+            k = math.ceil(max(0.0, tasa) * len(entradas))
+            entradas = sorted(entradas, key=lambda kv: (-kv[1], kv[0]))[:k]
+        for clave, cuenta in entradas:
+            self.veces[clave] = self.veces.get(clave, 0) + cuenta
 
 
 def contexto(rasgos: Sequence[str]) -> Tuple[str, ...]:
@@ -128,7 +179,7 @@ class ValorActos(Componente):
     OLVIDO_CANSANCIO = 0.9
 
     def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
-        return SECCION, PesosActos(hereda="valores" not in perfil.nucleo_sin)
+        return SECCION, PesosActos(hereda="valores" not in perfil.nucleo_sin, familiaridad=con_familiaridad(perfil))
 
     def _seccion(self, ctx: Contexto) -> Optional[PesosActos]:
         if not ctx.memoria.tiene_seccion(SECCION):
@@ -156,7 +207,16 @@ class ValorActos(Componente):
     def _pasos(accion: Pieza) -> int:
         return len(accion.carga.get("primitivas") or [])
 
-    def _td(self, ctx: Contexto, sec: PesosActos, acto: str, rasgos: List[str], r: float, siguiente: float) -> float:
+    @staticmethod
+    def _fuera_de_politica(ctx: Contexto, sec: PesosActos, acto: str, rasgos: List[str]) -> bool:
+        """W: si hay que cortar la traza antes de aprender ``acto``: no era el de mayor Q entre los que se ofrecían al
+        elegirlo (los pesos no cambian entre la elección y el aprendizaje)."""
+        return con_trazas_cortadas(ctx.perfil) and not sec.mayor_q(acto, rasgos, sec.actos_previos or [])
+
+    def _td(self, ctx: Contexto, sec: PesosActos, acto: str, rasgos: List[str], r: float, siguiente: float,
+            cortar: bool = False) -> float:
+        if cortar:
+            sec.traza.clear()   # W: la traza anterior no se carga con lo hecho fuera de política
         q = sec.q(acto, rasgos)
         for x in rasgos:
             sec.traza[sec.par(acto, x)] = 1.0
@@ -185,8 +245,10 @@ class ValorActos(Componente):
         if ctx.soma.dormido or sec.dormido_desde is not None:
             if self._sueño(ctx, sec, previa, acto, rasgos, ahora, rep.carga["actos"]):
                 sec.previo = (rasgos, ahora, rep.carga["firma"])
+                sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
                 return
         if sec.previo is not None and previa is not None and acto is not None:
+            cortar = self._fuera_de_politica(ctx, sec, acto, sec.previo[0])
             rasgos_antes, impulso_antes, firma_antes = sec.previo
             sec.contar(acto, contexto(rasgos_antes))
             alivia = impulso_antes - ahora > 1e-9 and tipo_de_acto(acto) not in ACTOS_DE_DESPLAZARSE
@@ -197,8 +259,9 @@ class ValorActos(Componente):
                     sec.cansancio[otro] *= self.OLVIDO_CANSANCIO
             r = impulso_antes - ahora - self.esfuerzo(ctx.perfil, acto, self._pasos(previa))
             siguiente = max((sec.q(a["clave"], rasgos) for a in rep.carga["actos"]), default=0.0)
-            self._td(ctx, sec, acto, rasgos_antes, r, siguiente)
+            self._td(ctx, sec, acto, rasgos_antes, r, siguiente, cortar)
         sec.previo = (rasgos, ahora, rep.carga["firma"])
+        sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
 
     def _sueño(self, ctx: Contexto, sec: PesosActos, previa: Optional[Pieza], acto: Optional[str], rasgos: List[str],
                ahora: float, actos: List[Dict[str, Any]]) -> bool:
@@ -208,6 +271,7 @@ class ValorActos(Componente):
         if ctx.soma.dormido:
             if sec.dormido_desde is None and sec.previo is not None and previa is not None and acto is not None:
                 sec.dormido_desde = (acto, sec.previo[0], sec.previo[1], self._pasos(previa))
+                sec.cortar_al_despertar = self._fuera_de_politica(ctx, sec, acto, sec.previo[0])
             return sec.dormido_desde is not None
         if sec.dormido_desde is None or acto is not None:   # despierto y ya con un acto propio: nada pendiente
             sec.dormido_desde = None
@@ -216,7 +280,8 @@ class ValorActos(Componente):
         sec.dormido_desde = None
         r = impulso_s - ahora - self.esfuerzo(ctx.perfil, acto_s, pasos_s)
         siguiente = max((sec.q(a["clave"], rasgos) for a in actos), default=0.0)
-        self._td(ctx, sec, acto_s, rasgos_s, r, siguiente)
+        self._td(ctx, sec, acto_s, rasgos_s, r, siguiente, sec.cortar_al_despertar)
+        sec.cortar_al_despertar = False
         return True
 
     def aprender_ultimo(self, ctx: Contexto) -> None:
@@ -225,9 +290,13 @@ class ValorActos(Componente):
         sec = self._seccion(ctx)
         accion = ctx.onda.ef("Accion").get("Accion")
         acto = self._acto(accion)
+        cortar = False
         if sec is not None and sec.dormido_desde is not None and accion is not None and acto is None:
             acto, rasgos_s, impulso_s, _ = sec.dormido_desde   # la vida acaba dormida: se aprende el acto que llevó al sueño
             sec.previo, sec.dormido_desde = (rasgos_s, impulso_s, None), None
+            cortar, sec.cortar_al_despertar = sec.cortar_al_despertar, False
+        elif sec is not None and sec.previo is not None and accion is not None and acto is not None:
+            cortar = self._fuera_de_politica(ctx, sec, acto, sec.previo[0])
         if sec is None or sec.previo is None or accion is None or acto is None:
             return
         rasgos_antes, impulso_antes, _ = sec.previo
@@ -238,5 +307,5 @@ class ValorActos(Componente):
         if not ctx.soma.esta_vivo:
             valores["vitalidad"] = 0.0
         r = impulso_antes - impulso(ctx.perfil, valores) - self.esfuerzo(ctx.perfil, acto, self._pasos(accion))
-        self._td(ctx, sec, acto, rasgos_antes, r, 0.0)
+        self._td(ctx, sec, acto, rasgos_antes, r, 0.0, cortar)
         sec.previo = None
