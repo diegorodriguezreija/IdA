@@ -7,7 +7,7 @@ su objetivo y su clase, listos para el Motor:
 
 - **recorrer**, siempre: un paso hacia la casilla libre no pisada más cercana que toque alguna casilla nunca vista (si no
   queda ninguna, hacia la no pisada más cercana) el 80 % de las veces (``RECORRER_NUEVO``); el resto, a una casilla
-  vecina al azar que no sepa intransitable (encargo 78). La curiosidad busca información, no movimiento (encargo 70);
+  vecina al azar. La curiosidad busca información, no movimiento (encargo 70);
 - **ir hacia** cada clase de cosa percibida o recordada en esta vida: un paso del camino más corto;
 - **alejarse** de cada clase con el rasgo ``agente``;
 - **tocar**, y los actos del cuerpo sobre una cosa (coger, usar, abrir, golpear: los que el Motor sabe hacer con las
@@ -170,26 +170,14 @@ class Repertorio(Componente):
             return {}
         return dict(getattr(ctx.memoria.seccion(SECCION_PELIGRO), "dano", {}) or {})
 
-    def sabe_intransitable(self, p: Pos) -> bool:
-        """Encargo 78: una casilla vista que el cuerpo sabe que no se pisa: terreno por el que el mundo no ofrece lugar, o
-        bloqueada. Las desconocidas y las que tienen una cosa recordada no lo son (no se veta explorar ni empujar)."""
-        return p in self.mapa and p not in self.cosas and (self.mapa[p] not in self.pasables or p in self.bloqueadas)
-
     def _al_azar(self, ctx: Contexto, aqui: Pos) -> Pos:
-        """Una casilla vecina al azar. Si es de una clase inmóvil peligrosa (``malas``) o el cuerpo la sabe intransitable
-        (encargo 78, ``sabe_intransitable``), otra que no sea ninguna de las dos; si no queda ninguna, como antes: otra
-        que no sea peligrosa, o la misma."""
+        """Una casilla vecina al azar; si es de una clase inmóvil peligrosa (``malas``), otra que no lo sea."""
         d = ctx.azar.eleccion(DIRECCIONES)
         p = (aqui[0] + d[0], aqui[1] + d[1])
-        if p in self.malas or self.sabe_intransitable(p):
-            vecinas = [(aqui[0] + e[0], aqui[1] + e[1]) for e in DIRECCIONES]
-            buenas = [q for q in vecinas if q not in self.malas and not self.sabe_intransitable(q)]
-            if buenas:
-                p = ctx.azar.eleccion(buenas)
-            elif p in self.malas:
-                otras = [q for q in vecinas if q not in self.malas]
-                if otras:
-                    p = ctx.azar.eleccion(otras)
+        if p in self.malas:
+            otras = [q for q in ((aqui[0] + e[0], aqui[1] + e[1]) for e in DIRECCIONES) if q not in self.malas]
+            if otras:
+                p = ctx.azar.eleccion(otras)
         return p
 
     def sabe_libre(self, p: Pos) -> bool:
