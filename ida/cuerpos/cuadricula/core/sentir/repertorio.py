@@ -14,8 +14,10 @@ su objetivo y su clase, listos para el Motor:
   primitivas del mundo, ``MotorCuadricula.actos_sobre_cosa``), por cada clase contigua; **coger** lo que hay debajo
   del cuerpo si el cuerpo puede (locomoción directa);
 - **comer** cada clase contigua, si el mundo tiene ese verbo, sin filtrar por si alimenta (encargo 70);
-- **soltar**, si lleva algo; **esperar** y **dormir**, si el mundo tiene esa acción. Dormido, el Tribunal sigue el ciclo
-  de sueño del Core (encargo 70).
+- **soltar**, si lleva algo; con un cuerpo de giro (encargo 77), solo si sabe de una casilla contigua libre a la que
+  girarse y soltar quepa en una Actuación, y con ella de destino (``datos["destino"]``; ``donde_soltar``);
+  **esperar** y **dormir**, si el mundo tiene esa acción. Dormido, el Tribunal sigue el ciclo de sueño del Core
+  (encargo 70).
 
 Un acto se ofrece solo si el mundo tiene su verbo. Su clave (``clave``, p. ej. «ir:llave») es lo que se valora; la
 posición nunca entra en ella.
@@ -178,6 +180,26 @@ class Repertorio(Componente):
                 p = ctx.azar.eleccion(otras)
         return p
 
+    def sabe_libre(self, p: Pos) -> bool:
+        """Encargo 77: una casilla que el cuerpo sabe libre: vista alguna vez, de una clase por la que el mundo ofrece
+        lugar, no bloqueada, sin cosa recordada y sin peligro conocido (``malas``)."""
+        return (p in self.mapa and self.mapa[p] in self.pasables and p not in self.bloqueadas and p not in self.cosas
+                and p not in self.malas)
+
+    def donde_soltar(self, aqui: Pos, cara: Optional[Pos]) -> Optional[Pos]:
+        """Encargo 77 (habilidad del cuerpo, no aprendida): la casilla contigua donde soltar lo que se lleva con un cuerpo
+        de giro. Entre las que sabe libres y a las que girarse y soltar cabe en una Actuación, la que pide menos giros;
+        a igualdad, delante, derecha, izquierda, detrás (en el marco del cuerpo: no gasta azar). None si no hay ninguna."""
+        if cara is None or self.motor is None:
+            return None
+        orden = [cara, (-cara[1], cara[0]), (cara[1], -cara[0]), (-cara[0], -cara[1])]   # delante, derecha, izquierda, detrás
+        validas = [d for d in orden if self.sabe_libre((aqui[0] + d[0], aqui[1] + d[1]))
+                   and self.motor.cabe_en_un_acto(cara, d)]   # type: ignore[attr-defined]
+        if not validas:
+            return None
+        d = min(validas, key=lambda e: len(self.motor.giros(cara, e)))   # type: ignore[union-attr, attr-defined]
+        return (aqui[0] + d[0], aqui[1] + d[1])
+
     # --- la pieza ----------------------------------------------------------------------------------------------------
     def reactiva(self, ctx: Contexto) -> None:
         yo = ctx.onda.ev("Propiocepcion").get("yo")
@@ -246,7 +268,11 @@ class Repertorio(Componente):
                 ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, destino=donde, datos=datos)
         if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
             ofrecer(f"coger:{bajo}", Verbo.COGER, _id(bajo, aqui), bajo)
-        if llevo:
+        if llevo and self.motor is not None and getattr(self.motor, "suelta_donde_mira", False):
+            sitio = self.donde_soltar(aqui, _par(cuerpo.get("orientacion")))
+            if sitio is not None:   # encargo 77: con giro, solo si sabe de una casilla libre a su alcance
+                ofrecer("soltar", Verbo.SOLTAR, "", destino=sitio, datos={"destino": list(sitio)})
+        elif llevo:
             ofrecer("soltar", Verbo.SOLTAR, "")
         ofrecer("esperar", Verbo.ESPERAR, "")
         ofrecer("dormir", Verbo.DORMIR, "")   # encargo 70; dormido, sigue el ciclo de sueño del Core
