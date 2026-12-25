@@ -1,0 +1,21 @@
+{
+ "fecha": "2026-12-25",
+ "tarea": "MiniHack-Room-Monster-15x15-v0",
+ "semilla": 42,
+ "linajes": 24,
+ "vidas": 100,
+ "plazo": 40.0,
+ "sin": [],
+ "comando": "python -m herramientas.exito_linajes --tarea MiniHack-Room-Monster-15x15-v0 --linajes 24 --vidas 100 --semilla 42 --dir /home/diego/tmp/e78_rm_antes --destino /home/diego/tmp/e78_rm_antes_dest",
+ "ejecucion": {
+  "commit": "d8944a5e2675059c8971f566fca96550e693f26a",
+  "arbol_limpio": true,
+  "versiones": {
+   "python": "3.12.16",
+   "minihack": "1.0.2",
+   "nle": "1.3.0",
+   "minigrid": "3.3.0",
+   "gymnasium": "1.2.0"
+  }
+ }
+}
