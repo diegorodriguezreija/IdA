@@ -1,0 +1,23 @@
+=== VEREDICTO: ACEPTA (hito2, vuelta 2, tipo=mejora) ===
+Motivo: Mejora significativa (IC 95 % > 0 y positiva en cada grupo).
+Hipótesis: Heredar lo ya conocido, cortar las trazas tras un desvio y la defensa innata suben Room-Monster sin danar lo demas
+Espera: Room-Monster 77-83 y entre 11 y 17 puntos sobre sin aprender; LavaGapS7, KeyRoom y DoorKey 90 o mas; UnlockPickup 85 o mas; la pradera cumple si se mide. Cerca de un 45 % de alcanzar el hito
+
+Tarea | G31 | G32 | Total (IC 95 %) | <=25%
+--- | --- | --- | --- | ---
+MiniHack-KeyRoom-S5-v0 | 99.8% | 99.7% | 99.8% [99.5; 100.0] | 0/60
+MiniGrid-DoorKey-8x8-v0 | 100.0% | 100.0% | 100.0% [100.0; 100.0] | 0/60
+MiniGrid-UnlockPickup-v0 | 93.3% | 93.3% | 93.3% [91.8; 94.9] | 0/60
+MiniGrid-LavaGapS7-v0 | 100.0% | 100.0% | 100.0% [100.0; 100.0] | 0/60
+MiniHack-Room-Monster-15x15-v0 | 79.8% | 82.0% | 80.9% [76.5; 85.3] | 1/60
+
+Diferencia en hito2: +8.5 [+5.5; +11.4] (G31=+9.1, G32=+7.8)
+
+Ablaciones:
+- sin_aprender (MiniHack-Room-Monster-15x15-v0): completo 80.9% vs sin_aprender 67.4% (diff +13.5, req >= 15.0)
+
+Peor tarea (MiniHack-Room-Monster-15x15-v0, 3 últimas vidas fallidas del linaje de orientación semilla 33):
+  - vida 45: causa=muerte, más repetido=MOVER(celda_35_17), últimos 5=[MOVER(celda_36_17), MOVER(celda_37_17), COMER(escalera_arriba_37_16), MOVER(celda_37_14), MOVER(celda_36_14)]
+  - vida 53: causa=muerte, más repetido=MOVER(celda_43_9), últimos 5=[MOVER(celda_46_9), MOVER(monstruo_45_9), MOVER(celda_45_9), MOVER(celda_46_10), MOVER(celda_45_10)]
+  - vida 59: causa=muerte, más repetido=MOVER(celda_37_9), últimos 5=[MOVER(celda_46_9), MOVER(celda_46_8), MOVER(monstruo_45_8), MOVER(celda_46_7), MOVER(monstruo_46_8)]
+salida 0
