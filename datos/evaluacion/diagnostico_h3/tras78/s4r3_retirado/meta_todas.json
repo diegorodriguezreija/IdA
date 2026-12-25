@@ -1,0 +1,19 @@
+{
+ "fecha": "2026-12-25",
+ "semilla": 45,
+ "linajes": 20,
+ "vidas": 100,
+ "plazo": 40.0,
+ "sin": [],
+ "comando": "python -m herramientas.diagnostico_h3 --procesos 1 --semilla 45 --linajes 20 --vidas 100 --tareas MiniGrid-KeyCorridorS4R3-v0 --dir C:/Users/aline/Documents/diego/IdA/tmp/tras78/s4r3_retirado --destino C:/Users/aline/Documents/diego/IdA/tmp/tras78/s4r3_retirado_dest",
+ "ejecucion": {
+  "commit": "8b48ae5cf3590cf05027acafbd3ee71d6a279c33",
+  "arbol_limpio": true,
+  "versiones": {
+   "python": "3.15.2",
+   "minigrid": "3.3.0",
+   "gymnasium": "1.4.0"
+  }
+ },
+ "commit": "8b48ae5cf3590cf05027acafbd3ee71d6a279c33"
+}
