@@ -1,0 +1,19 @@
+{
+ "fecha": "2026-12-25",
+ "semilla": 42,
+ "linajes": 20,
+ "vidas": 100,
+ "plazo": 40.0,
+ "sin": [],
+ "comando": "python -m herramientas.diagnostico_h3 --procesos 1 --semilla 42 --linajes 20 --vidas 100 --tareas MiniGrid-UnlockPickup-v0 --dir C:/Users/aline/Documents/diego/IdA/tmp/diagnostico_h3/e77_unlock_antes --destino datos/evaluacion/diagnostico_h3/encargo77/unlock_antes",
+ "ejecucion": {
+  "commit": "e01c4f4f30f26f8382d7ea4f64d2ad7576da9ff6",
+  "arbol_limpio": true,
+  "versiones": {
+   "python": "3.15.2",
+   "minigrid": "3.3.0",
+   "gymnasium": "1.4.0"
+  }
+ },
+ "commit": "e01c4f4f30f26f8382d7ea4f64d2ad7576da9ff6"
+}
