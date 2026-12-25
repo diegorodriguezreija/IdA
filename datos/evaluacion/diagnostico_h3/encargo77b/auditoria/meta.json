@@ -1,0 +1,17 @@
+{
+ "fecha": "2026-12-25",
+ "semilla": 42,
+ "linajes": 4,
+ "vidas": 40,
+ "plazo": 40.0,
+ "comando": "python -m herramientas.auditoria_cuerpo --dir C:/Users/aline/Documents/diego/IdA/tmp/auditoria_cuerpo_e77b --destino datos/evaluacion/diagnostico_h3/encargo77b/auditoria",
+ "ejecucion": {
+  "commit": "acdb95b9a9f79b8487c90a41735d888b8eabc600",
+  "arbol_limpio": true,
+  "versiones": {
+   "python": "3.15.2",
+   "minigrid": "3.3.0",
+   "gymnasium": "1.4.0"
+  }
+ }
+}

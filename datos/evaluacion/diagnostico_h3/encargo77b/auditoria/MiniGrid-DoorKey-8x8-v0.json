@@ -1,0 +1,1847 @@
+{
+ "tarea": "MiniGrid-DoorKey-8x8-v0",
+ "linajes": 4,
+ "vidas": 40,
+ "semilla": 42,
+ "latidos_cortados": 0,
+ "actos": {
+  "recorrer": {
+   "verbo": "MOVER",
+   "elegido": 2145,
+   "ocurre": 1902,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 243,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 1,
+      "objetivo": "celda_1_0",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 28,
+      "objetivo": "celda_2_6",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 176,
+      "objetivo": "celda_0_4",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "ir:puerta_con_llave": {
+   "verbo": "MOVER",
+   "elegido": 1667,
+   "ocurre": 1278,
+   "esperar": 0,
+   "fin": 1,
+   "a": 0,
+   "b": 60,
+   "c": 328,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 23,
+      "objetivo": "celda_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 42,
+      "objetivo": "celda_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 73,
+      "objetivo": "celda_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ],
+    "b": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 4,
+      "latido": 2,
+      "objetivo": "celda_0_1",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 4,
+      "latido": 9,
+      "objetivo": "celda_-1_-1",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 4,
+      "latido": 38,
+      "objetivo": "celda_1_0",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "ir:llave": {
+   "verbo": "MOVER",
+   "elegido": 1078,
+   "ocurre": 741,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 1,
+   "c": 336,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 5,
+      "objetivo": "celda_1_1",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 32,
+      "objetivo": "celda_2_3",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 58,
+      "objetivo": "celda_0_4",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ],
+    "b": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 4,
+      "latido": 5,
+      "objetivo": "celda_1_-1",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "coger:llave": {
+   "verbo": "COGER",
+   "elegido": 1260,
+   "ocurre": 1260,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  },
+  "tocar:puerta_con_llave": {
+   "verbo": "MOVER",
+   "elegido": 215,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 215,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 7,
+      "objetivo": "puerta_con_llave_1_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 25,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 41,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "coger:puerta_con_llave": {
+   "verbo": "COGER",
+   "elegido": 238,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 238,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 8,
+      "objetivo": "puerta_con_llave_1_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 26,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 47,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "usar:puerta_con_llave": {
+   "verbo": "USAR",
+   "elegido": 398,
+   "ocurre": 159,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 239,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 22,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 48,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 83,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "soltar": {
+   "verbo": "SOLTAR",
+   "elegido": 1125,
+   "ocurre": 1125,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  },
+  "ir:meta": {
+   "verbo": "MOVER",
+   "elegido": 919,
+   "ocurre": 894,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 25,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 14,
+      "latido": 14,
+      "objetivo": "celda_4_-1",
+      "clase": "meta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 14,
+      "latido": 18,
+      "objetivo": "celda_4_-1",
+      "clase": "meta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 14,
+      "latido": 23,
+      "objetivo": "celda_2_-1",
+      "clase": "meta",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "ir:puerta": {
+   "verbo": "MOVER",
+   "elegido": 132,
+   "ocurre": 108,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 1,
+   "c": 23,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 30,
+      "objetivo": "celda_1_4",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 41,
+      "objetivo": "celda_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 14,
+      "latido": 20,
+      "objetivo": "celda_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ],
+    "b": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 4,
+      "vida": 37,
+      "latido": 13,
+      "objetivo": "celda_1_-2",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "pared",
+       "color": "grey",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "coger:puerta": {
+   "verbo": "COGER",
+   "elegido": 28,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 28,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 17,
+      "objetivo": "puerta_1_4",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "abierta"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "abierta"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 353,
+      "objetivo": "puerta_3_4",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "abierta"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "abierta"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 46,
+      "objetivo": "puerta_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "pickup"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "tocar:puerta": {
+   "verbo": "MOVER",
+   "elegido": 37,
+   "ocurre": 14,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 23,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 29,
+      "objetivo": "puerta_1_4",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 40,
+      "objetivo": "puerta_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 50,
+      "objetivo": "puerta_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "comer:puerta": {
+   "verbo": "COMER",
+   "elegido": 31,
+   "ocurre": 16,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 15,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 45,
+      "objetivo": "puerta_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 14,
+      "latido": 26,
+      "objetivo": "puerta_2_-1",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 18,
+      "latido": 21,
+      "objetivo": "puerta_1_-3",
+      "clase": "puerta",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "delante_despues": {
+       "clase": "puerta",
+       "color": "yellow",
+       "estado": "cerrada"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "usar:puerta": {
+   "verbo": "USAR",
+   "elegido": 25,
+   "ocurre": 25,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  },
+  "usar:meta": {
+   "verbo": "USAR",
+   "elegido": 2,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 2,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 34,
+      "objetivo": "meta_5_5",
+      "clase": "meta",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "meta",
+       "color": "green",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "meta",
+       "color": "green",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 351,
+      "objetivo": "meta_5_5",
+      "clase": "meta",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "meta",
+       "color": "green",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "meta",
+       "color": "green",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "comer:llave": {
+   "verbo": "COMER",
+   "elegido": 274,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 274,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 2,
+      "objetivo": "llave_1_1",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 12,
+      "objetivo": "llave_0_2",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 34,
+      "objetivo": "llave_2_3",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "tocar:llave": {
+   "verbo": "MOVER",
+   "elegido": 264,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 264,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 6,
+      "objetivo": "llave_1_1",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 37,
+      "objetivo": "llave_2_3",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 90,
+      "objetivo": "llave_1_5",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "usar:llave": {
+   "verbo": "USAR",
+   "elegido": 255,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 255,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 11,
+      "objetivo": "llave_0_2",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 40,
+      "objetivo": "llave_2_3",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 55,
+      "objetivo": "llave_0_4",
+      "clase": "llave",
+      "datos": {},
+      "primitivas": [
+       "left",
+       "toggle"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "delante_despues": {
+       "clase": "llave",
+       "color": "yellow",
+       "estado": null
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "comer:puerta_con_llave": {
+   "verbo": "COMER",
+   "elegido": 220,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 220,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 24,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 33,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 0.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     },
+     {
+      "mundo": "MiniGrid-DoorKey-8x8-v0",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 50,
+      "objetivo": "puerta_con_llave_3_4",
+      "clase": "puerta_con_llave",
+      "datos": {},
+      "primitivas": [
+       "right",
+       "forward"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": null,
+      "delante_antes": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "delante_despues": {
+       "clase": "puerta_con_llave",
+       "color": "yellow",
+       "estado": "con_llave"
+      },
+      "inventario_antes": {
+       "llave": 1.0,
+       "bola": 0.0,
+       "caja": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "tocar:meta": {
+   "verbo": "MOVER",
+   "elegido": 41,
+   "ocurre": 41,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  },
+  "comer:meta": {
+   "verbo": "COMER",
+   "elegido": 39,
+   "ocurre": 39,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  }
+ }
+}

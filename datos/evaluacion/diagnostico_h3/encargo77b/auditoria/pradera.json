@@ -1,0 +1,1871 @@
+{
+ "tarea": "pradera",
+ "linajes": 4,
+ "vidas": 40,
+ "semilla": 42,
+ "latidos_cortados": 0,
+ "actos": {
+  "esperar": {
+   "verbo": "ESPERAR",
+   "elegido": 2251,
+   "ocurre": 0,
+   "esperar": 2251,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "b_mundo_dormido": 0,
+   "ejemplos": {}
+  },
+  "recorrer": {
+   "verbo": "MOVER",
+   "elegido": 23494,
+   "ocurre": 22517,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 977,
+   "c": 0,
+   "b_mundo_dormido": 412,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 203,
+      "objetivo": "celda_-21_15",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 204,
+      "objetivo": "celda_-21_15",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 209,
+      "objetivo": "celda_-21_15",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "dormir": {
+   "verbo": "DORMIR",
+   "elegido": 3419,
+   "ocurre": 1597,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 1822,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 3,
+      "objetivo": "",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "sleep"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 21,
+      "objetivo": "",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "sleep"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 6,
+      "objetivo": "",
+      "clase": "",
+      "datos": {},
+      "primitivas": [
+       "sleep"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "ir:lobo": {
+   "verbo": "MOVER",
+   "elegido": 189,
+   "ocurre": 157,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 22,
+   "c": 10,
+   "b_mundo_dormido": 18,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 18,
+      "objetivo": "celda_1_-1",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 20,
+      "latido": 28,
+      "objetivo": "celda_-11_1",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 2,
+      "latido": 27,
+      "objetivo": "celda_8_5",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 12,
+      "latido": 211,
+      "objetivo": "celda_44_23",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arida"
+      },
+      "delante_despues": {
+       "clase": "arida"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 12,
+      "latido": 262,
+      "objetivo": "celda_42_19",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arida"
+      },
+      "delante_despues": {
+       "clase": "arida"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 1,
+      "latido": 89,
+      "objetivo": "celda_9_12",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_33"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_33"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "alejarse:lobo": {
+   "verbo": "MOVER",
+   "elegido": 534,
+   "ocurre": 517,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 17,
+   "c": 0,
+   "b_mundo_dormido": 16,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 1,
+      "latido": 376,
+      "objetivo": "celda_-6_19",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 1,
+      "latido": 379,
+      "objetivo": "celda_-5_18",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 1,
+      "latido": 387,
+      "objetivo": "celda_-6_19",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "tocar:lobo": {
+   "verbo": "MOVER",
+   "elegido": 8,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 0,
+   "c": 8,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 15,
+      "objetivo": "lobo_2_-1",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 20,
+      "latido": 33,
+      "objetivo": "lobo_-11_-1",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 2,
+      "latido": 23,
+      "objetivo": "lobo_7_5",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "comer:lobo": {
+   "verbo": "COMER",
+   "elegido": 13,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 3,
+   "a": 0,
+   "b": 0,
+   "c": 10,
+   "b_mundo_dormido": 0,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 16,
+      "objetivo": "lobo_2_-1",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 20,
+      "latido": 31,
+      "objetivo": "lobo_-11_0",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_down",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 31,
+      "latido": 198,
+      "objetivo": "lobo_3_6",
+      "clase": "lobo",
+      "datos": {},
+      "primitivas": [
+       "move_down",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "lobo",
+       "id": "lobo_3"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_3"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "ir:rio": {
+   "verbo": "MOVER",
+   "elegido": 9739,
+   "ocurre": 7521,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 155,
+   "c": 2063,
+   "b_mundo_dormido": 126,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 1,
+      "latido": 26,
+      "objetivo": "celda_-2_1",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "lobo",
+       "id": "lobo_1"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 17,
+      "latido": 147,
+      "objetivo": "celda_-9_-6",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_69"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_67"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 17,
+      "latido": 172,
+      "objetivo": "celda_-9_-6",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_67"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_67"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 275,
+      "objetivo": "celda_-22_25",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 279,
+      "objetivo": "celda_-22_25",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 293,
+      "objetivo": "celda_-23_26",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "ir:arbusto_con_bayas": {
+   "verbo": "MOVER",
+   "elegido": 11423,
+   "ocurre": 9425,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 222,
+   "c": 1776,
+   "b_mundo_dormido": 174,
+   "ejemplos": {
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 206,
+      "objetivo": "celda_-21_13",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 210,
+      "objetivo": "celda_-22_14",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 5,
+      "latido": 58,
+      "objetivo": "celda_20_22",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": null,
+      "delante_despues": null,
+      "inventario_antes": {}
+     }
+    ],
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 230,
+      "objetivo": "celda_-23_21",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 243,
+      "objetivo": "celda_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 255,
+      "objetivo": "celda_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "tocar:arbusto_con_bayas": {
+   "verbo": "MOVER",
+   "elegido": 357,
+   "ocurre": 1,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 4,
+   "c": 352,
+   "b_mundo_dormido": 4,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 228,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 245,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 249,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 3,
+      "vida": 17,
+      "latido": 194,
+      "objetivo": "arbusto_con_bayas_4_2",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 3,
+      "vida": 17,
+      "latido": 199,
+      "objetivo": "arbusto_con_bayas_4_2",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 4,
+      "vida": 21,
+      "latido": 251,
+      "objetivo": "arbusto_con_bayas_31_4",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "comer:arbusto_con_bayas": {
+   "verbo": "COMER",
+   "elegido": 3361,
+   "ocurre": 1731,
+   "esperar": 0,
+   "fin": 1,
+   "a": 0,
+   "b": 2,
+   "c": 1627,
+   "b_mundo_dormido": 2,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 244,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 252,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 257,
+      "objetivo": "arbusto_con_bayas_-23_20",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_17"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 3,
+      "vida": 17,
+      "latido": 198,
+      "objetivo": "arbusto_con_bayas_4_2",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_down",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 4,
+      "vida": 21,
+      "latido": 250,
+      "objetivo": "arbusto_con_bayas_31_4",
+      "clase": "arbusto_con_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "ir:arbusto_sin_bayas": {
+   "verbo": "MOVER",
+   "elegido": 1733,
+   "ocurre": 1315,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 90,
+   "c": 328,
+   "b_mundo_dormido": 86,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 237,
+      "objetivo": "celda_-23_21",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 259,
+      "objetivo": "celda_-23_21",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 269,
+      "objetivo": "celda_-23_21",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 280,
+      "objetivo": "celda_-23_24",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 281,
+      "objetivo": "celda_-23_24",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 285,
+      "objetivo": "celda_-23_24",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "tocar:arbusto_sin_bayas": {
+   "verbo": "MOVER",
+   "elegido": 44,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 11,
+   "c": 33,
+   "b_mundo_dormido": 11,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 238,
+      "objetivo": "arbusto_sin_bayas_-23_21",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 37,
+      "latido": 281,
+      "objetivo": "arbusto_sin_bayas_0_-1",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_89"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_89"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 3,
+      "vida": 1,
+      "latido": 225,
+      "objetivo": "arbusto_sin_bayas_11_16",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_4"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_4"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 13,
+      "latido": 233,
+      "objetivo": "arbusto_sin_bayas_-8_6",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 13,
+      "latido": 235,
+      "objetivo": "arbusto_sin_bayas_-8_6",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 37,
+      "latido": 177,
+      "objetivo": "arbusto_sin_bayas_0_-1",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "llanura"
+      },
+      "delante_despues": {
+       "clase": "llanura"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "comer:arbusto_sin_bayas": {
+   "verbo": "COMER",
+   "elegido": 47,
+   "ocurre": 4,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 7,
+   "c": 36,
+   "b_mundo_dormido": 7,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 239,
+      "objetivo": "arbusto_sin_bayas_-23_21",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_16"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 6,
+      "latido": 255,
+      "objetivo": "arbusto_sin_bayas_-18_3",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_up",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_29"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_29"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 37,
+      "latido": 273,
+      "objetivo": "arbusto_sin_bayas_0_-1",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_89"
+      },
+      "delante_despues": {
+       "clase": "arbusto_sin_bayas",
+       "id": "arbusto_89"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 13,
+      "latido": 230,
+      "objetivo": "arbusto_sin_bayas_-8_6",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 13,
+      "latido": 239,
+      "objetivo": "arbusto_sin_bayas_-8_6",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 13,
+      "latido": 240,
+      "objetivo": "arbusto_sin_bayas_-8_6",
+      "clase": "arbusto_sin_bayas",
+      "datos": {},
+      "primitivas": [
+       "move_left",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_91"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "comer:rio": {
+   "verbo": "COMER",
+   "elegido": 4176,
+   "ocurre": 2120,
+   "esperar": 0,
+   "fin": 2,
+   "a": 0,
+   "b": 2,
+   "c": 2052,
+   "b_mundo_dormido": 2,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 284,
+      "objetivo": "rio_-23_26",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "do"
+      ],
+      "avance": null,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 326,
+      "objetivo": "rio_-21_24",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 331,
+      "objetivo": "rio_-21_24",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 38,
+      "latido": 906,
+      "objetivo": "rio_16_-7",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "orilla"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 4,
+      "vida": 24,
+      "latido": 259,
+      "objetivo": "rio_-1_-20",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left",
+       "do"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_57"
+      },
+      "delante_despues": {
+       "clase": "arbusto_con_bayas",
+       "id": "arbusto_57"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  },
+  "tocar:rio": {
+   "verbo": "MOVER",
+   "elegido": 35,
+   "ocurre": 0,
+   "esperar": 0,
+   "fin": 0,
+   "a": 0,
+   "b": 10,
+   "c": 25,
+   "b_mundo_dormido": 10,
+   "ejemplos": {
+    "c": [
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 277,
+      "objetivo": "rio_-23_26",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 282,
+      "objetivo": "rio_-23_26",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_down"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 1,
+      "vida": 2,
+      "latido": 332,
+      "objetivo": "rio_-20_23",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_right"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": false,
+      "delante_antes": {
+       "clase": "rio"
+      },
+      "delante_despues": {
+       "clase": "rio"
+      },
+      "inventario_antes": {}
+     }
+    ],
+    "b": [
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 38,
+      "latido": 890,
+      "objetivo": "rio_16_-7",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "orilla"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 38,
+      "latido": 895,
+      "objetivo": "rio_16_-7",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "orilla"
+      },
+      "inventario_antes": {}
+     },
+     {
+      "mundo": "pradera",
+      "linaje": 2,
+      "vida": 38,
+      "latido": 897,
+      "objetivo": "rio_16_-7",
+      "clase": "rio",
+      "datos": {},
+      "primitivas": [
+       "move_left"
+      ],
+      "avance": false,
+      "mundo_dormido_antes": true,
+      "delante_antes": {
+       "clase": "orilla"
+      },
+      "delante_despues": {
+       "clase": "orilla"
+      },
+      "inventario_antes": {}
+     }
+    ]
+   }
+  }
+ }
+}
