@@ -28,6 +28,19 @@ todas las vidas), con su intervalo de Wilson al 95 %, y la mediana del primer pa
 
 Uso (Windows): ``.venv\\Scripts\\python.exe -u -m herramientas.diagnostico_h3 --procesos 1 [--sin familiaridad,trazas]``
 Solo el informe de unos resultados ya hechos: ``--solo-informe``.
+
+Ampliación (bucle de la llave): en cada vida se guarda también ``tras_abrir``, lo que pasa desde el paso en que la
+puerta ya estaba abierta. La acción y la casilla de delante se leen antes de cada ``env.step`` (``front_pos`` y
+``grid.get``, que no cambian nada), y lo que lleva, después:
+
+- ``recoge``: veces que vuelve a coger una llave después de soltarla con la puerta abierta;
+- ``sueltas``: veces que soltar deja de verdad lo que lleva;
+- ``sin_efecto``: intentos de soltar que no dejan lo que lleva, por lo que había en la casilla de delante;
+- ``sin_llevar``: intentos de soltar sin llevar nada;
+- ``acciones``: cuántas veces elige cada acción de MiniGrid;
+- ``max_pasos``, ``truncado`` y ``lleva_al_final``: el límite del episodio, si acabó por él y qué llevaba.
+
+``--bucle`` añade al informe la sección del bucle sobre las vidas 81–100 que abren la puerta y fallan.
 """
 
 from __future__ import annotations
@@ -58,6 +71,7 @@ NOMBRES = {"ve_llave": "ve la llave", "coge_llave": "la coge", "ve_puerta_con_ll
 VENTANAS = ((1, 20), (81, 100))
 LINAJES, VIDAS, SEMILLA, PLAZO = 20, 100, 42, 40.0
 PUERTA_CON_LLAVE = 2   # minigrid.core.constants.STATE_TO_IDX["locked"]
+ACCIONES = ("left", "right", "forward", "pickup", "drop", "toggle", "done")   # minigrid.core.actions.Actions
 
 
 # --- el registro: solo lee ------------------------------------------------------------------------------------------------
@@ -76,8 +90,9 @@ class EntornoEspiado:
         return salida
 
     def step(self, accion: Any) -> Any:
+        self._registro.antes(self._env.unwrapped, accion)
         salida = self._env.step(accion)
-        self._registro.paso(self._env.unwrapped, salida[0])
+        self._registro.paso(self._env.unwrapped, salida[0], bool(salida[3]))
         return salida
 
     def __getattr__(self, nombre: str) -> Any:
@@ -94,18 +109,48 @@ class RegistroCadena:
         self.pasos = 0
         self._cerradas: List[Tuple[int, int]] = []
         self._llevaba_llave = False
+        self.tras_abrir: Dict[str, Any] = {}
+        self._antes: Optional[Tuple[int, str, Any, bool]] = None   # acción, casilla de delante, lo que llevaba, ¿abierta?
 
     def nacer(self, base: Any, obs: Any) -> None:
         self.primeros = dict.fromkeys(ESLABONES + EXTRA)
         self.pasos = 0
         self._llevaba_llave = False
+        self._antes = None
+        self.tras_abrir = {"recoge": 0, "sueltas": 0, "sin_efecto": {}, "sin_llevar": 0, "acciones": {},
+                           "max_pasos": int(getattr(base, "max_steps", 0)), "truncado": False, "lleva_al_final": None}
         self._cerradas = [(x, y) for x in range(base.grid.width) for y in range(base.grid.height)
                           for c in [base.grid.get(x, y)] if c is not None and c.type == "door" and c.is_locked]
         self._mirar(base, obs)
 
-    def paso(self, base: Any, obs: Any) -> None:
+    def antes(self, base: Any, accion: Any) -> None:
+        """Antes de ``env.step``: la acción, qué hay en la casilla de delante, qué lleva y si la puerta ya está abierta."""
+        delante = base.grid.get(*base.front_pos)
+        self._antes = (int(accion), "vacía" if delante is None else str(delante.type), base.carrying,
+                       self.primeros.get("abre_puerta") is not None)
+
+    def paso(self, base: Any, obs: Any, truncado: bool = False) -> None:
         self.pasos += 1
+        recogida = self.primeros.get("suelta_llave") is not None and not self._llevaba_llave
         self._mirar(base, obs)
+        llevado = base.carrying
+        t = self.tras_abrir
+        t["truncado"] = truncado
+        t["lleva_al_final"] = None if llevado is None else str(llevado.type)
+        if recogida and self._llevaba_llave:
+            t["recoge"] += 1
+        if self._antes is None or not self._antes[3]:
+            return
+        accion, delante, antes, _ = self._antes
+        nombre = ACCIONES[accion] if 0 <= accion < len(ACCIONES) else str(accion)
+        t["acciones"][nombre] = t["acciones"].get(nombre, 0) + 1
+        if nombre == "drop":
+            if antes is None:
+                t["sin_llevar"] += 1
+            elif llevado is antes:
+                t["sin_efecto"][delante] = t["sin_efecto"].get(delante, 0) + 1
+            else:
+                t["sueltas"] += 1
 
     def _vistas(self, obs: Any) -> List[Tuple[str, str, int]]:
         """(tipo, color, estado) de cada casilla visible, sin la propia (que muestra lo que se lleva)."""
@@ -157,6 +202,7 @@ def vida(mundo: Any, registro: Optional[RegistroCadena], semilla_vida: int, lega
     res, nuevo = _ejecutar_vida_real(mundo, Azar(semilla_vida), legado, con_herencia, plazo, grabar_actos=grabar_actos)
     if registro is not None:
         res["eslabones"] = dict(registro.primeros)
+        res["tras_abrir"] = json.loads(json.dumps(registro.tras_abrir))
     return res, nuevo
 
 
@@ -172,7 +218,8 @@ def linaje(args: Tuple[str, int, int, int, Tuple[str, ...], float]) -> Dict[str,
                  legado: Dict[str, Any], _grabar: bool) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         res, nuevo = vida(mundo, registro, semilla_vida, legado, con_herencia, plazo_v)
         vidas.append({"exito": bool(res["exito"]), "pasos": int(res["pasos"]), "causa": res["causa_fin"],
-                      "cortados": int(res["latidos_cortados"]), "eslabones": res["eslabones"]})
+                      "cortados": int(res["latidos_cortados"]), "eslabones": res["eslabones"],
+                      "tras_abrir": res["tras_abrir"]})
         return res, nuevo
 
     try:
@@ -214,7 +261,7 @@ def _cifra(x: float, dec: int = 3) -> str:
     return "—" if x != x else f"{x:.{dec}f}".replace(".", ",")
 
 
-def informe(filas: Sequence[Dict[str, Any]], meta: Dict[str, Any]) -> str:
+def informe(filas: Sequence[Dict[str, Any]], meta: Dict[str, Any], bucle: bool = False) -> str:
     lineas = ["# Diagnóstico del hito 3 · ¿Dónde se rompe la cadena de KeyCorridor?", "",
               f"- **Fecha:** {meta.get('fecha')} · **Commit:** `{meta.get('commit')}` · **Comando:** `{meta.get('comando')}`",
               f"- **Configuración:** núcleo v2, `contrato=2`, sin manual, semilla {meta.get('semilla')}, "
@@ -240,7 +287,63 @@ def informe(filas: Sequence[Dict[str, Any]], meta: Dict[str, Any]) -> str:
                 lineas.append(f"| {NOMBRES[c['eslabon']]} | {c['k']} / {c['n']} | {_cifra(c['p'])} | "
                               f"[{_cifra(lo)}; {_cifra(hi)}] | {med} |")
             lineas += ["", f"Soltaron la llave alguna vez antes de abrir: {antes}/{len(vidas)} vidas.", ""]
+        if bucle:
+            lineas += informe_bucle(de_tarea)
     return "\n".join(lineas) + "\n"
+
+
+def resumen_bucle(vidas: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Sobre las vidas que abren la puerta y fallan (con ``tras_abrir``): recogidas, intentos sin efecto, pasos tras abrir."""
+    vs = [v for v in vidas if v["eslabones"]["abre_puerta"] is not None and not v["exito"] and "tras_abrir" in v]
+    sin_efecto: Dict[str, int] = {}
+    acciones: Dict[str, int] = {}
+    causas: Dict[str, int] = {}
+    for v in vs:
+        t = v["tras_abrir"]
+        for k, n in t["sin_efecto"].items():
+            sin_efecto[k] = sin_efecto.get(k, 0) + n
+        for k, n in t["acciones"].items():
+            acciones[k] = acciones.get(k, 0) + n
+        clave = f"{v['causa']}, {'truncado' if t['truncado'] else 'sin truncar'}, lleva {t['lleva_al_final'] or 'nada'}"
+        causas[clave] = causas.get(clave, 0) + 1
+    tras = [v["pasos"] - v["eslabones"]["abre_puerta"] for v in vs]
+    quedan = [v["tras_abrir"]["max_pasos"] - v["eslabones"]["abre_puerta"] for v in vs]
+    return {"n": len(vs), "con_recogida": sum(1 for v in vs if v["tras_abrir"]["recoge"] > 0),
+            "recogidas": sum(v["tras_abrir"]["recoge"] for v in vs),
+            "max_recogidas": max((v["tras_abrir"]["recoge"] for v in vs), default=0),
+            "sueltas": sum(v["tras_abrir"]["sueltas"] for v in vs),
+            "con_sin_efecto": sum(1 for v in vs if v["tras_abrir"]["sin_efecto"]),
+            "sin_efecto": dict(sorted(sin_efecto.items(), key=lambda x: -x[1])),
+            "sin_llevar": sum(v["tras_abrir"]["sin_llevar"] for v in vs),
+            "acciones": dict(sorted(acciones.items(), key=lambda x: -x[1])),
+            "sueltan": sum(1 for v in vs if v["eslabones"]["suelta_llave"] is not None),
+            "pasos_tras_abrir": tras, "quedaban": quedan, "causas": causas}
+
+
+def informe_bucle(de_tarea: Sequence[Dict[str, Any]], ventana: Tuple[int, int] = VENTANAS[1]) -> List[str]:
+    a, b = ventana
+    r = resumen_bucle([v for f in de_tarea for v in f["vidas"][a - 1:b]])
+    n = r["n"]
+    if n == 0:
+        return [f"### Bucle de la llave, vidas {a}–{b}", "", "Ninguna vida abre la puerta y falla.", ""]
+
+    def med(xs: Sequence[int]) -> str:
+        return f"mediana {_cifra(float(statistics.median(xs)), 1)} (mín. {min(xs)}, máx. {max(xs)})"
+
+    sin_ef = sum(r["sin_efecto"].values())
+    lineas = [f"### Bucle de la llave, vidas {a}–{b}: las {n} vidas que abren la puerta y fallan", "",
+              f"- Sueltan la llave con la puerta abierta: {r['sueltan']}/{n} vidas.",
+              f"- Vuelven a coger la llave después de soltarla con la puerta abierta: {r['con_recogida']}/{n} vidas "
+              f"({_cifra(r['con_recogida'] / n)}); {r['recogidas']} recogidas en total, hasta {r['max_recogidas']} en una vida.",
+              f"- Soltar con efecto, tras abrir: {r['sueltas']} veces.",
+              f"- Intentos de soltar sin efecto, tras abrir: {sin_ef} en {r['con_sin_efecto']}/{n} vidas; por lo que había "
+              "delante: " + (", ".join(f"{k} {v}" for k, v in r["sin_efecto"].items()) or "ninguno") + ".",
+              f"- Intentos de soltar sin llevar nada, tras abrir: {r['sin_llevar']}.",
+              f"- Pasos del entorno desde que abrió hasta el final: {med(r['pasos_tras_abrir'])}; "
+              f"pasos que quedaban hasta el límite del episodio al abrir: {med(r['quedaban'])}.",
+              "- Cómo acabó la vida: " + "; ".join(f"{k}: {v}" for k, v in sorted(r["causas"].items(), key=lambda x: -x[1])) + ".",
+              "- Acciones elegidas tras abrir (total): " + ", ".join(f"{k} {v}" for k, v in r["acciones"].items()) + ".", ""]
+    return lineas
 
 
 # --- principal -------------------------------------------------------------------------------------------------------------
@@ -263,6 +366,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--dir", type=Path, default=RAIZ.parent / "tmp" / "diagnostico_h3")
     ap.add_argument("--destino", type=Path, default=RAIZ / "datos" / "evaluacion" / "diagnostico_h3")
     ap.add_argument("--solo-informe", action="store_true")
+    ap.add_argument("--bucle", action="store_true", help="añade la sección del bucle de la llave (vidas 81–100)")
     a = ap.parse_args(argv)
     validar_procesos(a.procesos)
     sin = tuple(sorted(x for x in a.sin.split(",") if x))
@@ -287,7 +391,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 for args in pendientes:
                     _guardar(ruta, linaje(args))
     filas = [f for f in cargar(ruta) if f["semilla"] == a.semilla and f["tarea"] in tareas]
-    texto = informe(filas, meta)
+    texto = informe(filas, meta, bucle=a.bucle)
     (a.dir / f"INFORME_{sufijo}.md").write_text(texto, encoding="utf-8")
     (a.dir / f"meta_{sufijo}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     if not a.solo_informe:
