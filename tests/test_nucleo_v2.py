@@ -1016,3 +1016,117 @@ def test_tocar_un_agente_contiguo_en_minihack_es_atacar():
     finally:
         m.cerrar()
     assert tocados >= 5 and con_golpe >= 1
+
+
+# --- encargo 77: el cuerpo suelta donde hay sitio -------------------------------------------------------------------------------
+
+def _cuerpo_de_giro(max_sinergia: int = 2) -> Any:
+    from ida.cuerpos.cuadricula import MotorCuadricula
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
+    motor = MotorCuadricula(max_sinergia=max_sinergia, locomocion="giro",
+                            primitivas={"izquierda": "L", "derecha": "R", "avanzar": "F", Verbo.SOLTAR.value: "D"})
+    motor.disponibles = ["L", "R", "F", "D"]
+    rep = Repertorio(motor)
+    # el cuerpo en (0, 0) mirando al este; delante una cosa, a la derecha una puerta abierta (se pasa por ella, pero es una
+    # cosa), detrás una pared y a la izquierda suelo libre
+    rep.mapa = {(0, 0): "suelo", (1, 0): "suelo", (0, 1): "puerta", (-1, 0): "pared", (0, -1): "suelo"}
+    rep.pasables = {"suelo", "puerta"}
+    rep.cosas = {(1, 0): ("pelota", False), (0, 1): ("puerta", False)}
+    rep.bloqueadas = {(1, 0), (-1, 0)}
+    return motor, rep
+
+
+def _ctx_giro(aqui: Tuple[int, int], cara: Tuple[int, int]) -> Any:
+    from types import SimpleNamespace
+    from ida.nucleo.pieza import Pieza
+    yo = Pieza(id="yo", tipo="Propiocepcion", carga={"ubicacion": f"celda_{aqui[0]}_{aqui[1]}", "cuerpo": {"orientacion": cara}})
+    return SimpleNamespace(onda=SimpleNamespace(ev=lambda canal: {"Propiocepcion": {"yo": yo}}.get(canal, {})))
+
+
+def _soltar(destino: Optional[Tuple[int, int]]) -> Any:
+    from ida.nucleo.pieza import Pieza
+    datos = {"destino": list(destino)} if destino is not None else {}
+    return Pieza(id="decision", tipo="Decision", carga={"verbo": Verbo.SOLTAR, "objetivo": "", "datos": datos})
+
+
+def test_soltar_en_el_hueco_lateral_con_pared_puerta_y_objeto():
+    motor, rep = _cuerpo_de_giro()
+    sitio = rep.donde_soltar((0, 0), (1, 0))
+    assert sitio == (0, -1)                                                   # el hueco de la izquierda
+    assert motor.primitivas(_soltar(sitio), _ctx_giro((0, 0), (1, 0)), motor.disponibles) == ["L", "D"]
+    assert motor.primitivas(_soltar(None), _ctx_giro((0, 0), (1, 0)), motor.disponibles) == ["D"]   # sin destino, como hoy
+
+
+def test_soltar_prefiere_menos_giros_y_no_se_ofrece_sin_hueco():
+    motor, rep = _cuerpo_de_giro()
+    rep.cosas.pop((1, 0))
+    rep.bloqueadas.discard((1, 0))
+    assert rep.donde_soltar((0, 0), (1, 0)) == (1, 0)                         # delante libre: sin girar
+    rep.cosas[(1, 0)] = ("pelota", False)
+    rep.cosas[(0, -1)] = ("caja", False)
+    assert rep.donde_soltar((0, 0), (1, 0)) is None                           # sin huecos: no se ofrece
+    rep.cosas.pop((0, -1))
+    rep.malas = {(0, -1)}
+    assert rep.donde_soltar((0, 0), (1, 0)) is None                           # con peligro conocido, tampoco
+    rep.malas = set()
+    del rep.mapa[(0, -1)]
+    assert rep.donde_soltar((0, 0), (1, 0)) is None                           # ni donde no se ha visto
+
+
+def test_soltar_detras_solo_si_cabe_en_una_actuacion():
+    """Media vuelta y soltar son tres primitivas: con ``max_sinergia`` 2 no se ofrece ni se ejecuta a medias; con 3, sí."""
+    for max_sinergia, esperado in ((2, None), (3, (-1, 0))):
+        motor, rep = _cuerpo_de_giro(max_sinergia)
+        rep.mapa[(-1, 0)] = "suelo"
+        rep.bloqueadas.discard((-1, 0))
+        rep.cosas[(0, -1)] = ("caja", False)
+        assert rep.donde_soltar((0, 0), (1, 0)) == esperado
+        prim = motor.primitivas(_soltar((-1, 0)), _ctx_giro((0, 0), (1, 0)), motor.disponibles)
+        assert prim == ([] if esperado is None else ["R", "R", "D"])
+
+
+def test_con_cuerpo_directo_soltar_no_cambia():
+    from ida.cuerpos.cuadricula import MotorCuadricula
+    from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
+    motor = MotorCuadricula(locomocion="directa")
+    assert not motor.suelta_donde_mira
+    assert motor.primitivas(_soltar(None), _ctx_giro((0, 0), (1, 0)), []) == ["noop"]
+    assert Repertorio(motor).motor is motor
+
+
+def test_en_minigrid_soltar_lleva_destino_y_siempre_suelta():
+    """Vidas de UnlockPickup en v2 con la llave en la mano desde el legado de coger: cada «soltar» ofrecido lleva una
+    vecina de destino y, si se elige, lo que se lleva sale de la mano."""
+    m = _minigrid()
+    ofrecidos, elegidos, sueltan = 0, 0, 0
+    previo: Dict[str, Any] = {}
+
+    def anotar(o: Any, onda: Any) -> None:
+        nonlocal ofrecidos, elegidos, sueltan
+        yo = onda.ev("Propiocepcion")["yo"]
+        llevo = any(float(v) > 0 for v in (yo.carga.get("inventario") or {}).values())
+        if previo.get("soltar") and previo.get("llevaba"):
+            elegidos += 1
+            sueltan += not llevo
+        rep = onda.ev("Repertorio")["repertorio"]
+        aqui = previo["aqui"] = yo.carga["ubicacion"]
+        for a in rep.carga["actos"]:
+            if a["verbo"] == Verbo.SOLTAR:
+                ofrecidos += 1
+                x, y = a["datos"]["destino"]
+                ax, ay = (int(v) for v in aqui.split("_")[1:])
+                assert abs(x - ax) + abs(y - ay) == 1
+        acc = onda.ef("Accion").get("Accion")
+        previo["soltar"] = acc is not None and acc.carga["verbo"] == Verbo.SOLTAR and bool(acc.carga.get("primitivas"))
+        previo["llevaba"] = llevo
+
+    try:
+        for semilla in (1, 2, 3, 4):
+            m.reiniciar(semilla)
+            org = _organismo(m, semilla=semilla, legado={SECCION: {"coger:llave|sesgo": 2.0, "soltar|sesgo": 1.0}})
+            previo.clear()
+            org.vivir(300, al_latir=anotar)
+    finally:
+        m.cerrar()
+    assert ofrecidos > 0 and elegidos > 0
+    assert sueltan == elegidos, (sueltan, elegidos)
