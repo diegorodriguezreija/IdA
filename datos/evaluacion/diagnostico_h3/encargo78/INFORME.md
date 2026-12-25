@@ -19,14 +19,16 @@
 - **KeyCorridorS3R2:** `recorrer` en b) pasa de 933 de 2396 (39,0 %) a 604 de 3360 (18,0 %) (auditoría 4 × 40;
   `auditoria_s3r2/`); predije menos del 10 %. Tabla completa: `COMPARACION_s3r2.md`.
 - **Room-Monster-15x15 (WSL):** `resultados.jsonl` antes (`d8944a5e`) y después (`8b48ae5c`) iguales byte a byte; éxito
-  vidas 1–100 entre 52 y 91 por linaje. No he comprobado por qué el cambio no toca ninguna vida ahí.
+  vidas 1–100 entre 52 y 91 por linaje. Sale idéntico porque en esa sala el borde nunca figura como pared vista: lo
+  comprobó A1 en 30 vidas, contando las casillas vecinas (no lo he repetido).
 
 ## Lo que no he hecho
 
 - No he buscado por qué baja S4R3 ni he ajustado nada: el encargo pide parar y decirlo.
-- El cambio sigue en `nucleo/v2-h2` (`e15c8c2c`, `1178411b`); no lo he revertido. Dos tests existentes fallan con él
+- Decisión de Diego y A1: el cambio se revierte sin investigar la causa (`765459eb` revierte `e15c8c2c`; D23 en
+  `dec63319` lo anota como intento retirado). `ida/` y `tests/` quedan iguales que en `a6da3bb0`. Dos tests fallaban con él
   (`test_el_ataque_de_un_agente_contiguo_enseña_a_temerlo` y
   `test_morir_cuenta_la_vitalidad_que_quedaba_sin_minimo_para_los_agentes`), por depender del recorrido al azar de la
-  semilla 2; no los he tocado.
+  semilla 2; no se tocaron y vuelven a pasar tras revertir.
 - Pendiente del encargo 77, cerrado: en WSL, v2 de `a6da3bb0` sale idéntico a `cc8b3d89` en Room-Monster-15x15 y
   KeyRoom-S5 (2 linajes × 3 vidas, acto a acto y legado).
