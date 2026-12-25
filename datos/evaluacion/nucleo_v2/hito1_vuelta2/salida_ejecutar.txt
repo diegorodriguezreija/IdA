@@ -1,0 +1,18 @@
+=== VEREDICTO: HITO (hito1, vuelta 2, tipo=mejora) ===
+Motivo: Mejora significativa (IC 95 % > 0 y positiva en cada grupo).
+Hipótesis: Familiaridad heredada, trazas cortadas y soltar donde hay sitio mejoran las tareas del hito 1 frente a la version confirmada
+Espera: KeyRoom 98 o mas; DoorKey 100; UnlockPickup 97 o mas; veredicto HITO
+
+Tarea | G31 | G32 | Total (IC 95 %) | <=25%
+--- | --- | --- | --- | ---
+MiniHack-KeyRoom-S5-v0 | 99.8% | 99.7% | 99.8% [99.5; 100.0] | 0/60
+MiniGrid-DoorKey-8x8-v0 | 100.0% | 100.0% | 100.0% [100.0; 100.0] | 0/60
+MiniGrid-UnlockPickup-v0 | 100.0% | 100.0% | 100.0% [100.0; 100.0] | 0/60
+
+Diferencia en hito1: +7.0 [+5.2; +8.7] (G31=+4.9, G32=+9.0)
+
+Peor tarea (MiniHack-KeyRoom-S5-v0, 3 últimas vidas fallidas del linaje de orientación semilla 33):
+  - vida 4: causa=tiempo, más repetido=MOVER(celda_40_11), últimos 5=[MOVER(celda_40_12), MOVER(celda_41_12), MOVER(celda_41_11), MOVER(celda_41_12), MOVER(celda_41_11)]
+  - vida 6: causa=tiempo, más repetido=MOVER(celda_39_12), últimos 5=[MOVER(escalera_arriba_39_13), MOVER(celda_38_13), MOVER(celda_39_13), MOVER(celda_39_12), COMER(escalera_arriba_39_13)]
+  - vida 21: causa=tiempo, más repetido=COGER(escalera_arriba_40_12), últimos 5=[USAR(escalera_arriba_40_12), MOVER(celda_40_11), COMER(escalera_arriba_40_12), COGER(escalera_arriba_40_12), MOVER(celda_40_10)]
+salida 0
