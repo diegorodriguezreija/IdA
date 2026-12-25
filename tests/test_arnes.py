@@ -1620,3 +1620,215 @@ def test_67e_pradera1_contra_mejor_ida_actual() -> None:
     )
     assert "actual_sin_herencia" in resumen
     assert "con herencia" in resumen and "sin herencia" in resumen
+
+
+def test_pradera_siempre_en_hito2_y_valores_por_linaje_sin_aprender(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ejecutar hito2 mide y muestra siempre Pradera 1 aunque fallen otras puertas, sin cambiar el veredicto,
+    y guarda los valores por linaje (por_grupo) de sin_aprender en estado.json y bitacora.jsonl."""
+    env = _crear_repo_falso(tmp_path)
+    sha_ret = _preparar_retenidas_prueba(tmp_path, env, monkeypatch)
+
+    # Confirmar hito1 primero (precondición de hito2)
+    assert (
+        cmd_ejecutar(
+            "hito1",
+            tipo="mejora",
+            hipotesis="hito1",
+            espera="99%",
+            raiz=env["raiz"],
+            ruta_paradas=env["paradas"],
+            ruta_protegidos=env["protegidos"],
+            dir_estado=env["dir_estado"],
+            dir_tmp=env["dir_tmp"],
+            corredor_vida=_fabricar_corredor({"*": 0.99}),
+            salida=io.StringIO(),
+        )
+        == 0
+    )
+    assert (
+        cmd_aceptar(
+            "hito1",
+            raiz=env["raiz"],
+            ruta_paradas=env["paradas"],
+            ruta_protegidos=env["protegidos"],
+            ruta_retenidas_sha=sha_ret,
+            dir_estado=env["dir_estado"],
+            dir_tmp=env["dir_tmp"],
+            corredor_vida=_fabricar_corredor({"*": 0.99}, prob_ablacion={"*": 0.20}),
+            salida=io.StringIO(),
+        )
+        == 0
+    )
+
+    def _envolver_espia(corredor_base: Any, tareas_vistas: set[str]):
+        def _run(
+            tarea: str,
+            semilla_vida: int,
+            idx_linaje: int,
+            num_vida: int,
+            grupo: int,
+            nucleo: str,
+            ablaciones: Tuple[str, ...],
+            plazo_logico: float,
+            legado: Dict[str, Any],
+            grabar_actos: bool,
+        ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+            tareas_vistas.add(tarea)
+            return corredor_base(
+                tarea, semilla_vida, idx_linaje, num_vida, grupo, nucleo, ablaciones, plazo_logico, legado, grabar_actos
+            )
+
+        return _run
+
+    # 1. Falla umbral base (LavaGap y Room-Monster al 50%): pradera SÍ se mide y aparece en el informe
+    vistas_1: set[str] = set()
+    buf_1 = io.StringIO()
+    rc_1 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="ref h2 sin umbrales",
+        espera="50%",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_envolver_espia(
+            _fabricar_corredor(
+                {"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.50, "MiniHack-Room-Monster-15x15-v0": 0.50},
+                pasos_pradera={"v2": 700.0, "actual": 670.0},
+            ),
+            vistas_1,
+        ),
+        cronometrar_pradera=False,
+        salida=buf_1,
+    )
+    assert rc_1 == 0
+    assert "pradera" in vistas_1
+    texto_1 = buf_1.getvalue()
+    assert "Pradera 1" in texto_1 and "CUMPLE" in texto_1
+    est_1 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_1["ultimo_veredicto"] == "REFERENCIA"
+    ult_bit_1 = leer_bitacora(env["dir_estado"])[-1]
+    assert ult_bit_1["pradera"]["cumple"] is True
+
+    # 2. Cumple umbrales base, falla sin_aprender (< 15 pp): pradera SÍ se mide, veredicto NO es HITO,
+    #    y se guardan los valores por linaje de sin_aprender en estado.json y bitacora.jsonl
+    vistas_2: set[str] = set()
+    buf_2 = io.StringIO()
+    rc_2 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="falla sin_aprender",
+        espera="acepta sin hito",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_envolver_espia(
+            _fabricar_corredor(
+                {"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.98, "MiniHack-Room-Monster-15x15-v0": 0.80},
+                prob_ablacion={"*": 0.74},
+                pasos_pradera={"v2": 700.0, "actual": 670.0},
+            ),
+            vistas_2,
+        ),
+        cronometrar_pradera=False,
+        salida=buf_2,
+    )
+    assert rc_2 == 0
+    assert "pradera" in vistas_2
+    texto_2 = buf_2.getvalue()
+    assert "Ablaciones:" in texto_2 and "sin_aprender" in texto_2
+    assert "Pradera 1" in texto_2 and "CUMPLE" in texto_2
+    est_2 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_2["ultimo_veredicto"] == "ACEPTA"
+    abl_estado = est_2["mejor"]["ablaciones"]["sin_aprender"]
+    assert abl_estado["cumple"] is False
+    assert set(abl_estado["por_grupo"].keys()) == {"31", "32"}
+    assert len(abl_estado["por_grupo"]["31"]) == 30
+    assert len(abl_estado["por_grupo"]["32"]) == 30
+    ult_bit_2 = leer_bitacora(env["dir_estado"])[-1]
+    assert ult_bit_2["ablaciones"]["sin_aprender"]["por_grupo"] == abl_estado["por_grupo"]
+    assert ult_bit_2["pradera"]["cumple"] is True
+
+    # 3. Cumple umbrales base y sin_aprender, falla pradera: veredicto NO es HITO
+    buf_3 = io.StringIO()
+    rc_3 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="falla pradera",
+        espera="acepta sin hito",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor(
+            {"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.99, "MiniHack-Room-Monster-15x15-v0": 0.96},
+            prob_ablacion={"*": 0.20},
+            pasos_pradera={"v2": 450.0, "actual": 670.0},
+        ),
+        cronometrar_pradera=False,
+        salida=buf_3,
+    )
+    assert rc_3 == 0
+    assert "Pradera 1" in buf_3.getvalue() and "NO CUMPLE" in buf_3.getvalue()
+    est_3 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_3["ultimo_veredicto"] == "ACEPTA"
+
+    # 4. REVIERTE con umbrales base cumplidos: bitacora.jsonl guarda igualmente por_grupo de sin_aprender
+    buf_4 = io.StringIO()
+    rc_4 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="revierte pero registra sin_aprender",
+        espera="revierte",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor(
+            {"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.95, "MiniHack-Room-Monster-15x15-v0": 0.74},
+            prob_ablacion={"*": 0.65},
+            pasos_pradera={"v2": 700.0, "actual": 670.0},
+        ),
+        cronometrar_pradera=False,
+        salida=buf_4,
+    )
+    assert rc_4 == 1
+    est_4 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_4["ultimo_veredicto"] == "REVIERTE"
+    ult_bit_4 = leer_bitacora(env["dir_estado"])[-1]
+    assert set(ult_bit_4["ablaciones"]["sin_aprender"]["por_grupo"].keys()) == {"31", "32"}
+    assert len(ult_bit_4["ablaciones"]["sin_aprender"]["por_grupo"]["31"]) == 30
+    assert len(ult_bit_4["ablaciones"]["sin_aprender"]["por_grupo"]["32"]) == 30
+
+    # 5. Todas las puertas pasan -> HITO
+    buf_5 = io.StringIO()
+    rc_5 = cmd_ejecutar(
+        "hito2",
+        tipo="mejora",
+        hipotesis="cumple todo",
+        espera="hito",
+        raiz=env["raiz"],
+        ruta_paradas=env["paradas"],
+        ruta_protegidos=env["protegidos"],
+        dir_estado=env["dir_estado"],
+        dir_tmp=env["dir_tmp"],
+        corredor_vida=_fabricar_corredor(
+            {"*": 0.99, "MiniGrid-LavaGapS7-v0": 0.99, "MiniHack-Room-Monster-15x15-v0": 0.99},
+            prob_ablacion={"*": 0.20},
+            pasos_pradera={"v2": 700.0, "actual": 670.0},
+        ),
+        cronometrar_pradera=False,
+        salida=buf_5,
+    )
+    assert rc_5 == 0
+    assert "Pradera 1" in buf_5.getvalue() and "CUMPLE" in buf_5.getvalue()
+    est_5 = estado_de_hito(cargar_estado(env["dir_estado"]), "hito2")
+    assert est_5["ultimo_veredicto"] == "HITO"

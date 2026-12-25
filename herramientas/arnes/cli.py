@@ -312,11 +312,14 @@ def cmd_ejecutar(
                     "diferencia": round(diff, 3),
                     "requerido": diff_req,
                     "cumple": cumple_abl,
+                    "por_grupo": res_sin["por_grupo"],
+                    "medias_grupo": res_sin["medias_grupo"],
+                    "ic95": res_sin["ic95"],
                 }
 
         res_pradera: Optional[Dict[str, Any]] = None
         pradera_ok = True
-        if hito == "hito2" and umbrales_base_ok and ablaciones_ok and "pradera1" in config.get("hito2", {}):
+        if hito == "hito2" and "pradera1" in config.get("hito2", {}):
             cfg_p = config["hito2"]["pradera1"]
             grupos_p = validar_semillas([int(g) for g in cfg_p["grupos"]], "ejecutar", config)
             res_pradera = medir_pradera1(
@@ -377,12 +380,15 @@ def cmd_ejecutar(
     est_hito["ultimo_veredicto"] = veredicto
     if ev["actualiza_mejor"]:
         est_hito["mejor_anterior"] = est_hito.get("mejor")
-        est_hito["mejor"] = {
+        mejor_nuevo: Dict[str, Any] = {
             "vuelta": vuelta_actual,
             "sha256": sello.get("sha256"),
             "medias": {t: res_tareas[t]["media"] for t in todas_tareas},
             "por_tarea": actual_por_tarea,
         }
+        if res_ablaciones:
+            mejor_nuevo["ablaciones"] = res_ablaciones
+        est_hito["mejor"] = mejor_nuevo
     if veredicto == "HITO PENDIENTE":
         est_hito["hito_pendiente"] = {"hito": hito, "vuelta": vuelta_actual, "sha256": sello.get("sha256")}
     else:
@@ -391,21 +397,23 @@ def cmd_ejecutar(
     guardar_estado_de_hito(estado, hito, est_hito)
     guardar_estado(est_dir, estado)
     escribir_estado_md(est_dir, estado)
-    anotar_bitacora(
-        est_dir,
-        {
-            "evento": "ejecutar",
-            "hito": hito,
-            "vuelta": vuelta_actual,
-            "tipo": tipo,
-            "hipotesis": hipotesis,
-            "espera": espera,
-            "veredicto": veredicto,
-            "sha256": sello.get("sha256"),
-            "medias": {t: res_tareas[t]["media"] for t in todas_tareas},
-            "detalle": ev["detalle"],
-        },
-    )
+    registro_bitacora: Dict[str, Any] = {
+        "evento": "ejecutar",
+        "hito": hito,
+        "vuelta": vuelta_actual,
+        "tipo": tipo,
+        "hipotesis": hipotesis,
+        "espera": espera,
+        "veredicto": veredicto,
+        "sha256": sello.get("sha256"),
+        "medias": {t: res_tareas[t]["media"] for t in todas_tareas},
+        "detalle": ev["detalle"],
+    }
+    if res_ablaciones:
+        registro_bitacora["ablaciones"] = res_ablaciones
+    if res_pradera is not None:
+        registro_bitacora["pradera"] = res_pradera
+    anotar_bitacora(est_dir, registro_bitacora)
 
     resumen = formatear_resumen_ejecucion(
         hito=hito,
