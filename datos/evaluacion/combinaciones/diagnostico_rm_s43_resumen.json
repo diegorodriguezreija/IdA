@@ -1,0 +1,711 @@
+{
+  "semilla": 43,
+  "linajes": [
+    1,
+    24
+  ],
+  "condiciones": {
+    "FWB": {
+      "condicion": "FWB",
+      "semilla": 43,
+      "linajes": [
+        1,
+        24
+      ],
+      "vidas_analizadas": 480,
+      "identidad_verificada": true,
+      "latidos_cortados": 0,
+      "t_segundos": 474.27,
+      "resumen": {
+        "n_vidas": 480,
+        "exito_pct": 85.62,
+        "causas_fin": {
+          "tiempo": 14,
+          "meta": 411,
+          "muerte": 55
+        },
+        "pasos_todas": {
+          "media": 43.21,
+          "mediana": 27.0,
+          "min": 1.0,
+          "max": 300.0
+        },
+        "pasos_meta": {
+          "media": 37.82,
+          "mediana": 29.0,
+          "min": 1.0,
+          "max": 293.0
+        },
+        "pasos_muerte": {
+          "media": 18.15,
+          "mediana": 17.0,
+          "min": 6.0,
+          "max": 68.0
+        },
+        "encuentros": {
+          "total": 998,
+          "por_vida": 2.079,
+          "por_vida_meta": 2.161,
+          "vidas_sin_encuentros": 44,
+          "total_bien": 943,
+          "total_muerte": 55,
+          "tasa_supervivencia_encuentro_pct": 94.49,
+          "resolucion_bien": {
+            "golpea": 588,
+            "golpea_mato": 565,
+            "golpea_sin_matar": 23,
+            "huye": 271,
+            "llega_a_la_salida": 84
+          },
+          "perdida_vit_bien": {
+            "media": 8.79,
+            "mediana": 0.0,
+            "min": 0.0,
+            "max": 91.67
+          },
+          "perdida_vit_por_tipo": {
+            "golpea": {
+              "media": 12.36,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 91.67
+            },
+            "huye": {
+              "media": 1.01,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 25.0
+            },
+            "llega_a_la_salida": {
+              "media": 8.93,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 83.33
+            }
+          },
+          "bajas_totales": 1006,
+          "golpes_totales": 1743
+        },
+        "muertes": {
+          "n": 55,
+          "con_info": 55,
+          "vit_inicio": {
+            "media": 95.45,
+            "mediana": 100.0,
+            "min": 25.0,
+            "max": 100.0
+          },
+          "vit_inicio_ge_80": 51,
+          "vit_inicio_50_79": 1,
+          "vit_inicio_lt_50": 3,
+          "n_cerca_inicio": {
+            "media": 1.25,
+            "mediana": 1.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "cerca_dist": {
+            "2": 14,
+            "1": 35,
+            "0": 4,
+            "3": 2
+          },
+          "latidos_ultimo": {
+            "media": 12.67,
+            "mediana": 11.0,
+            "min": 1.0,
+            "max": 63.0
+          },
+          "golpes_ultimo_cero": 3,
+          "con_latido_solo_diag": 43,
+          "salida_vista_inicio": 55,
+          "dist_salida_inicio": {
+            "media": 10.67,
+            "mediana": 10.0,
+            "min": 2.0,
+            "max": 21.0
+          },
+          "salida_vista_muerte": 55,
+          "dist_salida_muerte": {
+            "media": 10.55,
+            "mediana": 10.0,
+            "min": 3.0,
+            "max": 21.0
+          },
+          "asesino_dano_aprendido": 53,
+          "asesino_clase_nueva": 2,
+          "clases_asesinas": {
+            "monstruo": 53
+          },
+          "top_especies_asesinas": [
+            [
+              "jackal",
+              25
+            ],
+            [
+              "grid bug",
+              12
+            ],
+            [
+              "sewer rat",
+              11
+            ],
+            [
+              "newt",
+              10
+            ],
+            [
+              "fox",
+              9
+            ],
+            [
+              "goblin",
+              5
+            ],
+            [
+              "kobold zombie",
+              3
+            ],
+            [
+              "kobold",
+              2
+            ]
+          ],
+          "top_actos_en_ultimos_5": [
+            [
+              "tocar:monstruo",
+              68
+            ],
+            [
+              "ir:escalera",
+              56
+            ],
+            [
+              "alejarse:monstruo",
+              38
+            ],
+            [
+              "recorrer",
+              37
+            ],
+            [
+              "ir:escalera_arriba",
+              31
+            ],
+            [
+              "ir:monstruo",
+              17
+            ],
+            [
+              "ir:cadaver",
+              9
+            ],
+            [
+              "ir:arma",
+              3
+            ],
+            [
+              "comer:monstruo",
+              3
+            ],
+            [
+              "comer:cadaver",
+              2
+            ]
+          ],
+          "top_ultimo_acto": [
+            [
+              "tocar:monstruo",
+              23
+            ],
+            [
+              "ir:monstruo",
+              6
+            ],
+            [
+              "ir:escalera",
+              5
+            ],
+            [
+              "alejarse:monstruo",
+              4
+            ],
+            [
+              "recorrer",
+              4
+            ],
+            [
+              "ir:escalera_arriba",
+              4
+            ],
+            [
+              "ir:cadaver",
+              2
+            ],
+            [
+              "tocar:arma",
+              1
+            ]
+          ],
+          "top_secuencias_5": [
+            [
+              [
+                "alejarse:monstruo",
+                "alejarse:monstruo",
+                "alejarse:monstruo",
+                "ir:arma",
+                "tocar:arma"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:monstruo",
+                "tocar:monstruo",
+                "alejarse:monstruo",
+                "ir:cadaver",
+                "comer:cadaver"
+              ],
+              1
+            ],
+            [
+              [
+                "recorrer",
+                "tocar:monstruo",
+                "alejarse:monstruo",
+                "alejarse:monstruo",
+                "alejarse:monstruo"
+              ],
+              1
+            ],
+            [
+              [
+                "recorrer",
+                "recorrer",
+                "recorrer",
+                "tocar:monstruo",
+                "ir:monstruo"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:monstruo",
+                "comer:cadaver",
+                "tocar:monstruo",
+                "tocar:monstruo",
+                "recorrer"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:monstruo",
+                "ir:escalera_arriba",
+                "ir:monstruo",
+                "ir:escalera",
+                "tocar:monstruo"
+              ],
+              1
+            ],
+            [
+              [
+                "ir:escalera_arriba",
+                "ir:escalera_arriba",
+                "alejarse:monstruo",
+                "tocar:monstruo",
+                "ir:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:monstruo",
+                "tocar:monstruo",
+                "alejarse:monstruo",
+                "ir:escalera",
+                "recorrer"
+              ],
+              1
+            ]
+          ]
+        },
+        "tiempos": {
+          "n": 14,
+          "vit_fin": {
+            "media": 100.0,
+            "mediana": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "salida_vista": 14
+        },
+        "evitables": {
+          "total_perdidas": 69,
+          "salida_mas_cerca_inicio_ultimo": 0,
+          "salida_mas_cerca_en_encuentro": 0,
+          "salida_mas_cerca_en_vida": 15,
+          "vit_ge_80_y_1_agente": 33,
+          "vit_ge_80_cualquier_agentes": 51,
+          "vit_ge_50_y_1_agente": 34,
+          "tiempo_vit_ge_50": 14,
+          "union_estricto_sal_ini_o_vit80_1ag_o_tiempo": 47,
+          "union_amplio_sal_enc_o_vit80_o_tiempo": 65
+        }
+      }
+    },
+    "XB": {
+      "condicion": "XB",
+      "semilla": 43,
+      "linajes": [
+        1,
+        24
+      ],
+      "vidas_analizadas": 480,
+      "identidad_verificada": true,
+      "latidos_cortados": 0,
+      "t_segundos": 1066.15,
+      "resumen": {
+        "n_vidas": 480,
+        "exito_pct": 69.38,
+        "causas_fin": {
+          "meta": 333,
+          "tiempo": 71,
+          "muerte": 76
+        },
+        "pasos_todas": {
+          "media": 111.07,
+          "mediana": 70.5,
+          "min": 1.0,
+          "max": 300.0
+        },
+        "pasos_meta": {
+          "media": 92.39,
+          "mediana": 72.0,
+          "min": 1.0,
+          "max": 286.0
+        },
+        "pasos_muerte": {
+          "media": 16.45,
+          "mediana": 15.0,
+          "min": 6.0,
+          "max": 37.0
+        },
+        "encuentros": {
+          "total": 1360,
+          "por_vida": 2.833,
+          "por_vida_meta": 2.982,
+          "vidas_sin_encuentros": 20,
+          "total_bien": 1284,
+          "total_muerte": 76,
+          "tasa_supervivencia_encuentro_pct": 94.41,
+          "resolucion_bien": {
+            "golpea": 786,
+            "golpea_mato": 738,
+            "golpea_sin_matar": 48,
+            "huye": 454,
+            "llega_a_la_salida": 44
+          },
+          "perdida_vit_bien": {
+            "media": 8.69,
+            "mediana": 0.0,
+            "min": 0.0,
+            "max": 91.67
+          },
+          "perdida_vit_por_tipo": {
+            "golpea": {
+              "media": 13.13,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 91.67
+            },
+            "huye": {
+              "media": 1.01,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 33.34
+            },
+            "llega_a_la_salida": {
+              "media": 8.71,
+              "mediana": 0.0,
+              "min": 0.0,
+              "max": 66.67
+            }
+          },
+          "bajas_totales": 1219,
+          "golpes_totales": 2056
+        },
+        "muertes": {
+          "n": 76,
+          "con_info": 76,
+          "vit_inicio": {
+            "media": 94.41,
+            "mediana": 100.0,
+            "min": 16.67,
+            "max": 100.0
+          },
+          "vit_inicio_ge_80": 68,
+          "vit_inicio_50_79": 4,
+          "vit_inicio_lt_50": 4,
+          "n_cerca_inicio": {
+            "media": 1.32,
+            "mediana": 1.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "cerca_dist": {
+            "1": 40,
+            "2": 24,
+            "0": 8,
+            "3": 4
+          },
+          "latidos_ultimo": {
+            "media": 10.05,
+            "mediana": 9.0,
+            "min": 1.0,
+            "max": 27.0
+          },
+          "golpes_ultimo_cero": 2,
+          "con_latido_solo_diag": 51,
+          "salida_vista_inicio": 76,
+          "dist_salida_inicio": {
+            "media": 11.13,
+            "mediana": 11.0,
+            "min": 3.0,
+            "max": 20.0
+          },
+          "salida_vista_muerte": 76,
+          "dist_salida_muerte": {
+            "media": 11.33,
+            "mediana": 11.0,
+            "min": 1.0,
+            "max": 24.0
+          },
+          "asesino_dano_aprendido": 76,
+          "asesino_clase_nueva": 0,
+          "clases_asesinas": {
+            "monstruo": 76
+          },
+          "top_especies_asesinas": [
+            [
+              "jackal",
+              39
+            ],
+            [
+              "sewer rat",
+              15
+            ],
+            [
+              "newt",
+              13
+            ],
+            [
+              "fox",
+              11
+            ],
+            [
+              "grid bug",
+              10
+            ],
+            [
+              "goblin",
+              9
+            ],
+            [
+              "kobold zombie",
+              7
+            ],
+            [
+              "kobold",
+              6
+            ],
+            [
+              "lichen",
+              1
+            ]
+          ],
+          "top_actos_en_ultimos_5": [
+            [
+              "recorrer",
+              65
+            ],
+            [
+              "alejarse:monstruo",
+              59
+            ],
+            [
+              "tocar:monstruo",
+              52
+            ],
+            [
+              "ir:escalera_arriba",
+              51
+            ],
+            [
+              "ir:escalera",
+              47
+            ],
+            [
+              "ir:monstruo",
+              32
+            ],
+            [
+              "comer:monstruo",
+              27
+            ],
+            [
+              "comer:escalera_arriba",
+              19
+            ],
+            [
+              "ir:cadaver",
+              12
+            ],
+            [
+              "tocar:escalera_arriba",
+              8
+            ]
+          ],
+          "top_ultimo_acto": [
+            [
+              "comer:monstruo",
+              16
+            ],
+            [
+              "tocar:monstruo",
+              12
+            ],
+            [
+              "ir:monstruo",
+              10
+            ],
+            [
+              "recorrer",
+              10
+            ],
+            [
+              "alejarse:monstruo",
+              8
+            ],
+            [
+              "comer:escalera_arriba",
+              6
+            ],
+            [
+              "ir:escalera_arriba",
+              5
+            ],
+            [
+              "ir:escalera",
+              4
+            ]
+          ],
+          "top_secuencias_5": [
+            [
+              [
+                "recorrer",
+                "ir:escalera",
+                "ir:escalera",
+                "ir:escalera_arriba",
+                "comer:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:monstruo",
+                "ir:cadaver",
+                "ir:escalera_arriba",
+                "ir:escalera",
+                "tocar:monstruo"
+              ],
+              1
+            ],
+            [
+              [
+                "recorrer",
+                "comer:escalera_arriba",
+                "tocar:monstruo",
+                "ir:escalera",
+                "ir:monstruo"
+              ],
+              1
+            ],
+            [
+              [
+                "ir:monstruo",
+                "alejarse:monstruo",
+                "ir:cadaver",
+                "tocar:monstruo",
+                "comer:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "tocar:escalera_arriba",
+                "ir:escalera",
+                "comer:escalera_arriba",
+                "alejarse:monstruo",
+                "comer:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "ir:monstruo",
+                "comer:monstruo",
+                "recorrer",
+                "ir:escalera_arriba",
+                "comer:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "alejarse:monstruo",
+                "ir:cadaver",
+                "alejarse:monstruo",
+                "alejarse:monstruo",
+                "ir:escalera_arriba"
+              ],
+              1
+            ],
+            [
+              [
+                "alejarse:monstruo",
+                "ir:escalera",
+                "comer:cadaver",
+                "ir:escalera_arriba",
+                "comer:monstruo"
+              ],
+              1
+            ]
+          ]
+        },
+        "tiempos": {
+          "n": 71,
+          "vit_fin": {
+            "media": 100.0,
+            "mediana": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "salida_vista": 71
+        },
+        "evitables": {
+          "total_perdidas": 147,
+          "salida_mas_cerca_inicio_ultimo": 1,
+          "salida_mas_cerca_en_encuentro": 1,
+          "salida_mas_cerca_en_vida": 33,
+          "vit_ge_80_y_1_agente": 33,
+          "vit_ge_80_cualquier_agentes": 68,
+          "vit_ge_50_y_1_agente": 37,
+          "tiempo_vit_ge_50": 71,
+          "union_estricto_sal_ini_o_vit80_1ag_o_tiempo": 105,
+          "union_amplio_sal_enc_o_vit80_o_tiempo": 139
+        }
+      }
+    }
+  }
+}
