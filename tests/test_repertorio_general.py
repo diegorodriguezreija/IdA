@@ -365,6 +365,7 @@ def test_cuadricula_sin_cambios(tarea: str) -> None:
     ref = _referencia().get(tarea)
     if ref is None:
         pytest.skip(f"falta la referencia de {tarea} en {REFERENCIA.relative_to(RAIZ)}")
+    pytest.importorskip("numpy")   # la vida real sale del arnés, que la usa; la CI no la instala
     if not _tarea_disponible(tarea):
         pytest.skip(f"{tarea} no se puede crear en esta máquina")
     import sys
