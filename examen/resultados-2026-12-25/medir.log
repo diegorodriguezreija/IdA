@@ -1,0 +1,567 @@
+/home/diego/ida-venv/lib/python3.12/site-packages/minihack/base.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[  1/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6201 | cortados=0 | 81.336s
+[  2/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6200 | cortados=0 | 93.324s
+[  3/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6202 | cortados=0 | 84.111s
+[  4/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6203 | cortados=0 | 78.497s
+[  5/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6204 | cortados=0 | 81.528s
+[  6/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6205 | cortados=0 | 82.229s
+[  7/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6206 | cortados=0 | 79.278s
+[  8/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6207 | cortados=0 | 77.852s
+[  9/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6208 | cortados=0 | 83.103s
+[ 10/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6209 | cortados=0 | 80.237s
+[ 11/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6210 | cortados=0 | 77.38s
+[ 12/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6211 | cortados=0 | 79.816s
+[ 13/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6213 | cortados=0 | 76.118s
+[ 14/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6212 | cortados=0 | 83.947s
+[ 15/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6214 | cortados=0 | 79.659s
+[ 16/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6215 | cortados=0 | 85.631s
+[ 17/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6216 | cortados=0 | 79.428s
+[ 18/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6217 | cortados=0 | 79.228s
+[ 19/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6218 | cortados=0 | 72.5s
+[ 20/560] MiniHack-River-Narrow-v0 | ida_sin_manual        | s=6219 | cortados=0 | 79.57s
+[ 21/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6200 | cortados=0 | 89.964s
+[ 22/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6201 | cortados=0 | 84.411s
+[ 23/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6202 | cortados=0 | 89.496s
+[ 24/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6203 | cortados=0 | 94.486s
+[ 25/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6204 | cortados=0 | 91.518s
+[ 26/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6205 | cortados=0 | 84.496s
+[ 27/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6206 | cortados=0 | 86.192s
+[ 28/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6207 | cortados=0 | 90.949s
+[ 29/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6208 | cortados=0 | 89.551s
+[ 30/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6209 | cortados=0 | 84.528s
+[ 31/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6210 | cortados=0 | 87.975s
+[ 32/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6211 | cortados=0 | 87.612s
+[ 33/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6212 | cortados=0 | 93.321s
+[ 34/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6213 | cortados=0 | 89.205s
+[ 35/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6215 | cortados=0 | 89.493s
+[ 36/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6214 | cortados=0 | 94.703s
+[ 37/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6216 | cortados=0 | 89.382s
+[ 38/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6217 | cortados=0 | 93.332s
+[ 39/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6218 | cortados=0 | 88.86s
+[ 40/560] MiniHack-River-Narrow-v0 | sin_aprender          | s=6219 | cortados=0 | 88.229s
+[ 41/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6200 | cortados=0 | 87.405s
+[ 42/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6201 | cortados=0 | 89.858s
+[ 43/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6202 | cortados=0 | 89.881s
+[ 44/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6203 | cortados=0 | 87.01s
+[ 45/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6204 | cortados=0 | 89.62s
+[ 46/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6205 | cortados=0 | 86.34s
+[ 47/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6206 | cortados=0 | 87.999s
+[ 48/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6207 | cortados=0 | 88.722s
+[ 49/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6209 | cortados=0 | 86.243s
+[ 50/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6208 | cortados=0 | 92.685s
+[ 51/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6210 | cortados=0 | 86.125s
+[ 52/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6211 | cortados=0 | 89.718s
+[ 53/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6213 | cortados=0 | 83.245s
+[ 54/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6212 | cortados=0 | 91.127s
+[ 55/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6214 | cortados=0 | 89.31s
+[ 56/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6215 | cortados=0 | 91.676s
+[ 57/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6216 | cortados=0 | 87.581s
+[ 58/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6217 | cortados=0 | 86.18s
+[ 59/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6218 | cortados=0 | 87.734s
+[ 60/560] MiniHack-River-Narrow-v0 | sin_herencia          | s=6219 | cortados=0 | 89.743s
+[ 61/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6200 | cortados=0 | 175.046s
+[ 62/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6201 | cortados=0 | 177.739s
+[ 63/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6202 | cortados=0 | 178.495s
+[ 64/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6203 | cortados=0 | 176.241s
+[ 65/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6204 | cortados=0 | 178.327s
+[ 66/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6205 | cortados=0 | 176.516s
+[ 67/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6206 | cortados=0 | 176.998s
+[ 68/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6207 | cortados=0 | 177.69s
+[ 69/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6208 | cortados=0 | 176.856s
+[ 70/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6209 | cortados=0 | 176.84s
+[ 71/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6210 | cortados=0 | 170.449s
+[ 72/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6211 | cortados=0 | 176.851s
+[ 73/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6212 | cortados=0 | 172.795s
+[ 74/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6213 | cortados=0 | 176.418s
+[ 75/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6214 | cortados=0 | 178.164s
+[ 76/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6215 | cortados=0 | 178.221s
+[ 77/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6216 | cortados=0 | 178.635s
+[ 78/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6217 | cortados=0 | 173.896s
+[ 79/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6218 | cortados=0 | 176.49s
+[ 80/560] MiniHack-River-Narrow-v0 | anterior_con_herencia | s=6219 | cortados=0 | 176.651s
+[ 81/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6200 | cortados=0 | 171.704s
+[ 82/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6201 | cortados=0 | 175.079s
+[ 83/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6202 | cortados=0 | 175.061s
+[ 84/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6203 | cortados=0 | 172.661s
+[ 85/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6204 | cortados=0 | 175.579s
+[ 86/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6205 | cortados=0 | 171.766s
+[ 87/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6206 | cortados=0 | 170.433s
+[ 88/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6207 | cortados=0 | 169.114s
+[ 89/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6208 | cortados=0 | 170.853s
+[ 90/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6209 | cortados=0 | 173.092s
+[ 91/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6210 | cortados=0 | 170.078s
+[ 92/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6211 | cortados=0 | 171.173s
+[ 93/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6212 | cortados=0 | 164.676s
+[ 94/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6213 | cortados=0 | 173.248s
+[ 95/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6214 | cortados=0 | 174.713s
+[ 96/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6215 | cortados=0 | 173.864s
+[ 97/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6216 | cortados=0 | 177.491s
+[ 98/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6217 | cortados=0 | 171.467s
+[ 99/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6218 | cortados=0 | 172.507s
+[100/560] MiniHack-River-Narrow-v0 | anterior_sin_herencia | s=6219 | cortados=0 | 171.888s
+[101/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6200 | cortados=0 | 85.535s
+[102/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6201 | cortados=0 | 85.934s
+[103/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6202 | cortados=0 | 85.171s
+[104/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6203 | cortados=0 | 86.479s
+[105/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6204 | cortados=0 | 81.566s
+[106/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6205 | cortados=0 | 84.062s
+[107/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6206 | cortados=0 | 85.735s
+[108/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6207 | cortados=0 | 83.894s
+[109/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6208 | cortados=0 | 82.665s
+[110/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6209 | cortados=0 | 80.055s
+[111/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6210 | cortados=0 | 83.898s
+[112/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6211 | cortados=0 | 85.535s
+[113/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6212 | cortados=0 | 87.95s
+[114/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6213 | cortados=0 | 82.019s
+[115/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6214 | cortados=0 | 83.356s
+[116/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6215 | cortados=0 | 85.946s
+[117/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6216 | cortados=0 | 84.036s
+[118/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6217 | cortados=0 | 85.476s
+[119/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6218 | cortados=0 | 80.952s
+[120/560] MiniHack-River-Narrow-v0 | azar_cuerpo           | s=6219 | cortados=0 | 82.491s
+[121/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6200 | cortados=0 | 39.849s
+[122/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6201 | cortados=0 | 41.06s
+[123/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6202 | cortados=0 | 39.294s
+[124/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6203 | cortados=0 | 40.376s
+[125/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6204 | cortados=0 | 39.983s
+[126/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6205 | cortados=0 | 41.047s
+[127/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6206 | cortados=0 | 40.212s
+[128/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6207 | cortados=0 | 40.341s
+[129/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6208 | cortados=0 | 40.291s
+[130/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6209 | cortados=0 | 40.588s
+[131/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6210 | cortados=0 | 39.962s
+[132/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6211 | cortados=0 | 40.239s
+[133/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6212 | cortados=0 | 40.033s
+[134/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6213 | cortados=0 | 40.561s
+[135/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6214 | cortados=0 | 40.147s
+[136/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6215 | cortados=0 | 40.383s
+[137/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6216 | cortados=0 | 40.035s
+[138/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6217 | cortados=0 | 39.995s
+[139/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6218 | cortados=0 | 40.908s
+[140/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6200 | cortados=0 | 10.814s
+[141/560] MiniHack-River-Narrow-v0 | azar_nativo           | s=6219 | cortados=0 | 40.866s
+[142/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6201 | cortados=0 | 8.345s
+[143/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6202 | cortados=0 | 8.523s
+[144/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6203 | cortados=0 | 11.167s
+[145/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6204 | cortados=0 | 9.06s
+[146/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6205 | cortados=0 | 7.132s
+[147/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6206 | cortados=0 | 9.215s
+[148/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6207 | cortados=0 | 7.239s
+[149/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6209 | cortados=0 | 7.225s
+[150/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6208 | cortados=0 | 11.568s
+[151/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6210 | cortados=0 | 7.462s
+[152/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6211 | cortados=0 | 10.304s
+[153/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6212 | cortados=0 | 6.745s
+[154/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6213 | cortados=0 | 8.958s
+[155/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6214 | cortados=0 | 8.871s
+[156/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6215 | cortados=0 | 9.068s
+[157/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6216 | cortados=0 | 8.251s
+[158/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6217 | cortados=0 | 10.548s
+[159/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6218 | cortados=0 | 9.295s
+[160/560] MiniHack-MazeWalk-9x9-v0 | ida_sin_manual        | s=6219 | cortados=0 | 6.309s
+[161/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6200 | cortados=0 | 14.576s
+[162/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6201 | cortados=0 | 13.499s
+[163/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6202 | cortados=0 | 14.134s
+[164/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6203 | cortados=0 | 14.748s
+[165/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6204 | cortados=0 | 13.474s
+[166/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6205 | cortados=0 | 13.466s
+[167/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6206 | cortados=0 | 16.301s
+[168/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6207 | cortados=0 | 15.628s
+[169/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6208 | cortados=0 | 17.416s
+[170/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6209 | cortados=0 | 15.668s
+[171/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6210 | cortados=0 | 14.892s
+[172/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6211 | cortados=0 | 15.511s
+[173/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6212 | cortados=0 | 13.831s
+[174/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6213 | cortados=0 | 14.422s
+[175/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6214 | cortados=0 | 14.98s
+[176/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6215 | cortados=0 | 14.834s
+[177/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6216 | cortados=0 | 14.002s
+[178/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6217 | cortados=0 | 15.182s
+[179/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6218 | cortados=0 | 14.04s
+[180/560] MiniHack-MazeWalk-9x9-v0 | sin_aprender          | s=6219 | cortados=0 | 13.777s
+[181/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6200 | cortados=0 | 14.716s
+[182/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6201 | cortados=0 | 13.965s
+[183/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6202 | cortados=0 | 14.637s
+[184/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6203 | cortados=0 | 15.038s
+[185/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6204 | cortados=0 | 14.22s
+[186/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6205 | cortados=0 | 13.312s
+[187/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6206 | cortados=0 | 16.171s
+[188/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6207 | cortados=0 | 15.386s
+[189/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6208 | cortados=0 | 17.077s
+[190/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6209 | cortados=0 | 15.561s
+[191/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6210 | cortados=0 | 14.822s
+[192/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6211 | cortados=0 | 15.443s
+[193/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6212 | cortados=0 | 14.314s
+[194/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6213 | cortados=0 | 14.564s
+[195/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6214 | cortados=0 | 15.489s
+[196/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6215 | cortados=0 | 14.47s
+[197/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6216 | cortados=0 | 13.949s
+[198/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6217 | cortados=0 | 15.126s
+[199/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6218 | cortados=0 | 14.15s
+[200/560] MiniHack-MazeWalk-9x9-v0 | sin_herencia          | s=6219 | cortados=0 | 13.992s
+[201/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6200 | cortados=0 | 7.439s
+[202/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6201 | cortados=0 | 7.081s
+[203/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6202 | cortados=0 | 6.029s
+[204/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6203 | cortados=0 | 6.514s
+[205/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6204 | cortados=0 | 5.794s
+[206/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6205 | cortados=0 | 6.39s
+[207/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6206 | cortados=0 | 7.081s
+[208/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6207 | cortados=0 | 6.33s
+[209/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6208 | cortados=0 | 7.313s
+[210/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6209 | cortados=0 | 6.83s
+[211/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6210 | cortados=0 | 6.91s
+[212/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6211 | cortados=0 | 6.508s
+[213/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6212 | cortados=0 | 6.245s
+[214/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6213 | cortados=0 | 6.942s
+[215/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6214 | cortados=0 | 6.018s
+[216/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6215 | cortados=0 | 6.117s
+[217/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6216 | cortados=0 | 6.643s
+[218/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6217 | cortados=0 | 7.025s
+[219/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6218 | cortados=0 | 6.483s
+[220/560] MiniHack-MazeWalk-9x9-v0 | anterior_con_herencia | s=6219 | cortados=0 | 6.87s
+[221/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6200 | cortados=0 | 7.329s
+[222/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6201 | cortados=0 | 6.645s
+[223/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6202 | cortados=0 | 5.958s
+[224/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6203 | cortados=0 | 6.392s
+[225/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6204 | cortados=0 | 5.71s
+[226/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6205 | cortados=0 | 6.246s
+[227/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6206 | cortados=0 | 6.804s
+[228/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6207 | cortados=0 | 6.132s
+[229/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6208 | cortados=0 | 7.124s
+[230/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6209 | cortados=0 | 6.458s
+[231/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6210 | cortados=0 | 6.482s
+[232/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6211 | cortados=0 | 6.307s
+[233/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6212 | cortados=0 | 6.341s
+[234/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6213 | cortados=0 | 6.661s
+[235/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6214 | cortados=0 | 6.13s
+[236/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6215 | cortados=0 | 5.666s
+[237/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6216 | cortados=0 | 6.417s
+[238/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6217 | cortados=0 | 6.894s
+[239/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6218 | cortados=0 | 6.654s
+[240/560] MiniHack-MazeWalk-9x9-v0 | anterior_sin_herencia | s=6219 | cortados=0 | 6.766s
+[241/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6200 | cortados=0 | 11.654s
+[242/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6201 | cortados=0 | 10.471s
+[243/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6202 | cortados=0 | 10.422s
+[244/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6203 | cortados=0 | 11.617s
+[245/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6204 | cortados=0 | 10.191s
+[246/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6205 | cortados=0 | 9.575s
+[247/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6206 | cortados=0 | 11.238s
+[248/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6207 | cortados=0 | 11.298s
+[249/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6208 | cortados=0 | 12.326s
+[250/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6209 | cortados=0 | 11.977s
+[251/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6210 | cortados=0 | 10.47s
+[252/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6211 | cortados=0 | 11.456s
+[253/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6212 | cortados=0 | 10.116s
+[254/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6213 | cortados=0 | 11.353s
+[255/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6214 | cortados=0 | 10.5s
+[256/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6215 | cortados=0 | 10.431s
+[257/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6216 | cortados=0 | 10.073s
+[258/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6217 | cortados=0 | 11.539s
+[259/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6218 | cortados=0 | 10.42s
+[260/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6200 | cortados=0 | 3.963s
+[261/560] MiniHack-MazeWalk-9x9-v0 | azar_cuerpo           | s=6219 | cortados=0 | 11.045s
+[262/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6201 | cortados=0 | 3.404s
+[263/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6202 | cortados=0 | 3.942s
+[264/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6203 | cortados=0 | 3.922s
+[265/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6204 | cortados=0 | 3.767s
+[266/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6205 | cortados=0 | 3.631s
+[267/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6206 | cortados=0 | 3.942s
+[268/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6207 | cortados=0 | 3.749s
+[269/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6208 | cortados=0 | 4.098s
+[270/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6209 | cortados=0 | 3.715s
+[271/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6210 | cortados=0 | 3.604s
+[272/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6211 | cortados=0 | 3.91s
+[273/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6212 | cortados=0 | 3.498s
+[274/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6213 | cortados=0 | 3.994s
+[275/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6214 | cortados=0 | 3.438s
+[276/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6215 | cortados=0 | 3.698s
+[277/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6216 | cortados=0 | 3.868s
+[278/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6217 | cortados=0 | 3.887s
+[279/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6218 | cortados=0 | 3.611s
+[280/560] MiniHack-MazeWalk-9x9-v0 | azar_nativo           | s=6219 | cortados=0 | 3.541s
+[281/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6200 | cortados=0 | 12.223s
+[282/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6201 | cortados=0 | 11.626s
+[283/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6202 | cortados=0 | 9.229s
+[284/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6203 | cortados=0 | 8.213s
+[285/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6204 | cortados=0 | 9.737s
+[286/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6205 | cortados=0 | 11.361s
+[287/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6206 | cortados=0 | 8.384s
+[288/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6207 | cortados=0 | 11.536s
+[289/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6208 | cortados=0 | 9.713s
+[290/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6209 | cortados=0 | 11.024s
+[291/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6210 | cortados=0 | 10.026s
+[292/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6212 | cortados=0 | 6.815s
+[293/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6211 | cortados=0 | 12.205s
+[294/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6213 | cortados=0 | 10.878s
+[295/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6214 | cortados=0 | 9.763s
+[296/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6215 | cortados=0 | 10.998s
+[297/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6216 | cortados=0 | 11.285s
+[298/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6218 | cortados=0 | 8.489s
+[299/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6217 | cortados=0 | 11.173s
+[300/560] MiniHack-LockedDoor-v0 | ida_sin_manual        | s=6219 | cortados=0 | 11.447s
+[301/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6200 | cortados=0 | 23.743s
+[302/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6201 | cortados=0 | 24.417s
+[303/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6202 | cortados=0 | 26.33s
+[304/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6203 | cortados=0 | 24.872s
+[305/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6204 | cortados=0 | 25.727s
+[306/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6205 | cortados=0 | 27.089s
+[307/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6206 | cortados=0 | 28.296s
+[308/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6207 | cortados=0 | 25.813s
+[309/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6208 | cortados=0 | 24.953s
+[310/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6209 | cortados=0 | 25.692s
+[311/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6210 | cortados=0 | 25.079s
+[312/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6211 | cortados=0 | 25.8s
+[313/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6212 | cortados=0 | 24.393s
+[314/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6213 | cortados=0 | 24.775s
+[315/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6214 | cortados=0 | 22.526s
+[316/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6215 | cortados=0 | 22.932s
+[317/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6216 | cortados=0 | 26.184s
+[318/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6217 | cortados=0 | 24.687s
+[319/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6218 | cortados=0 | 26.827s
+[320/560] MiniHack-LockedDoor-v0 | sin_aprender          | s=6219 | cortados=0 | 27.463s
+[321/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6200 | cortados=0 | 23.595s
+[322/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6201 | cortados=0 | 24.319s
+[323/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6202 | cortados=0 | 25.12s
+[324/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6203 | cortados=0 | 24.924s
+[325/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6204 | cortados=0 | 27.435s
+[326/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6205 | cortados=0 | 25.268s
+[327/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6206 | cortados=0 | 23.932s
+[328/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6207 | cortados=0 | 22.843s
+[329/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6208 | cortados=0 | 25.995s
+[330/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6209 | cortados=0 | 24.438s
+[331/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6210 | cortados=0 | 23.11s
+[332/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6211 | cortados=0 | 25.178s
+[333/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6212 | cortados=0 | 26.659s
+[334/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6213 | cortados=0 | 23.595s
+[335/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6214 | cortados=0 | 23.711s
+[336/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6215 | cortados=0 | 25.303s
+[337/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6216 | cortados=0 | 24.359s
+[338/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6217 | cortados=0 | 23.726s
+[339/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6218 | cortados=0 | 24.945s
+[340/560] MiniHack-LockedDoor-v0 | sin_herencia          | s=6219 | cortados=0 | 28.622s
+[341/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6200 | cortados=0 | 80.853s
+[342/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6201 | cortados=0 | 80.598s
+[343/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6202 | cortados=0 | 80.75s
+[344/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6203 | cortados=0 | 80.887s
+[345/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6204 | cortados=0 | 80.994s
+[346/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6205 | cortados=0 | 80.374s
+[347/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6206 | cortados=0 | 80.825s
+[348/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6207 | cortados=0 | 81.177s
+[349/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6208 | cortados=0 | 80.147s
+[350/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6209 | cortados=0 | 80.476s
+[351/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6210 | cortados=0 | 80.768s
+[352/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6211 | cortados=0 | 81.078s
+[353/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6212 | cortados=0 | 80.157s
+[354/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6213 | cortados=0 | 80.616s
+[355/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6214 | cortados=0 | 80.939s
+[356/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6215 | cortados=0 | 80.659s
+[357/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6216 | cortados=0 | 81.069s
+[358/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6217 | cortados=0 | 81.504s
+[359/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6218 | cortados=0 | 81.156s
+[360/560] MiniHack-LockedDoor-v0 | anterior_con_herencia | s=6219 | cortados=0 | 81.686s
+[361/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6200 | cortados=0 | 79.727s
+[362/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6201 | cortados=0 | 79.627s
+[363/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6202 | cortados=0 | 78.796s
+[364/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6203 | cortados=0 | 79.239s
+[365/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6204 | cortados=0 | 79.038s
+[366/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6205 | cortados=0 | 78.854s
+[367/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6206 | cortados=0 | 78.873s
+[368/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6207 | cortados=0 | 79.744s
+[369/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6208 | cortados=0 | 78.485s
+[370/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6209 | cortados=0 | 78.87s
+[371/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6210 | cortados=0 | 79.209s
+[372/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6211 | cortados=0 | 79.201s
+[373/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6212 | cortados=0 | 78.466s
+[374/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6213 | cortados=0 | 78.952s
+[375/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6214 | cortados=0 | 79.331s
+[376/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6215 | cortados=0 | 78.821s
+[377/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6216 | cortados=0 | 79.109s
+[378/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6217 | cortados=0 | 78.955s
+[379/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6218 | cortados=0 | 79.133s
+[380/560] MiniHack-LockedDoor-v0 | anterior_sin_herencia | s=6219 | cortados=0 | 79.183s
+[381/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6200 | cortados=0 | 23.424s
+[382/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6201 | cortados=0 | 27.075s
+[383/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6202 | cortados=0 | 26.707s
+[384/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6203 | cortados=0 | 24.701s
+[385/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6204 | cortados=0 | 24.556s
+[386/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6205 | cortados=0 | 28.1s
+[387/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6206 | cortados=0 | 25.549s
+[388/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6207 | cortados=0 | 25.199s
+[389/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6208 | cortados=0 | 24.724s
+[390/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6209 | cortados=0 | 23.799s
+[391/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6210 | cortados=0 | 25.192s
+[392/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6211 | cortados=0 | 23.797s
+[393/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6212 | cortados=0 | 23.823s
+[394/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6213 | cortados=0 | 22.911s
+[395/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6214 | cortados=0 | 24.053s
+[396/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6215 | cortados=0 | 22.98s
+[397/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6216 | cortados=0 | 23.283s
+[398/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6217 | cortados=0 | 27.112s
+[399/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6218 | cortados=0 | 26.504s
+[400/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6200 | cortados=0 | 12.589s
+[401/560] MiniHack-LockedDoor-v0 | azar_cuerpo           | s=6219 | cortados=0 | 23.981s
+/home/diego/ida-venv/lib/python3.12/site-packages/nle/env/base.py:415: UserWarning: Warning: smooth quitting of game failed, aborting.
+  self._quit_game(observation, done)
+/home/diego/ida-venv/lib/python3.12/site-packages/nle/env/base.py:415: UserWarning: Warning: smooth quitting of game failed, aborting.
+  self._quit_game(observation, done)
+[402/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6201 | cortados=0 | 12.559s
+[403/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6202 | cortados=0 | 12.759s
+[404/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6203 | cortados=0 | 13.396s
+[405/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6204 | cortados=0 | 13.498s
+[406/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6205 | cortados=0 | 12.861s
+[407/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6206 | cortados=0 | 12.724s
+[408/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6207 | cortados=0 | 12.634s
+[409/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6208 | cortados=0 | 12.564s
+[410/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6209 | cortados=0 | 12.484s
+[411/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6210 | cortados=0 | 12.556s
+[412/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6211 | cortados=0 | 12.38s
+[413/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6212 | cortados=0 | 12.639s
+[414/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6213 | cortados=0 | 12.621s
+[415/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6214 | cortados=0 | 12.459s
+[416/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6215 | cortados=0 | 12.73s
+[417/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6216 | cortados=0 | 12.552s
+[418/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6217 | cortados=0 | 12.539s
+[419/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6218 | cortados=0 | 12.438s
+[420/560] MiniHack-LockedDoor-v0 | azar_nativo           | s=6219 | cortados=0 | 12.535s
+[421/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6200 | cortados=0 | 176.675s
+[422/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6201 | cortados=0 | 166.271s
+[423/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6203 | cortados=0 | 170.693s
+[424/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6202 | cortados=0 | 177.888s
+[425/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6204 | cortados=0 | 174.489s
+[426/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6205 | cortados=0 | 178.028s
+[427/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6206 | cortados=0 | 169.049s
+[428/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6207 | cortados=0 | 178.459s
+[429/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6208 | cortados=0 | 172.425s
+[430/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6209 | cortados=0 | 173.922s
+[431/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6210 | cortados=0 | 171.628s
+[432/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6211 | cortados=0 | 177.519s
+[433/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6212 | cortados=0 | 173.535s
+[434/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6213 | cortados=0 | 175.207s
+[435/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6214 | cortados=0 | 176.848s
+[436/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6215 | cortados=0 | 178.206s
+[437/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6216 | cortados=0 | 170.024s
+[438/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6217 | cortados=0 | 172.702s
+[439/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6218 | cortados=0 | 173.691s
+[440/560] MiniHack-Corridor-R3-v0 | ida_sin_manual        | s=6219 | cortados=0 | 166.676s
+[441/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6200 | cortados=0 | 161.051s
+[442/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6201 | cortados=0 | 154.736s
+[443/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6202 | cortados=0 | 155.072s
+[444/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6203 | cortados=0 | 151.232s
+[445/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6204 | cortados=0 | 157.018s
+[446/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6205 | cortados=0 | 152.151s
+[447/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6206 | cortados=0 | 152.454s
+[448/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6207 | cortados=0 | 156.523s
+[449/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6208 | cortados=0 | 157.746s
+[450/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6209 | cortados=0 | 160.283s
+[451/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6210 | cortados=0 | 150.227s
+[452/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6211 | cortados=0 | 154.183s
+[453/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6212 | cortados=0 | 160.123s
+[454/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6213 | cortados=0 | 146.687s
+[455/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6214 | cortados=0 | 154.644s
+[456/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6215 | cortados=0 | 163.241s
+[457/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6216 | cortados=0 | 154.926s
+[458/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6217 | cortados=0 | 145.809s
+[459/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6218 | cortados=0 | 159.984s
+[460/560] MiniHack-Corridor-R3-v0 | sin_aprender          | s=6219 | cortados=0 | 162.415s
+[461/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6201 | cortados=0 | 161.944s
+[462/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6200 | cortados=0 | 179.36s
+[463/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6202 | cortados=0 | 165.143s
+[464/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6203 | cortados=0 | 162.742s
+[465/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6204 | cortados=0 | 171.009s
+[466/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6205 | cortados=0 | 165.827s
+[467/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6206 | cortados=0 | 158.926s
+[468/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6207 | cortados=0 | 167.426s
+[469/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6208 | cortados=0 | 163.855s
+[470/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6209 | cortados=0 | 163.933s
+[471/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6210 | cortados=0 | 175.748s
+[472/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6211 | cortados=0 | 169.566s
+[473/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6213 | cortados=0 | 163.235s
+[474/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6212 | cortados=0 | 169.859s
+[475/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6214 | cortados=0 | 171.202s
+[476/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6215 | cortados=0 | 168.733s
+[477/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6216 | cortados=0 | 157.501s
+[478/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6217 | cortados=0 | 158.063s
+[479/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6218 | cortados=0 | 164.513s
+[480/560] MiniHack-Corridor-R3-v0 | sin_herencia          | s=6219 | cortados=0 | 163.683s
+[481/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6200 | cortados=0 | 290.106s
+[482/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6201 | cortados=0 | 292.81s
+[483/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6203 | cortados=0 | 289.531s
+[484/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6202 | cortados=0 | 295.189s
+[485/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6204 | cortados=0 | 292.396s
+[486/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6205 | cortados=0 | 307.263s
+[487/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6206 | cortados=0 | 298.082s
+[488/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6207 | cortados=0 | 284.715s
+[489/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6208 | cortados=0 | 287.877s
+[490/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6209 | cortados=0 | 296.158s
+[491/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6210 | cortados=0 | 294.657s
+[492/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6211 | cortados=0 | 287.086s
+[493/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6213 | cortados=0 | 285.016s
+[494/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6212 | cortados=0 | 311.075s
+[495/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6214 | cortados=0 | 305.048s
+[496/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6215 | cortados=0 | 287.12s
+[497/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6217 | cortados=0 | 286.486s
+[498/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6216 | cortados=0 | 296.245s
+[499/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6218 | cortados=0 | 285.63s
+[500/560] MiniHack-Corridor-R3-v0 | anterior_con_herencia | s=6219 | cortados=0 | 304.237s
+[501/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6200 | cortados=0 | 280.762s
+[502/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6201 | cortados=0 | 281.632s
+[503/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6202 | cortados=0 | 282.183s
+[504/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6203 | cortados=0 | 276.975s
+[505/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6204 | cortados=0 | 282.046s
+[506/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6205 | cortados=0 | 299.066s
+[507/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6206 | cortados=0 | 292.55s
+[508/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6207 | cortados=0 | 274.17s
+[509/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6208 | cortados=0 | 280.418s
+[510/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6209 | cortados=0 | 283.401s
+[511/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6210 | cortados=0 | 280.99s
+[512/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6211 | cortados=0 | 278.037s
+[513/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6213 | cortados=0 | 272.353s
+[514/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6212 | cortados=0 | 303.839s
+[515/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6214 | cortados=0 | 291.811s
+[516/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6215 | cortados=0 | 285.231s
+[517/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6217 | cortados=0 | 277.518s
+[518/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6216 | cortados=0 | 292.301s
+[519/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6218 | cortados=0 | 276.295s
+[520/560] MiniHack-Corridor-R3-v0 | anterior_sin_herencia | s=6219 | cortados=0 | 290.962s
+[521/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6200 | cortados=0 | 70.134s
+[522/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6201 | cortados=0 | 56.725s
+[523/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6202 | cortados=0 | 65.893s
+[524/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6203 | cortados=0 | 64.506s
+[525/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6204 | cortados=0 | 67.724s
+[526/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6205 | cortados=0 | 63.123s
+[527/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6206 | cortados=0 | 60.195s
+[528/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6207 | cortados=0 | 69.347s
+[529/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6208 | cortados=0 | 68.139s
+[530/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6209 | cortados=0 | 67.958s
+[531/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6210 | cortados=0 | 60.237s
+[532/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6211 | cortados=0 | 72.615s
+[533/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6212 | cortados=0 | 81.073s
+[534/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6213 | cortados=0 | 71.61s
+[535/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6214 | cortados=0 | 71.518s
+[536/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6215 | cortados=0 | 76.614s
+[537/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6216 | cortados=0 | 51.651s
+[538/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6217 | cortados=0 | 64.716s
+[539/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6218 | cortados=0 | 66.383s
+[540/560] MiniHack-Corridor-R3-v0 | azar_cuerpo           | s=6219 | cortados=0 | 67.694s
+[541/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6200 | cortados=0 | 36.652s
+[542/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6201 | cortados=0 | 36.371s
+[543/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6202 | cortados=0 | 39.576s
+[544/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6203 | cortados=0 | 36.426s
+[545/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6204 | cortados=0 | 37.947s
+[546/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6205 | cortados=0 | 35.975s
+[547/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6206 | cortados=0 | 32.804s
+[548/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6208 | cortados=0 | 38.584s
+[549/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6207 | cortados=0 | 42.878s
+[550/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6210 | cortados=0 | 36.637s
+[551/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6209 | cortados=0 | 41.513s
+[552/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6211 | cortados=0 | 39.032s
+[553/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6212 | cortados=0 | 36.358s
+[554/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6213 | cortados=0 | 33.802s
+[555/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6214 | cortados=0 | 33.55s
+[556/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6216 | cortados=0 | 36.724s
+[557/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6215 | cortados=0 | 38.897s
+[558/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6217 | cortados=0 | 31.323s
+[559/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6218 | cortados=0 | 40.763s
+[560/560] MiniHack-Corridor-R3-v0 | azar_nativo           | s=6219 | cortados=0 | 34.456s
+FIN estado=completo sello=fc98c3026e87->fc98c3026e87 abortados=0 duracion_tramo=22343.473s duracion_total=22343.473s

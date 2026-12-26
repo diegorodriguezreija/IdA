@@ -1,0 +1,822 @@
+{
+  "detalle": {
+    "A": {
+      "cumplen": 3,
+      "por_tarea": {
+        "MiniHack-Corridor-R3-v0": {
+          "cumple_tarea": false,
+          "ic95": [
+            -0.75,
+            3.75
+          ],
+          "media_diff": 1.5,
+          "mejor_azar": "azar_nativo"
+        },
+        "MiniHack-LockedDoor-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            35.25,
+            39.75
+          ],
+          "media_diff": 37.5,
+          "mejor_azar": "azar_cuerpo"
+        },
+        "MiniHack-MazeWalk-9x9-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            11.75,
+            22.25
+          ],
+          "media_diff": 16.75,
+          "mejor_azar": "azar_cuerpo"
+        },
+        "MiniHack-River-Narrow-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            19.25,
+            28.5
+          ],
+          "media_diff": 24.0,
+          "mejor_azar": "azar_cuerpo"
+        }
+      },
+      "requeridas": 3
+    },
+    "B": {
+      "cumplen": 3,
+      "por_tarea": {
+        "MiniHack-Corridor-R3-v0": {
+          "cumple_tarea": false,
+          "ic95": [
+            -5.75,
+            0.0
+          ],
+          "media_diff": -3.0,
+          "p": 0.07979,
+          "p_holm": 0.07979
+        },
+        "MiniHack-LockedDoor-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            25.0,
+            36.75
+          ],
+          "media_diff": 30.75,
+          "p": 0.0001,
+          "p_holm": 0.0004
+        },
+        "MiniHack-MazeWalk-9x9-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            31.5,
+            42.75
+          ],
+          "media_diff": 37.25,
+          "p": 0.0001,
+          "p_holm": 0.0004
+        },
+        "MiniHack-River-Narrow-v0": {
+          "cumple_tarea": true,
+          "ic95": [
+            12.25,
+            23.0
+          ],
+          "media_diff": 17.5,
+          "p": 0.0001,
+          "p_holm": 0.0004
+        }
+      },
+      "requeridas": 2
+    },
+    "C": {
+      "cumplen": 4,
+      "por_tarea": {
+        "MiniHack-Corridor-R3-v0": {
+          "azar_referencia": "azar_nativo",
+          "cumple_tarea": true,
+          "detalle_letalidad_alta": {
+            "anterior_con_herencia": {
+              "muertes_por_1000_pasos": 0.0,
+              "pasos_medios": 839.36
+            },
+            "anterior_sin_herencia": {
+              "muertes_por_1000_pasos": 0.0,
+              "pasos_medios": 837.4
+            },
+            "azar_cuerpo": {
+              "muertes_por_1000_pasos": 1.716,
+              "pasos_medios": 449.4
+            },
+            "azar_nativo": {
+              "muertes_por_1000_pasos": 1.354,
+              "pasos_medios": 560.36
+            },
+            "ida_sin_manual": {
+              "muertes_por_1000_pasos": 0.003,
+              "pasos_medios": 975.62
+            },
+            "sin_aprender": {
+              "muertes_por_1000_pasos": 0.248,
+              "pasos_medios": 853.96
+            },
+            "sin_herencia": {
+              "muertes_por_1000_pasos": 0.014,
+              "pasos_medios": 919.91
+            }
+          },
+          "ic95": [
+            -78.75,
+            -69.25
+          ],
+          "media_diff_muertes": -74.0
+        },
+        "MiniHack-LockedDoor-v0": {
+          "azar_referencia": "azar_nativo",
+          "cumple_tarea": true,
+          "detalle_letalidad_alta": null,
+          "ic95": [
+            -1.25,
+            0.0
+          ],
+          "media_diff_muertes": -0.5
+        },
+        "MiniHack-MazeWalk-9x9-v0": {
+          "azar_referencia": "azar_cuerpo",
+          "cumple_tarea": true,
+          "detalle_letalidad_alta": null,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "media_diff_muertes": 0.0
+        },
+        "MiniHack-River-Narrow-v0": {
+          "azar_referencia": "azar_cuerpo",
+          "cumple_tarea": true,
+          "detalle_letalidad_alta": null,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "media_diff_muertes": 0.0
+        }
+      },
+      "requeridas": 4
+    },
+    "D": {
+      "por_tarea": {}
+    },
+    "E": {
+      "mejores": 2,
+      "peores": 2,
+      "por_tarea": {
+        "MiniHack-Corridor-R3-v0": {
+          "ic95": [
+            -25.5,
+            -15.75
+          ],
+          "media_diff": -20.5,
+          "mejor": false,
+          "mejor_anterior": "anterior_sin_herencia",
+          "peor": true
+        },
+        "MiniHack-LockedDoor-v0": {
+          "ic95": [
+            97.5,
+            99.75
+          ],
+          "media_diff": 98.75,
+          "mejor": true,
+          "mejor_anterior": "anterior_con_herencia",
+          "peor": false
+        },
+        "MiniHack-MazeWalk-9x9-v0": {
+          "ic95": [
+            -17.5,
+            -9.75
+          ],
+          "media_diff": -13.5,
+          "mejor": false,
+          "mejor_anterior": "anterior_con_herencia",
+          "peor": true
+        },
+        "MiniHack-River-Narrow-v0": {
+          "ic95": [
+            30.0,
+            37.0
+          ],
+          "media_diff": 33.5,
+          "mejor": true,
+          "mejor_anterior": "anterior_con_herencia",
+          "peor": false
+        }
+      },
+      "requeridas": 3
+    }
+  },
+  "resumen_condiciones": {
+    "MiniHack-Corridor-R3-v0": {
+      "anterior_con_herencia": {
+        "exito_media": 23.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 839.36,
+        "ventanas": {
+          "1-1": {
+            "exito": 20.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 26.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 30.5,
+            "muertes": 0.0
+          }
+        }
+      },
+      "anterior_sin_herencia": {
+        "exito_media": 24.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 837.4,
+        "ventanas": {
+          "1-1": {
+            "exito": 20.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 25.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 30.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_cuerpo": {
+        "exito_media": 1.25,
+        "muertes_media": 74.75,
+        "muertes_por_1000_pasos": 1.716,
+        "n_linajes": 20,
+        "pasos_medios": 449.4,
+        "ventanas": {
+          "1-1": {
+            "exito": 5.0,
+            "muertes": 70.0
+          },
+          "16-25": {
+            "exito": 1.5,
+            "muertes": 78.5
+          },
+          "41-50": {
+            "exito": 0.5,
+            "muertes": 78.0
+          }
+        }
+      },
+      "azar_nativo": {
+        "exito_media": 2.25,
+        "muertes_media": 74.25,
+        "muertes_por_1000_pasos": 1.354,
+        "n_linajes": 20,
+        "pasos_medios": 560.36,
+        "ventanas": {
+          "1-1": {
+            "exito": 5.0,
+            "muertes": 75.0
+          },
+          "16-25": {
+            "exito": 0.5,
+            "muertes": 80.0
+          },
+          "41-50": {
+            "exito": 1.5,
+            "muertes": 72.0
+          }
+        }
+      },
+      "ida_sin_manual": {
+        "exito_media": 3.75,
+        "muertes_media": 0.25,
+        "muertes_por_1000_pasos": 0.003,
+        "n_linajes": 20,
+        "pasos_medios": 975.62,
+        "ventanas": {
+          "1-1": {
+            "exito": 15.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 3.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 6.5,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_aprender": {
+        "exito_media": 6.75,
+        "muertes_media": 20.25,
+        "muertes_por_1000_pasos": 0.248,
+        "n_linajes": 20,
+        "pasos_medios": 853.96,
+        "ventanas": {
+          "1-1": {
+            "exito": 15.0,
+            "muertes": 35.0
+          },
+          "16-25": {
+            "exito": 5.0,
+            "muertes": 24.5
+          },
+          "41-50": {
+            "exito": 9.5,
+            "muertes": 22.0
+          }
+        }
+      },
+      "sin_herencia": {
+        "exito_media": 9.25,
+        "muertes_media": 1.25,
+        "muertes_por_1000_pasos": 0.014,
+        "n_linajes": 20,
+        "pasos_medios": 919.91,
+        "ventanas": {
+          "1-1": {
+            "exito": 15.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 9.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 9.5,
+            "muertes": 1.5
+          }
+        }
+      }
+    },
+    "MiniHack-LockedDoor-v0": {
+      "anterior_con_herencia": {
+        "exito_media": 0.0,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 250.0,
+        "ventanas": {
+          "1-1": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 0.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "anterior_sin_herencia": {
+        "exito_media": 0.0,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 250.0,
+        "ventanas": {
+          "1-1": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 0.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_cuerpo": {
+        "exito_media": 61.25,
+        "muertes_media": 7.25,
+        "muertes_por_1000_pasos": 0.448,
+        "n_linajes": 20,
+        "pasos_medios": 169.1,
+        "ventanas": {
+          "1-1": {
+            "exito": 55.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 61.5,
+            "muertes": 9.0
+          },
+          "41-50": {
+            "exito": 60.0,
+            "muertes": 7.0
+          }
+        }
+      },
+      "azar_nativo": {
+        "exito_media": 0.0,
+        "muertes_media": 0.5,
+        "muertes_por_1000_pasos": 0.02,
+        "n_linajes": 20,
+        "pasos_medios": 249.4,
+        "ventanas": {
+          "1-1": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 0.0,
+            "muertes": 0.5
+          },
+          "41-50": {
+            "exito": 0.0,
+            "muertes": 0.5
+          }
+        }
+      },
+      "ida_sin_manual": {
+        "exito_media": 98.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 48.58,
+        "ventanas": {
+          "1-1": {
+            "exito": 50.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 98.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 100.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_aprender": {
+        "exito_media": 68.0,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 156.5,
+        "ventanas": {
+          "1-1": {
+            "exito": 75.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 60.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 67.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_herencia": {
+        "exito_media": 64.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 150.55,
+        "ventanas": {
+          "1-1": {
+            "exito": 50.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 68.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 63.5,
+            "muertes": 0.0
+          }
+        }
+      }
+    },
+    "MiniHack-MazeWalk-9x9-v0": {
+      "anterior_con_herencia": {
+        "exito_media": 100.0,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 22.26,
+        "ventanas": {
+          "1-1": {
+            "exito": 100.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 100.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 100.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "anterior_sin_herencia": {
+        "exito_media": 100.0,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 21.82,
+        "ventanas": {
+          "1-1": {
+            "exito": 100.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 100.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 100.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_cuerpo": {
+        "exito_media": 69.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 95.52,
+        "ventanas": {
+          "1-1": {
+            "exito": 50.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 64.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 62.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_nativo": {
+        "exito_media": 49.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 137.61,
+        "ventanas": {
+          "1-1": {
+            "exito": 45.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 51.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 47.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "ida_sin_manual": {
+        "exito_media": 86.5,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 52.68,
+        "ventanas": {
+          "1-1": {
+            "exito": 45.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 74.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 83.5,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_aprender": {
+        "exito_media": 49.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 121.75,
+        "ventanas": {
+          "1-1": {
+            "exito": 50.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 48.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 39.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_herencia": {
+        "exito_media": 48.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 122.34,
+        "ventanas": {
+          "1-1": {
+            "exito": 45.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 44.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 38.5,
+            "muertes": 0.0
+          }
+        }
+      }
+    },
+    "MiniHack-River-Narrow-v0": {
+      "anterior_con_herencia": {
+        "exito_media": 5.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 336.83,
+        "ventanas": {
+          "1-1": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 4.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 3.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "anterior_sin_herencia": {
+        "exito_media": 3.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 341.1,
+        "ventanas": {
+          "1-1": {
+            "exito": 0.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 4.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 3.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_cuerpo": {
+        "exito_media": 15.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 320.02,
+        "ventanas": {
+          "1-1": {
+            "exito": 25.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 19.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 17.5,
+            "muertes": 0.0
+          }
+        }
+      },
+      "azar_nativo": {
+        "exito_media": 6.5,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 339.81,
+        "ventanas": {
+          "1-1": {
+            "exito": 5.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 5.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 7.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "ida_sin_manual": {
+        "exito_media": 39.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 269.32,
+        "ventanas": {
+          "1-1": {
+            "exito": 30.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 32.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 41.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_aprender": {
+        "exito_media": 21.75,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 308.61,
+        "ventanas": {
+          "1-1": {
+            "exito": 15.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 21.5,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 26.0,
+            "muertes": 0.0
+          }
+        }
+      },
+      "sin_herencia": {
+        "exito_media": 27.25,
+        "muertes_media": 0.0,
+        "muertes_por_1000_pasos": 0.0,
+        "n_linajes": 20,
+        "pasos_medios": 299.1,
+        "ventanas": {
+          "1-1": {
+            "exito": 30.0,
+            "muertes": 0.0
+          },
+          "16-25": {
+            "exito": 20.0,
+            "muertes": 0.0
+          },
+          "41-50": {
+            "exito": 31.5,
+            "muertes": 0.0
+          }
+        }
+      }
+    }
+  },
+  "veredictos": {
+    "A": "cumplida",
+    "B": "cumplida",
+    "C": "cumplida",
+    "D": "no evaluable",
+    "E": "no cumplida"
+  }
+}
