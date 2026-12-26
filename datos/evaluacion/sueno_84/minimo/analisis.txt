@@ -1,0 +1,9 @@
+=== minimo (semilla 7039, vidas 41-60) ===
+mismos mapas: True
+con_reflejo: latidos=87.13 [78.45; 95.81] | primera=57.00 [39.77; 74.23] | dormido=1.19 % | peticiones=0 obedecido=0 | dormida_al_morir=69 | cortados=0 | n=400
+   causas: {'lobo': 400}
+sin_reflejo: latidos=87.13 [78.45; 95.81] | primera=57.00 [39.77; 74.23] | dormido=1.19 % | peticiones=0 obedecido=0 | dormida_al_morir=69 | cortados=0 | n=400
+   causas: {'lobo': 400}
+con - sin: +0.00 [+0.00; +0.00] latidos (+0.00 % de sin)
+primera vida con - sin: +0.00 [+0.00; +0.00]
+REGLA (no empeora más de un 10 %): cumple

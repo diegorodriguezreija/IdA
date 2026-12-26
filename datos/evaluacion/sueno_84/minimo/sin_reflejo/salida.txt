@@ -1,0 +1,1 @@
+[minimo  | v2_sin_ineludible    ] v1=57.0 | v2..N=72.936 | lat=72.671 | pasos=72.671 | cortados=0 | 60.50s
