@@ -1140,12 +1140,13 @@ class PasilloSueñoControlado(PasilloConSueño):
 
     def __init__(self, energia0: float = 20.0, sube: float = 30.0, descanso: Optional[float] = None,
                  mordisco_dormido: float = 0.0, despierta_mordisco: bool = False, mata_dormido: bool = False,
-                 pasos_dormido_max: Optional[int] = None, **kw: Any) -> None:
+                 pasos_dormido_max: Optional[int] = None, informa_dormido: bool = True, **kw: Any) -> None:
         self.energia0, self.sube, self._descanso = energia0, sube, descanso
         self.mordisco_dormido = mordisco_dormido
         self.despierta_mordisco = despierta_mordisco
         self.mata_dormido = mata_dormido
         self.pasos_dormido_max = pasos_dormido_max
+        self.informa_dormido = informa_dormido
         super().__init__(**kw)
 
     def reiniciar(self, semilla: Optional[int]) -> None:
@@ -1159,6 +1160,8 @@ class PasilloSueñoControlado(PasilloConSueño):
         o.vitales["vitalidad"] = 0.0 if self.muerto else self.vit
         if self._descanso is not None:
             o.vitales["descanso"] = self._descanso
+        if not self.informa_dormido:
+            o.dormido = None
         return o
 
     def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
@@ -1201,11 +1204,11 @@ def _espiar_td(org: Organismo) -> List[Tuple[str, float, float]]:
 
 
 def test_despierta_y_actua_en_el_mismo_latido_aprende_el_sueno_y_el_acto_una_sola_vez():
-    """Encargo 82, prueba 1: cuando el Core despierta en ``_dormir`` y el Tribunal elige otro acto en el mismo latido,
-    en el latido siguiente se aprende primero el sueño (con el impulso del último latido dormido) y después el acto de
-    despertar una sola vez."""
+    """Encargo 82, prueba 1: cuando el mundo no informa del sueño (``obs.dormido`` es None), el Core despierta en
+    ``_dormir`` y el Tribunal elige otro acto en el mismo latido; en el latido siguiente se aprende primero el sueño (con
+    el impulso del último latido dormido) y después el acto de despertar una sola vez."""
     for s in range(1, 60):
-        m = PasilloSueñoControlado(energia0=65.0, sube=30.0, descanso=95.0, largo=3, inicio=1)
+        m = PasilloSueñoControlado(energia0=65.0, sube=30.0, descanso=95.0, informa_dormido=False, largo=3, inicio=1)
         org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
         sec = _seccion(org)
         llamadas = _espiar_td(org)
@@ -1232,10 +1235,10 @@ def test_despierta_y_actua_en_el_mismo_latido_aprende_el_sueno_y_el_acto_una_sol
 
 
 def test_vuelve_a_dormir_en_el_latido_de_despertar_cierra_el_primero_y_abre_el_segundo():
-    """Encargo 82, prueba 2: si al despertar en ``_dormir`` vuelve a elegir dormir en el mismo latido, en el latido
-    siguiente se cierra y aprende el primer sueño y se abre el segundo (contando de nuevo la novedad)."""
+    """Encargo 82, prueba 2: si al despertar en ``_dormir`` (con ``obs.dormido`` None) vuelve a elegir dormir en el mismo
+    latido, en el latido siguiente se cierra y aprende el primer sueño y se abre el segundo (contando de nuevo la novedad)."""
     for s in range(1, 60):
-        m = PasilloSueñoControlado(energia0=75.0, sube=10.0, descanso=95.0, largo=3, inicio=1)
+        m = PasilloSueñoControlado(energia0=75.0, sube=10.0, descanso=95.0, informa_dormido=False, largo=3, inicio=1)
         org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
         sec = _seccion(org)
         llamadas = _espiar_td(org)
@@ -1334,3 +1337,79 @@ def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
     org2.latir()   # energía 60 -> 100, despierta
     org2.latir()   # despierto tras aliviar: cansancio a 0
     assert sec2.cansancio.get("dormir", 0.0) == 0.0
+
+
+def _auditar_suenos_pradera(org: Organismo, max_latidos: int) -> Tuple[int, bool]:
+    """Corre ``org.vivir(max_latidos)`` comprobando la prueba 7 del encargo 82: durante todo latido con
+    ``_dormido_mundo`` True ninguna acción lleva acto, y cada sueño cerrado de 5 o más latidos produce exactamente un
+    aprendizaje de dormir y una cuenta de novedad. Devuelve ``(suenos_largos, hubo_hambre_critica)``."""
+    sec = _seccion(org)
+    llamadas = _espiar_td(org)
+    en_sueno = False
+    duracion = td0 = vec0 = largos = 0
+    hambre = con_hambre = False
+
+    def total_dormir_td() -> int:
+        return sum(1 for a, _, _ in llamadas if a == "dormir")
+
+    def total_dormir_vec() -> int:
+        return sum(n for (a, _), n in sec.veces.items() if a == "dormir")
+
+    def cerrar_si_largo() -> None:
+        nonlocal largos, con_hambre
+        if duracion >= 5:
+            assert total_dormir_td() - td0 == 1
+            assert total_dormir_vec() - vec0 == 1
+            largos += 1
+            if hambre:
+                con_hambre = True
+
+    def anotar(o: Organismo, onda: Any) -> None:
+        nonlocal en_sueno, duracion, td0, vec0, hambre
+        if bool(o._dormido_mundo):
+            acc = onda.ef("Accion").get("Accion")
+            assert ValorActos._acto(acc) is None, (o.ciclo, acc)
+            if not en_sueno:
+                # En el primer latido dormido, ValorActos.aprender ya contó la novedad (+1), aún no llamó a _td.
+                en_sueno = True
+                duracion = 1
+                td0 = total_dormir_td()
+                vec0 = total_dormir_vec() - 1
+                hambre = o.soma.alimentacion <= o.soma.HAMBRE_CRITICA
+            else:
+                duracion += 1
+                if o.soma.alimentacion <= o.soma.HAMBRE_CRITICA:
+                    hambre = True
+        elif en_sueno:
+            cerrar_si_largo()
+            en_sueno = False
+            duracion = 0
+
+    org.vivir(max_latidos, al_latir=anotar)
+    if en_sueno and not org.soma.esta_vivo:
+        cerrar_si_largo()
+    return largos, con_hambre
+
+
+def test_sueno_real_en_la_pradera_un_aprendizaje_y_sin_actos_dormido():
+    """Encargo 82, prueba 7 (cambio 4): en la pradera real, cuando el mundo dice que el cuerpo duerme, la mente no
+    despierta por su cuenta (tampoco con hambre crítica); cada sueño de 5 o más latidos produce un solo aprendizaje y
+    una sola cuenta de novedad, y durante el sueño ninguna acción lleva acto."""
+    from ida.mundos.pradera import MundoPradera
+    # Caso 1: sueño largo con hambre crítica desde el inicio.
+    m = _con(MundoPradera(manual=False), nucleo="v2")
+    m.reiniciar(42)
+    m.env.energia = 2.0
+    m.env.comida = 0.0
+    org = _organismo(m, semilla=42, legado={SECCION: {"dormir|sesgo": 2.0}})
+    largos, con_hambre = _auditar_suenos_pradera(org, 120)
+    assert largos >= 1 and con_hambre
+    # Caso 2: vidas reales en la pradera sin tocar el entorno.
+    total_largos = 0
+    for s in range(42, 46):
+        m2 = _con(MundoPradera(manual=False), nucleo="v2")
+        m2.reiniciar(s)
+        org2 = _organismo(m2, semilla=s)
+        n, _ = _auditar_suenos_pradera(org2, 600)
+        total_largos += n
+    assert total_largos >= 1
