@@ -336,9 +336,10 @@ NUCLEOS = ("actual", "v2")   # D23
 # de la novedad), «trazas» (W, no se cortan las trazas) y «defensa» (B, sin la defensa innata de S1). «aprender» apaga
 # también F y W, que son experiencia, y no apaga B, que es innata, ni el aprendizaje del peligro, que tiene «peligro».
 # Encargo 80, solo en el repertorio general: «relaciones» (MOVER sin relación, con destino al azar) y «rastro» (sin
-# sube/baja). Son innatas: «aprender» no las apaga.
+# sube/baja). Son innatas: «aprender» no las apaga. Encargo 84: «ineludible» (el Tribunal v2 no obedece al sueño
+# ineludible del Core); es innata, «aprender» no la apaga.
 ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa",
-                 "relaciones", "rastro")
+                 "relaciones", "rastro", "ineludible")
 
 
 class Mundo(ABC):

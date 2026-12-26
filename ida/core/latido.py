@@ -171,7 +171,7 @@ class Organismo:
                 self.contadores["guillotinas"] += 1
             soma.aprender_ritmo(float(ejecutada.carga["progreso"]) - progreso_antes if ejecutada is not None else 0.0)
             if Verbo.DORMIR in self.verbos and self.perfil.duerme and min(soma.energia, soma.descanso) <= 5.0:
-                self._candidato_core(ctx, Verbo.DORMIR, "agotamiento: sueño ineludible")
+                self._candidato_core(ctx, Verbo.DORMIR, "agotamiento: sueño ineludible", ineludible=True)
         onda.notas["ms_cognicion"] = round(onda.ms_transcurridos(), 2)
 
         # 6. Actuar. Antes, la traza de elegibilidad (D6): lo presente al actuar queda marcado para el efecto
@@ -214,9 +214,9 @@ class Organismo:
             self._corto_plazo.append(ef_inmutable)
 
     # -----------------------------------------------------------------------
-    def _candidato_core(self, ctx: Contexto, verbo: Verbo, motivo: str) -> None:
-        p = Pieza(id=f"CORE:{verbo.value}:", tipo="Accion", arousal=1.0, confianza=1.0,
-                  carga={"verbo": verbo, "objetivo": "", "clase": "", "motivo": motivo, "datos": {}},
+    def _candidato_core(self, ctx: Contexto, verbo: Verbo, motivo: str, ineludible: bool = False) -> None:
+        p = Pieza(id=f"CORE:{verbo.value}:", tipo="Accion", arousal=1.0, confianza=1.0,   # «ineludible»: el cuerpo al límite (encargo 84)
+                  carga={"verbo": verbo, "objetivo": "", "clase": "", "motivo": motivo, "datos": {}, **({"ineludible": True} if ineludible else {})},
                   sistema="CORE", creada=ctx.latido, actualizada=ctx.latido)
         ctx.onda.proponer("Accion", p, autor=AutorCore("Accion"))
 

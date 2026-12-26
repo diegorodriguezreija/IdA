@@ -62,12 +62,12 @@ def _sha(objeto: Any) -> str:
     return hashlib.sha256(json.dumps(objeto, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
 
 
-def huella_tarea(tarea: str) -> Dict[str, Any]:
+def huella_tarea(tarea: str, ablaciones: Sequence[str] = ()) -> Dict[str, Any]:
     from herramientas.arnes.medicion import _ejecutar_vida_real, crear_mundo, preparar_perfil
     from ida.nucleo.azar import Azar
 
     mundo = crear_mundo(tarea)
-    mundo.perfil = preparar_perfil(mundo.perfil, nucleo="v2")
+    mundo.perfil = preparar_perfil(mundo.perfil, nucleo="v2", ablaciones=ablaciones)
     vidas: List[Dict[str, Any]] = []
     cortados = 0
     for linaje in range(1, LINAJES + 1):

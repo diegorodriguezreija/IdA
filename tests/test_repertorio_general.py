@@ -359,7 +359,9 @@ def _referencia() -> Dict[str, Any]:
                                    "MiniHack-Room-Monster-15x15-v0"])
 def test_cuadricula_sin_cambios(tarea: str) -> None:
     """Acto a acto y en el legado, igual que la base de la rama (semilla 42, 2 linajes × 3 vidas). La referencia se
-    escribe con ``herramientas/repertorio_general.py huella --escribir`` desde la base (``nucleo/sueno``)."""
+    escribe con ``herramientas/repertorio_general.py huella --escribir`` desde la base (``nucleo/sueno``). Encargo 84: en
+    la pradera, donde el sueño ineludible cambia la conducta, se compara con el reflejo apagado («ineludible»); en las
+    otras tres, que no duermen, con todo encendido."""
     ref = _referencia().get(tarea)
     if ref is None:
         pytest.skip(f"falta la referencia de {tarea} en {REFERENCIA.relative_to(RAIZ)}")
@@ -368,7 +370,7 @@ def test_cuadricula_sin_cambios(tarea: str) -> None:
     import sys
     sys.path.insert(0, str(RAIZ / "herramientas"))
     from repertorio_general import huella_tarea   # type: ignore[import-not-found]
-    ahora = huella_tarea(tarea)
+    ahora = huella_tarea(tarea, ("ineludible",) if tarea == "pradera" else ())
     assert ahora["cortados"] == 0 and ref["cortados"] == 0
     assert ahora["vidas"] == ref["vidas"]
 

@@ -1439,3 +1439,110 @@ def test_al_despertar_el_mundo_la_mente_despierta_y_con_dormido_none_como_congel
     o2 = orgs.latir()
     assert orgs.soma.dormido and o2.notas.get("despierta") is None and orgs.contadores["dormido"] == 1
     assert "valoraciones" not in o2.notas
+
+
+# --- encargo 84: el cuerpo agotado se duerme -----------------------------------------------------------------------------
+
+PEOR_DORMIR = {SECCION: {"dormir|sesgo": -2.0}}   # dormir, el acto de peor valor
+
+
+def _decision(onda: Any) -> Any:
+    return onda.reactiva.ef["Accion"]["Accion"]
+
+
+def test_al_limite_duerme_aunque_dormir_tenga_el_peor_valor_y_sin_reflejo_no():
+    """Con la energía en 4 (≤ 5) el Core pide el sueño ineludible y el Tribunal v2 lo obedece sin sorteo, aunque «dormir»
+    sea el acto de menor suma; la decisión lleva ``origen["acto"] = "dormir"``. Con «ineludible» en ``nucleo_sin``,
+    decide el sorteo y no duerme. «aprender» no apaga el reflejo."""
+    for s in range(1, 21):
+        for sin in ((), ("aprender",)):
+            m = _con(PasilloSueñoControlado(energia0=4.0, largo=5, inicio=2), nucleo_sin=sin)
+            onda = _organismo(m, semilla=s, legado=PEOR_DORMIR).latir()
+            sumas = {k: sum(v) for k, v in onda.notas["valoraciones"].items()}
+            assert min(sumas, key=lambda k: sumas[k]) == "dormir" and sumas["dormir"] < -1.0
+            assert onda.notas["ineludible"] is True and onda.notas["elegido"] == "dormir"
+            d = _decision(onda)
+            assert d.carga["verbo"] == Verbo.DORMIR and d.carga["origen"] == {"acto": "dormir"}
+        m = _con(PasilloSueñoControlado(energia0=4.0, largo=5, inicio=2), nucleo_sin=("ineludible",))
+        onda = _organismo(m, semilla=s, legado=PEOR_DORMIR).latir()
+        assert "ineludible" not in onda.notas and onda.notas["elegido"] != "dormir"
+
+
+def test_obedece_al_campo_y_no_al_texto_del_motivo(monkeypatch: pytest.MonkeyPatch):
+    """Si cambia el texto del motivo, sigue obedeciendo; con el mismo texto y sin el campo ``ineludible``, no."""
+    original = Organismo._candidato_core
+
+    def otro_texto(self: Organismo, ctx: Any, verbo: Verbo, motivo: str, ineludible: bool = False) -> None:
+        original(self, ctx, verbo, "otro texto cualquiera" if ineludible else motivo, ineludible)
+
+    monkeypatch.setattr(Organismo, "_candidato_core", otro_texto)
+    onda = _organismo(PasilloSueñoControlado(energia0=4.0, largo=5, inicio=2), semilla=3, legado=PEOR_DORMIR).latir()
+    assert onda.notas["elegido"] == "dormir" and _decision(onda).carga["motivo"] == "otro texto cualquiera"
+
+    def sin_campo(self: Organismo, ctx: Any, verbo: Verbo, motivo: str, ineludible: bool = False) -> None:
+        original(self, ctx, verbo, motivo, False)
+
+    monkeypatch.setattr(Organismo, "_candidato_core", sin_campo)
+    for s in range(1, 11):
+        onda = _organismo(PasilloSueñoControlado(energia0=4.0, largo=5, inicio=2), semilla=s, legado=PEOR_DORMIR).latir()
+        assert "ineludible" not in onda.notas and onda.notas["elegido"] != "dormir"
+
+
+def test_por_encima_del_umbral_decide_como_antes():
+    """Con la energía en 6 (> 5), el Core no pide nada y la vida es la misma acto a acto con y sin el reflejo."""
+    def vida(sin: Tuple[str, ...], s: int) -> List[Any]:
+        m = _con(PasilloSueñoControlado(energia0=6.0, largo=7, inicio=3, cosas={6: "meta"}), nucleo_sin=sin)
+        org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 0.3}})
+        trayectoria: List[Any] = []
+
+        def anotar(o: Any, onda: Any) -> None:
+            d = _decision(onda)
+            assert "ineludible" not in onda.notas
+            trayectoria.append((d.carga["verbo"], d.carga["objetivo"], dict(d.carga["origen"]), onda.notas.get("error_v2")))
+
+        org.vivir(40, al_latir=anotar)
+        return trayectoria
+
+    for s in range(1, 9):
+        assert vida((), s) == vida(("ineludible",), s)
+
+
+def test_el_sueño_ineludible_se_aprende_una_sola_vez():
+    """El sueño impuesto por el reflejo es un acto como cualquier sueño: cuenta una vez para la novedad al empezar y se
+    aprende una sola vez, al despertar."""
+    m = PasilloSueñoControlado(energia0=4.0, sube=30.0, largo=5, inicio=2)
+    org = _organismo(m, semilla=3, legado=PEOR_DORMIR)
+    sec = _seccion(org)
+    llamadas = _espiar_td(org)
+    o1 = org.latir()
+    assert o1.notas["elegido"] == "dormir"
+    ctx_1 = o1.ev("Repertorio")["repertorio"].carga["contexto"]
+    imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 4.0, "vitalidad": 100.0})
+    for _ in range(3):   # 34, 64 y 94 de energía: dormido
+        org.latir()
+        assert org.soma.dormido and llamadas == []
+    org.latir()          # 100: despierta y aprende el sueño entero
+    assert [a for a, _, _ in llamadas] == ["dormir"]
+    imp_fin = impulso(PERFIL_DOS, {"alimentacion": 46.0, "energia": 100.0, "vitalidad": 100.0})
+    assert llamadas[0][1] == pytest.approx(imp_1 - imp_fin)
+    assert sec.dormido_desde is None and sec.novedad("dormir", ctx_1) == 1
+    assert sec.peso("dormir", "sesgo") > -2.0
+
+
+def test_dormida_nada_cambia():
+    """Dormida, con la energía aún en el límite, el Core no pide el sueño ineludible (sigue el ciclo de sueño) y el
+    Tribunal decide igual con y sin el reflejo."""
+    def dormidos(sin: Tuple[str, ...]) -> List[Any]:
+        m = _con(PasilloSueñoControlado(energia0=3.0, sube=0.0, pasos_dormido_max=4, largo=5, inicio=2), nucleo_sin=sin)
+        org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+        assert org.latir().notas["elegido"] == "dormir"
+        salida = []
+        for _ in range(3):
+            onda = org.latir()
+            assert org.soma.dormido and "ineludible" not in onda.notas and "valoraciones" not in onda.notas
+            assert not [c for c in onda.acc("Accion").values() if c.carga.get("ineludible")]
+            d = _decision(onda)
+            salida.append((d.carga["verbo"], d.carga["motivo"], dict(d.carga["origen"])))
+        return salida
+
+    assert dormidos(()) == dormidos(("ineludible",))
