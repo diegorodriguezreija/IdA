@@ -247,7 +247,8 @@ class ValorActos(Componente):
 
     def _cerrar_sueño(self, ctx: Contexto, sec: PesosActos, rasgos_fin: List[str], impulso_fin: float,
                       firma_fin: Any, actos_fin: Sequence[str]) -> None:
-        assert sec.dormido_desde is not None
+        if sec.dormido_desde is None:
+            return
         acto_s, rasgos_s, impulso_s, pasos_s, firma_s = sec.dormido_desde
         sec.dormido_desde = None
         cortar, sec.cortar_al_despertar = sec.cortar_al_despertar, False

@@ -84,6 +84,7 @@ class Organismo:
         self.contadores: Dict[str, int] = {"miedo": 0, "calma": 0, "hambre": 0, "guillotinas": 0, "dormido": 0, "plus_decide": 0}
         self._ubicacion_previa: Optional[str] = None
         self._saber_previo: Optional[int] = None     # M6-2: lo que sabía la memoria en el latido anterior
+        self._dormido_mundo: Optional[bool] = None   # encargo 82: lo que informó obs.dormido en este latido
         self.al_dormir: Optional[Callable[["Organismo"], Any]] = None   # callback opcional (persistencia)
         self._corto_plazo: deque[Any] = deque(maxlen=max(0, self.perfil.corto_plazo))
         self._ctx: Optional[Contexto] = None   # el contexto del último latido (fase «descanso», D6)
@@ -108,6 +109,7 @@ class Organismo:
         # el sueño que da el mundo es transducción del propio cuerpo, y va antes de la regulación (que usa el soma).
         if obs.vitales:
             soma.sincronizar(obs.vitales)
+        self._dormido_mundo = obs.dormido
         if obs.dormido is not None:
             soma.dormido = obs.dormido
         frecuencia, amplitud, potencia = self.regulacion.ritmo(soma, self.perfil.frecuencia_ms, self.perfil.amplitud)
@@ -375,13 +377,16 @@ class Organismo:
         return tuple(n.nombre for n in self.perfil.necesidades if any(float(delta.get(k, 0.0)) > 0.0 or d_i.get(k, 0.0) > 0.0 for k in n.constantes))
 
     def _dormir(self, ctx: Contexto) -> None:
-        """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar."""
+        """Parálisis motora. Despierta por alarma (peligro cercano, hambre crítica) o al descansar. En v2 (encargo 82),
+        si el mundo informa que el cuerpo duerme (``obs.dormido`` es True), la mente sigue el ciclo de sueño sin
+        despertar por su cuenta."""
         soma = self.soma
-        peligro = max((p.rasgo("peligro") * p.rasgo("proximidad") for p in ctx.onda.ev("Exterocepcion").values()), default=0.0)
-        if peligro >= 0.6 or soma.alimentacion <= soma.HAMBRE_CRITICA or (soma.descanso >= 95.0 and soma.energia >= 85.0):
-            soma.dormido = False
-            ctx.onda.notas["despierta"] = "alarma" if peligro >= 0.6 or soma.alimentacion <= soma.HAMBRE_CRITICA else "descansado"
-            return
+        if not (self.perfil.nucleo == "v2" and self._dormido_mundo):
+            peligro = max((p.rasgo("peligro") * p.rasgo("proximidad") for p in ctx.onda.ev("Exterocepcion").values()), default=0.0)
+            if peligro >= 0.6 or soma.alimentacion <= soma.HAMBRE_CRITICA or (soma.descanso >= 95.0 and soma.energia >= 85.0):
+                soma.dormido = False
+                ctx.onda.notas["despierta"] = "alarma" if peligro >= 0.6 or soma.alimentacion <= soma.HAMBRE_CRITICA else "descansado"
+                return
         self.contadores["dormido"] += 1
         self._candidato_core(ctx, Verbo.DORMIR if Verbo.DORMIR in self.verbos else Verbo.ESPERAR, "sigue dormido")
 
