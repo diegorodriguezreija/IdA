@@ -12,18 +12,30 @@ Traducción al vocabulario común:
 
 La jugada del rival se hace dentro de ``ejecutar`` (tiempo del mundo: no cuenta en la guillotina).
 
+**Contrato** (argumento ``contrato``, no declarado como opción): 1 (por defecto), lo de siempre; 2, las reglas comunes del núcleo nuevo, en lo que faltaba aquí:
+(a) solo el mate mata: la pérdida de vitalidad del ``Efecto`` va en la escala de la vitalidad observada, y no puede agotarla;
+(b) la meta sacia (D19): el Perfil gana la necesidad del tiempo, ``50 · (1 − jugadas / MAX_JUGADAS)``, y ganar la deja en 100.
+No es el hambre porque, con ventaja de material, ya está saciada y ganar no aliviaría nada;
+(c) el tope es real: tras ``MAX_JUGADAS`` jugadas propias sin final, la partida acaba en tablas, justo cuando la necesidad del
+tiempo llega a 0. Las dos cosas leen la misma constante.
+
+**Señal hecha para el ajedrez** (ya existía, en los dos contratos): la constante ``alimentacion`` sale del balance de material,
+``60 + 5 · (propio − rival)``, y capturar la sube (``Efecto``, +6 por punto ganado). Comer equivale a capturar: es una
+traducción de este mundo, no algo que IdA descubra. Lo mismo ``vitalidad``, que sale del material propio.
+
 Opciones: ``--opcion dificultad=0..3`` (por defecto 2), ``--opcion color=negras``,
 ``--opcion stockfish=RUTA`` con ``--opcion elo=1350`` para usar Stockfish como rival.
 """
 
 import copy
+from dataclasses import replace
 from typing import Any, Dict, List, Optional, Set
 
 import chess
 import chess.engine
 
 from ida.nucleo.azar import Azar
-from ida.nucleo.mundo import Efecto, Entidad, Mundo, Observacion, Perfil
+from ida.nucleo.mundo import Efecto, Entidad, Mundo, Necesidad, Observacion, Perfil
 from ida.nucleo.vocabulario import Verbo
 from ida.mundos.opciones import opcion
 from ida.mundos.ajedrez.rival import VALOR, RivalLocal
@@ -107,9 +119,13 @@ class MundoAjedrez(Mundo):
         rasgos_declarados=("peligro", "nutritivo"),
     )
     MATERIAL_INICIAL = 39.0
+    MAX_JUGADAS = 300   # contrato 2: jugadas propias tras las que acaba la partida (tablas) y se agota la necesidad del tiempo
 
     def __init__(self, dificultad: Any = 2, color: str = "blancas", stockfish: str = "", elo: Any = 1350,
-                 semilla: Optional[int] = None, apertura: Any = 0, **_):
+                 semilla: Optional[int] = None, apertura: Any = 0, contrato: Any = 1, **_):
+        self.contrato = int(contrato)
+        if self.contrato == 2:
+            self.perfil = replace(self.perfil, necesidades=(*self.perfil.necesidades, Necesidad("tiempo", ("tiempo",), 95.0)))
         self.dificultad = int(dificultad)
         self.color = chess.BLACK if str(color).lower().startswith("n") else chess.WHITE
         self.ruta_stockfish = stockfish
@@ -160,6 +176,14 @@ class MundoAjedrez(Mundo):
             jugada = self.rival.jugar(self.tablero)
         if jugada is not None:
             self.tablero.push(jugada)
+
+    def _vitalidad(self) -> float:
+        """Solo el mate mata: refleja el material propio y no llega a 0."""
+        return max(5.0, 100.0 * material(self.tablero, self.color) / self.MATERIAL_INICIAL)
+
+    def _tiempo(self) -> float:
+        """Contrato 2: la necesidad del tiempo; la meta (ganar) la sacia."""
+        return 100.0 if self.resultado == "VICTORIA" else 50.0 * max(0.0, 1.0 - self.jugadas / self.MAX_JUGADAS)
 
     # --- percepción ----------------------------------------------------------
     def _clase(self, m: chess.Move) -> str:
@@ -245,9 +269,9 @@ class MundoAjedrez(Mundo):
             entidades.append(Entidad("jaque_recibido", "jaque_recibido", {"proximidad": 1.0, "peligro": 0.9, "agente": 1.0}))
         suyo = material(t, not self.color)
         vitales = {  # solo el mate mata: la vitalidad refleja el material propio, la alimentación el balance
-            "vitalidad": max(5.0, 100.0 * mio / self.MATERIAL_INICIAL),
+            "vitalidad": self._vitalidad(),
             "alimentacion": max(0.0, min(100.0, 60.0 + 5.0 * (mio - suyo))),
-            "energia": 100.0, "descanso": 100.0,
+            "energia": 100.0, "descanso": 100.0, **({"tiempo": self._tiempo()} if self.contrato == 2 else {}),
         }
         return Observacion(ubicacion=t.fen().split(" ")[0], entidades=entidades, vitales=vitales, mensaje=f"material {mio:.0f}-{suyo:.0f}")
 
@@ -264,22 +288,26 @@ class MundoAjedrez(Mundo):
         if verbo != Verbo.MOVER or m not in t.legal_moves:
             return Efecto(False, mensaje="jugada ilegal")
         mio, suyo = material(t, self.color), material(t, not self.color)
+        vitalidad, tiempo = self._vitalidad(), self._tiempo()
         t.push(m)
         self.jugadas += 1
         self._turno_rival()
+        tope = self.contrato == 2 and self.jugadas >= self.MAX_JUGADAS and not t.is_game_over()
         ganado = suyo - material(t, not self.color)
         perdido = mio - material(t, self.color)
         delta = {}
         if ganado:
             delta["alimentacion"] = 6.0 * ganado
         if perdido:
-            delta["vitalidad"] = -6.0 * perdido
-        if t.is_game_over():
-            r = t.result(claim_draw=True)
+            delta["vitalidad"] = -6.0 * perdido if self.contrato == 1 else self._vitalidad() - vitalidad
+        if t.is_game_over() or tope:
+            r = "1/2-1/2" if tope else t.result(claim_draw=True)   # el tope acaba en tablas
             gano = (r == "1-0") == (self.color == chess.WHITE) and r != "1/2-1/2"
             self.resultado = "TABLAS" if r == "1/2-1/2" else ("VICTORIA" if gano else "DERROTA")
             if self.resultado == "DERROTA":
                 return Efecto(True, delta, causa="jaque_mate", muerte=True, mensaje="jaque mate recibido")
+            if self.contrato == 2:
+                delta["tiempo"] = self._tiempo() - tiempo
             return Efecto(True, delta, mensaje=self.resultado.lower())
         return Efecto(True, delta)
 
