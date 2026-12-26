@@ -1,0 +1,1 @@
+[minimo  | anterior_sin_herencia] v1=870.8 | v2..N=895.817 | lat=895.191 | pasos=895.191 | cortados=0 | 1225.90s

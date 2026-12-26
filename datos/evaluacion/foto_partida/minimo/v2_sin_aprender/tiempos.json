@@ -1,0 +1,12 @@
+{
+  "minimo": {
+    "v2_sin_aprender": {
+      "disponible": true,
+      "duracion_s": 31.8081,
+      "latidos_cortados": 0,
+      "latidos_totales": 48655,
+      "ms_por_latido": 0.6537,
+      "vidas": 800
+    }
+  }
+}

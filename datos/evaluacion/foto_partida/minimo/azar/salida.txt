@@ -1,0 +1,1 @@
+[minimo  | azar                 ] v1=78.15 | v2..N=70.671 | lat=70.858 | pasos=70.858 | cortados=0 | 29.46s

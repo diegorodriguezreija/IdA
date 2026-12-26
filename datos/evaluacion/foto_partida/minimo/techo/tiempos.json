@@ -1,0 +1,12 @@
+{
+  "minimo": {
+    "techo": {
+      "disponible": true,
+      "duracion_s": 29.0773,
+      "latidos_cortados": 0,
+      "latidos_totales": 795744,
+      "ms_por_latido": 0.0365,
+      "vidas": 800
+    }
+  }
+}

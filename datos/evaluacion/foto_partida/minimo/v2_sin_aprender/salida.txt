@@ -1,0 +1,1 @@
+[minimo  | v2_sin_aprender      ] v1=47.7 | v2..N=61.155 | lat=60.819 | pasos=60.819 | cortados=0 | 31.81s

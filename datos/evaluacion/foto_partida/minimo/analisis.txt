@@ -1,0 +1,11 @@
+=== minimo: latidos, vidas 21-40 (media por linaje) y vida 1 ===
+v2                        74.407 [   67.335;    81.480] | vida 1    50.950 [   34.920;    66.980] | cortados=0
+                       causas: {'lobo': 400}
+v2_sin_aprender           60.323 [   56.035;    64.610] | vida 1    47.700 [   28.681;    66.719] | cortados=0
+                       causas: {'lobo': 397, 'desgaste': 3}
+azar                      74.235 [   69.316;    79.154] | vida 1    78.150 [   59.300;    97.000] | cortados=0
+                       causas: {'lobo': 391, 'desgaste': 9}
+anterior_sin_herencia    879.385 [  850.159;   908.611] | vida 1   870.800 [  755.564;   986.036] | cortados=0
+                       causas: {'tope': 287, 'lobo': 89, 'hambre': 23, 'desgaste': 1}
+techo                    995.135 [  989.435;  1000.835] | vida 1   957.150 [  888.257;  1026.043] | cortados=0
+                       causas: {'tope': 397, 'lobo': 3}

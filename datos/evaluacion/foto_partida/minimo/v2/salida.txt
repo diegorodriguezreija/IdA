@@ -1,0 +1,1 @@
+[minimo  | v2                   ] v1=50.95 | v2..N=68.949 | lat=68.499 | pasos=68.499 | cortados=0 | 37.15s

@@ -1,0 +1,1 @@
+[minimo  | techo                ] v1=957.15 | v2..N=995.642 | lat=994.68 | pasos=994.68 | cortados=0 | 29.08s

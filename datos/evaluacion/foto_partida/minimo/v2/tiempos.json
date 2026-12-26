@@ -1,0 +1,12 @@
+{
+  "minimo": {
+    "v2": {
+      "disponible": true,
+      "duracion_s": 37.1543,
+      "latidos_cortados": 0,
+      "latidos_totales": 54799,
+      "ms_por_latido": 0.678,
+      "vidas": 800
+    }
+  }
+}

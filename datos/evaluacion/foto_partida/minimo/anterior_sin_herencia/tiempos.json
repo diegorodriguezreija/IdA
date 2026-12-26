@@ -1,0 +1,12 @@
+{
+  "minimo": {
+    "anterior_sin_herencia": {
+      "disponible": true,
+      "duracion_s": 1225.8982,
+      "latidos_cortados": 0,
+      "latidos_totales": 716153,
+      "ms_por_latido": 1.7118,
+      "vidas": 800
+    }
+  }
+}
