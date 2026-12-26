@@ -18,7 +18,7 @@ Q(actual); la traza del par (acto, rasgo) de lo que se hizo se pone a 1 y todas 
 siguiente, al morir o al terminar (``aprender_ultimo``). El sueño es un solo acto (encargo 70, arreglado en el 82): el
 acto que llevó a dormir cuenta para la novedad una vez al empezar y se aprende siempre al despertar —también si despierta
 y actúa en el mismo latido—, con todo lo que bajó el impulso mientras el Core seguía el ciclo de sueño (o al final de la
-vida, si acaba dormida), y se cansa al despertar como los demás actos si no alivió ni cambió la firma.
+vida, si acaba dormida).
 
 **Cansancio de lo inútil.** Un acto que deja igual la posición, los rasgos percibidos y lo que se lleva (la ``firma`` del
 ``Repertorio``) suma 1 a su cuenta; uno que cambia algo la pone a 0 (como el prototipo del encargo 68). Aliviar una
@@ -249,10 +249,9 @@ class ValorActos(Componente):
                       firma_fin: Any, actos_fin: Sequence[str]) -> None:
         if sec.dormido_desde is None:
             return
-        acto_s, rasgos_s, impulso_s, pasos_s, firma_s = sec.dormido_desde
+        acto_s, rasgos_s, impulso_s, pasos_s, _ = sec.dormido_desde
         sec.dormido_desde = None
         cortar, sec.cortar_al_despertar = sec.cortar_al_despertar, False
-        self._cansancio(sec, acto_s, impulso_s, impulso_fin, firma_s, firma_fin)
         r = impulso_s - impulso_fin - self.esfuerzo(ctx.perfil, acto_s, pasos_s)
         siguiente = max((sec.q(a, rasgos_fin) for a in actos_fin), default=0.0)
         self._td(ctx, sec, acto_s, rasgos_s, r, siguiente, cortar)
@@ -287,8 +286,8 @@ class ValorActos(Componente):
     def _sueño(self, ctx: Contexto, sec: PesosActos, previa: Optional[Pieza], acto: Optional[str], rasgos: List[str],
                ahora: float, firma: Any, actos: List[Dict[str, Any]]) -> bool:
         """El sueño es un solo acto (encargo 70, arreglado en el 82): el acto que llevó a dormir cuenta para la novedad
-        una vez al empezar y se aprende siempre al despertar —también si despierta y actúa en el mismo latido—, con su
-        cansancio de lo inútil. Devuelve si este latido ya está aprendido."""
+        una vez al empezar y se aprende siempre al despertar —también si despierta y actúa en el mismo latido—.
+        Devuelve si este latido ya está aprendido."""
         if sec.dormido_desde is not None and acto is not None and sec.previo is not None:
             rasgos_p, impulso_p, firma_p = sec.previo
             self._cerrar_sueño(ctx, sec, rasgos_p, impulso_p, firma_p, sec.actos_previos or [])

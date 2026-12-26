@@ -1301,14 +1301,12 @@ def test_muere_dormida_aprende_el_acto_una_sola_vez_y_queda_contado():
     assert sec.novedad("dormir", ctx_1[0]) == 1
 
 
-def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
-    """Encargo 82, prueba 5: al despertar, si el impulso no bajó y la firma no cambió, dormir suma cansancio; si alivió,
-    lo pone a cero."""
-    # Sin aliviar: ya descansada (energía 100), dormir no baja el impulso ni cambia la firma.
+def test_dormir_no_suma_cansancio_tras_retirar_cambio_3():
+    """Encargo 82: el cambio 3 (cansancio del sueño) se retiró por no superar la puerta en la pradera (−115,5 < −100
+    pasos frente a los cambios 1, 2 y 4, semilla 7033); dormir sin aliviar no suma cansancio."""
     m = _con(PasilloSueñoControlado(energia0=100.0, sube=0.0, descanso=50.0, pasos_dormido_max=2, largo=5, inicio=2),
              nucleo_sin=("aprender",))
     m.dormido = False
-    # Hacemos que el mundo la duerma un paso aunque la energía esté a 100.
     original_ej = m.ejecutar_primitivas
 
     def dormir_un_paso(primitivas: List[str]) -> Efecto:
@@ -1320,23 +1318,10 @@ def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
     m.ejecutar_primitivas = dormir_un_paso   # type: ignore[method-assign]
     org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
     sec = _seccion(org)
-    o1 = org.latir()
-    assert o1.notas["elegido"] == "dormir"
+    assert org.latir().notas["elegido"] == "dormir"
     org.latir()   # dormida (paso 2): despierta al acabar el paso
+    org.latir()   # despierta sin alivio y misma firma: no suma cansancio
     assert sec.cansancio.get("dormir", 0.0) == 0.0
-    org.latir()   # despierta sin alivio y misma firma: suma cansancio
-    assert sec.cansancio.get("dormir", 0.0) == pytest.approx(1.0)
-
-    # Aliviando: energía 20 -> 80 baja el impulso claramente, así que pone el cansancio a cero.
-    m2 = _con(PasilloSueñoControlado(energia0=20.0, sube=40.0, largo=5, inicio=2), nucleo_sin=("aprender",))
-    org2 = _organismo(m2, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
-    sec2 = _seccion(org2)
-    sec2.cansancio["dormir"] = 2.0
-    o1 = org2.latir()
-    assert o1.notas["elegido"] == "dormir"
-    org2.latir()   # energía 60 -> 100, despierta
-    org2.latir()   # despierto tras aliviar: cansancio a 0
-    assert sec2.cansancio.get("dormir", 0.0) == 0.0
 
 
 def _auditar_suenos_pradera(org: Organismo, max_latidos: int) -> Tuple[int, bool]:
