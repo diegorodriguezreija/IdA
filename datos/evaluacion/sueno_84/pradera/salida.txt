@@ -1,0 +1,34 @@
+[con_reflejo (905007f6)] 8/40 linajes (456.9s)
+[con_reflejo (905007f6)] 16/40 linajes (911.8s)
+[con_reflejo (905007f6)] 24/40 linajes (1396.2s)
+[con_reflejo (905007f6)] 32/40 linajes (1744.7s)
+[con_reflejo (905007f6)] 40/40 linajes (2140.5s)
+[con_reflejo] guardado en C:/Users/aline/AppData/Local/Temp/claude/s/593143062662/scratchpad/med84/pradera/con_reflejo.json (2140.55s)
+[sin_reflejo (905007f6)] 8/40 linajes (367.8s)
+[sin_reflejo (905007f6)] 16/40 linajes (551.8s)
+[sin_reflejo (905007f6)] 24/40 linajes (810.3s)
+[sin_reflejo (905007f6)] 32/40 linajes (1085.9s)
+[sin_reflejo (905007f6)] 40/40 linajes (1371.5s)
+[sin_reflejo] guardado en C:/Users/aline/AppData/Local/Temp/claude/s/593143062662/scratchpad/med84/pradera/sin_reflejo.json (1371.54s)
+[anterior_sh (905007f6)] 8/40 linajes (334.4s)
+[anterior_sh (905007f6)] 16/40 linajes (538.4s)
+[anterior_sh (905007f6)] 24/40 linajes (771.4s)
+[anterior_sh (905007f6)] 32/40 linajes (1004.5s)
+[anterior_sh (905007f6)] 40/40 linajes (1180.2s)
+[anterior_sh] guardado en C:/Users/aline/AppData/Local/Temp/claude/s/593143062662/scratchpad/med84/pradera/anterior_sh.json (1180.26s)
+
+=== PRADERA (semilla 7039, plazo 40) ===
+con_reflejo  (905007f6): media=1050.1 [959.7; 1140.4] | primera=789.0 [490.8; 1087.2] | tope=183/800 | <400=0/40 | dormido core/mundo=22.44/22.46 % | cortados=0
+   causas: {'lobo': 295, 'sed': 274, 'vivo': 183, 'hambre': 48}
+   peticiones=12 obedecido=12 mordiscos_dormida=137 muertes_lobo_dormida=81
+sin_reflejo  (905007f6): media=711.6 [574.7; 848.6] | primera=715.2 [458.6; 971.8] | tope=100/800 | <400=18/40 | dormido core/mundo=19.19/19.21 % | cortados=0
+   causas: {'sed': 260, 'lobo': 250, 'agotamiento': 149, 'vivo': 100, 'hambre': 41}
+   peticiones=13357 obedecido=0 mordiscos_dormida=78 muertes_lobo_dormida=44
+anterior_sh  (905007f6): media=442.2 [398.6; 485.9] | primera=573.1 [328.0; 818.3] | tope=37/800 | <400=17/40 | dormido core/mundo=12.33/21.13 % | cortados=0
+   causas: {'sed': 490, 'lobo': 153, 'hambre': 120, 'vivo': 37}
+   peticiones=0 obedecido=0 mordiscos_dormida=23 muertes_lobo_dormida=15
+
+=== DIFERENCIAS EMPAREJADAS POR LINAJE (IC 95 % t) ===
+con_reflejo - sin_reflejo: +338.4 [+197.3; +479.5] pasos | primera vida +73.8 [-26.7; +174.2]
+con_reflejo - anterior_sh: +607.8 [+509.1; +706.5] pasos | primera vida +215.8 [-180.3; +612.0]
+sin_reflejo - anterior_sh: +269.4 [+128.5; +410.4] pasos | primera vida +142.1 [-217.1; +501.2]
