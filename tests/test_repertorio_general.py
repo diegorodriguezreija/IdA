@@ -241,9 +241,11 @@ def _elegidos(sin: Tuple[str, ...], semilla: int = 4) -> List[str]:
 
 
 def test_ablaciones_cambian_la_conducta_y_aprender_no_las_apaga():
-    base = _elegidos(())
-    assert _elegidos(("relaciones",)) != base
-    assert _elegidos(("rastro",)) != base
+    # varias semillas: en una vida corta (el lobo la acaba pronto) una ablación puede no llegar a notarse
+    semillas = range(1, 9)
+    base = {s: _elegidos((), s) for s in semillas}
+    assert any(_elegidos(("relaciones",), s) != base[s] for s in semillas)
+    assert any(_elegidos(("rastro",), s) != base[s] for s in semillas)
     sin_rel = claves(vida(MundoMinimo(depredadores=0), sin=("relaciones",)))
     assert {c for c in sin_rel if c.startswith("mover")} == {"mover:pradera"}
     # «aprender» no las apaga: siguen las relaciones y el rastro
