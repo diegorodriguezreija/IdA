@@ -1130,3 +1130,207 @@ def test_en_minigrid_soltar_lleva_destino_y_siempre_suelta():
         m.cerrar()
     assert ofrecidos > 0 and elegidos > 0
     assert sueltan == elegidos, (sueltan, elegidos)
+
+
+# --- encargo 82: arreglo del sueño en ValorActos -----------------------------------------------------------------------------
+
+class PasilloSueñoControlado(PasilloConSueño):
+    """Variante de ``PasilloConSueño`` para probar los casos del encargo 82: controla la energía inicial, cuánto sube por
+    paso dormido, el descanso que reporta al Core, un mordisco opcional mientras duerme y si despierta o mata al morder."""
+
+    def __init__(self, energia0: float = 20.0, sube: float = 30.0, descanso: Optional[float] = None,
+                 mordisco_dormido: float = 0.0, despierta_mordisco: bool = False, mata_dormido: bool = False,
+                 pasos_dormido_max: Optional[int] = None, **kw: Any) -> None:
+        self.energia0, self.sube, self._descanso = energia0, sube, descanso
+        self.mordisco_dormido = mordisco_dormido
+        self.despierta_mordisco = despierta_mordisco
+        self.mata_dormido = mata_dormido
+        self.pasos_dormido_max = pasos_dormido_max
+        super().__init__(**kw)
+
+    def reiniciar(self, semilla: Optional[int]) -> None:
+        super().reiniciar(semilla)
+        self.energia = self.energia0
+        self.vit = 100.0
+        self.pasos_dormido = 0
+
+    def observar(self) -> Observacion:
+        o = super().observar()
+        o.vitales["vitalidad"] = 0.0 if self.muerto else self.vit
+        if self._descanso is not None:
+            o.vitales["descanso"] = self._descanso
+        return o
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        if "sleep" in primitivas or self.dormido:
+            estaba_dormido = self.dormido
+            self.t += 1
+            antes_e, antes_v = self.energia, self.vit
+            self.energia = min(100.0, self.energia + self.sube)
+            self.pasos_dormido = self.pasos_dormido + 1 if estaba_dormido else 1
+            if estaba_dormido and self.mordisco_dormido > 0.0:
+                self.vit = max(0.0, self.vit - self.mordisco_dormido)
+            if estaba_dormido and (self.mata_dormido or self.vit <= 0.0):
+                self.vit = 0.0
+                self.fin = self.muerto = True
+                return Efecto(True, {"energia": self.energia - antes_e, "vitalidad": self.vit - antes_v},
+                              muerte=True, medidas={})
+            if estaba_dormido and self.despierta_mordisco and self.mordisco_dormido > 0.0:
+                self.dormido = False
+            elif self.pasos_dormido_max is not None and self.pasos_dormido >= self.pasos_dormido_max:
+                self.dormido = False
+            else:
+                self.dormido = self.energia < 100.0
+            return Efecto(True, {"energia": self.energia - antes_e, "vitalidad": self.vit - antes_v}, medidas={})
+        return super().ejecutar_primitivas(primitivas)
+
+
+def _espiar_td(org: Organismo) -> List[Tuple[str, float, float]]:
+    """Registra cada llamada a ``ValorActos._td`` como ``(acto, r, siguiente)``."""
+    va = next(c for c in org.memoria_core if isinstance(c, ValorActos))
+    original = va._td
+    llamadas: List[Tuple[str, float, float]] = []
+
+    def registrar(ctx: Any, sec: PesosActos, acto: str, rasgos: List[str], r: float, siguiente: float,
+                  cortar: bool = False) -> float:
+        llamadas.append((acto, r, siguiente))
+        return original(ctx, sec, acto, rasgos, r, siguiente, cortar)
+
+    va._td = registrar   # type: ignore[method-assign]
+    return llamadas
+
+
+def test_despierta_y_actua_en_el_mismo_latido_aprende_el_sueno_y_el_acto_una_sola_vez():
+    """Encargo 82, prueba 1: cuando el Core despierta en ``_dormir`` y el Tribunal elige otro acto en el mismo latido,
+    en el latido siguiente se aprende primero el sueño (con el impulso del último latido dormido) y después el acto de
+    despertar una sola vez."""
+    for s in range(1, 60):
+        m = PasilloSueñoControlado(energia0=65.0, sube=30.0, descanso=95.0, largo=3, inicio=1)
+        org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        sec = _seccion(org)
+        llamadas = _espiar_td(org)
+        o1 = org.latir()
+        assert o1.notas["elegido"] == "dormir"
+        ctx_1 = o1.ev("Repertorio")["repertorio"].carga["contexto"]
+        imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 65.0, "vitalidad": 100.0})
+        o2 = org.latir()   # entra dormido (energia 95, descanso 95), _dormir despierta y TribunalV2 actúa
+        if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") == "dormir":
+            continue
+        acto_2 = o2.notas["elegido"]
+        ctx_2 = o2.ev("Repertorio")["repertorio"].carga["contexto"]
+        imp_2 = impulso(PERFIL_DOS, {"alimentacion": 49.0, "energia": 95.0, "vitalidad": 100.0})
+        assert sec.dormido_desde is not None and sec.novedad("dormir", ctx_1) == 1
+        assert llamadas == []
+        org.latir()        # latido 3: cierra el sueño y aprende acto_2 una sola vez
+        assert [a for a, _, _ in llamadas] == ["dormir", acto_2]
+        assert llamadas[0][1] == pytest.approx(imp_1 - imp_2)
+        assert sec.dormido_desde is None
+        assert sec.novedad("dormir", ctx_1) == 1 and sec.novedad(acto_2, ctx_2) == 1
+        assert sec.peso("dormir", "sesgo") != pytest.approx(2.0)
+        return
+    pytest.fail("ninguna semilla eligió otro acto al despertar en el latido 2")
+
+
+def test_vuelve_a_dormir_en_el_latido_de_despertar_cierra_el_primero_y_abre_el_segundo():
+    """Encargo 82, prueba 2: si al despertar en ``_dormir`` vuelve a elegir dormir en el mismo latido, en el latido
+    siguiente se cierra y aprende el primer sueño y se abre el segundo (contando de nuevo la novedad)."""
+    for s in range(1, 60):
+        m = PasilloSueñoControlado(energia0=75.0, sube=10.0, descanso=95.0, largo=3, inicio=1)
+        org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        sec = _seccion(org)
+        llamadas = _espiar_td(org)
+        o1 = org.latir()
+        assert o1.notas["elegido"] == "dormir"
+        ctx_1 = o1.ev("Repertorio")["repertorio"].carga["contexto"]
+        imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 75.0, "vitalidad": 100.0})
+        o2 = org.latir()   # entra dormido (energia 85, descanso 95), _dormir despierta y vuelve a elegir dormir
+        if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") != "dormir":
+            continue
+        imp_2 = impulso(PERFIL_DOS, {"alimentacion": 49.0, "energia": 85.0, "vitalidad": 100.0})
+        assert sec.dormido_desde is not None and sec.novedad("dormir", ctx_1) == 1
+        org.latir()        # latido 3: sigue dormido por el 2.º sueño (energia 95); cierra el 1.º y abre el 2.º
+        assert len(llamadas) == 1 and llamadas[0][0] == "dormir"
+        assert llamadas[0][1] == pytest.approx(imp_1 - imp_2)
+        assert sec.dormido_desde is not None and sec.dormido_desde[2] == pytest.approx(imp_2)
+        assert sec.novedad("dormir", ctx_1) == 2
+        return
+    pytest.fail("ninguna semilla volvió a elegir dormir al despertar en el latido 2")
+
+
+def test_la_despierta_un_mordisco_aprende_el_sueno_con_el_dano_incluido():
+    """Encargo 82, prueba 3: un mordisco que la despierta deja su daño en la recompensa del sueño."""
+    m = PasilloSueñoControlado(energia0=20.0, sube=30.0, mordisco_dormido=40.0, despierta_mordisco=True, largo=5, inicio=2)
+    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    sec = _seccion(org)
+    llamadas = _espiar_td(org)
+    o1 = org.latir()
+    assert o1.notas["elegido"] == "dormir"
+    imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 20.0, "vitalidad": 100.0})
+    org.latir()   # dormido: recibe el mordisco (−40 de vitalidad) y el mundo la despierta
+    assert llamadas == []
+    org.latir()   # despierto con vitalidad 60: se aprende el sueño con el daño incluido
+    imp_3 = impulso(PERFIL_DOS, {"alimentacion": 48.0, "energia": 80.0, "vitalidad": 60.0})
+    imp_sin_dano = impulso(PERFIL_DOS, {"alimentacion": 48.0, "energia": 80.0, "vitalidad": 100.0})
+    assert len(llamadas) == 1 and llamadas[0][0] == "dormir"
+    assert llamadas[0][1] == pytest.approx(imp_1 - imp_3)
+    assert llamadas[0][1] == pytest.approx((imp_1 - imp_sin_dano) - 0.4)
+    assert sec.dormido_desde is None
+
+
+def test_muere_dormida_aprende_el_acto_una_sola_vez_y_queda_contado():
+    """Encargo 82, prueba 4: si muere mientras duerme, el acto que llevó al sueño se aprende una sola vez (con la pérdida
+    de vitalidad) y queda contado para la novedad."""
+    m = PasilloSueñoControlado(energia0=20.0, sube=30.0, mordisco_dormido=100.0, mata_dormido=True, largo=5, inicio=2)
+    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    sec = _seccion(org)
+    llamadas = _espiar_td(org)
+    ctx_1: List[Tuple[str, ...]] = []
+
+    def anotar(o: Any, onda: Any) -> None:
+        if o.ciclo == 1:
+            ctx_1.append(onda.ev("Repertorio")["repertorio"].carga["contexto"])
+
+    org.vivir(10, al_latir=anotar)
+    assert m.muerto
+    assert len(llamadas) == 1 and llamadas[0][0] == "dormir"
+    assert llamadas[0][2] == 0.0 and llamadas[0][1] < 0.0
+    assert sec.dormido_desde is None
+    assert sec.novedad("dormir", ctx_1[0]) == 1
+
+
+def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
+    """Encargo 82, prueba 5: al despertar, si el impulso no bajó y la firma no cambió, dormir suma cansancio; si alivió,
+    lo pone a cero."""
+    # Sin aliviar: ya descansada (energía 100), dormir no baja el impulso ni cambia la firma.
+    m = _con(PasilloSueñoControlado(energia0=100.0, sube=0.0, descanso=50.0, pasos_dormido_max=2, largo=5, inicio=2),
+             nucleo_sin=("aprender",))
+    m.dormido = False
+    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    sec = _seccion(org)
+    # Hacemos que el mundo la duerma un paso aunque la energía esté a 100.
+    original_ej = m.ejecutar_primitivas
+
+    def dormir_un_paso(primitivas: List[str]) -> Efecto:
+        ef = original_ej(primitivas)
+        if "sleep" in primitivas and m.pasos_dormido == 1:
+            m.dormido = True
+        return ef
+
+    m.ejecutar_primitivas = dormir_un_paso   # type: ignore[method-assign]
+    o1 = org.latir()
+    assert o1.notas["elegido"] == "dormir"
+    org.latir()   # dormida (paso 2): despierta al acabar el paso
+    assert sec.cansancio.get("dormir", 0.0) == 0.0
+    org.latir()   # despierta sin alivio y misma firma: suma cansancio
+    assert sec.cansancio.get("dormir", 0.0) == pytest.approx(1.0)
+
+    # Aliviando: energía 20 -> 80 baja el impulso claramente, así que pone el cansancio a cero.
+    m2 = _con(PasilloSueñoControlado(energia0=20.0, sube=40.0, largo=5, inicio=2), nucleo_sin=("aprender",))
+    org2 = _organismo(m2, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    sec2 = _seccion(org2)
+    sec2.cansancio["dormir"] = 2.0
+    o1 = org2.latir()
+    assert o1.notas["elegido"] == "dormir"
+    org2.latir()   # energía 60 -> 100, despierta
+    org2.latir()   # despierto tras aliviar: cansancio a 0
+    assert sec2.cansancio.get("dormir", 0.0) == 0.0
