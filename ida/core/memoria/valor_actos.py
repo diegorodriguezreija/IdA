@@ -247,9 +247,10 @@ class ValorActos(Componente):
     def _cerrar_sueño(self, ctx: Contexto, sec: PesosActos, rasgos_fin: List[str], impulso_fin: float,
                       firma_fin: Any, actos_fin: Sequence[str]) -> None:
         assert sec.dormido_desde is not None
-        acto_s, rasgos_s, impulso_s, pasos_s, _ = sec.dormido_desde
+        acto_s, rasgos_s, impulso_s, pasos_s, firma_s = sec.dormido_desde
         sec.dormido_desde = None
         cortar, sec.cortar_al_despertar = sec.cortar_al_despertar, False
+        self._cansancio(sec, acto_s, impulso_s, impulso_fin, firma_s, firma_fin)
         r = impulso_s - impulso_fin - self.esfuerzo(ctx.perfil, acto_s, pasos_s)
         siguiente = max((sec.q(a, rasgos_fin) for a in actos_fin), default=0.0)
         self._td(ctx, sec, acto_s, rasgos_s, r, siguiente, cortar)
