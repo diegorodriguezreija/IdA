@@ -40,6 +40,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase3_conjunta/
 !datos/evaluacion/nucleo_v2/
 !datos/evaluacion/sueno_82/
+!datos/evaluacion/sueno_84/
 .env
 bin/
 .mypy_cache/
