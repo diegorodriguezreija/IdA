@@ -1,0 +1,10 @@
+=== crafter (semilla 7039, vidas 21-40) ===
+mismos mapas: True
+con_reflejo: latidos=188.14 [179.75; 196.54] | primera=172.75 [135.50; 210.00] | dormido=2.82 % | peticiones=26 obedecido=26 | dormida_al_morir=16 | cortados=0 | n=320 | logros=1.666 | score=0.679 %
+   causas: {'zombi': 263, 'flecha': 36, 'sed': 7, 'hambre': 6, 'None': 4, 'lava': 2, 'esqueleto': 2}
+sin_reflejo: latidos=182.58 [176.00; 189.16] | primera=172.75 [135.50; 210.00] | dormido=1.38 % | peticiones=569 obedecido=0 | dormida_al_morir=5 | cortados=0 | n=320 | logros=1.594 | score=0.647 %
+   causas: {'zombi': 264, 'flecha': 39, 'sed': 5, 'lava': 4, 'hambre': 4, 'None': 2, 'esqueleto': 2}
+con - sin: +5.56 [-0.29; +11.42] latidos (+3.05 % de sin)
+primera vida con - sin: +0.00 [+0.00; +0.00]
+logros con - sin: +0.072 [-0.031; +0.174]
+REGLA (no empeora más de un 10 %): cumple

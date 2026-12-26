@@ -1,0 +1,1 @@
+[crafter | v2_sin_ineludible    ] v1=0.7862 | v2..N=0.8124 | lat=179.778 | pasos=185.219 | cortados=0 | 1468.96s
