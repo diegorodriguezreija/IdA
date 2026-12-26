@@ -1,0 +1,12 @@
+{
+  "pradera": {
+    "azar": {
+      "disponible": true,
+      "duracion_s": 365.5228,
+      "latidos_cortados": 0,
+      "latidos_totales": 323735,
+      "ms_por_latido": 1.1291,
+      "vidas": 800
+    }
+  }
+}

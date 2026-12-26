@@ -1,0 +1,1 @@
+[pradera | azar                 ] v1=377.1 | v2..N=413.122 | lat=404.669 | pasos=412.221 | cortados=0 | 365.52s

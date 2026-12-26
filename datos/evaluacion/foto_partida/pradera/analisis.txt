@@ -1,0 +1,11 @@
+=== pradera: pasos, vidas 21-40 (media por linaje) y vida 1 ===
+v2                      1080.908 [  907.101;  1254.714] | vida 1   836.200 [  372.317;  1300.083] | cortados=0
+                       causas: {'lobo': 148, 'sed': 119, 'tope': 94, 'hambre': 39}
+v2_sin_aprender          673.080 [  593.677;   752.483] | vida 1   459.100 [  229.166;   689.034] | cortados=0
+                       causas: {'sed': 206, 'lobo': 127, 'hambre': 53, 'tope': 14}
+azar                     412.177 [  369.660;   454.695] | vida 1   377.100 [  266.333;   487.867] | cortados=0
+                       causas: {'sed': 263, 'lobo': 89, 'hambre': 46, 'tope': 2}
+anterior_sin_herencia    484.295 [  429.894;   538.696] | vida 1   819.650 [  294.989;  1344.311] | cortados=0
+                       causas: {'sed': 234, 'lobo': 87, 'hambre': 55, 'tope': 24}
+techo                   2308.053 [ 2192.608;  2423.497] | vida 1  2662.550 [ 2276.632;  3048.468] | cortados=0
+                       causas: {'tope': 275, 'hambre': 46, 'lobo': 41, 'sed': 38}

@@ -1,0 +1,1 @@
+[pradera | v2_sin_aprender      ] v1=459.1 | v2..N=608.628 | lat=591.447 | pasos=604.89 | cortados=0 | 785.65s

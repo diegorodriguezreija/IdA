@@ -1,0 +1,1 @@
+[pradera | techo                ] v1=2662.55 | v2..N=2298.073 | lat=2307.185 | pasos=2307.185 | cortados=0 | 85.61s

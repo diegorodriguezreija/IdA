@@ -1,0 +1,12 @@
+{
+  "pradera": {
+    "techo": {
+      "disponible": true,
+      "duracion_s": 85.609,
+      "latidos_cortados": 0,
+      "latidos_totales": 1845748,
+      "ms_por_latido": 0.0464,
+      "vidas": 800
+    }
+  }
+}

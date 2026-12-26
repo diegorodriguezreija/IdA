@@ -1,0 +1,12 @@
+{
+  "pradera": {
+    "anterior_sin_herencia": {
+      "disponible": true,
+      "duracion_s": 868.4297,
+      "latidos_cortados": 0,
+      "latidos_totales": 385397,
+      "ms_por_latido": 2.2533,
+      "vidas": 800
+    }
+  }
+}

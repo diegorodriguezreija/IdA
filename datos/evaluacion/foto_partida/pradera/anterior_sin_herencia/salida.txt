@@ -1,0 +1,1 @@
+[pradera | anterior_sin_herencia] v1=819.65 | v2..N=480.544 | lat=481.746 | pasos=489.021 | cortados=0 | 868.43s
