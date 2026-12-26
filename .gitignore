@@ -29,6 +29,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase2_panel/
 !datos/evaluacion/fase2_cierre/
 !datos/evaluacion/hito1/
+!datos/evaluacion/hito2/
 !datos/evaluacion/fase3_huir/
 !datos/evaluacion/fase3_memoria_necesidad/
 !datos/evaluacion/pradera/
@@ -38,6 +39,7 @@ datos/evaluacion/*
 !datos/evaluacion/fase3_paso1b/
 !datos/evaluacion/fase3_conjunta/
 !datos/evaluacion/nucleo_v2/
+!datos/evaluacion/sueno_82/
 .env
 bin/
 .mypy_cache/

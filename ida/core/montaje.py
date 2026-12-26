@@ -32,6 +32,7 @@ from ida.core.sentir.ambiente import Ambiente
 from ida.core.sentir.exterocepcion import Exterocepcion
 from ida.core.sentir.interocepcion import Interocepcion
 from ida.core.sentir.propiocepcion import Propiocepcion
+from ida.core.sentir.repertorio_general import RepertorioGeneral
 from ida.nucleo.arquitectura import FASES_PLASTICIDAD, Componente, Modulo, Preatencion, Sistema
 from ida.nucleo.mundo import ABLACIONES_V2, NUCLEOS, Cuerpo
 from ida.nucleo.vocabulario import Verbo
@@ -137,13 +138,17 @@ def _nucleo(org: "Organismo") -> bool:
     return perfil.nucleo == "v2"
 
 
+CUERPO_POR_DEFECTO = "por_defecto"   # encargo 80: el nombre del cuerpo de un mundo sin cuerpo registrado
+
+
 def _montar_repertorio(org: "Organismo", cuerpo: Optional[Cuerpo]) -> None:
     """D23: el ``Repertorio`` del cuerpo, en CORE.Sentir tras los sensores del Core (exento), como un Componente más del
-    cuerpo (fase de plasticidad «cuerpo»)."""
+    cuerpo (fase de plasticidad «cuerpo»). Donde el cuerpo no ofrece actos (sin cuerpo registrado, o con uno sin
+    ``repertorio``), el del cuerpo por defecto: ``RepertorioGeneral`` (encargo 80)."""
     comp = cuerpo.repertorio() if cuerpo is not None else None
-    if cuerpo is None or comp is None:
-        return
-    comp.de_cuerpo = cuerpo.nombre
+    if comp is None:
+        comp = RepertorioGeneral()
+    comp.de_cuerpo = cuerpo.nombre if cuerpo is not None else CUERPO_POR_DEFECTO
     comp.fase_plasticidad = "cuerpo"
     _añadir(org.sentir, None, "CORE.Sentir", comp, "MUNDO")
     org.componentes_cuerpo.append(comp)

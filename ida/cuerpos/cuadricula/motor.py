@@ -13,7 +13,9 @@ Locomoción (parámetro del cuerpo ``locomocion``, G1):
   [noop].
 - ``giro`` (un cuerpo orientado, como el de un vehículo: MiniGrid): el cuerpo solo gira a izquierda o derecha sin
   moverse y avanza hacia donde mira. MOVER a una vecina → [los giros que hagan falta] + [avanzar]; COMER, ATACAR, COGER o
-  USAR sobre una vecina → [los giros] + [la primitiva de ese verbo]; SOLTAR → [la de soltar] (delante). Los nombres de
+  USAR sobre una vecina → [los giros] + [la primitiva de ese verbo]; SOLTAR → [la de soltar] (delante) o, si la
+  intención trae ``datos["destino"]`` (una vecina; encargo 77), [los giros] + [la de soltar], solo si todo cabe en una
+  Actuación (si no, [] y no se hace nada). Los nombres de
   las primitivas los declara el mundo al registrar el cuerpo (``primitivas``: «izquierda», «derecha», «avanzar» y un
   verbo por cada interacción), porque son las suyas: en MiniGrid, coger es ``pickup`` y llegar a la meta es avanzar
   sobre ella. Un verbo sin primitiva declarada no tiene traducción.
@@ -135,7 +137,20 @@ class MotorCuadricula(Motor):
         verbo, objetivo = intencion.carga["verbo"], str(intencion.carga.get("objetivo", ""))
         if verbo == Verbo.SOLTAR:
             soltar = self.nombres.get(Verbo.SOLTAR.value)
-            return [soltar] if soltar in disponibles else []
+            if soltar not in disponibles:
+                return []
+            donde = _par((intencion.carga.get("datos") or {}).get("destino"))
+            if donde is None:
+                return [soltar]   # sin destino, delante, como siempre
+            secuencia = self._hacia(donde, ctx)
+            if secuencia is None:
+                return []
+            secuencia = secuencia + [soltar]
+            # Encargo 77: soltar es un solo acto; si los giros y soltar no caben en una Actuación, no se hace nada (no se
+            # deja girado sin soltar). El Repertorio no ofrece esos destinos (``cabe_en_un_acto``).
+            if len(secuencia) > self.max_sinergia or not all(p in disponibles for p in secuencia):
+                return []
+            return secuencia
         if verbo == Verbo.MOVER:
             final = self.nombres[AVANZAR]
         elif verbo in INTERACCIONES and verbo.value in self.nombres:
@@ -163,6 +178,29 @@ class MotorCuadricula(Motor):
         else:
             secuencia = giros + [final]
         return secuencia if all(p in disponibles for p in secuencia) else []
+
+    def _hacia(self, destino: Pos, ctx: Contexto) -> Optional[List[str]]:
+        """Encargo 77: los giros para mirar a ``destino`` (vecina), según la ``Propiocepcion`` «yo»; None si no es vecina o
+        no se sabe dónde se está o adónde se mira."""
+        yo = ctx.onda.ev("Propiocepcion").get("yo")
+        if yo is None:
+            return None
+        aqui = pos_de(yo.carga.get("ubicacion"))
+        cara = _par((yo.carga.get("cuerpo") or {}).get("orientacion"))
+        if aqui is None or cara is None or abs(destino[0] - aqui[0]) + abs(destino[1] - aqui[1]) != 1:
+            return None
+        return self.giros(cara, (destino[0] - aqui[0], destino[1] - aqui[1]))
+
+    @property
+    def suelta_donde_mira(self) -> bool:
+        """Encargo 77 (D23, habilidad del cuerpo): con giro, soltar deja lo que se lleva en la casilla a la que se mira,
+        así que el cuerpo puede girarse antes hacia una casilla libre. Con locomoción directa, no aplica."""
+        return self.locomocion == "giro" and Verbo.SOLTAR.value in self.nombres
+
+    def cabe_en_un_acto(self, cara: Pos, direccion: Pos) -> bool:
+        """Encargo 77: si girarse hacia ``direccion`` y soltar caben en una Actuación (``max_sinergia``)."""
+        giros = self.giros(cara, direccion)
+        return giros is not None and len(giros) + 1 <= self.max_sinergia
 
     @property
     def coge_debajo(self) -> bool:

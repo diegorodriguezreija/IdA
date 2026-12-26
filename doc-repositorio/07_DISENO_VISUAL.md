@@ -26,13 +26,14 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -55,7 +56,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
-      S1Reaccionar_ValorPresente["ValorPresente"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente ✱"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -190,13 +191,14 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -219,7 +221,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
-      S1Reaccionar_ValorPresente["ValorPresente"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente ✱"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -358,13 +360,14 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -387,7 +390,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
-      S1Reaccionar_ValorPresente["ValorPresente"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente ✱"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -546,6 +549,7 @@ flowchart TB
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
     CORESentir_Repertorio["Repertorio"]:::cuerpo
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -553,7 +557,7 @@ flowchart TB
     PREATENCION_Amenaza["Amenaza ✱"]:::opcional
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito · ValorActos"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -579,7 +583,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
-      S1Reaccionar_ValorPresente["ValorPresente"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente ✱"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general
@@ -733,13 +737,14 @@ flowchart TB
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
     CORESentir_Repertorio["Repertorio"]:::cuerpo
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · MapaLocal · Requisito · ValorActos"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -763,7 +768,7 @@ flowchart TB
       S1Reaccionar_Feedback["Feedback"]:::general
       S1Reaccionar_Estrategia["Estrategia"]:::general
       S1Reaccionar_Peticion["Peticion"]:::general
-      S1Reaccionar_ValorPresente["ValorPresente"]:::general
+      S1Reaccionar_ValorPresente["ValorPresente ✱"]:::general
       subgraph S1Reaccionar_est["estrategias"]
         direction TB
         S1Reaccionar_Huir(["Huir"]):::general

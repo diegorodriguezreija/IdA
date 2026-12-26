@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 85 · **en su destino:** 79 · **pendientes:** 6 (V2: 6)
+**Total:** 86 · **en su destino:** 79 · **pendientes:** 7 (V2: 7)
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -17,7 +17,8 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Propiocepcion` | componente | general | ✓ |  | previo |  |
 | `Ambiente` | componente | general | ✓ |  | previo |  |
 | `Exterocepcion` | componente | general | ✓ |  | previo | En bruto: emite con arousal 0; la saliencia la pone Saliencia en la preatención (D5) |
-| `Repertorio` | componente | cuerpo: cuadricula | CORE.Sentir · en  | V2 | D23 | ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, coger, usar, abrir, golpear, soltar, esperar) y los rasgos de la situación, sin posiciones; los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo) |
+| `Repertorio` | componente | cuerpo: cuadricula | CORE.Sentir · en  | V2 | D23 | ida/cuerpos/cuadricula/core/sentir/repertorio.py: con el núcleo v2 (Cuerpo.repertorio), una pieza exenta por latido con todos los actos posibles (recorrer, ir hacia, alejarse, tocar, comer, coger, usar, abrir, golpear, soltar, esperar, dormir) y los rasgos de la situación, sin posiciones (también siento:<necesidad> cuando su déficit pasa de 0,5); los actos sobre una cosa, del Motor (actos_sobre_cosa, con las primitivas del mundo). Encargo 70: recorrer va a lo no pisado que toca lo nunca visto, y con el peligro de S1 el camino no pisa lo inmóvil peligroso y evita lo contiguo a un agente que hizo daño |
+| `RepertorioGeneral` | componente | general | CORE.Sentir · en  | V2 | D23 | ida/core/sentir/repertorio_general.py (encargo 80): el Repertorio del cuerpo por defecto, con el núcleo v2, donde el cuerpo no ofrece el suyo. Una tabla para todos los mundos: mover a cada lugar (clave mover:<clase>:<relación>, con mismo, volver, conocido o nuevo), comer, atacar, coger y usar lo contiguo que no es un lugar, soltar si lleva algo, dormir y esperar. Rasgos como la cuadrícula más el rastro (sube:/baja:, fuera de la firma). Ablaciones «relaciones» y «rastro» |
 
 ## 3 · Preatención (S1 · Sentir, no paga atención, también dormido)
 
@@ -80,7 +81,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Defensa` | estrategia | mundo: minimo | ✓ |  | previo | plantar_cara |
 | `Defensa` | estrategia | mundo: archivos | ✓ |  | previo | plantar_cara |
 | `AlimentarseConPrudencia` | estrategia | mundo: archivos | ✓ |  | previo |  Sustituye a `Alimentarse`. |
-| `ValorPresente` | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo y debajo) |
+| `ValorPresente` ✱ | componente | general | S1.Reaccionar · en  | V2 | D23 | ida/s1/reaccionar/valor_presente.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que hay ahora (pesos del rasgo constante, percibido, contiguo, debajo y de las necesidades que aprietan). Encargo 70: dueño de la sección «peligro» (por clase, el daño esperado por contacto y las veces en contacto, con la regla de Rescorla y Wagner y ganancia 1/n del encargo 70-C; heredable); resta 2 · neuroticismo · daño a ir y a los actos sobre esa clase. Aprende en la fase «general» y al morir con aprender_ultimo |
 
 ## S1 · Actuar
 
