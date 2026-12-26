@@ -266,6 +266,13 @@ class Repertorio(Componente):
             ofrecer(f"comer:{c}", Verbo.COMER, _id(c, donde), c, destino=donde)   # encargo 70: sin filtrar por si alimenta
             for nombre, verbo, datos in sobre_cosa:
                 ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, destino=donde, datos=datos)
+            if not ctx.perfil.escala.mover_golpea and self.cosas[donde][1]:
+                # encargo 85: donde moverse hacia un agente no lo golpea (dato físico del mundo), golpearlo es otro acto
+                ofrecer(f"atacar:{c}", Verbo.ATACAR, _id(c, donde), c, destino=donde)
+        # Recetas (encargo 85): las primitivas del mundo que el cuerpo no conoce, siempre todas, como actos opacos. No sabe
+        # cuáles son posibles: se descubre haciéndolas (cuándo se puede es una regla de tarea, D19)
+        for r in self.motor.recetas() if self.motor is not None and hasattr(self.motor, "recetas") else []:
+            ofrecer(f"hacer:{r}", Verbo.USAR, r, datos={"receta": r})
         if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
             ofrecer(f"coger:{bajo}", Verbo.COGER, _id(bajo, aqui), bajo)
         if llevo and self.motor is not None and getattr(self.motor, "suelta_donde_mira", False):

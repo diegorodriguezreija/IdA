@@ -85,6 +85,38 @@ def test_pureza_no_lee_rasgos_valorados_ni_analiza_identificadores():
                 assert all(isinstance(o, (ast.Eq, ast.NotEq, ast.In, ast.NotIn)) for o in n.ops), n.lineno
 
 
+
+def test_pureza_las_recetas_son_simbolos_cerrados():
+    """Encargo 85: el nombre de una receta (``hacer:<nombre>``) es un símbolo cerrado. Ni el cuerpo que decide qué es una
+    receta (``propias``, ``recetas``) ni el Repertorio que la ofrece lo dividen ni lo analizan: solo lo comparan por
+    igualdad o pertenencia y lo copian."""
+    import inspect
+    import textwrap
+
+    from ida.cuerpos.cuadricula.core.sentir import repertorio as rep_cuadricula
+    from ida.cuerpos.cuadricula.motor import MotorCuadricula
+    from ida.mundos.minihack.cuerpo import MotorMiniHack
+
+    for funcion in (MotorCuadricula.propias, MotorCuadricula.recetas, MotorMiniHack.propias):
+        definicion = ast.parse(textwrap.dedent(inspect.getsource(funcion))).body[0]
+        assert isinstance(definicion, ast.FunctionDef)
+        for n in (x for linea in definicion.body for x in ast.walk(linea)):   # el cuerpo, sin las anotaciones
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
+                assert n.func.attr not in METODOS_DE_TEXTO, f"{funcion.__qualname__}: .{n.func.attr}()"
+            assert not isinstance(n, ast.Subscript), f"{funcion.__qualname__}: índice o corte"
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                assert n.func.id not in ("int", "hash", "ord", "len"), f"{funcion.__qualname__}: {n.func.id}()"
+    # en el Repertorio, la variable de la receta solo se copia (a la clave, el objetivo y los datos)
+    arbol = ast.parse(pathlib.Path(rep_cuadricula.__file__).read_text(encoding="utf-8"))
+    bucles = [n for n in ast.walk(arbol) if isinstance(n, ast.For) and "recetas" in ast.unparse(n.iter)]
+    assert len(bucles) == 1
+    receta = bucles[0].target
+    assert isinstance(receta, ast.Name)
+    for n in ast.walk(bucles[0]):
+        if isinstance(n, (ast.Attribute, ast.Subscript, ast.Compare, ast.BinOp)):
+            assert not any(isinstance(x, ast.Name) and x.id == receta.id for x in ast.walk(n)), f"línea {n.lineno}"
+
+
 # --- 2. Proximidad: nunca baja cuando la distancia baja --------------------------------------------------------------
 def _monotona(pares: List[Tuple[int, float]]) -> None:
     assert pares

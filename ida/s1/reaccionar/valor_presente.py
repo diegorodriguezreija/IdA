@@ -110,10 +110,11 @@ def empuje_defensa() -> float:
     return ValorLlevado.CURIOSIDAD * Arquetipo().apertura
 
 
-def defiende(acto: Dict[str, Any], dano: Dict[str, float]) -> bool:
-    """B: si ``acto`` es tocar una cosa contigua que es un agente de una clase con daño aprendido."""
+def defiende(acto: Dict[str, Any], dano: Dict[str, float], con: str = "tocar") -> bool:
+    """B: si ``acto`` es golpear una cosa contigua que es un agente de una clase con daño aprendido. ``con``: el acto con
+    el que este cuerpo golpea: «tocar» o, donde moverse hacia el agente no lo golpea (``Escala.mover_golpea``), «atacar»."""
     hacia = acto.get("hacia")
-    if not str(acto["clave"]).startswith("tocar:") or not hacia or not hacia[1]:
+    if not str(acto["clave"]).startswith(f"{con}:") or not hacia or not hacia[1]:
         return False
     return dano.get(str(hacia[0]), 0.0) > 0.0
 
@@ -182,7 +183,8 @@ class ValorPresente(ValoracionActos):
         dano: Dict[str, float] = getattr(peligro, "dano", {})
         miedo = 2.0 * float(ctx.arquetipo.neuroticismo)
         defensa = empuje_defensa() if "defensa" not in ctx.perfil.nucleo_sin and Verbo.ATACAR in ctx.verbos else 0.0
+        con = "tocar" if ctx.perfil.escala.mover_golpea else "atacar"   # encargo 85: lo dice el mundo, no los actos
         return {a["clave"]: sec.q(a["clave"], presentes)
                 - (0.0 if a["clave"].startswith("alejarse:") else miedo * dano.get(a.get("clase", ""), 0.0))
-                + (defensa if defensa and defiende(a, dano) else 0.0)
+                + (defensa if defensa and defiende(a, dano, con) else 0.0)
                 for a in actos}

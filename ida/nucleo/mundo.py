@@ -293,6 +293,9 @@ class Escala:
     # Repertorio general (encargo 80, núcleo v2): proximidad desde la que un agente puede dañar al cuerpo al acabar el
     # paso, contando un paso del cuerpo y otro del agente. Es un dato físico del mundo; sin declararlo, 1 (contiguo)
     proximidad_agente: float = 1.0
+    # Encargo 85: si moverse hacia un agente contiguo lo golpea (MiniHack) o no (Crafter, donde atacar es otro acto). Es un
+    # dato físico del mundo; sin declararlo, sí
+    mover_golpea: bool = True
 
 
 @dataclass

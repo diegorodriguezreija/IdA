@@ -106,11 +106,13 @@ DIRECCIONES: Tuple[Pos, ...] = ((1, 0), (0, 1), (-1, 0), (0, -1))   # ``DIR_TO_V
 INVENTARIO = ("llave", "bola", "caja")   # lo que se puede llevar en la mano (``can_pickup``)
 # Primitivas del mundo (``MiniGridEnv.Actions``) y su traducción desde el cuerpo (locomoción por giro, G1).
 ACCIONES = {"left": 0, "right": 1, "forward": 2, "pickup": 3, "drop": 4, "toggle": 5, "done": 6}
+ESPERA = "done"           # la acción que no hace nada («Unused» en estas tareas; ``MiniGridEnv.step``: ``pass``)
 PRIMITIVAS_CUERPO = {"izquierda": "left", "derecha": "right", "avanzar": "forward",
                      Verbo.COMER.value: "forward",      # llegar a la meta es avanzar sobre ella
-                     Verbo.COGER.value: "pickup", Verbo.SOLTAR.value: "drop", Verbo.USAR.value: "toggle"}
+                     Verbo.COGER.value: "pickup", Verbo.SOLTAR.value: "drop", Verbo.USAR.value: "toggle",
+                     Verbo.ESPERAR.value: ESPERA}   # encargo 85: la espera del cuerpo de giro, no una receta; ESPERAR
+                                                    # sigue sin ser verbo del mundo (G3, arriba)
 NECESIDAD = "hambre"      # cumplir la misión sacia el hambre (decisión 3 del autor; G3)
-ESPERA = "done"           # la acción que no hace nada («Unused» en estas tareas; ``MiniGridEnv.step``: ``pass``)
 MAX_SINERGIA = 3          # dar media vuelta y avanzar: dos giros y un avance en una Actuación
 ENTORNOS_G1 = ("MiniGrid-Empty-5x5-v0", "MiniGrid-Empty-8x8-v0", "MiniGrid-Empty-16x16-v0", "MiniGrid-FourRooms-v0")
 ENTORNOS_G3 = ("MiniGrid-DoorKey-5x5-v0", "MiniGrid-DoorKey-6x6-v0", "MiniGrid-DoorKey-8x8-v0", "MiniGrid-Unlock-v0",

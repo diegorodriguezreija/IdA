@@ -36,7 +36,7 @@ ejecutada, ejecutada sin efecto y ejecutada con efecto, que aprende la memoria (
 otros lo leen como «la acción salió» (``MapaLocal``).
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Efecto, Motor
@@ -217,6 +217,23 @@ class MotorCuadricula(Motor):
             if final is not None and (self.disponibles is None or final in self.disponibles):
                 actos.append((nombre, verbo, {}))
         return actos
+
+    def propias(self) -> Set[str]:
+        """Encargo 85: las primitivas que este cuerpo ya sabe para qué son. Directa: moverse, interactuar, dormir y no hacer
+        nada. Giro: las que declara el mundo al registrar el cuerpo (``primitivas``)."""
+        if self.locomocion == "giro":
+            return set(self.nombres.values())
+        return {*MOVIMIENTOS.values(), INTERACTUAR, DORMIR, NADA}
+
+    def recetas(self) -> List[str]:
+        """Encargo 85: las recetas, las primitivas del mundo que este cuerpo no conoce (``propias``), en cualquier
+        locomoción. El cuerpo las ejecuta con USAR (``datos["receta"]``) y no sabe qué hacen: cada nombre es un símbolo
+        cerrado, que solo se compara por igualdad o pertenencia. Cuándo es posible una receta no lo sabe: lo descubre
+        haciéndola."""
+        if not self.disponibles:
+            return []
+        propias = self.propias()
+        return sorted(p for p in self.disponibles if p not in propias)
 
     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
         """G3-b: con giro, los verbos de interacción con primitiva declarada; directa, los que se hacen con [do] (USAR es

@@ -16,7 +16,7 @@ Solo se monta donde el mundo tiene ``apply`` (KeyRoom) o algún acto dirigido; e
 cuadrícula de siempre.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.cuerpos.cuadricula import Cuadricula
 from ida.cuerpos.cuadricula.geometria import pos_de
@@ -56,6 +56,10 @@ class MotorMiniHack(MotorCuadricula):
         cara = _par((yo.carga.get("cuerpo") or {}).get("orientacion"))
         secuencia = ([] if cara == direccion else [MOVIMIENTOS[direccion]]) + [APLICAR]
         return secuencia[: self.max_sinergia]
+
+    def propias(self) -> Set[str]:
+        """Aplicar, abrir y golpear son actos de este cuerpo, no recetas."""
+        return super().propias() | {APLICAR} | {f"{a}_{d}" for a in ACTOS.values() for d in DIRECCION.values()}
 
     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
         return verbo == Verbo.USAR or super().actua_sobre_cosa(verbo)
