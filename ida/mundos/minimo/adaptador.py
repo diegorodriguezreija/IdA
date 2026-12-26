@@ -173,8 +173,11 @@ class MundoMinimo(Mundo):
                 elif verbo == Verbo.COGER and clase == "piedra":
                     del self.cosas[objetivo]
                     ef = Efecto(True, obtenido="piedra")
-                else:
+                elif verbo == Verbo.COMER:
                     ef = Efecto(True, obtenido=None)   # comer una piedra: no pasa nada
+                # coger una baya o una seta: fracaso y no cambia nada (encargo 80). Recogerla sin volver a sembrar
+                # podría agotar la comida
+
         elif verbo == Verbo.ATACAR:
             for l in self.lobos:
                 if objetivo == l["id"] and l["vivo"]:
