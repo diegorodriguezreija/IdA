@@ -14,7 +14,7 @@ import copy
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.azar import Azar
-from ida.nucleo.mundo import Alta, Efecto, Entidad, Mundo, Observacion, Perfil, Registro
+from ida.nucleo.mundo import Alta, Efecto, Entidad, Escala, Mundo, Observacion, Perfil, Registro
 from ida.nucleo.vocabulario import Verbo
 from ida.mundos.opciones import opcion
 from ida.mundos.minimo.s1.reaccionar.estrategias.defensa import Defensa
@@ -62,6 +62,9 @@ class MundoMinimo(Mundo):
         hogar=True,
         peso_experiencia=0.2,
         rasgos_declarados=("peligro", "nutritivo", "recurso", "novedad"),
+        # El lobo se mueve después del cuerpo y muerde a distancia 1: puede morder al acabar el paso si estaba a 3
+        # casillas o menos (un paso del cuerpo y otro suyo). En proximidad, la de una cosa a 3 casillas (encargo 80)
+        escala=Escala(proximidad_agente=1.0 - 3 / (VISION + 1)),
     )
 
     def __init__(self, tamano: Any = 9, depredadores: Any = 1, comida: Any = 4, **_):

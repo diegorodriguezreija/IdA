@@ -910,6 +910,19 @@ analogo = { es = "Affordances: lo que el entorno permite hacer al cuerpo, especi
 descripcion = { es = "Del cuerpo cuadrícula, con el núcleo nuevo: en cada latido, la lista de todo lo que puede hacer (ir hacia cada cosa vista, tocarla, cogerla, usarla, recorrer lo no pisado...), sin decidir si sirve.", en = "From the grid body, with the new core: on each heartbeat, the list of everything it can do (go towards each thing seen, touch it, pick it up, use it, walk the unvisited...), without deciding whether it helps." }
 
 [[componente]]
+nombre = "RepertorioGeneral"
+tipo = "componente"
+clase = "general"
+destino = "CORE.Sentir"
+hoy = "CORE.Sentir"
+hoy_en = []
+paso = "V2"
+decision = "D23"
+nota = "ida/core/sentir/repertorio_general.py (encargo 80): el Repertorio del cuerpo por defecto, con el núcleo v2, donde el cuerpo no ofrece el suyo. Una tabla para todos los mundos: mover a cada lugar (clave mover:<clase>:<relación>, con mismo, volver, conocido o nuevo), comer, atacar, coger y usar lo contiguo que no es un lugar, soltar si lleva algo, dormir y esperar. Rasgos como la cuadrícula más el rastro (sube:/baja:, fuera de la firma). Ablaciones «relaciones» y «rastro»"
+analogo = { es = "Alternancia espontánea (Dember y Fowler, 1958), inhibición de retorno y quimiotaxis por el cambio de la señal en el tiempo (Berg y Brown, 1972)", en = "Spontaneous alternation (Dember and Fowler, 1958), inhibition of return and chemotaxis by the change of the signal over time (Berg and Brown, 1972)" }
+descripcion = { es = "Con el núcleo nuevo, en los mundos cuyo cuerpo no trae su propia lista de actos: ir a cada sitio vecino (distinguiendo volver, lo ya visitado y lo nuevo), comer, atacar, coger o usar lo que tiene al lado, soltar, dormir y esperar; y nota si cada cosa se acerca o se aleja.", en = "With the new core, in worlds whose body brings no list of acts of its own: go to each neighbouring place (telling apart going back, the already visited and the new), eat, attack, pick up or use what is next to it, drop, sleep and wait; and notices whether each thing gets closer or further away." }
+
+[[componente]]
 nombre = "ValorActos"
 tipo = "componente"
 clase = "general"

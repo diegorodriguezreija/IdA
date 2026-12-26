@@ -64,8 +64,9 @@ from ida.nucleo.pieza import Pieza
 
 SECCION = "valor_actos"
 SECCION_VECES = "valor_actos_veces"   # clave del legado con las veces (F, encargo 76)
-ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar")   # los que cobran el esfuerzo de moverse o tocar
-ACTOS_DE_DESPLAZARSE = ("recorrer", "ir", "alejarse")   # los que aliviar no salva del cansancio (encargo 70-C)
+# «mover» es del repertorio general (encargo 80); las claves de la cuadrícula no empiezan así
+ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar", "mover")   # los que cobran el esfuerzo de moverse o tocar
+ACTOS_DE_DESPLAZARSE = ("recorrer", "ir", "alejarse", "mover")   # los que aliviar no salva del cansancio (encargo 70-C)
 
 
 def tipo_de_acto(clave: str) -> str:

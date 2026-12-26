@@ -26,6 +26,7 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -190,6 +191,7 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -358,6 +360,7 @@ flowchart TB
     CORESentir_Propiocepcion["Propiocepcion"]:::general
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -546,6 +549,7 @@ flowchart TB
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
     CORESentir_Repertorio["Repertorio"]:::cuerpo
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB
@@ -733,6 +737,7 @@ flowchart TB
     CORESentir_Ambiente["Ambiente"]:::general
     CORESentir_Exterocepcion["Exterocepcion"]:::general
     CORESentir_Repertorio["Repertorio"]:::cuerpo
+    CORESentir_RepertorioGeneral["RepertorioGeneral"]:::general
   end
   subgraph P3["3 · Preatención (S1 · Sentir; no paga atención; también dormido)"]
     direction TB

@@ -290,6 +290,9 @@ class Escala:
     coste_por_proximidad: float = 10.0       # S3: escala del coste por proximidad (en pasos)
     coste_sin_productor: float = 30.0        # S3: coste de reponer algo sin acción conocida (2 * coste_recordado)
     alcance_gradiente: float = 16.0          # Valoracion (B12): distancia del cuerpo a la que se apaga el gradiente hacia lo nutritivo a la vista
+    # Repertorio general (encargo 80, núcleo v2): proximidad desde la que un agente puede dañar al cuerpo al acabar el
+    # paso, contando un paso del cuerpo y otro del agente. Es un dato físico del mundo; sin declararlo, 1 (contiguo)
+    proximidad_agente: float = 1.0
 
 
 @dataclass
@@ -332,7 +335,10 @@ NUCLEOS = ("actual", "v2")   # D23
 # daño por clase, que entonces no cambia ni el valor ni el camino). Encargo 76: «familiaridad» (F, no se heredan las veces
 # de la novedad), «trazas» (W, no se cortan las trazas) y «defensa» (B, sin la defensa innata de S1). «aprender» apaga
 # también F y W, que son experiencia, y no apaga B, que es innata, ni el aprendizaje del peligro, que tiene «peligro».
-ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa")
+# Encargo 80, solo en el repertorio general: «relaciones» (MOVER sin relación, con destino al azar) y «rastro» (sin
+# sube/baja). Son innatas: «aprender» no las apaga.
+ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa",
+                 "relaciones", "rastro")
 
 
 class Mundo(ABC):

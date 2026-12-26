@@ -820,7 +820,7 @@ def test_aliviar_una_necesidad_cuenta_como_efecto():
     """Comer la fuente no cambia la firma; si el hambre baja, no suma cansancio (encargo 70-C, 1). Si no alivia, suma
     como tocar una pared. Los actos de desplazarse no se salvan por aliviar."""
     from ida.core.memoria.valor_actos import ACTOS_DE_DESPLAZARSE
-    assert ACTOS_DE_DESPLAZARSE == ("recorrer", "ir", "alejarse")
+    assert ACTOS_DE_DESPLAZARSE == ("recorrer", "ir", "alejarse", "mover")   # «mover»: repertorio general (encargo 80)
     elegidos, cuentas = _cansancio_de_comer(alivio=5)
     assert elegidos == ["comer:fuente"] * 4 and cuentas == [0.0] * 4
     elegidos, cuentas = _cansancio_de_comer(alivio=0)
