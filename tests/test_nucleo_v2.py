@@ -1622,3 +1622,40 @@ def test_llevo_sale_solo_de_lo_que_el_mundo_mide_como_objetos():
     org2.latir()
     ctx2 = org2.latir().ev("Repertorio")["repertorio"].carga["contexto"]
     assert "llevo:llave" in ctx2 and "llevo:salud" in ctx2
+
+
+def test_al_cerrar_el_sueño_se_juzga_el_acto_de_despertar_con_los_pesos_de_cuando_se_eligió():
+    """Arreglo 4: despierta (``obs.dormido`` None) y elige el acto de mayor Q; al cerrar el sueño en el latido siguiente,
+    los pesos cambian (aquí, a la fuerza, hasta dejarlo por debajo). Si era el de mayor Q se juzga antes de cambiarlos: su
+    traza no se corta."""
+    for s in range(1, 60):
+        m = PasilloSueñoControlado(energia0=65.0, sube=30.0, descanso=95.0, informa_dormido=False, largo=3, inicio=1)
+        org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        sec = _seccion(org)
+        o1 = org.latir()
+        if o1.notas.get("elegido") != "dormir":
+            continue
+        otro = next(k for k in sorted(o1.notas["valoraciones"]) if k != "dormir")
+        sec.pesos[sec.par(otro, "sesgo")] = 3.0
+        o2 = org.latir()   # despierta y elige «otro», el de mayor Q
+        if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") != otro:
+            continue
+        va = next(c for c in org.memoria_core if isinstance(c, ValorActos))
+        cerrar, td = va._cerrar_sueño, va._td
+        cortes: List[Tuple[str, bool]] = []
+
+        def cerrar_y_hundir(*a: Any, **k: Any) -> None:
+            cerrar(*a, **k)
+            sec.pesos[sec.par(otro, "sesgo")] = -5.0   # tras cerrar el sueño, «otro» ya no es el de mayor Q
+
+        def espiar(ctx: Any, sec_: Any, acto: str, rasgos: List[str], r: float, siguiente: float, cortar: bool = False) -> float:
+            cortes.append((acto, cortar))
+            return td(ctx, sec_, acto, rasgos, r, siguiente, cortar)
+
+        va._cerrar_sueño = cerrar_y_hundir   # type: ignore[method-assign]
+        va._td = espiar                      # type: ignore[method-assign]
+        org.latir()
+        assert [a for a, _ in cortes] == ["dormir", otro]
+        assert dict(cortes)[otro] is False
+        return
+    pytest.fail("ninguna semilla despertó y eligió otro acto")
