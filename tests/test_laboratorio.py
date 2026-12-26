@@ -246,7 +246,9 @@ def test_grabar_no_cambia_la_conducta(tmp_path):
 # --- mapa de Componentes (O13) -------------------------------------------------------------------------------------------
 def test_los_86_elementos_tienen_descripcion_y_analogo_validos():
     espec = mc.cargar()
-    assert len(espec) == 86                 # G2: + Odometria; fase 2: + Consolidacion, Localizacion, MemoriaTrabajo, MemoriaEpisodica; D23: + 6 del núcleo v2 y RepertorioGeneral (encargo 80)
+    # G2: + Odometria; fase 2: + Consolidacion, Localizacion, MemoriaTrabajo, MemoriaEpisodica; D23: + 6 del núcleo v2;
+    # encargo 80: + RepertorioGeneral
+    assert len(espec) == 86
     for c in espec:
         assert set(c["descripcion"]) == {"es", "en"} and c["descripcion"]["es"].strip() and c["descripcion"]["en"].strip(), c["nombre"]
         assert set(c["analogo"]) == {"es", "en"} and bool(c["analogo"]["es"].strip()) == bool(c["analogo"]["en"].strip()), c["nombre"]
