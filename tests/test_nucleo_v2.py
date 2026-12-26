@@ -1597,3 +1597,28 @@ def test_el_daño_al_dormirse_o_dormida_se_atribuye_a_lo_que_estaba_en_contacto_
     assert sec.previo is not None and sec.previo[0] == 80.0 and sec.previo[3] == ["lobo"]
     vp.aprender(ctx(80.0, [], True))           # sigue dormida sin daño: nada nuevo
     assert sec.n == {"lobo": 1.0}
+
+
+class PasilloConObjetos(Pasillo):
+    """El pasillo cuyo inventario incluye una constante del cuerpo («salud») y que mide como objetos solo «llave»."""
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        ef = super().ejecutar_primitivas(primitivas)
+        ef.medidas["objetos"] = ["llave"]
+        return ef
+
+
+def test_llevo_sale_solo_de_lo_que_el_mundo_mide_como_objetos():
+    """Arreglo 3: con el inventario {llave, salud} y el mundo midiendo como objetos solo «llave», desde el primer efecto el
+    Repertorio ofrece «llevo:llave» y no «llevo:salud». Sin esa medida (el pasillo de siempre) cuentan las dos."""
+    m = PasilloConObjetos(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0, "salud": 9.0})
+    org = _organismo(m, semilla=3)
+    org.latir()
+    for _ in range(3):
+        ctx = org.latir().ev("Repertorio")["repertorio"].carga["contexto"]
+        assert "llevo:llave" in ctx and "llevo:salud" not in ctx
+    m2 = Pasillo(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0, "salud": 9.0})
+    org2 = _organismo(m2, semilla=3)
+    org2.latir()
+    ctx2 = org2.latir().ev("Repertorio")["repertorio"].carga["contexto"]
+    assert "llevo:llave" in ctx2 and "llevo:salud" in ctx2

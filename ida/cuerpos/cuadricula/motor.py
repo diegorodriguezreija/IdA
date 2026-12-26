@@ -80,6 +80,9 @@ class MotorCuadricula(Motor):
         # directa no aplica (no hay giro).
         self.observar_al_girar = locomocion == "giro"
         self.nombres = {str(k): str(v) for k, v in (primitivas or {}).items()}
+        # Encargo 86 (arreglo 3): las claves del inventario que el mundo mide como objetos (``Efecto.medidas["objetos"]``),
+        # desde el primer efecto; None mientras no las haya medido. Las lee el ``Repertorio`` para «llevo:».
+        self.objetos: Optional[frozenset] = None
         if locomocion == "giro":
             faltan = [k for k in (IZQUIERDA, DERECHA, AVANZAR) if k not in self.nombres]
             if faltan:
@@ -226,6 +229,8 @@ class MotorCuadricula(Motor):
         return verbo in (Verbo.COMER, Verbo.ATACAR, Verbo.COGER)
 
     def juzgar(self, intencion: Pieza, primitivas: List[str], efecto: Efecto) -> bool:
+        if "objetos" in efecto.medidas:
+            self.objetos = frozenset(str(k) for k in efecto.medidas.get("objetos") or ())
         if not primitivas:
             return False
         verbo = intencion.carga["verbo"]
