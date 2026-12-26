@@ -1,0 +1,190 @@
+{
+ "MiniGrid-KeyCorridorS3R2-v0": {
+  "cortados": 0,
+  "vidas": [
+   {
+    "actos": "7c91dd84d345dd06428c54887d37726ec7463c07376993db72785a301ef784ca",
+    "latidos": 153,
+    "legado": "a203377e17f5a7bc2dd87e24d2c41b86f55b61575f5d4b267723d0e92fbeafc6",
+    "linaje": 1,
+    "vida": 1
+   },
+   {
+    "actos": "e561e7ced51cff1f1f1db79019595214d363392896dcb6490effb65ad87771e2",
+    "latidos": 165,
+    "legado": "d1e7ac339df8ea4914ea0a9044a4a41c68d941bc31931d89ad7a6d2c9accb7a6",
+    "linaje": 1,
+    "vida": 2
+   },
+   {
+    "actos": "e6fd74e1edf8f2418b07fa32aa06858d93b85d3610137e193f3dbdd93a3dd549",
+    "latidos": 165,
+    "legado": "093c1c8e6bffabb6312f6b8f737efbf740d6124e20a4ed4aa1a820fda6634f4a",
+    "linaje": 1,
+    "vida": 3
+   },
+   {
+    "actos": "05bd1cd26ca939feedae719e6724496bbd98b819336174f0ee00491c939046bd",
+    "latidos": 129,
+    "legado": "b7192af87ca1588aa540df99a58a1ffe905757307056875aac3e9dfee11059de",
+    "linaje": 2,
+    "vida": 1
+   },
+   {
+    "actos": "084fa24290b7e0205a30f8818b5ec255a2f7939de394b8be9510771c286d9b9a",
+    "latidos": 163,
+    "legado": "d11f9937bf36b44fd201672699baf71b86016a742166eaf86b35aee389f419e3",
+    "linaje": 2,
+    "vida": 2
+   },
+   {
+    "actos": "e9958aa8c373aefe2ec5629c8a2a8fc073ce468bb43ef60d73b047228db24ed7",
+    "latidos": 158,
+    "legado": "5528b6152b128091bd889bda70a211bc85834e16d3c54060230ed176414aae53",
+    "linaje": 2,
+    "vida": 3
+   }
+  ]
+ },
+ "MiniGrid-UnlockPickup-v0": {
+  "cortados": 0,
+  "vidas": [
+   {
+    "actos": "9cf602ffcdae05c00b3da637ee39a3f152e5fb7259c092809847ecb39e76fbb9",
+    "latidos": 187,
+    "legado": "4edbb6aea714556dbe0db9b414ea8093fa602c97c9ca2e4e7b58ac46f354b0ee",
+    "linaje": 1,
+    "vida": 1
+   },
+   {
+    "actos": "709c5d0b7ed0b93ec332590e35cded9e4d82c3f8a4bc6d7ef2399f977f29fd32",
+    "latidos": 205,
+    "legado": "cb65ac59907b7f2405bf82fddf0ad6ae4808eb057393c3a4262749286c435efc",
+    "linaje": 1,
+    "vida": 2
+   },
+   {
+    "actos": "f1932e1ef3a9ffbec76966aafe6985b644eb5d664f37e4f82cac762eb1f19722",
+    "latidos": 175,
+    "legado": "0774ccd83a2679481c0f5f108928190cc84456e6c5202fc6a832ac21e83eda88",
+    "linaje": 1,
+    "vida": 3
+   },
+   {
+    "actos": "52417291d7ea3864fdcda4f4ae7516ecd8996020e040b90feb33de0456af5f04",
+    "latidos": 184,
+    "legado": "76f9e3f196334bb6fe3de34c9f45ce96d2ea924ed8aea4c94b98b33bcd98b399",
+    "linaje": 2,
+    "vida": 1
+   },
+   {
+    "actos": "a0acbbf1423b52620289c0746298d666f35f7fd27f521d0e8639abd4dbca4a9c",
+    "latidos": 175,
+    "legado": "44bd7420819b816878907537c82cda2f508f12feb4521c7196a8554b697efc87",
+    "linaje": 2,
+    "vida": 2
+   },
+   {
+    "actos": "31268d6c4b237e0066564dcc4009e114e58daddc4ecad73f0fcccf89fe2501bd",
+    "latidos": 171,
+    "legado": "8964dde4462b48057da3398ebacd7e54ff31924b4e1eb82ea8e2a02c161f3a08",
+    "linaje": 2,
+    "vida": 3
+   }
+  ]
+ },
+ "MiniHack-Room-Monster-15x15-v0": {
+  "cortados": 0,
+  "vidas": [
+   {
+    "actos": "01f4b51498503f84dc9f65b189d17bf12aff578b4413c3fe769bbd874f4dfd8e",
+    "latidos": 1,
+    "legado": "a584865bcdb80604f62e345487239625ad42ccc17226e1bf36ff62ef4af1e673",
+    "linaje": 1,
+    "vida": 1
+   },
+   {
+    "actos": "e7459d0551800c4bf3795bedd1aa6b2543112b39069b2117d795efe247a4581d",
+    "latidos": 13,
+    "legado": "b9e8c6bb4d2eb3b91347bd301a057a6ac59bd03726846a4a2d631419233df741",
+    "linaje": 1,
+    "vida": 2
+   },
+   {
+    "actos": "86204444d1d800b52e64231e9d4abedbb990859bd29ee44968e4bab076457010",
+    "latidos": 8,
+    "legado": "701aac1737d3206cb4e420fcb2bdf9ae0e8aa27b8c171b43e8fb25ef825d48af",
+    "linaje": 1,
+    "vida": 3
+   },
+   {
+    "actos": "a8542726acd92ac362c9f81a6a006c457a2dc3075f5de5e0164605e88fdaccb7",
+    "latidos": 10,
+    "legado": "8e2492eb92fea7c465591880d6ed6be783432ce014f106bf1885ac2a3fee0733",
+    "linaje": 2,
+    "vida": 1
+   },
+   {
+    "actos": "ff29666e58dc07875df73df3ca54f13037357dcd625ac27ce891dfaf5858e73b",
+    "latidos": 12,
+    "legado": "f878097f9932428f40107483bdb8a4b47c7d02851c0f5c4133576be0975b0329",
+    "linaje": 2,
+    "vida": 2
+   },
+   {
+    "actos": "11c8f57880b8a649430712f66ebb5f09f41c3177045754670eb6874331f81bec",
+    "latidos": 58,
+    "legado": "4b3838c365d0a24eb294a2f1d65299e7b102fe8ed261cd5b3a5b24cafcb591fc",
+    "linaje": 2,
+    "vida": 3
+   }
+  ]
+ },
+ "pradera": {
+  "cortados": 0,
+  "vidas": [
+   {
+    "actos": "8e2e41734c2aa5b578bf28b8d894993c3e9685b07cb3bb696c7222359cd74f57",
+    "latidos": 33,
+    "legado": "b29d00f8a562fd23ca43ddafee3e03e2c02bc09ba14f86234431236d74507b64",
+    "linaje": 1,
+    "vida": 1
+   },
+   {
+    "actos": "001cafa55c46a244de4c791064bd565d515d69f6dc1201b277a95b6b79266325",
+    "latidos": 289,
+    "legado": "de2f5bb39777a3430db6c27304308aed60475e0c8e8c361f9bc1740a204fa705",
+    "linaje": 1,
+    "vida": 2
+   },
+   {
+    "actos": "5e0e9172b533879e631f634eb1cb406078405943b72cb0e151fd0bed71f83644",
+    "latidos": 111,
+    "legado": "4478543b9609b888fcd6afd6952b3200ab392f7ed35a2fb22015470b5a3bd149",
+    "linaje": 1,
+    "vida": 3
+   },
+   {
+    "actos": "d2498a43d2f01fcc12fc3a54f6075555e6ab4650af5f15411e1c72a37b580ed5",
+    "latidos": 357,
+    "legado": "a083dab51d4c16ffb6db11d8357991f8ea4817ca0b50d10b42624682fa46f9a6",
+    "linaje": 2,
+    "vida": 1
+   },
+   {
+    "actos": "2c18d368b8b941ddfd033fa97b068224ee8e6a557d7e449848fafc5230292054",
+    "latidos": 33,
+    "legado": "1f22f448a4c4b68af6a9f1c637be1164ed953fd4c5c9c216a085dff320ce6d28",
+    "linaje": 2,
+    "vida": 2
+   },
+   {
+    "actos": "d2fee4e5d76038ccf6efca5afddaef6ef66b5d924804f7e1e2220700ce57dc68",
+    "latidos": 396,
+    "legado": "1f43eaa4a7ad277e30f6599dc731a7757a787871bed4ca371cd4b1eecf61c64e",
+    "linaje": 2,
+    "vida": 3
+   }
+  ]
+ }
+}
