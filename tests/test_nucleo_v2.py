@@ -1216,6 +1216,11 @@ def test_despierta_y_actua_en_el_mismo_latido_aprende_el_sueno_y_el_acto_una_sol
         assert o1.notas["elegido"] == "dormir"
         ctx_1 = o1.ev("Repertorio")["repertorio"].carga["contexto"]
         imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 65.0, "vitalidad": 100.0})
+        # Encargo 86 (arreglo 1): al despertar, los sistemas valoran en el mismo latido; antes el tribunal sorteaba entre
+        # actos con valor 0 y así salía a veces otro acto. Para que al despertar se elija otro acto por su valor, otro
+        # acto pasa a valer más que dormir (dormir conserva su peso de 2.0, que la última aserción comprueba que cambia).
+        otro = next(k for k in sorted(o1.notas["valoraciones"]) if k != "dormir")
+        sec.pesos[sec.par(otro, "sesgo")] = 3.0
         o2 = org.latir()   # entra dormido (energia 95, descanso 95), _dormir despierta y TribunalV2 actúa
         if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") == "dormir":
             continue
@@ -1546,3 +1551,20 @@ def test_dormida_nada_cambia():
         return salida
 
     assert dormidos(()) == dormidos(("ineludible",))
+
+
+# --- encargo 86: los fallos del núcleo v2 que encontró una auditoría externa ---------------------------------------------
+
+def test_al_despertar_a_ciegas_los_sistemas_valoran_en_el_mismo_latido():
+    """Arreglo 1: con ``obs.dormido = None``, si ``_dormir`` despierta a la mente (aquí, por hambre crítica), S1, S2 y S3
+    valoran en ese mismo latido y el tribunal no sortea entre actos con valor 0."""
+    for s in range(1, 6):
+        mh = PasilloSueñoControlado(energia0=20.0, sube=20.0, informa_dormido=False, largo=5, inicio=2)
+        mh.t = 50   # alimentación = 0 <= HAMBRE_CRITICA
+        orgh = _organismo(mh, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        assert orgh.latir().notas["elegido"] == "dormir"
+        o2 = orgh.latir()
+        assert o2.notas.get("despierta") == "alarma"
+        assert set(o2.notas.get("restante", {})) >= {"S1", "S2", "S3"}  # type: ignore[call-overload]
+        sumas = {k: sum(v) for k, v in o2.notas["valoraciones"].items()}  # type: ignore[attr-defined]
+        assert any(v != 0.0 for v in sumas.values()), sumas
