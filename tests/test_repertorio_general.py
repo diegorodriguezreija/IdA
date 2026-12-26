@@ -126,19 +126,19 @@ def test_proximidad_cuadricula():
     """La pradera, con el cuerpo cuadrícula: distancia en el marco del cuerpo (ubicación y ``datos["pos"]``)."""
     from ida.mundos.pradera import MundoPradera
     m, pares = MundoPradera(manual=False), []
+    pasos = [p for p in m.primitivas() if p.startswith("move_")]   # la pradera solo ejecuta primitivas
     az = Azar(5)
     for s in range(3):
         m.reiniciar(s)
         for _ in range(150):
             obs = m.observar()
             aqui = tuple(int(v) for v in obs.ubicacion.split("_")[1:])
-            lugares = [e for e in obs.entidades if e.rasgos.get("lugar")]
             for e in obs.entidades:
                 if not e.rasgos.get("lugar") and e.datos.get("pos") is not None:
                     pares.append((_manhattan(aqui, tuple(e.datos["pos"])), e.rasgos["proximidad"]))
-            if not lugares:
+            if m.terminado():
                 break
-            m.ejecutar(Verbo.MOVER, az.eleccion(lugares).id, {})
+            m.ejecutar_primitivas([az.eleccion(pasos)])
     _monotona(pares)
 
 
