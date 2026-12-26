@@ -1,0 +1,12 @@
+{
+  "snake": {
+    "v2": {
+      "disponible": true,
+      "duracion_s": 128.3971,
+      "latidos_cortados": 0,
+      "latidos_totales": 184744,
+      "ms_por_latido": 0.695,
+      "vidas": 800
+    }
+  }
+}

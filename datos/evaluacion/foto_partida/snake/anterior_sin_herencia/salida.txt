@@ -1,0 +1,1 @@
+[snake   | anterior_sin_herencia] v1=1.2 | v2..N=1.165 | lat=23.023 | pasos=23.023 | cortados=0 | 23.66s

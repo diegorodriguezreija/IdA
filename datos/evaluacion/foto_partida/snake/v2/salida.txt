@@ -1,0 +1,1 @@
+[snake   | v2                   ] v1=0.1 | v2..N=2.213 | lat=230.93 | pasos=230.93 | cortados=0 | 128.40s

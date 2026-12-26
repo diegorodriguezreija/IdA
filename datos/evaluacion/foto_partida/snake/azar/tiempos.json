@@ -1,0 +1,12 @@
+{
+  "snake": {
+    "azar": {
+      "disponible": true,
+      "duracion_s": 19.2523,
+      "latidos_cortados": 0,
+      "latidos_totales": 32284,
+      "ms_por_latido": 0.5963,
+      "vidas": 800
+    }
+  }
+}

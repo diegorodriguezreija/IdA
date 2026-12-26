@@ -1,0 +1,12 @@
+{
+  "snake": {
+    "anterior_sin_herencia": {
+      "disponible": true,
+      "duracion_s": 23.6645,
+      "latidos_cortados": 0,
+      "latidos_totales": 18418,
+      "ms_por_latido": 1.2849,
+      "vidas": 800
+    }
+  }
+}

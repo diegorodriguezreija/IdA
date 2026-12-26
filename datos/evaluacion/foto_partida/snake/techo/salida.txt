@@ -1,0 +1,1 @@
+[snake   | techo                ] v1=62.6 | v2..N=63.469 | lat=999.721 | pasos=999.717 | cortados=0 | 191.73s

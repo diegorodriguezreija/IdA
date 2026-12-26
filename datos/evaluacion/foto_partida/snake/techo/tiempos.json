@@ -1,0 +1,12 @@
+{
+  "snake": {
+    "techo": {
+      "disponible": true,
+      "duracion_s": 191.7339,
+      "latidos_cortados": 0,
+      "latidos_totales": 799777,
+      "ms_por_latido": 0.2397,
+      "vidas": 800
+    }
+  }
+}

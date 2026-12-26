@@ -1,0 +1,11 @@
+=== snake: puntos, vidas 21-40 (media por linaje) y vida 1 ===
+v2                         2.567 [    2.325;     2.810] | vida 1     0.100 [   -0.044;     0.244] | cortados=0
+                       causas: {'hambre': 177, 'pared': 164, 'cuerpo': 59}
+v2_sin_aprender            0.165 [    0.129;     0.201] | vida 1     0.100 [   -0.044;     0.244] | cortados=0
+                       causas: {'pared': 400}
+azar                       0.145 [    0.110;     0.180] | vida 1     0.150 [   -0.021;     0.321] | cortados=0
+                       causas: {'pared': 399, 'hambre': 1}
+anterior_sin_herencia      1.187 [    1.122;     1.253] | vida 1     1.200 [    0.874;     1.526] | cortados=0
+                       causas: {'pared': 400}
+techo                     63.335 [   62.926;    63.744] | vida 1    62.600 [   60.566;    64.634] | cortados=0
+                       causas: {'tope': 399, 'hambre': 1}

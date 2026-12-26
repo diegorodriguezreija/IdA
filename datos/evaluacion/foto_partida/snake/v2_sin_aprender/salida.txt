@@ -1,0 +1,1 @@
+[snake   | v2_sin_aprender      ] v1=0.1 | v2..N=0.168 | lat=39.605 | pasos=39.605 | cortados=0 | 22.69s
