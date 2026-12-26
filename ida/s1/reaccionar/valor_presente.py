@@ -8,7 +8,9 @@ de S2).
 sección «peligro» de la Memoria: por clase, el daño esperado por contacto ``d`` (fracción de la vitalidad) y las veces en
 contacto ``n``.
 
-- *En contacto* (``presentes``), en cada paso despierto (si tras el paso el cuerpo duerme, no se aprende): la cosa de
+- *Dormida* (encargo 86, arreglo 2): el registro de antes de dormirse no se pisa; el daño recibido al dormirse o
+  dormida se atribuye a lo que estaba en contacto antes (sin daño, dormida no se aprende nada).
+- *En contacto* (``presentes``), en cada paso despierto: la cosa de
   la casilla contigua hacia la que dio el paso (``hacia`` del acto en el ``Repertorio``, recordada antes del paso; nunca
   el objetivo lejano de ``ir``), la cosa de la casilla en la que está después (``bajo``) y las clases con el rasgo
   ``agente`` a distancia de alcance del cuerpo más un paso de agente (``cerca``, de antes del paso).
@@ -159,9 +161,17 @@ class ValorPresente(ValoracionActos):
         vit = self._vitalidad(ctx)
         if sec is None or rep is None or vit is None:
             return
-        if sec.previo is not None and not ctx.soma.dormido and not self._agotada(ctx):
-            acto = self._acto(ctx.onda.ei("Accion").get("Accion"))
-            sec.contacto(presentes(sec.previo, acto, str(rep.carga.get("bajo") or "")), max(0.0, (sec.previo[0] - vit) / 100.0))
+        dormido = ctx.soma.dormido
+        if sec.previo is not None and not self._agotada(ctx):
+            dano = max(0.0, (sec.previo[0] - vit) / 100.0)
+            if not dormido or dano > 0.0:   # encargo 86 (arreglo 2): el daño al dormirse o dormida también se aprende
+                acto = self._acto(ctx.onda.ei("Accion").get("Accion"))
+                sec.contacto(presentes(sec.previo, acto, str(rep.carga.get("bajo") or "")), dano)
+        if dormido and sec.previo is not None:
+            # Dormida no se pisa lo que estaba en contacto antes de dormirse: solo se anota la vitalidad, para que cada
+            # daño se cuente una vez y se atribuya a lo de antes.
+            sec.previo = (vit, sec.previo[1], sec.previo[2], sec.previo[3])
+            return
         hacia = {a["clave"]: a["hacia"] for a in rep.carga["actos"] if a.get("hacia")}
         sec.previo = (vit, hacia, str(rep.carga.get("bajo") or ""), list(rep.carga.get("cerca") or []))
 

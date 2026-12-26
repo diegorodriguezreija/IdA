@@ -1568,3 +1568,32 @@ def test_al_despertar_a_ciegas_los_sistemas_valoran_en_el_mismo_latido():
         assert set(o2.notas.get("restante", {})) >= {"S1", "S2", "S3"}  # type: ignore[call-overload]
         sumas = {k: sum(v) for k, v in o2.notas["valoraciones"].items()}  # type: ignore[attr-defined]
         assert any(v != 0.0 for v in sumas.values()), sumas
+
+
+def test_el_daño_al_dormirse_o_dormida_se_atribuye_a_lo_que_estaba_en_contacto_antes():
+    """Arreglo 2: despierta junto a un lobo (``cerca``), se duerme y, dormida, sin el lobo en la percepción, pierde 20 de
+    vitalidad: el daño se atribuye al lobo, y el registro de antes de dormirse no se pisa. Sin daño, dormida no se
+    aprende nada."""
+    from types import SimpleNamespace
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO, Peligro, ValorPresente
+
+    sec = Peligro()
+
+    def ctx(vit: float, cerca: List[str], dormido: bool) -> Any:
+        ev = {"Repertorio": {"repertorio": SimpleNamespace(carga={"actos": [], "bajo": "", "cerca": cerca})},
+              "Interocepcion": {"vitalidad": SimpleNamespace(carga={"valor": vit})}}
+        onda = SimpleNamespace(ev=lambda canal: ev.get(canal, {}), ei=lambda canal: {})
+        memoria = SimpleNamespace(tiene_seccion=lambda s: s == SECCION_PELIGRO, seccion_propia=lambda s, autor: sec)
+        return SimpleNamespace(onda=onda, memoria=memoria, soma=SimpleNamespace(dormido=dormido),
+                               perfil=SimpleNamespace(necesidades=()))
+
+    vp = ValorPresente()
+    vp.aprender(ctx(100.0, ["lobo"], False))   # despierta, con el lobo cerca
+    vp.aprender(ctx(100.0, [], True))          # se duerme sin daño: no se aprende nada
+    assert sec.dano == {} and sec.n == {}
+    assert sec.previo is not None and sec.previo[3] == ["lobo"]
+    vp.aprender(ctx(80.0, [], True))           # dormida, pierde 20
+    assert sec.dano == {"lobo": pytest.approx(0.2)} and sec.n == {"lobo": 1.0}
+    assert sec.previo is not None and sec.previo[0] == 80.0 and sec.previo[3] == ["lobo"]
+    vp.aprender(ctx(80.0, [], True))           # sigue dormida sin daño: nada nuevo
+    assert sec.n == {"lobo": 1.0}
