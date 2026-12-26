@@ -1,0 +1,12 @@
+{
+  "crafter": {
+    "azar": {
+      "disponible": true,
+      "duracion_s": 1609.8559,
+      "latidos_cortados": 0,
+      "latidos_totales": 134690,
+      "ms_por_latido": 11.9523,
+      "vidas": 800
+    }
+  }
+}

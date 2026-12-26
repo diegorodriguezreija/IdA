@@ -1,0 +1,1 @@
+[crafter | azar                 ] v1=1.461 | v2..N=1.2851 | lat=168.363 | pasos=174.641 | cortados=0 | 1609.86s

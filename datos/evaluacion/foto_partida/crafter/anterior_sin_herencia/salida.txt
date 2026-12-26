@@ -1,0 +1,1 @@
+[crafter | anterior_sin_herencia] v1=0.6351 | v2..N=0.6939 | lat=197.768 | pasos=200.065 | cortados=0 | 2111.21s

@@ -1,0 +1,1 @@
+[crafter | v2_sin_aprender      ] v1=1.2006 | v2..N=0.9989 | lat=173.6 | pasos=179.289 | cortados=0 | 1698.61s

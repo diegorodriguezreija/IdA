@@ -1,0 +1,9 @@
+=== crafter: latidos, vidas 21-40 (media por linaje) y vida 1 ===
+v2                       185.993 [  179.750;   192.235] | vida 1   172.050 [  149.304;   194.796] | cortados=0 | score=0.780 % (vida 1: 1.031 %) | logros=1.698
+                       causas: {'zombi': 361, 'flecha': 28, 'hambre': 4, 'lava': 4, 'sed': 2, 'esqueleto': 1}
+v2_sin_aprender          175.192 [  169.951;   180.434] | vida 1   163.000 [  144.155;   181.845] | cortados=0 | score=0.953 % (vida 1: 1.201 %) | logros=2.527
+                       causas: {'zombi': 355, 'flecha': 38, 'lava': 3, 'sed': 3, 'hambre': 1}
+azar                     165.885 [  161.950;   169.820] | vida 1   176.650 [  139.888;   213.412] | cortados=0 | score=1.315 % (vida 1: 1.461 %) | logros=2.522
+                       causas: {'zombi': 351, 'flecha': 31, 'lava': 12, 'None': 4, 'hambre': 2}
+anterior_sin_herencia    197.743 [  190.952;   204.533] | vida 1   199.450 [  156.611;   242.289] | cortados=0 | score=0.697 % (vida 1: 0.635 %) | logros=1.597
+                       causas: {'zombi': 279, 'flecha': 58, 'lava': 27, 'hambre': 24, 'sed': 9, 'esqueleto': 3}

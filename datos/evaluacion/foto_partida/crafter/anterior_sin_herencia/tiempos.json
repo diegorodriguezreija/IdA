@@ -1,0 +1,12 @@
+{
+  "crafter": {
+    "anterior_sin_herencia": {
+      "disponible": true,
+      "duracion_s": 2111.215,
+      "latidos_cortados": 0,
+      "latidos_totales": 158214,
+      "ms_por_latido": 13.344,
+      "vidas": 800
+    }
+  }
+}
