@@ -1413,3 +1413,44 @@ def test_sueno_real_en_la_pradera_un_aprendizaje_y_sin_actos_dormido():
         n, _ = _auditar_suenos_pradera(org2, 600)
         total_largos += n
     assert total_largos >= 1
+
+
+def test_al_despertar_el_mundo_la_mente_despierta_y_con_dormido_none_como_congelado():
+    """Encargo 82, prueba 9: cuando el mundo despierta al cuerpo (mordisco o energía al máximo), la mente despierta y
+    actúa en ese mismo latido; con ``obs.dormido = None``, ``_dormir`` conserva la conducta del congelado (despierta por
+    alarma o descanso y sigue dormido si no)."""
+    # 1a. El mundo despierta por mordisco: en ese mismo latido la mente despierta y elige acto del repertorio.
+    m = PasilloSueñoControlado(energia0=20.0, sube=30.0, mordisco_dormido=40.0, despierta_mordisco=True, largo=5, inicio=2)
+    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    assert org.latir().notas["elegido"] == "dormir"
+    org.latir()   # dormido: recibe mordisco y el mundo pone dormido = False
+    assert org.contadores["dormido"] == 1
+    o3 = org.latir()
+    assert org.contadores["dormido"] == 1 and "valoraciones" in o3.notas and o3.notas.get("elegido") is not None
+
+    # 1b. El mundo despierta por energía al máximo: en ese mismo latido la mente despierta y elige acto del repertorio.
+    m2 = PasilloSueñoControlado(energia0=20.0, sube=40.0, largo=5, inicio=2)
+    org2 = _organismo(m2, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    assert org2.latir().notas["elegido"] == "dormir"
+    org2.latir()   # energía 60 -> 100, el mundo despierta
+    assert org2.contadores["dormido"] == 1
+    o3 = org2.latir()
+    assert org2.contadores["dormido"] == 1 and "valoraciones" in o3.notas and o3.notas.get("elegido") is not None
+
+    # 2a. Con obs.dormido = None y hambre crítica: despierta por alarma (como el congelado); con True no despierta.
+    for informa, espera_despierta, dormidos in ((False, "alarma", 0), (True, None, 1)):
+        mh = PasilloSueñoControlado(energia0=20.0, sube=20.0, informa_dormido=informa, largo=5, inicio=2)
+        mh.t = 50   # alimentación = 0 <= HAMBRE_CRITICA
+        orgh = _organismo(mh, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+        assert orgh.latir().notas["elegido"] == "dormir"
+        o2 = orgh.latir()
+        assert o2.notas.get("despierta") == espera_despierta
+        assert orgh.contadores["dormido"] == dormidos
+
+    # 2b. Con obs.dormido = None sin alarma ni descanso suficiente: sigue dormido (como el congelado).
+    ms = PasilloSueñoControlado(energia0=20.0, sube=20.0, informa_dormido=False, largo=5, inicio=2)
+    orgs = _organismo(ms, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    assert orgs.latir().notas["elegido"] == "dormir"
+    o2 = orgs.latir()
+    assert orgs.soma.dormido and o2.notas.get("despierta") is None and orgs.contadores["dormido"] == 1
+    assert "valoraciones" not in o2.notas
