@@ -1305,8 +1305,6 @@ def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
     m = _con(PasilloSueñoControlado(energia0=100.0, sube=0.0, descanso=50.0, pasos_dormido_max=2, largo=5, inicio=2),
              nucleo_sin=("aprender",))
     m.dormido = False
-    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
-    sec = _seccion(org)
     # Hacemos que el mundo la duerma un paso aunque la energía esté a 100.
     original_ej = m.ejecutar_primitivas
 
@@ -1317,6 +1315,8 @@ def test_dormir_sin_aliviar_suma_cansancio_y_si_alivia_no():
         return ef
 
     m.ejecutar_primitivas = dormir_un_paso   # type: ignore[method-assign]
+    org = _organismo(m, semilla=3, legado={SECCION: {"dormir|sesgo": 2.0}})
+    sec = _seccion(org)
     o1 = org.latir()
     assert o1.notas["elegido"] == "dormir"
     org.latir()   # dormida (paso 2): despierta al acabar el paso
