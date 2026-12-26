@@ -1,0 +1,243 @@
+/home/diego/ida-venv/lib/python3.12/site-packages/minihack/base.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v1 exito=True pasos=26 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v2 exito=True pasos=29 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v3 exito=True pasos=64 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v4 exito=True pasos=26 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v5 exito=True pasos=2 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v6 exito=True pasos=2 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v7 exito=True pasos=5 igual=True
+11:28:59 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v8 exito=False pasos=200 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v9 exito=False pasos=200 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6200 v10 exito=False pasos=200 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v1 exito=False pasos=200 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v2 exito=True pasos=1 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v3 exito=True pasos=5 igual=True
+11:29:00 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v4 exito=False pasos=200 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v5 exito=True pasos=86 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v6 exito=True pasos=137 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v7 exito=True pasos=32 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v8 exito=True pasos=11 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v9 exito=True pasos=1 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6201 v10 exito=False pasos=200 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v1 exito=False pasos=200 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v2 exito=True pasos=82 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v3 exito=True pasos=1 igual=True
+11:29:01 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v4 exito=True pasos=17 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v5 exito=False pasos=200 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v6 exito=False pasos=200 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v7 exito=False pasos=200 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v8 exito=True pasos=27 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v9 exito=True pasos=2 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6202 v10 exito=True pasos=39 igual=True
+11:29:02 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v1 exito=True pasos=8 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v2 exito=False pasos=200 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v3 exito=True pasos=3 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v4 exito=True pasos=5 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v5 exito=True pasos=3 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v6 exito=True pasos=6 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v7 exito=False pasos=200 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v8 exito=False pasos=200 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v9 exito=False pasos=200 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6203 v10 exito=True pasos=3 igual=True
+11:29:03 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v1 exito=True pasos=44 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v2 exito=False pasos=200 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v3 exito=False pasos=200 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v4 exito=True pasos=3 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v5 exito=True pasos=160 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v6 exito=True pasos=11 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v7 exito=True pasos=1 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v8 exito=True pasos=29 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v9 exito=True pasos=1 igual=True
+11:29:04 A MiniHack-MazeWalk-9x9-v0 ida_sin_manual s6204 v10 exito=False pasos=200 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v1 exito=True pasos=24 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v2 exito=True pasos=8 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v3 exito=True pasos=30 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v4 exito=True pasos=41 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v5 exito=True pasos=2 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v6 exito=True pasos=32 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v7 exito=True pasos=25 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v8 exito=True pasos=19 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v9 exito=True pasos=32 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6200 v10 exito=True pasos=22 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v1 exito=True pasos=20 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v2 exito=True pasos=1 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v3 exito=True pasos=37 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v4 exito=True pasos=15 igual=True
+11:29:05 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v5 exito=True pasos=10 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v6 exito=True pasos=54 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v7 exito=True pasos=7 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v8 exito=True pasos=7 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v9 exito=True pasos=3 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6201 v10 exito=True pasos=70 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v1 exito=True pasos=23 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v2 exito=True pasos=24 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v3 exito=True pasos=3 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v4 exito=True pasos=27 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v5 exito=True pasos=25 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v6 exito=True pasos=14 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v7 exito=True pasos=20 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v8 exito=True pasos=11 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v9 exito=True pasos=26 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6202 v10 exito=True pasos=8 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v1 exito=True pasos=7 igual=True
+11:29:06 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v2 exito=True pasos=10 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v3 exito=True pasos=77 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v4 exito=True pasos=43 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v5 exito=True pasos=5 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v6 exito=True pasos=6 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v7 exito=True pasos=35 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v8 exito=True pasos=57 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v9 exito=True pasos=10 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6203 v10 exito=True pasos=13 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v1 exito=True pasos=7 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v2 exito=True pasos=20 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v3 exito=True pasos=13 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v4 exito=True pasos=8 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v5 exito=True pasos=11 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v6 exito=True pasos=13 igual=True
+11:29:07 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v7 exito=True pasos=3 igual=True
+11:29:08 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v8 exito=True pasos=22 igual=True
+11:29:08 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v9 exito=True pasos=1 igual=True
+11:29:08 A MiniHack-MazeWalk-9x9-v0 anterior_con_herencia s6204 v10 exito=True pasos=24 igual=True
+11:29:10 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v1 exito=False pasos=1000 igual=True
+11:29:11 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v2 exito=False pasos=1000 igual=True
+11:29:13 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v3 exito=False pasos=1000 igual=True
+11:29:16 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v4 exito=False pasos=1000 igual=True
+11:29:19 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v5 exito=False pasos=1000 igual=True
+11:29:22 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v6 exito=False pasos=1000 igual=True
+11:29:23 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v7 exito=False pasos=1000 igual=True
+11:29:25 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v8 exito=False pasos=1000 igual=True
+11:29:27 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v9 exito=False pasos=1000 igual=True
+11:29:30 A MiniHack-Corridor-R3-v0 ida_sin_manual s6200 v10 exito=False pasos=1000 igual=True
+11:29:31 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v1 exito=False pasos=1000 igual=True
+11:29:33 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v2 exito=False pasos=1000 igual=True
+11:29:35 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v3 exito=False pasos=1000 igual=True
+11:29:37 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v4 exito=False pasos=1000 igual=True
+11:29:38 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v5 exito=False pasos=1000 igual=True
+11:29:40 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v6 exito=False pasos=1000 igual=True
+11:29:42 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v7 exito=False pasos=1000 igual=True
+11:29:44 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v8 exito=False pasos=1000 igual=True
+11:29:47 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v9 exito=False pasos=1000 igual=True
+11:29:49 A MiniHack-Corridor-R3-v0 ida_sin_manual s6201 v10 exito=False pasos=1000 igual=True
+11:29:51 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v1 exito=False pasos=1000 igual=True
+11:29:54 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v2 exito=False pasos=1000 igual=True
+11:29:57 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v3 exito=False pasos=1000 igual=True
+11:29:59 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v4 exito=False pasos=1000 igual=True
+11:30:01 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v5 exito=False pasos=1000 igual=True
+11:30:04 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v6 exito=False pasos=1000 igual=True
+11:30:06 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v7 exito=False pasos=1000 igual=True
+11:30:08 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v8 exito=False pasos=1000 igual=True
+11:30:11 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v9 exito=False pasos=1000 igual=True
+11:30:13 A MiniHack-Corridor-R3-v0 ida_sin_manual s6202 v10 exito=False pasos=1000 igual=True
+11:30:13 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v1 exito=True pasos=160 igual=True
+11:30:15 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v2 exito=False pasos=1000 igual=True
+11:30:17 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v3 exito=False pasos=1000 igual=True
+11:30:18 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v4 exito=False pasos=1000 igual=True
+11:30:20 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v5 exito=False pasos=1000 igual=True
+11:30:23 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v6 exito=False pasos=1000 igual=True
+11:30:24 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v7 exito=False pasos=1000 igual=True
+11:30:26 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v8 exito=False pasos=1000 igual=True
+11:30:27 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v9 exito=False pasos=1000 igual=True
+11:30:29 A MiniHack-Corridor-R3-v0 ida_sin_manual s6203 v10 exito=False pasos=1000 igual=True
+11:30:30 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v1 exito=False pasos=1000 igual=True
+11:30:32 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v2 exito=False pasos=1000 igual=True
+11:30:33 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v3 exito=False pasos=1000 igual=True
+11:30:36 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v4 exito=False pasos=1000 igual=True
+11:30:37 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v5 exito=False pasos=1000 igual=True
+11:30:39 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v6 exito=False pasos=1000 igual=True
+11:30:40 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v7 exito=False pasos=1000 igual=True
+11:30:43 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v8 exito=False pasos=1000 igual=True
+11:30:45 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v9 exito=False pasos=1000 igual=True
+11:30:47 A MiniHack-Corridor-R3-v0 ida_sin_manual s6204 v10 exito=False pasos=1000 igual=True
+11:30:50 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v1 exito=False pasos=1000 igual=True
+11:30:51 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v2 exito=True pasos=430 igual=True
+11:30:53 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v3 exito=True pasos=409 igual=True
+11:30:54 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v4 exito=True pasos=414 igual=True
+11:30:59 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v5 exito=False pasos=1000 igual=True
+11:31:00 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v6 exito=True pasos=487 igual=True
+11:31:03 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v7 exito=False pasos=1000 igual=True
+11:31:04 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v8 exito=True pasos=150 igual=True
+11:31:07 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v9 exito=False pasos=1000 igual=True
+11:31:11 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6200 v10 exito=False pasos=1000 igual=True
+11:31:14 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v1 exito=False pasos=1000 igual=True
+11:31:17 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v2 exito=False pasos=1000 igual=True
+11:31:22 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v3 exito=False pasos=1000 igual=True
+11:31:25 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v4 exito=False pasos=1000 igual=True
+11:31:28 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v5 exito=False pasos=1000 igual=True
+11:31:30 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v6 exito=True pasos=486 igual=True
+11:31:33 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v7 exito=False pasos=1000 igual=True
+11:31:37 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v8 exito=False pasos=1000 igual=True
+11:31:41 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v9 exito=False pasos=1000 igual=True
+11:31:45 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6201 v10 exito=False pasos=1000 igual=True
+11:31:48 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v1 exito=False pasos=1000 igual=True
+11:31:52 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v2 exito=False pasos=1000 igual=True
+11:31:53 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v3 exito=True pasos=342 igual=True
+11:31:53 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v4 exito=True pasos=29 igual=True
+11:31:58 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v5 exito=False pasos=1000 igual=True
+11:32:02 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v6 exito=False pasos=1000 igual=True
+11:32:06 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v7 exito=False pasos=1000 igual=True
+11:32:10 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v8 exito=False pasos=1000 igual=True
+11:32:15 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v9 exito=False pasos=1000 igual=True
+11:32:19 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6202 v10 exito=False pasos=1000 igual=True
+11:32:23 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v1 exito=False pasos=1000 igual=True
+11:32:27 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v2 exito=False pasos=1000 igual=True
+11:32:30 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v3 exito=False pasos=1000 igual=True
+11:32:33 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v4 exito=False pasos=1000 igual=True
+11:32:36 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v5 exito=False pasos=1000 igual=True
+11:32:38 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v6 exito=True pasos=502 igual=True
+11:32:42 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v7 exito=False pasos=1000 igual=True
+11:32:45 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v8 exito=False pasos=1000 igual=True
+11:32:46 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v9 exito=True pasos=116 igual=True
+11:32:47 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6203 v10 exito=True pasos=477 igual=True
+11:32:49 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v1 exito=True pasos=539 igual=True
+11:32:52 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v2 exito=False pasos=1000 igual=True
+11:32:55 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v3 exito=False pasos=1000 igual=True
+11:32:56 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v4 exito=True pasos=107 igual=True
+11:32:59 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v5 exito=False pasos=1000 igual=True
+11:33:00 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v6 exito=True pasos=473 igual=True
+11:33:03 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v7 exito=False pasos=1000 igual=True
+11:33:07 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v8 exito=False pasos=1000 igual=True
+11:33:08 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v9 exito=True pasos=369 igual=True
+11:33:11 A MiniHack-Corridor-R3-v0 anterior_con_herencia s6204 v10 exito=False pasos=1000 igual=True
+Vidas idénticas al examen: 200 de 200
+
+| Tarea | Versión | Éxitos | Tramos | Largo medio (actos) | Largo medio (pasos) | Mediana (actos) | % actos explorar | Cambia de acto (% latidos) | Casillas nuevas / 10 pasos | Ve la salida | Pasos hasta verla (mediana) | Pasos de verla a llegar (mediana, éxitos) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MazeWalk-9x9 | nueva | 33/50 | 1219 | 1.60 | 1.60 | 1 | 49.9 | 70.6 | 3.27 | 33/50 | 1 | 3 |
+| MazeWalk-9x9 | anterior | 50/50 | 70 | 12.07 | 12.07 | 10 | 81.2 | 9.1 | 7.90 | 50/50 | 6 | 3 |
+| Corridor-R3 | nueva | 1/50 | 9497 | 1.41 | 1.41 | 1 | 30.7 | 80.3 | 0.30 | 5/50 | 197 | 104 |
+| Corridor-R3 | anterior | 15/50 | 2559 | 9.10 | 9.10 | 5 | 57.8 | 20.5 | 1.76 | 21/50 | 34 | 109 |
+
+**MiniHack-MazeWalk-9x9-v0, nueva, retornos inútiles** (añadido): «ir:» hacia algo ya alcanzado que no sirvió, 986 de 3907 actos (25.24 %; todos los «ir:», 28.23 %); casillas movidas con ellos 985 (19.7 por vida); distancia a la frontera ganada con ellos 868 pasos.
+
+**MiniHack-MazeWalk-9x9-v0, nueva.** Tramos de «recorrer» que acaban al llegar a la frontera: 171; que acaban sin llegar y con frontera por ver: 1042.
+
+| Cambia a | Veces | Dif. de valor media (elegido − recorrer) | Mediana | S1 | S2 | P(recorrer) media |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ir:escalera_arriba | 526 | +0.0189 | +0.0036 | -0.0063 | +0.0252 | 0.329 |
+| comer | 266 | +0.0152 | +0.0076 | +0.0058 | +0.0094 | 0.233 |
+| tocar | 246 | +0.0152 | +0.0067 | +0.0044 | +0.0108 | 0.220 |
+| ir:escalera | 4 | +0.1800 | +0.1895 | -0.0060 | +0.1860 | 0.026 |
+
+Todas: dif. media +0.0177, P(recorrer) media 0.278; con frontera alcanzable: 1042 de 1042.
+
+**MiniHack-Corridor-R3-v0, nueva, retornos inútiles** (añadido): «ir:» hacia algo ya alcanzado que no sirvió, 9989 de 43764 actos (22.82 %; todos los «ir:», 40.34 %); casillas movidas con ellos 9929 (198.6 por vida); distancia a la frontera ganada con ellos 6612 pasos.
+
+**MiniHack-Corridor-R3-v0, nueva.** Tramos de «recorrer» que acaban al llegar a la frontera: 282; que acaban sin llegar y con frontera por ver: 8671.
+
+| Cambia a | Veces | Dif. de valor media (elegido − recorrer) | Mediana | S1 | S2 | P(recorrer) media |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ir:escalera_arriba | 3544 | +0.0139 | +0.0004 | -0.0019 | +0.0158 | 0.314 |
+| comer | 1248 | +0.0072 | +0.0029 | +0.0044 | +0.0028 | 0.193 |
+| tocar | 1133 | +0.0038 | +0.0002 | +0.0009 | +0.0029 | 0.194 |
+| ir:puerta_abierta | 1115 | +0.0181 | +0.0080 | +0.0026 | +0.0156 | 0.220 |
+| esperar | 720 | -0.0028 | -0.0186 | +0.0063 | -0.0091 | 0.259 |
+| abrir | 488 | -0.0077 | -0.0055 | +0.0116 | -0.0193 | 0.178 |
+| golpear | 168 | -0.0227 | -0.0072 | -0.0115 | -0.0112 | 0.162 |
+| ir:puerta | 130 | +0.0328 | +0.0216 | +0.0058 | +0.0269 | 0.164 |
+
+Todas: dif. media +0.0093, P(recorrer) media 0.250; con frontera alcanzable: 8671 de 8671.
+
+
+salida=0
