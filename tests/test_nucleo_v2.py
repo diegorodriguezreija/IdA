@@ -1624,6 +1624,26 @@ def test_llevo_sale_solo_de_lo_que_el_mundo_mide_como_objetos():
     assert "llevo:llave" in ctx2 and "llevo:salud" in ctx2
 
 
+def _cortes_tras_cerrar_y_hundir(org: Organismo, sec: PesosActos, otro: str) -> List[Tuple[str, bool]]:
+    """Un latido en que, tras cerrar el sueño, «otro» deja de ser el de mayor Q; devuelve ``(acto, cortar)`` de cada TD."""
+    va = next(c for c in org.memoria_core if isinstance(c, ValorActos))
+    cerrar, td = va._cerrar_sueño, va._td
+    cortes: List[Tuple[str, bool]] = []
+
+    def cerrar_y_hundir(*a: Any, **k: Any) -> None:
+        cerrar(*a, **k)
+        sec.pesos[sec.par(otro, "sesgo")] = -5.0   # tras cerrar el sueño, «otro» ya no es el de mayor Q
+
+    def espiar(ctx: Any, sec_: Any, acto: str, rasgos: List[str], r: float, siguiente: float, cortar: bool = False) -> float:
+        cortes.append((acto, cortar))
+        return td(ctx, sec_, acto, rasgos, r, siguiente, cortar)
+
+    va._cerrar_sueño = cerrar_y_hundir   # type: ignore[method-assign]
+    va._td = espiar                      # type: ignore[method-assign]
+    org.latir()
+    return cortes
+
+
 def test_al_cerrar_el_sueño_se_juzga_el_acto_de_despertar_con_los_pesos_de_cuando_se_eligió():
     """Arreglo 4: despierta (``obs.dormido`` None) y elige el acto de mayor Q; al cerrar el sueño en el latido siguiente,
     los pesos cambian (aquí, a la fuerza, hasta dejarlo por debajo). Si era el de mayor Q se juzga antes de cambiarlos: su
@@ -1640,21 +1660,7 @@ def test_al_cerrar_el_sueño_se_juzga_el_acto_de_despertar_con_los_pesos_de_cuan
         o2 = org.latir()   # despierta y elige «otro», el de mayor Q
         if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") != otro:
             continue
-        va = next(c for c in org.memoria_core if isinstance(c, ValorActos))
-        cerrar, td = va._cerrar_sueño, va._td
-        cortes: List[Tuple[str, bool]] = []
-
-        def cerrar_y_hundir(*a: Any, **k: Any) -> None:
-            cerrar(*a, **k)
-            sec.pesos[sec.par(otro, "sesgo")] = -5.0   # tras cerrar el sueño, «otro» ya no es el de mayor Q
-
-        def espiar(ctx: Any, sec_: Any, acto: str, rasgos: List[str], r: float, siguiente: float, cortar: bool = False) -> float:
-            cortes.append((acto, cortar))
-            return td(ctx, sec_, acto, rasgos, r, siguiente, cortar)
-
-        va._cerrar_sueño = cerrar_y_hundir   # type: ignore[method-assign]
-        va._td = espiar                      # type: ignore[method-assign]
-        org.latir()
+        cortes = _cortes_tras_cerrar_y_hundir(org, sec, otro)
         assert [a for a, _ in cortes] == ["dormir", otro]
         assert dict(cortes)[otro] is False
         return
