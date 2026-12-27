@@ -1,0 +1,167 @@
+diff --git a/ida/core/memoria/valor_actos.py b/ida/core/memoria/valor_actos.py
+index 52c9c9c3..eaec27de 100644
+--- a/ida/core/memoria/valor_actos.py
++++ b/ida/core/memoria/valor_actos.py
+@@ -35,6 +35,9 @@ Rasgo del arquetipo que lo modula: ninguno (la apertura modula la novedad, en S2
+ """
+ 
+ import math
++import os
++VC = float(os.environ.get("VC", "0"))   # critico comun: parte del error que va al valor de la situacion
++OBJ = os.environ.get("OBJ", "max")
+ from typing import Any, Dict, List, Optional, Sequence, Tuple
+ 
+ from ida.nucleo.arquitectura import Componente, Contexto
+@@ -64,6 +67,16 @@ def con_esfuerzo(perfil: Perfil) -> bool:
+     return not any(c in ("energia", "descanso") for n in perfil.necesidades for c in n.constantes)
+ 
+ 
++def objetivo(qs: List[float]) -> float:
++    if not qs:
++        return 0.0
++    if OBJ == "max":
++        return max(qs)
++    t = max(qs)   # esperado bajo la propia politica (Expected SARSA, temperatura 0,03)
++    w = [math.exp((q - t) / 0.03) for q in qs]
++    return sum(q * x for q, x in zip(qs, w)) / sum(w)
++
++
+ class PesosActos(Seccion):
+     """La sección «valor_actos»: los pesos (heredables) y lo de esta vida (traza, cansancio, novedad, el latido previo)."""
+ 
+@@ -85,7 +98,8 @@ class PesosActos(Seccion):
+         return self.pesos.get(self.par(acto, rasgo), 0.0)
+ 
+     def q(self, acto: str, rasgos: Sequence[str]) -> float:
+-        return sum(self.pesos.get(self.par(acto, r), 0.0) for r in rasgos)
++        q = sum(self.pesos.get(self.par(acto, r), 0.0) for r in rasgos)
++        return q + sum(self.pesos.get(self.par("*", r), 0.0) for r in rasgos) if VC else q
+ 
+     def novedad(self, acto: str, contexto: Sequence[str]) -> int:
+         """Cuántas veces se ha hecho ``acto`` en esta vida con ese contexto (lo contiguo y lo que se lleva)."""
+@@ -156,12 +170,14 @@ class ValorActos(Componente):
+         q = sec.q(acto, rasgos)
+         for x in rasgos:
+             sec.traza[sec.par(acto, x)] = 1.0
++            if VC:
++                sec.traza[sec.par("*", x)] = 1.0
+         error = r + self.GAMMA * siguiente - q
+         ctx.soma.error_prediccion(error)   # la dopamina fásica
+         if "aprender" not in ctx.perfil.nucleo_sin:
+             k = self.ALFA * error / max(1, len(rasgos))
+             for par in list(sec.traza):
+-                sec.pesos[par] = max(-self.TOPE, min(self.TOPE, sec.pesos.get(par, 0.0) + k * sec.traza[par]))
++                sec.pesos[par] = max(-self.TOPE, min(self.TOPE, sec.pesos.get(par, 0.0) + k * ((VC if par[0] == "*" else 1 - VC) if VC else 1.0) * sec.traza[par]))
+                 sec.traza[par] *= self.GAMMA * self.LAMBDA
+                 if sec.traza[par] < self.TRAZA_MINIMA:
+                     del sec.traza[par]
+@@ -185,13 +201,13 @@ class ValorActos(Componente):
+         if sec.previo is not None and previa is not None and acto is not None:
+             rasgos_antes, impulso_antes, firma_antes = sec.previo
+             sec.contar(acto, contexto(rasgos_antes))
+-            sin_efecto = firma_antes == rep.carga["firma"]
++            sin_efecto = firma_antes == rep.carga["firma"] and not (os.environ.get("ALIVIO") == "1" and impulso_antes - ahora > 1e-9 and tipo_de_acto(acto) not in ("recorrer", "ir", "alejarse"))
+             sec.cansancio[acto] = sec.cansancio.get(acto, 0.0) + 1.0 if sin_efecto else 0.0
+             for otro in list(sec.cansancio):
+                 if otro != acto:
+                     sec.cansancio[otro] *= self.OLVIDO_CANSANCIO
+             r = impulso_antes - ahora - self.esfuerzo(ctx.perfil, acto, self._pasos(previa))
+-            siguiente = max((sec.q(a["clave"], rasgos) for a in rep.carga["actos"]), default=0.0)
++            siguiente = objetivo([sec.q(a["clave"], rasgos) for a in rep.carga["actos"]])
+             self._td(ctx, sec, acto, rasgos_antes, r, siguiente)
+         sec.previo = (rasgos, ahora, rep.carga["firma"])
+ 
+@@ -210,7 +226,7 @@ class ValorActos(Componente):
+         acto_s, rasgos_s, impulso_s, pasos_s = sec.dormido_desde
+         sec.dormido_desde = None
+         r = impulso_s - ahora - self.esfuerzo(ctx.perfil, acto_s, pasos_s)
+-        siguiente = max((sec.q(a["clave"], rasgos) for a in actos), default=0.0)
++        siguiente = objetivo([sec.q(a["clave"], rasgos) for a in actos])
+         self._td(ctx, sec, acto_s, rasgos_s, r, siguiente)
+         return True
+ 
+diff --git a/ida/s1/reaccionar/valor_presente.py b/ida/s1/reaccionar/valor_presente.py
+index b067ad88..6707d36b 100644
+--- a/ida/s1/reaccionar/valor_presente.py
++++ b/ida/s1/reaccionar/valor_presente.py
+@@ -27,6 +27,8 @@ Rasgo del arquetipo que lo modula: el neuroticismo (el peso del peligro en el va
+ """
+ 
+ import math
++import os
++MIEDO = os.environ.get("MIEDO", "max")
+ from typing import Any, Dict, List, Optional, Sequence, Tuple
+ 
+ from ida.core.memoria.valor_actos import PesosActos
+@@ -45,13 +47,25 @@ class Peligro(Seccion):
+     def __init__(self) -> None:
+         self.dano: Dict[str, float] = {}
+         self.previo: Optional[Previo] = None
++        self.n: Dict[str, float] = {}
++
++    def rw(self, clases: Sequence[str], dano: float) -> None:
++        """Rescorla-Wagner con asociabilidad 1/veces (inhibicion latente, bloqueo y extincion)."""
++        if not clases:
++            return
++        error = dano - sum(self.dano.get(c, 0.0) for c in clases)
++        inv = {c: 1.0 / (self.n.get(c, 0.0) + 1.0) for c in clases}
++        tot = sum(inv.values())
++        for c in clases:
++            self.n[c] = self.n.get(c, 0.0) + 1.0
++            self.dano[c] = min(1.0, max(0.0, self.dano.get(c, 0.0) + error * inv[c] * inv[c] / tot))
+ 
+     def anotar(self, clases: Sequence[str], dano: float) -> None:
+         for c in clases:
+             self.dano[c] = max(self.dano.get(c, 0.0), round(min(1.0, max(0.0, dano)), 6))
+ 
+     def legado(self, ahora: int) -> Dict[str, Any]:
+-        return {SECCION_PELIGRO: dict(self.dano)} if self.dano else {}
++        return {SECCION_PELIGRO: dict(self.dano), "peligro_n": dict(self.n)} if self.dano else {}
+ 
+     def heredar(self, legado: Dict[str, Any], tasa: float = 1.0) -> int:
+         if not self.activa:
+@@ -60,11 +74,19 @@ class Peligro(Seccion):
+         if tasa < 1.0:
+             k = math.ceil(max(0.0, tasa) * len(dano))
+             dano = dict(sorted(dano.items(), key=lambda kv: (-kv[1], kv[0]))[:k])
++        self.n.update({str(k): float(v) for k, v in (legado.get("peligro_n") or {}).items() if str(k) in dano})
+         for c, d in dano.items():
+             self.dano[c] = max(self.dano.get(c, 0.0), d)
+         return len(dano)
+ 
+ 
++def presentes(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> List[str]:
++    """Todo lo que estaba en contacto: la cosa del ultimo paso, la de debajo y los agentes cercanos."""
++    _, hacia, bajo, cerca = previo
++    d = hacia.get(acto) if acto else None
++    return sorted(({str(d[0])} if d else set()) | ({bajo_ahora} if bajo_ahora else set()) | set(cerca))
++
++
+ def culpables(previo: Previo, acto: Optional[str], bajo_ahora: str = "") -> Tuple[List[str], bool]:
+     """Qué causó el daño tras ``acto`` (encargo 70-B, b a d), con lo del latido en que se eligió: (clases, si son agentes).
+ 
+@@ -131,7 +153,11 @@ class ValorPresente(ValoracionActos):
+         vit = self._vitalidad(ctx)
+         if sec is None or rep is None or vit is None:
+             return
+-        if sec.previo is not None and vit < sec.previo[0] - 1e-9 and not self._agotada(ctx):
++        if MIEDO == "rw":
++            if sec.previo is not None and not self._agotada(ctx):
++                sec.rw(presentes(sec.previo, self._acto(ctx.onda.ei("Accion").get("Accion")), str(rep.carga.get("bajo") or "")),
++                       max(0.0, (sec.previo[0] - vit) / 100.0))
++        elif sec.previo is not None and vit < sec.previo[0] - 1e-9 and not self._agotada(ctx):
+             clases, _ = culpables(sec.previo, self._acto(ctx.onda.ei("Accion").get("Accion")), str(rep.carga.get("bajo") or ""))
+             sec.anotar(clases, (sec.previo[0] - vit) / 100.0)
+         hacia = {a["clave"]: a["hacia"] for a in rep.carga["actos"] if a.get("hacia")}
+@@ -144,7 +170,10 @@ class ValorPresente(ValoracionActos):
+         if sec is None or sec.previo is None or ctx.soma.esta_vivo:
+             return
+         if not self._agotada(ctx, (accion.carga.get("delta") or {}) if accion is not None else None):
+-            sec.anotar(*dano_de_muerte(sec.previo, self._acto(accion), self.DANO_MINIMO_AGENTE))
++            if MIEDO == "rw":
++                sec.rw(presentes(sec.previo, self._acto(accion), ""), sec.previo[0] / 100.0)
++            else:
++              sec.anotar(*dano_de_muerte(sec.previo, self._acto(accion), self.DANO_MINIMO_AGENTE))
+         sec.previo = None
+ 
+     def valorar(self, ctx: Contexto, sec: PesosActos, actos: List[Dict[str, Any]], rasgos: List[str],
