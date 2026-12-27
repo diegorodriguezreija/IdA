@@ -1,0 +1,12 @@
+{
+  "pradera": {
+    "v2": {
+      "disponible": true,
+      "duracion_s": 6599.5814,
+      "latidos_cortados": 0,
+      "latidos_totales": 3340232,
+      "ms_por_latido": 1.9758,
+      "vidas": 3000
+    }
+  }
+}
