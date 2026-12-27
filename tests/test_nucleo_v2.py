@@ -1216,6 +1216,11 @@ def test_despierta_y_actua_en_el_mismo_latido_aprende_el_sueno_y_el_acto_una_sol
         assert o1.notas["elegido"] == "dormir"
         ctx_1 = o1.ev("Repertorio")["repertorio"].carga["contexto"]
         imp_1 = impulso(PERFIL_DOS, {"alimentacion": 50.0, "energia": 65.0, "vitalidad": 100.0})
+        # Encargo 86 (arreglo 1): al despertar, los sistemas valoran en el mismo latido; antes el tribunal sorteaba entre
+        # actos con valor 0 y así salía a veces otro acto. Para que al despertar se elija otro acto por su valor, otro
+        # acto pasa a valer más que dormir (dormir conserva su peso de 2.0, que la última aserción comprueba que cambia).
+        otro = next(k for k in sorted(o1.notas["valoraciones"]) if k != "dormir")
+        sec.pesos[sec.par(otro, "sesgo")] = 3.0
         o2 = org.latir()   # entra dormido (energia 95, descanso 95), _dormir despierta y TribunalV2 actúa
         if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") == "dormir":
             continue
@@ -1546,3 +1551,117 @@ def test_dormida_nada_cambia():
         return salida
 
     assert dormidos(()) == dormidos(("ineludible",))
+
+
+# --- encargo 86: los fallos del núcleo v2 que encontró una auditoría externa ---------------------------------------------
+
+def test_al_despertar_a_ciegas_los_sistemas_valoran_en_el_mismo_latido():
+    """Arreglo 1: con ``obs.dormido = None``, si ``_dormir`` despierta a la mente (aquí, por hambre crítica), S1, S2 y S3
+    valoran en ese mismo latido y el tribunal no sortea entre actos con valor 0."""
+    for s in range(1, 6):
+        mh = PasilloSueñoControlado(energia0=20.0, sube=20.0, informa_dormido=False, largo=5, inicio=2)
+        mh.t = 50   # alimentación = 0 <= HAMBRE_CRITICA
+        orgh = _organismo(mh, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        assert orgh.latir().notas["elegido"] == "dormir"
+        o2 = orgh.latir()
+        assert o2.notas.get("despierta") == "alarma"
+        assert set(o2.notas.get("restante", {})) >= {"S1", "S2", "S3"}  # type: ignore[call-overload]
+        sumas = {k: sum(v) for k, v in o2.notas["valoraciones"].items()}  # type: ignore[attr-defined]
+        assert any(v != 0.0 for v in sumas.values()), sumas
+
+
+def test_el_daño_al_dormirse_o_dormida_se_atribuye_a_lo_que_estaba_en_contacto_antes():
+    """Arreglo 2: despierta junto a un lobo (``cerca``), se duerme y, dormida, sin el lobo en la percepción, pierde 20 de
+    vitalidad: el daño se atribuye al lobo, y el registro de antes de dormirse no se pisa. Sin daño, dormida no se
+    aprende nada."""
+    from types import SimpleNamespace
+    from ida.s1.reaccionar.valor_presente import SECCION_PELIGRO, Peligro, ValorPresente
+
+    sec = Peligro()
+
+    def ctx(vit: float, cerca: List[str], dormido: bool) -> Any:
+        ev = {"Repertorio": {"repertorio": SimpleNamespace(carga={"actos": [], "bajo": "", "cerca": cerca})},
+              "Interocepcion": {"vitalidad": SimpleNamespace(carga={"valor": vit})}}
+        onda = SimpleNamespace(ev=lambda canal: ev.get(canal, {}), ei=lambda canal: {})
+        memoria = SimpleNamespace(tiene_seccion=lambda s: s == SECCION_PELIGRO, seccion_propia=lambda s, autor: sec)
+        return SimpleNamespace(onda=onda, memoria=memoria, soma=SimpleNamespace(dormido=dormido),
+                               perfil=SimpleNamespace(necesidades=()))
+
+    vp = ValorPresente()
+    vp.aprender(ctx(100.0, ["lobo"], False))   # despierta, con el lobo cerca
+    vp.aprender(ctx(100.0, [], True))          # se duerme sin daño: no se aprende nada
+    assert sec.dano == {} and sec.n == {}
+    assert sec.previo is not None and sec.previo[3] == ["lobo"]
+    vp.aprender(ctx(80.0, [], True))           # dormida, pierde 20
+    assert sec.dano == {"lobo": pytest.approx(0.2)} and sec.n == {"lobo": 1.0}
+    assert sec.previo is not None and sec.previo[0] == 80.0 and sec.previo[3] == ["lobo"]
+    vp.aprender(ctx(80.0, [], True))           # sigue dormida sin daño: nada nuevo
+    assert sec.n == {"lobo": 1.0}
+
+
+class PasilloConObjetos(Pasillo):
+    """El pasillo cuyo inventario incluye una constante del cuerpo («salud») y que mide como objetos solo «llave»."""
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        ef = super().ejecutar_primitivas(primitivas)
+        ef.medidas["objetos"] = ["llave"]
+        return ef
+
+
+def test_llevo_sale_solo_de_lo_que_el_mundo_mide_como_objetos():
+    """Arreglo 3: con el inventario {llave, salud} y el mundo midiendo como objetos solo «llave», desde el primer efecto el
+    Repertorio ofrece «llevo:llave» y no «llevo:salud». Sin esa medida (el pasillo de siempre) cuentan las dos."""
+    m = PasilloConObjetos(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0, "salud": 9.0})
+    org = _organismo(m, semilla=3)
+    org.latir()
+    for _ in range(3):
+        ctx = org.latir().ev("Repertorio")["repertorio"].carga["contexto"]
+        assert "llevo:llave" in ctx and "llevo:salud" not in ctx
+    m2 = Pasillo(largo=8, inicio=1, cosas={7: "meta"}, inventario={"llave": 1.0, "salud": 9.0})
+    org2 = _organismo(m2, semilla=3)
+    org2.latir()
+    ctx2 = org2.latir().ev("Repertorio")["repertorio"].carga["contexto"]
+    assert "llevo:llave" in ctx2 and "llevo:salud" in ctx2
+
+
+def _cortes_tras_cerrar_y_hundir(org: Organismo, sec: PesosActos, otro: str) -> List[Tuple[str, bool]]:
+    """Un latido en que, tras cerrar el sueño, «otro» deja de ser el de mayor Q; devuelve ``(acto, cortar)`` de cada TD."""
+    va = next(c for c in org.memoria_core if isinstance(c, ValorActos))
+    cerrar, td = va._cerrar_sueño, va._td
+    cortes: List[Tuple[str, bool]] = []
+
+    def cerrar_y_hundir(*a: Any, **k: Any) -> None:
+        cerrar(*a, **k)
+        sec.pesos[sec.par(otro, "sesgo")] = -5.0   # tras cerrar el sueño, «otro» ya no es el de mayor Q
+
+    def espiar(ctx: Any, sec_: Any, acto: str, rasgos: List[str], r: float, siguiente: float, cortar: bool = False) -> float:
+        cortes.append((acto, cortar))
+        return td(ctx, sec_, acto, rasgos, r, siguiente, cortar)
+
+    va._cerrar_sueño = cerrar_y_hundir   # type: ignore[method-assign]
+    va._td = espiar                      # type: ignore[method-assign]
+    org.latir()
+    return cortes
+
+
+def test_al_cerrar_el_sueño_se_juzga_el_acto_de_despertar_con_los_pesos_de_cuando_se_eligió():
+    """Arreglo 4: despierta (``obs.dormido`` None) y elige el acto de mayor Q; al cerrar el sueño en el latido siguiente,
+    los pesos cambian (aquí, a la fuerza, hasta dejarlo por debajo). Si era el de mayor Q se juzga antes de cambiarlos: su
+    traza no se corta."""
+    for s in range(1, 60):
+        m = PasilloSueñoControlado(energia0=65.0, sube=30.0, descanso=95.0, informa_dormido=False, largo=3, inicio=1)
+        org = _organismo(m, semilla=s, legado={SECCION: {"dormir|sesgo": 2.0}})
+        sec = _seccion(org)
+        o1 = org.latir()
+        if o1.notas.get("elegido") != "dormir":
+            continue
+        otro = next(k for k in sorted(o1.notas["valoraciones"]) if k != "dormir")
+        sec.pesos[sec.par(otro, "sesgo")] = 3.0
+        o2 = org.latir()   # despierta y elige «otro», el de mayor Q
+        if o2.notas.get("despierta") != "descansado" or o2.notas.get("elegido") != otro:
+            continue
+        cortes = _cortes_tras_cerrar_y_hundir(org, sec, otro)
+        assert [a for a, _ in cortes] == ["dormir", otro]
+        assert dict(cortes)[otro] is False
+        return
+    pytest.fail("ninguna semilla despertó y eligió otro acto")

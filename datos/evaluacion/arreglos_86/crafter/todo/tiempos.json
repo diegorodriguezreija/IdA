@@ -1,0 +1,12 @@
+{
+  "crafter": {
+    "v2": {
+      "disponible": true,
+      "duracion_s": 1461.3403,
+      "latidos_cortados": 0,
+      "latidos_totales": 118745,
+      "ms_por_latido": 12.3065,
+      "vidas": 640
+    }
+  }
+}

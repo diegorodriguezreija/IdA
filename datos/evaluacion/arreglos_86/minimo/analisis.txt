@@ -1,0 +1,16 @@
+=== minimo: latidos, vidas 21-40 (media por linaje, N=40) ===
+mismos mapas en todas: True
+base           73.08 [    68.09;     78.07] | vida 1    51.05 | muertes dormida  148 | cortados 0
+           causas: {'lobo': 798, 'desgaste': 2}
+con_1          71.48 [    66.81;     76.15] | vida 1    56.20 | muertes dormida  123 | cortados 0
+           causas: {'lobo': 799, 'desgaste': 1}
+con_1_y_2      75.04 [    69.84;     80.24] | vida 1    64.15 | muertes dormida  141 | cortados 0
+           causas: {'lobo': 799, 'desgaste': 1}
+todo           71.65 [    67.10;     76.20] | vida 1    64.38 | muertes dormida  150 | cortados 0
+           causas: {'lobo': 800}
+con_1 - base: -1.60 [-8.50; +5.30] (-2.19 %)
+con_1_y_2 - base: +1.96 [-4.88; +8.81] (+2.69 %)
+con_1_y_2 - con_1: +3.56 [-3.19; +10.32] (+4.99 %)
+todo - base: -1.43 [-8.22; +5.37] (-1.95 %)
+todo - con_1_y_2: -3.39 [-10.16; +3.38] (-4.52 %)
+ALERTA de la regla: no (todo - base = -1.43; umbral -7.31)

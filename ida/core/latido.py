@@ -149,11 +149,13 @@ class Organismo:
             self._plasticidad(ctx)
             self._curiosidad(ctx)
 
-        # 5. Cognición (o sueño)
-        if soma.dormido:
+        # 5. Cognición (o sueño). Encargo 86 (arreglo 1): en v2, si ``_dormir`` despierta a la mente (el mundo no informa
+        # del sueño), los sistemas valoran en ese mismo latido; antes el tribunal sorteaba entre actos sin valorar.
+        estaba_dormido = soma.dormido
+        if estaba_dormido:
             with onda.fase("dormir"):
                 self._dormir(ctx)
-        else:
+        if not estaba_dormido or (self.perfil.nucleo == "v2" and not soma.dormido):
             # Dopamina tónica (paso 3): el progreso de este latido de la conducta que se ejecutó en el anterior. La pieza se
             # guarda antes de los sistemas porque, si se cierra, sale de las activas (su progreso ya está actualizado).
             previa_acc = onda.ei("Accion").get("Accion")

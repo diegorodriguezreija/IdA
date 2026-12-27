@@ -31,7 +31,8 @@ la mitad.
 **Trazas cortadas (W, encargo 76; Watkins, 1989).** Si el acto elegido no era el de mayor Q entre los que se ofrecían
 al elegirlo (con los rasgos y los pesos de ese momento), la traza anterior se borra antes de añadir la suya: lo que se
 hizo por curiosidad no se carga a la cadena de actos que llevó hasta ahí. Vale también para el acto que llevó al sueño
-(se juzga al dormirse y se corta al despertar) y para el último de la vida. Se apaga con «trazas» o con «aprender» en
+(se juzga al dormirse y se corta al despertar) y para el último de la vida. Se juzga siempre con los pesos de cuando
+se eligió: si en el mismo latido se cierra un sueño, antes de cerrarlo (encargo 86, arreglo 4). Se apaga con «trazas» o con «aprender» en
 ``Perfil.nucleo_sin``.
 
 **Novedad.** Cuántas veces se ha hecho cada acto con lo contiguo y lo que se lleva (el ``contexto`` del ``Repertorio``).
@@ -267,13 +268,16 @@ class ValorActos(Componente):
         firma = rep.carga["firma"]
         previa = ctx.onda.ei("Accion").get("Accion")
         acto = self._acto(previa)
+        # Encargo 86 (arreglo 4): si el acto era el de mayor Q se juzga con los pesos de cuando se eligió, antes de que
+        # cerrar un sueño en este mismo latido los cambie.
+        fuera = self._fuera_de_politica(ctx, sec, acto, sec.previo[0]) if sec.previo is not None and acto is not None else False
         if ctx.soma.dormido or sec.dormido_desde is not None:
-            if self._sueño(ctx, sec, previa, acto, rasgos, ahora, firma, rep.carga["actos"]):
+            if self._sueño(ctx, sec, previa, acto, rasgos, ahora, firma, rep.carga["actos"], fuera):
                 sec.previo = (rasgos, ahora, firma)
                 sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
                 return
         if sec.previo is not None and previa is not None and acto is not None:
-            cortar = self._fuera_de_politica(ctx, sec, acto, sec.previo[0])
+            cortar = fuera
             rasgos_antes, impulso_antes, firma_antes = sec.previo
             sec.contar(acto, contexto(rasgos_antes))
             self._cansancio(sec, acto, impulso_antes, ahora, firma_antes, firma)
@@ -284,7 +288,7 @@ class ValorActos(Componente):
         sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
 
     def _sueño(self, ctx: Contexto, sec: PesosActos, previa: Optional[Pieza], acto: Optional[str], rasgos: List[str],
-               ahora: float, firma: Any, actos: List[Dict[str, Any]]) -> bool:
+               ahora: float, firma: Any, actos: List[Dict[str, Any]], fuera: bool = False) -> bool:
         """El sueño es un solo acto (encargo 70, arreglado en el 82): el acto que llevó a dormir cuenta para la novedad
         una vez al empezar y se aprende siempre al despertar —también si despierta y actúa en el mismo latido—.
         Devuelve si este latido ya está aprendido."""
@@ -295,7 +299,7 @@ class ValorActos(Componente):
             if sec.dormido_desde is None and sec.previo is not None and previa is not None and acto is not None:
                 rasgos_p, impulso_p, firma_p = sec.previo
                 sec.dormido_desde = (acto, rasgos_p, impulso_p, self._pasos(previa), firma_p)
-                sec.cortar_al_despertar = self._fuera_de_politica(ctx, sec, acto, rasgos_p)
+                sec.cortar_al_despertar = fuera   # juzgado antes de cerrar el sueño anterior (encargo 86, arreglo 4)
                 sec.contar(acto, contexto(rasgos_p))
             return sec.dormido_desde is not None
         if sec.dormido_desde is None:
@@ -318,8 +322,8 @@ class ValorActos(Componente):
                 cortar, sec.cortar_al_despertar = sec.cortar_al_despertar, False
             elif sec.previo is not None:
                 rasgos_p, impulso_p, firma_p = sec.previo
+                cortar = self._fuera_de_politica(ctx, sec, acto, rasgos_p)   # antes de cerrar el sueño (encargo 86, arreglo 4)
                 self._cerrar_sueño(ctx, sec, rasgos_p, impulso_p, firma_p, sec.actos_previos or [])
-                cortar = self._fuera_de_politica(ctx, sec, acto, rasgos_p)
         elif sec is not None and sec.previo is not None and accion is not None and acto is not None:
             cortar = self._fuera_de_politica(ctx, sec, acto, sec.previo[0])
         if sec is None or sec.previo is None or accion is None or acto is None:

@@ -218,7 +218,11 @@ class Repertorio(Componente):
         agentes_cl = sorted({c for c, g in self.cosas.values() if g})
         junto = sorted({self.cosas[p][0] for p in vecinas if p in self.cosas})
         inventario = yo.carga.get("inventario") or {}
-        llevo = sorted(str(k) for k, v in inventario.items() if float(v) > 0)
+        # Encargo 86 (arreglo 3): «llevo:» solo de lo que el mundo mide como objetos (las constantes del cuerpo que un mundo
+        # cuente en el inventario no son cosas que se llevan). Si el mundo no lo ha medido (o no lo mide), no se puede saber
+        # y cuenta todo, como antes: en un mundo que sí lo mide, solo el primer latido de la vida, antes del primer efecto.
+        objetos = getattr(self.motor, "objetos", None) if self.motor is not None else None
+        llevo = sorted(str(k) for k, v in inventario.items() if float(v) > 0 and (objetos is None or str(k) in objetos))
         rasgos = (["sesgo"] + [f"veo:{c}" for c in clases] + [f"junto:{c}" for c in junto]
                   + ([f"bajo:{bajo}"] if bajo else []) + [f"siento:{n}" for n in self._aprietan(ctx)]
                   + [f"llevo:{k}" for k in llevo])

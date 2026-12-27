@@ -1,0 +1,6 @@
+[v2 (c8babd34)] 8/40 linajes (430.3s)
+[v2 (c8babd34)] 16/40 linajes (867.0s)
+[v2 (c8babd34)] 24/40 linajes (1225.9s)
+[v2 (c8babd34)] 32/40 linajes (1690.4s)
+[v2 (c8babd34)] 40/40 linajes (2098.8s)
+[v2] guardado en C:/Users/aline/AppData/Local/Temp/claude/s/593143062662/scratchpad/m86/pradera/todo.json (2098.82s)

@@ -1,0 +1,9 @@
+=== crafter: latidos, vidas 21-40 (media por linaje, N=16) ===
+mismos mapas en todas: True
+base          186.78 [   182.20;    191.37] | vida 1   184.00 | muertes dormida    8 | cortados 0 | logros 1.697
+           causas: {'zombi': 285, 'flecha': 27, 'hambre': 4, 'lava': 2, 'esqueleto': 1, 'sed': 1}
+todo          189.12 [   182.78;    195.47] | vida 1   154.31 | muertes dormida   12 | cortados 0 | logros 1.997
+           causas: {'zombi': 290, 'flecha': 21, 'hambre': 4, 'esqueleto': 2, 'sed': 2, 'lava': 1}
+todo - base: +2.34 [-3.66; +8.34] (+1.25 %)
+   logros todo - base: +0.300 [+0.149; +0.451]
+ALERTA de la regla: no (todo - base = +2.34; umbral -18.68)
