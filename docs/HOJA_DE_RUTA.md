@@ -1,5 +1,7 @@
 # Hoja de ruta de IdA
 
+**[Proyecto en pausa desde el 27/12/2026](CIERRE_2026-12-27.md)**
+
 > **Este documento manda sobre el orden de trabajo.** Si otro documento da otro orden, manda este. El rumbo a medio plazo (fases, reglas del conocimiento y pruebas animales) está en [`HOJA_MEDIO_PLAZO.md`](HOJA_MEDIO_PLAZO.md), y cada paso de esta hoja dice a qué fase y a qué regla sirve. El *qué* y el *cómo* de cada decisión siguen en [`DISENO_COMPONENTES.md`](DISENO_COMPONENTES.md); las tareas abiertas, con su detalle, en [`PENDIENTES.md`](PENDIENTES.md); las puertas, en [`PUERTAS_CONDUCTA.md`](PUERTAS_CONDUCTA.md) (modelo ligero: apartados 8 y 9).
 >
 > Reescrita en la limpieza de la documentación (8/12/2026). La hoja anterior, con el detalle de la fase B, G4a, G5, el linaje y T, está en [`historico/HOJA_DE_RUTA_FASE_B_G5.md`](historico/HOJA_DE_RUTA_FASE_B_G5.md). Se actualiza al cerrar cada paso.
