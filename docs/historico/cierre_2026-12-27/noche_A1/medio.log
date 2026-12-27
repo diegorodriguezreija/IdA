@@ -1,0 +1,4 @@
+MiniGrid-KeyCorridorS4R3-v0    T0.01 C0.5 M1.0 decenas [16, 26, 38, 44] final 40.5 -hoy 0.0 [0.0, 0.0]  102s
+MiniHack-Room-Monster-15x15-v0 T0.01 C0.5 M1.0 decenas [80, 84, 87, 87] final 87.0 -hoy 0.0 [0.0, 0.0]  73s
+pradera                        T0.01 C0.5 M1.0 decenas [788, 875, 994, 1021] final 1007.1 -hoy 0.0 [0.0, 0.0] {'sed': 134, 'lobo': 212, 'viva': 88, 'hambre': 46} 764s
+FIN

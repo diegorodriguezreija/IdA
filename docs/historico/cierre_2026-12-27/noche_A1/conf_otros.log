@@ -1,0 +1,7 @@
+MiniHack-Room-Monster-15x15-v0 T0.03 C0.5 M0.0 decenas [72, 74, 79, 78] final 78.2 -hoy 0.0 [0.0, 0.0]  109s
+MiniHack-Room-Monster-15x15-v0 T0.003 C0.5 M1.0 decenas [72, 85, 88, 86] final 87.1 -hoy 8.9 [4.4, 12.6]  78s
+MiniGrid-KeyCorridorS4R3-v0    T0.03 C0.5 M0.0 decenas [12, 10, 12, 16] final 14.0 -hoy 0.0 [0.0, 0.0]  101s
+MiniGrid-KeyCorridorS4R3-v0    T0.003 C0.5 M1.0 decenas [14, 35, 52, 58] final 55.5 -hoy 41.5 [35.0, 48.0]  109s
+pradera                        T0.03 C0.5 M0.0 decenas [691, 850, 1203, 1227] final 1214.9 -hoy 0.0 [0.0, 0.0] {'sed': 131, 'lobo': 178, 'hambre': 34, 'viva': 137} 710s
+pradera                        T0.003 C0.5 M1.0 decenas [596, 667, 758, 777] final 767.9 -hoy -447.1 [-593.5, -310.2] {'hambre': 59, 'sed': 164, 'lobo': 202, 'viva': 54, 'agotamiento': 1} 644s
+FIN

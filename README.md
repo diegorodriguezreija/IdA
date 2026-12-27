@@ -1,5 +1,7 @@
 # IdA – Identidad Artificial
 
+**[Proyecto en pausa desde el 27/12/2026](docs/CIERRE_2026-12-27.md)**
+
 **Un framework bioinspirado en Python para crear agentes con cuerpo, carácter y linaje que viven en distintos mundos.**
 
 [![CI](https://github.com/diegorodriguezreija/IdA/actions/workflows/ci.yml/badge.svg)](https://github.com/diegorodriguezreija/IdA/actions/workflows/ci.yml)
