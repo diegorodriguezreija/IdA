@@ -1,0 +1,16 @@
+=== todas las vidas: 800 vidas, éxito 49.5 % ===
+cierres por vida: 1.881 [1.800; 1.963] | total 1505 | con usar:puerta 1505 (100.0 %) | vidas con algún cierre 704 (88.0 %)
+aperturas por vida: 4.344 | usar:puerta por vida: 5.696
+  éxito    n= 396: cierres 1.245 [1.152; 1.338] | pasos 153.9 | cierres por 100 pasos 0.809
+  fracaso  n= 404: cierres 2.505 [2.403; 2.607] | pasos 270.0 | cierres por 100 pasos 0.928
+  fracaso − éxito: +1.260 [+1.122; +1.398] (IC normal sobre las vidas)
+  dentro del linaje (20 linajes con los dos tipos): fracaso − éxito +1.260 [+1.108; +1.412]
+  causas de fracaso: {'tiempo': 404}
+=== vidas 21-40: 400 vidas, éxito 64.8 % ===
+cierres por vida: 1.730 [1.610; 1.850] | total 692 | con usar:puerta 692 (100.0 %) | vidas con algún cierre 333 (83.2 %)
+aperturas por vida: 4.285 | usar:puerta por vida: 5.343
+  éxito    n= 259: cierres 1.174 [1.058; 1.289] | pasos 144.5 | cierres por 100 pasos 0.812
+  fracaso  n= 141: cierres 2.752 [2.585; 2.918] | pasos 270.0 | cierres por 100 pasos 1.019
+  fracaso − éxito: +1.578 [+1.377; +1.779] (IC normal sobre las vidas)
+  dentro del linaje (20 linajes con los dos tipos): fracaso − éxito +1.581 [+1.344; +1.819]
+  causas de fracaso: {'tiempo': 141}

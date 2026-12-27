@@ -1,0 +1,8 @@
+=== pradera: pasos, vidas 31-50 (media por linaje, N=40) ===
+mismos mapas en todas: True
+base         1090.78 [   987.81;   1193.75] | vida 1  1139.83 | muertes dormida   74 | cortados 0
+           causas: {'sed': 278, 'lobo': 272, 'vivo': 196, 'hambre': 54}
+todo         1090.78 [   987.81;   1193.75] | vida 1  1139.83 | muertes dormida   74 | cortados 0
+           causas: {'sed': 278, 'lobo': 272, 'vivo': 196, 'hambre': 54}
+todo - base: +0.00 [+0.00; +0.00] (+0.00 %)
+ALERTA de la regla: no (todo - base = +0.00; umbral -100.00)
