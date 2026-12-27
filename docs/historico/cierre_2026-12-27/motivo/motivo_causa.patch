@@ -1,0 +1,511 @@
+diff --git a/ida/core/actuar/actuador.py b/ida/core/actuar/actuador.py
+index bbc959a..22e0173 100644
+--- a/ida/core/actuar/actuador.py
++++ b/ida/core/actuar/actuador.py
+@@ -106,6 +106,25 @@ def sobre_que(ctx: Contexto, objetivo: str) -> Optional[str]:
+     return None
+ 
+ 
++def cambios_de_objetos(efecto: Efecto) -> Dict[str, Any]:
++    """Los objetos que se llevan y cambiaron en cantidad (``Efecto.medidas``; solo las claves que el mundo mide como
++    ``objetos``): clave -> diferencia. Sin cambios, nada."""
++    antes = efecto.medidas.get("inventario_antes") or {}
++    despues = efecto.medidas.get("inventario_despues") or {}
++    cambios = {str(k): float(despues.get(k, 0)) - float(antes.get(k, 0)) for k in efecto.medidas.get("objetos") or ()
++               if despues.get(k, 0) != antes.get(k, 0)}
++    return {"cambios": cambios} if cambios else {}
++
++
++def cambio_delante(efecto: Efecto) -> Dict[str, Any]:
++    """La clase de lo que había delante del cuerpo justo antes y justo después de la última primitiva, si el mundo lo mide
++    (``Efecto.medidas``): ahí es donde actúa."""
++    m = efecto.medidas
++    if "delante_antes" not in m or "delante_despues" not in m:
++        return {}
++    return {"delante": [str((m[k] or {}).get("clase") or "") for k in ("delante_antes", "delante_despues")]}
++
++
+ def aplicar_efecto(ctx: Contexto, verbo: Verbo, decision: Pieza, efecto: Efecto, primitivas: Optional[List[str]] = None) -> None:
+     """Aplica el efecto al soma y registra la pieza ``Accion`` ejecutada (con sus primitivas, si las hubo: D9)."""
+     soma = ctx.soma
+@@ -139,6 +158,8 @@ def aplicar_efecto(ctx: Contexto, verbo: Verbo, decision: Pieza, efecto: Efecto,
+             "sobre": sobre_que(ctx, str(decision.carga.get("objetivo", ""))),
+             "mensaje": efecto.mensaje,
+             **({"primitivas": list(primitivas)} if primitivas is not None else {}),
++            **cambios_de_objetos(efecto),
++            **cambio_delante(efecto),
+             **({"juicio": efecto.juicio} if efecto.juicio is not None else {}),
+             **({"sin_evidencia": efecto.sin_evidencia} if efecto.sin_evidencia is not None else {}),
+         },
+diff --git a/ida/core/memoria/valor_actos.py b/ida/core/memoria/valor_actos.py
+index 227cc98..aa0b4ad 100644
+--- a/ida/core/memoria/valor_actos.py
++++ b/ida/core/memoria/valor_actos.py
+@@ -61,8 +61,10 @@ from ida.nucleo.arquitectura import Componente, Contexto
+ from ida.nucleo.memoria.secciones import Seccion
+ from ida.nucleo.mundo import Perfil
+ from ida.nucleo.pieza import Pieza
++from ida.nucleo.vocabulario import Verbo
+ 
+ SECCION = "valor_actos"
++SECCION_VISTOS = "valor_actos_vistos"   # motivo, solo con «raiz»: los (acto, efecto) ya vistos por el linaje
+ SECCION_VECES = "valor_actos_veces"   # clave del legado con las veces (F, encargo 76)
+ # «mover» es del repertorio general (encargo 80); las claves de la cuadrícula no empiezan así
+ ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar", "mover")   # los que cobran el esfuerzo de moverse o tocar
+@@ -92,6 +94,53 @@ def con_trazas_cortadas(perfil: Perfil) -> bool:
+     return not {"trazas", "aprender"} & set(perfil.nucleo_sin)
+ 
+ 
++def agentes_de(rep: Dict[str, Any]) -> set:
++    """Las clases que actúan por sí mismas, según lo que ofrece el ``Repertorio``."""
++    return {str(a["hacia"][0]) for a in rep["actos"] if a.get("hacia") and a["hacia"][1]} | set(rep.get("cerca") or [])
++
++
++def efectos(accion: Pieza, antes: Optional[Dict[str, Any]], despues: Dict[str, Any]) -> List[str]:
++    """Motivo (prototipo): lo que cambió en el mundo tras un acto propio y no es solo desplazarse, descrito de forma gruesa
++    («tipo:clase»): un objeto que se lleva cambia en cantidad, o algo que no es un agente aparece o desaparece junto al
++    cuerpo sin que este se haya movido."""
++    cambios = accion.carga.get("cambios") or {}
++    salida = [f"{'mas' if d > 0 else 'menos'}:{k}" for k, d in sorted(cambios.items())]
++    if antes is None or antes["firma"][0] != despues["firma"][0]:
++        return salida
++    de = lambda rep, pre: {r[len(pre):] for r in rep["rasgos"] if r.startswith(pre)}   # noqa: E731
++    agentes = agentes_de(antes) | agentes_de(despues)
++    a, d = de(antes, "junto:") - agentes, de(despues, "junto:") - agentes
++    if not cambios:   # sin inventario medido (mundos que ejecutan verbos), lo que se lleva sale de los rasgos
++        la, ld = de(antes, "llevo:"), de(despues, "llevo:")
++        if (accion.carga.get("primitivas") is None):
++            salida += [f"mas:{k}" for k in sorted(ld - la)] + [f"menos:{k}" for k in sorted(la - ld)]
++    return salida + [f"aparece:{k}" for k in sorted(d - a)] + [f"desaparece:{k}" for k in sorted(a - d)]
++
++
++NO_ACTUAN = (Verbo.MOVER, Verbo.ESPERAR, Verbo.DORMIR)   # moverse, esperar y dormir no cambian las cosas
++
++
++def efectos_propios(accion: Pieza, antes: Optional[Dict[str, Any]], despues: Dict[str, Any]) -> List[str]:
++    """Motivo: de ``efectos``, solo lo que causa el acto propio. El acto actúa sobre el mundo (``NO_ACTUAN`` no) y el cambio
++    está donde actúa el cuerpo: en lo que se lleva, o en la cosa de delante entre justo antes y justo después de la última
++    primitiva. Una cosa es lo que el ``Repertorio`` trata como tal (``veo:``), así que el suelo no cuenta; un agente,
++    tampoco. Si el mundo no mide lo de delante, lo contiguo."""
++    if accion.carga["verbo"] in NO_ACTUAN or accion.carga.get("primitivas") == []:   # sin primitivas, el cuerpo no hizo nada
++        return []
++    delante = accion.carga.get("delante")
++    if delante is None:
++        return efectos(accion, antes, despues)
++    salida = [f"{'mas' if d > 0 else 'menos'}:{k}" for k, d in sorted((accion.carga.get("cambios") or {}).items())]
++    era, es = delante
++    if era == es or antes is None:
++        return salida
++    agentes = agentes_de(antes) | agentes_de(despues)
++    if era in agentes or es in agentes:
++        return salida
++    return (salida + ([f"aparece:{es}"] if f"veo:{es}" in despues["rasgos"] else [])
++            + ([f"desaparece:{era}"] if f"veo:{era}" in antes["rasgos"] else []))
++
++
+ def con_esfuerzo(perfil: Perfil) -> bool:
+     """El coste de esfuerzo solo se cobra si ninguna necesidad del Perfil usa ``energia`` o ``descanso``."""
+     return not any(c in ("energia", "descanso") for n in perfil.necesidades for c in n.constantes)
+@@ -113,6 +162,10 @@ class PesosActos(Seccion):
+         # W (encargo 76): los actos que se ofrecían en el latido anterior (para saber si el elegido era el de mayor Q) y
+         # si el acto que llevó al sueño no lo era
+         self.actos_previos: Optional[List[str]] = None
++        self.vistos: Dict[Tuple[str, str], int] = {}   # motivo: (acto, efecto) -> veces en esta vida (con «raiz», más 1 si se heredó)
++        self.rep_previo: Optional[Dict[str, Any]] = None
++        self.hereda_vistos = False
++        self.falta = 1.0   # motivo «necesidad»: el déficit de provocar algo nuevo
+         self.cortar_al_despertar = False
+ 
+     @staticmethod
+@@ -143,6 +196,8 @@ class PesosActos(Seccion):
+         salida: Dict[str, Any] = {SECCION: dict(self.pesos)} if self.pesos else {}
+         if self.familiaridad and self.veces:
+             salida[SECCION_VECES] = [[acto, list(ctx), int(n)] for (acto, ctx), n in sorted(self.veces.items()) if int(n) > 0]
++        if self.hereda_vistos and self.vistos:
++            salida[SECCION_VISTOS] = [list(k) for k in sorted(self.vistos)]
+         return salida
+ 
+     def heredar(self, legado: Dict[str, Any], tasa: float = 1.0) -> int:
+@@ -153,6 +208,8 @@ class PesosActos(Seccion):
+             k = math.ceil(max(0.0, tasa) * len(pesos))
+             pesos = dict(sorted(pesos.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:k])
+         self.pesos.update(pesos)
++        if self.hereda_vistos:
++            self.vistos.update({(str(a), str(e)): 1 for a, e in legado.get(SECCION_VISTOS) or []})
+         if self.familiaridad:
+             self._heredar_veces(legado.get(SECCION_VECES) or [], tasa)
+         return len(pesos)
+@@ -181,9 +238,51 @@ class ValorActos(Componente):
+     ESFUERZO_MOVER = 0.01
+     ESFUERZO_OTRO = 0.005
+     OLVIDO_CANSANCIO = 0.9
++    CURIOSIDAD = 0.5   # motivo «raiz»: la misma que la de ``ValorLlevado``
++    # Motivo por provocar efectos (prototipo, apagado por defecto): "" | "raiz" (A2: CURIOSIDAD · apertura / √(1 + n)) |
++    # "primera" (apertura la primera vez en la vida; después, nada) | "necesidad" (un déficit que sube a ritmo
++    # ``Soma.TASA_TONICA`` y que un efecto nuevo en esta vida sacia: paga apertura · déficit; si pasa de 0,5, se siente)
++    MOTIVO = ""
++    # "callada": como «necesidad», pero solo crece, se siente y paga si ninguna necesidad del Perfil aprieta («siento:»)
++    MOTIVO_CAUSA = True   # solo cuentan los efectos que causa el acto propio (``efectos_propios``)
++    MOTIVO_SE_SIENTE = True   # solo para diagnóstico
+ 
+     def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
+-        return SECCION, PesosActos(hereda="valores" not in perfil.nucleo_sin, familiaridad=con_familiaridad(perfil))
++        sec = PesosActos(hereda="valores" not in perfil.nucleo_sin, familiaridad=con_familiaridad(perfil))
++        sec.hereda_vistos = self.MOTIVO == "raiz"
++        return SECCION, sec
++
++    @staticmethod
++    def aprieta(rasgos: Sequence[str]) -> bool:
++        """Si aprieta alguna necesidad del Perfil (la de provocar algo nuevo no cuenta)."""
++        return any(r.startswith("siento:") and r != "siento:efectos" for r in rasgos)
++
++    def motivo(self, ctx: Contexto, sec: PesosActos, acto: str, accion: Pieza, despues: Dict[str, Any]) -> float:
++        """El extra de este acto por lo que cambió: el del efecto menos visto. Entra en la señal que aprende TD, no en el
++        impulso ni en el cansancio."""
++        if not self.MOTIVO:
++            return 0.0
++        saciable = self.MOTIVO in ("necesidad", "callada")
++        antes = sec.rep_previo or despues
++        apremio = self.MOTIVO == "callada" and self.aprieta(antes["rasgos"])
++        if saciable and not apremio:
++            sec.falta += ctx.soma.TASA_TONICA * (1.0 - sec.falta)
++        hechos = (efectos_propios if self.MOTIVO_CAUSA else efectos)(accion, sec.rep_previo, despues)
++        if not hechos:
++            return 0.0
++        de = "" if saciable else acto   # la necesidad cuenta el efecto, venga del acto que venga
++        n = min(sec.vistos.get((de, e), 0) for e in hechos)
++        for e in hechos:
++            sec.vistos[(de, e)] = sec.vistos.get((de, e), 0) + 1
++        apertura = float(ctx.arquetipo.apertura)
++        if saciable:
++            paga = n == 0 and not apremio
++            extra = apertura * sec.falta if paga else 0.0
++            sec.falta = 0.0 if paga else sec.falta
++        else:
++            extra = self.CURIOSIDAD * apertura / math.sqrt(1 + n) if self.MOTIVO == "raiz" else (apertura if n == 0 else 0.0)
++        ctx.onda.notas["motivo"] = {"acto": acto, "efectos": hechos, "n": n, "extra": round(extra, 4)}
++        return extra
+ 
+     def _seccion(self, ctx: Contexto) -> Optional[PesosActos]:
+         if not ctx.memoria.tiene_seccion(SECCION):
+@@ -270,6 +369,7 @@ class ValorActos(Componente):
+         if ctx.soma.dormido or sec.dormido_desde is not None:
+             if self._sueño(ctx, sec, previa, acto, rasgos, ahora, firma, rep.carga["actos"]):
+                 sec.previo = (rasgos, ahora, firma)
++                sec.rep_previo = rep.carga
+                 sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
+                 return
+         if sec.previo is not None and previa is not None and acto is not None:
+@@ -278,9 +378,15 @@ class ValorActos(Componente):
+             sec.contar(acto, contexto(rasgos_antes))
+             self._cansancio(sec, acto, impulso_antes, ahora, firma_antes, firma)
+             r = impulso_antes - ahora - self.esfuerzo(ctx.perfil, acto, self._pasos(previa))
++            r += self.motivo(ctx, sec, acto, previa, rep.carga)
++            if (self.MOTIVO in ("necesidad", "callada") and self.MOTIVO_SE_SIENTE and sec.falta > 0.5
++                    and not (self.MOTIVO == "callada" and self.aprieta(rasgos))):   # se siente, como las del Perfil
++                rep.carga["rasgos"].append("siento:efectos")
++                rasgos.append("siento:efectos")
+             siguiente = max((sec.q(a["clave"], rasgos) for a in rep.carga["actos"]), default=0.0)
+             self._td(ctx, sec, acto, rasgos_antes, r, siguiente, cortar)
+         sec.previo = (rasgos, ahora, firma)
++        sec.rep_previo = rep.carga
+         sec.actos_previos = [str(a["clave"]) for a in rep.carga["actos"]]
+ 
+     def _sueño(self, ctx: Contexto, sec: PesosActos, previa: Optional[Pieza], acto: Optional[str], rasgos: List[str],
+diff --git a/ida/cuerpos/cuadricula/__init__.py b/ida/cuerpos/cuadricula/__init__.py
+index 245ed2b..f989598 100644
+--- a/ida/cuerpos/cuadricula/__init__.py
++++ b/ida/cuerpos/cuadricula/__init__.py
+@@ -67,12 +67,13 @@ class Cuadricula(Cuerpo):
+     PERSISTIR_PASO = True   # fase 2, paso 0c: el paso elegido persiste en los empates del modo cambiante (False: ablación)
+ 
+     def __init__(self, max_sinergia: int = 2, radio_prueba: int = RADIO_PRUEBA, locomocion: str = "directa",
+-                 primitivas: Optional[Dict[str, str]] = None) -> None:
++                 primitivas: Optional[Dict[str, str]] = None, golpe_aparte: bool = False) -> None:
+         """``locomocion`` (G1): ``directa`` (moverse en las cuatro direcciones, Crafter) o ``giro`` (girar y avanzar
+         hacia donde se mira, MiniGrid); con giro, ``primitivas`` da los nombres de las primitivas del mundo (ver
+         ``motor.py``). Con giro, el cuerpo observa al girar en un entorno dinámico (G4a: ejecuta solo el giro y observa
+-        antes de avanzar, control sensoriomotor de lazo cerrado); lo deduce de la locomoción (``MotorCuadricula``)."""
+-        self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas)
++        antes de avanzar, control sensoriomotor de lazo cerrado); lo deduce de la locomoción (``MotorCuadricula``).
++        ``golpe_aparte``: en este mundo moverse hacia un agente no lo golpea; el núcleo v2 ofrece atacarlo como otro acto."""
++        self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas, golpe_aparte)
+         self.radio_prueba = int(radio_prueba)
+         self.locomocion = locomocion
+ 
+diff --git a/ida/cuerpos/cuadricula/core/sentir/repertorio.py b/ida/cuerpos/cuadricula/core/sentir/repertorio.py
+index 5528164..adf6a02 100644
+--- a/ida/cuerpos/cuadricula/core/sentir/repertorio.py
++++ b/ida/cuerpos/cuadricula/core/sentir/repertorio.py
+@@ -266,6 +266,12 @@ class Repertorio(Componente):
+             ofrecer(f"comer:{c}", Verbo.COMER, _id(c, donde), c, destino=donde)   # encargo 70: sin filtrar por si alimenta
+             for nombre, verbo, datos in sobre_cosa:
+                 ofrecer(f"{nombre}:{c}", verbo, _id(c, donde), c, destino=donde, datos=datos)
++            if getattr(self.motor, "golpe_aparte", False) and self.cosas[donde][1]:
++                ofrecer(f"atacar:{c}", Verbo.ATACAR, _id(c, donde), c, destino=donde)
++        # Recetas: las acciones del mundo que el cuerpo no conoce, siempre todas. No sabe cuáles son posibles: se descubre
++        # haciéndolas (cuándo se puede es una regla de tarea, D19)
++        for r in self.motor.recetas() if self.motor is not None and hasattr(self.motor, "recetas") else []:
++            ofrecer(f"hacer:{r}", Verbo.USAR, r, datos={"receta": r})
+         if bajo and self.motor is not None and getattr(self.motor, "coge_debajo", False):
+             ofrecer(f"coger:{bajo}", Verbo.COGER, _id(bajo, aqui), bajo)
+         if llevo and self.motor is not None and getattr(self.motor, "suelta_donde_mira", False):
+diff --git a/ida/cuerpos/cuadricula/motor.py b/ida/cuerpos/cuadricula/motor.py
+index 942a963..9bbbea4 100644
+--- a/ida/cuerpos/cuadricula/motor.py
++++ b/ida/cuerpos/cuadricula/motor.py
+@@ -36,7 +36,7 @@ ejecutada, ejecutada sin efecto y ejecutada con efecto, que aprende la memoria (
+ otros lo leen como «la acción salió» (``MapaLocal``).
+ """
+ 
+-from typing import Any, Dict, List, Optional, Tuple
++from typing import Any, Dict, List, Optional, Set, Tuple
+ 
+ from ida.nucleo.arquitectura import Contexto
+ from ida.nucleo.mundo import CON_EFECTO, NO_EJECUTADA, SIN_EFECTO, Efecto, Motor
+@@ -69,8 +69,10 @@ def a_la_izquierda(cara: Pos) -> Pos:
+ 
+ 
+ class MotorCuadricula(Motor):
+-    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None) -> None:
++    def __init__(self, max_sinergia: int = 2, locomocion: str = "directa", primitivas: Optional[Dict[str, str]] = None,
++                 golpe_aparte: bool = False) -> None:
+         super().__init__()
++        self.golpe_aparte = bool(golpe_aparte)   # atacar es un acto distinto de moverse hacia lo que se ataca
+         if locomocion not in LOCOMOCIONES:
+             raise ValueError(f"Locomoción desconocida: {locomocion!r} (se admite {', '.join(LOCOMOCIONES)})")
+         self.max_sinergia = int(max_sinergia)
+@@ -218,6 +220,18 @@ class MotorCuadricula(Motor):
+                 actos.append((nombre, verbo, {}))
+         return actos
+ 
++    def propias(self) -> Set[str]:
++        """Las primitivas que este cuerpo ya sabe para qué son (moverse, interactuar, dormir y no hacer nada)."""
++        return {*MOVIMIENTOS.values(), INTERACTUAR, DORMIR, NADA}
++
++    def recetas(self) -> List[str]:
++        """Las recetas que declara el mundo: con locomoción directa, sus primitivas que no son del cuerpo. El cuerpo las
++        ejecuta con USAR (``datos["receta"]``) y no sabe qué hacen: son nombres opacos."""
++        if self.locomocion != "directa" or not self.disponibles:
++            return []
++        propias = self.propias()
++        return sorted(p for p in self.disponibles if p not in propias)
++
+     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
+         """G3-b: con giro, los verbos de interacción con primitiva declarada; directa, los que se hacen con [do] (USAR es
+         una receta, sin acto sobre una cosa)."""
+diff --git a/ida/mundos/crafter/adaptador.py b/ida/mundos/crafter/adaptador.py
+index a185e32..20d5a2e 100644
+--- a/ida/mundos/crafter/adaptador.py
++++ b/ida/mundos/crafter/adaptador.py
+@@ -496,7 +496,7 @@ class MundoCrafter(Mundo):
+         return Registro(
+             componentes={"S1.Interpretar": Alta(añade=[Recinto()])},
+             estrategias={"S1": Alta(añade=[SalirDelRecinto()])},
+-            cuerpo=Cuadricula(),
++            cuerpo=Cuadricula(golpe_aparte=True),   # moverse hacia una criatura no la golpea
+             opcionales=["Apetencia", "Amenaza", "Afrontar", "Proteger"],   # generales opcionales que monta (D3, D15)
+         )
+ 
+diff --git a/ida/mundos/minihack/cuerpo.py b/ida/mundos/minihack/cuerpo.py
+index 0d10e20..356f467 100644
+--- a/ida/mundos/minihack/cuerpo.py
++++ b/ida/mundos/minihack/cuerpo.py
+@@ -16,7 +16,7 @@ Solo se monta donde el mundo tiene ``apply`` (KeyRoom) o algún acto dirigido; e
+ cuadrícula de siempre.
+ """
+ 
+-from typing import Any, Dict, List, Optional, Tuple
++from typing import Any, Dict, List, Optional, Set, Tuple
+ 
+ from ida.cuerpos.cuadricula import Cuadricula
+ from ida.cuerpos.cuadricula.geometria import pos_de
+@@ -57,6 +57,10 @@ class MotorMiniHack(MotorCuadricula):
+         secuencia = ([] if cara == direccion else [MOVIMIENTOS[direccion]]) + [APLICAR]
+         return secuencia[: self.max_sinergia]
+ 
++    def propias(self) -> Set[str]:
++        """Aplicar, abrir y golpear son actos de este cuerpo, no recetas."""
++        return super().propias() | {APLICAR} | {f"{a}_{d}" for a in ACTOS.values() for d in DIRECCION.values()}
++
+     def actua_sobre_cosa(self, verbo: Verbo) -> bool:
+         return verbo == Verbo.USAR or super().actua_sobre_cosa(verbo)
+ 
+diff --git a/ida/s1/reaccionar/valor_presente.py b/ida/s1/reaccionar/valor_presente.py
+index 3292a5e..02054d1 100644
+--- a/ida/s1/reaccionar/valor_presente.py
++++ b/ida/s1/reaccionar/valor_presente.py
+@@ -110,10 +110,11 @@ def empuje_defensa() -> float:
+     return ValorLlevado.CURIOSIDAD * Arquetipo().apertura
+ 
+ 
+-def defiende(acto: Dict[str, Any], dano: Dict[str, float]) -> bool:
+-    """B: si ``acto`` es tocar una cosa contigua que es un agente de una clase con daño aprendido."""
++def defiende(acto: Dict[str, Any], dano: Dict[str, float], con: str = "tocar") -> bool:
++    """B: si ``acto`` es golpear una cosa contigua que es un agente de una clase con daño aprendido. ``con``: el acto con
++    el que este cuerpo golpea («tocar», o «atacar» si moverse hacia el agente no lo golpea)."""
+     hacia = acto.get("hacia")
+-    if not str(acto["clave"]).startswith("tocar:") or not hacia or not hacia[1]:
++    if not str(acto["clave"]).startswith(f"{con}:") or not hacia or not hacia[1]:
+         return False
+     return dano.get(str(hacia[0]), 0.0) > 0.0
+ 
+@@ -182,7 +183,8 @@ class ValorPresente(ValoracionActos):
+         dano: Dict[str, float] = getattr(peligro, "dano", {})
+         miedo = 2.0 * float(ctx.arquetipo.neuroticismo)
+         defensa = empuje_defensa() if "defensa" not in ctx.perfil.nucleo_sin and Verbo.ATACAR in ctx.verbos else 0.0
++        con = "atacar" if any(str(a["clave"]).startswith("atacar:") for a in actos) else "tocar"
+         return {a["clave"]: sec.q(a["clave"], presentes)
+                 - (0.0 if a["clave"].startswith("alejarse:") else miedo * dano.get(a.get("clase", ""), 0.0))
+-                + (defensa if defensa and defiende(a, dano) else 0.0)
++                + (defensa if defensa and defiende(a, dano, con) else 0.0)
+                 for a in actos}
+diff --git a/tests/test_motivo.py b/tests/test_motivo.py
+new file mode 100644
+index 0000000..4cf417b
+--- /dev/null
++++ b/tests/test_motivo.py
+@@ -0,0 +1,70 @@
++"""Prototipo: el motivo por provocar efectos nuevos (apagado por defecto)."""
++from types import SimpleNamespace
++
++import pytest
++
++from ida.core.memoria.valor_actos import PesosActos, ValorActos, efectos, efectos_propios
++from ida.nucleo.vocabulario import Verbo
++
++
++def rep(junto=(), llevo=(), donde="a", agentes=()):
++    return {"rasgos": ["sesgo", *(f"junto:{x}" for x in junto), *(f"llevo:{x}" for x in llevo)], "firma": [donde, []], "cerca": [],
++            "actos": [{"hacia": [x, True]} for x in agentes]}
++
++
++def accion(**carga):
++    return SimpleNamespace(carga={"verbo": Verbo.COGER, "primitivas": ["do"], **carga})
++
++
++def test_efectos():
++    assert efectos(accion(), rep(["x"]), rep(["x"])) == []
++    assert efectos(accion(), rep(["x"]), rep(["y"])) == ["aparece:y", "desaparece:x"]
++    assert efectos(accion(), rep(["x"]), rep(["y"], donde="b")) == []                      # solo desplazarse
++    assert efectos(accion(), rep(["w"], agentes=["w"]), rep([])) == []                     # un agente se va solo
++    assert efectos(accion(cambios={"k": 1.0}), rep(), rep(donde="b")) == ["mas:k"]
++
++
++def ve(*cosas, agentes=()):
++    r = rep(cosas, agentes=agentes)
++    r["rasgos"] += [f"veo:{x}" for x in cosas]
++    return r
++
++
++def test_solo_cuenta_lo_que_causa_el_acto_propio():
++    cambio = {"delante": ["x", "y"]}
++    assert efectos_propios(accion(**cambio), ve("x"), ve("y")) == ["aparece:y", "desaparece:x"]
++    for v in (Verbo.MOVER, Verbo.ESPERAR, Verbo.DORMIR):                                          # no actúan sobre las cosas
++        assert efectos_propios(accion(verbo=v, **cambio), ve("x"), ve("y")) == []
++    assert efectos_propios(accion(delante=["r", "r"]), ve("r", "x"), ve("r", "y")) == []          # cambia otra cosa contigua
++    assert efectos_propios(accion(delante=["suelo", "x"]), ve(), ve("x")) == ["aparece:x"]        # el suelo no es una cosa
++    assert efectos_propios(accion(delante=["w", ""]), ve("w", agentes=["w"]), ve()) == []         # un agente se va solo
++    assert efectos_propios(accion(primitivas=[], delante=["", "x"]), ve("x"), ve("x")) == []      # el cuerpo no hizo nada
++    assert efectos_propios(accion(cambios={"k": 1.0}, delante=["r", "r"]), ve("r"), ve("r")) == ["mas:k"]
++    assert efectos_propios(accion(), ve("x"), ve("y")) == ["aparece:y", "desaparece:x"]           # sin medida: lo contiguo
++
++
++@pytest.mark.parametrize("regla,pagos", [("", [0, 0]), ("raiz", [0.25, 0.25 / 2 ** 0.5]), ("primera", [0.5, 0]), ("necesidad", [0.5, 0])])
++def test_pagos(monkeypatch, regla, pagos):
++    monkeypatch.setattr(ValorActos, "MOTIVO", regla)
++    ctx = SimpleNamespace(arquetipo=SimpleNamespace(apertura=0.5), soma=SimpleNamespace(TASA_TONICA=0.01), onda=SimpleNamespace(notas={}))
++    v, sec = ValorActos(), PesosActos()
++    sec.rep_previo = rep()
++    assert [v.motivo(ctx, sec, "a", accion(cambios={"k": 1.0}), rep()) for _ in pagos] == pytest.approx(pagos)
++    if regla == "necesidad":   # otro efecto nuevo enseguida paga poco: la necesidad está saciada
++        assert v.motivo(ctx, sec, "a", accion(cambios={"z": 1.0}), rep()) < 0.02
++
++
++def test_apagado_por_defecto():
++    assert ValorActos.MOTIVO == ""
++
++
++def test_callada_calla_si_otra_necesidad_aprieta(monkeypatch):
++    monkeypatch.setattr(ValorActos, "MOTIVO", "callada")
++    ctx = SimpleNamespace(arquetipo=SimpleNamespace(apertura=0.5), soma=SimpleNamespace(TASA_TONICA=0.01), onda=SimpleNamespace(notas={}))
++    v, sec, apremio = ValorActos(), PesosActos(), rep()
++    apremio["rasgos"].append("siento:hambre")
++    sec.rep_previo = apremio
++    assert v.motivo(ctx, sec, "a", accion(cambios={"k": 1.0}), rep()) == 0.0 and sec.falta == 1.0   # ni paga ni sacia
++    sec.rep_previo = rep()
++    assert v.motivo(ctx, sec, "a", accion(cambios={"k": 1.0}), rep()) == 0.0                        # pero quedó visto
++    assert v.motivo(ctx, sec, "a", accion(cambios={"z": 1.0}), rep()) == pytest.approx(0.5)
+diff --git a/tests/test_recetas.py b/tests/test_recetas.py
+new file mode 100644
+index 0000000..3aeb631
+--- /dev/null
++++ b/tests/test_recetas.py
+@@ -0,0 +1,67 @@
++"""Prototipo: el Repertorio de la cuadrícula ofrece las recetas del mundo y golpear donde moverse no golpea."""
++import dataclasses
++
++import pytest
++
++from ida.core.latido import Organismo
++from ida.cuerpos.cuadricula import MotorCuadricula
++from ida.mundos.minihack.cuerpo import MotorMiniHack
++from ida.nucleo.azar import Azar
++from ida.nucleo.linaje import Arquetipo
++from ida.nucleo.memoria import Memoria
++from ida.s1.reaccionar.valor_presente import defiende
++from ida.sistemas import crear_sistemas
++
++BASICAS = ["move_left", "move_right", "move_up", "move_down", "do", "sleep", "noop"]
++
++
++def test_recetas_solo_lo_que_el_cuerpo_no_conoce():
++    m = MotorCuadricula()
++    assert m.recetas() == []
++    m.disponibles = BASICAS + ["xyz", "abc"]
++    assert m.recetas() == ["abc", "xyz"]
++    h = MotorMiniHack()
++    h.disponibles = BASICAS + ["apply", "open_up", "kick_left"]
++    assert h.recetas() == []
++    g = MotorCuadricula(locomocion="giro", primitivas={"izquierda": "left", "derecha": "right", "avanzar": "forward"})
++    g.disponibles = ["left", "right", "forward", "toggle"]
++    assert g.recetas() == []
++
++
++def test_la_defensa_va_al_acto_que_golpea():
++    tocar, atacar = ({"clave": f"{k}:x", "hacia": ["x", True]} for k in ("tocar", "atacar"))
++    assert defiende(tocar, {"x": 0.1}) and not defiende(atacar, {"x": 0.1})
++    assert defiende(atacar, {"x": 0.1}, "atacar") and not defiende(tocar, {"x": 0.1}, "atacar")
++
++
++def nacer(mundo, semilla=1):
++    mundo.perfil = dataclasses.replace(mundo.perfil, nucleo="v2")
++    mundo.reiniciar(semilla)
++    org = Organismo(mundo, crear_sistemas(mundo.perfil), Arquetipo(), Memoria(mundo.perfil.memoria), Azar(semilla))
++    org.ops_por_ms = 40.0
++    return org
++
++
++def claves(org):
++    return {a["clave"] for a in org.latir().ev("Repertorio")["repertorio"].carga["actos"]}
++
++
++def test_pradera_no_cambia():
++    from ida.mundos.pradera import MundoPradera
++    org = nacer(MundoPradera(manual=False))
++    assert not any(c.startswith(("hacer:", "atacar:")) for _ in range(50) for c in claves(org))
++
++
++def test_crafter_ofrece_y_ejecuta():
++    pytest.importorskip("crafter")
++    from ida.mundos.crafter import MundoCrafter
++    from ida.nucleo.vocabulario import Verbo
++    m = MundoCrafter(vista="oficial")
++    org = nacer(m)
++    assert sum(c.startswith("hacer:") for c in claves(org)) == 10
++    m.jugador.inventory["wood"] = 9
++    x, y = (int(a + b) for a, b in zip(m.jugador.pos, m.jugador.facing, strict=True))
++    m.env._world[(x, y)] = "grass"
++    org.tribunal.reactiva = lambda ctx: org.tribunal._decidir(ctx, Verbo.USAR, "place_table", "", "", {"receta": "place_table"}, {}, 0.0)
++    org.latir()
++    assert "place_table" in m.logros()

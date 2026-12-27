@@ -1,0 +1,57 @@
+diff -ru -x __pycache__ h84/ida/core/sentir/repertorio_general.py hrumbo/ida/core/sentir/repertorio_general.py
+--- h84/ida/core/sentir/repertorio_general.py	2026-12-26 17:39:30.114781063 +0100
++++ hrumbo/ida/core/sentir/repertorio_general.py	2026-12-26 23:50:23.390709728 +0100
+@@ -130,6 +130,14 @@
+                     continue
+                 clave = f"mover:{e.clase}" if RELACIONES in sin else f"mover:{e.clase}:{self.relacion(e.id)}"
+                 opciones.setdefault((clave, Verbo.MOVER), []).append(e)
++            if "rumbo" not in sin:
++                for r in ctx.perfil.rasgos_declarados:
++                    v = [(x.rasgo(r), x) for x in lugares if x.id != aqui]
++                    if not v or max(t[0] for t in v) - min(t[0] for t in v) < 1e-9:
++                        continue
++                    alto, bajo = max(t[0] for t in v), min(t[0] for t in v)
++                    opciones[(f"mover:mas:{r}", Verbo.MOVER)] = [x for t, x in v if t > alto - 1e-9]
++                    opciones[(f"mover:menos:{r}", Verbo.MOVER)] = [x for t, x in v if t < bajo + 1e-9]
+         for v in SOBRE_COSA:
+             if v in ctx.verbos:
+                 for e in junto_a:
+diff -ru -x __pycache__ h84/ida/nucleo/mundo.py hrumbo/ida/nucleo/mundo.py
+--- h84/ida/nucleo/mundo.py	2026-12-26 17:39:30.121038893 +0100
++++ hrumbo/ida/nucleo/mundo.py	2026-12-26 23:50:30.037497882 +0100
+@@ -338,7 +338,7 @@
+ # Encargo 80, solo en el repertorio general: «relaciones» (MOVER sin relación, con destino al azar) y «rastro» (sin
+ # sube/baja). Son innatas: «aprender» no las apaga. Encargo 84: «ineludible» (el Tribunal v2 no obedece al sueño
+ # ineludible del Core); es innata, «aprender» no la apaga.
+-ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa",
++ABLACIONES_V2 = ("rumbo", "aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa",
+                  "relaciones", "rastro", "ineludible")
+ 
+ 
+diff -ru -x __pycache__ h84/ida/s2/reaccionar/valor_llevado.py hrumbo/ida/s2/reaccionar/valor_llevado.py
+--- h84/ida/s2/reaccionar/valor_llevado.py	2026-12-26 17:39:30.123503738 +0100
++++ hrumbo/ida/s2/reaccionar/valor_llevado.py	2026-12-27 00:45:49.856635593 +0100
+@@ -11,6 +11,7 @@
+ """
+ 
+ import math
++import os
+ from typing import Any, Dict, List
+ 
+ from ida.core.memoria.valor_actos import PesosActos
+@@ -23,6 +24,15 @@
+     CANSANCIO = 0.15   # por unidad de la cuenta de lo inútil
+ 
+     def novedad(self, ctx: Contexto, sec: PesosActos, acto: str, contexto: List[str]) -> float:
++        modo = os.environ.get("MIEDO", "")
++        if modo:
++            rep = ctx.onda.ev("Repertorio").get("repertorio")
++            if modo == "A" and rep.carga.get("cerca"):
++                return 0.0
++            if modo == "C" and any(e.rasgo("agente") >= 0.5 for e in ctx.onda.ev("Exterocepcion").values()):
++                return 0.0
++            if modo == "B" and max(sec.q(a["clave"], rep.carga["rasgos"]) for a in rep.carga["actos"]) < -0.02:
++                return 0.0
+         base = self.CURIOSIDAD * float(ctx.arquetipo.apertura) / math.sqrt(1 + sec.novedad(acto, contexto))
+         return base * (0.5 if sec.cansancio.get(acto, 0.0) > 0.0 else 1.0)
+ 
