@@ -1,0 +1,254 @@
+diff --git a/ida/core/montaje.py b/ida/core/montaje.py
+index 8e48034..52b9148 100644
+--- a/ida/core/montaje.py
++++ b/ida/core/montaje.py
+@@ -32,6 +32,7 @@ from ida.core.sentir.ambiente import Ambiente
+ from ida.core.sentir.exterocepcion import Exterocepcion
+ from ida.core.sentir.interocepcion import Interocepcion
+ from ida.core.sentir.propiocepcion import Propiocepcion
++from ida.core.sentir.repertorio_general import RepertorioGeneral
+ from ida.nucleo.arquitectura import FASES_PLASTICIDAD, Componente, Modulo, Preatencion, Sistema
+ from ida.nucleo.mundo import ABLACIONES_V2, NUCLEOS, Cuerpo
+ from ida.nucleo.vocabulario import Verbo
+@@ -141,9 +142,9 @@ def _montar_repertorio(org: "Organismo", cuerpo: Optional[Cuerpo]) -> None:
+     """D23: el ``Repertorio`` del cuerpo, en CORE.Sentir tras los sensores del Core (exento), como un Componente más del
+     cuerpo (fase de plasticidad «cuerpo»)."""
+     comp = cuerpo.repertorio() if cuerpo is not None else None
+-    if cuerpo is None or comp is None:
+-        return
+-    comp.de_cuerpo = cuerpo.nombre
++    if comp is None:
++        comp = RepertorioGeneral()   # encargo 80: donde el cuerpo no ofrece actos, el repertorio general
++    comp.de_cuerpo = cuerpo.nombre if cuerpo is not None else "general"
+     comp.fase_plasticidad = "cuerpo"
+     _añadir(org.sentir, None, "CORE.Sentir", comp, "MUNDO")
+     org.componentes_cuerpo.append(comp)
+diff --git a/ida/core/sentir/repertorio_general.py b/ida/core/sentir/repertorio_general.py
+new file mode 100644
+index 0000000..ff1c5b2
+--- /dev/null
++++ b/ida/core/sentir/repertorio_general.py
+@@ -0,0 +1,106 @@
++"""RepertorioGeneral (prototipo del encargo 80, núcleo v2): los actos del cuerpo por defecto, donde el cuerpo no ofrece los suyos.
++
++Cruza los verbos del mundo con lo percibido, con una sola tabla para todos los mundos: MOVER, con cada entidad con el rasgo
++``lugar``; COMER, ATACAR, COGER y USAR, con cada cosa con ``proximidad`` 1; SOLTAR, si lleva algo; DORMIR y ESPERAR, siempre.
++MOVER se distingue por la clase del destino y su relación con lo ya hecho, comparando identificadores solo por igualdad o
++pertenencia. No lee los rasgos valorados (los que puede calcular un adaptador). Innato: la tabla, las relaciones y el rastro
++(``sube:``, ``baja:``); se apagan con «relaciones» y «rastro» en ``Perfil.nucleo_sin``.
++"""
++
++from typing import Any, Dict, List, Optional, Set, Tuple
++
++from ida.nucleo.arquitectura import Componente, Contexto
++from ida.nucleo.vocabulario import Verbo
++
++SOBRE_COSA = (Verbo.COMER, Verbo.ATACAR, Verbo.COGER, Verbo.USAR)
++SOLOS = (Verbo.DORMIR, Verbo.ESPERAR)
++APRIETA = 0.5   # como en la cuadrícula: déficit desde el que una necesidad es un rasgo
++
++
++class RepertorioGeneral(Componente):
++    tipo = "Repertorio"
++
++    def __init__(self) -> None:
++        super().__init__()
++        self.visitados: Set[str] = set()
++        self.aqui: Optional[str] = None
++        self.vengo: Optional[str] = None        # el último lugar distinto del actual
++        self.elegido: Optional[str] = None      # el último destino elegido de MOVER
++        self.cercania: Optional[Dict[str, float]] = None
++
++    def _situar(self, ctx: Contexto, aqui: str) -> None:
++        if self.aqui is not None and self.aqui != aqui:
++            self.vengo = self.aqui
++        self.aqui = aqui
++        self.visitados.add(aqui)
++        previa = ctx.onda.ei("Accion").get("Accion")
++        if previa is not None and previa.carga.get("verbo") == Verbo.MOVER:
++            self.elegido = previa.carga.get("objetivo")
++
++    def _relacion(self, destino: str) -> str:
++        if destino == self.elegido:
++            return "mismo"
++        if destino == self.vengo:
++            return "volver"
++        return "conocido" if destino in self.visitados else "nuevo"
++
++    def _rastro(self, cercania: Dict[str, float]) -> List[str]:
++        antes, self.cercania = self.cercania, cercania
++        if antes is None:
++            return []
++        salida = []
++        for c in sorted(set(antes) | set(cercania)):
++            cambio = cercania.get(c, -1.0) - antes.get(c, -1.0)
++            if abs(cambio) > 1e-9:
++                salida.append(f"{'sube' if cambio > 0 else 'baja'}:{c}")
++        return salida
++
++    def reactiva(self, ctx: Contexto) -> None:
++        yo = ctx.onda.ev("Propiocepcion").get("yo")
++        aqui = str(yo.carga.get("ubicacion") or "") if yo is not None else ""
++        if yo is None or not aqui:
++            return
++        self._situar(ctx, aqui)
++        sin = ctx.perfil.nucleo_sin
++        cosas: List[Any] = []
++        lugares: List[Any] = []
++        for e in ctx.onda.ev("Exterocepcion").values():
++            (lugares if e.rasgo("lugar") >= 0.5 else cosas).append(e)
++        junto_a = [e for e in cosas if e.rasgo("proximidad") >= 1.0]
++        cercania: Dict[str, float] = {}
++        for e in cosas:
++            cercania[e.clase] = max(cercania.get(e.clase, 0.0), e.rasgo("proximidad"))
++        inventario = yo.carga.get("inventario") or {}
++        llevo = {str(k) for k, v in inventario.items() if float(v) > 0}
++        if yo.carga.get("cargando"):
++            llevo.add(str(yo.carga["cargando"]))
++
++        opciones: Dict[Tuple[str, Verbo], List[Any]] = {}
++        for e in lugares:
++            if e.id != aqui:
++                clave = f"mover:{e.clase}" + ("" if "relaciones" in sin else f":{self._relacion(e.id)}")
++                opciones.setdefault((clave, Verbo.MOVER), []).append(e)
++        for e in junto_a:
++            for v in SOBRE_COSA:
++                opciones.setdefault((f"{v.value.lower()}:{e.clase}", v), []).append(e)
++        actos: List[Dict[str, Any]] = []
++        for (clave, verbo), destinos in opciones.items():
++            if verbo not in ctx.verbos:
++                continue
++            e = ctx.azar.eleccion(destinos)
++            actos.append({"clave": clave, "verbo": verbo, "objetivo": e.id, "clase": e.clase, "datos": {},
++                          # como en la cuadrícula, solo una cosa: a un lugar no se le culpa de un daño
++                          "hacia": [e.clase, e.rasgo("agente") >= 0.5] if verbo != Verbo.MOVER else None})
++        solos = ([Verbo.SOLTAR] if llevo else []) + list(SOLOS)
++        actos += [{"clave": v.value.lower(), "verbo": v, "objetivo": "", "clase": "", "datos": {}, "hacia": None}
++                  for v in solos if v in ctx.verbos]
++
++        valores = {n: float(p.carga.get("valor", 0.0)) for n, p in ctx.onda.ev("Interocepcion").items()}
++        siento = [f"siento:{n.nombre}" for n in ctx.perfil.necesidades for d in [n.deficit(valores)] if d is not None and d > APRIETA]
++        contexto = [f"junto:{c}" for c in sorted({e.clase for e in junto_a})] + [f"llevo:{k}" for k in sorted(llevo)]
++        percibido = ["sesgo"] + [f"veo:{c}" for c in sorted(cercania)] + contexto
++        rastro = self._rastro(cercania)
++        carga = {"actos": actos, "rasgos": percibido + siento + ([] if "rastro" in sin else rastro),
++                 "firma": [aqui, percibido], "contexto": contexto, "bajo": "",
++                 "cerca": sorted({e.clase for e in junto_a if e.rasgo("agente") >= 0.5})}
++        self.percibir(ctx, self.pieza(ctx, "repertorio", arousal=0.0, carga=carga))
+diff --git a/ida/mundos/minimo/adaptador.py b/ida/mundos/minimo/adaptador.py
+index a1dbe80..6f71354 100644
+--- a/ida/mundos/minimo/adaptador.py
++++ b/ida/mundos/minimo/adaptador.py
+@@ -173,8 +173,9 @@ class MundoMinimo(Mundo):
+                 elif verbo == Verbo.COGER and clase == "piedra":
+                     del self.cosas[objetivo]
+                     ef = Efecto(True, obtenido="piedra")
+-                else:
++                elif verbo == Verbo.COMER:
+                     ef = Efecto(True, obtenido=None)   # comer una piedra: no pasa nada
++                # coger una baya o una seta: fracaso, no se recoge (encargo 80)
+         elif verbo == Verbo.ATACAR:
+             for l in self.lobos:
+                 if objetivo == l["id"] and l["vivo"]:
+diff --git a/ida/nucleo/mundo.py b/ida/nucleo/mundo.py
+index 01b1398..b2cf952 100644
+--- a/ida/nucleo/mundo.py
++++ b/ida/nucleo/mundo.py
+@@ -332,7 +332,8 @@ NUCLEOS = ("actual", "v2")   # D23
+ # daño por clase, que entonces no cambia ni el valor ni el camino). Encargo 76: «familiaridad» (F, no se heredan las veces
+ # de la novedad), «trazas» (W, no se cortan las trazas) y «defensa» (B, sin la defensa innata de S1). «aprender» apaga
+ # también F y W, que son experiencia, y no apaga B, que es innata, ni el aprendizaje del peligro, que tiene «peligro».
+-ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa")
++ABLACIONES_V2 = ("aprender", "valores", "s1", "s2", "s3", "plan", "peligro", "familiaridad", "trazas", "defensa",
++                 "relaciones", "rastro")   # encargo 80: solo el repertorio general
+ 
+ 
+ class Mundo(ABC):
+diff --git a/tests/test_repertorio_general.py b/tests/test_repertorio_general.py
+new file mode 100644
+index 0000000..74a4b68
+--- /dev/null
++++ b/tests/test_repertorio_general.py
+@@ -0,0 +1,82 @@
++"""Prototipo del encargo 80: pruebas mínimas del repertorio general."""
++import ast
++import dataclasses
++import pathlib
++
++import pytest
++
++from ida.core.latido import Organismo
++from ida.core.sentir import repertorio_general
++from ida.mundos.minimo import MundoMinimo
++from ida.mundos.snake import MundoSnake
++from ida.nucleo.azar import Azar
++from ida.nucleo.linaje import Arquetipo
++from ida.nucleo.memoria import Memoria
++from ida.nucleo.vocabulario import Verbo
++from ida.sistemas import crear_sistemas
++
++
++def nacer(mundo, semilla=1, sin=()):
++    mundo.perfil = dataclasses.replace(mundo.perfil, nucleo="v2", nucleo_sin=sin)
++    mundo.reiniciar(semilla)
++    org = Organismo(mundo, crear_sistemas(mundo.perfil), Arquetipo(), Memoria(mundo.perfil.memoria), Azar(semilla))
++    org.ops_por_ms = 40.0
++    return org
++
++
++def claves(mundo, n=200, **k):
++    org, vistas = nacer(mundo, **k), set()
++    for _ in range(n):
++        onda = org.latir()
++        rep = onda.ev("Repertorio")["repertorio"]
++        vistas |= {a["clave"] for a in rep.carga["actos"]}
++        if not org.soma.esta_vivo or mundo.terminado():
++            break
++    return vistas
++
++
++def test_no_lee_los_rasgos_valorados():
++    arbol = ast.parse(pathlib.Path(repertorio_general.__file__).read_text(encoding="utf-8"))
++    textos = {n.value for n in ast.walk(arbol) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
++    assert not textos & {"nutritivo", "peligro", "recurso", "novedad"}
++
++
++def test_relaciones_y_ablacion():
++    vistas = claves(MundoMinimo(depredadores=0))
++    assert {"mover:pradera:volver", "mover:pradera:conocido", "mover:pradera:nuevo"} <= vistas
++    assert "mover:pradera:mismo" not in vistas and not any(c.startswith("comer:pradera") for c in vistas)
++    assert {c for c in claves(MundoMinimo(depredadores=0), sin=("relaciones",)) if c.startswith("mover")} == {"mover:pradera"}
++    assert "mover:casilla:mismo" in claves(MundoSnake(simulado=True))
++
++
++@pytest.mark.parametrize("clase", ["baya", "seta"])
++def test_coger_lo_que_no_se_coge_fracasa(clase):
++    m = MundoMinimo(depredadores=0)
++    c = next(k for k, v in m.cosas.items() if v["clase"] == clase)
++    m.pos = m.cosas[c]["pos"]
++    assert not m.ejecutar(Verbo.COGER, c, {}).exito and c in m.cosas
++
++
++def test_miedo_tras_un_mordisco():
++    m = MundoMinimo(comida=1)
++    org = nacer(m)
++    m.lobos[0]["pos"] = (m.pos[0] + 1, m.pos[1])
++    org.latir()
++    org.latir()
++    assert org.memoria.seccion("peligro").dano.get("lobo", 0.0) > 0.0
++
++
++@pytest.mark.parametrize("d1,d2,sin_efecto", [(4, 3, True), (2, 1, False)])
++def test_cansancio_con_rastro(d1, d2, sin_efecto):
++    m = MundoMinimo(comida=1)
++    org = nacer(m)
++    m.cosas = {}
++    m.pos, m._mover_lobo = (0, 4), lambda ef: None
++    firmas = []
++    for d in (d1, d2):
++        m.lobos[0]["pos"] = (d, 4)
++        onda = org.latir()
++        m.pos = (0, 4)
++        firmas.append(onda.ev("Repertorio")["repertorio"].carga)
++    assert "sube:lobo" in firmas[1]["rasgos"]
++    assert (firmas[0]["firma"] == firmas[1]["firma"]) is sin_efecto

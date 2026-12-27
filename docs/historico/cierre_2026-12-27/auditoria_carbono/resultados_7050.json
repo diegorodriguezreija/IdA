@@ -1,0 +1,46 @@
+{
+  "semilla": 7050,
+  "pradera": {
+    "vidas": 8,
+    "cortados": 0,
+    "suenos_totales": 303,
+    "suenos_r_negativa": 80,
+    "pct_suenos_r_negativa": 26.4,
+    "suenos_sin_siento_cansancio": 294,
+    "suenos_sobre_confort_60": 289,
+    "dormir_sesgo_gen15_media": 0.1805,
+    "dormir_sesgo_gen15": [
+      0.2331,
+      0.1279
+    ],
+    "mordiscos_totales": 9,
+    "mordiscos_cota_inf_sin_contacto": 0,
+    "redespertar_forzado_a_dormir_junto_lobo": 0,
+    "vidas_con_bloqueada_fantasma": 2
+  },
+  "pradera_mordiscos": {
+    "mordiscos_despierta": 9,
+    "mordiscos_despierta_aprendidos": 9,
+    "mordiscos_dormida": 0,
+    "mordiscos_dormida_aprendidos": 0,
+    "mordiscos_dormida_perdidos": 0
+  },
+  "minimo": {
+    "vidas": 18,
+    "latidos": 746,
+    "cortados": 0,
+    "despertares_ciegos_valor_0": 155,
+    "ineludible_forzado_en_alarma": 0,
+    "mordiscos_al_dormirse_perdidos": 55
+  },
+  "keycorridor_s3r2": {
+    "vidas": 18,
+    "cortados": 0,
+    "vidas_con_puerta_en_pasables": 18,
+    "cierres_de_puerta_ya_abierta": 39,
+    "pasos_td": 2704,
+    "cortes_watkins": 2123,
+    "pct_cortes_watkins": 78.5
+  },
+  "segundos": 54.36
+}
