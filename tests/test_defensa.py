@@ -440,14 +440,18 @@ def test_la_escala_del_perfil_llega_a_peligros():
 
 
 def test_crafter_fija_la_escala_de_antes():
-    """A6a no cambia la conducta: Crafter declara en su Perfil los valores que tenían las constantes."""
+    """A6a no cambia la conducta: Crafter declara en su Perfil los valores que tenían las constantes. El encargo 85
+    añade un dato físico, ``mover_golpea``, que en Crafter es falso (atacar es otro acto); el resto, los de antes."""
+    import dataclasses
+
     import pytest
 
     pytest.importorskip("crafter")
     from ida.nucleo.mundo import Escala
     from ida.mundos.crafter import MundoCrafter
 
-    assert MundoCrafter.perfil.escala == Escala()
+    assert MundoCrafter.perfil.escala.mover_golpea is False
+    assert MundoCrafter.perfil.escala == dataclasses.replace(Escala(), mover_golpea=False)
     assert MundoCrafter.perfil.escala.dano_previo == 100.0 * 2.0 / 9.0
     assert MundoCrafter.perfil.escala.reserva == 100.0 * 3.0 / 9.0
     assert MundoCrafter.perfil.escala.coste_sin_sitio == 45.0
