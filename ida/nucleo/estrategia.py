@@ -52,6 +52,13 @@ class Propuesta:
     datos: Optional[Dict[str, Any]] = None
 
 
+def merito_acumulado(estrategia: Pieza) -> float:
+    """El feedback acumulado de la estrategia, normalizado por la intensidad inicial, en [−1, 1] (decisión 23)."""
+    c = estrategia.carga
+    tramo = max(float(c["valor_inicial"]) - float(c["objetivo"]), 0.05)
+    return max(-1.0, min(1.0, float(c.get("merito", 0.0)) / tramo))
+
+
 class Definicion:
     """Una estrategia concreta: para qué impulsos sirve, cuándo es elegible y qué hace.
 
@@ -87,6 +94,11 @@ class Definicion:
         """Si se abandona por agotamiento cuando sirve a ``impulso``. Por defecto, ``agotable`` para todos (fase 3, paso 1:
         la búsqueda por necesidad de ``Explorar`` no se agota, como los planes de S3)."""
         return self.agotable
+
+    def merito(self, ctx: Any, estrategia: Pieza, estado: str) -> Optional[float]:
+        """Lo que enseña al cerrarse con ``estado``: su mérito, en [−1, 1], o None si ese cierre no enseña nada. Por
+        defecto, el feedback acumulado mientras se ejecutó (``merito_acumulado``). D24: una búsqueda lo redefine."""
+        return merito_acumulado(estrategia)
 
     def paso(self, ctx: Any, estrategia: Pieza) -> Any:
         """Fase siguiente de la máquina de estados (decisión 17). Por defecto, una sola fase."""

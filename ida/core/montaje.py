@@ -135,6 +135,10 @@ def _nucleo(org: "Organismo") -> bool:
     if distintos:
         raise ValueError(f"El Perfil pide el núcleo {perfil.nucleo!r} y los sistemas son del {distintos}: "
                          f"créalos con crear_sistemas(perfil)")
+    if perfil.nucleo == "actual" and perfil.formas_de_buscar and not any(
+            c.tipo == "Estrategia" and hasattr(c, "catalogo") and c.catalogo.get("buscar_frontera") is not None
+            for s in org.sistemas for c in s.componentes()):
+        raise ValueError("El Perfil pide las formas de buscar (D24) y S2 no las tiene: créalo con crear_sistemas(perfil)")
     return perfil.nucleo == "v2"
 
 

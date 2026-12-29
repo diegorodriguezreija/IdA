@@ -102,6 +102,9 @@ flowchart TB
         S2Reaccionar_Explorar(["Explorar"]):::general
         S2Reaccionar_Refugiarse(["Refugiarse"]):::general
         S2Reaccionar_RecordarComida(["RecordarComida"]):::general
+        S2Reaccionar_BuscarFrontera(["BuscarFrontera"]):::general
+        S2Reaccionar_BuscarRecto(["BuscarRecto"]):::general
+        S2Reaccionar_BuscarPista(["BuscarPista"]):::general
       end
     end
     subgraph S2Actuar["Actuar"]
@@ -268,6 +271,9 @@ flowchart TB
         S2Reaccionar_Explorar(["Explorar"]):::general
         S2Reaccionar_Refugiarse(["Refugiarse"]):::general
         S2Reaccionar_RecordarComida(["RecordarComida"]):::general
+        S2Reaccionar_BuscarFrontera(["BuscarFrontera"]):::general
+        S2Reaccionar_BuscarRecto(["BuscarRecto"]):::general
+        S2Reaccionar_BuscarPista(["BuscarPista"]):::general
       end
     end
     subgraph S2Actuar["Actuar"]
@@ -437,6 +443,9 @@ flowchart TB
         S2Reaccionar_Explorar(["Explorar"]):::general
         S2Reaccionar_Refugiarse(["Refugiarse"]):::general
         S2Reaccionar_RecordarComida(["RecordarComida"]):::general
+        S2Reaccionar_BuscarFrontera(["BuscarFrontera"]):::general
+        S2Reaccionar_BuscarRecto(["BuscarRecto"]):::general
+        S2Reaccionar_BuscarPista(["BuscarPista"]):::general
       end
     end
     subgraph S2Actuar["Actuar"]
@@ -632,6 +641,9 @@ flowchart TB
         S2Reaccionar_Explorar(["Explorar"]):::general
         S2Reaccionar_Refugiarse(["Refugiarse"]):::general
         S2Reaccionar_RecordarComida(["RecordarComida"]):::general
+        S2Reaccionar_BuscarFrontera(["BuscarFrontera"]):::general
+        S2Reaccionar_BuscarRecto(["BuscarRecto"]):::general
+        S2Reaccionar_BuscarPista(["BuscarPista"]):::general
       end
     end
     subgraph S2Actuar["Actuar"]
@@ -814,6 +826,9 @@ flowchart TB
         S2Reaccionar_Explorar(["Explorar"]):::general
         S2Reaccionar_Refugiarse(["Refugiarse"]):::general
         S2Reaccionar_RecordarComida(["RecordarComida"]):::general
+        S2Reaccionar_BuscarFrontera(["BuscarFrontera"]):::general
+        S2Reaccionar_BuscarRecto(["BuscarRecto"]):::general
+        S2Reaccionar_BuscarPista(["BuscarPista"]):::general
       end
     end
     subgraph S2Actuar["Actuar"]

@@ -15,11 +15,16 @@ demás, antes de ella (una sola fase por Componente). Eso solo es equivalente mi
 
 Biología: la memoria de la posición de los objetos (corteza perirrinal y parahipocampal con el hipocampo; Postma y
 colaboradores, 2008). Rasgo del arquetipo que la modula: ninguno (paso sin cambio de conducta).
+
+D24 (``Perfil.formas_de_buscar``): es además el dueño de la sección «pistas» (``pistas.py``): cada ``CADA`` latidos, despierto,
+cuenta qué terreno tiene cerca lo que sacia cada necesidad. Sin el interruptor la sección no existe y no cuenta nada.
 """
 
-from typing import Dict, Set, Tuple
+from typing import Any, Dict, Optional, Set, Tuple, cast
 
+from ida.core.memoria.pistas import SECCION, Pistas
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.mundo import Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.vocabulario import Verbo
 
@@ -31,7 +36,13 @@ class Localizacion(Componente):
     def activo(self, onda: Onda) -> bool:
         return False   # sin barridos: solo su gancho ``aprender``
 
+    def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
+        """D7 y D24: es el dueño de la sección «pistas», que solo existe con las formas de buscar."""
+        return (SECCION, Pistas()) if perfil.formas_de_buscar else None
+
     def aprender(self, ctx: Contexto) -> None:
+        if ctx.memoria.tiene_seccion(SECCION) and not ctx.soma.dormido and ctx.latido % Pistas.CADA == 0:
+            cast(Pistas, ctx.memoria.seccion_propia(SECCION, type(self).__name__)).contar(ctx)
         ubicacion = ctx.ubicacion()
         if not ubicacion:
             return

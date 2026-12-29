@@ -1,13 +1,14 @@
 """Estrategia RecordarComida para S2."""
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ida.core.memoria.memoria_episodica import MemoriaEpisodica
+from ida.core.memoria.pistas import clases_que_sacian
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Plan, Propuesta, estado_plan, paso_actual
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Relacion, Verbo
-from ida.s1.comun import SATISFACE_MIN, _hacia_pos
+from ida.s1.comun import SATISFACE_MIN, _hacia_pos, _posicion
 from ida.s1.interpretar.apetencia import Aliestesia, intensidades, satisface_de
 from ida.s1.sentir.valoracion import DESEABLE, Valoracion
 from ida.s2.comun import _peligro
@@ -29,7 +30,12 @@ class RecordarComida(Plan):
     inactivo), su destino compite con las entradas recordadas de la sección «activo» (lectura libre, D7): él, con
     v·(1 − d/alcance); ellas, con (v + (1 − v)·a)·(1 − d/alcance). Si gana una entrada, propone el lugar que más acerca a
     su posición recordada. Es la única propuesta sin nada a la vista: el lector no crea destinos por sí solo. La fuerza
-    no cambia (es umbral). Con el plan del bloque F no ordena."""
+    no cambia (es umbral). Con el plan del bloque F no ordena.
+
+    D24 (``Perfil.volver_a_lo_visto``): antes de lo anterior, con la necesidad de ``impulso`` ≥ 0,35 y sin peligro, vuelve
+    al sitio visto más cercano de una clase que satisface ESA necesidad, por todo el mapa local del cuerpo
+    (``Cuerpo.ir_a_lo_visto``); sin ruta conocida, al lugar que más acerca al más próximo. Una clase, muchos sitios: ``donde``
+    solo guarda el último. Con el plan del bloque F no actúa."""
 
     nombre = "recordar_comida"
     rasgo = "nutritivo"
@@ -86,9 +92,48 @@ class RecordarComida(Plan):
         return lugar if lugar is not None and lugar.rasgo("peligro") < 0.6 else puerta
 
     @staticmethod
+    def _volver(ctx: Contexto, impulso: str) -> Optional[Tuple[Pieza, float, str]]:
+        """D24: (lugar, arousal, clase) hacia lo visto que satisface la necesidad de ``impulso``, o None. Se calcula una vez
+        por latido e impulso: lo preguntan varias estrategias."""
+        clave = f"volver_a_lo_visto:{ctx.latido}:{impulso}"
+        if clave not in ctx.extra:
+            ctx.extra[clave] = RecordarComida._calcular_vuelta(ctx, impulso)
+        return cast(Optional[Tuple[Pieza, float, str]], ctx.extra[clave])
+
+    @staticmethod
+    def _calcular_vuelta(ctx: Contexto, impulso: str) -> Optional[Tuple[Pieza, float, str]]:
+        if not any(n.nombre == impulso and n.rasgo == RecordarComida.rasgo for n in ctx.perfil.necesidades):
+            return None
+        u = intensidades(ctx).get(impulso, 0.0)
+        if u < 0.35 or _peligro(ctx) >= 0.4:
+            return None
+        sacian = clases_que_sacian(ctx, impulso)
+        if not sacian or any(o.clase in sacian for o in objetos(ctx)):
+            return None
+        ruta = ctx.espacio.ir_a_lo_visto(ctx, sacian)
+        if ruta is not None:
+            lugar = next((x for x in lugares(ctx) if x.id == ruta[0] and x.rasgo("peligro") < 0.6), None)
+            if lugar is not None:
+                return lugar, acotar(0.25 + 0.45 * u * sacian[ruta[1]]), ruta[1]
+        cerca = ctx.espacio.lo_visto_mas_cerca(ctx, sacian)   # sin ruta conocida: el lugar que más acerque
+        if cerca is None:
+            return None
+        meta, clase = cerca
+        lugar = _hacia_pos(ctx, meta)
+        if lugar is None or lugar.rasgo("peligro") >= 0.6:
+            return None
+        antes = ctx.espacio.distancia(ctx.espacio.posicion(ctx.ubicacion()), meta)
+        despues = ctx.espacio.distancia(_posicion(ctx, lugar.id), meta)
+        if antes is None or despues is None or despues >= antes:
+            return None
+        return lugar, acotar(0.25 + 0.45 * u * sacian[clase]), clase
+
+    @staticmethod
     def _plan(ctx: Contexto, impulso: str = "") -> Optional[Tuple[Pieza, float, str]]:
         if not ctx.con_experiencia or not ctx.memoria.activa:
             return None
+        if ctx.perfil.volver_a_lo_visto and (vuelta := RecordarComida._volver(ctx, impulso)) is not None:
+            return vuelta
         por_nec = RecordarComida._por_necesidad(ctx, impulso)
         hambre = intensidades(ctx).get(impulso, ctx.soma.hambre()) if por_nec else ctx.soma.hambre()
         hay_vista = (

@@ -632,6 +632,45 @@ analogo = { es = "Memoria espacial del alimento: la ruta del hipocampo hacia don
 descripcion = { es = "Con hambre y sin comida a la vista, ir por la ruta del mapa a donde se vio algo que se cree nutritivo; si no está, lo olvida.", en = "When hungry with no food in sight, follow the map's route to where something believed nutritious was seen; if it is gone, forget it." }
 
 [[componente]]
+nombre = "BuscarFrontera"
+tipo = "estrategia"
+clase = "general"
+destino = "S2.Reaccionar"
+hoy = "S2.Reaccionar"
+hoy_en = []
+paso = "88"
+decision = "D24"
+nota = "ida/s2/reaccionar/estrategias/buscar.py; solo se monta con Perfil.formas_de_buscar, apagado en todos los mundos"
+analogo = { es = "Búsqueda de información hacia lo que falta por ver: hipocampo y corteza prefrontal (análogo aproximado)", en = "Information seeking towards what is still unseen: hippocampus and prefrontal cortex (approximate analogue)" }
+descripcion = { es = "Cuando una necesidad aprieta y no hay nada a la vista ni recordado que la sacie, ir al borde más cercano de lo que ya ha visto.", en = "When a need presses and nothing in sight or remembered would meet it, go to the nearest edge of what it has already seen." }
+
+[[componente]]
+nombre = "BuscarRecto"
+tipo = "estrategia"
+clase = "general"
+destino = "S2.Reaccionar"
+hoy = "S2.Reaccionar"
+hoy_en = []
+paso = "88"
+decision = "D24"
+nota = "ida/s2/reaccionar/estrategias/buscar.py; la geometría del rumbo es del cuerpo (Cuerpo.seguir_rumbo)"
+analogo = { es = "Desplazamiento en línea recta de los animales que buscan sin pistas: células de dirección de la cabeza e integración de trayectoria (análogo aproximado)", en = "Straight-line travel of animals searching without cues: head direction cells and path integration (approximate analogue)" }
+descripcion = { es = "Buscar en línea recta: mantiene el rumbo, rodea los obstáculos y, si no puede, elige otro rumbo.", en = "Search in a straight line: keeps its heading, goes around obstacles and, if it cannot, picks another heading." }
+
+[[componente]]
+nombre = "BuscarPista"
+tipo = "estrategia"
+clase = "general"
+destino = "S2.Reaccionar"
+hoy = "S2.Reaccionar"
+hoy_en = []
+paso = "88"
+decision = "D24"
+nota = "ida/s2/reaccionar/estrategias/buscar.py; lee la sección «pistas» (dueño: Localizacion), que se hereda"
+analogo = { es = "Aprendizaje de los indicios del contexto que predicen el alimento: hipocampo y amígdala basolateral", en = "Learning of contextual cues that predict food: hippocampus and basolateral amygdala" }
+descripcion = { es = "Buscar hacia el tipo de terreno que suele estar cerca de lo que sacia esa necesidad, según lo que han visto ella y sus antepasados.", en = "Search towards the kind of terrain usually found near what meets that need, from what it and its ancestors have seen." }
+
+[[componente]]
 nombre = "Comunicacion"
 tipo = "componente"
 clase = "general"

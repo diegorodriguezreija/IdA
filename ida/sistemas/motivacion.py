@@ -88,6 +88,12 @@ def algo_con_valor_a_la_vista(ctx: Contexto, impulso: str, rasgo: str) -> bool:
     return False
 
 
+def algo_que_sacia_a_la_vista(ctx: Contexto, impulso: str, rasgo: str) -> bool:
+    """D24: si se percibe algo que se sabe que satisface la necesidad de ``impulso`` (``valor_para`` ≥ 0,3, peligro < 0,3).
+    A diferencia de ``algo_con_valor_a_la_vista``, lo no probado no cuenta (no se sabe si sacia) y lo que se mueve sí."""
+    return any(o.rasgo("peligro") < 0.3 and valor_para(ctx, o, impulso, rasgo) >= 0.3 for o in objetos(ctx))
+
+
 def anotar_cara(ctx: Contexto, cara: str, impulso: str, **datos: Any) -> None:
     """Contador de la fase 3, paso 1: qué cara propuso en este latido, para qué impulso, con qué peligro presente y lo que
     añada quien llama (``recordado``). Lo leen los lanzadores en ``onda.notas["caras"]``; no cambia la conducta."""

@@ -6,6 +6,7 @@ from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
+from ida.s1.interpretar.apetencia import intensidades
 from ida.s2.comun import CANSANCIO, SEGURIDAD, _peligro
 from ida.sistemas.piezas import lugares
 
@@ -13,7 +14,11 @@ from ida.sistemas.piezas import lugares
 class Refugiarse(Definicion):
     """Cansancio y Seguridad (antes ``Hogar``): el refugio que se valora, el hogar recordado. Volver a
     él con cansancio o peligro (≥ 0,4), por la vista o por la ruta del hipocampo, y descansar allí;
-    con mucho cansancio y en calma también se descansa sin hogar (decisión 10)."""
+    con mucho cansancio y en calma también se descansa sin hogar (decisión 10).
+
+    D24 (``Perfil.no_acostarse_con_necesidad``): no se acuesta si otra necesidad que algo del mundo satisface (con
+    ``rasgo``) tiene más déficit que el cansancio. El sueño ineludible del Core no pasa por aquí y no cambia. Biología: el
+    hambre retrasa el sueño (orexina; Yamanaka y colaboradores, 2003)."""
 
     nombre = "refugiarse"
     impulsos = (CANSANCIO, SEGURIDAD)
@@ -40,7 +45,16 @@ class Refugiarse(Definicion):
 
     def _descansar(self, ctx: Contexto, impulso: str) -> bool:
         peligro, cansancio, hogar, aqui = self._estado(ctx)
-        return impulso == CANSANCIO and cansancio >= 0.6 and peligro < 0.3 and (hogar is None or hogar == aqui or cansancio >= 0.85)
+        if not (impulso == CANSANCIO and cansancio >= 0.6 and peligro < 0.3 and (hogar is None or hogar == aqui or cansancio >= 0.85)):
+            return False
+        return not (ctx.perfil.no_acostarse_con_necesidad and self._otra_aprieta_mas(ctx))
+
+    @staticmethod
+    def _otra_aprieta_mas(ctx: Contexto) -> bool:
+        """D24: si una necesidad con ``rasgo`` tiene más déficit que el cansancio (los dos, de la interocepción)."""
+        deficit = intensidades(ctx)
+        cansancio = deficit.get(CANSANCIO, 0.0)
+        return any(n.rasgo and deficit.get(n.nombre, 0.0) > cansancio for n in ctx.perfil.necesidades)
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
         return ctx.perfil.duerme and (self._descansar(ctx, impulso) or self._puerta(ctx) is not None)

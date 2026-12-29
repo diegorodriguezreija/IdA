@@ -15,7 +15,7 @@ El espacio (D10, C1): ``Cuadricula`` implementa la interfaz espacial de ``Cuerpo
 vista). ``radio_prueba``: hasta qué desplazamiento se prueba una acción con requisito de cercanía antes de caminar.
 """
 
-from typing import Any, Dict, Hashable, List, Optional, Set, Tuple
+from typing import Any, Collection, Dict, Hashable, List, Optional, Set, Tuple
 
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.mundo import Cuerpo, Motor, Perfil
@@ -32,7 +32,14 @@ from ida.cuerpos.cuadricula.geometria import (
     entorno,
     pos_de,
 )
-from ida.cuerpos.cuadricula.mapa import ir_a_la_frontera, ir_por_el_mapa
+from ida.cuerpos.cuadricula.mapa import (
+    entorno_visto,
+    ir_a_la_frontera,
+    ir_a_lo_visto,
+    ir_por_el_mapa,
+    lo_visto_mas_cerca,
+    seguir_rumbo,
+)
 from ida.cuerpos.cuadricula.core.actuar.modelo_directo import ModeloDirecto
 from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
@@ -163,9 +170,21 @@ class Cuadricula(Cuerpo):
         frontera de lo visto (``mapa.ir_a_la_frontera``), o None."""
         sigue = self.paso_que_persiste(ctx)   # paso 0c, iteración 2: solo en el modo cambiante
         ruta = ir_a_la_frontera(ctx, pos_de(sigue) if sigue is not None else None)
-        if ruta is None:
-            return None
-        primero = ruta[0]
+        return self._lugar_en(ctx, ruta[0]) if ruta is not None else None
+
+    # --- D24 (encargo 88): volver a lo visto y formas de buscar ---
+    lo_visto_mas_cerca = staticmethod(lo_visto_mas_cerca)
+    seguir_rumbo = staticmethod(seguir_rumbo)
+    entorno_visto = staticmethod(entorno_visto)
+
+    def ir_a_lo_visto(self, ctx: Contexto, clases: Collection[str], borde: bool = False) -> Optional[Tuple[str, str]]:
+        ruta = ir_a_lo_visto(ctx, clases, borde)
+        lugar = self._lugar_en(ctx, ruta[0]) if ruta is not None else None
+        return (lugar, ruta[2]) if ruta is not None and lugar is not None else None
+
+    @staticmethod
+    def _lugar_en(ctx: Contexto, primero: Tuple[int, int]) -> Optional[str]:
+        """El id del lugar a la vista en la casilla ``primero``, o None."""
         for p in ctx.onda.ev("Exterocepcion").values():
             pos = p.carga.get("datos", {}).get("pos")
             if p.rasgo("lugar") >= 0.5 and isinstance(pos, (list, tuple)) and len(pos) == 2 and (int(pos[0]), int(pos[1])) == primero:
