@@ -1,0 +1,110 @@
+{
+ "puerta": "D",
+ "mundo": "crafter",
+ "semilla": 7089,
+ "linajes": 16,
+ "vidas": 10,
+ "desde": 6,
+ "commits": [
+  "aabda600c04d321ebfed6bed099051bf4f56b75a"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "v1": 310.0,
+  "mejoras": 294.1
+ },
+ "dif_pasos": -15.9,
+ "ic95_dif_pasos": [
+  -46.39,
+  13.2
+ ],
+ "linajes_que_mejoran": 9,
+ "estrategias_por_100_pasos_v1": {
+  "S1:proteger": 44.4,
+  "S3:perseguir_metas": 29.5,
+  "S1:huir": 17.8,
+  "S1:sobresalto": 10.2,
+  "S1:alimentarse": 8.9,
+  "S2:explorar": 4.8,
+  "S1:afrontar": 3.2,
+  "S2:refugiarse": 1.7,
+  "S2:recordar_comida": 1.3,
+  "S1:quieto_o_huir": 1.0
+ },
+ "logros_%_v1": {
+  "collect_wood": 90,
+  "collect_drink": 89,
+  "place_table": 81,
+  "eat_cow": 78,
+  "make_wood_pickaxe": 72,
+  "collect_stone": 64,
+  "place_stone": 61,
+  "collect_sapling": 61,
+  "place_plant": 61,
+  "make_wood_sword": 54,
+  "place_furnace": 36,
+  "defeat_zombie": 35,
+  "make_stone_pickaxe": 30,
+  "wake_up": 29,
+  "collect_coal": 25,
+  "make_stone_sword": 24,
+  "defeat_skeleton": 11,
+  "collect_iron": 2,
+  "make_iron_pickaxe": 1,
+  "make_iron_sword": 1
+ },
+ "estrategias_por_100_pasos_mejoras": {
+  "S1:proteger": 46.7,
+  "S3:perseguir_metas": 31.3,
+  "S1:huir": 18.5,
+  "S1:sobresalto": 10.3,
+  "S1:alimentarse": 8.5,
+  "S2:explorar": 4.7,
+  "S1:afrontar": 2.7,
+  "S2:refugiarse": 1.6,
+  "S2:recordar_comida": 1.0,
+  "S1:quieto_o_huir": 0.6
+ },
+ "logros_%_mejoras": {
+  "collect_wood": 90,
+  "collect_drink": 88,
+  "place_table": 82,
+  "eat_cow": 78,
+  "make_wood_pickaxe": 72,
+  "collect_stone": 64,
+  "place_stone": 60,
+  "collect_sapling": 60,
+  "place_plant": 59,
+  "make_wood_sword": 54,
+  "defeat_zombie": 38,
+  "place_furnace": 36,
+  "make_stone_pickaxe": 29,
+  "wake_up": 24,
+  "make_stone_sword": 24,
+  "collect_coal": 22,
+  "defeat_skeleton": 10,
+  "collect_iron": 4,
+  "make_iron_pickaxe": 1,
+  "make_iron_sword": 1
+ },
+ "score": {
+  "v1": 21.52,
+  "mejoras": 21.38
+ },
+ "ic95_score": {
+  "v1": [
+   17.34,
+   24.77
+  ],
+  "mejoras": [
+   17.52,
+   24.56
+  ]
+ },
+ "dif_score": -0.14,
+ "ic95_dif_score": [
+  -1.04,
+  0.89
+ ],
+ "pasa": true
+}
