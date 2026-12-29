@@ -109,7 +109,7 @@ def _ctx(impulso: str = "hambre", recordadas: Optional[Dict[str, Tuple[str, Tupl
     cuerpo = Cuadricula(max_sinergia=3, locomocion="giro", primitivas=GIRO)
     perfil = SimpleNamespace(escala=SimpleNamespace(alcance_gradiente=16.0), rasgos_declarados=(),
                              necesidades=[Necesidad("hambre", ("comida",), 95, "nutritivo")],
-                             mecanismos=SimpleNamespace(evocacion=False, plan=False))
+                             mecanismos=SimpleNamespace(evocacion=False, plan=False), volver_a_lo_visto=False)
     ctx = SimpleNamespace(onda=onda, memoria=mem, espacio=cuerpo, cuerpo=cuerpo, perfil=perfil, latido=10,
                           con_experiencia=plan_rc, verbos=[Verbo.MOVER, Verbo.COMER], extra={},
                           soma=SimpleNamespace(hambre=lambda: hambre), ubicacion=lambda: f"celda_{AQUI[0]}_{AQUI[1]}")

@@ -39,12 +39,19 @@ class Explorar(Definicion):
     depende de la calma: en cada latido propone, con probabilidad u, ir hacia el mismo destino de la exploración (la
     frontera de lo visto, o el lugar más nuevo), con la fuerza de la fase ``BUSCAR`` de ``Alimentarse``. Por necesidad no
     se agota (``agotable_para``): sin la alternancia de 10 en 10 latidos. La actividad del animal privado (Richter, 1922;
-    Campbell y Sheffield, 1953) que se amplía con la necesidad. Ablación: ``BUSCAR_POR_NECESIDAD`` = False."""
+    Campbell y Sheffield, 1953) que se amplía con la necesidad. Ablación: ``BUSCAR_POR_NECESIDAD`` = False.
+
+    D24: con ``Perfil.buscar_siempre`` propone en cada latido, sin sorteo; con ``Perfil.formas_de_buscar``, las necesidades
+    las sirven las estrategias de ``buscar.py`` y esta solo sirve a la exploración (``por_necesidad`` = False)."""
 
     nombre = "explorar"
     impulsos = (EXPLORACION,)
     prioridad = 10
     BUSCAR_POR_NECESIDAD = True   # fase 3, paso 1 (False: la ablación de la cara ii en los mundos que dejan esperar)
+
+    def __init__(self, por_necesidad: bool = True) -> None:
+        if not por_necesidad:
+            self.BUSCAR_POR_NECESIDAD = False
 
     @staticmethod
     def _calma(ctx: Contexto) -> bool:
@@ -87,17 +94,24 @@ class Explorar(Definicion):
         imp = ctx.onda.ef("Impulso").get(impulso)
         return RecordarComida().elegible(ctx, impulso, float(imp.carga["intensidad"]) if imp is not None else 0.0)
 
-    def _por_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[str, float]]:
-        """(rasgo, u) si este latido busca por la necesidad de ``impulso``; si no, None."""
-        if not self.BUSCAR_POR_NECESIDAD or impulso == EXPLORACION or Verbo.ESPERAR not in ctx.verbos:
+    @classmethod
+    def urgencia_de_buscar(cls, ctx: Contexto, impulso: str) -> Optional[Tuple[str, float]]:
+        """(rasgo, u) si hay que buscar por la necesidad de ``impulso``: aprieta, sin peligro, sin nada con valor a la vista
+        y sin nada recordado a donde ir; si no, None. No mira si hay a dónde ir."""
+        if impulso == EXPLORACION or Verbo.ESPERAR not in ctx.verbos:
             return None
         urgente = necesidad_urgente(ctx, impulso)
         if urgente is None or peligro_presente(ctx) >= CALMA_PELIGRO:
             return None
         rasgo, _ = urgente
-        if algo_con_valor_a_la_vista(ctx, impulso, rasgo) or self.recordado(ctx, impulso, rasgo):
+        if algo_con_valor_a_la_vista(ctx, impulso, rasgo) or cls.recordado(ctx, impulso, rasgo):
             return None
-        return urgente if self._nuevo(ctx) is not None else None
+        return urgente
+
+    def _por_necesidad(self, ctx: Contexto, impulso: str) -> Optional[Tuple[str, float]]:
+        """(rasgo, u) si este latido busca por la necesidad de ``impulso``; si no, None."""
+        urgente = self.urgencia_de_buscar(ctx, impulso) if self.BUSCAR_POR_NECESIDAD else None
+        return urgente if urgente is not None and self._nuevo(ctx) is not None else None
 
     def agotable_para(self, impulso: str) -> bool:
         return impulso == EXPLORACION or not self.BUSCAR_POR_NECESIDAD
@@ -112,7 +126,7 @@ class Explorar(Definicion):
         if impulso != EXPLORACION:
             urgente = self._por_necesidad(ctx, impulso)
             nuevo = self._nuevo(ctx) if urgente is not None else None
-            if urgente is None or nuevo is None or not ctx.azar.probabilidad(urgente[1]):
+            if urgente is None or nuevo is None or not (ctx.perfil.buscar_siempre or ctx.azar.probabilidad(urgente[1])):
                 return []
             anotar_cara(ctx, "ii_a", impulso, recordado=self.recordado(ctx, impulso, urgente[0]))
             ganas = 0.25 + 0.75 * urgente[1]

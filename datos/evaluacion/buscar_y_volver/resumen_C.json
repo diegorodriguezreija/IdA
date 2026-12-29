@@ -1,0 +1,58 @@
+{
+ "puerta": "C",
+ "mundo": "pradera",
+ "semilla": 7088,
+ "linajes": 24,
+ "vidas": 16,
+ "desde": 9,
+ "commits": [
+  "aabda600c04d321ebfed6bed099051bf4f56b75a"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "v1": 768.4,
+  "mejoras": 1227.1
+ },
+ "dif_pasos": 458.8,
+ "ic95_dif_pasos": [
+  313.92,
+  605.43
+ ],
+ "linajes_que_mejoran": 20,
+ "estrategias_por_100_pasos_v1": {
+  "S2:explorar": 39.8,
+  "S1:alimentarse": 14.2,
+  "S2:recordar_comida": 3.6,
+  "S1:huir": 3.5,
+  "S1:sobresalto": 0.7,
+  "S1:quieto_o_huir": 0.5,
+  "S2:refugiarse": 0.3
+ },
+ "causas_v1": {
+  "sed": 98,
+  "hambre": 44,
+  "lobo": 29,
+  "None": 20,
+  "agotamiento": 1
+ },
+ "estrategias_por_100_pasos_mejoras": {
+  "S2:explorar": 28.9,
+  "S1:alimentarse": 17.1,
+  "S2:recordar_comida": 5.5,
+  "S1:huir": 4.3,
+  "S2:buscar_frontera": 3.6,
+  "S2:buscar_recto": 2.6,
+  "S1:sobresalto": 0.9,
+  "S1:quieto_o_huir": 0.7,
+  "S2:buscar_pista": 0.4,
+  "S2:refugiarse": 0.3
+ },
+ "causas_mejoras": {
+  "hambre": 51,
+  "sed": 49,
+  "lobo": 49,
+  "None": 40,
+  "agotamiento": 3
+ },
+ "pasa": true
+}

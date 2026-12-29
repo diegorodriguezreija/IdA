@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 86 · **en su destino:** 79 · **pendientes:** 7 (V2: 7)
+**Total:** 89 · **en su destino:** 79 · **pendientes:** 10 (88: 3, V2: 7)
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -117,6 +117,9 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Explorar` | estrategia | general | ✓ |  | previo |  |
 | `Refugiarse` | estrategia | general | ✓ |  | previo |  |
 | `RecordarComida` | estrategia | general | ✓ |  | previo |  |
+| `BuscarFrontera` | estrategia | general | S2.Reaccionar · en  | 88 | D24 | ida/s2/reaccionar/estrategias/buscar.py; solo se monta con Perfil.formas_de_buscar, apagado en todos los mundos |
+| `BuscarRecto` | estrategia | general | S2.Reaccionar · en  | 88 | D24 | ida/s2/reaccionar/estrategias/buscar.py; la geometría del rumbo es del cuerpo (Cuerpo.seguir_rumbo) |
+| `BuscarPista` | estrategia | general | S2.Reaccionar · en  | 88 | D24 | ida/s2/reaccionar/estrategias/buscar.py; lee la sección «pistas» (dueño: Localizacion), que se hereda |
 | `ValorLlevado` | componente | general | S2.Reaccionar · en  | V2 | D23 | ida/s2/reaccionar/valor_llevado.py: con el núcleo v2, una pieza ValorActo con el valor de cada acto por lo que se lleva, más la novedad (0,5 · apertura / √(1 + veces)) y menos el cansancio de lo inútil (0,15 por unidad) |
 
 ## S2 · Actuar

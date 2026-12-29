@@ -11,7 +11,7 @@ a través de su registro (``registro()``), declarado como tal.
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Dict, Hashable, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Any, Collection, Dict, Hashable, List, Optional, Set, Tuple
 
 from ida.nucleo.vocabulario import RASGOS, Verbo
 
@@ -111,6 +111,26 @@ class Cuerpo:
         """Paso 4 (B2, exploración hacia la frontera), si el cuerpo la ofrece: el id del lugar a la vista que inicia la ruta
         hacia el lugar conocido más cercano que linda con lo no visto, o None. Por defecto None: se explora como antes."""
         return None
+
+    # --- D24 (encargo 88): volver a lo visto y formas de buscar, si el cuerpo tiene un mapa ---
+    def ir_a_lo_visto(self, ctx: "Contexto", clases: Collection[str], borde: bool = False) -> Optional[Tuple[str, str]]:
+        """(id del lugar a la vista que inicia la ruta, clase) hacia el sitio visto más cercano, por el camino conocido, de
+        una de ``clases``. Con ``borde``, solo cuentan los que lindan con lo no visto. None si no hay ruta."""
+        return None
+
+    def lo_visto_mas_cerca(self, ctx: "Contexto", clases: Collection[str]) -> Optional[Tuple[Any, str]]:
+        """(posición, clase) del sitio visto de una de ``clases`` a menos distancia, haya o no camino conocido, o None."""
+        return None
+
+    def seguir_rumbo(self, ctx: "Contexto", estado: Optional[Dict[str, Any]], lugares: List[Any]) -> Optional[Dict[str, Any]]:
+        """Avanzar manteniendo un rumbo y rodeando lo que estorba, solo por ``lugares`` (piezas). ``estado`` es el que
+        devolvió en el latido anterior (None o ``{"usados": [...]}`` al empezar); el nuevo lleva en ``lugar`` el id del paso
+        siguiente. None si no hay por dónde. El estado es del cuerpo: quien llama solo lo guarda y lee ``lugar`` y ``usados``."""
+        return None
+
+    def entorno_visto(self, ctx: "Contexto", radio: int) -> Dict[Any, str]:
+        """Posición -> clase de lo visto a ``radio`` o menos del cuerpo (en cada eje), o vacío si el cuerpo no tiene mapa."""
+        return {}
 
     def paso_que_persiste(self, ctx: "Contexto") -> Optional[str]:
         """Fase 2, paso 0c (persistencia de la elección): el id del lugar elegido en el latido anterior que el cuerpo pide
@@ -327,6 +347,11 @@ class Perfil:
     # (``ABLACIONES_V2``). Ningún mundo cambia de núcleo hasta que el nuevo iguale ahí al actual.
     nucleo: str = "actual"
     nucleo_sin: Tuple[str, ...] = ()
+    # D24 (encargo 88): cuatro mejoras del núcleo actual, cada una con su interruptor. Apagadas, la conducta de siempre.
+    volver_a_lo_visto: bool = False           # RecordarComida: a lo visto más cercano que satisface la necesidad, por el mapa local
+    buscar_siempre: bool = False              # la búsqueda por necesidad propone en cada latido, sin sorteo
+    no_acostarse_con_necesidad: bool = False  # Refugiarse: no se acuesta con otra necesidad de más déficit que el cansancio
+    formas_de_buscar: bool = False            # S2: BuscarFrontera, BuscarRecto y BuscarPista en vez de Explorar por necesidad
 
 
 NUCLEOS = ("actual", "v2")   # D23

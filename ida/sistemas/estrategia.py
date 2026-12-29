@@ -192,9 +192,10 @@ class Estrategia(Componente):
     def _cerrar(self, ctx: Contexto, p: Pieza, estado: str) -> None:
         c = p.carga
         if ctx.con_experiencia and not c["reflejo"]:
-            clave = (c["impulso"], c["nombre"])
-            v = self.valor.get(clave, self.VALOR_INICIAL)
-            tramo = max(float(c["valor_inicial"]) - float(c["objetivo"]), 0.05)
-            merito = max(-1.0, min(1.0, float(c.get("merito", 0.0)) / tramo))
-            self.valor[clave] = v + self.TASA * float(c["valor_inicial"]) * (merito - v)
+            definicion = self.catalogo.get(c["nombre"])
+            merito = definicion.merito(ctx, p, estado) if definicion is not None else est.merito_acumulado(p)
+            if merito is not None:      # None: este cierre no enseña (D24, una búsqueda interrumpida)
+                clave = (c["impulso"], c["nombre"])
+                v = self.valor.get(clave, self.VALOR_INICIAL)
+                self.valor[clave] = v + self.TASA * float(c["valor_inicial"]) * (merito - v)
         ctx.onda.cerrar(p, estado, self)
