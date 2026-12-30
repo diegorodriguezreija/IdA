@@ -68,7 +68,7 @@ class Organismo:
         self.con_experiencia = con_experiencia
         self.biblioteca = biblioteca
         self.soma = Soma(vitales_propios=tuple(VITALES) if self.perfil.vitales_propios else (),
-                         dopamina_tonica=self.perfil.ritmo_esperado_estrategia)
+                         dopamina_tonica=self.perfil.ritmo_esperado_estrategia, cansancio_de_descanso=self.perfil.cansancio_de_descanso)
         self.ops_por_ms: Optional[float] = None   # plazo lógico de la guillotina (``Onda``); None = reloj
 
         montar(self)   # al nacer: registro del mundo, opcionales, cuerpo, comprobaciones y secciones de memoria (D3, D7)
@@ -172,7 +172,7 @@ class Organismo:
                 onda.motivo_guillotina = str(exc)
                 self.contadores["guillotinas"] += 1
             soma.aprender_ritmo(float(ejecutada.carga["progreso"]) - progreso_antes if ejecutada is not None else 0.0)
-            if Verbo.DORMIR in self.verbos and self.perfil.duerme and soma.sueño_ineludible:
+            if Verbo.DORMIR in self.verbos and self.perfil.duerme and ctx.sueño_ineludible:
                 self._candidato_core(ctx, Verbo.DORMIR, "agotamiento: sueño ineludible", ineludible=True)
         onda.notas["ms_cognicion"] = round(onda.ms_transcurridos(), 2)
 

@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.nucleo.azar import Azar
 from ida.nucleo.linaje import Arquetipo
-from ida.nucleo.memoria import Memoria
+from ida.nucleo.memoria import Memoria, susto_de
 from ida.nucleo.mundo import SIN_ESPACIO, Cuerpo, Observacion, Perfil
 from ida.nucleo.onda import Onda
 from ida.nucleo.pieza import Pieza
@@ -95,6 +95,15 @@ class Contexto:
         Observación)."""
         yo = self.onda.ev("Propiocepcion").get("yo")
         return str(yo.carga.get("ubicacion") or "") if yo is not None else ""
+
+    @property
+    def sueño_ineludible(self) -> bool:
+        """Si el cuerpo agotado se duerme ya (``Soma.sueño_ineludible``). D26: un susto reciente lo retrasa, salvo con poca
+        vitalidad (``Susto.quita_el_sueño``)."""
+        if not self.soma.sueño_ineludible:
+            return False
+        susto = susto_de(self.memoria)
+        return susto is None or not susto.quita_el_sueño(self.latido, self.soma.vitalidad)
 
 
 class Componente:

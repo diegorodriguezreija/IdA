@@ -4,8 +4,10 @@ from typing import Optional, Tuple
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
+from ida.nucleo.memoria.susto import susto_de
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
+from ida.s1.comun import _posicion
 from ida.s1.interpretar.apetencia import intensidades
 from ida.s2.comun import CANSANCIO, SEGURIDAD, _peligro
 from ida.sistemas.piezas import lugares
@@ -18,7 +20,13 @@ class Refugiarse(Definicion):
 
     D24 (``Perfil.no_acostarse_con_necesidad``): no se acuesta si otra necesidad que algo del mundo satisface (con
     ``rasgo``) tiene más déficit que el cansancio. El sueño ineludible del Core no pasa por aquí y no cambia. Biología: el
-    hambre retrasa el sueño (orexina; Yamanaka y colaboradores, 2003)."""
+    hambre retrasa el sueño (orexina; Yamanaka y colaboradores, 2003).
+
+    D26 (``Perfil.dormir_a_salvo``): con el recuerdo del último susto (sección «susto», de ``Supervivencia``),
+    - a salvo (ni reciente ni cercano, y sin peligro) se acuesta ya con cansancio ≥ 0,4 (``_a_salvo``);
+    - si quiere dormir y el susto es reciente o su sitio está cerca, antes se aleja de allí (paso «apartarse», ``_salida``);
+      si ningún paso lo aleja, no se aparta;
+    - con un susto reciente no se acuesta, salvo con poca vitalidad (``Susto.quita_el_sueño``)."""
 
     nombre = "refugiarse"
     impulsos = (CANSANCIO, SEGURIDAD)
@@ -44,6 +52,46 @@ class Refugiarse(Definicion):
         return puerta
 
     def _descansar(self, ctx: Contexto, impulso: str) -> bool:
+        susto = susto_de(ctx.memoria)
+        if susto is None:
+            return self._con_sueño(ctx, impulso)
+        if susto.quita_el_sueño(ctx.latido, ctx.soma.vitalidad):
+            return False
+        return self._a_salvo(ctx, impulso) or (self._con_sueño(ctx, impulso) and self._salida(ctx) is None)
+
+    def _a_salvo(self, ctx: Contexto, impulso: str) -> bool:
+        """D26: cansancio ≥ 0,4 sin peligro y sin un susto reciente ni cercano. Con hogar, solo en él, como siempre."""
+        susto = susto_de(ctx.memoria)
+        peligro, cansancio, hogar, aqui = self._estado(ctx)
+        if susto is None or impulso != CANSANCIO or cansancio < 0.4 or peligro >= 0.3 or hogar not in (None, aqui):
+            return False
+        if susto.reciente(ctx.latido) or susto.cerca(ctx.espacio, ctx.espacio.posicion(aqui)):
+            return False
+        return not (ctx.perfil.no_acostarse_con_necesidad and self._otra_aprieta_mas(ctx))
+
+    @staticmethod
+    def _salida(ctx: Contexto) -> Optional[Pieza]:
+        """D26: con un susto reciente o cercano, el lugar contiguo y sin peligro que más aleja de su sitio, o None."""
+        susto, espacio = susto_de(ctx.memoria), ctx.espacio
+        aqui = espacio.posicion(ctx.ubicacion())
+        if susto is None or aqui is None or susto.lugar is None:
+            return None
+        if not (susto.reciente(ctx.latido) or susto.cerca(espacio, aqui)):
+            return None
+        mejor, lejos = None, espacio.distancia(aqui, susto.lugar)
+        for lugar in lugares(ctx):
+            pos = _posicion(ctx, lugar.id)
+            if pos is None or lugar.rasgo("peligro") >= 0.5 or espacio.distancia(aqui, pos) != 1:
+                continue
+            d = espacio.distancia(pos, susto.lugar)
+            if d is not None and lejos is not None and d > lejos:
+                mejor, lejos = lugar, d
+        return mejor
+
+    def _apartarse(self, ctx: Contexto, impulso: str) -> bool:
+        return self._salida(ctx) is not None and self._con_sueño(ctx, impulso)
+
+    def _con_sueño(self, ctx: Contexto, impulso: str) -> bool:
         peligro, cansancio, hogar, aqui = self._estado(ctx)
         if not (impulso == CANSANCIO and cansancio >= 0.6 and peligro < 0.3 and (hogar is None or hogar == aqui or cansancio >= 0.85)):
             return False
@@ -57,9 +105,11 @@ class Refugiarse(Definicion):
         return any(n.rasgo and deficit.get(n.nombre, 0.0) > cansancio for n in ctx.perfil.necesidades)
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
-        return ctx.perfil.duerme and (self._descansar(ctx, impulso) or self._puerta(ctx) is not None)
+        return ctx.perfil.duerme and (self._apartarse(ctx, impulso) or self._descansar(ctx, impulso) or self._puerta(ctx) is not None)
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
+        if self._apartarse(ctx, estrategia.carga["impulso"]):
+            return "apartarse"
         return "descansar" if self._descansar(ctx, estrategia.carga["impulso"]) else "volver"
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
@@ -67,6 +117,11 @@ class Refugiarse(Definicion):
         if estrategia.carga.get("paso") == "descansar":
             return Propuesta(Verbo.DORMIR, aqui, acotar(0.4 + 0.5 * cansancio), 0.8,
                              "cansancio: dormir" + (" en el hogar" if hogar == aqui else ""))
+        if estrategia.carga.get("paso") == "apartarse":
+            salida = self._salida(ctx)
+            if salida is None:
+                return None
+            return Propuesta(Verbo.MOVER, salida.id, acotar(0.4 + 0.5 * cansancio), 0.8, "alejarse antes de dormir", clase=salida.clase)
         puerta = self._puerta(ctx)
         if puerta is None:
             return None

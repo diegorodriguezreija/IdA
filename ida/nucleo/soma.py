@@ -47,7 +47,7 @@ class Soma:
         return acotar((70.0 - self.alimentacion) / 70.0)
 
     def cansancio(self) -> float:
-        return acotar((60.0 - min(self.energia, self.descanso)) / 60.0)
+        return acotar((60.0 - self._reserva_de_sueño()) / 60.0)
 
     # --- cambios ------------------------------------------------------------
     def metabolismo(self) -> None:
@@ -143,4 +143,11 @@ class Soma:
     def sueño_ineludible(self) -> bool:
         """El cuerpo agotado (energía o descanso en 5 o menos): se duerme, haga lo que haga la mente. Lo propone el Core;
         ``Hipotesis`` (S3, D25) lo lee para no empezar nada."""
-        return min(self.energia, self.descanso) <= 5.0
+        return self._reserva_de_sueño() <= 5.0
+
+    # D26 (``Perfil.cansancio_de_descanso``): el cansancio sale solo del descanso, para un cuerpo cuya energía es otra cosa
+    # (combustible, no sueño). Apagado, del mínimo de los dos.
+    cansancio_de_descanso: bool = False
+
+    def _reserva_de_sueño(self) -> float:
+        return self.descanso if self.cansancio_de_descanso else min(self.energia, self.descanso)

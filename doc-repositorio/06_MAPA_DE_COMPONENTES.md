@@ -55,7 +55,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
 |---|---|---|---|---|---|---|
 | `Objeto` | componente | general | ✓ |  | previo |  |
-| `Supervivencia` | componente | general | ✓ |  | previo |  |
+| `Supervivencia` ✱ | componente | general | ✓ |  | previo | ida/s1/interpretar/supervivencia.py; con Perfil.dormir_a_salvo (D26), apagado en todos los mundos, es además el dueño de la sección «susto» de la Memoria (ida/nucleo/memoria/susto.py): cuándo y dónde percibió por última vez algo que cree peligroso. Es de esta vida y no se hereda; la leen Refugiarse, el Core (sueño ineludible) e Hipotesis |
 | `Apetencia` ✱ | componente | opcional (crafter) | ✓ |  | D15 | Aliestesia; sustituye a Perfil.aliestesia, que desapareció en A6a. Dueño de la sección «satisface» de la Memoria (satisface, linea_base, n_base) y de su tipo Satisface (C4); aprende en la fase «efecto» (D6, D7, A7b) |
 | `Recinto` | componente | mundo: crafter | ✓ |  | D16 | ida/mundos/crafter/s1/interpretar/recinto.py: emite la afordancia de protección. Lo registra Crafter (A6a, A6b) |
 | `MapaLocal` ✱ | componente | cuerpo: cuadricula | ✓ |  | D10 | ida/cuerpos/cuadricula/s1/interpretar/mapa_local.py: mapa métrico, transformaciones y cierres (salió de _aprender_mapa); escribe en la sección «cuadricula» de la Memoria, del cuerpo (D7, A7b): las transformaciones son geometría del cuerpo. Las visitas (novedad) no son suyas: las lleva Valoracion (S1, general, B12). Aprende en la fase «cuerpo» (D6, C4) |
