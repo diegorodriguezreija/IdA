@@ -151,6 +151,7 @@ flowchart TB
     subgraph S3Actuar["Actuar"]
       direction TB
       S3Actuar_Accion["Accion"]:::general
+      S3Actuar_Hipotesis["Hipotesis"]:::general
     end
     S3Sentir --> S3Interpretar
     S3Interpretar --> S3Reaccionar
@@ -320,6 +321,7 @@ flowchart TB
     subgraph S3Actuar["Actuar"]
       direction TB
       S3Actuar_Accion["Accion"]:::general
+      S3Actuar_Hipotesis["Hipotesis"]:::general
     end
     S3Sentir --> S3Interpretar
     S3Interpretar --> S3Reaccionar
@@ -494,6 +496,7 @@ flowchart TB
     subgraph S3Actuar["Actuar"]
       direction TB
       S3Actuar_Accion["Accion"]:::general
+      S3Actuar_Hipotesis["Hipotesis"]:::general
     end
     S3Sentir --> S3Interpretar
     S3Interpretar --> S3Reaccionar
@@ -690,6 +693,7 @@ flowchart TB
     subgraph S3Actuar["Actuar"]
       direction TB
       S3Actuar_Accion["Accion"]:::general
+      S3Actuar_Hipotesis["Hipotesis"]:::general
     end
     S3Sentir --> S3Interpretar
     S3Interpretar --> S3Reaccionar
@@ -875,6 +879,7 @@ flowchart TB
     subgraph S3Actuar["Actuar"]
       direction TB
       S3Actuar_Accion["Accion"]:::general
+      S3Actuar_Hipotesis["Hipotesis"]:::general
     end
     S3Sentir --> S3Interpretar
     S3Interpretar --> S3Reaccionar

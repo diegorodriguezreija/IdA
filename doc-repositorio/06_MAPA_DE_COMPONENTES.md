@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 89 · **en su destino:** 79 · **pendientes:** 10 (88: 3, V2: 7)
+**Total:** 90 · **en su destino:** 79 · **pendientes:** 11 (88: 3, 90: 1, V2: 7)
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -169,6 +169,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
 |---|---|---|---|---|---|---|
 | `Accion` | componente | general | ✓ |  | previo |  |
+| `Hipotesis` | componente | general | S3.Actuar · en  | 90 | D25 | ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual |
 
 ## 7 · Core · Actuar
 

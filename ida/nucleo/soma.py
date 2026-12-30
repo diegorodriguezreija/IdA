@@ -138,3 +138,9 @@ class Soma:
         conducta). Es la tasa media de recompensa del entorno (Niv y colaboradores, 2007): el listón del teorema del valor
         marginal (Charnov, 1976)."""
         self.dopamina_tonica += self.TASA_TONICA * (max(0.0, ritmo) - self.dopamina_tonica)
+
+    @property
+    def sueño_ineludible(self) -> bool:
+        """El cuerpo agotado (energía o descanso en 5 o menos): se duerme, haga lo que haga la mente. Lo propone el Core;
+        ``Hipotesis`` (S3, D25) lo lee para no empezar nada."""
+        return min(self.energia, self.descanso) <= 5.0

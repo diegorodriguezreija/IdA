@@ -1003,6 +1003,19 @@ analogo = { es = "Exploración dirigida por la novedad (bono de novedad dopamin�
 descripcion = { es = "Con el núcleo nuevo, S2 puntúa cada acto por lo que lleva encima, le da un plus a lo que aún no ha probado y se cansa de lo que no cambia nada.", en = "With the new core, S2 scores each act by what it is carrying, gives a bonus to what it has not yet tried and tires of what changes nothing." }
 
 [[componente]]
+nombre = "Hipotesis"
+tipo = "componente"
+clase = "general"
+destino = "S3.Actuar"
+hoy = "S3.Actuar"
+hoy_en = []
+paso = "90"
+decision = "D25"
+nota = "ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual"
+analogo = { es = "Control de arriba abajo de la corteza prefrontal: mantiene una meta e inhibe las respuestas que compiten (Miller y Cohen, 2001; análogo aproximado)", en = "Top-down control by the prefrontal cortex: holds a goal and inhibits competing responses (Miller and Cohen, 2001; approximate analogue)" }
+descripcion = { es = "Cuando no hay nada sabido que hacer, prueba actos que cree que llevan a algo bueno y no suelta la cadena mientras progresa; cede ante un peligro, el sueño o una necesidad que aprieta.", en = "When there is nothing known to do, tries acts it believes lead to something good and does not let go of the chain while it progresses; yields to danger, sleep or a pressing need." }
+
+[[componente]]
 nombre = "ValorPlan"
 tipo = "componente"
 clase = "general"

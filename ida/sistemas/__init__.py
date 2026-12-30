@@ -11,13 +11,14 @@ from ida.nucleo.mundo import Perfil
 def crear_sistemas(perfil: Optional[Perfil] = None) -> List[Sistema]:
     """S1, S2 y S3 en su orden fijo: S1 siempre primero; S2 y S3 con lo que sobra. Con ``perfil.nucleo == "v2"`` (D23),
     los del núcleo v2 (``crear_sistemas_v2``); sin perfil o con el núcleo actual, los de siempre
-    (con ``perfil.formas_de_buscar``, D24, S2 monta además las tres formas de buscar)."""
+    (con ``perfil.formas_de_buscar``, D24, S2 monta además las tres formas de buscar;
+    con ``perfil.probar_hipotesis``, D25, S3 monta ``Hipotesis``)."""
     if perfil is not None and perfil.nucleo == "v2":
         return crear_sistemas_v2()
     from ida.s1 import crear_s1
     from ida.s2 import crear_s2
     from ida.s3 import crear_s3
-    return [crear_s1(), crear_s2(perfil), crear_s3()]
+    return [crear_s1(), crear_s2(perfil), crear_s3(perfil)]
 
 
 def crear_sistemas_v2() -> List[Sistema]:
