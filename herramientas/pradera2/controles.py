@@ -1,0 +1,811 @@
+"""Los cuatro controles de la pradera 2 (sección 5 de A2, encargo 92). No usan IdA.
+
+Controles:
+- ``quieto``: no se mueve, ni come, ni bebe; solo cae dormido cuando la energía llega a 0 (reflejo corporal de agotamiento).
+- ``azar``: elige al azar con probabilidad uniforme entre los actos primitivos del cuerpo (``ACCIONES``).
+- ``reactivo``: bebe o come solo lo que ve en su ventana actual, duerme cuando la energía baja (<= 2), sin memoria.
+- ``buen_forrajeador``: conoce el mapa estático (terreno y arbustos), percibe lobos solo dentro de su radio de vista,
+  va por el camino más corto al agua o a las bayas cuando una necesidad aprieta, duerme lejos de los lobos y huye.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import random
+import statistics
+import time
+from typing import Any, Callable, Deque, Dict, List, Optional, Set, Tuple
+
+from ida.mundos.pradera2.entorno import (
+    ACCIONES,
+    ARIDA,
+    DIRECCIONES,
+    DURACION_DIA,
+    LOBOS_DEFECTO,
+    LONGITUD_DEFECTO,
+    MAX_NECESIDAD,
+    MOVIMIENTOS,
+    PASOS_AGUA_DORMIDA,
+    PASOS_AGUA_MOV,
+    PASOS_AGUA_REPOSO,
+    PASOS_HAMBRE_DORMIDA,
+    PASOS_HAMBRE_MOV,
+    PASOS_HAMBRE_REPOSO,
+    REPOSICION_DEFECTO,
+    RIO,
+    TERRENOS_TRANSITABLES,
+    EntornoPradera2,
+    Lobo,
+    Pos,
+    _chebyshev,
+    _manhattan,
+)
+
+ACCION_POR_DELTA: Dict[Pos, str] = {delta: nombre for nombre, delta in MOVIMIENTOS.items()}
+NOMBRES_CONTROLES: Tuple[str, ...] = ("quieto", "azar", "reactivo", "buen_forrajeador")
+PRIMO_SEMILLA = 1_000_003
+
+
+def semilla_episodio(semilla_base: int, indice: int) -> Tuple[int, int]:
+    """Deriva de forma determinista ``(semilla_mapa, semilla_control)`` para la vida ``indice``."""
+    s_mapa = int(semilla_base) * PRIMO_SEMILLA + int(indice)
+    s_ctrl = s_mapa * PRIMO_SEMILLA + 1
+    return s_mapa, s_ctrl
+
+
+# --- 1. Control quieto -------------------------------------------------------
+
+class ControlQuieto:
+    """No se mueve, ni come, ni bebe; solo duerme al llegar la energía a 0 para medir la muerte por sed."""
+
+    nombre = "quieto"
+
+    def reiniciar(self, env: EntornoPradera2) -> None:
+        pass
+
+    def actuar(self, env: EntornoPradera2, rng: random.Random) -> str:
+        if not env.dormido and env.energia == 0:
+            return "sleep"
+        return "noop"
+
+
+# --- 2. Control azar ---------------------------------------------------------
+
+class ControlAzar:
+    """Elige al azar con distribución uniforme entre los actos del cuerpo (``ACCIONES``)."""
+
+    nombre = "azar"
+
+    def reiniciar(self, env: EntornoPradera2) -> None:
+        pass
+
+    def actuar(self, env: EntornoPradera2, rng: random.Random) -> str:
+        return rng.choice(ACCIONES)
+
+
+# --- 3. Control reactivo (sin memoria) ---------------------------------------
+
+def _paso_bfs_ventana(
+    env: EntornoPradera2,
+    objetivos: Set[Pos],
+    r: int,
+) -> Optional[str]:
+    """Primer movimiento por camino más corto dentro de la ventana visible ``[-r, r]`` hasta quedar adyacente a alguno
+    de ``objetivos`` (o acercarse al máximo dentro de la ventana). No lee nada fuera de ``[-r, r]``."""
+    px, py = env.pos
+    x_lo, x_hi = max(0, px - r), min(env.lado - 1, px + r)
+    y_lo, y_hi = max(0, py - r), min(env.lado - 1, py + r)
+
+    # Si ya estamos adyacentes a un objetivo visible: orientarse o interactuar
+    for ox, oy in sorted(objetivos):
+        if abs(ox - px) + abs(oy - py) == 1:
+            delta = (ox - px, oy - py)
+            if env.orientacion == delta:
+                return "do"
+            return ACCION_POR_DELTA[delta]
+
+    metas: Set[Pos] = set()
+    for ox, oy in objetivos:
+        for dx, dy in DIRECCIONES:
+            nx, ny = ox + dx, oy + dy
+            if x_lo <= nx <= x_hi and y_lo <= ny <= y_hi and env.es_transitable((nx, ny)):
+                metas.add((nx, ny))
+
+    visitados: Set[Pos] = {env.pos}
+    cola: Deque[Tuple[Pos, str]] = collections.deque()
+    for dx, dy in DIRECCIONES:
+        nx, ny = px + dx, py + dy
+        np = (nx, ny)
+        if x_lo <= nx <= x_hi and y_lo <= ny <= y_hi and env.es_transitable(np):
+            act = ACCION_POR_DELTA[(dx, dy)]
+            if np in metas:
+                return act
+            visitados.add(np)
+            cola.append((np, act))
+
+    mejor_fallback: Optional[Tuple[int, str]] = None
+    for (nx, ny), act in cola:
+        d_min = min(_manhattan((nx, ny), obj) for obj in objetivos)
+        cand = (d_min, act)
+        if mejor_fallback is None or cand < mejor_fallback:
+            mejor_fallback = cand
+
+    while cola:
+        actual, primer_acto = cola.popleft()
+        d_min = min(_manhattan(actual, obj) for obj in objetivos)
+        cand = (d_min, primer_acto)
+        if mejor_fallback is None or cand < mejor_fallback:
+            mejor_fallback = cand
+        for dx, dy in DIRECCIONES:
+            nx, ny = actual[0] + dx, actual[1] + dy
+            np = (nx, ny)
+            if np not in visitados and x_lo <= nx <= x_hi and y_lo <= ny <= y_hi and env.es_transitable(np):
+                if np in metas:
+                    return primer_acto
+                visitados.add(np)
+                cola.append((np, primer_acto))
+
+    return mejor_fallback[1] if mejor_fallback is not None else None
+
+
+class ControlReactivo:
+    """Bebe o come solo lo que ve actualmente, duerme cuando la energía baja, sin memoria entre pasos."""
+
+    nombre = "reactivo"
+    UMBRAL_SUENO = 2
+    PROB_MANTENER_RUMBO = 0.80
+
+    def reiniciar(self, env: EntornoPradera2) -> None:
+        # Sin estado entre pasos (0 memoria)
+        pass
+
+    def actuar(self, env: EntornoPradera2, rng: random.Random) -> str:
+        if env.dormido:
+            return "noop"
+
+        px, py = env.pos
+        r = env.radio_vista()
+        x_lo, x_hi = max(0, px - r), min(env.lado - 1, px + r)
+        y_lo, y_hi = max(0, py - r), min(env.lado - 1, py + r)
+
+        rios_visibles: Set[Pos] = set()
+        bayas_visibles: Set[Pos] = set()
+        for x in range(x_lo, x_hi + 1):
+            col = env.terreno[x]
+            for y in range(y_lo, y_hi + 1):
+                if col[y] == RIO:
+                    rios_visibles.add((x, y))
+                arb = env.arbustos.get((x, y))
+                if arb is not None and arb.bayas(env.paso, env.reposicion) > 0:
+                    bayas_visibles.add((x, y))
+
+        urgencia_vital = (env.agua == 0 and bool(rios_visibles)) or (env.comida == 0 and bool(bayas_visibles))
+        if env.energia == 0 or (env.energia <= self.UMBRAL_SUENO and not urgencia_vital):
+            return "sleep"
+
+        quiere_agua = env.agua < MAX_NECESIDAD and bool(rios_visibles)
+        quiere_comida = env.comida < MAX_NECESIDAD and bool(bayas_visibles)
+
+        orden_busqueda: List[Set[Pos]] = []
+        if quiere_agua and quiere_comida:
+            if env.agua <= env.comida:
+                orden_busqueda = [rios_visibles, bayas_visibles]
+            else:
+                orden_busqueda = [bayas_visibles, rios_visibles]
+        elif quiere_agua:
+            orden_busqueda = [rios_visibles]
+        elif quiere_comida:
+            orden_busqueda = [bayas_visibles]
+
+        for objetivos in orden_busqueda:
+            act = _paso_bfs_ventana(env, objetivos, r)
+            if act is not None:
+                return act
+
+        # Sin recursos necesarios a la vista: paseo correlacionado usando solo la orientación actual del cuerpo
+        adelante = (px + env.orientacion[0], py + env.orientacion[1])
+        if env.es_transitable(adelante) and rng.random() < self.PROB_MANTENER_RUMBO:
+            return ACCION_POR_DELTA[env.orientacion]
+
+        transitables = [
+            ACCION_POR_DELTA[(dx, dy)]
+            for dx, dy in DIRECCIONES
+            if env.es_transitable((px + dx, py + dy))
+        ]
+        if transitables:
+            return rng.choice(transitables)
+        return "noop"
+
+
+# --- 4. Control buen forrajeador (el techo) ----------------------------------
+
+class ControlBuenForrajeador:
+    """Conoce el mapa estático (terreno y arbustos), ve lobos solo dentro de ``radio_vista()``, va por el camino más
+    corto al agua o a las bayas cuando una necesidad aprieta, duerme lejos de los lobos y huye."""
+
+    nombre = "buen_forrajeador"
+    UMBRAL_APRIETA_AGUA = 5
+    UMBRAL_APRIETA_COMIDA = 5
+    UMBRAL_SUENO = 3
+    DIST_DORMIR_SEGURO = 14
+    DIST_REPOSO_SEGURO = 10
+
+    PASOS_MEMORIA_LOBO = 15
+
+    def __init__(self) -> None:
+        self._dist_beber: List[List[int]] = []
+        self._dist_seguro: List[List[int]] = []
+        self._objetivo_arbusto: Optional[Pos] = None
+        self._ruta_arbusto: Deque[Pos] = collections.deque()
+        self._lobos_recientes: Dict[str, Tuple[Pos, int]] = {}
+
+    def reiniciar(self, env: EntornoPradera2) -> None:
+        lado = env.lado
+        self._objetivo_arbusto = None
+        self._ruta_arbusto.clear()
+        self._lobos_recientes.clear()
+
+        def _transitable_estatico(x: int, y: int) -> bool:
+            return (
+                0 <= x < lado
+                and 0 <= y < lado
+                and env.terreno[x][y] in TERRENOS_TRANSITABLES
+                and (x, y) not in env.arbustos
+            )
+
+        # Mapa estático de distancias a casillas desde las que se puede beber del río
+        orillas_rio: List[Pos] = []
+        for x in range(lado):
+            for y in range(lado):
+                if not _transitable_estatico(x, y):
+                    continue
+                if any(
+                    0 <= x + dx < lado and 0 <= y + dy < lado and env.terreno[x + dx][y + dy] == RIO
+                    for dx, dy in DIRECCIONES
+                ):
+                    orillas_rio.append((x, y))
+        self._dist_beber = self._bfs_estatico(lado, orillas_rio, _transitable_estatico)
+
+        # Mapa estático de distancias a casillas alejadas del río/orilla para dormir y reposar lejos de lobos
+        seguras: List[Pos] = [
+            (x, y)
+            for x in range(lado)
+            for y in range(lado)
+            if _transitable_estatico(x, y)
+            and (env.terreno[x][y] == ARIDA or env.dist_agua[x][y] >= self.DIST_DORMIR_SEGURO)
+        ]
+        if not seguras:
+            seguras = [
+                (x, y)
+                for x in range(lado)
+                for y in range(lado)
+                if _transitable_estatico(x, y)
+            ]
+        self._dist_seguro = self._bfs_estatico(lado, seguras, _transitable_estatico)
+
+    @staticmethod
+    def _bfs_estatico(
+        lado: int,
+        fuentes: List[Pos],
+        es_libre: Callable[[int, int], bool],
+    ) -> List[List[int]]:
+        INF = 10**9
+        dist = [[INF for _ in range(lado)] for _ in range(lado)]
+        cola: Deque[Pos] = collections.deque()
+        for fx, fy in fuentes:
+            if dist[fx][fy] == INF:
+                dist[fx][fy] = 0
+                cola.append((fx, fy))
+        while cola:
+            x, y = cola.popleft()
+            d_sig = dist[x][y] + 1
+            for dx, dy in DIRECCIONES:
+                nx, ny = x + dx, y + dy
+                if es_libre(nx, ny) and dist[nx][ny] == INF:
+                    dist[nx][ny] = d_sig
+                    cola.append((nx, ny))
+        return dist
+
+    @staticmethod
+    def _lobos_visibles(env: EntornoPradera2) -> List[Lobo]:
+        r = env.radio_vista()
+        return [lobo for lobo in env.lobos if _chebyshev(lobo.pos, env.pos) <= r]
+
+    @staticmethod
+    def _rio_adyacente(env: EntornoPradera2) -> Optional[Pos]:
+        px, py = env.pos
+        # Preferir el que ya está delante para no gastar un paso girando
+        delante = env.casilla_delante()
+        if delante is not None and env.terreno[delante[0]][delante[1]] == RIO:
+            return delante
+        for dx, dy in DIRECCIONES:
+            nx, ny = px + dx, py + dy
+            if 0 <= nx < env.lado and 0 <= ny < env.lado and env.terreno[nx][ny] == RIO:
+                return (nx, ny)
+        return None
+
+    @staticmethod
+    def _arbusto_maduro_adyacente(env: EntornoPradera2) -> Optional[Pos]:
+        px, py = env.pos
+        delante = env.casilla_delante()
+        if delante is not None:
+            arb = env.arbustos.get(delante)
+            if arb is not None and arb.bayas(env.paso, env.reposicion) > 0:
+                return delante
+        for dx, dy in DIRECCIONES:
+            np = (px + dx, py + dy)
+            arb = env.arbustos.get(np)
+            if arb is not None and arb.bayas(env.paso, env.reposicion) > 0:
+                return np
+        return None
+
+    def _huir_posiciones(self, env: EntornoPradera2, amenazas: List[Pos]) -> str:
+        px, py = env.pos
+        mejor_clave: Optional[Tuple[int, int, int, int, int]] = None
+        mejor_acto = "noop"
+        for idx, (dx, dy) in enumerate(DIRECCIONES):
+            np = (px + dx, py + dy)
+            if not env.es_transitable(np):
+                continue
+            d_min = min(_manhattan(pos_l, np) for pos_l in amenazas)
+            es_arida = 1 if env.terreno[np[0]][np[1]] == ARIDA else 0
+            salidas = sum(1 for ex, ey in DIRECCIONES if env.es_transitable((np[0] + ex, np[1] + ey)))
+            no_callejon = 1 if salidas >= 1 else 0
+            d_suma = sum(_manhattan(pos_l, np) for pos_l in amenazas)
+            clave = (d_min, es_arida, no_callejon, d_suma, -idx)
+            if mejor_clave is None or clave > mejor_clave:
+                mejor_clave = clave
+                mejor_acto = ACCION_POR_DELTA[(dx, dy)]
+        return mejor_acto
+
+    def _dormir_lejos_de_lobos(self, env: EntornoPradera2, amenazas_recientes: List[Pos]) -> str:
+        px, py = env.pos
+        lejos_recientes = not amenazas_recientes or min(_manhattan(p, env.pos) for p in amenazas_recientes) >= 10
+        if amenazas_recientes and not lejos_recientes and env.energia > 0:
+            return self._huir_posiciones(env, amenazas_recientes)
+        if env.terreno[px][py] == ARIDA or env.dist_agua[px][py] >= self.DIST_DORMIR_SEGURO or env.energia == 0:
+            return "sleep"
+        if self._dist_seguro[px][py] <= env.energia * 15:
+            paso_seguro = self._avanzar_por_mapa_dist(env, self._dist_seguro)
+            if paso_seguro is not None:
+                return paso_seguro
+        # Si la zona de dist >= 14 está al otro lado de un río lejano, alejarse localmente del agua fuera de la orilla
+        if env.dist_agua[px][py] >= 8:
+            return "sleep"
+        mejor_d = env.dist_agua[px][py]
+        mejor_acto: Optional[str] = None
+        for dx, dy in DIRECCIONES:
+            np = (px + dx, py + dy)
+            if env.es_transitable(np) and env.dist_agua[np[0]][np[1]] > mejor_d:
+                mejor_d = env.dist_agua[np[0]][np[1]]
+                mejor_acto = ACCION_POR_DELTA[(dx, dy)]
+        return mejor_acto if mejor_acto is not None else "sleep"
+
+    def _avanzar_por_mapa_dist(self, env: EntornoPradera2, mapa_dist: List[List[int]]) -> Optional[str]:
+        px, py = env.pos
+        d_actual = mapa_dist[px][py]
+        mejor_d = d_actual
+        mejor_acto: Optional[str] = None
+        for dx, dy in DIRECCIONES:
+            np = (px + dx, py + dy)
+            if not env.es_transitable(np):
+                continue
+            d_np = mapa_dist[np[0]][np[1]]
+            if d_np < mejor_d:
+                mejor_d = d_np
+                mejor_acto = ACCION_POR_DELTA[(dx, dy)]
+        if mejor_acto is not None:
+            return mejor_acto
+        # Si un lobo u obstáculo puntual tapa el descenso directo, rodeo corto por BFS local
+        visitados: Set[Pos] = {env.pos}
+        cola: Deque[Tuple[Pos, str, int]] = collections.deque()
+        for dx, dy in DIRECCIONES:
+            np = (px + dx, py + dy)
+            if env.es_transitable(np):
+                act = ACCION_POR_DELTA[(dx, dy)]
+                visitados.add(np)
+                cola.append((np, act, 1))
+        while cola:
+            pos_c, act_0, prof = cola.popleft()
+            if mapa_dist[pos_c[0]][pos_c[1]] < d_actual:
+                return act_0
+            if prof >= 16:
+                continue
+            for dx, dy in DIRECCIONES:
+                np = (pos_c[0] + dx, pos_c[1] + dy)
+                if np not in visitados and env.es_transitable(np):
+                    visitados.add(np)
+                    cola.append((np, act_0, prof + 1))
+        return None
+
+    def _ir_a_agua(self, env: EntornoPradera2) -> Optional[str]:
+        rio_adj = self._rio_adyacente(env)
+        if rio_adj is not None:
+            delta = (rio_adj[0] - env.pos[0], rio_adj[1] - env.pos[1])
+            if env.orientacion == delta:
+                return "do"
+            return ACCION_POR_DELTA[delta]
+        return self._avanzar_por_mapa_dist(env, self._dist_beber)
+
+    def _calcular_ruta_a_baya(self, env: EntornoPradera2) -> bool:
+        """BFS exacto desde ``env.pos`` hasta la casilla transitable más cercana adyacente a un arbusto con bayas."""
+        self._objetivo_arbusto = None
+        self._ruta_arbusto.clear()
+
+        metas_arbusto: Dict[Pos, Pos] = {}
+        for arb_pos, arb in env.arbustos.items():
+            if arb.bayas(env.paso, env.reposicion) > 0:
+                for dx, dy in DIRECCIONES:
+                    np = (arb_pos[0] + dx, arb_pos[1] + dy)
+                    if np == env.pos or env.es_transitable(np):
+                        metas_arbusto.setdefault(np, arb_pos)
+
+        # Si todos los arbustos están temporalmente agotados, ir hacia el que antes se reponga
+        if not metas_arbusto:
+            mejor_t: Optional[Tuple[int, Pos]] = None
+            for arb_pos, arb in env.arbustos.items():
+                faltan = max(0, env.reposicion - (env.paso - arb.paso_ref))
+                cand = (faltan + _manhattan(env.pos, arb_pos), arb_pos)
+                if mejor_t is None or cand < mejor_t:
+                    mejor_t = cand
+            if mejor_t is None:
+                return False
+            arb_pos = mejor_t[1]
+            for dx, dy in DIRECCIONES:
+                np = (arb_pos[0] + dx, arb_pos[1] + dy)
+                if np == env.pos or env.es_transitable(np):
+                    metas_arbusto[np] = arb_pos
+            if not metas_arbusto:
+                return False
+
+        if env.pos in metas_arbusto:
+            self._objetivo_arbusto = metas_arbusto[env.pos]
+            return True
+
+        padre: Dict[Pos, Optional[Pos]] = {env.pos: None}
+        cola: Deque[Pos] = collections.deque([env.pos])
+        destino_encontrado: Optional[Pos] = None
+
+        while cola:
+            actual = cola.popleft()
+            for dx, dy in DIRECCIONES:
+                np = (actual[0] + dx, actual[1] + dy)
+                if np not in padre and env.es_transitable(np):
+                    padre[np] = actual
+                    if np in metas_arbusto:
+                        destino_encontrado = np
+                        break
+                    cola.append(np)
+            if destino_encontrado is not None:
+                break
+
+        if destino_encontrado is None:
+            return False
+
+        camino: List[Pos] = []
+        cur: Optional[Pos] = destino_encontrado
+        while cur is not None and cur != env.pos:
+            camino.append(cur)
+            cur = padre[cur]
+        camino.reverse()
+        self._ruta_arbusto = collections.deque(camino)
+        self._objetivo_arbusto = metas_arbusto[destino_encontrado]
+        return True
+
+    def _ir_a_bayas(self, env: EntornoPradera2) -> Optional[str]:
+        baya_adj = self._arbusto_maduro_adyacente(env)
+        if baya_adj is not None:
+            self._ruta_arbusto.clear()
+            self._objetivo_arbusto = baya_adj
+            delta = (baya_adj[0] - env.pos[0], baya_adj[1] - env.pos[1])
+            if env.orientacion == delta:
+                return "do"
+            return ACCION_POR_DELTA[delta]
+
+        # Validar ruta cacheada
+        ruta_valida = (
+            self._objetivo_arbusto is not None
+            and bool(self._ruta_arbusto)
+            and env.arbustos[self._objetivo_arbusto].bayas(env.paso, env.reposicion) > 0
+            and _manhattan(env.pos, self._ruta_arbusto[0]) == 1
+            and env.es_transitable(self._ruta_arbusto[0])
+        )
+        if not ruta_valida:
+            if not self._calcular_ruta_a_baya(env):
+                return None
+            if not self._ruta_arbusto:
+                if self._objetivo_arbusto is not None and _manhattan(env.pos, self._objetivo_arbusto) == 1:
+                    delta = (self._objetivo_arbusto[0] - env.pos[0], self._objetivo_arbusto[1] - env.pos[1])
+                    return "do" if env.orientacion == delta else ACCION_POR_DELTA[delta]
+                return None
+
+        sig = self._ruta_arbusto.popleft()
+        delta = (sig[0] - env.pos[0], sig[1] - env.pos[1])
+        return ACCION_POR_DELTA[delta]
+
+    def actuar(self, env: EntornoPradera2, rng: random.Random) -> str:
+        if env.dormido:
+            return "noop"
+
+        px, py = env.pos
+        lobos_vis = self._lobos_visibles(env)
+        for lobo in lobos_vis:
+            self._lobos_recientes[lobo.id] = (lobo.pos, env.paso)
+        self._lobos_recientes = {
+            lid: (lpos, p)
+            for lid, (lpos, p) in self._lobos_recientes.items()
+            if env.paso - p <= self.PASOS_MEMORIA_LOBO
+        }
+        amenazas_recientes = [lpos for lpos, _ in self._lobos_recientes.values()]
+
+        # 1. Huir de lobos visibles (en zona árida solo si un lobo está a distancia Manhattan <= 2)
+        if lobos_vis:
+            self._ruta_arbusto.clear()
+            pos_vis = [lobo.pos for lobo in lobos_vis]
+            d_min_lobo = min(_manhattan(p, env.pos) for p in pos_vis)
+            en_arida_segura = env.terreno[px][py] == ARIDA and d_min_lobo >= 3
+            if not en_arida_segura:
+                if d_min_lobo >= 2 and env.salud <= 2:
+                    if env.agua == 0 and self._rio_adyacente(env) == env.casilla_delante():
+                        return "do"
+                    if env.comida == 0 and self._arbusto_maduro_adyacente(env) == env.casilla_delante():
+                        return "do"
+                return self._huir_posiciones(env, pos_vis)
+
+        # Si acaba de perder de vista un lobo hace pocos pasos (sobre todo de noche, radio 2 < 3 del lobo), ganar margen
+        recientes_cerca = [
+            lpos
+            for lpos, paso_v in self._lobos_recientes.values()
+            if env.paso - paso_v <= 6 and _manhattan(lpos, env.pos) <= 6
+        ]
+        if recientes_cerca and env.terreno[px][py] != ARIDA and env.agua > 0 and env.comida > 0:
+            return self._huir_posiciones(env, recientes_cerca)
+
+        rio_adj = self._rio_adyacente(env)
+        baya_adj = self._arbusto_maduro_adyacente(env)
+
+        # 2. Si la energía llegó a 0 y ni el agua ni la comida corren peligro durante el sueño (~99 pasos), dormir ya
+        if env.energia == 0 and env.agua >= 2 and env.comida >= 2:
+            return "sleep"
+
+        # 3. Necesidades que aprietan (o recarga hasta 9 cuando ya está junto al recurso)
+        quiere_agua = (env.agua <= self.UMBRAL_APRIETA_AGUA) or (rio_adj is not None and env.agua < MAX_NECESIDAD)
+        quiere_comida = (env.comida <= self.UMBRAL_APRIETA_COMIDA) or (baya_adj is not None and env.comida < MAX_NECESIDAD)
+
+        # Si el sueño aprieta y agua/comida tienen margen suficiente (> 3), ir a dormir lejos de los lobos primero
+        if env.energia <= self.UMBRAL_SUENO and env.agua > 3 and env.comida > 3:
+            return self._dormir_lejos_de_lobos(env, amenazas_recientes)
+
+        if quiere_agua or quiere_comida:
+            orden: Tuple[str, ...]
+            if quiere_agua and quiere_comida:
+                if rio_adj is not None and env.agua < MAX_NECESIDAD and env.comida > 1:
+                    orden = ("agua", "comida")
+                elif baya_adj is not None and env.comida < MAX_NECESIDAD and env.agua > 1:
+                    orden = ("comida", "agua")
+                elif env.agua * env.pasos_agua_mov <= env.comida * env.pasos_hambre_mov:
+                    orden = ("agua", "comida")
+                else:
+                    orden = ("comida", "agua")
+            elif quiere_agua:
+                orden = ("agua",)
+            else:
+                orden = ("comida",)
+
+            for nec in orden:
+                act = self._ir_a_agua(env) if nec == "agua" else self._ir_a_bayas(env)
+                if act is not None:
+                    return act
+
+        # 4. Dormir lejos de los lobos cuando la energía baja
+        if env.energia <= self.UMBRAL_SUENO:
+            return self._dormir_lejos_de_lobos(env, amenazas_recientes)
+
+        # 5. Saciado: apartarse de la orilla (donde bajan los lobos en el crepúsculo) y reposar para ahorrar
+        if env.dist_agua[px][py] < self.DIST_REPOSO_SEGURO:
+            paso_apartar = self._avanzar_por_mapa_dist(env, self._dist_seguro)
+            if paso_apartar is not None:
+                return paso_apartar
+        return "noop"
+
+
+def crear_control(nombre: str) -> Any:
+    if nombre == "quieto":
+        return ControlQuieto()
+    if nombre == "azar":
+        return ControlAzar()
+    if nombre == "reactivo":
+        return ControlReactivo()
+    if nombre == "buen_forrajeador":
+        return ControlBuenForrajeador()
+    raise ValueError(f"Control desconocido: {nombre!r}. Disponibles: {', '.join(NOMBRES_CONTROLES)}")
+
+
+# --- Ejecución y resumen de controles ----------------------------------------
+
+def ejecutar_vida_control(
+    nombre_control: str,
+    semilla_mapa: int,
+    semilla_ctrl: int,
+    *,
+    n_lobos: int = LOBOS_DEFECTO,
+    reposicion: int = REPOSICION_DEFECTO,
+    longitud: int = LONGITUD_DEFECTO,
+    tasas_agua: Tuple[int, int, int] = (PASOS_AGUA_REPOSO, PASOS_AGUA_MOV, PASOS_AGUA_DORMIDA),
+    tasas_hambre: Tuple[int, int, int] = (PASOS_HAMBRE_REPOSO, PASOS_HAMBRE_MOV, PASOS_HAMBRE_DORMIDA),
+) -> Dict[str, Any]:
+    env = EntornoPradera2(
+        n_lobos=n_lobos,
+        reposicion=reposicion,
+        longitud=longitud,
+        tasas_agua=tasas_agua,
+        tasas_hambre=tasas_hambre,
+    )
+    env.reiniciar(semilla_mapa)
+    ctrl = crear_control(nombre_control)
+    ctrl.reiniciar(env)
+    rng = random.Random(semilla_ctrl)
+
+    while not env.terminado:
+        accion = ctrl.actuar(env, rng)
+        env.step(accion)
+
+    llego_horizonte = env.causa_muerte is None and env.paso >= env.longitud
+    return {
+        "pasos": env.paso,
+        "dias": round(env.paso / DURACION_DIA, 3),
+        "llego_horizonte": llego_horizonte,
+        "causa_muerte": env.causa_muerte,
+        "necesidades_a_cero": list(env.necesidades_a_cero),
+        "bayas_comidas": int(env.registro["bayas_comidas"]),
+        "tragos_bebidos": int(env.registro["tragos_bebidos"]),
+        "mordiscos_recibidos": int(env.registro["mordiscos_recibidos"]),
+    }
+
+
+def medir_control(
+    nombre_control: str,
+    semilla: int,
+    vidas: int,
+    *,
+    n_lobos: int = LOBOS_DEFECTO,
+    reposicion: int = REPOSICION_DEFECTO,
+    longitud: int = LONGITUD_DEFECTO,
+    tasas_agua: Tuple[int, int, int] = (PASOS_AGUA_REPOSO, PASOS_AGUA_MOV, PASOS_AGUA_DORMIDA),
+    tasas_hambre: Tuple[int, int, int] = (PASOS_HAMBRE_REPOSO, PASOS_HAMBRE_MOV, PASOS_HAMBRE_DORMIDA),
+) -> Dict[str, Any]:
+    t0 = time.perf_counter()
+    episodios: List[Dict[str, Any]] = []
+    for i in range(int(vidas)):
+        s_mapa, s_ctrl = semilla_episodio(semilla, i)
+        episodios.append(
+            ejecutar_vida_control(
+                nombre_control,
+                s_mapa,
+                s_ctrl,
+                n_lobos=n_lobos,
+                reposicion=reposicion,
+                longitud=longitud,
+                tasas_agua=tasas_agua,
+                tasas_hambre=tasas_hambre,
+            )
+        )
+    dt = time.perf_counter() - t0
+    pasos_lista = [int(e["pasos"]) for e in episodios]
+    total_pasos = sum(pasos_lista)
+    n = len(episodios)
+    horizonte_n = sum(1 for e in episodios if e["llego_horizonte"])
+    causas: Dict[str, int] = {"vivo": 0, "sed": 0, "hambre": 0, "agotamiento": 0, "lobo": 0}
+    for e in episodios:
+        c = e["causa_muerte"]
+        causas["vivo" if c is None else str(c)] = causas.get("vivo" if c is None else str(c), 0) + 1
+
+    media_pasos = statistics.fmean(pasos_lista)
+    mediana_pasos = statistics.median(pasos_lista)
+    return {
+        "control": nombre_control,
+        "semilla": int(semilla),
+        "vidas": n,
+        "horizonte": int(longitud),
+        "reposicion": int(reposicion),
+        "tasas_agua": list(tasas_agua),
+        "tasas_hambre": list(tasas_hambre),
+        "media_pasos": round(media_pasos, 1),
+        "media_dias": round(media_pasos / DURACION_DIA, 2),
+        "mediana_pasos": round(float(mediana_pasos), 1),
+        "mediana_dias": round(float(mediana_pasos) / DURACION_DIA, 2),
+        "fraccion_horizonte": round(horizonte_n / n, 4),
+        "pct_horizonte": round(100.0 * horizonte_n / n, 2),
+        "pct_muerte_lobo": round(100.0 * causas.get("lobo", 0) / n, 2),
+        "pct_muerte_sed": round(100.0 * causas.get("sed", 0) / n, 2),
+        "pct_muerte_hambre": round(100.0 * causas.get("hambre", 0) / n, 2),
+        "pct_muerte_agotamiento": round(100.0 * causas.get("agotamiento", 0) / n, 2),
+        "causas": causas,
+        "segundos": round(dt, 2),
+        "ms_por_paso": round(1000.0 * dt / max(1, total_pasos), 4),
+    }
+
+
+def medir_todos(
+    semilla: int,
+    vidas: int,
+    *,
+    n_lobos: int = LOBOS_DEFECTO,
+    reposicion: int = REPOSICION_DEFECTO,
+    longitud: int = LONGITUD_DEFECTO,
+    tasas_agua: Tuple[int, int, int] = (PASOS_AGUA_REPOSO, PASOS_AGUA_MOV, PASOS_AGUA_DORMIDA),
+    tasas_hambre: Tuple[int, int, int] = (PASOS_HAMBRE_REPOSO, PASOS_HAMBRE_MOV, PASOS_HAMBRE_DORMIDA),
+) -> Dict[str, Any]:
+    resultados = {
+        nombre: medir_control(
+            nombre,
+            semilla,
+            vidas,
+            n_lobos=n_lobos,
+            reposicion=reposicion,
+            longitud=longitud,
+            tasas_agua=tasas_agua,
+            tasas_hambre=tasas_hambre,
+        )
+        for nombre in NOMBRES_CONTROLES
+    }
+    return {
+        "semilla": int(semilla),
+        "vidas_por_control": int(vidas),
+        "configuracion": {
+            "n_lobos": int(n_lobos),
+            "reposicion": int(reposicion),
+            "longitud": int(longitud),
+            "tasas_agua": list(tasas_agua),
+            "tasas_hambre": list(tasas_hambre),
+        },
+        "controles": resultados,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Mide los cuatro controles sin IdA en la pradera 2.")
+    parser.add_argument("--semilla", type=int, required=True, help="Semilla base del lote.")
+    parser.add_argument("--vidas", type=int, default=100, help="Número de vidas por control.")
+    parser.add_argument("--lobos", type=int, default=LOBOS_DEFECTO)
+    parser.add_argument("--reposicion", type=int, default=REPOSICION_DEFECTO)
+    parser.add_argument("--longitud", type=int, default=LONGITUD_DEFECTO)
+    parser.add_argument(
+        "--tasas-agua",
+        type=str,
+        default=f"{PASOS_AGUA_REPOSO},{PASOS_AGUA_MOV},{PASOS_AGUA_DORMIDA}",
+        help="Pasos por punto de agua: reposo,mov,dormida",
+    )
+    parser.add_argument(
+        "--tasas-hambre",
+        type=str,
+        default=f"{PASOS_HAMBRE_REPOSO},{PASOS_HAMBRE_MOV},{PASOS_HAMBRE_DORMIDA}",
+        help="Pasos por punto de hambre: reposo,mov,dormida",
+    )
+    parser.add_argument("--salida", type=str, default="", help="Ruta JSON opcional (en carpeta temporal).")
+    args = parser.parse_args()
+
+    t_agua = tuple(int(x) for x in args.tasas_agua.split(","))
+    t_hambre = tuple(int(x) for x in args.tasas_hambre.split(","))
+    assert len(t_agua) == 3 and len(t_hambre) == 3
+
+    resumen = medir_todos(
+        args.semilla,
+        args.vidas,
+        n_lobos=args.lobos,
+        reposicion=args.reposicion,
+        longitud=args.longitud,
+        tasas_agua=(t_agua[0], t_agua[1], t_agua[2]),
+        tasas_hambre=(t_hambre[0], t_hambre[1], t_hambre[2]),
+    )
+    texto = json.dumps(resumen, indent=2, ensure_ascii=False)
+    if args.salida:
+        with open(args.salida, "w", encoding="utf-8") as f:
+            f.write(texto + "\n")
+    print(texto)
+
+
+if __name__ == "__main__":
+    main()
