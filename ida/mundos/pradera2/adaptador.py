@@ -1,24 +1,28 @@
-"""Adaptador de la pradera 2 al contrato ``Mundo`` de IdA (encargo 92).
+"""Adaptador de la pradera 2 al contrato ``Mundo`` de IdA (encargos 92 y 94).
 
-Reutiliza ``MundoPradera`` (percepción, odometría, manual estricto, cuerpo de cuadrícula y acciones), sustituyendo el
-entorno por ``EntornoPradera2`` y el horizonte por 6000 pasos.
+Soporta ``cuerpo="simple"`` (por defecto, trazas idénticas a ``origin/main``) y ``cuerpo="cascada"`` (energía y descanso
+separados de 0 a 9, microsueños en calma y necesidad ``cansancio`` leyendo ``descanso``).
 """
 
 from __future__ import annotations
 
 import copy
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ida.cuerpos.cuadricula.odometria import Odometria
 from ida.mundos.opciones import opcion
 from ida.mundos.pradera.adaptador import MundoPradera, _t, cargar_manual
 from ida.mundos.pradera2.entorno import (
+    CUERPOS_PRADERA2,
+    CUERPO_DEFECTO,
     LOBOS_DEFECTO,
     LONGITUD_DEFECTO,
+    MAX_NECESIDAD,
     REPOSICION_DEFECTO,
     EntornoPradera2,
 )
-from ida.mundos.pradera2.perfil import PERFIL_PRADERA2
+from ida.mundos.pradera2.perfil import PERFIL_PRADERA2, PERFIL_PRADERA2_CASCADA
+from ida.nucleo.mundo import Efecto
 
 OPCIONES_PRADERA2 = [
     opcion(
@@ -61,6 +65,21 @@ OPCIONES_PRADERA2 = [
             "Loads at birth the three strict facts of the meadow (river, berry bush, and wolf).",
         ),
     ),
+    opcion(
+        "cuerpo",
+        "opcion",
+        CUERPO_DEFECTO,
+        _t("Cuerpo", "Body"),
+        _t(
+            "Simple: presión de sueño y reserva unificadas en energía. Cascada: descanso y energía separados con microsueños en calma.",
+            "Simple: sleep pressure and reserve unified in energy. Cascade: separate rest and energy with calm-only microsleeps.",
+        ),
+        valores=list(CUERPOS_PRADERA2),
+        etiquetas_valores={
+            "simple": _t("Simple (energía única)", "Simple (unified energy)"),
+            "cascada": _t("En cascada (descanso y energía separados)", "Cascade (separate rest and energy)"),
+        },
+    ),
 ]
 
 
@@ -74,8 +93,14 @@ class MundoPradera2(MundoPradera):
         reposicion: Any = REPOSICION_DEFECTO,
         longitud: Any = LONGITUD_DEFECTO,
         manual: Any = True,
+        cuerpo: Any = CUERPO_DEFECTO,
         **_: Any,
     ) -> None:
+        cuerpo_str = str(cuerpo).strip()
+        if cuerpo_str not in CUERPOS_PRADERA2:
+            raise ValueError(f"cuerpo debe ser uno de {CUERPOS_PRADERA2}, recibido {cuerpo!r}")
+        self.cuerpo = cuerpo_str
+        self.perfil = PERFIL_PRADERA2_CASCADA if self.cuerpo == "cascada" else PERFIL_PRADERA2
         self.n_lobos = int(lobos)
         self.reposicion = int(reposicion)
         self.longitud = int(longitud)
@@ -85,6 +110,7 @@ class MundoPradera2(MundoPradera):
             n_lobos=self.n_lobos,
             reposicion=self.reposicion,
             longitud=self.longitud,
+            cuerpo=self.cuerpo,
         )
         self.t = 0
         self.odometria = Odometria()
@@ -96,7 +122,82 @@ class MundoPradera2(MundoPradera):
     def opciones(cls) -> List[Dict[str, Any]]:
         return copy.deepcopy(OPCIONES_PRADERA2)
 
+    def _vitales(self) -> Dict[str, float]:
+        if self.cuerpo != "cascada":
+            return super()._vitales()
+        escala = 100.0 / MAX_NECESIDAD
+        return {
+            "vitalidad": self.env.salud * escala,
+            "alimentacion": min(self.env.comida, self.env.agua) * escala,
+            "energia": self.env.energia * escala,
+            "descanso": self.env.descanso * escala,
+            "comida": self.env.comida * escala,
+            "agua": self.env.agua * escala,
+        }
+
+    def ejecutar_primitivas(self, primitivas: List[str]) -> Efecto:
+        if self.cuerpo != "cascada":
+            return super().ejecutar_primitivas(primitivas)
+        antes = {
+            "salud": self.env.salud,
+            "comida": self.env.comida,
+            "agua": self.env.agua,
+            "energia": self.env.energia,
+            "descanso": self.env.descanso,
+        }
+        self._avance = None
+        ejecutadas = 0
+        delante_antes: Optional[Dict[str, Any]] = None
+        for primitiva in primitivas:
+            if self.env.terminado:
+                break
+            delante_antes = self._cosa_delante()
+            res = self.env.step(primitiva)
+            ejecutadas += 1
+            self.t = self.env.paso
+            if primitiva.startswith("move_"):
+                self._avance = bool(res["avance"])
+                if self._avance:
+                    self.odometria.avanzar(self.env.orientacion)
+
+        ef = self._efecto(antes)
+        ef.medidas = {
+            "inventario_antes": {},
+            "inventario_despues": {},
+            "objetos": [],
+            "ejecutadas": ejecutadas,
+            "delante_antes": delante_antes,
+            "delante_despues": self._cosa_delante(),
+        }
+        return ef
+
+    def _efecto(self, antes: Dict[str, int]) -> Efecto:
+        if self.cuerpo != "cascada":
+            return super()._efecto(antes)
+        escala = 100.0 / MAX_NECESIDAD
+        delta: Dict[str, float] = {
+            "vitalidad": (self.env.salud - antes["salud"]) * escala,
+            "alimentacion": (min(self.env.comida, self.env.agua) - min(antes["comida"], antes["agua"])) * escala,
+            "energia": (self.env.energia - antes["energia"]) * escala,
+            "descanso": (self.env.descanso - antes["descanso"]) * escala,
+            "comida": (self.env.comida - antes["comida"]) * escala,
+            "agua": (self.env.agua - antes["agua"]) * escala,
+        }
+        if self.env.comida > antes["comida"] or self.env.agua > antes["agua"]:
+            delta["alimentacion"] = max(
+                delta["alimentacion"],
+                max(self.env.comida - antes["comida"], self.env.agua - antes["agua"]) * escala,
+            )
+        delta = {k: round(v, 2) for k, v in delta.items() if v}
+        return Efecto(True, delta, causa=None, obtenido=None, muerte=self.env.salud <= 0)
+
     def puntuacion(self) -> Dict[str, Any]:
         base = super().puntuacion()
         base["necesidades_a_cero"] = list(self.env.necesidades_a_cero)
         return base
+
+    def vista(self) -> str:
+        texto = super().vista()
+        if self.cuerpo == "cascada":
+            return texto + f" descanso {self.env.descanso}"
+        return texto

@@ -14,7 +14,7 @@ import pytest
 from ida.mundos import MUNDOS, cargar
 from ida.mundos.opciones import convertir, validar_declaracion
 from ida.mundos.pradera import MundoPradera
-from ida.mundos.pradera2 import EntornoPradera2, MundoPradera2, PERFIL_PRADERA2
+from ida.mundos.pradera2 import EntornoPradera2, MundoPradera2, PERFIL_PRADERA2, PERFIL_PRADERA2_CASCADA
 from herramientas.pradera2.controles import (
     NOMBRES_CONTROLES,
     ControlReactivo,
@@ -24,6 +24,15 @@ from herramientas.pradera2.controles import (
 )
 from ida.mundos.pradera2.entorno import (
     ACCIONES,
+    CASCADA_DESCANSO_DORMIDA,
+    CASCADA_DESCANSO_MOV,
+    CASCADA_DESCANSO_REPOSO,
+    CASCADA_ENERGIA_BAJA_DESCANSO,
+    CASCADA_ENERGIA_BAJA_HAMBRE,
+    CASCADA_ENERGIA_BAJA_SED,
+    CASCADA_ENERGIA_SUBE_DESPIERTA,
+    CASCADA_ENERGIA_SUBE_DORMIDA,
+    DURACION_MICROSUENO,
     LADO_MAPA,
     LLANURA,
     LONGITUD_DEFECTO,
@@ -31,6 +40,7 @@ from ida.mundos.pradera2.entorno import (
     PASOS_AGUA_DORMIDA,
     PASOS_AGUA_MOV,
     PASOS_AGUA_REPOSO,
+    PASOS_CALMA_TRAS_PELIGRO,
     PASOS_CURA_DESPIERTA,
     PASOS_CURA_DORMIDA,
     PASOS_DANO_DESPIERTA,
@@ -38,9 +48,13 @@ from ida.mundos.pradera2.entorno import (
     PASOS_ENERGIA_DORMIDA,
     PASOS_ENERGIA_MOV,
     PASOS_ENERGIA_REPOSO,
+    PASOS_GRACIA_MICROSUENO,
     PASOS_HAMBRE_DORMIDA,
     PASOS_HAMBRE_MOV,
     PASOS_HAMBRE_REPOSO,
+    PASOS_RAMPA_MICROSUENO,
+    PROB_MICROSUENO_MAX,
+    PROB_MICROSUENO_MIN,
     RIO,
     Arbusto,
     Lobo,
@@ -567,3 +581,353 @@ def test_controles_no_importan_ida_y_son_deterministas() -> None:
 
     res = medir_control("quieto", 31, 2, longitud=1500)
     assert res["vidas"] == 2 and res["ms_por_paso"] < 1.0
+
+
+# --- 5. Encargo 94: identidad de cuerpo="simple" y reglas de cuerpo="cascada" -
+
+HASHES_PRADERA2_SIMPLE_ORIGIN_MAIN = {
+    31: "905573e80c6f2664b7e314db549a28b866ad5606a9b9273cb9e33b2d2fa417b9",
+    32: "3abb29516871d60be9ce63dc9281b5dc0db59071e674eea15d39d07f8492f937",
+    33: "c573ebc575e8d1ff242dc8f5b930723168e8245f52b9a32d6318a80ab585f6e7",
+}
+
+
+def _entorno_cascada_limpio(*, microsuenos: bool = True) -> EntornoPradera2:
+    env = EntornoPradera2(n_lobos=0, longitud=20000, cuerpo="cascada", microsuenos=microsuenos)
+    env.reiniciar(31)
+    env.terreno = [[LLANURA for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
+    env.dist_agua = [[15 for _ in range(LADO_MAPA)] for _ in range(LADO_MAPA)]
+    env.arbustos.clear()
+    env.manchas.clear()
+    env.lobos.clear()
+    env._lobos_por_pos.clear()
+    env.pos = (48, 48)
+    env.orientacion = (1, 0)
+    env.paso = 0
+    env._en_crepusculo_previo = env.es_crepusculo()
+    return env
+
+
+@pytest.mark.parametrize("semilla", [31, 32, 33])
+def test_pradera2_simple_trazas_identicas_a_origin_main(semilla: int) -> None:
+    """Con cuerpo='simple' (por defecto), trazas, diagnostico() y puntuacion() idénticos a origin/main."""
+    for m in (MundoPradera2(), MundoPradera2(cuerpo="simple")):
+        m.reiniciar(semilla)
+        rng = random.Random(semilla * 1009 + 7)
+        traza = []
+        for _ in range(6500):
+            if m.terminado():
+                break
+            m.observar()
+            m.ejecutar_primitivas([rng.choice(ACCIONES)])
+            e = m.env
+            traza.append((e.paso, e.pos, e.comida, e.agua, e.energia, e.salud, e.dormido))
+        huella = hashlib.sha256(
+            json.dumps({"tr": traza, "d": m.diagnostico(), "p": m.puntuacion()}, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        assert huella == HASHES_PRADERA2_SIMPLE_ORIGIN_MAIN[semilla]
+
+
+def test_cascada_punto1_variables_separadas_y_tasas() -> None:
+    """Punto 1: descanso y energía distintos de 0 a 9; agua 78/39/156, comida 195/98/215, descanso -1 cada 25/20 y +1 cada 11."""
+    assert (CASCADA_DESCANSO_REPOSO, CASCADA_DESCANSO_MOV, CASCADA_DESCANSO_DORMIDA) == (25, 20, 11)
+
+    env = _entorno_cascada_limpio()
+    assert env.descanso == 9 and env.energia == 9
+    # En reposo: descanso baja en 25, agua en PASOS_AGUA_REPOSO, comida en PASOS_HAMBRE_REPOSO; energía sigue en 9
+    for i in range(1, env.pasos_hambre_reposo + 1):
+        if env.descanso == 1:
+            env.descanso = 9
+        env.step("noop")
+        assert env.energia == 9
+        if i == env.pasos_agua_reposo - 1:
+            assert env.agua == 9
+        elif i == env.pasos_agua_reposo:
+            assert env.agua == 8
+        if i == env.pasos_hambre_reposo - 1:
+            assert env.comida == 9
+        elif i == env.pasos_hambre_reposo:
+            assert env.comida == 8
+
+    # Descanso en movimiento (-1 cada 20) y recuperación dormida (+1 cada 11) sin tocar energía
+    env_m = _entorno_cascada_limpio()
+    _avanzar_ida_y_vuelta(env_m, 19)
+    assert env_m.descanso == 9 and env_m.energia == 9
+    _avanzar_ida_y_vuelta(env_m, 1)
+    assert env_m.descanso == 8 and env_m.energia == 9
+    env_m.step("sleep")   # paso 1 dormida
+    assert env_m.dormido is True
+    for _ in range(9):
+        env_m.step("noop")
+    assert env_m.descanso == 8 and env_m.dormido is True
+    env_m.step("noop")    # paso 11 dormida -> descanso llega a 9 y despierta
+    assert env_m.descanso == 9 and env_m.dormido is False and env_m.energia == 9
+
+
+def test_cascada_punto2_energia_carencias_ritmos_sumados_y_subida() -> None:
+    """Punto 2: energía baja solo si alguna está a 0 (-1/13 sed, -1/30 hambre, -1/425 descanso, sumados); con ninguna a 0,
+    sube +1 cada 26 despierta y 13 dormida."""
+    assert (CASCADA_ENERGIA_BAJA_SED, CASCADA_ENERGIA_BAJA_HAMBRE, CASCADA_ENERGIA_BAJA_DESCANSO) == (5, 30, 425)
+    assert (CASCADA_ENERGIA_SUBE_DESPIERTA, CASCADA_ENERGIA_SUBE_DORMIDA) == (26, 13)
+
+    # Solo sed (cada CASCADA_ENERGIA_BAJA_SED pasos)
+    env_s = _entorno_cascada_limpio(microsuenos=False)
+    env_s.agua = 0
+    for _ in range(CASCADA_ENERGIA_BAJA_SED - 1):
+        env_s.descanso = 9
+        env_s.step("noop")
+    assert env_s.energia == 9 and env_s.salud == 9
+    env_s.descanso = 9
+    env_s.step("noop")
+    assert env_s.energia == 8 and env_s.salud == 9
+
+    # Solo hambre (cada 30 pasos)
+    env_h = _entorno_cascada_limpio(microsuenos=False)
+    env_h.comida = 0
+    for _ in range(29):
+        env_h.descanso = 9
+        env_h.step("noop")
+    assert env_h.energia == 9
+    env_h.descanso = 9
+    env_h.step("noop")
+    assert env_h.energia == 8
+
+    # Solo descanso (cada 425 pasos)
+    env_d = _entorno_cascada_limpio(microsuenos=False)
+    env_d.descanso = 0
+    for _ in range(424):
+        env_d.agua = 9
+        env_d.comida = 9
+        env_d.step("noop")
+    assert env_d.energia == 9
+    env_d.agua = 9
+    env_d.comida = 9
+    env_d.step("noop")
+    assert env_d.energia == 8
+
+    # Ritmos sumados: sed (1/5) + hambre (1/30) = 7/30 -> baja 1 en el paso 5 (35/30 >= 1) y los 9 puntos en ceil(9*30/7) = 39
+    env_sum = _entorno_cascada_limpio(microsuenos=False)
+    env_sum.agua = 0
+    env_sum.comida = 0
+    for _ in range(4):
+        env_sum.descanso = 9
+        env_sum.step("noop")
+    assert env_sum.energia == 9
+    env_sum.descanso = 9
+    env_sum.step("noop")   # paso 5: 5 * 7 / 30 = 35 / 30 >= 1
+    assert env_sum.energia == 8
+    for _ in range(33):   # hasta el paso 38: 38 * 7 = 266 < 9 * 30 = 270 -> aún queda 1 de energía
+        env_sum.descanso = 9
+        env_sum.step("noop")
+    assert env_sum.energia == 1
+    env_sum.descanso = 9
+    env_sum.step("noop")   # paso 39: 39 * 7 = 273 >= 270 -> energía llega a 0
+    assert env_sum.energia == 0
+
+    # Recuperación con ninguna necesidad a 0: +1 cada 26 despierta y cada 13 dormida
+    env_rec = _entorno_cascada_limpio()
+    env_rec.energia = 5
+    for _ in range(25):
+        env_rec.descanso = 9
+        env_rec.step("noop")
+    assert env_rec.energia == 5
+    env_rec.descanso = 9
+    env_rec.step("noop")
+    assert env_rec.energia == 6
+
+    env_rec.descanso = 2
+    env_rec.dormido = True
+    for _ in range(12):
+        env_rec.step("noop")
+    assert env_rec.energia == 6
+    env_rec.step("noop")
+    assert env_rec.energia == 7
+
+
+def test_cascada_punto3_salud_solo_baja_con_energia_cero_y_curacion() -> None:
+    """Punto 3: la salud solo baja por carencias con energía 0 (16 despierta, 31 dormida) y solo se cura con energía > 0 y
+    ninguna necesidad a 0."""
+    env = _entorno_cascada_limpio(microsuenos=False)
+    env.agua = 0
+    env.energia = 1
+    # Tarda CASCADA_ENERGIA_BAJA_SED pasos en agotar el último punto de energía (salud intacta en 9) y 16 más en perder 1 de salud
+    for _ in range(CASCADA_ENERGIA_BAJA_SED):
+        env.descanso = 9
+        env.step("noop")
+    assert env.energia == 0 and env.salud == 9 and env._acc_dano == 0
+    for _ in range(15):
+        env.descanso = 9
+        env.step("noop")
+    assert env.salud == 9
+    env.descanso = 9
+    env.step("noop")
+    assert env.salud == 8
+
+    # Si cubre todas las necesidades mientras energía == 0: deja de perder salud, pero NO cura salud hasta que energía > 0
+    env.agua = 9
+    env.comida = 9
+    for _ in range(25):
+        env.descanso = 9
+        env.step("noop")
+    assert env.energia == 0 and env.salud == 8
+    env.descanso = 9
+    env.step("noop")   # paso 26 con todo cubierto: energía sube de 0 a 1 (salud aún 8)
+    assert env.energia == 1 and env.salud == 8
+    for _ in range(26):
+        env.descanso = 9
+        env.step("noop")
+    assert env.salud == 9
+
+
+def test_cascada_punto4_microsuenos_gracia_rampa_duracion_y_despertar_por_peligro() -> None:
+    """Punto 4: 150 pasos de gracia con descanso 0, rampa lineal 1/100..1/20 a los 3 días, duración de 3 pasos y despertar
+    en el mismo paso si aparece peligro."""
+    env = _entorno_cascada_limpio(microsuenos=True)
+    env.descanso = 0
+
+    # Primeros 150 pasos con descanso == 0: probabilidad 0 y ningún microsueño
+    for _ in range(PASOS_GRACIA_MICROSUENO):
+        env.agua = 9
+        env.comida = 9
+        env.energia = 9
+        env.step("noop")
+        assert env.prob_microsueno() == 0.0
+        assert env.dormido is False
+    assert env.registro["microsuenos_iniciados"] == 0
+
+    # En el paso 151 con descanso == 0 la probabilidad arranca en 1/100, y a los 900 pasos (3 días) llega a 1/20
+    env._pasos_descanso_cero = PASOS_GRACIA_MICROSUENO + 1
+    assert env.prob_microsueno() == pytest.approx(PROB_MICROSUENO_MIN)
+    env._pasos_descanso_cero = (PASOS_GRACIA_MICROSUENO + 1 + PASOS_RAMPA_MICROSUENO) / 2  # type: ignore[assignment]
+    assert env.prob_microsueno() == pytest.approx(0.5 * (PROB_MICROSUENO_MIN + PROB_MICROSUENO_MAX))
+    env._pasos_descanso_cero = PASOS_RAMPA_MICROSUENO
+    assert env.prob_microsueno() == pytest.approx(PROB_MICROSUENO_MAX)
+    env._pasos_descanso_cero = PASOS_RAMPA_MICROSUENO + 500
+    assert env.prob_microsueno() == pytest.approx(PROB_MICROSUENO_MAX)
+
+    # Comprobar que un microsueño en calma dura exactamente 3 pasos dormida y luego despierta
+    env2 = _entorno_cascada_limpio(microsuenos=True)
+    env2.descanso = 0
+    env2._pasos_descanso_cero = 1000
+    while not env2.dormido:
+        env2.agua = 9
+        env2.comida = 9
+        env2.energia = 9
+        env2.step("noop")
+    assert env2.en_microsueno is True
+    dormida_antes = env2.registro["pasos_dormida"]
+    for k in range(DURACION_MICROSUENO):
+        env2.agua = 9
+        env2.comida = 9
+        env2.energia = 9
+        env2.step("noop")
+        if k < DURACION_MICROSUENO - 1:
+            assert env2.dormido is True and env2.en_microsueno is True
+        else:
+            assert env2.dormido is False and env2.en_microsueno is False
+    assert env2.registro["pasos_dormida"] - dormida_antes == DURACION_MICROSUENO
+
+    # Si aparece peligro (lobo en radio de vista) en mitad de un microsueño, se despierta EN ESE MISMO PASO
+    env3 = _entorno_cascada_limpio(microsuenos=True)
+    env3.descanso = 0
+    env3._pasos_descanso_cero = 1000
+    while not env3.dormido:
+        env3.agua = 9
+        env3.comida = 9
+        env3.energia = 9
+        env3.step("noop")
+    assert env3.en_microsueno is True
+    lobo = Lobo(id="lobo_1", pos=(env3.pos[0] + 3, env3.pos[1]), centro=(10, 10))
+    env3.lobos = [lobo]
+    env3._lobos_por_pos = {lobo.pos: lobo}
+    env3.step("noop")
+    assert env3.dormido is False and env3.en_microsueno is False
+
+
+def test_cascada_punto4_ningun_microsueno_en_persecucion() -> None:
+    """Punto 4 (prueba exigida): con descanso a 0 y probabilidad máxima (1/20), NO ocurre ningún microsueño mientras un
+    lobo esté en vista o persiguiendo (ni siquiera cuando el lobo queda temporalmente fuera del radio de vista de IdA
+    manteniendo ``persiguiendo=True``), ni durante los 20 pasos siguientes."""
+    env = _entorno_cascada_limpio(microsuenos=True)
+    env.paso = 30   # de día (radio_vista=4, radio_lobo=5)
+    env._en_crepusculo_previo = env.es_crepusculo()
+    env.descanso = 0
+    env._pasos_descanso_cero = 1200   # p_max = 1/20 en calma
+
+    # Colocar un lobo a distancia 5 (fuera de radio_vista=4 de IdA, pero dentro de radio_lobo=5 -> entra en persecución)
+    lobo = Lobo(id="lobo_1", pos=(43, 48), centro=(10, 10))
+    env.lobos = [lobo]
+    env._lobos_por_pos = {lobo.pos: lobo}
+
+    # 1) 300 pasos de persecución continua (incluyendo tramos a distancia > 4 con persiguiendo=True)
+    for i in range(300):
+        env.agua = 9
+        env.comida = 9
+        env.energia = 9
+        env.salud = 9
+        # Tras move_right a (49, 48): cada 3 pasos el lobo ve a IdA justo en su radio_lobo (5 de día -> x=44; 3 de noche -> x=46,
+        # ambos fuera de radio_vista de IdA, que es 4 y 2); en los pasos intermedios x=41 (fuera de vista de ambos, persiguiendo=True).
+        env.pos = (48, 48)
+        x_avistar = 44 if env.es_dia() else 46
+        lobo_x = x_avistar if (i % 3 == 0) else 41
+        env._lobos_por_pos.clear()
+        lobo.pos = (lobo_x, 48)
+        env._lobos_por_pos[lobo.pos] = lobo
+        env.step("move_right")
+        assert lobo.persiguiendo is True
+        assert env.dormido is False
+        assert env.en_microsueno is False
+        assert env.registro["microsuenos_iniciados"] == 0
+
+    # 2) Retirar al lobo por completo: durante exactamente los 20 pasos siguientes tampoco puede ocurrir ningún microsueño
+    env.lobos.clear()
+    env._lobos_por_pos.clear()
+    for _ in range(PASOS_CALMA_TRAS_PELIGRO):
+        env.agua = 9
+        env.comida = 9
+        env.energia = 9
+        env.step("noop")
+        assert env.dormido is False
+        assert env.en_microsueno is False
+        assert env.registro["microsuenos_iniciados"] == 0
+
+    # 3) Pasados esos 20 pasos de margen, vuelve la calma y sí pueden ocurrir microsueños
+    for _ in range(200):
+        env.agua = 9
+        env.comida = 9
+        env.energia = 9
+        env.step("noop")
+        if env.registro["microsuenos_iniciados"] > 0:
+            break
+    assert env.registro["microsuenos_iniciados"] > 0
+
+
+def test_cascada_punto5_percepcion_separada_energia_descanso_y_perfil() -> None:
+    """Punto 5: IdA percibe por separado energía y descanso, y la necesidad de cansancio lee el descanso."""
+    m = MundoPradera2(cuerpo="cascada", lobos=1)
+    assert m.perfil == PERFIL_PRADERA2_CASCADA
+    por_nombre = {n.nombre: n for n in m.perfil.necesidades}
+    assert por_nombre["cansancio"].constantes == ("descanso",)
+
+    # Comprobar que la opción cuerpo está declarada y validada con defecto "simple"
+    ops = {d["nombre"]: d for d in MundoPradera2.opciones()}
+    assert ops["cuerpo"]["defecto"] == "simple"
+    assert ops["cuerpo"]["valores"] == ["simple", "cascada"]
+    assert validar_declaracion(ops["cuerpo"]) == []
+
+    m.reiniciar(31)
+    m.env.lobos.clear()
+    m.env._lobos_por_pos.clear()
+    # Avanzar 25 pasos en reposo: descanso baja de 9 a 8, energía sigue en 9
+    for _ in range(24):
+        m.ejecutar_primitivas(["noop"])
+    ef = m.ejecutar_primitivas(["noop"])
+    obs = m.observar()
+    escala = 100.0 / 9.0
+    assert m.env.descanso == 8 and m.env.energia == 9
+    assert obs.vitales["descanso"] == pytest.approx(8 * escala)
+    assert obs.vitales["energia"] == pytest.approx(9 * escala)
+    assert obs.vitales["descanso"] != obs.vitales["energia"]
+    assert "descanso" in ef.delta and ef.delta["descanso"] < 0
+    assert "energia" not in ef.delta
+
