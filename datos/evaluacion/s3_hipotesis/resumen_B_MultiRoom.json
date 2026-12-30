@@ -1,0 +1,51 @@
+{
+ "puerta": "B_MultiRoom",
+ "mundo": "MiniGrid-MultiRoom-N2-S4-v0",
+ "semilla": 7095,
+ "linajes": 24,
+ "vidas": 40,
+ "desde": 21,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "exito_%": {
+  "base": 0.2,
+  "S3": 98.5
+ },
+ "ic95_exito_%": {
+  "base": [
+   0.0,
+   0.62
+  ],
+  "S3": [
+   97.71,
+   99.38
+  ]
+ },
+ "dif": 98.3,
+ "ic95_dif": [
+  97.29,
+  99.38
+ ],
+ "linajes_que_mejoran": 24,
+ "causas_base": {
+  "tiempo": 479,
+  "meta": 1
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "causas_S3": {
+  "meta": 473,
+  "tiempo": 7
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 95.41,
+  "s3_pierde": 0.0,
+  "s3_cadena": 95.41
+ },
+ "pasa": true
+}

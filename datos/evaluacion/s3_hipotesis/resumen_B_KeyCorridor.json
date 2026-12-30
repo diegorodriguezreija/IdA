@@ -1,0 +1,50 @@
+{
+ "puerta": "B_KeyCorridor",
+ "mundo": "MiniGrid-KeyCorridorS3R2-v0",
+ "semilla": 7095,
+ "linajes": 24,
+ "vidas": 40,
+ "desde": 21,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "exito_%": {
+  "base": 0.0,
+  "S3": 52.7
+ },
+ "ic95_exito_%": {
+  "base": [
+   0.0,
+   0.0
+  ],
+  "S3": [
+   47.08,
+   58.54
+  ]
+ },
+ "dif": 52.7,
+ "ic95_dif": [
+  47.08,
+  58.54
+ ],
+ "linajes_que_mejoran": 24,
+ "causas_base": {
+  "tiempo": 480
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "causas_S3": {
+  "objetivo": 253,
+  "tiempo": 227
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 86.89,
+  "s3_pierde": 0.0,
+  "s3_cadena": 48.12
+ },
+ "pasa": true
+}

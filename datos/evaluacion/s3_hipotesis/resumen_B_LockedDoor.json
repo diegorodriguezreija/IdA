@@ -1,0 +1,50 @@
+{
+ "puerta": "B_LockedDoor",
+ "mundo": "MiniHack-LockedDoor-v0",
+ "semilla": 7095,
+ "linajes": 24,
+ "vidas": 40,
+ "desde": 21,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "exito_%": {
+  "base": 0.0,
+  "S3": 77.7
+ },
+ "ic95_exito_%": {
+  "base": [
+   0.0,
+   0.0
+  ],
+  "S3": [
+   69.17,
+   85.42
+  ]
+ },
+ "dif": 77.7,
+ "ic95_dif": [
+  69.17,
+  85.42
+ ],
+ "linajes_que_mejoran": 24,
+ "causas_base": {
+  "tiempo": 480
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "causas_S3": {
+  "meta": 373,
+  "tiempo": 107
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 46.81,
+  "s3_pierde": 0.0,
+  "s3_cadena": 36.46
+ },
+ "pasa": true
+}

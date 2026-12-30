@@ -352,6 +352,9 @@ class Perfil:
     buscar_siempre: bool = False              # la búsqueda por necesidad propone en cada latido, sin sorteo
     no_acostarse_con_necesidad: bool = False  # Refugiarse: no se acuesta con otra necesidad de más déficit que el cansancio
     formas_de_buscar: bool = False            # S2: BuscarFrontera, BuscarRecto y BuscarPista en vez de Explorar por necesidad
+    # D25 (encargo 90): S3 prueba cadenas de actos cuando no hay nada sabido que hacer (``Hipotesis``), y monta el
+    # ``Repertorio`` del cuerpo y ``ValorActos`` en el núcleo actual. Apagado, la conducta de siempre.
+    probar_hipotesis: bool = False
 
 
 NUCLEOS = ("actual", "v2")   # D23

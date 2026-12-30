@@ -52,6 +52,11 @@ esta sección), con ``tasa_herencia`` (los de mayor valor absoluto). Con «valor
 heredan; con «aprender», no cambian, y se apagan también F y W, que son experiencia. «aprender» no apaga el aprendizaje
 del peligro de S1, que tiene su propia ablación, «peligro», ni la defensa innata de S1 (B), que no se aprende.
 
+**En el núcleo actual (D25, encargo 90).** Con ``Perfil.probar_hipotesis`` aprende igual, pero la mayoría de los actos los
+deciden estrategias, no el ``Repertorio``: la acción ejecutada se traduce al acto que la describe (``acto_equivalente``)
+entre los que el cuerpo ofrecía al actuar (``marcar_elegibilidad``). Dormido no hay acto: el sueño es uno solo. El error no
+va a la dopamina, que en ese núcleo ya mueve ``Organismo._aprender``: no se cuenta dos veces.
+
 Rasgo del arquetipo que lo modula: ninguno (la apertura modula la novedad, en S2).
 """
 
@@ -62,6 +67,7 @@ from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.memoria.secciones import Seccion
 from ida.nucleo.mundo import Perfil
 from ida.nucleo.pieza import Pieza
+from ida.nucleo.vocabulario import Verbo
 
 SECCION = "valor_actos"
 SECCION_VECES = "valor_actos_veces"   # clave del legado con las veces (F, encargo 76)
@@ -69,10 +75,34 @@ SECCION_VECES = "valor_actos_veces"   # clave del legado con las veces (F, encar
 ACTOS_DE_MOVERSE = ("recorrer", "ir", "alejarse", "tocar", "mover")   # los que cobran el esfuerzo de moverse o tocar
 ACTOS_DE_DESPLAZARSE = ("recorrer", "ir", "alejarse", "mover")   # los que aliviar no salva del cansancio (encargo 70-C)
 
+ESTRATEGIAS_DE_HUIDA = ("huir", "quieto_o_huir")   # D25: las de S1 que se mueven para alejarse
+
 
 def tipo_de_acto(clave: str) -> str:
     """«ir:llave» → «ir»."""
     return clave.split(":", 1)[0]
+
+
+def acto_equivalente(accion: Pieza, actos: Sequence[Dict[str, Any]]) -> Optional[str]:
+    """D25: la clave del acto del ``Repertorio`` que describe lo que hizo una estrategia, o None si ninguno lo describe.
+    Moverse es alejarse si la estrategia huye; si no, ir hacia la clase a la que se movía y, sin ella, recorrer. Lo demás, el
+    mismo verbo sobre el mismo objetivo o la misma clase; dormir y esperar no tienen objetivo."""
+    c = accion.carga
+    verbo, objetivo, clase = c["verbo"], c.get("objetivo", ""), c.get("clase", "")
+    claves = [str(a["clave"]) for a in actos]
+    if verbo == Verbo.MOVER:
+        partes = str((c.get("origen") or {}).get("estrategia", "")).split(":")
+        if len(partes) > 1 and partes[1] in ESTRATEGIAS_DE_HUIDA:
+            huida = next((k for k in claves if tipo_de_acto(k) == "alejarse"), None)
+            if huida is not None:
+                return huida
+        for k in (f"ir:{clase}", "recorrer"):
+            if k in claves:
+                return k
+    if verbo in (Verbo.DORMIR, Verbo.ESPERAR):
+        return next((str(a["clave"]) for a in actos if a["verbo"] == verbo), None)
+    return next((str(a["clave"]) for a in actos if a["verbo"] == verbo
+                 and (a["objetivo"] == objetivo or (clase and a.get("clase") == clase))), None)
 
 
 def impulso(perfil: Perfil, valores: Dict[str, float]) -> float:
@@ -115,6 +145,7 @@ class PesosActos(Seccion):
         # si el acto que llevó al sueño no lo era
         self.actos_previos: Optional[List[str]] = None
         self.cortar_al_despertar = False
+        self.ofrecidos: List[Dict[str, Any]] = []     # D25: los actos que el cuerpo ofrecía al actuar (vacío, dormido)
 
     @staticmethod
     def par(acto: str, rasgo: str) -> str:
@@ -208,6 +239,23 @@ class ValorActos(Componente):
         acto = (accion.carga.get("origen") or {}).get("acto")
         return str(acto) if acto else None
 
+    def _hecho(self, ctx: Contexto, sec: PesosActos, accion: Optional[Pieza]) -> Optional[str]:
+        """El acto del que se aprende: el que eligió el ``Repertorio``; en el núcleo actual (D25), si lo decidió una
+        estrategia, el que la describe."""
+        acto = self._acto(accion)
+        if acto is None and accion is not None and ctx.perfil.nucleo == "actual":
+            return acto_equivalente(accion, sec.ofrecidos)
+        return acto
+
+    def marcar_elegibilidad(self, ctx: Contexto) -> None:
+        """D25: justo antes de actuar, los actos que ofrece el cuerpo, para saber después cuál describe lo hecho."""
+        if ctx.perfil.nucleo != "actual":
+            return
+        sec = self._seccion(ctx)
+        rep = ctx.onda.ev("Repertorio").get("repertorio")
+        if sec is not None:
+            sec.ofrecidos = list(rep.carga["actos"]) if rep is not None and not ctx.soma.dormido else []
+
     @staticmethod
     def _pasos(accion: Pieza) -> int:
         return len(accion.carga.get("primitivas") or [])
@@ -226,7 +274,8 @@ class ValorActos(Componente):
         for x in rasgos:
             sec.traza[sec.par(acto, x)] = 1.0
         error = r + self.GAMMA * siguiente - q
-        ctx.soma.error_prediccion(error)   # la dopamina fásica
+        if ctx.perfil.nucleo == "v2":   # en el actual la dopamina ya la mueve el Core (D25): no se cuenta dos veces
+            ctx.soma.error_prediccion(error)   # la dopamina fásica
         if "aprender" not in ctx.perfil.nucleo_sin:
             k = self.ALFA * error / max(1, len(rasgos))
             for par in list(sec.traza):
@@ -267,7 +316,7 @@ class ValorActos(Componente):
         ahora = impulso(ctx.perfil, self._valores(ctx))
         firma = rep.carga["firma"]
         previa = ctx.onda.ei("Accion").get("Accion")
-        acto = self._acto(previa)
+        acto = self._hecho(ctx, sec, previa)
         # Encargo 86 (arreglo 4): si el acto era el de mayor Q se juzga con los pesos de cuando se eligió, antes de que
         # cerrar un sueño en este mismo latido los cambie.
         fuera = self._fuera_de_politica(ctx, sec, acto, sec.previo[0]) if sec.previo is not None and acto is not None else False
@@ -312,7 +361,7 @@ class ValorActos(Componente):
         latido con el efecto de su acción (``delta``); si el cuerpo murió, sin vitalidad."""
         sec = self._seccion(ctx)
         accion = ctx.onda.ef("Accion").get("Accion")
-        acto = self._acto(accion)
+        acto = self._hecho(ctx, sec, accion) if sec is not None else None
         cortar = False
         pasos = self._pasos(accion) if accion is not None else 0
         if sec is not None and sec.dormido_desde is not None and accion is not None:

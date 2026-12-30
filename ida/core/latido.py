@@ -172,7 +172,7 @@ class Organismo:
                 onda.motivo_guillotina = str(exc)
                 self.contadores["guillotinas"] += 1
             soma.aprender_ritmo(float(ejecutada.carga["progreso"]) - progreso_antes if ejecutada is not None else 0.0)
-            if Verbo.DORMIR in self.verbos and self.perfil.duerme and min(soma.energia, soma.descanso) <= 5.0:
+            if Verbo.DORMIR in self.verbos and self.perfil.duerme and soma.sueño_ineludible:
                 self._candidato_core(ctx, Verbo.DORMIR, "agotamiento: sueño ineludible", ineludible=True)
         onda.notas["ms_cognicion"] = round(onda.ms_transcurridos(), 2)
 

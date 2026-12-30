@@ -1,0 +1,109 @@
+{
+ "puerta": "D",
+ "mundo": "crafter",
+ "semilla": 7097,
+ "linajes": 24,
+ "vidas": 12,
+ "desde": 7,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 316.7,
+  "S3": 291.8
+ },
+ "ic95_pasos": {
+  "base": [
+   287.5,
+   347.13
+  ],
+  "S3": [
+   272.34,
+   312.31
+  ]
+ },
+ "dif": -24.9,
+ "ic95_dif": [
+  -63.79,
+  13.9
+ ],
+ "linajes_que_mejoran": 13,
+ "causas_base": {
+  "": 144
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "logros_%_base": {
+  "collect_wood": 94,
+  "place_table": 88,
+  "collect_drink": 87,
+  "make_wood_pickaxe": 81,
+  "eat_cow": 72,
+  "collect_stone": 70,
+  "place_stone": 67,
+  "make_wood_sword": 64,
+  "collect_sapling": 62,
+  "place_plant": 62,
+  "defeat_zombie": 51,
+  "place_furnace": 42,
+  "make_stone_pickaxe": 37,
+  "wake_up": 32,
+  "collect_coal": 31,
+  "make_stone_sword": 31,
+  "defeat_skeleton": 12,
+  "collect_iron": 3
+ },
+ "causas_S3": {
+  "": 144
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 0.57,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "logros_%_S3": {
+  "collect_wood": 90,
+  "collect_drink": 86,
+  "place_table": 81,
+  "make_wood_pickaxe": 74,
+  "eat_cow": 67,
+  "make_wood_sword": 62,
+  "collect_sapling": 61,
+  "place_plant": 60,
+  "collect_stone": 59,
+  "place_stone": 57,
+  "defeat_zombie": 44,
+  "place_furnace": 41,
+  "make_stone_pickaxe": 35,
+  "wake_up": 33,
+  "make_stone_sword": 29,
+  "collect_coal": 26,
+  "defeat_skeleton": 7,
+  "collect_iron": 4,
+  "make_iron_pickaxe": 1
+ },
+ "score": {
+  "base": 22.04,
+  "S3": 21.07
+ },
+ "ic95_score": {
+  "base": [
+   19.64,
+   24.06
+  ],
+  "S3": [
+   18.73,
+   22.96
+  ]
+ },
+ "dif_score": -0.96,
+ "ic95_dif_score": [
+  -3.68,
+  1.66
+ ],
+ "pasa": true
+}

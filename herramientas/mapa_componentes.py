@@ -33,7 +33,8 @@ TIPOS = {"componente", "estrategia", "biblioteca"}
 CLASES = {"general", "opcional", "cuerpo", "mundo"}
 PASOS = {"R0", "A1", "A2", "A3", "A4", "A5", "A5a", "A5b", "A6", "A7", "A8", "B1", "B2", "B3", "B4",
          "V2",   # V2 (D23): llevar el núcleo v2 a los mundos, cuando iguale ahí al actual
-         "88"}   # 88 (D24): encender las formas de buscar en los mundos donde el autor lo decida
+         "88",   # 88 (D24): encender las formas de buscar en los mundos donde el autor lo decida
+         "90"}   # 90 (D25): encender las hipótesis de S3 en los mundos donde el autor lo decida
 MODULOS = ("Sentir", "Interpretar", "Reaccionar", "Actuar")
 UBICACIONES = (
     ["CORE.Sentir", "CORE.Memoria", "CORE.Regulacion", "CORE.Actuar"]

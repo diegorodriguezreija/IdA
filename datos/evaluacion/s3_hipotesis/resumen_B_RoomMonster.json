@@ -1,0 +1,53 @@
+{
+ "puerta": "B_RoomMonster",
+ "mundo": "MiniHack-Room-Monster-15x15-v0",
+ "semilla": 7095,
+ "linajes": 24,
+ "vidas": 40,
+ "desde": 21,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "exito_%": {
+  "base": 26.9,
+  "S3": 53.5
+ },
+ "ic95_exito_%": {
+  "base": [
+   23.33,
+   30.62
+  ],
+  "S3": [
+   49.38,
+   57.5
+  ]
+ },
+ "dif": 26.7,
+ "ic95_dif": [
+  22.71,
+  30.62
+ ],
+ "linajes_que_mejoran": 24,
+ "causas_base": {
+  "muerte": 265,
+  "meta": 129,
+  "": 86
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "causas_S3": {
+  "meta": 257,
+  "muerte": 213,
+  "tiempo": 10
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 85.39,
+  "s3_pierde": 0.0,
+  "s3_cadena": 19.39
+ },
+ "pasa": true
+}

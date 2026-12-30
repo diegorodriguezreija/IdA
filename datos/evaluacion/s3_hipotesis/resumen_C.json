@@ -1,0 +1,56 @@
+{
+ "puerta": "C",
+ "mundo": "pradera",
+ "semilla": 7096,
+ "linajes": 24,
+ "vidas": 16,
+ "desde": 9,
+ "commits": [
+  "61ab65706e3a23189a4e0685f21f1e74c43cc099"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 1191.5,
+  "S3": 1349.1
+ },
+ "ic95_pasos": {
+  "base": [
+   1061.6,
+   1327.53
+  ],
+  "S3": [
+   1204.1,
+   1492.44
+  ]
+ },
+ "dif": 157.6,
+ "ic95_dif": [
+  -47.97,
+  355.62
+ ],
+ "linajes_que_mejoran": 15,
+ "causas_base": {
+  "sed": 63,
+  "lobo": 45,
+  "hambre": 44,
+  "None": 38,
+  "agotamiento": 2
+ },
+ "s3_%_latidos_base": {
+  "s3_decide": 0.0,
+  "s3_pierde": 0.0,
+  "s3_cadena": 0.0
+ },
+ "causas_S3": {
+  "lobo": 62,
+  "hambre": 45,
+  "None": 44,
+  "sed": 41
+ },
+ "s3_%_latidos_S3": {
+  "s3_decide": 44.83,
+  "s3_pierde": 0.0,
+  "s3_cadena": 42.05
+ },
+ "pasa": true
+}

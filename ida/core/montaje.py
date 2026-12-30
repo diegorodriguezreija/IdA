@@ -65,8 +65,8 @@ def montar(org: "Organismo") -> None:
     # CORE.Memoria (D6, D7): los Componentes del Core que solo aprenden, fuera de los módulos (exentos de atención y de la
     # guillotina), en todos los mundos; el Core los llama en su fase de plasticidad
     org.memoria_core = [Localizacion(), Consolidacion(), MemoriaTrabajo(), MemoriaEpisodica()]
-    if v2:
-        org.memoria_core.append(ValorActos())   # D23: el valor de los actos y su sección de la Memoria
+    if v2 or org.perfil.probar_hipotesis:
+        org.memoria_core.append(ValorActos())   # D23 (y D25): el valor de los actos y su sección de la Memoria
     for c in org.memoria_core:
         c.sistema = "CORE"
     org.tribunal = TribunalV2() if v2 else Tribunal()
@@ -99,6 +99,8 @@ def montar(org: "Organismo") -> None:
         _montar_cuerpo(org, reg.cuerpo)
         _montar_componentes(org, reg.componentes)
         _montar_estrategias(org, reg.estrategias)
+        if org.perfil.probar_hipotesis:
+            _montar_repertorio(org, reg.cuerpo)   # D25: los actos entre los que S3 elige; tras todos los sensores
 
     # Preatención (D5): los preatentivos de S1 · Sentir, en un módulo exento que corre tras Core · Sentir. Los
     # integradores (``Saliencia``) corren siempre los últimos, sea cual sea el orden de registro (orden estable)
@@ -139,6 +141,9 @@ def _nucleo(org: "Organismo") -> bool:
             c.tipo == "Estrategia" and hasattr(c, "catalogo") and c.catalogo.get("buscar_frontera") is not None
             for s in org.sistemas for c in s.componentes()):
         raise ValueError("El Perfil pide las formas de buscar (D24) y S2 no las tiene: créalo con crear_sistemas(perfil)")
+    if perfil.nucleo == "actual" and perfil.probar_hipotesis and not any(
+            c.__class__.__name__ == "Hipotesis" for s in org.sistemas for c in s.componentes()):
+        raise ValueError("El Perfil pide probar hipótesis (D25) y S3 no tiene Hipotesis: créalo con crear_sistemas(perfil)")
     return perfil.nucleo == "v2"
 
 
