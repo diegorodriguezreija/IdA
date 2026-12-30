@@ -15,7 +15,7 @@ from ida.mundos import MUNDOS, cargar
 from ida.mundos.opciones import convertir, validar_declaracion
 from ida.mundos.pradera import MundoPradera
 from ida.mundos.pradera2 import EntornoPradera2, MundoPradera2, PERFIL_PRADERA2
-from ida.mundos.pradera2.controles import (
+from herramientas.pradera2.controles import (
     NOMBRES_CONTROLES,
     ControlReactivo,
     crear_control,
@@ -537,7 +537,7 @@ def test_registro_y_contratos_mundo_pradera2() -> None:
 # --- 4. Controles sin IdA ----------------------------------------------------
 
 def test_controles_no_importan_ida_y_son_deterministas() -> None:
-    ruta = pathlib.Path(__file__).resolve().parent.parent / "ida" / "mundos" / "pradera2" / "controles.py"
+    ruta = pathlib.Path(__file__).resolve().parent.parent / "herramientas" / "pradera2" / "controles.py"
     arbol = ast.parse(ruta.read_text(encoding="utf-8"))
     prohibidos = ("ida.nucleo", "ida.core", "ida.sistemas", "ida.s1", "ida.s2", "ida.s3", "ida.ejecutor")
     for nodo in ast.walk(arbol):
