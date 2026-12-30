@@ -629,7 +629,7 @@ def test_pradera2_simple_trazas_identicas_a_origin_main(semilla: int) -> None:
 
 
 def test_cascada_punto1_variables_separadas_y_tasas() -> None:
-    """Punto 1: descanso y energía distintos de 0 a 9; agua 78/39/156, comida 195/98/215, descanso -1 cada 25/20 y +1 cada 11."""
+    """Punto 1: descanso y energía distintos de 0 a 9; agua 120/60/240, comida 195/98/215, descanso -1 cada 25/20 y +1 cada 11."""
     assert (CASCADA_DESCANSO_REPOSO, CASCADA_DESCANSO_MOV, CASCADA_DESCANSO_DORMIDA) == (25, 20, 11)
 
     env = _entorno_cascada_limpio()
@@ -667,7 +667,7 @@ def test_cascada_punto1_variables_separadas_y_tasas() -> None:
 def test_cascada_punto2_energia_carencias_ritmos_sumados_y_subida() -> None:
     """Punto 2: energía baja solo si alguna está a 0 (-1/13 sed, -1/30 hambre, -1/425 descanso, sumados); con ninguna a 0,
     sube +1 cada 26 despierta y 13 dormida."""
-    assert (CASCADA_ENERGIA_BAJA_SED, CASCADA_ENERGIA_BAJA_HAMBRE, CASCADA_ENERGIA_BAJA_DESCANSO) == (5, 30, 425)
+    assert (CASCADA_ENERGIA_BAJA_SED, CASCADA_ENERGIA_BAJA_HAMBRE, CASCADA_ENERGIA_BAJA_DESCANSO) == (13, 30, 425)
     assert (CASCADA_ENERGIA_SUBE_DESPIERTA, CASCADA_ENERGIA_SUBE_DORMIDA) == (26, 13)
 
     # Solo sed (cada CASCADA_ENERGIA_BAJA_SED pasos)
@@ -705,23 +705,23 @@ def test_cascada_punto2_energia_carencias_ritmos_sumados_y_subida() -> None:
     env_d.step("noop")
     assert env_d.energia == 8
 
-    # Ritmos sumados: sed (1/5) + hambre (1/30) = 7/30 -> baja 1 en el paso 5 (35/30 >= 1) y los 9 puntos en ceil(9*30/7) = 39
+    # Ritmos sumados: sed (1/13) + hambre (1/30) = 43/390 -> baja 1 en el paso 10 (430/390 >= 1) y los 9 puntos en ceil(9*390/43) = 82
     env_sum = _entorno_cascada_limpio(microsuenos=False)
     env_sum.agua = 0
     env_sum.comida = 0
-    for _ in range(4):
+    for _ in range(9):
         env_sum.descanso = 9
         env_sum.step("noop")
     assert env_sum.energia == 9
     env_sum.descanso = 9
-    env_sum.step("noop")   # paso 5: 5 * 7 / 30 = 35 / 30 >= 1
+    env_sum.step("noop")   # paso 10: 10 * 43 / 390 = 430 / 390 >= 1
     assert env_sum.energia == 8
-    for _ in range(33):   # hasta el paso 38: 38 * 7 = 266 < 9 * 30 = 270 -> aún queda 1 de energía
+    for _ in range(71):   # hasta el paso 81: 81 * 43 = 3483 < 9 * 390 = 3510 -> aún queda 1 de energía
         env_sum.descanso = 9
         env_sum.step("noop")
     assert env_sum.energia == 1
     env_sum.descanso = 9
-    env_sum.step("noop")   # paso 39: 39 * 7 = 273 >= 270 -> energía llega a 0
+    env_sum.step("noop")   # paso 82: 82 * 43 = 3526 >= 3510 -> energía llega a 0
     assert env_sum.energia == 0
 
     # Recuperación con ninguna necesidad a 0: +1 cada 26 despierta y cada 13 dormida
