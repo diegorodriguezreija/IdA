@@ -1,8 +1,10 @@
 """Supervivencia: relación de cada Objeto con la supervivencia y alarma general."""
 
-from typing import Dict, Tuple
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.susto import SECCION, Susto
+from ida.nucleo.mundo import Perfil
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion
 from ida.sistemas.motivacion import apetito
@@ -38,10 +40,37 @@ def relacion_supervivencia(ctx: Contexto, o: Pieza, amenaza: float, atractivo: f
 
 class Supervivencia(Componente):
     """Relación de cada Objeto con la supervivencia. El peligro es graduado por cercanía y por número,
-    no un sí o no, y la sensibilidad depende del carácter (neuroticismo)."""
+    no un sí o no, y la sensibilidad depende del carácter (neuroticismo).
+
+    D26 (``Perfil.dormir_a_salvo``): es además el dueño de la sección «susto» de la Memoria: cuándo y dónde percibió por última
+    vez, despierto, algo que la memoria tiene por peligroso. Sin el interruptor la sección no existe y no anota nada."""
 
     tipo = "Supervivencia"
     entradas = ("Objeto", "Interocepcion")
+
+    def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
+        return (SECCION, Susto()) if perfil.dormir_a_salvo else None
+
+    def aprender(self, ctx: Contexto) -> None:
+        """D26: anota el susto. En la fase «general» (exenta), antes de que los sistemas decidan en este mismo latido. Con
+        varias cosas peligrosas a la vista, el sitio es el de la más cercana; si no se sabe dónde está, el propio."""
+        if ctx.soma.dormido or not ctx.memoria.tiene_seccion(SECCION):
+            return
+        temidas = [e for e in ctx.onda.ev("Exterocepcion").values()
+                   if e.rasgo("lugar") < 0.5 and e.clase and ctx.memoria.peligrosa(e.clase, ctx.latido)]
+        if not temidas:
+            return
+        aqui = ctx.espacio.posicion(ctx.ubicacion())
+        sitios: List[Tuple[float, Any]] = []
+        for e in temidas:
+            pos = (e.carga.get("datos") or {}).get("pos")
+            if aqui is None or pos is None:
+                continue
+            d = ctx.espacio.distancia(aqui, tuple(pos))
+            if d is not None:
+                sitios.append((d, tuple(pos)))
+        sitio = min(sitios, key=lambda s: s[0])[1] if sitios else aqui
+        cast(Susto, ctx.memoria.seccion_propia(SECCION, type(self).__name__)).anotar_susto(ctx.latido, sitio)
 
     def reactiva(self, ctx: Contexto) -> None:
         sensibilidad = 0.8 + 0.4 * ctx.arquetipo.neuroticismo

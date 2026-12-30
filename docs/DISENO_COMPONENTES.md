@@ -409,6 +409,24 @@ Cuando no hay nada sabido que hacer, S3 prueba una hipótesis: «esta cadena de 
 - **Rasgo del arquetipo que lo modula:** la apertura (la novedad).
 - **Sobriedad (D18).** Un Componente nuevo, ninguna estrategia ni pieza propia de un mundo. Constantes nuevas en `Hipotesis`: `PROGRESO_MINIMO` (0,001) y `AROUSAL` (0,5), con los valores del prototipo; `TEMPERATURA` (0,03) y `URGENTE` (0,35) repiten las del Tribunal v2 y `RecordarComida`.
 
+### D26. Dormir a salvo (encargo 93, 30/12/2026)
+
+Dormir donde se acaba de ver un peligro sale caro: la amenaza sigue cerca y dormida no se defiende. Dos interruptores en `Perfil`, apagados por defecto; apagados, no cambia nada.
+
+`dormir_a_salvo`:
+
+- **El recuerdo del susto.** Una sección nueva de la Memoria, «susto» (`ida/nucleo/memoria/susto.py`): cuándo y dónde se percibió por última vez, despierto, algo que la memoria tiene por peligroso (`Memoria.peligrosa`). **Dueño: `Supervivencia` (S1 · Interpretar)**, el único que la escribe; leerla es libre (D7). Es de esta vida y no se hereda. Es la primera pieza de una seguridad compartida entre los sistemas.
+- **Dormir antes** (`Refugiarse`). Sin peligro y sin un susto reciente (menos de 20 latidos) ni cercano (a menos de 8 de distancia), se acuesta con cansancio ≥ 0,4. Se mantiene la regla de D24.
+- **Apartarse** (`Refugiarse`). Si quiere dormir y el susto es reciente o cercano, da el paso que más lo aleja de aquel sitio. Si ninguno lo aleja, no se aparta.
+- **El sueño espera.** Con un susto reciente ni se acuesta ni actúa el sueño ineludible del Core, salvo con vitalidad ≤ 25. La regla está en un solo sitio, `Contexto.sueño_ineludible`, que leen el Core e `Hipotesis` (D25).
+- **El espacio es del cuerpo (D10):** todas las distancias son `Cuerpo.distancia`. Sin espacio, un susto reciente retrasa el sueño y no hay de dónde apartarse.
+- **Alcance.** Solo el núcleo `"actual"`: el v2 no monta `Supervivencia`.
+- **Rasgo del arquetipo que lo modula:** ninguno.
+- **Referente:** los animales retrasan y acortan el sueño, y eligen dónde dormir, según el riesgo de depredación (Lima y colaboradores, 2005, *Animal Behaviour* 70, 723–736).
+- **Sobriedad (D18).** Ningún Componente ni estrategia nuevos: se amplían `Supervivencia` y `Refugiarse`. Constantes nuevas, con los valores del prototipo: `RECIENTE` (20), `CERCA` (8), `VITALIDAD_MINIMA` (25) y el cansancio de 0,4, que `Refugiarse` ya usaba para volver al hogar.
+
+`cansancio_de_descanso`: el cansancio y el sueño ineludible del soma salen solo del descanso, no del mínimo entre energía y descanso. Es para un cuerpo cuya energía no se recupera durmiendo. Solo cambia `Soma.cansancio` y `Soma.sueño_ineludible`: la necesidad «cansancio» la declara el Perfil del mundo, y al despertar el Core sigue pidiendo también energía. Con pruebas y sin medir.
+
 ## 4. Riesgos
 
 | Riesgo | Dónde | Mitigación |
@@ -563,3 +581,4 @@ Los `docs/*_PROGRESO.md` citados abajo se retiraron al cerrar la fase A; siguen 
 | 27/12/2026 | D23 | **Cuatro fallos del núcleo v2 que encontró una auditoría externa (Carbono), confirmados por A1.** Solo con `nucleo="v2"`. (1) *Despertar a ciegas:* donde el mundo no informa del sueño, si `Organismo._dormir` despierta a la mente, S1, S2 y S3 valoran en ese mismo latido; antes el Tribunal sorteaba entre actos con valor 0. (2) *El daño al dormirse no se aprendía:* `ValorPresente.aprender` conserva dormida lo que estaba en contacto antes de dormirse y le atribuye el daño recibido al dormirse o dormida. (3) *Las constantes del cuerpo no son objetos que se llevan:* el `Repertorio` de la cuadrícula saca `llevo:` solo de las claves que el mundo mide como objetos (`Efecto.medidas["objetos"]`, que el Motor anota); si el mundo no las mide, cuenta todo, como antes. (4) *Orden al cerrar el sueño:* el juicio de trazas cortadas (W) del acto de despertar se hace con los pesos de cuando se eligió, antes de que cerrar el sueño los cambie. Un commit por arreglo; idéntico acto a acto en KeyCorridorS3R2, UnlockPickup y Room-Monster. Sin Componentes, estrategias ni parámetros nuevos. Pendiente de revisión de A2 | Encargo 86 (rama `nucleo/arreglos-86`) |
 | 29/12/2026 | D24 | **Buscar y volver en el núcleo actual.** Cuatro interruptores de `Perfil`, apagados por defecto: `volver_a_lo_visto`, `buscar_siempre`, `no_acostarse_con_necesidad` y `formas_de_buscar` (tres estrategias de S2 y la sección «pistas»). Pendiente de la aprobación del autor en su PR | Encargo 88, a partir de los prototipos de A1 |
 | 30/12/2026 | D25 | **S3 prueba cadenas de actos en el núcleo actual.** `Perfil.probar_hipotesis`, apagado por defecto: `Hipotesis` (S3 · Actuar) decide cuando no hay nada sabido que hacer y no suelta la cadena que progresa; `ValorActos` aprende también de las estrategias. Pendiente de la aprobación del autor en su PR | Encargo 90, a partir de los prototipos de A1 |
+| 30/12/2026 | D26 | **Dormir a salvo.** `Perfil.dormir_a_salvo`, apagado por defecto: `Supervivencia` recuerda el último susto y `Refugiarse` se acuesta antes si está a salvo, se aparta de aquel sitio y no duerme tras un susto reciente. `Perfil.cansancio_de_descanso`, también apagado: el cansancio sale solo del descanso. Pendiente de la aprobación del autor en su PR | Encargo 93, a partir de los prototipos de A1 |

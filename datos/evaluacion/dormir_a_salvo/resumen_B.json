@@ -1,0 +1,88 @@
+{
+ "puerta": "B",
+ "mundo": "pradera2",
+ "semilla": 7105,
+ "linajes": 24,
+ "vidas": 10,
+ "desde": 6,
+ "commits": [
+  "18c7cf82e1ac11d8ed012cbcacc9951756e6ec8b"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 3181.5,
+  "salvo": 4041.4
+ },
+ "ic95_pasos": {
+  "base": [
+   2786.5,
+   3606.85
+  ],
+  "salvo": [
+   3661.82,
+   4422.48
+  ]
+ },
+ "dif": 859.8,
+ "ic95_dif": [
+  453.68,
+  1290.0
+ ],
+ "linajes_que_mejoran": 20,
+ "mediana_pasos_base": 2463.5,
+ "causas_base": {
+  "lobo": 63,
+  "final": 36,
+  "sed": 15,
+  "hambre": 6
+ },
+ "mueren_con_energia_0_base": 15,
+ "cuentas_base": {
+  "latidos": 380755,
+  "dormida": 123578,
+  "se_acuesta": 1604,
+  "agotada": 104,
+  "aparta": 0,
+  "en_vela": 0
+ },
+ "mediana_pasos_salvo": 4988.0,
+ "causas_salvo": {
+  "final": 55,
+  "lobo": 36,
+  "sed": 17,
+  "hambre": 12
+ },
+ "mueren_con_energia_0_salvo": 5,
+ "cuentas_salvo": {
+  "latidos": 483713,
+  "dormida": 156930,
+  "se_acuesta": 2287,
+  "agotada": 113,
+  "aparta": 1667,
+  "en_vela": 1984
+ },
+ "mordiscos_dormida": {
+  "base": 84,
+  "salvo": 30
+ },
+ "mordiscos_dormida_por_1000_pasos": {
+  "base": 0.22,
+  "salvo": 0.06
+ },
+ "mordiscos_despierta": {
+  "base": 100,
+  "salvo": 113
+ },
+ "mordiscos_despierta_por_1000_pasos": {
+  "base": 0.26,
+  "salvo": 0.23
+ },
+ "baja_mordiscos_dormida": 64.3,
+ "ic95_baja": [
+  49.35,
+  75.29
+ ],
+ "pasa_pasos": true,
+ "pasa_mordiscos": true,
+ "pasa": true
+}

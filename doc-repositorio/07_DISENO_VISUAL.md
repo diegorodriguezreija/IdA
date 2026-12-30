@@ -33,7 +33,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Supervivencia · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -47,7 +47,7 @@ flowchart TB
     subgraph S1Interpretar["Interpretar"]
       direction TB
       S1Interpretar_Objeto["Objeto"]:::general
-      S1Interpretar_Supervivencia["Supervivencia"]:::general
+      S1Interpretar_Supervivencia["Supervivencia ✱"]:::general
     end
     subgraph S1Reaccionar["Reaccionar"]
       direction TB
@@ -202,7 +202,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Supervivencia · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -216,7 +216,7 @@ flowchart TB
     subgraph S1Interpretar["Interpretar"]
       direction TB
       S1Interpretar_Objeto["Objeto"]:::general
-      S1Interpretar_Supervivencia["Supervivencia"]:::general
+      S1Interpretar_Supervivencia["Supervivencia ✱"]:::general
     end
     subgraph S1Reaccionar["Reaccionar"]
       direction TB
@@ -375,7 +375,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Requisito · ValorActos · ValorPresente"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · Supervivencia · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -389,7 +389,7 @@ flowchart TB
     subgraph S1Interpretar["Interpretar"]
       direction TB
       S1Interpretar_Objeto["Objeto"]:::general
-      S1Interpretar_Supervivencia["Supervivencia"]:::general
+      S1Interpretar_Supervivencia["Supervivencia ✱"]:::general
     end
     subgraph S1Reaccionar["Reaccionar"]
       direction TB
@@ -569,7 +569,7 @@ flowchart TB
     PREATENCION_Amenaza["Amenaza ✱"]:::opcional
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Apetencia · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Amenaza · Supervivencia · Apetencia · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -583,7 +583,7 @@ flowchart TB
     subgraph S1Interpretar["Interpretar"]
       direction TB
       S1Interpretar_Objeto["Objeto"]:::general
-      S1Interpretar_Supervivencia["Supervivencia"]:::general
+      S1Interpretar_Supervivencia["Supervivencia ✱"]:::general
       S1Interpretar_Apetencia["Apetencia ✱"]:::opcional
       S1Interpretar_Recinto["Recinto"]:::mundo
       S1Interpretar_MapaLocal["MapaLocal ✱"]:::cuerpo
@@ -760,7 +760,7 @@ flowchart TB
     PREATENCION_Saliencia["Saliencia"]:::general
     PREATENCION_Valoracion["Valoracion"]:::general
   end
-  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
+  P4["4 · Plasticidad: aprende del efecto de la acción anterior<br/>Localizacion · Consolidacion · MemoriaTrabajo · MemoriaEpisodica · ModeloDirecto · Supervivencia · MapaLocal · Requisito · ValorActos · ValorPresente"]:::paso
   subgraph P5["5 · Regulación de la Onda (Core)"]
     direction TB
     CORERegulacion_Regulacion["Regulacion"]:::general
@@ -774,7 +774,7 @@ flowchart TB
     subgraph S1Interpretar["Interpretar"]
       direction TB
       S1Interpretar_Objeto["Objeto"]:::general
-      S1Interpretar_Supervivencia["Supervivencia"]:::general
+      S1Interpretar_Supervivencia["Supervivencia ✱"]:::general
       S1Interpretar_MapaLocal["MapaLocal ✱"]:::cuerpo
     end
     subgraph S1Reaccionar["Reaccionar"]

@@ -355,6 +355,12 @@ class Perfil:
     # D25 (encargo 90): S3 prueba cadenas de actos cuando no hay nada sabido que hacer (``Hipotesis``), y monta el
     # ``Repertorio`` del cuerpo y ``ValorActos`` en el núcleo actual. Apagado, la conducta de siempre.
     probar_hipotesis: bool = False
+    # D26 (encargo 93). ``dormir_a_salvo``: ``Supervivencia`` recuerda el último susto y ``Refugiarse`` se acuesta antes si
+    # está a salvo, se aparta de aquel sitio antes de dormir y, tras un susto reciente, no duerme (tampoco por el sueño
+    # ineludible del Core). ``cansancio_de_descanso``: el cansancio y el sueño ineludible del soma salen solo del descanso, no
+    # del mínimo entre energía y descanso. Apagados, la conducta de siempre.
+    dormir_a_salvo: bool = False
+    cansancio_de_descanso: bool = False
 
 
 NUCLEOS = ("actual", "v2")   # D23

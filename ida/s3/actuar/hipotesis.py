@@ -145,7 +145,7 @@ class Hipotesis(Componente):
         rep = ctx.onda.ev("Repertorio").get("repertorio")
         if rep is None or not rep.carga["actos"] or not ctx.con_experiencia or ctx.soma.dormido or not ctx.memoria.tiene_seccion(SECCION):
             return
-        if Verbo.DORMIR in ctx.verbos and ctx.perfil.duerme and ctx.soma.sueño_ineludible:
+        if Verbo.DORMIR in ctx.verbos and ctx.perfil.duerme and ctx.sueño_ineludible:
             self._soltar()
             return
         sec: PesosActos = ctx.memoria.seccion(SECCION)   # type: ignore[assignment]

@@ -1,0 +1,136 @@
+{
+ "puerta": "C",
+ "mundo": "crafter",
+ "semilla": 7106,
+ "linajes": 24,
+ "vidas": 12,
+ "desde": 7,
+ "commits": [
+  "18c7cf82e1ac11d8ed012cbcacc9951756e6ec8b"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 313.8,
+  "salvo": 315.4
+ },
+ "ic95_pasos": {
+  "base": [
+   288.71,
+   340.46
+  ],
+  "salvo": [
+   289.79,
+   342.83
+  ]
+ },
+ "dif": 1.6,
+ "ic95_dif": [
+  -2.0,
+  5.42
+ ],
+ "linajes_que_mejoran": 8,
+ "mediana_pasos_base": 243.0,
+ "causas_base": {
+  "zombi": 62,
+  "desgaste": 27,
+  "hambre": 26,
+  "sed": 16,
+  "flecha": 7,
+  "cansancio": 4,
+  "agua": 1,
+  "esqueleto": 1
+ },
+ "mueren_con_energia_0_base": 8,
+ "cuentas_base": {
+  "latidos": 43662,
+  "dormida": 2024,
+  "se_acuesta": 4,
+  "agotada": 24,
+  "aparta": 0,
+  "en_vela": 0
+ },
+ "mediana_pasos_salvo": 243.0,
+ "causas_salvo": {
+  "zombi": 62,
+  "hambre": 29,
+  "desgaste": 29,
+  "sed": 16,
+  "flecha": 5,
+  "agua": 1,
+  "cansancio": 1,
+  "esqueleto": 1
+ },
+ "mueren_con_energia_0_salvo": 9,
+ "cuentas_salvo": {
+  "latidos": 43879,
+  "dormida": 2082,
+  "se_acuesta": 6,
+  "agotada": 20,
+  "aparta": 94,
+  "en_vela": 444
+ },
+ "logros_%_base": {
+  "collect_wood": 96,
+  "place_table": 92,
+  "collect_drink": 88,
+  "make_wood_pickaxe": 83,
+  "eat_cow": 81,
+  "make_wood_sword": 71,
+  "collect_sapling": 68,
+  "collect_stone": 68,
+  "place_plant": 67,
+  "place_stone": 67,
+  "place_furnace": 45,
+  "defeat_zombie": 39,
+  "make_stone_pickaxe": 35,
+  "wake_up": 32,
+  "collect_coal": 30,
+  "make_stone_sword": 30,
+  "defeat_skeleton": 12,
+  "collect_iron": 6,
+  "eat_plant": 1,
+  "make_iron_pickaxe": 1
+ },
+ "logros_%_salvo": {
+  "collect_wood": 96,
+  "place_table": 92,
+  "collect_drink": 88,
+  "make_wood_pickaxe": 83,
+  "eat_cow": 81,
+  "make_wood_sword": 71,
+  "collect_sapling": 68,
+  "collect_stone": 68,
+  "place_plant": 67,
+  "place_stone": 67,
+  "place_furnace": 44,
+  "defeat_zombie": 40,
+  "make_stone_pickaxe": 35,
+  "wake_up": 32,
+  "make_stone_sword": 30,
+  "collect_coal": 29,
+  "defeat_skeleton": 12,
+  "collect_iron": 6,
+  "eat_plant": 1,
+  "make_iron_pickaxe": 1
+ },
+ "score": {
+  "base": 23.67,
+  "salvo": 23.73
+ },
+ "ic95_score": {
+  "base": [
+   20.99,
+   25.96
+  ],
+  "salvo": [
+   21.05,
+   25.99
+  ]
+ },
+ "dif_score": 0.05,
+ "ic95_dif_score": [
+  -0.09,
+  0.24
+ ],
+ "pasa": true
+}
