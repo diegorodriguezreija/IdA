@@ -1,0 +1,122 @@
+{
+ "latidos_cortados": 0,
+ "dif_pasos": [
+  -39.9,
+  [
+   -634.589,
+   491.457
+  ]
+ ],
+ "dormida": {
+  "total": {
+   "base": 45,
+   "S3": 76
+  },
+  "por_1000_pasos": {
+   "base": 0.107,
+   "S3": 0.183
+  },
+  "ic95_dif_por_1000_pasos": [
+   0.011,
+   0.144
+  ]
+ },
+ "despierta": {
+  "total": {
+   "base": 154,
+   "S3": 150
+  },
+  "por_1000_pasos": {
+   "base": 0.366,
+   "S3": 0.361
+  },
+  "ic95_dif_por_1000_pasos": [
+   -0.166,
+   0.154
+  ]
+ },
+ "latidos_dormida": {
+  "total": {
+   "base": 135951,
+   "S3": 107274
+  },
+  "por_1000_pasos": {
+   "base": 323.423,
+   "S3": 258.144
+  },
+  "ic95_dif_por_1000_pasos": [
+   -67.514,
+   -62.765
+  ]
+ },
+ "muertes_por_lobo": {
+  "total": {
+   "base": 50,
+   "S3": 62
+  },
+  "por_1000_pasos": {
+   "base": 0.119,
+   "S3": 0.149
+  },
+  "ic95_dif_por_1000_pasos": [
+   -0.019,
+   0.084
+  ]
+ },
+ "sueños_tras_susto_reciente": {
+  "total": {
+   "base": 0,
+   "S3": 130
+  },
+  "por_1000_pasos": {
+   "base": 0.0,
+   "S3": 0.313
+  },
+  "ic95_dif_por_1000_pasos": [
+   0.235,
+   0.412
+  ]
+ },
+ "base": {
+  "refugiarse|a_salvo": {
+   "sueños": 1976,
+   "mordiscos": 34
+  },
+  "core|a_salvo": {
+   "sueños": 107,
+   "mordiscos": 7
+  },
+  "core|cerca": {
+   "sueños": 9,
+   "mordiscos": 4
+  },
+  "mismo_latido": 0
+ },
+ "S3": {
+  "S3|dormir|a_salvo": {
+   "sueños": 8065,
+   "mordiscos": 14
+  },
+  "S3|dormir|retrasaria": {
+   "sueños": 130,
+   "mordiscos": 49
+  },
+  "S3|dormir|cerca": {
+   "sueños": 123,
+   "mordiscos": 0
+  },
+  "refugiarse|a_salvo": {
+   "sueños": 76,
+   "mordiscos": 6
+  },
+  "core|a_salvo": {
+   "sueños": 37,
+   "mordiscos": 0
+  },
+  "core|cerca": {
+   "sueños": 6,
+   "mordiscos": 3
+  },
+  "mismo_latido": 4
+ }
+}

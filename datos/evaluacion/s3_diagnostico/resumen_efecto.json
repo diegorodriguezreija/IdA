@@ -1,0 +1,5779 @@
+{
+ "parte": "efecto",
+ "latidos_cortados": 0,
+ "dif_pasos": -335.9,
+ "ic95_dif": [
+  -706.624,
+  47.545
+ ],
+ "mejoran": 17,
+ "base": {
+  "pasos": 4066.5,
+  "ic95": [
+   3788.423,
+   4340.957
+  ],
+  "mediana": 5695.5,
+  "causas": {
+   "final": 118,
+   "lobo": 76,
+   "sed": 30,
+   "hambre": 15,
+   "agotamiento": 1
+  },
+  "mordiscos_por_1000_pasos": {
+   "valor": 0.33,
+   "ic": [
+    0.277,
+    0.39
+   ]
+  },
+  "encuentros_por_1000_pasos": {
+   "valor": 1.211,
+   "ic": [
+    1.026,
+    1.412
+   ]
+  },
+  "dt_medias_de_linaje": [
+   982.6,
+   [
+    816.613,
+    1117.733
+   ]
+  ],
+  "dt_propia_del_linaje": [
+   175.1,
+   [
+    0.0,
+    628.259
+   ]
+  ],
+  "dt_entre_vidas": [
+   2162.0,
+   [
+    2011.733,
+    2301.718
+   ]
+  ],
+  "cuartiles_de_linaje": [
+   2160,
+   3242,
+   3956,
+   4775,
+   6000
+  ],
+  "latidos": 973154,
+  "con_peligro": 24527,
+  "con_huida": 21046,
+  "sin_lobo": 294,
+  "sin_posicion": 0,
+  "s3_pierde": 0,
+  "s3_cadena": 0,
+  "clases": {
+   "lobo": 3257,
+   "rio": 224
+  },
+  "por_vida": [
+   3922,
+   4315,
+   4013,
+   4656,
+   3747,
+   4098,
+   3822,
+   4191,
+   3894,
+   4326
+  ],
+  "familias": {
+   "explorar": {
+    "decisiones": 255670,
+    "mordiscos_despues": {
+     "valor": 0.016,
+     "ic": [
+      0.004,
+      0.032
+     ]
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 109288,
+      "cambio_propio": {
+       "valor": 0.121,
+       "ic": [
+        0.098,
+        0.144
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 43.955,
+       "ic": [
+        42.818,
+        45.085
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 56.045,
+       "ic": [
+        54.915,
+        57.182
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.214,
+       "ic": [
+        7.326,
+        11.487
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.037,
+       "ic": [
+        0.008,
+        0.08
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 1337,
+      "cambio_propio": {
+       "valor": 0.622,
+       "ic": [
+        0.541,
+        0.693
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 18.923,
+       "ic": [
+        15.332,
+        22.927
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 81.077,
+       "ic": [
+        77.073,
+        84.668
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 332.835,
+       "ic": [
+        285.072,
+        378.331
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 1.496,
+       "ic": [
+        0.0,
+        3.884
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 2162,
+      "cambio_propio": {
+       "valor": 0.803,
+       "ic": [
+        0.747,
+        0.856
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 9.852,
+       "ic": [
+        7.196,
+        12.647
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 90.148,
+       "ic": [
+        87.353,
+        92.804
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 39.778,
+       "ic": [
+        20.914,
+        62.38
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.463,
+       "ic": [
+        0.0,
+        1.493
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 99,
+      "cambio_propio": {
+       "valor": 0.091,
+       "ic": [
+        -0.189,
+        0.283
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 45.455,
+       "ic": [
+        35.862,
+        59.459
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 54.545,
+       "ic": [
+        40.541,
+        64.138
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 121.212,
+       "ic": [
+        0.0,
+        350.889
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 3190,
+      "cambio_propio": {
+       "valor": 0.483,
+       "ic": [
+        0.388,
+        0.576
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 25.862,
+       "ic": [
+        21.181,
+        30.619
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 74.138,
+       "ic": [
+        69.381,
+        78.819
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 14.107,
+       "ic": [
+        5.798,
+        24.901
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 3877,
+      "cambio_propio": {
+       "valor": 0.099,
+       "ic": [
+        0.053,
+        0.187
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 45.035,
+       "ic": [
+        40.666,
+        47.338
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 54.965,
+       "ic": [
+        52.662,
+        59.334
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.801,
+       "ic": [
+        3.751,
+        26.868
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 98623,
+      "cambio_propio": {
+       "valor": 0.088,
+       "ic": [
+        0.065,
+        0.111
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 45.583,
+       "ic": [
+        44.43,
+        46.763
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 54.417,
+       "ic": [
+        53.237,
+        55.57
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 3.863,
+       "ic": [
+        2.93,
+        4.987
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.01,
+       "ic": [
+        0.0,
+        0.035
+       ]
+      }
+     }
+    }
+   },
+   "buscar": {
+    "decisiones": 53332,
+    "mordiscos_despues": {
+     "valor": 0.019,
+     "ic": [
+      0.0,
+      0.062
+     ]
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 26767,
+      "cambio_propio": {
+       "valor": 0.003,
+       "ic": [
+        -0.027,
+        0.035
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 49.86,
+       "ic": [
+        48.264,
+        51.329
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 50.14,
+       "ic": [
+        48.671,
+        51.736
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.788,
+       "ic": [
+        6.953,
+        13.184
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.037,
+       "ic": [
+        0.0,
+        0.126
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 223,
+      "cambio_propio": {
+       "valor": 0.641,
+       "ic": [
+        0.539,
+        0.753
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 17.937,
+       "ic": [
+        12.335,
+        23.042
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 82.063,
+       "ic": [
+        76.958,
+        87.665
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 372.197,
+       "ic": [
+        260.071,
+        482.762
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 4.484,
+       "ic": [
+        0.0,
+        16.737
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 331,
+      "cambio_propio": {
+       "valor": 0.855,
+       "ic": [
+        0.749,
+        0.929
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 7.251,
+       "ic": [
+        3.525,
+        12.54
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 92.749,
+       "ic": [
+        87.46,
+        96.475
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 27.19,
+       "ic": [
+        3.558,
+        65.754
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 28,
+      "cambio_propio": {
+       "valor": -0.071,
+       "ic": [
+        -0.5,
+        0.2
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 53.571,
+       "ic": [
+        40.0,
+        75.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 46.429,
+       "ic": [
+        25.0,
+        60.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 764,
+      "cambio_propio": {
+       "valor": 0.22,
+       "ic": [
+        0.041,
+        0.408
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 39.005,
+       "ic": [
+        29.582,
+        47.936
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 60.995,
+       "ic": [
+        52.064,
+        70.418
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 11.78,
+       "ic": [
+        0.0,
+        29.509
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 515,
+      "cambio_propio": {
+       "valor": 0.107,
+       "ic": [
+        -0.068,
+        0.289
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 44.66,
+       "ic": [
+        35.539,
+        53.41
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 55.34,
+       "ic": [
+        46.59,
+        64.461
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 79.612,
+       "ic": [
+        31.72,
+        171.017
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 24906,
+      "cambio_propio": {
+       "valor": -0.023,
+       "ic": [
+        -0.054,
+        0.01
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 51.148,
+       "ic": [
+        49.487,
+        52.719
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 48.852,
+       "ic": [
+        47.281,
+        50.513
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 4.818,
+       "ic": [
+        3.147,
+        6.734
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "otros": {
+    "decisiones": 247940,
+    "mordiscos_despues": {
+     "valor": 4.86,
+     "ic": [
+      3.941,
+      5.888
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 3481,
+     "cambio_propio": {
+      "valor": -0.085,
+      "ic": [
+       -0.147,
+       -0.028
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.109,
+      "ic": [
+       -0.174,
+       -0.06
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 9.336,
+      "ic": [
+       3.745,
+       15.429
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.804,
+      "ic": [
+       0.397,
+       1.456
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 101.695,
+      "ic": [
+       62.472,
+       167.181
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 101975,
+      "cambio_propio": {
+       "valor": -0.037,
+       "ic": [
+        -0.051,
+        -0.021
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 12.566,
+       "ic": [
+        11.159,
+        14.186
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 8.894,
+       "ic": [
+        7.685,
+        10.28
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.463,
+       "ic": [
+        7.208,
+        12.223
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.078,
+       "ic": [
+        0.021,
+        0.151
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 1117,
+      "cambio_propio": {
+       "valor": 0.334,
+       "ic": [
+        0.227,
+        0.466
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 27.484,
+       "ic": [
+        19.885,
+        33.848
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 60.877,
+       "ic": [
+        55.857,
+        66.814
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 438.675,
+       "ic": [
+        381.263,
+        489.455
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 5.372,
+       "ic": [
+        0.855,
+        11.823
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 2464,
+      "cambio_propio": {
+       "valor": 0.929,
+       "ic": [
+        0.907,
+        0.949
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 1.015,
+       "ic": [
+        0.534,
+        1.617
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 93.872,
+       "ic": [
+        91.832,
+        95.68
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 40.99,
+       "ic": [
+        27.799,
+        56.027
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 88,
+      "cambio_propio": {
+       "valor": 0.136,
+       "ic": [
+        -0.027,
+        0.299
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 6.818,
+       "ic": [
+        1.111,
+        17.647
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 20.455,
+       "ic": [
+        4.132,
+        35.773
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 68.182,
+       "ic": [
+        0.0,
+        155.556
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 3005,
+      "cambio_propio": {
+       "valor": 0.049,
+       "ic": [
+        0.013,
+        0.096
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 3.494,
+       "ic": [
+        2.204,
+        5.069
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 8.419,
+       "ic": [
+        4.893,
+        13.273
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.318,
+       "ic": [
+        2.711,
+        18.435
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.333,
+       "ic": [
+        0.0,
+        1.148
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 2949,
+      "cambio_propio": {
+       "valor": -0.087,
+       "ic": [
+        -0.179,
+        -0.029
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 18.413,
+       "ic": [
+        11.84,
+        29.288
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 9.698,
+       "ic": [
+        7.67,
+        13.698
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 19.329,
+       "ic": [
+        8.793,
+        42.24
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 92352,
+      "cambio_propio": {
+       "valor": -0.068,
+       "ic": [
+        -0.085,
+        -0.052
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 12.808,
+       "ic": [
+        11.266,
+        14.585
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 5.977,
+       "ic": [
+        4.934,
+        7.215
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 3.064,
+       "ic": [
+        2.358,
+        3.896
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.011,
+       "ic": [
+        0.0,
+        0.037
+       ]
+      }
+     }
+    }
+   }
+  },
+  "actos_S3": {}
+ },
+ "S3": {
+  "pasos": 3730.6,
+  "ic95": [
+   3458.031,
+   4011.601
+  ],
+  "mediana": 4539.0,
+  "causas": {
+   "final": 111,
+   "lobo": 110,
+   "hambre": 10,
+   "sed": 9
+  },
+  "mordiscos_por_1000_pasos": {
+   "valor": 0.459,
+   "ic": [
+    0.379,
+    0.548
+   ]
+  },
+  "encuentros_por_1000_pasos": {
+   "valor": 1.533,
+   "ic": [
+    1.267,
+    1.827
+   ]
+  },
+  "dt_medias_de_linaje": [
+   982.3,
+   [
+    787.664,
+    1144.128
+   ]
+  ],
+  "dt_propia_del_linaje": [
+   0.0,
+   [
+    0.0,
+    526.712
+   ]
+  ],
+  "dt_entre_vidas": [
+   2373.7,
+   [
+    2243.445,
+    2489.606
+   ]
+  ],
+  "cuartiles_de_linaje": [
+   1864,
+   3110,
+   3804,
+   4297,
+   6000
+  ],
+  "latidos": 877911,
+  "con_peligro": 25171,
+  "con_huida": 24285,
+  "sin_lobo": 3,
+  "sin_posicion": 0,
+  "s3_pierde": 0,
+  "s3_cadena": 326788,
+  "clases": {
+   "lobo": 886
+  },
+  "por_vida": [
+   3567,
+   3702,
+   3713,
+   3178,
+   3634,
+   4094,
+   3625,
+   3224,
+   3831,
+   3878
+  ],
+  "familias": {
+   "S3": {
+    "decisiones": 399444,
+    "mordiscos_despues": {
+     "valor": 0.691,
+     "ic": [
+      0.518,
+      0.887
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 631,
+     "cambio_propio": {
+      "valor": 0.141,
+      "ic": [
+       0.084,
+       0.212
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.04,
+      "ic": [
+       -0.127,
+       0.041
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 15.055,
+      "ic": [
+       9.903,
+       19.547
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 29.16,
+      "ic": [
+       23.177,
+       35.088
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 359.746,
+      "ic": [
+       266.455,
+       473.5
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 147363,
+      "cambio_propio": {
+       "valor": 0.049,
+       "ic": [
+        0.04,
+        0.06
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 36.435,
+       "ic": [
+        35.696,
+        37.134
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 41.353,
+       "ic": [
+        40.448,
+        42.26
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 11.027,
+       "ic": [
+        8.931,
+        13.492
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.326,
+       "ic": [
+        0.215,
+        0.465
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 2185,
+      "cambio_propio": {
+       "valor": 0.245,
+       "ic": [
+        0.188,
+        0.304
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 27.597,
+       "ic": [
+        24.73,
+        30.366
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 52.128,
+       "ic": [
+        48.759,
+        55.449
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 497.941,
+       "ic": [
+        449.977,
+        546.034
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 20.137,
+       "ic": [
+        14.199,
+        26.968
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 1060,
+      "cambio_propio": {
+       "valor": 0.423,
+       "ic": [
+        0.34,
+        0.498
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 23.396,
+       "ic": [
+        19.937,
+        27.094
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 65.66,
+       "ic": [
+        60.795,
+        69.939
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 92.453,
+       "ic": [
+        59.451,
+        131.708
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 2.83,
+       "ic": [
+        0.0,
+        8.087
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 1101,
+      "cambio_propio": {
+       "valor": 0.183,
+       "ic": [
+        0.141,
+        0.233
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 31.88,
+       "ic": [
+        28.371,
+        34.48
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 50.136,
+       "ic": [
+        47.5,
+        52.674
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 69.936,
+       "ic": [
+        42.63,
+        105.518
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 4557,
+      "cambio_propio": {
+       "valor": 0.223,
+       "ic": [
+        0.169,
+        0.277
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 31.863,
+       "ic": [
+        29.249,
+        34.458
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 54.18,
+       "ic": [
+        51.181,
+        57.019
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 9.436,
+       "ic": [
+        4.001,
+        16.002
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 5649,
+      "cambio_propio": {
+       "valor": 0.069,
+       "ic": [
+        0.04,
+        0.114
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 33.386,
+       "ic": [
+        30.634,
+        35.049
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 40.273,
+       "ic": [
+        38.672,
+        42.689
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 7.258,
+       "ic": [
+        3.29,
+        14.925
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 132811,
+      "cambio_propio": {
+       "valor": 0.035,
+       "ic": [
+        0.026,
+        0.044
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 37.008,
+       "ic": [
+        36.22,
+        37.74
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 40.515,
+       "ic": [
+        39.625,
+        41.41
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.093,
+       "ic": [
+        1.49,
+        2.815
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.008,
+       "ic": [
+        0.0,
+        0.024
+       ]
+      }
+     }
+    }
+   },
+   "explorar": {
+    "decisiones": 278,
+    "mordiscos_despues": {
+     "valor": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 185,
+      "cambio_propio": {
+       "valor": 0.449,
+       "ic": [
+        0.227,
+        0.6
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 27.568,
+       "ic": [
+        20.0,
+        38.656
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 72.432,
+       "ic": [
+        61.344,
+        80.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 21.622,
+       "ic": [
+        0.0,
+        70.066
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 4,
+      "cambio_propio": {
+       "valor": 1.0,
+       "ic": [
+        1.0,
+        1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 100.0,
+       "ic": [
+        100.0,
+        100.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1000.0,
+       "ic": [
+        1000.0,
+        1000.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 9,
+      "cambio_propio": {
+       "valor": 1.0,
+       "ic": [
+        1.0,
+        1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 100.0,
+       "ic": [
+        100.0,
+        100.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 12,
+      "cambio_propio": {
+       "valor": -0.167,
+       "ic": [
+        -1.0,
+        1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 58.333,
+       "ic": [
+        0.0,
+        100.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 41.667,
+       "ic": [
+        0.0,
+        100.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 160,
+      "cambio_propio": {
+       "valor": 0.45,
+       "ic": [
+        0.214,
+        0.621
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 27.5,
+       "ic": [
+        18.974,
+        39.317
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 72.5,
+       "ic": [
+        60.683,
+        81.026
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "buscar": {
+    "decisiones": 21863,
+    "mordiscos_despues": {
+     "valor": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 14436,
+      "cambio_propio": {
+       "valor": 0.05,
+       "ic": [
+        -0.007,
+        0.109
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 47.52,
+       "ic": [
+        44.561,
+        50.35
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 52.48,
+       "ic": [
+        49.65,
+        55.439
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 15.101,
+       "ic": [
+        9.691,
+        20.915
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 156,
+      "cambio_propio": {
+       "valor": 0.474,
+       "ic": [
+        0.23,
+        0.744
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 26.282,
+       "ic": [
+        12.791,
+        38.492
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 73.718,
+       "ic": [
+        61.508,
+        87.209
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 442.308,
+       "ic": [
+        225.799,
+        569.857
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 264,
+      "cambio_propio": {
+       "valor": 0.879,
+       "ic": [
+        0.753,
+        0.982
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 6.061,
+       "ic": [
+        0.921,
+        12.375
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 93.939,
+       "ic": [
+        87.625,
+        99.079
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 41.667,
+       "ic": [
+        0.0,
+        110.639
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 1,
+      "cambio_propio": {
+       "valor": -1.0,
+       "ic": [
+        -1.0,
+        -1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 100.0,
+       "ic": [
+        100.0,
+        100.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 560,
+      "cambio_propio": {
+       "valor": 0.432,
+       "ic": [
+        0.246,
+        0.635
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 28.393,
+       "ic": [
+        18.254,
+        37.684
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 71.607,
+       "ic": [
+        62.316,
+        81.746
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 8.929,
+       "ic": [
+        0.0,
+        36.675
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 172,
+      "cambio_propio": {
+       "valor": 0.093,
+       "ic": [
+        -0.035,
+        0.283
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 45.349,
+       "ic": [
+        35.849,
+        51.741
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 54.651,
+       "ic": [
+        48.259,
+        64.151
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 87.209,
+       "ic": [
+        8.85,
+        206.619
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 13283,
+      "cambio_propio": {
+       "valor": 0.012,
+       "ic": [
+        -0.047,
+        0.074
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 49.424,
+       "ic": [
+        46.277,
+        52.354
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 50.576,
+       "ic": [
+        47.646,
+        53.723
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 8.884,
+       "ic": [
+        5.874,
+        12.08
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "otros": {
+    "decisiones": 53245,
+    "mordiscos_despues": {
+     "valor": 20.866,
+     "ic": [
+      17.954,
+      23.93
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 255,
+     "cambio_propio": {
+      "valor": -0.384,
+      "ic": [
+       -0.585,
+       -0.015
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.588,
+      "ic": [
+       -0.719,
+       -0.364
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 49.412,
+      "ic": [
+       21.014,
+       64.973
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 10.98,
+      "ic": [
+       5.263,
+       21.506
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 215.686,
+      "ic": [
+       116.455,
+       380.966
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 16628,
+      "cambio_propio": {
+       "valor": -0.107,
+       "ic": [
+        -0.173,
+        -0.038
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 45.79,
+       "ic": [
+        41.623,
+        49.806
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 35.055,
+       "ic": [
+        32.014,
+        38.185
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 27.784,
+       "ic": [
+        20.333,
+        36.635
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.481,
+       "ic": [
+        0.171,
+        0.865
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 721,
+      "cambio_propio": {
+       "valor": 0.265,
+       "ic": [
+        0.125,
+        0.42
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 29.681,
+       "ic": [
+        21.017,
+        37.369
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 56.172,
+       "ic": [
+        49.422,
+        63.61
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 429.958,
+       "ic": [
+        355.931,
+        501.652
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 8.322,
+       "ic": [
+        1.742,
+        15.67
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 1313,
+      "cambio_propio": {
+       "valor": 0.937,
+       "ic": [
+        0.904,
+        0.962
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 1.676,
+       "ic": [
+        0.633,
+        3.074
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 95.354,
+       "ic": [
+        93.206,
+        97.02
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 23.61,
+       "ic": [
+        13.31,
+        36.379
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.762,
+       "ic": [
+        0.0,
+        2.708
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 80,
+      "cambio_propio": {
+       "valor": 0.125,
+       "ic": [
+        -0.37,
+        0.555
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 33.75,
+       "ic": [
+        13.912,
+        54.545
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 46.25,
+       "ic": [
+        15.094,
+        71.25
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 125.0,
+       "ic": [
+        17.544,
+        255.319
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 532,
+      "cambio_propio": {
+       "valor": 0.117,
+       "ic": [
+        -0.075,
+        0.304
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 28.759,
+       "ic": [
+        18.473,
+        38.742
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 40.414,
+       "ic": [
+        29.378,
+        50.671
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 31.955,
+       "ic": [
+        4.246,
+        68.443
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 566,
+      "cambio_propio": {
+       "valor": -0.133,
+       "ic": [
+        -0.275,
+        0.023
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 41.519,
+       "ic": [
+        33.458,
+        49.403
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 28.269,
+       "ic": [
+        21.067,
+        36.893
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 19.435,
+       "ic": [
+        3.802,
+        39.344
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 1.767,
+       "ic": [
+        0.0,
+        6.224
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 13416,
+      "cambio_propio": {
+       "valor": -0.239,
+       "ic": [
+        -0.319,
+        -0.153
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 51.901,
+       "ic": [
+        46.896,
+        56.714
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 28.026,
+       "ic": [
+        24.214,
+        31.998
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 6.187,
+       "ic": [
+        3.608,
+        9.326
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "actos_S3": {
+   "S3|alejarse:lobo": {
+    "decisiones": 37555,
+    "mordiscos_despues": {
+     "valor": 0.719,
+     "ic": [
+      0.457,
+      1.017
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 121,
+     "cambio_propio": {
+      "valor": 0.81,
+      "ic": [
+       0.711,
+       0.886
+      ]
+     },
+     "cambio_total": {
+      "valor": 0.579,
+      "ic": [
+       0.402,
+       0.711
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.826,
+      "ic": [
+       0.0,
+       2.703
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 81.818,
+      "ic": [
+       72.152,
+       89.256
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 173.554,
+      "ic": [
+       100.0,
+       271.742
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 37434,
+      "cambio_propio": {
+       "valor": 0.694,
+       "ic": [
+        0.646,
+        0.747
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 15.288,
+       "ic": [
+        12.65,
+        17.713
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 84.712,
+       "ic": [
+        82.287,
+        87.35
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 10.498,
+       "ic": [
+        8.471,
+        12.76
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.16,
+       "ic": [
+        0.03,
+        0.32
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 604,
+      "cambio_propio": {
+       "valor": 0.907,
+       "ic": [
+        0.833,
+        0.966
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 4.636,
+       "ic": [
+        1.698,
+        8.333
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 95.364,
+       "ic": [
+        91.667,
+        98.302
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 438.742,
+       "ic": [
+        372.548,
+        503.637
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 8.278,
+       "ic": [
+        1.587,
+        17.46
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 436,
+      "cambio_propio": {
+       "valor": 0.917,
+       "ic": [
+        0.854,
+        0.968
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 4.128,
+       "ic": [
+        1.6,
+        7.299
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 95.872,
+       "ic": [
+        92.701,
+        98.4
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 66.514,
+       "ic": [
+        37.109,
+        101.053
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 275,
+      "cambio_propio": {
+       "valor": 0.673,
+       "ic": [
+        0.526,
+        0.831
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 16.364,
+       "ic": [
+        8.466,
+        23.72
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 83.636,
+       "ic": [
+        76.28,
+        91.534
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 58.182,
+       "ic": [
+        24.39,
+        105.263
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 1451,
+      "cambio_propio": {
+       "valor": 0.84,
+       "ic": [
+        0.774,
+        0.891
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 7.994,
+       "ic": [
+        5.435,
+        11.277
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 92.006,
+       "ic": [
+        88.723,
+        94.565
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 8.959,
+       "ic": [
+        1.972,
+        18.22
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 1087,
+      "cambio_propio": {
+       "valor": 0.286,
+       "ic": [
+        0.118,
+        0.518
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 35.695,
+       "ic": [
+        24.106,
+        44.118
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 64.305,
+       "ic": [
+        55.882,
+        75.894
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.76,
+       "ic": [
+        0.0,
+        8.832
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 33581,
+      "cambio_propio": {
+       "valor": 0.695,
+       "ic": [
+        0.641,
+        0.752
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 15.271,
+       "ic": [
+        12.382,
+        17.941
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 84.729,
+       "ic": [
+        82.059,
+        87.618
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1.995,
+       "ic": [
+        1.305,
+        2.772
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.03,
+       "ic": [
+        0.0,
+        0.097
+       ]
+      }
+     }
+    }
+   },
+   "S3|comer:arbusto_con_bayas": {
+    "decisiones": 10886,
+    "mordiscos_despues": {
+     "valor": 2.205,
+     "ic": [
+      1.304,
+      3.317
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 37,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.189,
+      "ic": [
+       -0.41,
+       -0.026
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 648.649,
+      "ic": [
+       450.956,
+       848.485
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 3182,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 7.228,
+       "ic": [
+        3.797,
+        11.392
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 34,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 441.176,
+       "ic": [
+        266.667,
+        620.69
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 5,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 200.0,
+       "ic": [
+        0.0,
+        500.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 17,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 117.647,
+       "ic": [
+        0.0,
+        294.118
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 44,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 135,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 2947,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1.697,
+       "ic": [
+        0.314,
+        3.619
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|comer:lobo": {
+    "decisiones": 1,
+    "mordiscos_despues": {
+     "valor": 1000.0,
+     "ic": [
+      1000.0,
+      1000.0
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 1,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 1000.0,
+      "ic": [
+       1000.0,
+       1000.0
+      ]
+     }
+    },
+    "susto_recordado": {}
+   },
+   "S3|comer:rio": {
+    "decisiones": 10809,
+    "mordiscos_despues": {
+     "valor": 2.405,
+     "ic": [
+      1.603,
+      3.312
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 52,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.269,
+      "ic": [
+       -0.477,
+       -0.098
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 480.769,
+      "ic": [
+       338.703,
+       658.537
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 3743,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 15.496,
+       "ic": [
+        11.22,
+        21.116
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.267,
+       "ic": [
+        0.0,
+        0.883
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 61,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 655.738,
+       "ic": [
+        530.612,
+        795.918
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 16.393,
+       "ic": [
+        0.0,
+        52.632
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 6,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 500.0,
+       "ic": [
+        0.0,
+        1000.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 17,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 37,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 54.054,
+       "ic": [
+        0.0,
+        133.333
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 220,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 13.636,
+       "ic": [
+        0.0,
+        34.483
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 3402,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.939,
+       "ic": [
+        1.449,
+        4.719
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|dormir": {
+    "decisiones": 30035,
+    "mordiscos_despues": {
+     "valor": 2.131,
+     "ic": [
+      1.583,
+      2.767
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 67,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.09,
+      "ic": [
+       -0.222,
+       0.053
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 462.687,
+      "ic": [
+       354.43,
+       596.774
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 10388,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 4.813,
+       "ic": [
+        3.407,
+        6.514
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 3.177,
+       "ic": [
+        2.1,
+        4.485
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 128,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 257.812,
+       "ic": [
+        187.5,
+        336.541
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 242.188,
+       "ic": [
+        165.138,
+        339.623
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 42,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 47.619,
+       "ic": [
+        0.0,
+        129.032
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 47.619,
+       "ic": [
+        0.0,
+        129.032
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 66,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 30.303,
+       "ic": [
+        0.0,
+        76.923
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 267,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 3.745,
+       "ic": [
+        0.0,
+        10.782
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 428,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.336,
+       "ic": [
+        0.0,
+        9.346
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 9457,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1.163,
+       "ic": [
+        0.492,
+        2.063
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|esperar": {
+    "decisiones": 21589,
+    "mordiscos_despues": {
+     "valor": 0.88,
+     "ic": [
+      0.507,
+      1.314
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 39,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.128,
+      "ic": [
+       -0.259,
+       -0.027
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 487.179,
+      "ic": [
+       312.5,
+       708.333
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 6958,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 13.653,
+       "ic": [
+        9.882,
+        18.273
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 141,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 546.099,
+       "ic": [
+        469.025,
+        620.7
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 43,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 69.767,
+       "ic": [
+        0.0,
+        150.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 58,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 51.724,
+       "ic": [
+        0.0,
+        108.696
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 191,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 20.942,
+       "ic": [
+        0.0,
+        51.282
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 267,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 11.236,
+       "ic": [
+        0.0,
+        31.009
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 6258,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.799,
+       "ic": [
+        0.17,
+        1.528
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|ir:arbusto_con_bayas": {
+    "decisiones": 70509,
+    "mordiscos_despues": {
+     "valor": 0.397,
+     "ic": [
+      0.256,
+      0.56
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 56,
+     "cambio_propio": {
+      "valor": -0.107,
+      "ic": [
+       -0.264,
+       0.087
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.268,
+      "ic": [
+       -0.476,
+       -0.07
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 25.0,
+      "ic": [
+       12.5,
+       37.838
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 14.286,
+      "ic": [
+       5.0,
+       26.786
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 446.429,
+      "ic": [
+       305.544,
+       641.026
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 20663,
+      "cambio_propio": {
+       "valor": -0.469,
+       "ic": [
+        -0.548,
+        -0.384
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 67.207,
+       "ic": [
+        62.506,
+        71.547
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 20.263,
+       "ic": [
+        16.679,
+        24.284
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 12.196,
+       "ic": [
+        9.049,
+        15.944
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.145,
+       "ic": [
+        0.0,
+        0.344
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 301,
+      "cambio_propio": {
+       "valor": -0.306,
+       "ic": [
+        -0.449,
+        -0.152
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 62.791,
+       "ic": [
+        54.717,
+        70.288
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 32.226,
+       "ic": [
+        25.0,
+        39.818
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 591.362,
+       "ic": [
+        515.461,
+        673.915
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 9.967,
+       "ic": [
+        0.0,
+        23.622
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 107,
+      "cambio_propio": {
+       "valor": -0.336,
+       "ic": [
+        -0.561,
+        -0.12
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 63.551,
+       "ic": [
+        51.02,
+        76.001
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 29.907,
+       "ic": [
+        19.512,
+        39.831
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 177.57,
+       "ic": [
+        85.714,
+        285.714
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 183,
+      "cambio_propio": {
+       "valor": -0.251,
+       "ic": [
+        -0.442,
+        -0.081
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 59.563,
+       "ic": [
+        50.0,
+        69.286
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 34.426,
+       "ic": [
+        24.358,
+        42.857
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 54.645,
+       "ic": [
+        22.828,
+        102.362
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 550,
+      "cambio_propio": {
+       "valor": -0.458,
+       "ic": [
+        -0.609,
+        -0.31
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 69.455,
+       "ic": [
+        61.804,
+        77.218
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 23.636,
+       "ic": [
+        16.18,
+        31.098
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 12.727,
+       "ic": [
+        2.415,
+        26.801
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 789,
+      "cambio_propio": {
+       "valor": -0.302,
+       "ic": [
+        -0.522,
+        0.012
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 57.795,
+       "ic": [
+        42.557,
+        68.575
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 27.63,
+       "ic": [
+        16.016,
+        44.488
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 10.139,
+       "ic": [
+        3.151,
+        24.721
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 18733,
+      "cambio_propio": {
+       "valor": -0.482,
+       "ic": [
+        -0.565,
+        -0.39
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 67.704,
+       "ic": [
+        62.607,
+        72.342
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 19.468,
+       "ic": [
+        15.731,
+        23.837
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1.601,
+       "ic": [
+        0.949,
+        2.436
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|ir:arbusto_sin_bayas": {
+    "decisiones": 18,
+    "mordiscos_despues": {
+     "valor": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 18,
+      "cambio_propio": {
+       "valor": -1.0,
+       "ic": [
+        -1.0,
+        -1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 100.0,
+       "ic": [
+        100.0,
+        100.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 18,
+      "cambio_propio": {
+       "valor": -1.0,
+       "ic": [
+        -1.0,
+        -1.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 100.0,
+       "ic": [
+        100.0,
+        100.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|ir:lobo": {
+    "decisiones": 4958,
+    "mordiscos_despues": {
+     "valor": 2.017,
+     "ic": [
+      0.757,
+      4.59
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 21,
+     "cambio_propio": {
+      "valor": -0.381,
+      "ic": [
+       -0.636,
+       -0.154
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.667,
+      "ic": [
+       -1.118,
+       -0.286
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 47.619,
+      "ic": [
+       28.571,
+       66.667
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 9.524,
+      "ic": [
+       0.0,
+       26.087
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 428.571,
+      "ic": [
+       200.0,
+       700.0
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 4937,
+      "cambio_propio": {
+       "valor": -0.447,
+       "ic": [
+        -0.638,
+        -0.259
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 71.379,
+       "ic": [
+        61.366,
+        81.255
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 26.656,
+       "ic": [
+        17.359,
+        35.66
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 18.635,
+       "ic": [
+        10.498,
+        29.143
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.203,
+       "ic": [
+        0.0,
+        0.816
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 98,
+      "cambio_propio": {
+       "valor": -0.643,
+       "ic": [
+        -0.852,
+        -0.406
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 81.633,
+       "ic": [
+        69.387,
+        92.308
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 17.347,
+       "ic": [
+        6.977,
+        29.032
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 632.653,
+       "ic": [
+        508.768,
+        790.323
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 45,
+      "cambio_propio": {
+       "valor": -0.467,
+       "ic": [
+        -0.818,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 73.333,
+       "ic": [
+        50.0,
+        90.909
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 26.667,
+       "ic": [
+        9.091,
+        50.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 111.111,
+       "ic": [
+        42.553,
+        200.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 22.222,
+       "ic": [
+        0.0,
+        100.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 58,
+      "cambio_propio": {
+       "valor": -0.138,
+       "ic": [
+        -0.486,
+        0.429
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 56.897,
+       "ic": [
+        28.571,
+        74.286
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 43.103,
+       "ic": [
+        25.714,
+        71.429
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 120.69,
+       "ic": [
+        0.0,
+        315.789
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 177,
+      "cambio_propio": {
+       "valor": -0.446,
+       "ic": [
+        -0.722,
+        -0.009
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 71.751,
+       "ic": [
+        50.0,
+        85.822
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 27.119,
+       "ic": [
+        13.636,
+        48.781
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 22.599,
+       "ic": [
+        0.0,
+        80.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 356,
+      "cambio_propio": {
+       "valor": -0.006,
+       "ic": [
+        -0.305,
+        0.221
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 50.281,
+       "ic": [
+        38.957,
+        65.232
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 49.719,
+       "ic": [
+        34.768,
+        61.043
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 5.618,
+       "ic": [
+        0.0,
+        15.707
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 4203,
+      "cambio_propio": {
+       "valor": -0.484,
+       "ic": [
+        -0.678,
+        -0.285
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 73.091,
+       "ic": [
+        62.237,
+        83.115
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 24.673,
+       "ic": [
+        15.347,
+        33.889
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.855,
+       "ic": [
+        0.612,
+        6.479
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|ir:rio": {
+    "decisiones": 77191,
+    "mordiscos_despues": {
+     "valor": 0.363,
+     "ic": [
+      0.22,
+      0.531
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 84,
+     "cambio_propio": {
+      "valor": -0.321,
+      "ic": [
+       -0.56,
+       0.019
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.5,
+      "ic": [
+       -0.683,
+       -0.235
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 44.048,
+      "ic": [
+       15.517,
+       63.31
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 11.905,
+      "ic": [
+       4.762,
+       22.368
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 333.333,
+      "ic": [
+       209.674,
+       537.037
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 23521,
+      "cambio_propio": {
+       "valor": -0.345,
+       "ic": [
+        -0.448,
+        -0.238
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 60.92,
+       "ic": [
+        54.675,
+        66.87
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 26.427,
+       "ic": [
+        21.941,
+        31.14
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 10.204,
+       "ic": [
+        7.474,
+        13.374
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 281,
+      "cambio_propio": {
+       "valor": -0.374,
+       "ic": [
+        -0.503,
+        -0.225
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 62.633,
+       "ic": [
+        53.815,
+        70.115
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 25.267,
+       "ic": [
+        19.111,
+        32.229
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 576.512,
+       "ic": [
+        491.409,
+        659.093
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 86,
+      "cambio_propio": {
+       "valor": -0.686,
+       "ic": [
+        -0.826,
+        -0.507
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 82.558,
+       "ic": [
+        72.414,
+        90.226
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 13.953,
+       "ic": [
+        7.229,
+        22.473
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 139.535,
+       "ic": [
+        45.455,
+        240.964
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 172,
+      "cambio_propio": {
+       "valor": -0.244,
+       "ic": [
+        -0.489,
+        -0.055
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 58.721,
+       "ic": [
+        49.603,
+        70.313
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 34.302,
+       "ic": [
+        20.805,
+        44.55
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 98.837,
+       "ic": [
+        45.918,
+        164.179
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 632,
+      "cambio_propio": {
+       "valor": -0.691,
+       "ic": [
+        -0.761,
+        -0.609
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 82.437,
+       "ic": [
+        77.922,
+        86.173
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 13.291,
+       "ic": [
+        9.889,
+        17.196
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 7.911,
+       "ic": [
+        0.0,
+        18.242
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 839,
+      "cambio_propio": {
+       "valor": -0.138,
+       "ic": [
+        -0.345,
+        -0.017
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 47.676,
+       "ic": [
+        42.506,
+        55.319
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 33.85,
+       "ic": [
+        20.145,
+        41.905
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 8.343,
+       "ic": [
+        2.255,
+        21.177
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 21511,
+      "cambio_propio": {
+       "valor": -0.342,
+       "ic": [
+        -0.456,
+        -0.222
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 60.713,
+       "ic": [
+        53.779,
+        67.266
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 26.526,
+       "ic": [
+        21.548,
+        31.748
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 1.72,
+       "ic": [
+        0.927,
+        2.783
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|recorrer": {
+    "decisiones": 127663,
+    "mordiscos_despues": {
+     "valor": 0.29,
+     "ic": [
+      0.187,
+      0.411
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 133,
+     "cambio_propio": {
+      "valor": 0.241,
+      "ic": [
+       -0.056,
+       0.512
+      ]
+     },
+     "cambio_total": {
+      "valor": 0.068,
+      "ic": [
+       -0.235,
+       0.357
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 24.812,
+      "ic": [
+       11.711,
+       39.091
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 48.872,
+      "ic": [
+       31.579,
+       64.78
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 240.602,
+      "ic": [
+       153.153,
+       371.141
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 34487,
+      "cambio_propio": {
+       "valor": 0.038,
+       "ic": [
+        -0.034,
+        0.108
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 47.003,
+       "ic": [
+        43.566,
+        50.519
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 50.77,
+       "ic": [
+        47.054,
+        54.374
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 11.86,
+       "ic": [
+        8.981,
+        15.293
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.116,
+       "ic": [
+        0.026,
+        0.25
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 518,
+      "cambio_propio": {
+       "valor": 0.479,
+       "ic": [
+        0.395,
+        0.562
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 25.097,
+       "ic": [
+        21.0,
+        29.214
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 72.973,
+       "ic": [
+        68.685,
+        77.228
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 471.042,
+       "ic": [
+        411.231,
+        531.062
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 7.722,
+       "ic": [
+        1.767,
+        16.394
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 284,
+      "cambio_propio": {
+       "valor": 0.577,
+       "ic": [
+        0.469,
+        0.677
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 20.423,
+       "ic": [
+        15.415,
+        25.82
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 78.169,
+       "ic": [
+        72.519,
+        83.278
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 84.507,
+       "ic": [
+        43.478,
+        133.625
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 242,
+      "cambio_propio": {
+       "valor": 0.463,
+       "ic": [
+        0.346,
+        0.566
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 26.033,
+       "ic": [
+        20.635,
+        32.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 72.314,
+       "ic": [
+        66.525,
+        77.434
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 82.645,
+       "ic": [
+        39.996,
+        136.003
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 1195,
+      "cambio_propio": {
+       "valor": 0.474,
+       "ic": [
+        0.392,
+        0.552
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 25.607,
+       "ic": [
+        21.641,
+        29.698
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 72.971,
+       "ic": [
+        68.869,
+        76.86
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 5.858,
+       "ic": [
+        0.0,
+        14.011
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 1396,
+      "cambio_propio": {
+       "valor": 0.311,
+       "ic": [
+        0.202,
+        0.415
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 33.166,
+       "ic": [
+        28.08,
+        38.392
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 64.255,
+       "ic": [
+        58.573,
+        69.613
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 10.029,
+       "ic": [
+        3.631,
+        21.599
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 30852,
+      "cambio_propio": {
+       "valor": -0.007,
+       "ic": [
+        -0.087,
+        0.071
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 49.235,
+       "ic": [
+        45.431,
+        53.127
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 48.506,
+       "ic": [
+        44.371,
+        52.515
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 3.241,
+       "ic": [
+        2.111,
+        4.588
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|tocar:arbusto_con_bayas": {
+    "decisiones": 3744,
+    "mordiscos_despues": {
+     "valor": 1.068,
+     "ic": [
+      0.252,
+      2.078
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 9,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 444.444,
+      "ic": [
+       90.909,
+       1000.0
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 758,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 2.639,
+       "ic": [
+        0.0,
+        6.522
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 3,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 666.667,
+       "ic": [
+        0.0,
+        1000.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 3,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 6,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 6,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 36,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 704,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "S3|tocar:rio": {
+    "decisiones": 4486,
+    "mordiscos_despues": {
+     "valor": 1.783,
+     "ic": [
+      0.751,
+      3.133
+     ]
+    },
+    "con_peligro_sin_huida": {
+     "veces": 11,
+     "cambio_propio": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "cambio_total": {
+      "valor": -0.091,
+      "ic": [
+       -0.3,
+       0.0
+      ]
+     },
+     "se_acerca_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "se_aleja_%": {
+      "valor": 0.0,
+      "ic": [
+       0.0,
+       0.0
+      ]
+     },
+     "mordiscos_despues": {
+      "valor": 727.273,
+      "ic": [
+       428.571,
+       1000.0
+      ]
+     }
+    },
+    "susto_recordado": {
+     "todo": {
+      "veces": 1274,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 8.634,
+       "ic": [
+        3.374,
+        16.575
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|<=8": {
+      "veces": 16,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 625.0,
+       "ic": [
+        416.667,
+        857.143
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "<20|>8": {
+      "veces": 3,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|<=8": {
+      "veces": 7,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "20-99|>8": {
+      "veces": 7,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|<=8": {
+      "veces": 96,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "100+|>8": {
+      "veces": 1145,
+      "cambio_propio": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_acerca_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "se_aleja_%": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      },
+      "encuentros_despues": {
+       "valor": 0.873,
+       "ic": [
+        0.0,
+        3.376
+       ]
+      },
+      "mordiscos_despues": {
+       "valor": 0.0,
+       "ic": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "razon_dt_medias_S3_base": [
+  1.0,
+  [
+   0.782,
+   1.259
+  ]
+ ]
+}

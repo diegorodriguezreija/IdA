@@ -1,0 +1,581 @@
+{
+ "parte": "legado",
+ "latidos_cortados": 0,
+ "vidas": [
+  {
+   "vida": 1,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.187,
+     "ic": [
+      4.661,
+      5.617
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.0,
+    "peso_al_morir": 0.057,
+    "mayor_peso_de_otro_acto_al_morir": 0.068,
+    "pasos": 3274.1,
+    "decisiones_S3": 34954
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 7.323,
+     "ic": [
+      6.948,
+      7.913
+     ]
+    },
+    "linajes_con_10_%_o_mas": 8,
+    "peso_al_nacer": 1.0,
+    "peso_al_morir": 0.896,
+    "mayor_peso_de_otro_acto_al_morir": 0.775,
+    "pasos": 3164.9,
+    "decisiones_S3": 31761
+   },
+   "ic95_dif_esperar": [
+    1.751,
+    2.634
+   ]
+  },
+  {
+   "vida": 2,
+   "limpio": {
+    "esperar_%": {
+     "valor": 4.963,
+     "ic": [
+      4.26,
+      5.591
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.057,
+    "peso_al_morir": 0.088,
+    "mayor_peso_de_otro_acto_al_morir": 0.101,
+    "pasos": 2231.2,
+    "decisiones_S3": 22528
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 5.627,
+     "ic": [
+      4.987,
+      6.379
+     ]
+    },
+    "linajes_con_10_%_o_mas": 2,
+    "peso_al_nacer": 0.896,
+    "peso_al_morir": 0.847,
+    "mayor_peso_de_otro_acto_al_morir": 0.79,
+    "pasos": 2413.5,
+    "decisiones_S3": 25536
+   },
+   "ic95_dif_esperar": [
+    -0.413,
+    1.949
+   ]
+  },
+  {
+   "vida": 3,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.304,
+     "ic": [
+      4.985,
+      5.6
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.088,
+    "peso_al_morir": 0.12,
+    "mayor_peso_de_otro_acto_al_morir": 0.135,
+    "pasos": 3242.8,
+    "decisiones_S3": 34181
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.501,
+     "ic": [
+      3.424,
+      5.633
+     ]
+    },
+    "linajes_con_10_%_o_mas": 2,
+    "peso_al_nacer": 0.847,
+    "peso_al_morir": 0.816,
+    "mayor_peso_de_otro_acto_al_morir": 0.777,
+    "pasos": 2580.3,
+    "decisiones_S3": 25903
+   },
+   "ic95_dif_esperar": [
+    -1.959,
+    0.42
+   ]
+  },
+  {
+   "vida": 4,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.053,
+     "ic": [
+      4.389,
+      5.562
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.12,
+    "peso_al_morir": 0.147,
+    "mayor_peso_de_otro_acto_al_morir": 0.17,
+    "pasos": 4045.4,
+    "decisiones_S3": 42091
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.494,
+     "ic": [
+      3.597,
+      5.563
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.816,
+    "peso_al_morir": 0.797,
+    "mayor_peso_de_otro_acto_al_morir": 0.756,
+    "pasos": 2370.2,
+    "decisiones_S3": 23321
+   },
+   "ic95_dif_esperar": [
+    -1.48,
+    0.461
+   ]
+  },
+  {
+   "vida": 5,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.403,
+     "ic": [
+      4.963,
+      5.766
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.147,
+    "peso_al_morir": 0.166,
+    "mayor_peso_de_otro_acto_al_morir": 0.19,
+    "pasos": 3906.6,
+    "decisiones_S3": 41941
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.068,
+     "ic": [
+      3.013,
+      5.242
+     ]
+    },
+    "linajes_con_10_%_o_mas": 3,
+    "peso_al_nacer": 0.797,
+    "peso_al_morir": 0.767,
+    "mayor_peso_de_otro_acto_al_morir": 0.737,
+    "pasos": 2153.8,
+    "decisiones_S3": 23032
+   },
+   "ic95_dif_esperar": [
+    -2.409,
+    -0.122
+   ]
+  },
+  {
+   "vida": 6,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.547,
+     "ic": [
+      5.326,
+      5.788
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.166,
+    "peso_al_morir": 0.175,
+    "mayor_peso_de_otro_acto_al_morir": 0.212,
+    "pasos": 2540.5,
+    "decisiones_S3": 26553
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.91,
+     "ic": [
+      3.477,
+      6.238
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.767,
+    "peso_al_morir": 0.76,
+    "mayor_peso_de_otro_acto_al_morir": 0.713,
+    "pasos": 2336.1,
+    "decisiones_S3": 25257
+   },
+   "ic95_dif_esperar": [
+    -2.103,
+    0.686
+   ]
+  },
+  {
+   "vida": 7,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.685,
+     "ic": [
+      5.474,
+      5.884
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.175,
+    "peso_al_morir": 0.178,
+    "mayor_peso_de_otro_acto_al_morir": 0.202,
+    "pasos": 4239.5,
+    "decisiones_S3": 45945
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.937,
+     "ic": [
+      4.321,
+      5.552
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.76,
+    "peso_al_morir": 0.743,
+    "mayor_peso_de_otro_acto_al_morir": 0.707,
+    "pasos": 3865.7,
+    "decisiones_S3": 40250
+   },
+   "ic95_dif_esperar": [
+    -1.399,
+    -0.116
+   ]
+  },
+  {
+   "vida": 8,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.148,
+     "ic": [
+      4.824,
+      5.505
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.178,
+    "peso_al_morir": 0.188,
+    "mayor_peso_de_otro_acto_al_morir": 0.223,
+    "pasos": 3298.2,
+    "decisiones_S3": 35025
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.904,
+     "ic": [
+      4.32,
+      5.443
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.743,
+    "peso_al_morir": 0.73,
+    "mayor_peso_de_otro_acto_al_morir": 0.703,
+    "pasos": 2945.4,
+    "decisiones_S3": 30017
+   },
+   "ic95_dif_esperar": [
+    -0.994,
+    0.433
+   ]
+  },
+  {
+   "vida": 9,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.404,
+     "ic": [
+      5.076,
+      5.696
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.188,
+    "peso_al_morir": 0.196,
+    "mayor_peso_de_otro_acto_al_morir": 0.231,
+    "pasos": 3968.7,
+    "decisiones_S3": 40564
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.746,
+     "ic": [
+      4.186,
+      5.35
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.73,
+    "peso_al_morir": 0.715,
+    "mayor_peso_de_otro_acto_al_morir": 0.684,
+    "pasos": 3221.9,
+    "decisiones_S3": 33399
+   },
+   "ic95_dif_esperar": [
+    -1.247,
+    -0.016
+   ]
+  },
+  {
+   "vida": 10,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.489,
+     "ic": [
+      5.121,
+      5.802
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.196,
+    "peso_al_morir": 0.201,
+    "mayor_peso_de_otro_acto_al_morir": 0.239,
+    "pasos": 3766.2,
+    "decisiones_S3": 39933
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.14,
+     "ic": [
+      3.246,
+      4.927
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.715,
+    "peso_al_morir": 0.692,
+    "mayor_peso_de_otro_acto_al_morir": 0.675,
+    "pasos": 3103.8,
+    "decisiones_S3": 32777
+   },
+   "ic95_dif_esperar": [
+    -2.33,
+    -0.375
+   ]
+  },
+  {
+   "vida": 11,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.573,
+     "ic": [
+      5.319,
+      5.845
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.201,
+    "peso_al_morir": 0.198,
+    "mayor_peso_de_otro_acto_al_morir": 0.234,
+    "pasos": 4023.1,
+    "decisiones_S3": 44827
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 5.165,
+     "ic": [
+      4.663,
+      5.658
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.692,
+    "peso_al_morir": 0.679,
+    "mayor_peso_de_otro_acto_al_morir": 0.655,
+    "pasos": 3061.4,
+    "decisiones_S3": 31209
+   },
+   "ic95_dif_esperar": [
+    -0.97,
+    0.152
+   ]
+  },
+  {
+   "vida": 12,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.498,
+     "ic": [
+      5.23,
+      5.749
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.198,
+    "peso_al_morir": 0.204,
+    "mayor_peso_de_otro_acto_al_morir": 0.244,
+    "pasos": 3177.6,
+    "decisiones_S3": 33232
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.667,
+     "ic": [
+      3.648,
+      5.73
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.679,
+    "peso_al_morir": 0.666,
+    "mayor_peso_de_otro_acto_al_morir": 0.644,
+    "pasos": 3744.8,
+    "decisiones_S3": 38137
+   },
+   "ic95_dif_esperar": [
+    -1.767,
+    0.113
+   ]
+  },
+  {
+   "vida": 13,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.426,
+     "ic": [
+      5.185,
+      5.639
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.204,
+    "peso_al_morir": 0.209,
+    "mayor_peso_de_otro_acto_al_morir": 0.247,
+    "pasos": 3990.2,
+    "decisiones_S3": 39937
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 5.07,
+     "ic": [
+      4.525,
+      5.665
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.666,
+    "peso_al_morir": 0.659,
+    "mayor_peso_de_otro_acto_al_morir": 0.639,
+    "pasos": 3127.0,
+    "decisiones_S3": 30692
+   },
+   "ic95_dif_esperar": [
+    -0.955,
+    0.277
+   ]
+  },
+  {
+   "vida": 14,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.534,
+     "ic": [
+      5.345,
+      5.755
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.209,
+    "peso_al_morir": 0.201,
+    "mayor_peso_de_otro_acto_al_morir": 0.242,
+    "pasos": 3820.6,
+    "decisiones_S3": 42739
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 4.795,
+     "ic": [
+      3.994,
+      5.647
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.659,
+    "peso_al_morir": 0.647,
+    "mayor_peso_de_otro_acto_al_morir": 0.646,
+    "pasos": 3410.7,
+    "decisiones_S3": 34345
+   },
+   "ic95_dif_esperar": [
+    -1.582,
+    0.128
+   ]
+  },
+  {
+   "vida": 15,
+   "limpio": {
+    "esperar_%": {
+     "valor": 5.072,
+     "ic": [
+      4.712,
+      5.437
+     ]
+    },
+    "linajes_con_10_%_o_mas": 0,
+    "peso_al_nacer": 0.201,
+    "peso_al_morir": 0.203,
+    "mayor_peso_de_otro_acto_al_morir": 0.245,
+    "pasos": 3207.8,
+    "decisiones_S3": 32552
+   },
+   "veneno": {
+    "esperar_%": {
+     "valor": 5.074,
+     "ic": [
+      4.492,
+      5.703
+     ]
+    },
+    "linajes_con_10_%_o_mas": 1,
+    "peso_al_nacer": 0.647,
+    "peso_al_morir": 0.623,
+    "mayor_peso_de_otro_acto_al_morir": 0.626,
+    "pasos": 2359.6,
+    "decisiones_S3": 23747
+   },
+   "ic95_dif_esperar": [
+    -0.694,
+    0.725
+   ]
+  }
+ ],
+ "dif_pasos_todas_las_vidas": [
+  -591.6,
+  [
+   -903.842,
+   -276.153
+  ]
+ ],
+ "causas_limpio": {
+  "lobo": 175,
+  "final": 158,
+  "sed": 15,
+  "hambre": 12
+ },
+ "causas_veneno": {
+  "lobo": 206,
+  "final": 97,
+  "sed": 38,
+  "hambre": 18,
+  "agotamiento": 1
+ }
+}
