@@ -1,0 +1,105 @@
+{
+ "mundo": "prado_solar",
+ "clases": {
+  "sol": {
+   "es": {
+    "el": "el sol",
+    "un": "un claro al sol",
+    "g": "m"
+   },
+   "en": {
+    "el": "the sunlight",
+    "un": "a sunny patch"
+   }
+  },
+  "sombra": {
+   "es": {
+    "el": "la sombra",
+    "un": "una sombra",
+    "g": "f"
+   },
+   "en": {
+    "el": "the shade",
+    "un": "a shaded tile"
+   }
+  },
+  "roca": {
+   "es": {
+    "el": "la roca",
+    "un": "una roca",
+    "g": "f"
+   },
+   "en": {
+    "el": "the rock",
+    "un": "a rock"
+   }
+  },
+  "arbol": {
+   "es": {
+    "el": "el árbol",
+    "un": "un árbol",
+    "g": "m"
+   },
+   "en": {
+    "el": "the tree",
+    "un": "a tree"
+   }
+  },
+  "suelo": {
+   "es": {
+    "el": "el suelo",
+    "un": "un suelo",
+    "g": "m"
+   },
+   "en": {
+    "el": "the ground",
+    "un": "a tile"
+   }
+  }
+ },
+ "acciones": {},
+ "logros": {},
+ "puntos": {
+  "pasos": {
+   "es": "Pasos",
+   "en": "Steps"
+  },
+  "carga_solar": {
+   "es": "Carga solar",
+   "en": "Solar charge"
+  }
+ },
+ "valores": {},
+ "cuerpo": {
+  "vitalidad": {
+   "etiqueta": {
+    "es": "Encendido",
+    "en": "Power"
+   },
+   "ayuda": {
+    "es": "100 mientras quede batería; 0 cuando la batería se agota y el robot se apaga.",
+    "en": "100 while battery remains; 0 when the battery runs out and the robot shuts down."
+   }
+  },
+  "alimentacion": {
+   "etiqueta": {
+    "es": "Batería",
+    "en": "Battery"
+   },
+   "ayuda": {
+    "es": "De 0 a 100: carga en casillas al sol (más a mediodía) y se gasta parada, moviéndose o suspendida.",
+    "en": "From 0 to 100: charges on sunny tiles (faster at midday) and drains stopped, moving, or suspended."
+   }
+  },
+  "energia": {
+   "etiqueta": {
+    "es": "Reserva",
+    "en": "Reserve"
+   },
+   "ayuda": {
+    "es": "Nivel actual de la batería fotovoltaica (0 a 100).",
+    "en": "Current photovoltaic battery level (0 to 100)."
+   }
+  }
+ }
+}
