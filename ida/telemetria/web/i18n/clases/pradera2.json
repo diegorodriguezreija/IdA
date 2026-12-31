@@ -99,6 +99,17 @@
     "el": "the ground",
     "un": "a tile"
    }
+  },
+  "roca": {
+   "es": {
+    "el": "la roca",
+    "un": "una roca",
+    "g": "f"
+   },
+   "en": {
+    "el": "the rock",
+    "un": "a rock"
+   }
   }
  },
  "acciones": {},

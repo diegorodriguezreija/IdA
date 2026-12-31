@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import collections
 import math
-from typing import Any, Dict, List, Optional, Tuple
+import random
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ida.mundos.pradera.entorno import (
     ACCIONES,
@@ -98,8 +100,16 @@ __all__ = [
     "RADIO_LOBO_DIA",
     "RADIO_LOBO_NOCHE",
     "RADIO_NOCHE",
+    "RELIEVE_ALTURA_COLINA",
+    "RELIEVE_COEF_SUBIDA",
+    "RELIEVE_FACTOR_MAX",
+    "RELIEVE_FACTOR_MIN",
+    "RELIEVE_GRADIENTE_AGUA",
     "REPOSICION_DEFECTO",
     "RIO",
+    "ROCA",
+    "ROCAS_FRAC_MAX",
+    "ROCAS_FRAC_MIN",
     "TERRENOS_TRANSITABLES",
     "VADO",
     "Arbusto",
@@ -162,6 +172,17 @@ PROB_MICROSUENO_MIN = 1.0 / 100.0
 PROB_MICROSUENO_MAX = 1.0 / 20.0
 PASOS_CALMA_TRAS_PELIGRO = 20
 
+# --- Relieve y rocas (encargo 97, apagados por defecto) ----------------------
+ROCA = "roca"
+ROCAS_FRAC_MIN = 0.03
+ROCAS_FRAC_MAX = 0.05
+
+RELIEVE_GRADIENTE_AGUA = 0.06
+RELIEVE_ALTURA_COLINA = 0.55
+RELIEVE_COEF_SUBIDA = 6.0
+RELIEVE_FACTOR_MAX = 3.0
+RELIEVE_FACTOR_MIN = 0.5
+
 
 class EntornoPradera2(EntornoPradera):
     """Pradera 2 (llano): reutiliza paisaje, recursos y lobos de ``EntornoPradera`` con cuerpo ``simple`` o ``cascada``."""
@@ -185,14 +206,30 @@ class EntornoPradera2(EntornoPradera):
             CASCADA_ENERGIA_SUBE_DORMIDA,
         ),
         microsuenos: bool = True,
+        relieve: bool = False,
+        rocas: bool = False,
+        coef_subida: float = RELIEVE_COEF_SUBIDA,
+        altura_colina: float = RELIEVE_ALTURA_COLINA,
+        n_hondonadas: Optional[int] = None,
     ) -> None:
         if cuerpo not in CUERPOS_PRADERA2:
             raise ValueError(f"cuerpo debe ser uno de {CUERPOS_PRADERA2}, recibido {cuerpo!r}")
         if not (0 <= int(n_lobos) <= 5):
             raise ValueError(f"n_lobos debe estar entre 0 y 5, recibido {n_lobos}")
+        if float(coef_subida) < 0.0:
+            raise ValueError(f"coef_subida debe ser >= 0, recibido {coef_subida}")
+        if float(altura_colina) < 0.0:
+            raise ValueError(f"altura_colina debe ser >= 0, recibido {altura_colina}")
+        if n_hondonadas is not None and int(n_hondonadas) < 0:
+            raise ValueError(f"n_hondonadas debe ser >= 0 o None, recibido {n_hondonadas}")
 
         self.cuerpo = cuerpo
         self.microsuenos = bool(microsuenos)
+        self.relieve = bool(relieve)
+        self.rocas = bool(rocas)
+        self.coef_subida = float(coef_subida)
+        self.altura_colina = float(altura_colina)
+        self.n_hondonadas_cfg: Optional[int] = None if n_hondonadas is None else int(n_hondonadas)
 
         if tasas_agua is None:
             tasas_agua = (
@@ -270,6 +307,13 @@ class EntornoPradera2(EntornoPradera):
 
         self.necesidades_a_cero: List[str] = []
         self._paso_cero: Dict[str, Optional[int]] = {"hambre": None, "sed": None, "agotamiento": None}
+        self._acc_hambre_rel: float = 0.0
+        self._acc_sed_rel: float = 0.0
+        self._pendiente_paso: float = 0.0
+        self.altura: List[List[float]] = []
+        self.hondonadas_secas: List[Pos] = []
+        self.rocas_pos: Set[Pos] = set()
+        self._total_llanura_arida_base: int = 0
         super().__init__(n_lobos=max(1, int(n_lobos)), reposicion=reposicion, longitud=longitud)
         self.n_lobos = int(n_lobos)
 
@@ -285,6 +329,9 @@ class EntornoPradera2(EntornoPradera):
         self._en_microsueno = False
         self._microsueno_restante = 0
         self._ultimo_paso_peligro = None
+        self._acc_hambre_rel = 0.0
+        self._acc_sed_rel = 0.0
+        self._pendiente_paso = 0.0
 
         self.necesidades_a_cero = []
         self._paso_cero = {"hambre": None, "sed": None, "agotamiento": None}
@@ -293,11 +340,301 @@ class EntornoPradera2(EntornoPradera):
             self.registro["microsuenos_iniciados"] = 0
             self.registro["pasos_microsueno"] = 0
 
+        self.altura = []
+        self.hondonadas_secas = []
+        self.rocas_pos = set()
+        self._total_llanura_arida_base = sum(
+            1
+            for x in range(self.lado)
+            for y in range(self.lado)
+            if self.terreno[x][y] in (LLANURA, ARIDA)
+        )
+        sem_base = 0 if semilla is None else int(semilla)
+        if self.relieve:
+            rng_relieve = random.Random((sem_base * 0x9E3779B97F4A7C15 + 0x517CC1B727220A95) & ((1 << 64) - 1))
+            self._generar_relieve(rng_relieve)
+        if self.rocas:
+            rng_rocas = random.Random((sem_base * 0xBF58476D1CE4E5B9 + 0x94D049BB133111EB) & ((1 << 64) - 1))
+            self._generar_rocas(rng_rocas)
+
+    # --- generación de relieve y rocas (generadores independientes) ----------
+    def altura_en(self, pos: Pos) -> float:
+        if not self.relieve or not self.altura:
+            return 0.0
+        return self.altura[pos[0]][pos[1]]
+
+    def factor_coste_pendiente(self, pendiente: float) -> float:
+        """Multiplicador del gasto de agua y comida al moverse con pendiente ``i`` (Minetti y otros, 2002)."""
+        crudo = 1.0 + self.coef_subida * float(pendiente)
+        return min(RELIEVE_FACTOR_MAX, max(RELIEVE_FACTOR_MIN, crudo))
+
+    def _generar_relieve(self, rng_rel: random.Random) -> None:
+        lado = self.lado
+        # 1) Colinas suaves lejos de la lámina de agua
+        candidatas_colina = [
+            (x, y)
+            for x in range(4, lado - 4)
+            for y in range(4, lado - 4)
+            if self.dist_agua[x][y] >= 8
+        ]
+        n_colinas = rng_rel.randint(3, 5)
+        colinas: List[Tuple[float, float, float, float]] = []
+        for _ in range(n_colinas):
+            if not candidatas_colina:
+                break
+            cx, cy = rng_rel.choice(candidatas_colina)
+            amp = self.altura_colina * rng_rel.uniform(0.75, 1.20)
+            sigma = rng_rel.uniform(10.0, 15.0)
+            colinas.append((float(cx), float(cy), amp, 2.0 * sigma * sigma))
+
+        # 2) 2 o 3 hondonadas secas lejos del agua (cuencas cerradas sin río)
+        n_hond = rng_rel.randint(2, 3) if self.n_hondonadas_cfg is None else self.n_hondonadas_cfg
+        candidatas_hond = [
+            (x, y)
+            for x in range(6, lado - 6)
+            for y in range(6, lado - 6)
+            if self.dist_agua[x][y] >= 15
+        ]
+        if len(candidatas_hond) < max(1, n_hond):
+            candidatas_hond = [
+                (x, y)
+                for x in range(5, lado - 5)
+                for y in range(5, lado - 5)
+                if self.dist_agua[x][y] >= 11
+            ]
+        rng_rel.shuffle(candidatas_hond)
+        centros_hond: List[Pos] = []
+        for sep_min in (22, 16, 11):
+            for p in candidatas_hond:
+                if len(centros_hond) >= n_hond:
+                    break
+                if p not in centros_hond and all(_manhattan(p, c) >= sep_min for c in centros_hond):
+                    centros_hond.append(p)
+            if len(centros_hond) >= n_hond:
+                break
+        self.hondonadas_secas = list(centros_hond)
+        hondonadas_param: List[Tuple[float, float, float, float]] = []
+        for hx, hy in centros_hond:
+            prof = rng_rel.uniform(0.76, 0.85)
+            sigma_h = rng_rel.uniform(8.0, 10.5)
+            hondonadas_param.append((float(hx), float(hy), prof, 2.0 * sigma_h * sigma_h))
+
+        # 3) Campo base: río y vados exactamente a 0.0 (lo más bajo); fuera del agua, siempre > 0.0
+        campo = [[0.0 for _ in range(lado)] for _ in range(lado)]
+        for x in range(lado):
+            for y in range(lado):
+                if self.terreno[x][y] in (RIO, VADO):
+                    campo[x][y] = 0.0
+                    continue
+                d = float(self.dist_agua[x][y])
+                amort = min(1.0, (d / 6.0) ** 2)
+                h = RELIEVE_GRADIENTE_AGUA * d
+                for cx_f, cy_f, amp, dos_s2 in colinas:
+                    dx_c = x - cx_f
+                    dy_c = y - cy_f
+                    r2 = dx_c * dx_c + dy_c * dy_c
+                    if r2 < 4.5 * dos_s2:
+                        h += amort * amp * math.exp(-r2 / dos_s2)
+                factor_h = 1.0
+                for hx_f, hy_f, prof, dos_sh2 in hondonadas_param:
+                    dx_h = x - hx_f
+                    dy_h = y - hy_f
+                    r2h = dx_h * dx_h + dy_h * dy_h
+                    if r2h < 4.5 * dos_sh2:
+                        factor_h *= 1.0 - amort * prof * math.exp(-r2h / dos_sh2)
+                campo[x][y] = max(0.015, h * factor_h)
+
+        # 4) Dos pasadas de suavizado local conservando RIO y VADO en 0.0 (mínimo global estricto)
+        for _ in range(2):
+            suav = [[0.0 for _ in range(lado)] for _ in range(lado)]
+            for x in range(lado):
+                for y in range(lado):
+                    if self.terreno[x][y] in (RIO, VADO):
+                        suav[x][y] = 0.0
+                        continue
+                    acc = 4.0 * campo[x][y]
+                    peso = 4.0
+                    for dx, dy in DIRECCIONES:
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < lado and 0 <= ny < lado:
+                            acc += campo[nx][ny]
+                            peso += 1.0
+                    suav[x][y] = max(0.015, acc / peso)
+            campo = suav
+
+        self.altura = campo
+
+    def _es_libre_estatico(self, x: int, y: int) -> bool:
+        return (
+            0 <= x < self.lado
+            and 0 <= y < self.lado
+            and self.terreno[x][y] in TERRENOS_TRANSITABLES
+            and (x, y) not in self.arbustos
+        )
+
+    def _grupo_aisla_zona(self, grupo: Set[Pos]) -> bool:
+        """True si convertir ``grupo`` en roca desconectaría entre sí a sus vecinas transitables estáticas."""
+        frontera: List[Pos] = []
+        vistos_f: Set[Pos] = set()
+        for gx, gy in grupo:
+            for dx, dy in DIRECCIONES:
+                nx, ny = gx + dx, gy + dy
+                np = (nx, ny)
+                if np not in grupo and np not in vistos_f and self._es_libre_estatico(nx, ny):
+                    vistos_f.add(np)
+                    frontera.append(np)
+        if not frontera:
+            return True
+        if len(frontera) == 1:
+            return False
+
+        pendientes = set(frontera[1:])
+        visitados: Set[Pos] = {frontera[0]}
+        cola: collections.deque[Pos] = collections.deque([frontera[0]])
+        while cola and pendientes:
+            cx, cy = cola.popleft()
+            for dx, dy in DIRECCIONES:
+                nx, ny = cx + dx, cy + dy
+                np = (nx, ny)
+                if np not in visitados and np not in grupo and self._es_libre_estatico(nx, ny):
+                    visitados.add(np)
+                    pendientes.discard(np)
+                    cola.append(np)
+        return bool(pendientes)
+
+    def comprobar_conectividad_transitable(self) -> bool:
+        """Comprueba por BFS completo que toda la red transitable accesible desde ``self.pos`` forma una sola pieza
+        sin zonas transitables aisladas por las rocas."""
+        if not self._es_libre_estatico(self.pos[0], self.pos[1]):
+            return False
+        # Componentes sin rocas (por si algún grupo original de arbustos ya encerraba 1 celda en el mapa base)
+        terreno_sin_roca: Dict[Pos, str] = {}
+        for rx, ry in self.rocas_pos:
+            terreno_sin_roca[(rx, ry)] = self.terreno[rx][ry]
+            self.terreno[rx][ry] = LLANURA
+        try:
+            comp_id: Dict[Pos, int] = {}
+            reps: Dict[int, List[Pos]] = {}
+            cid = 0
+            for x in range(self.lado):
+                for y in range(self.lado):
+                    if self._es_libre_estatico(x, y) and (x, y) not in comp_id:
+                        cid += 1
+                        lista: List[Pos] = []
+                        cola: collections.deque[Pos] = collections.deque([(x, y)])
+                        comp_id[(x, y)] = cid
+                        while cola:
+                            px, py = cola.popleft()
+                            lista.append((px, py))
+                            for dx, dy in DIRECCIONES:
+                                nx, ny = px + dx, py + dy
+                                if self._es_libre_estatico(nx, ny) and (nx, ny) not in comp_id:
+                                    comp_id[(nx, ny)] = cid
+                                    cola.append((nx, ny))
+                        reps[cid] = lista
+        finally:
+            for (rx, ry), t_prev in terreno_sin_roca.items():
+                self.terreno[rx][ry] = t_prev
+
+        # Verificar que en cada componente original todas las celdas que no son roca siguen conectadas entre sí
+        for _, celdas in reps.items():
+            restantes = [p for p in celdas if p not in self.rocas_pos]
+            if not restantes:
+                return False
+            vis: Set[Pos] = {restantes[0]}
+            cola2: collections.deque[Pos] = collections.deque([restantes[0]])
+            while cola2:
+                px, py = cola2.popleft()
+                for dx, dy in DIRECCIONES:
+                    nx, ny = px + dx, py + dy
+                    np = (nx, ny)
+                    if np not in vis and self._es_libre_estatico(nx, ny):
+                        vis.add(np)
+                        cola2.append(np)
+            if len(vis) != len(restantes):
+                return False
+        return True
+
+    def _generar_rocas(self, rng_roc: random.Random) -> None:
+        lado = self.lado
+        ocupadas_inicio: Set[Pos] = set(self.arbustos.keys()) | {self.pos} | {lobo.pos for lobo in self.lobos}
+        candidatas = [
+            (x, y)
+            for x in range(lado)
+            for y in range(lado)
+            if self.terreno[x][y] in (LLANURA, ARIDA) and (x, y) not in ocupadas_inicio
+        ]
+        total_la = self._total_llanura_arida_base
+        if total_la <= 0 or not candidatas:
+            return
+
+        min_rocas = math.ceil(ROCAS_FRAC_MIN * total_la)
+        max_rocas = math.floor(ROCAS_FRAC_MAX * total_la)
+        objetivo = max(min_rocas, min(max_rocas, int(round(total_la * rng_roc.uniform(0.036, 0.044)))))
+
+        intentos = 0
+        max_intentos = 1200
+        while len(self.rocas_pos) < objetivo and intentos < max_intentos:
+            intentos += 1
+            sem = rng_roc.choice(candidatas)
+            if sem in self.rocas_pos or self.terreno[sem[0]][sem[1]] not in (LLANURA, ARIDA):
+                continue
+            faltan = max_rocas - len(self.rocas_pos)
+            if faltan <= 0:
+                break
+            tam = min(faltan, rng_roc.randint(4, 9))
+            grupo: List[Pos] = [sem]
+            en_grupo: Set[Pos] = {sem}
+            while len(grupo) < tam:
+                frontera_g: List[Pos] = []
+                for gx, gy in grupo:
+                    for dx, dy in DIRECCIONES:
+                        nx, ny = gx + dx, gy + dy
+                        np = (nx, ny)
+                        if (
+                            0 <= nx < lado
+                            and 0 <= ny < lado
+                            and np not in en_grupo
+                            and np not in self.rocas_pos
+                            and np not in ocupadas_inicio
+                            and self.terreno[nx][ny] in (LLANURA, ARIDA)
+                        ):
+                            frontera_g.append(np)
+                if not frontera_g:
+                    break
+                elegida = rng_roc.choice(frontera_g)
+                grupo.append(elegida)
+                en_grupo.add(elegida)
+
+            if self._grupo_aisla_zona(en_grupo):
+                continue
+
+            for gx, gy in en_grupo:
+                self.terreno[gx][gy] = ROCA
+                self.rocas_pos.add((gx, gy))
+
+        # Verificación global de conectividad por BFS completo
+        if not self.comprobar_conectividad_transitable():
+            # Respaldo defensivo celda a celda si hiciera falta (no debería ocurrir gracias a _grupo_aisla_zona)
+            for p in list(self.rocas_pos):
+                self.terreno[p[0]][p[1]] = ARIDA if self.dist_agua[p[0]][p[1]] > 25 else LLANURA
+            self.rocas_pos.clear()
+            for p in candidatas:
+                if len(self.rocas_pos) >= objetivo:
+                    break
+                if not self._grupo_aisla_zona({p}):
+                    self.terreno[p[0]][p[1]] = ROCA
+                    self.rocas_pos.add(p)
+
     # --- fracciones exactas y consultas de microsueño ------------------------
     def fraccion_hambre(self) -> float:
+        if self.relieve:
+            return self._acc_hambre_rel / self._u_hambre
         return self._acc_hambre / self._u_hambre
 
     def fraccion_sed(self) -> float:
+        if self.relieve:
+            return self._acc_sed_rel / self._u_sed
         return self._acc_sed / self._u_sed
 
     def fraccion_energia_baja(self) -> float:
@@ -366,13 +703,17 @@ class EntornoPradera2(EntornoPradera):
         avance = False
         comio = False
         bebio = False
+        self._pendiente_paso = 0.0
         if accion in MOVIMIENTOS:
             dx, dy = MOVIMIENTOS[accion]
             self.orientacion = (dx, dy)
-            destino = (self.pos[0] + dx, self.pos[1] + dy)
+            pos_antes = self.pos
+            destino = (pos_antes[0] + dx, pos_antes[1] + dy)
             if self.es_transitable(destino):
                 self.pos = destino
                 avance = True
+                if self.relieve and self.altura:
+                    self._pendiente_paso = self.altura[destino[0]][destino[1]] - self.altura[pos_antes[0]][pos_antes[1]]
         elif accion == "do":
             delante = self.casilla_delante()
             if delante is not None:
@@ -383,6 +724,7 @@ class EntornoPradera2(EntornoPradera):
                             comio = True
                             self.comida = min(MAX_NECESIDAD, self.comida + 1)
                             self._acc_hambre = 0
+                            self._acc_hambre_rel = 0.0
                             self._paso_cero["hambre"] = None
                             self.registro["bayas_comidas"] += 1
                             if arb.id != self._ultimo_arbusto_comido:
@@ -431,6 +773,7 @@ class EntornoPradera2(EntornoPradera):
                         bebio = True
                         self.agua = min(MAX_NECESIDAD, self.agua + 1)
                         self._acc_sed = 0
+                        self._acc_sed_rel = 0.0
                         self._paso_cero["sed"] = None
                         self.registro["tragos_bebidos"] += 1
                         self._paso_ultimo_trago = self.paso + 1
@@ -574,15 +917,33 @@ class EntornoPradera2(EntornoPradera):
         en_dano_antes = (self.comida == 0) or (self.agua == 0) or (self.energia == 0 and not dormida_antes_lobos)
 
         if not comio:
-            if dormida:
-                inc_h = self._u_hambre // self.pasos_hambre_dormida
-            elif avance:
-                inc_h = self._u_hambre // self.pasos_hambre_mov
+            if self.relieve:
+                if dormida:
+                    inc_h_f = float(self._u_hambre // self.pasos_hambre_dormida)
+                elif avance:
+                    factor_p = self.factor_coste_pendiente(self._pendiente_paso)
+                    inc_h_f = max(
+                        self._u_hambre / self.pasos_hambre_reposo,
+                        (self._u_hambre / self.pasos_hambre_mov) * factor_p,
+                    )
+                else:
+                    inc_h_f = float(self._u_hambre // self.pasos_hambre_reposo)
+                self._acc_hambre_rel += inc_h_f
+                llego_h = (self._acc_hambre_rel + 1e-9) >= self._u_hambre
             else:
-                inc_h = self._u_hambre // self.pasos_hambre_reposo
-            self._acc_hambre += inc_h
-            if self._acc_hambre >= self._u_hambre:
-                self._acc_hambre -= self._u_hambre
+                if dormida:
+                    inc_h = self._u_hambre // self.pasos_hambre_dormida
+                elif avance:
+                    inc_h = self._u_hambre // self.pasos_hambre_mov
+                else:
+                    inc_h = self._u_hambre // self.pasos_hambre_reposo
+                self._acc_hambre += inc_h
+                llego_h = self._acc_hambre >= self._u_hambre
+            if llego_h:
+                if self.relieve:
+                    self._acc_hambre_rel = max(0.0, self._acc_hambre_rel - self._u_hambre)
+                else:
+                    self._acc_hambre -= self._u_hambre
                 self.registro["gasto_alimentacion"] += 1
                 if dormida:
                     self.registro["gasto_alimentacion_dormida"] += 1
@@ -592,21 +953,41 @@ class EntornoPradera2(EntornoPradera):
                     self.comida -= 1
                 if self.comida == 0:
                     self._acc_hambre = 0
+                    self._acc_hambre_rel = 0.0
 
         if not bebio:
-            if dormida:
-                inc_s = self._u_sed // self.pasos_agua_dormida
-            elif avance:
-                inc_s = self._u_sed // self.pasos_agua_mov
+            if self.relieve:
+                if dormida:
+                    inc_s_f = float(self._u_sed // self.pasos_agua_dormida)
+                elif avance:
+                    factor_p = self.factor_coste_pendiente(self._pendiente_paso)
+                    inc_s_f = max(
+                        self._u_sed / self.pasos_agua_reposo,
+                        (self._u_sed / self.pasos_agua_mov) * factor_p,
+                    )
+                else:
+                    inc_s_f = float(self._u_sed // self.pasos_agua_reposo)
+                self._acc_sed_rel += inc_s_f
+                llego_s = (self._acc_sed_rel + 1e-9) >= self._u_sed
             else:
-                inc_s = self._u_sed // self.pasos_agua_reposo
-            self._acc_sed += inc_s
-            if self._acc_sed >= self._u_sed:
-                self._acc_sed -= self._u_sed
+                if dormida:
+                    inc_s = self._u_sed // self.pasos_agua_dormida
+                elif avance:
+                    inc_s = self._u_sed // self.pasos_agua_mov
+                else:
+                    inc_s = self._u_sed // self.pasos_agua_reposo
+                self._acc_sed += inc_s
+                llego_s = self._acc_sed >= self._u_sed
+            if llego_s:
+                if self.relieve:
+                    self._acc_sed_rel = max(0.0, self._acc_sed_rel - self._u_sed)
+                else:
+                    self._acc_sed -= self._u_sed
                 if self.agua > 0:
                     self.agua -= 1
                 if self.agua == 0:
                     self._acc_sed = 0
+                    self._acc_sed_rel = 0.0
 
         despertar_energia = False
         if dormida:
@@ -773,15 +1154,33 @@ class EntornoPradera2(EntornoPradera):
 
         # 1. Comida (195 / 98 / 215 por defecto)
         if not comio:
-            if dormida:
-                inc_h = self._u_hambre // self.pasos_hambre_dormida
-            elif avance:
-                inc_h = self._u_hambre // self.pasos_hambre_mov
+            if self.relieve:
+                if dormida:
+                    inc_h_f = float(self._u_hambre // self.pasos_hambre_dormida)
+                elif avance:
+                    factor_p = self.factor_coste_pendiente(self._pendiente_paso)
+                    inc_h_f = max(
+                        self._u_hambre / self.pasos_hambre_reposo,
+                        (self._u_hambre / self.pasos_hambre_mov) * factor_p,
+                    )
+                else:
+                    inc_h_f = float(self._u_hambre // self.pasos_hambre_reposo)
+                self._acc_hambre_rel += inc_h_f
+                llego_h = (self._acc_hambre_rel + 1e-9) >= self._u_hambre
             else:
-                inc_h = self._u_hambre // self.pasos_hambre_reposo
-            self._acc_hambre += inc_h
-            if self._acc_hambre >= self._u_hambre:
-                self._acc_hambre -= self._u_hambre
+                if dormida:
+                    inc_h = self._u_hambre // self.pasos_hambre_dormida
+                elif avance:
+                    inc_h = self._u_hambre // self.pasos_hambre_mov
+                else:
+                    inc_h = self._u_hambre // self.pasos_hambre_reposo
+                self._acc_hambre += inc_h
+                llego_h = self._acc_hambre >= self._u_hambre
+            if llego_h:
+                if self.relieve:
+                    self._acc_hambre_rel = max(0.0, self._acc_hambre_rel - self._u_hambre)
+                else:
+                    self._acc_hambre -= self._u_hambre
                 self.registro["gasto_alimentacion"] += 1
                 if dormida:
                     self.registro["gasto_alimentacion_dormida"] += 1
@@ -791,22 +1190,42 @@ class EntornoPradera2(EntornoPradera):
                     self.comida -= 1
                 if self.comida == 0:
                     self._acc_hambre = 0
+                    self._acc_hambre_rel = 0.0
 
-        # 2. Agua (78 / 39 / 156 por defecto)
+        # 2. Agua (120 / 60 / 240 por defecto)
         if not bebio:
-            if dormida:
-                inc_s = self._u_sed // self.pasos_agua_dormida
-            elif avance:
-                inc_s = self._u_sed // self.pasos_agua_mov
+            if self.relieve:
+                if dormida:
+                    inc_s_f = float(self._u_sed // self.pasos_agua_dormida)
+                elif avance:
+                    factor_p = self.factor_coste_pendiente(self._pendiente_paso)
+                    inc_s_f = max(
+                        self._u_sed / self.pasos_agua_reposo,
+                        (self._u_sed / self.pasos_agua_mov) * factor_p,
+                    )
+                else:
+                    inc_s_f = float(self._u_sed // self.pasos_agua_reposo)
+                self._acc_sed_rel += inc_s_f
+                llego_s = (self._acc_sed_rel + 1e-9) >= self._u_sed
             else:
-                inc_s = self._u_sed // self.pasos_agua_reposo
-            self._acc_sed += inc_s
-            if self._acc_sed >= self._u_sed:
-                self._acc_sed -= self._u_sed
+                if dormida:
+                    inc_s = self._u_sed // self.pasos_agua_dormida
+                elif avance:
+                    inc_s = self._u_sed // self.pasos_agua_mov
+                else:
+                    inc_s = self._u_sed // self.pasos_agua_reposo
+                self._acc_sed += inc_s
+                llego_s = self._acc_sed >= self._u_sed
+            if llego_s:
+                if self.relieve:
+                    self._acc_sed_rel = max(0.0, self._acc_sed_rel - self._u_sed)
+                else:
+                    self._acc_sed -= self._u_sed
                 if self.agua > 0:
                     self.agua -= 1
                 if self.agua == 0:
                     self._acc_sed = 0
+                    self._acc_sed_rel = 0.0
 
         # 3. Descanso (-1 cada 25/20 despierta, +1 cada 11 dormida)
         despertar_descanso = False

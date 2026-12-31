@@ -4,8 +4,9 @@ Controles:
 - ``quieto``: no se mueve, ni come, ni bebe; solo cae dormido cuando el descanso (o la energía en ``simple``) llega a 0.
 - ``azar``: elige al azar con probabilidad uniforme entre los actos primitivos del cuerpo (``ACCIONES``).
 - ``reactivo``: bebe o come solo lo que ve en su ventana actual, duerme cuando el descanso baja (<= 2), sin memoria.
-- ``buen_forrajeador``: conoce el mapa estático (terreno y arbustos), percibe lobos solo dentro de su radio de vista,
-  va por el camino más corto al agua o a las bayas cuando una necesidad aprieta, duerme lejos de los lobos y huye.
+- ``cuesta_abajo``: reactivo sin memoria que, con sed y sin agua a la vista, baja siguiendo el desnivel percibido.
+- ``buen_forrajeador``: conoce el mapa estático (terreno, rocas, relieve y arbustos), percibe lobos solo dentro de su
+  radio de vista, va por el camino óptimo al agua o a las bayas cuando una necesidad aprieta, duerme lejos de los lobos y huye.
 """
 
 from __future__ import annotations
@@ -46,6 +47,8 @@ from ida.mundos.pradera2.entorno import (
     PASOS_HAMBRE_DORMIDA,
     PASOS_HAMBRE_MOV,
     PASOS_HAMBRE_REPOSO,
+    RELIEVE_ALTURA_COLINA,
+    RELIEVE_COEF_SUBIDA,
     REPOSICION_DEFECTO,
     RIO,
     TERRENOS_TRANSITABLES,
@@ -57,8 +60,9 @@ from ida.mundos.pradera2.entorno import (
 )
 
 ACCION_POR_DELTA: Dict[Pos, str] = {delta: nombre for nombre, delta in MOVIMIENTOS.items()}
-NOMBRES_CONTROLES: Tuple[str, ...] = ("quieto", "azar", "reactivo", "buen_forrajeador")
+NOMBRES_CONTROLES: Tuple[str, ...] = ("quieto", "azar", "reactivo", "cuesta_abajo", "buen_forrajeador")
 PRIMO_SEMILLA = 1_000_003
+PASOS_FONDO_SECO = 4
 
 
 def semilla_episodio(semilla_base: int, indice: int) -> Tuple[int, int]:
@@ -239,6 +243,121 @@ class ControlReactivo:
         return _paseo_correlacionado(env, rng, self.PROB_MANTENER_RUMBO)
 
 
+# --- 3b. Control cuesta abajo (reactivo sin memoria + descenso con sed) ------
+
+def _paso_cuesta_abajo_ventana(env: EntornoPradera2, r: int) -> Optional[str]:
+    """Primer movimiento dentro de la ventana visible ``[-r, r]`` hacia la casilla transitable alcanzable con mayor
+    bajada respecto a la casilla actual (``altura(q) - altura(pos) < 0``). Solo usa diferencias de altura visibles."""
+    if not env.relieve or not env.altura:
+        return None
+    px, py = env.pos
+    h_actual = env.altura_en(env.pos)
+    x_lo, x_hi = max(0, px - r), min(env.lado - 1, px + r)
+    y_lo, y_hi = max(0, py - r), min(env.lado - 1, py + r)
+
+    visitados: Set[Pos] = {env.pos}
+    cola: Deque[Tuple[Pos, str, int]] = collections.deque()
+    mejor: Optional[Tuple[float, int, Pos, str]] = None
+
+    for dx, dy in DIRECCIONES:
+        nx, ny = px + dx, py + dy
+        np = (nx, ny)
+        if x_lo <= nx <= x_hi and y_lo <= ny <= y_hi and env.es_transitable(np):
+            act = ACCION_POR_DELTA[(dx, dy)]
+            visitados.add(np)
+            cola.append((np, act, 1))
+            desnivel = round(env.altura_en(np) - h_actual, 4)
+            if desnivel < -1e-4:
+                cand = (desnivel, 1, np, act)
+                if mejor is None or cand < mejor:
+                    mejor = cand
+
+    while cola:
+        actual, primer_acto, pasos = cola.popleft()
+        for dx, dy in DIRECCIONES:
+            nx, ny = actual[0] + dx, actual[1] + dy
+            np = (nx, ny)
+            if np not in visitados and x_lo <= nx <= x_hi and y_lo <= ny <= y_hi and env.es_transitable(np):
+                visitados.add(np)
+                pasos_sig = pasos + 1
+                cola.append((np, primer_acto, pasos_sig))
+                desnivel = round(env.altura_en(np) - h_actual, 4)
+                if desnivel < -1e-4:
+                    cand = (desnivel, pasos_sig, np, primer_acto)
+                    if mejor is None or cand < mejor:
+                        mejor = cand
+
+    return mejor[3] if mejor is not None else None
+
+
+class ControlCuestaAbajo:
+    """Reactivo sin memoria que, con sed y sin agua a la vista, baja siguiendo las diferencias de altura visibles."""
+
+    nombre = "cuesta_abajo"
+    UMBRAL_SUENO = 2
+    UMBRAL_SED_BAJAR = 5
+    PROB_MANTENER_RUMBO = 0.80
+
+    def reiniciar(self, env: EntornoPradera2) -> None:
+        pass
+
+    def actuar(self, env: EntornoPradera2, rng: random.Random) -> str:
+        if env.dormido:
+            return "noop"
+
+        px, py = env.pos
+        r = env.radio_vista()
+        x_lo, x_hi = max(0, px - r), min(env.lado - 1, px + r)
+        y_lo, y_hi = max(0, py - r), min(env.lado - 1, py + r)
+
+        rios_visibles: Set[Pos] = set()
+        bayas_visibles: Set[Pos] = set()
+        for x in range(x_lo, x_hi + 1):
+            col = env.terreno[x]
+            for y in range(y_lo, y_hi + 1):
+                if col[y] == RIO:
+                    rios_visibles.add((x, y))
+                arb = env.arbustos.get((x, y))
+                if arb is not None and arb.bayas(env.paso, env.reposicion) > 0:
+                    bayas_visibles.add((x, y))
+
+        sueno = _nivel_sueno(env)
+        urgencia_vital = (env.agua == 0 and bool(rios_visibles)) or (env.comida == 0 and bool(bayas_visibles))
+        if sueno == 0 or (sueno <= self.UMBRAL_SUENO and not urgencia_vital):
+            return "sleep"
+
+        quiere_agua_vista = env.agua < MAX_NECESIDAD and bool(rios_visibles)
+        quiere_comida_vista = env.comida < MAX_NECESIDAD and bool(bayas_visibles)
+
+        if quiere_agua_vista and quiere_comida_vista:
+            orden = [rios_visibles, bayas_visibles] if env.agua <= env.comida else [bayas_visibles, rios_visibles]
+            for objetivos in orden:
+                act = _paso_bfs_ventana(env, objetivos, r)
+                if act is not None:
+                    return act
+        elif quiere_agua_vista:
+            act = _paso_bfs_ventana(env, rios_visibles, r)
+            if act is not None:
+                return act
+        elif quiere_comida_vista and (env.agua > self.UMBRAL_SED_BAJAR or env.comida <= env.agua):
+            act = _paso_bfs_ventana(env, bayas_visibles, r)
+            if act is not None:
+                return act
+
+        # Con sed y sin agua a la vista: bajar por el desnivel percibido
+        if env.agua <= self.UMBRAL_SED_BAJAR and not rios_visibles:
+            act_bajar = _paso_cuesta_abajo_ventana(env, r)
+            if act_bajar is not None:
+                return act_bajar
+
+        if quiere_comida_vista:
+            act = _paso_bfs_ventana(env, bayas_visibles, r)
+            if act is not None:
+                return act
+
+        return _paseo_correlacionado(env, rng, self.PROB_MANTENER_RUMBO)
+
+
 # --- 4. Control buen forrajeador (el techo) ----------------------------------
 
 class ControlBuenForrajeador:
@@ -370,9 +489,9 @@ class ControlBuenForrajeador:
             d_min = min(_manhattan(pos_l, np) for pos_l in amenazas)
             es_arida = 1 if env.terreno[np[0]][np[1]] == ARIDA else 0
             salidas = sum(1 for ex, ey in DIRECCIONES if env.es_transitable((np[0] + ex, np[1] + ey)))
-            no_callejon = 1 if salidas >= 1 else 0
+            grado_salida = 2 if salidas >= 2 else (1 if salidas == 1 else 0)
             d_suma = sum(_manhattan(pos_l, np) for pos_l in amenazas)
-            clave = (d_min, es_arida, no_callejon, d_suma, -idx)
+            clave = (d_min, es_arida, grado_salida, d_suma, -idx)
             if mejor_clave is None or clave > mejor_clave:
                 mejor_clave = clave
                 mejor_acto = ACCION_POR_DELTA[(dx, dy)]
@@ -452,12 +571,19 @@ class ControlBuenForrajeador:
         self._ruta_arbusto.clear()
 
         metas_arbusto: Dict[Pos, Pos] = {}
+        metas_respaldo: Dict[Pos, Pos] = {}
+        amenazas_act = [lpos for lpos, p in self._lobos_recientes.values() if env.paso - p <= self.PASOS_MEMORIA_LOBO]
         for arb_pos, arb in env.arbustos.items():
             if arb.bayas(env.paso, env.reposicion) > 0:
+                lejos_lobo = all(_manhattan(arb_pos, lp) > 7 for lp in amenazas_act)
                 for dx, dy in DIRECCIONES:
                     np = (arb_pos[0] + dx, arb_pos[1] + dy)
                     if np == env.pos or env.es_transitable(np):
-                        metas_arbusto.setdefault(np, arb_pos)
+                        metas_respaldo.setdefault(np, arb_pos)
+                        if lejos_lobo:
+                            metas_arbusto.setdefault(np, arb_pos)
+        if not metas_arbusto:
+            metas_arbusto = metas_respaldo
 
         if not metas_arbusto:
             mejor_t: Optional[Tuple[int, Pos]] = None
@@ -573,7 +699,7 @@ class ControlBuenForrajeador:
         recientes_cerca = [
             lpos
             for lpos, paso_v in self._lobos_recientes.values()
-            if env.paso - paso_v <= 6 and _manhattan(lpos, env.pos) <= 6
+            if env.paso - paso_v <= 10 and _manhattan(lpos, env.pos) <= 8
         ]
         if recientes_cerca and env.terreno[px][py] != ARIDA and env.agua > 0 and env.comida > 0:
             return self._huir_posiciones(env, recientes_cerca)
@@ -776,9 +902,35 @@ def crear_control(nombre: str) -> Any:
         return ControlAzar()
     if nombre == "reactivo":
         return ControlReactivo()
+    if nombre == "cuesta_abajo":
+        return ControlCuestaAbajo()
     if nombre == "buen_forrajeador":
         return ControlBuenForrajeador()
     raise ValueError(f"Control desconocido: {nombre!r}. Disponibles: {', '.join(NOMBRES_CONTROLES)}")
+
+
+def _hay_rio_visible(env: EntornoPradera2) -> bool:
+    if env.dormido:
+        return False
+    px, py = env.pos
+    r = env.radio_vista()
+    for x in range(max(0, px - r), min(env.lado, px + r + 1)):
+        col = env.terreno[x]
+        for y in range(max(0, py - r), min(env.lado, py + r + 1)):
+            if col[y] == RIO:
+                return True
+    return False
+
+
+def _hay_baya_visible(env: EntornoPradera2) -> bool:
+    if env.dormido:
+        return False
+    px, py = env.pos
+    r = env.radio_vista()
+    for pos, arb in env.arbustos.items():
+        if abs(pos[0] - px) <= r and abs(pos[1] - py) <= r and arb.bayas(env.paso, env.reposicion) > 0:
+            return True
+    return False
 
 
 # --- Ejecución y resumen de controles ----------------------------------------
@@ -824,6 +976,11 @@ def ejecutar_vida_control(
         CASCADA_ENERGIA_SUBE_DORMIDA,
     ),
     microsuenos: bool = True,
+    relieve: bool = False,
+    rocas: bool = False,
+    coef_subida: float = RELIEVE_COEF_SUBIDA,
+    altura_colina: float = RELIEVE_ALTURA_COLINA,
+    n_hondonadas: Optional[int] = None,
 ) -> Dict[str, Any]:
     t_agua, t_hambre = _tasas_por_defecto(cuerpo, tasas_agua, tasas_hambre)
     env = EntornoPradera2(
@@ -836,17 +993,91 @@ def ejecutar_vida_control(
         tasas_energia_carencia=tasas_energia_carencia,
         tasas_energia_sube=tasas_energia_sube,
         microsuenos=microsuenos,
+        relieve=relieve,
+        rocas=rocas,
+        coef_subida=coef_subida,
+        altura_colina=altura_colina,
+        n_hondonadas=n_hondonadas,
     )
     env.reiniciar(semilla_mapa)
     ctrl = crear_control(nombre_control)
     ctrl.reiniciar(env)
     rng = random.Random(semilla_ctrl)
 
+    medir_descenso = nombre_control == "cuesta_abajo"
+    intentos_cuesta_abajo = 0
+    llegadas_agua_cuesta_abajo = 0
+    buscando_agua = False
+    pasos_sin_bajada = 0
+    pasos_descenso_activo = 0
+    atrapado_en_hondonada = False
+
     while not env.terminado:
+        if medir_descenso and not env.dormido:
+            rio_vis = _hay_rio_visible(env)
+            if rio_vis:
+                if buscando_agua:
+                    llegadas_agua_cuesta_abajo += 1
+                    buscando_agua = False
+                    pasos_sin_bajada = 0
+                    pasos_descenso_activo = 0
+                atrapado_en_hondonada = False
+            elif env.agua > ControlCuestaAbajo.UMBRAL_SED_BAJAR:
+                atrapado_en_hondonada = False
+            else:
+                sueno = _nivel_sueno(env)
+                baya_prioritaria = (
+                    env.comida < MAX_NECESIDAD
+                    and env.comida <= env.agua
+                    and _hay_baya_visible(env)
+                )
+                if (
+                    not buscando_agua
+                    and not atrapado_en_hondonada
+                    and env.agua <= ControlCuestaAbajo.UMBRAL_SED_BAJAR
+                    and sueno > ControlCuestaAbajo.UMBRAL_SUENO
+                    and not baya_prioritaria
+                ):
+                    intentos_cuesta_abajo += 1
+                    if _paso_cuesta_abajo_ventana(env, env.radio_vista()) is None:
+                        # Sin relieve o ya en un mínimo local seco: bajar no lleva al agua
+                        atrapado_en_hondonada = True
+                    else:
+                        buscando_agua = True
+                        pasos_sin_bajada = 0
+                        pasos_descenso_activo = 0
+
+        hay_bajada_antes = (
+            _paso_cuesta_abajo_ventana(env, env.radio_vista()) is not None
+            if (medir_descenso and buscando_agua and not env.dormido)
+            else False
+        )
         accion = ctrl.actuar(env, rng)
-        env.step(accion)
+        res = env.step(accion)
+
+        if medir_descenso and buscando_agua:
+            if res["bebio"] or _hay_rio_visible(env):
+                llegadas_agua_cuesta_abajo += 1
+                buscando_agua = False
+                pasos_sin_bajada = 0
+                pasos_descenso_activo = 0
+                atrapado_en_hondonada = False
+            elif not env.dormido:
+                pasos_descenso_activo += 1
+                if hay_bajada_antes:
+                    pasos_sin_bajada = 0
+                else:
+                    pasos_sin_bajada += 1
+                if pasos_sin_bajada >= PASOS_FONDO_SECO or pasos_descenso_activo >= 160:
+                    buscando_agua = False
+                    pasos_sin_bajada = 0
+                    pasos_descenso_activo = 0
+                    atrapado_en_hondonada = True
 
     llego_horizonte = env.causa_muerte is None and env.paso >= env.longitud
+    if medir_descenso and buscando_agua and llego_horizonte and pasos_descenso_activo < 40:
+        intentos_cuesta_abajo = max(0, intentos_cuesta_abajo - 1)
+
     salida: Dict[str, Any] = {
         "pasos": env.paso,
         "dias": round(env.paso / DURACION_DIA, 3),
@@ -859,6 +1090,9 @@ def ejecutar_vida_control(
     }
     if cuerpo == "cascada":
         salida["microsuenos_iniciados"] = int(env.registro.get("microsuenos_iniciados", 0))
+    if medir_descenso:
+        salida["intentos_cuesta_abajo"] = intentos_cuesta_abajo
+        salida["llegadas_agua_cuesta_abajo"] = llegadas_agua_cuesta_abajo
     return salida
 
 
@@ -883,6 +1117,11 @@ def medir_control(
         CASCADA_ENERGIA_SUBE_DORMIDA,
     ),
     microsuenos: bool = True,
+    relieve: bool = False,
+    rocas: bool = False,
+    coef_subida: float = RELIEVE_COEF_SUBIDA,
+    altura_colina: float = RELIEVE_ALTURA_COLINA,
+    n_hondonadas: Optional[int] = None,
 ) -> Dict[str, Any]:
     t_agua, t_hambre = _tasas_por_defecto(cuerpo, tasas_agua, tasas_hambre)
     t0 = time.perf_counter()
@@ -903,6 +1142,11 @@ def medir_control(
                 tasas_energia_carencia=tasas_energia_carencia,
                 tasas_energia_sube=tasas_energia_sube,
                 microsuenos=microsuenos,
+                relieve=relieve,
+                rocas=rocas,
+                coef_subida=coef_subida,
+                altura_colina=altura_colina,
+                n_hondonadas=n_hondonadas,
             )
         )
     dt = time.perf_counter() - t0
@@ -920,6 +1164,8 @@ def medir_control(
     res: Dict[str, Any] = {
         "control": nombre_control,
         "cuerpo": cuerpo,
+        "relieve": bool(relieve),
+        "rocas": bool(rocas),
         "semilla": int(semilla),
         "vidas": n,
         "horizonte": int(longitud),
@@ -943,6 +1189,12 @@ def medir_control(
     if cuerpo == "cascada":
         res["tasas_energia_carencia"] = list(tasas_energia_carencia)
         res["tasas_energia_sube"] = list(tasas_energia_sube)
+    if nombre_control == "cuesta_abajo":
+        tot_int = sum(int(e.get("intentos_cuesta_abajo", 0)) for e in episodios)
+        tot_lleg = sum(int(e.get("llegadas_agua_cuesta_abajo", 0)) for e in episodios)
+        res["intentos_cuesta_abajo"] = tot_int
+        res["llegadas_agua_cuesta_abajo"] = tot_lleg
+        res["pct_llega_agua_cuesta_abajo"] = round(100.0 * tot_lleg / max(1, tot_int), 2) if tot_int > 0 else 0.0
     return res
 
 
@@ -966,6 +1218,11 @@ def medir_todos(
         CASCADA_ENERGIA_SUBE_DORMIDA,
     ),
     microsuenos: bool = True,
+    relieve: bool = False,
+    rocas: bool = False,
+    coef_subida: float = RELIEVE_COEF_SUBIDA,
+    altura_colina: float = RELIEVE_ALTURA_COLINA,
+    n_hondonadas: Optional[int] = None,
 ) -> Dict[str, Any]:
     t_agua, t_hambre = _tasas_por_defecto(cuerpo, tasas_agua, tasas_hambre)
     resultados = {
@@ -982,17 +1239,28 @@ def medir_todos(
             tasas_energia_carencia=tasas_energia_carencia,
             tasas_energia_sube=tasas_energia_sube,
             microsuenos=microsuenos,
+            relieve=relieve,
+            rocas=rocas,
+            coef_subida=coef_subida,
+            altura_colina=altura_colina,
+            n_hondonadas=n_hondonadas,
         )
         for nombre in NOMBRES_CONTROLES
     }
     cfg: Dict[str, Any] = {
         "cuerpo": cuerpo,
+        "relieve": bool(relieve),
+        "rocas": bool(rocas),
         "n_lobos": int(n_lobos),
         "reposicion": int(reposicion),
         "longitud": int(longitud),
         "tasas_agua": list(t_agua),
         "tasas_hambre": list(t_hambre),
     }
+    if relieve:
+        cfg["coef_subida"] = float(coef_subida)
+        cfg["altura_colina"] = float(altura_colina)
+        cfg["n_hondonadas"] = n_hondonadas
     if cuerpo == "cascada":
         cfg["tasas_energia_carencia"] = list(tasas_energia_carencia)
         cfg["tasas_energia_sube"] = list(tasas_energia_sube)
@@ -1006,10 +1274,15 @@ def medir_todos(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Mide los cuatro controles y comprobaciones sin IdA en la pradera 2.")
+    parser = argparse.ArgumentParser(description="Mide los cinco controles y comprobaciones sin IdA en la pradera 2.")
     parser.add_argument("--semilla", type=int, required=True, help="Semilla base del lote.")
     parser.add_argument("--vidas", type=int, default=100, help="Número de vidas por control.")
     parser.add_argument("--cuerpo", type=str, default=CUERPO_DEFECTO, choices=list(CUERPOS_PRADERA2))
+    parser.add_argument("--relieve", action="store_true", help="Activa el relieve suave.")
+    parser.add_argument("--rocas", action="store_true", help="Activa los grupos de rocas intransitables.")
+    parser.add_argument("--coef-subida", type=float, default=RELIEVE_COEF_SUBIDA)
+    parser.add_argument("--altura-colina", type=float, default=RELIEVE_ALTURA_COLINA)
+    parser.add_argument("--n-hondonadas", type=int, default=-1, help="Fija el número de hondonadas secas (-1: 2 o 3).")
     parser.add_argument("--lobos", type=int, default=LOBOS_DEFECTO)
     parser.add_argument("--reposicion", type=int, default=REPOSICION_DEFECTO)
     parser.add_argument("--longitud", type=int, default=LONGITUD_DEFECTO)
@@ -1046,6 +1319,7 @@ def main() -> None:
     pe_b = [int(x) for x in args.tasas_energia_carencia.split(",")]
     pe_s = [int(x) for x in args.tasas_energia_sube.split(",")]
     assert len(pe_b) == 3 and len(pe_s) == 2
+    n_hond_arg: Optional[int] = None if args.n_hondonadas < 0 else int(args.n_hondonadas)
 
     if args.comprobaciones:
         resumen: Dict[str, Any] = {
@@ -1073,6 +1347,11 @@ def main() -> None:
             tasas_hambre=t_hambre,
             tasas_energia_carencia=(pe_b[0], pe_b[1], pe_b[2]),
             tasas_energia_sube=(pe_s[0], pe_s[1]),
+            relieve=args.relieve,
+            rocas=args.rocas,
+            coef_subida=args.coef_subida,
+            altura_colina=args.altura_colina,
+            n_hondonadas=n_hond_arg,
         )
     texto = json.dumps(resumen, indent=2, ensure_ascii=False)
     if args.salida:
