@@ -44,6 +44,7 @@ datos/evaluacion/*
 !datos/evaluacion/buscar_y_volver/
 !datos/evaluacion/s3_hipotesis/
 !datos/evaluacion/dormir_a_salvo/
+!datos/evaluacion/s3_diagnostico/
 .env
 bin/
 .mypy_cache/

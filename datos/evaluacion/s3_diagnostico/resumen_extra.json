@@ -1,0 +1,846 @@
+{
+ "S3_menos_base": {
+  "mordiscos": {
+   "total": {
+    "base": 322,
+    "S3": 411
+   },
+   "por_1000_pasos": {
+    "base": 0.33,
+    "S3": 0.459
+   },
+   "ic95_dif_por_1000_pasos": [
+    0.031,
+    0.23
+   ],
+   "ic95_dif_total": [
+    21.0,
+    155.0
+   ]
+  },
+  "encuentros": {
+   "total": {
+    "base": 1182,
+    "S3": 1373
+   },
+   "por_1000_pasos": {
+    "base": 1.211,
+    "S3": 1.533
+   },
+   "ic95_dif_por_1000_pasos": [
+    0.033,
+    0.624
+   ],
+   "ic95_dif_total": [
+    -51.0,
+    430.025
+   ]
+  },
+  "muertes_por_lobo": {
+   "total": {
+    "base": 76,
+    "S3": 110
+   },
+   "por_1000_pasos": {
+    "base": 0.078,
+    "S3": 0.123
+   },
+   "ic95_dif_por_1000_pasos": [
+    0.015,
+    0.076
+   ],
+   "ic95_dif_total": [
+    13.0,
+    55.0
+   ]
+  }
+ },
+ "cerca": {
+  "base": {
+   "core": [
+    3004.0,
+    0.0,
+    -189.0,
+    0.0,
+    0.0,
+    297.0
+   ],
+   "alimentarse": [
+    466.0,
+    -288.0,
+    -175.0,
+    315.0,
+    27.0,
+    57.0
+   ],
+   "recordar_comida": [
+    11.0,
+    -9.0,
+    -15.0,
+    10.0,
+    1.0,
+    0.0
+   ]
+  },
+  "S3": {
+   "alimentarse": [
+    253.0,
+    -99.0,
+    -151.0,
+    126.0,
+    27.0,
+    54.0
+   ],
+   "S3|recorrer": [
+    133.0,
+    32.0,
+    9.0,
+    33.0,
+    65.0,
+    32.0
+   ],
+   "S3|alejarse:lobo": [
+    121.0,
+    98.0,
+    70.0,
+    1.0,
+    99.0,
+    21.0
+   ],
+   "S3|ir:rio": [
+    84.0,
+    -27.0,
+    -42.0,
+    37.0,
+    10.0,
+    28.0
+   ],
+   "S3|dormir": [
+    67.0,
+    0.0,
+    -6.0,
+    0.0,
+    0.0,
+    31.0
+   ],
+   "S3|ir:arbusto_con_bayas": [
+    56.0,
+    -6.0,
+    -15.0,
+    14.0,
+    8.0,
+    25.0
+   ],
+   "S3|comer:rio": [
+    52.0,
+    0.0,
+    -14.0,
+    0.0,
+    0.0,
+    25.0
+   ],
+   "S3|esperar": [
+    39.0,
+    0.0,
+    -5.0,
+    0.0,
+    0.0,
+    19.0
+   ],
+   "S3|comer:arbusto_con_bayas": [
+    37.0,
+    0.0,
+    -7.0,
+    0.0,
+    0.0,
+    24.0
+   ],
+   "S3|ir:lobo": [
+    21.0,
+    -8.0,
+    -14.0,
+    10.0,
+    2.0,
+    9.0
+   ],
+   "S3|tocar:rio": [
+    11.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    8.0
+   ],
+   "S3|tocar:arbusto_con_bayas": [
+    9.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.0
+   ],
+   "core": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "S3|comer:lobo": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "recordar_comida": [
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "lejos": {
+  "base": {
+   "explorar": [
+    1337.0,
+    831.0,
+    253.0,
+    1084.0,
+    445.0,
+    2.0
+   ],
+   "refugiarse": [
+    435.0,
+    435.0,
+    0.0,
+    435.0,
+    30.0,
+    0.0
+   ],
+   "recordar_comida": [
+    409.0,
+    -101.0,
+    255.0,
+    154.0,
+    264.0,
+    0.0
+   ],
+   "alimentarse": [
+    195.0,
+    39.0,
+    52.0,
+    91.0,
+    132.0,
+    5.0
+   ],
+   "buscar_frontera": [
+    121.0,
+    79.0,
+    21.0,
+    100.0,
+    49.0,
+    0.0
+   ],
+   "buscar_recto": [
+    95.0,
+    65.0,
+    15.0,
+    80.0,
+    30.0,
+    1.0
+   ],
+   "core": [
+    78.0,
+    0.0,
+    0.0,
+    0.0,
+    64.0,
+    1.0
+   ],
+   "buscar_pista": [
+    7.0,
+    -1.0,
+    4.0,
+    3.0,
+    4.0,
+    0.0
+   ]
+  },
+  "S3": {
+   "S3|alejarse:lobo": [
+    604.0,
+    548.0,
+    28.0,
+    576.0,
+    265.0,
+    5.0
+   ],
+   "S3|recorrer": [
+    518.0,
+    248.0,
+    130.0,
+    378.0,
+    244.0,
+    4.0
+   ],
+   "S3|ir:arbusto_con_bayas": [
+    301.0,
+    -92.0,
+    189.0,
+    97.0,
+    178.0,
+    3.0
+   ],
+   "alimentarse": [
+    288.0,
+    -48.0,
+    117.0,
+    69.0,
+    210.0,
+    6.0
+   ],
+   "S3|ir:rio": [
+    281.0,
+    -105.0,
+    176.0,
+    71.0,
+    162.0,
+    0.0
+   ],
+   "refugiarse": [
+    261.0,
+    261.0,
+    0.0,
+    261.0,
+    12.0,
+    0.0
+   ],
+   "recordar_comida": [
+    172.0,
+    -22.0,
+    97.0,
+    75.0,
+    88.0,
+    0.0
+   ],
+   "S3|esperar": [
+    141.0,
+    0.0,
+    0.0,
+    0.0,
+    77.0,
+    0.0
+   ],
+   "S3|dormir": [
+    128.0,
+    0.0,
+    0.0,
+    0.0,
+    33.0,
+    31.0
+   ],
+   "S3|ir:lobo": [
+    98.0,
+    -63.0,
+    80.0,
+    17.0,
+    62.0,
+    0.0
+   ],
+   "buscar_frontera": [
+    80.0,
+    52.0,
+    14.0,
+    66.0,
+    35.0,
+    0.0
+   ],
+   "S3|comer:rio": [
+    61.0,
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    1.0
+   ],
+   "buscar_recto": [
+    56.0,
+    30.0,
+    13.0,
+    43.0,
+    19.0,
+    0.0
+   ],
+   "S3|comer:arbusto_con_bayas": [
+    34.0,
+    0.0,
+    0.0,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "buscar_pista": [
+    20.0,
+    -8.0,
+    14.0,
+    6.0,
+    15.0,
+    0.0
+   ],
+   "S3|tocar:rio": [
+    16.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    0.0
+   ],
+   "explorar": [
+    4.0,
+    4.0,
+    0.0,
+    4.0,
+    4.0,
+    0.0
+   ],
+   "S3|tocar:arbusto_con_bayas": [
+    3.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0
+   ]
+  }
+ },
+ "cerca_por_distancia": {
+  "base": {
+   "1": 270,
+   "6": 667,
+   "7": 304,
+   "8": 57
+  },
+  "S3": {
+   "1": 59,
+   "6": 119,
+   "7": 52,
+   "8": 45
+  }
+ },
+ "ic95_dif_mordiscos_tras_susto_S3_menos_explorar": [
+  12.381,
+  25.685
+ ],
+ "legado": {
+  "1-5": {
+   "limpio": {
+    "cadena_%_de_latidos": {
+     "valor": 36.173,
+     "ic": [
+      35.021,
+      37.17
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 44.672,
+     "ic": [
+      43.199,
+      45.968
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.596,
+     "ic": [
+      0.46,
+      0.762
+     ]
+    },
+    "actos_%": {
+     "recorrer": 32.9,
+     "ir:rio": 18.0,
+     "ir:arbusto_con_bayas": 17.7,
+     "alejarse:lobo": 9.0,
+     "dormir": 7.5,
+     "esperar": 5.2,
+     "ir:lobo": 3.3,
+     "comer:rio": 2.5,
+     "comer:arbusto_con_bayas": 2.2,
+     "tocar:rio": 1.0
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.13,
+     "ir:rio": 0.12,
+     "ir:arbusto_con_bayas": 0.11,
+     "alejarse:lobo": 0.08,
+     "dormir": 0.11,
+     "esperar": 0.12,
+     "ir:lobo": 0.05,
+     "comer:rio": 0.11,
+     "comer:arbusto_con_bayas": 0.1,
+     "tocar:rio": 0.06
+    }
+   },
+   "veneno": {
+    "cadena_%_de_latidos": {
+     "valor": 34.73,
+     "ic": [
+      33.394,
+      35.949
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 43.109,
+     "ic": [
+      41.387,
+      44.69
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.894,
+     "ic": [
+      0.716,
+      1.12
+     ]
+    },
+    "actos_%": {
+     "recorrer": 54.4,
+     "alejarse:lobo": 28.1,
+     "dormir": 7.6,
+     "esperar": 5.3,
+     "comer:rio": 1.8,
+     "ir:arbusto_con_bayas": 1.5,
+     "comer:arbusto_con_bayas": 1.3,
+     "ir:rio": 0.0
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.77,
+     "alejarse:lobo": 0.23,
+     "dormir": 0.3,
+     "esperar": 0.82,
+     "comer:rio": 0.2,
+     "ir:arbusto_con_bayas": 0.01,
+     "comer:arbusto_con_bayas": 0.18,
+     "ir:rio": 0.0
+    }
+   },
+   "dif_pasos": [
+    -803.5,
+    [
+     -1385.35,
+     -226.274
+    ]
+   ]
+  },
+  "6-10": {
+   "limpio": {
+    "cadena_%_de_latidos": {
+     "valor": 36.706,
+     "ic": [
+      35.747,
+      37.606
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 44.877,
+     "ic": [
+      43.683,
+      46.007
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.484,
+     "ic": [
+      0.352,
+      0.648
+     ]
+    },
+    "actos_%": {
+     "recorrer": 32.7,
+     "ir:rio": 18.0,
+     "ir:arbusto_con_bayas": 16.2,
+     "alejarse:lobo": 11.5,
+     "dormir": 7.5,
+     "esperar": 5.5,
+     "comer:rio": 2.8,
+     "comer:arbusto_con_bayas": 2.4,
+     "ir:lobo": 1.6,
+     "tocar:rio": 1.1
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.22,
+     "ir:rio": 0.19,
+     "ir:arbusto_con_bayas": 0.17,
+     "alejarse:lobo": 0.16,
+     "dormir": 0.18,
+     "esperar": 0.19,
+     "comer:rio": 0.17,
+     "comer:arbusto_con_bayas": 0.15,
+     "ir:lobo": 0.08,
+     "tocar:rio": 0.11
+    }
+   },
+   "veneno": {
+    "cadena_%_de_latidos": {
+     "valor": 35.824,
+     "ic": [
+      34.525,
+      37.146
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 44.259,
+     "ic": [
+      42.649,
+      45.934
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.727,
+     "ic": [
+      0.595,
+      0.87
+     ]
+    },
+    "actos_%": {
+     "recorrer": 51.2,
+     "alejarse:lobo": 27.4,
+     "dormir": 8.0,
+     "esperar": 4.7,
+     "ir:arbusto_con_bayas": 3.3,
+     "comer:rio": 2.2,
+     "comer:arbusto_con_bayas": 1.7,
+     "ir:rio": 1.4,
+     "tocar:rio": 0.0
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.69,
+     "alejarse:lobo": 0.26,
+     "dormir": 0.4,
+     "esperar": 0.73,
+     "ir:arbusto_con_bayas": 0.03,
+     "comer:rio": 0.24,
+     "comer:arbusto_con_bayas": 0.21,
+     "ir:rio": 0.01,
+     "tocar:rio": 0.0
+    }
+   },
+   "dif_pasos": [
+    -468.1,
+    [
+     -985.292,
+     24.678
+    ]
+   ]
+  },
+  "11-15": {
+   "limpio": {
+    "cadena_%_de_latidos": {
+     "valor": 36.979,
+     "ic": [
+      36.054,
+      37.916
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 45.129,
+     "ic": [
+      43.966,
+      46.291
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.464,
+     "ic": [
+      0.345,
+      0.617
+     ]
+    },
+    "actos_%": {
+     "recorrer": 32.0,
+     "ir:rio": 17.9,
+     "ir:arbusto_con_bayas": 17.6,
+     "alejarse:lobo": 9.8,
+     "dormir": 7.4,
+     "esperar": 5.4,
+     "comer:rio": 2.8,
+     "comer:arbusto_con_bayas": 2.6,
+     "ir:lobo": 2.1,
+     "tocar:rio": 1.4
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.24,
+     "ir:rio": 0.2,
+     "ir:arbusto_con_bayas": 0.19,
+     "alejarse:lobo": 0.17,
+     "dormir": 0.2,
+     "esperar": 0.2,
+     "comer:rio": 0.17,
+     "comer:arbusto_con_bayas": 0.16,
+     "ir:lobo": 0.09,
+     "tocar:rio": 0.11
+    }
+   },
+   "veneno": {
+    "cadena_%_de_latidos": {
+     "valor": 34.457,
+     "ic": [
+      33.358,
+      35.446
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 42.695,
+     "ic": [
+      41.253,
+      44.029
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.666,
+     "ic": [
+      0.553,
+      0.801
+     ]
+    },
+    "actos_%": {
+     "recorrer": 48.8,
+     "alejarse:lobo": 28.3,
+     "dormir": 8.0,
+     "esperar": 4.9,
+     "ir:arbusto_con_bayas": 4.7,
+     "comer:rio": 2.3,
+     "comer:arbusto_con_bayas": 1.7,
+     "ir:rio": 1.2,
+     "tocar:arbusto_con_bayas": 0.0
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.64,
+     "alejarse:lobo": 0.29,
+     "dormir": 0.47,
+     "esperar": 0.65,
+     "ir:arbusto_con_bayas": 0.05,
+     "comer:rio": 0.25,
+     "comer:arbusto_con_bayas": 0.23,
+     "ir:rio": 0.02,
+     "tocar:arbusto_con_bayas": 0.0
+    }
+   },
+   "dif_pasos": [
+    -503.2,
+    [
+     -991.822,
+     -11.656
+    ]
+   ]
+  },
+  "todas": {
+   "limpio": {
+    "cadena_%_de_latidos": {
+     "valor": 36.631,
+     "ic": [
+      36.076,
+      37.162
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 44.899,
+     "ic": [
+      44.218,
+      45.542
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.513,
+     "ic": [
+      0.423,
+      0.616
+     ]
+    },
+    "actos_%": {
+     "recorrer": 32.5,
+     "ir:rio": 18.0,
+     "ir:arbusto_con_bayas": 17.2,
+     "alejarse:lobo": 10.1,
+     "dormir": 7.5,
+     "esperar": 5.4,
+     "comer:rio": 2.7,
+     "comer:arbusto_con_bayas": 2.4,
+     "ir:lobo": 2.3,
+     "tocar:rio": 1.2
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.19,
+     "ir:rio": 0.17,
+     "ir:arbusto_con_bayas": 0.16,
+     "alejarse:lobo": 0.14,
+     "dormir": 0.16,
+     "esperar": 0.17,
+     "comer:rio": 0.15,
+     "comer:arbusto_con_bayas": 0.14,
+     "ir:lobo": 0.07,
+     "tocar:rio": 0.09
+    }
+   },
+   "veneno": {
+    "cadena_%_de_latidos": {
+     "valor": 35.018,
+     "ic": [
+      34.311,
+      35.721
+     ]
+    },
+    "S3_%_de_latidos": {
+     "valor": 43.366,
+     "ic": [
+      42.481,
+      44.27
+     ]
+    },
+    "mordiscos_por_1000_pasos": {
+     "valor": 0.753,
+     "ic": [
+      0.684,
+      0.825
+     ]
+    },
+    "actos_%": {
+     "recorrer": 51.3,
+     "alejarse:lobo": 27.9,
+     "dormir": 7.9,
+     "esperar": 5.0,
+     "ir:arbusto_con_bayas": 3.3,
+     "comer:rio": 2.1,
+     "comer:arbusto_con_bayas": 1.6,
+     "ir:rio": 0.9,
+     "tocar:rio": 0.0,
+     "tocar:arbusto_con_bayas": 0.0
+    },
+    "sesgos_al_morir": {
+     "recorrer": 0.7,
+     "alejarse:lobo": 0.26,
+     "dormir": 0.39,
+     "esperar": 0.74,
+     "ir:arbusto_con_bayas": 0.03,
+     "comer:rio": 0.23,
+     "comer:arbusto_con_bayas": 0.21,
+     "ir:rio": 0.01,
+     "tocar:rio": 0.0,
+     "tocar:arbusto_con_bayas": 0.0
+    }
+   },
+   "dif_pasos": [
+    -591.6,
+    [
+     -903.842,
+     -276.153
+    ]
+   ]
+  }
+ }
+}
