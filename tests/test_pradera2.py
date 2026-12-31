@@ -17,6 +17,7 @@ from ida.mundos.pradera import MundoPradera
 from ida.mundos.pradera2 import EntornoPradera2, MundoPradera2, PERFIL_PRADERA2, PERFIL_PRADERA2_CASCADA
 from herramientas.pradera2.controles import (
     NOMBRES_CONTROLES,
+    ControlCuestaAbajo,
     ControlReactivo,
     crear_control,
     ejecutar_vida_control,
@@ -24,6 +25,7 @@ from herramientas.pradera2.controles import (
 )
 from ida.mundos.pradera2.entorno import (
     ACCIONES,
+    ARIDA,
     CASCADA_DESCANSO_DORMIDA,
     CASCADA_DESCANSO_MOV,
     CASCADA_DESCANSO_REPOSO,
@@ -56,6 +58,10 @@ from ida.mundos.pradera2.entorno import (
     PROB_MICROSUENO_MAX,
     PROB_MICROSUENO_MIN,
     RIO,
+    ROCA,
+    ROCAS_FRAC_MAX,
+    ROCAS_FRAC_MIN,
+    VADO,
     Arbusto,
     Lobo,
 )
@@ -930,4 +936,242 @@ def test_cascada_punto5_percepcion_separada_energia_descanso_y_perfil() -> None:
     assert obs.vitales["descanso"] != obs.vitales["energia"]
     assert "descanso" in ef.delta and ef.delta["descanso"] < 0
     assert "energia" not in ef.delta
+
+
+# --- 6. Encargo 97: relieve y rocas en la pradera 2 --------------------------
+
+HASHES_ORIGIN_MAIN_ENCARGO97 = {
+    "simple": {
+        31: "74d60b15c23b7a6fd9eede18c01c12507b6f920bef5a9dd26227a93120fb9610",
+        32: "88f15a9065c2fd9efcea93586a6eb58bdc7f2587590ea8aa6a59a11793711412",
+        33: "68b9d802ab6a497107dc160a58af4dd820052d2e38a0825d5d5aec5080217144",
+    },
+    "cascada": {
+        31: "7b4090705e309e476e8bf35a7c26fab8892cc968f2a5167eb458db3167be18d7",
+        32: "0035110d15cf9b1d2da4d22496e7c221eb3d4627b57cc3dcb1fde908f34c7603",
+        33: "a6e12a3282c91623e829aca571b75e15e9b2449b2f288e5cbde0836006ccd7ad",
+    },
+}
+
+
+@pytest.mark.parametrize("cuerpo", ["simple", "cascada"])
+@pytest.mark.parametrize("semilla", [31, 32, 33])
+def test_pradera2_relieve_y_rocas_apagados_identico_origin_main(cuerpo: str, semilla: int) -> None:
+    """Con relieve=False y rocas=False (por defecto), trazas idénticas a origin/main con los dos cuerpos."""
+    m = MundoPradera2(cuerpo=cuerpo)
+    assert m.relieve is False and m.rocas is False
+    m.reiniciar(semilla)
+    rng = random.Random(semilla * 1009 + 7)
+    tr = []
+    for _ in range(6500):
+        if m.terminado():
+            break
+        obs = m.observar()
+        m.ejecutar_primitivas([rng.choice(ACCIONES)])
+        e = m.env
+        tr.append(
+            (
+                e.paso,
+                e.pos,
+                e.comida,
+                e.agua,
+                e.energia,
+                e.descanso,
+                e.salud,
+                e.dormido,
+                sorted((obs.cuerpo or {}).keys()),
+            )
+        )
+    huella = hashlib.sha256(
+        json.dumps({"tr": tr, "d": m.diagnostico(), "p": m.puntuacion()}, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    assert huella == HASHES_ORIGIN_MAIN_ENCARGO97[cuerpo][semilla]
+
+
+def test_relieve_y_rocas_generador_aparte_conserva_rio_bayas_y_lobos() -> None:
+    """Río, vados, manchas de bayas, nacimiento de IdA y lobos quedan exactamente en el mismo sitio con y sin relieve/rocas."""
+    for s in (41, 42, 43, 44):
+        e_base = EntornoPradera2(cuerpo="cascada", relieve=False, rocas=False)
+        e_rel = EntornoPradera2(cuerpo="cascada", relieve=True, rocas=False)
+        e_roc = EntornoPradera2(cuerpo="cascada", relieve=False, rocas=True)
+        e_ambos = EntornoPradera2(cuerpo="cascada", relieve=True, rocas=True)
+        for e in (e_base, e_rel, e_roc, e_ambos):
+            e.reiniciar(s)
+
+        for e in (e_rel, e_roc, e_ambos):
+            assert e.pos == e_base.pos
+            assert [(lb.id, lb.pos, lb.centro) for lb in e.lobos] == [(lb.id, lb.pos, lb.centro) for lb in e_base.lobos]
+            assert sorted(e.arbustos.keys()) == sorted(e_base.arbustos.keys())
+            for x in range(e.lado):
+                for y in range(e.lado):
+                    if (x, y) not in e.rocas_pos:
+                        assert e.terreno[x][y] == e_base.terreno[x][y]
+                    else:
+                        assert e_base.terreno[x][y] in (LLANURA, ARIDA)
+
+        # Además, relieve y rocas usan generadores independientes entre sí
+        assert e_rel.altura == e_ambos.altura
+        assert e_roc.rocas_pos == e_ambos.rocas_pos
+
+
+def test_relieve_punto1_rio_mas_bajo_hondonadas_y_pendientes() -> None:
+    """Punto 1: río y vados en lo más bajo (0.0), 2 o 3 hondonadas secas por mapa y pendientes habituales de 0 a 0,2."""
+    for s in range(50, 56):
+        env = EntornoPradera2(cuerpo="cascada", relieve=True)
+        env.reiniciar(s)
+        assert 2 <= len(env.hondonadas_secas) <= 3
+        pendientes = []
+        for x in range(env.lado):
+            for y in range(env.lado):
+                h = env.altura[x][y]
+                if env.terreno[x][y] in (RIO, VADO):
+                    assert h == 0.0
+                else:
+                    assert h > 0.0
+                for dx, dy in ((1, 0), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if nx < env.lado and ny < env.lado:
+                        pendientes.append(abs(env.altura[nx][ny] - h))
+        pendientes.sort()
+        p95 = pendientes[int(0.95 * len(pendientes))]
+        assert 0.02 <= (sum(pendientes) / len(pendientes)) <= 0.12
+        assert p95 <= 0.22
+
+
+def test_relieve_punto2_coste_subir_bajar_suelo_reposo_y_no_descanso() -> None:
+    """Punto 2: subir multiplica agua y comida por 1 + c·i (con máximo 3); bajar por 0,5 como mínimo y nunca menos que en
+    reposo; no afecta al gasto de descanso."""
+    # 1a) Con c = 10 y subida del 10 % (i = +0.10): factor = 2.0 -> agua mov (60) baja 1 en 30 pasos; descanso sigue en 20 pasos
+    env_up = _entorno_cascada_limpio(microsuenos=False)
+    env_up.relieve = True
+    env_up.coef_subida = 10.0
+    env_up.altura = [[0.10 * x for _ in range(LADO_MAPA)] for x in range(LADO_MAPA)]
+    env_up.pos = (10, 48)
+    for k in range(1, 31):
+        res = env_up.step("move_right")
+        assert res["avance"] is True
+        if k == 19:
+            assert env_up.descanso == 9
+        elif k == 20:
+            assert env_up.descanso == 8
+        if k == 29:
+            assert env_up.agua == 9
+    assert env_up.agua == 8
+
+    # 1b) Con el coeficiente calibrado por defecto (c = 6.0) y subida de i = +1/6: factor = 2.0 -> 30 pasos exactos
+    env_cal = _entorno_cascada_limpio(microsuenos=False)
+    env_cal.relieve = True
+    env_cal.altura = [[(x / 6.0) for _ in range(LADO_MAPA)] for x in range(LADO_MAPA)]
+    env_cal.pos = (10, 48)
+    for _ in range(29):
+        env_cal.step("move_right")
+    assert env_cal.agua == 9
+    env_cal.step("move_right")
+    assert env_cal.agua == 8
+
+    # 2) Subida fuerte (i = +0.40): factor saturado al máximo 3.0 -> agua mov (60) baja 1 en 20 pasos exactos
+    env_tope = _entorno_cascada_limpio(microsuenos=False)
+    env_tope.relieve = True
+    env_tope.altura = [[0.40 * x for _ in range(LADO_MAPA)] for x in range(LADO_MAPA)]
+    env_tope.pos = (10, 48)
+    for _ in range(19):
+        env_tope.step("move_right")
+    assert env_tope.agua == 9
+    env_tope.step("move_right")
+    assert env_tope.agua == 8
+
+    # 3) Bajada fuerte (i = -0.15): factor mínimo 0.5, pero NUNCA menos que en reposo.
+    # En cascada: agua reposo = 120 (0.5 * 1/60 = 1/120 -> 120 pasos) y comida reposo = 195 (0.5 * 1/98 = 1/196 < 1/195 ->
+    # aplica suelo de reposo y baja exactamente en el paso 195, NO en el 196).
+    env_down = _entorno_cascada_limpio(microsuenos=False)
+    env_down.relieve = True
+    env_down.altura = [[50.0 - 0.15 * x for _ in range(LADO_MAPA)] for x in range(LADO_MAPA)]
+    for i in range(1, 196):
+        env_down.pos = (20, 48)
+        env_down.descanso = 9
+        res = env_down.step("move_right")   # pasa de x=20 a x=21 (pendiente -0.15)
+        assert res["avance"] is True
+        if i == 119:
+            assert env_down.agua == 9
+        elif i == 120:
+            assert env_down.agua == 8
+        if i == 194:
+            assert env_down.comida == 9
+    assert env_down.comida == 8
+
+
+def test_relieve_punto3_percepcion_solo_diferencias_en_datos_lugar() -> None:
+    """Punto 3: percibe solo la diferencia de altura entre su casilla y las visibles (en datos['desnivel'] del lugar y
+    cuerpo['desniveles']), nunca la altura absoluta ni dónde está lo más bajo."""
+    m1 = MundoPradera2(cuerpo="cascada", relieve=True)
+    m2 = MundoPradera2(cuerpo="cascada", relieve=True)
+    m1.reiniciar(31)
+    m2.reiniciar(31)
+    # Sumar una constante arbitraria (+123.45) a todas las alturas de m2: la observación debe ser idéntica
+    for x in range(m2.env.lado):
+        for y in range(m2.env.lado):
+            m2.env.altura[x][y] += 123.45
+
+    obs1 = m1.observar()
+    obs2 = m2.observar()
+    assert obs1 == obs2
+
+    lugares = [e for e in obs1.entidades if e.clase == "suelo"]
+    assert lugares
+    for lug in lugares:
+        assert "desnivel" in lug.datos
+        assert isinstance(lug.datos["desnivel"], float)
+
+    desniveles = (obs1.cuerpo or {}).get("desniveles")
+    assert isinstance(desniveles, dict) and desniveles[(0, 0)] == 0.0
+    assert len(desniveles) <= (2 * m1.env.radio_vista() + 1) ** 2
+
+
+def test_rocas_punto4_proporcion_bloqueo_vista_sin_refugio_y_conectividad() -> None:
+    """Punto 4: rocas entre 3 y 5 % de llanura + árida, intransitables para IdA y lobos, no tapan vista ni dan refugio, y
+    no aíslan ninguna zona transitable."""
+    for s in range(60, 72):
+        env = EntornoPradera2(cuerpo="cascada", rocas=True)
+        env.reiniciar(s)
+        frac = len(env.rocas_pos) / env._total_llanura_arida_base
+        assert ROCAS_FRAC_MIN <= frac <= ROCAS_FRAC_MAX
+        assert env.comprobar_conectividad_transitable() is True
+        for rx, ry in env.rocas_pos:
+            assert env.es_transitable((rx, ry)) is False
+            assert env._puede_pisar_lobo((rx, ry)) is False
+
+    # Comprobar bloqueo físico para IdA y lobo, visibilidad a través de roca y ausencia de refugio
+    env_p = _entorno_cascada_limpio(microsuenos=False)
+    env_p.rocas = True
+    env_p.terreno[49][48] = ROCA
+    env_p.rocas_pos = {(49, 48)}
+    arb = Arbusto(id="arb_detras", pos=(50, 48), mancha_id=0, bayas_ref=3, paso_ref=0)
+    env_p.arbustos[arb.pos] = arb
+    lobo = Lobo(id="lobo_1", pos=(51, 48), centro=(51, 48))
+    env_p.lobos = [lobo]
+    env_p._lobos_por_pos = {lobo.pos: lobo}
+
+    # IdA en (48, 48) intenta entrar en la roca (49, 48): no avanza; el arbusto detrás (50, 48) sigue visible;
+    # el lobo en (51, 48) ve a IdA a través de la roca, inicia persecución y tampoco puede pisar (49, 48).
+    res = env_p.step("move_right")
+    assert res["avance"] is False and env_p.pos == (48, 48)
+    assert "arb_detras" in env_p._arbustos_visibles_ids()
+    assert lobo.persiguiendo is True
+    assert lobo.pos != (49, 48)
+
+
+def test_control_cuesta_abajo_sin_memoria_y_determinista() -> None:
+    ctrl = ControlCuestaAbajo()
+    env = EntornoPradera2(cuerpo="cascada", relieve=True, rocas=True)
+    env.reiniciar(31)
+    ctrl.reiniciar(env)
+    assert ctrl.__dict__ == {}
+    _ = ctrl.actuar(env, random.Random(7))
+    assert ctrl.__dict__ == {}
+
+    a = ejecutar_vida_control("cuesta_abajo", 4101, 4102, longitud=500, cuerpo="cascada", relieve=True, rocas=True)
+    b = ejecutar_vida_control("cuesta_abajo", 4101, 4102, longitud=500, cuerpo="cascada", relieve=True, rocas=True)
+    assert a == b
+    assert "intentos_cuesta_abajo" in a and "llegadas_agua_cuesta_abajo" in a
+
 
