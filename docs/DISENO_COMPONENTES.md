@@ -427,6 +427,24 @@ Dormir donde se acaba de ver un peligro sale caro: la amenaza sigue cerca y dorm
 
 `cansancio_de_descanso`: el cansancio y el sueño ineludible del soma salen solo del descanso, no del mínimo entre energía y descanso. Es para un cuerpo cuya energía no se recupera durmiendo. Solo cambia `Soma.cansancio` y `Soma.sueño_ineludible`: la necesidad «cansancio» la declara el Perfil del mundo, y al despertar el Core sigue pidiendo también energía. Con pruebas y sin medir.
 
+### D27. El riesgo del sitio (encargo 99, 31/12/2026)
+
+Un peligro que se mueve no aparece igual en todos los suelos. El susto (D26) dice dónde estuvo la última vez; el riesgo del sitio, en qué clase de suelo suele estar. Un interruptor en `Perfil`, `riesgo_del_sitio`, apagado por defecto; apagado, no cambia nada.
+
+- **Las cuentas.** Una sección nueva de la Memoria, «riesgo» (`ida/nucleo/memoria/riesgo.py`). En cada latido despierto cuenta, por clase de suelo, las casillas vistas a 3 o menos en cada eje y las ocupadas por algo que la memoria tiene por peligroso (`Memoria.peligrosa`). **Dueño: `Supervivencia` (S1 · Interpretar)**, el único que la escribe; leerla es libre (D7).
+- **Cuánto riesgo** (la pregunta de S2). `Riesgo.riesgo(clase)` = (k + 10) / (E + 10): k, las veces que lo peligroso estaba en ese suelo; E, las que habría si el suelo no importara. 1 es lo normal. El de un sitio es la media del de sus casillas.
+- **Con cuánta prueba** (la pregunta de S3). `Riesgo.prueba(clase)` = E / (E + 10), de 0 a 1. Se lee aparte. Con poca prueba, el riesgo se queda cerca de 1.
+- **Un suelo mejor** es el que tiene la mitad de riesgo o menos que el sitio; si el sitio es peor de lo normal, la mitad de lo normal (decidido por el autor, 31/12/2026: es lo que hacía el prototipo). Así, un suelo solo menos malo que uno muy malo no atrae.
+- **Herencia.** Pasan las cuentas, a la mitad en cada generación. Son de clases, nunca de posiciones.
+- **Huir.** Entre salidas casi igual de seguras (hasta 0,1 de diferencia de peligro), toma la que lleva al suelo mejor más cercano, visto a 40 pasos o menos.
+- **Refugiarse.** Si se acostaría aquí, antes va a un suelo así, con cansancio < 0,85. Se mantienen D24 y D26: apartarse de un susto va primero y, con hogar, solo duerme en él.
+- **S3 no se acuesta tras un susto (arreglo del encargo 96).** Va con `dormir_a_salvo` (D26), no con este interruptor: `Hipotesis` no puede elegir dormir mientras `Susto.quita_el_sueño`. Con pruebas y sin medir. S3 aún no usa el riesgo.
+- **El espacio es del cuerpo (D10):** `Cuerpo.ir_a_lo_visto` admite un tope de pasos y puede exigir que el destino se pise sin peligro. Un cuerpo sin mapa no cuenta nada y no cambia de conducta.
+- **Más de una sección por dueño.** `Componente.secciones_memoria` devuelve todas las de un dueño; por defecto, la de `seccion_memoria`.
+- **Rasgo del arquetipo que lo modula:** ninguno.
+- **Referente:** el paisaje del miedo: los animales reparten su tiempo entre terrenos según el riesgo de depredación aprendido (Laundré, Hernández y Altendorf, 2001, *Canadian Journal of Zoology* 79, 1401–1409).
+- **Sobriedad (D18).** Ningún Componente ni estrategia nuevos: se amplían `Supervivencia`, `Huir`, `Refugiarse` e `Hipotesis`. Constantes nuevas, con los valores del encargo: `RADIO` (3), `PREVIO` (10), `MITAD` (0,5), `PASOS` (40), `HERENCIA` (0,5) y `CASI_IGUAL` (0,1).
+
 ## 4. Riesgos
 
 | Riesgo | Dónde | Mitigación |
@@ -582,3 +600,4 @@ Los `docs/*_PROGRESO.md` citados abajo se retiraron al cerrar la fase A; siguen 
 | 29/12/2026 | D24 | **Buscar y volver en el núcleo actual.** Cuatro interruptores de `Perfil`, apagados por defecto: `volver_a_lo_visto`, `buscar_siempre`, `no_acostarse_con_necesidad` y `formas_de_buscar` (tres estrategias de S2 y la sección «pistas»). Pendiente de la aprobación del autor en su PR | Encargo 88, a partir de los prototipos de A1 |
 | 30/12/2026 | D25 | **S3 prueba cadenas de actos en el núcleo actual.** `Perfil.probar_hipotesis`, apagado por defecto: `Hipotesis` (S3 · Actuar) decide cuando no hay nada sabido que hacer y no suelta la cadena que progresa; `ValorActos` aprende también de las estrategias. Pendiente de la aprobación del autor en su PR | Encargo 90, a partir de los prototipos de A1 |
 | 30/12/2026 | D26 | **Dormir a salvo.** `Perfil.dormir_a_salvo`, apagado por defecto: `Supervivencia` recuerda el último susto y `Refugiarse` se acuesta antes si está a salvo, se aparta de aquel sitio y no duerme tras un susto reciente. `Perfil.cansancio_de_descanso`, también apagado: el cansancio sale solo del descanso. Pendiente de la aprobación del autor en su PR | Encargo 93, a partir de los prototipos de A1 |
+| 31/12/2026 | D27 | **El riesgo del sitio.** `Perfil.riesgo_del_sitio`, apagado por defecto: `Supervivencia` cuenta en qué clases de suelo está lo peligroso, y `Huir` y `Refugiarse` van hacia el suelo cercano con mucho menos riesgo. Con D26, `Hipotesis` no elige dormir tras un susto reciente. Pendiente de la aprobación del autor en su PR | Encargo 99, a partir de los prototipos de A1 |

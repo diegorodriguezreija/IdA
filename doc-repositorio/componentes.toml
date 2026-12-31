@@ -231,7 +231,7 @@ destino = "S1.Interpretar"
 hoy = "S1.Interpretar"
 decision = "previo"
 aprende = true
-nota = "ida/s1/interpretar/supervivencia.py; con Perfil.dormir_a_salvo (D26), apagado en todos los mundos, es además el dueño de la sección «susto» de la Memoria (ida/nucleo/memoria/susto.py): cuándo y dónde percibió por última vez algo que cree peligroso. Es de esta vida y no se hereda; la leen Refugiarse, el Core (sueño ineludible) e Hipotesis"
+nota = "ida/s1/interpretar/supervivencia.py; con Perfil.dormir_a_salvo (D26), apagado en todos los mundos, es además el dueño de la sección «susto» de la Memoria (ida/nucleo/memoria/susto.py): cuándo y dónde percibió por última vez algo que cree peligroso. Es de esta vida y no se hereda; la leen Refugiarse, el Core (sueño ineludible) e Hipotesis. Con Perfil.riesgo_del_sitio (D27), también apagado, es el dueño de la sección «riesgo» (ida/nucleo/memoria/riesgo.py): cuántas veces estaba lo peligroso en cada clase de suelo; se hereda a la mitad y la leen Huir y Refugiarse"
 analogo = { es = "Evaluación de la amenaza por cercanía y número (amígdala y sustancia gris periacueductal, distancias de defensa), modulada por el temperamento", en = "Threat appraisal by closeness and number (amygdala and periaqueductal grey, defence distances), modulated by temperament" }
 descripcion = { es = "Calcula cuánto peligro supone cada objeto según lo cerca que está y cuántos hay; el carácter (neuroticismo) cambia la sensibilidad.", en = "Works out how dangerous each object is from how close it is and how many there are; character (neuroticism) changes the sensitivity." }
 

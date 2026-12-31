@@ -172,6 +172,12 @@ class Componente:
         pass
 
     # Memoria (D7): la sección de la que es dueño, como (nombre, sección), o None. El Organismo la registra al montarlo.
+    def secciones_memoria(self, perfil: Perfil) -> List[Tuple[str, Any]]:
+        """Memoria (D7): todas las secciones de las que es dueño. Por defecto, la de ``seccion_memoria``; solo la redefine
+        quien es dueño de más de una (D27)."""
+        declarada = self.seccion_memoria(perfil)
+        return [declarada] if declarada is not None else []
+
     def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
         return None
 

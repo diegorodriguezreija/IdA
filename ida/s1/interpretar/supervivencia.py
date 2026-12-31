@@ -3,6 +3,8 @@
 from typing import Any, Dict, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.riesgo import SECCION as SECCION_RIESGO
+from ida.nucleo.memoria.riesgo import Riesgo
 from ida.nucleo.memoria.susto import SECCION, Susto
 from ida.nucleo.mundo import Perfil
 from ida.nucleo.pieza import Pieza, acotar
@@ -43,7 +45,10 @@ class Supervivencia(Componente):
     no un sí o no, y la sensibilidad depende del carácter (neuroticismo).
 
     D26 (``Perfil.dormir_a_salvo``): es además el dueño de la sección «susto» de la Memoria: cuándo y dónde percibió por última
-    vez, despierto, algo que la memoria tiene por peligroso. Sin el interruptor la sección no existe y no anota nada."""
+    vez, despierto, algo que la memoria tiene por peligroso. Sin el interruptor la sección no existe y no anota nada.
+
+    D27 (``Perfil.riesgo_del_sitio``): y de la sección «riesgo»: en qué clases de suelo está lo peligroso. Cada latido
+    despierto cuenta las casillas vistas cerca (``Cuerpo.entorno_visto``) y las que ocupa algo que cree peligroso."""
 
     tipo = "Supervivencia"
     entradas = ("Objeto", "Interocepcion")
@@ -51,15 +56,26 @@ class Supervivencia(Componente):
     def seccion_memoria(self, perfil: Perfil) -> Optional[Tuple[str, Any]]:
         return (SECCION, Susto()) if perfil.dormir_a_salvo else None
 
+    def secciones_memoria(self, perfil: Perfil) -> List[Tuple[str, Any]]:
+        return super().secciones_memoria(perfil) + ([(SECCION_RIESGO, Riesgo())] if perfil.riesgo_del_sitio else [])
+
     def aprender(self, ctx: Contexto) -> None:
-        """D26: anota el susto. En la fase «general» (exenta), antes de que los sistemas decidan en este mismo latido. Con
-        varias cosas peligrosas a la vista, el sitio es el de la más cercana; si no se sabe dónde está, el propio."""
-        if ctx.soma.dormido or not ctx.memoria.tiene_seccion(SECCION):
+        """D26 y D27: anota el susto y cuenta el riesgo de los suelos. En la fase «general» (exenta), antes de que los
+        sistemas decidan en este mismo latido."""
+        con_susto, con_riesgo = ctx.memoria.tiene_seccion(SECCION), ctx.memoria.tiene_seccion(SECCION_RIESGO)
+        if ctx.soma.dormido or not (con_susto or con_riesgo):
             return
         temidas = [e for e in ctx.onda.ev("Exterocepcion").values()
                    if e.rasgo("lugar") < 0.5 and e.clase and ctx.memoria.peligrosa(e.clase, ctx.latido)]
-        if not temidas:
-            return
+        if con_riesgo:
+            sitios = [tuple(p) for e in temidas if (p := (e.carga.get("datos") or {}).get("pos")) is not None]
+            cast(Riesgo, ctx.memoria.seccion_propia(SECCION_RIESGO, type(self).__name__)).contar_riesgo(
+                ctx.espacio.entorno_visto(ctx, Riesgo.RADIO), sitios)
+        if con_susto and temidas:
+            self._anotar_susto(ctx, temidas)
+
+    def _anotar_susto(self, ctx: Contexto, temidas: List[Pieza]) -> None:
+        """D26. Con varias cosas peligrosas a la vista, el sitio es el de la más cercana; si no se sabe dónde está, el propio."""
         aqui = ctx.espacio.posicion(ctx.ubicacion())
         sitios: List[Tuple[float, Any]] = []
         for e in temidas:

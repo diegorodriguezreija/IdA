@@ -3,6 +3,7 @@
 from typing import Any, Callable, Dict, FrozenSet, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Contexto
+from ida.nucleo.memoria.riesgo import riesgo_de
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import EstadoSaber, Relacion, Verbo
 from ida.s1.sentir.amenaza import Peligros
@@ -39,6 +40,24 @@ def _salida(ctx: Contexto, peligro: float) -> Optional[Pieza]:
         orden = Valoracion.orden_lugares(ctx, candidatos)
         salida = mejor(candidatos, lambda lugar: (-lugar.rasgo("peligro"), orden[lugar.id], lugar.rasgo("novedad")))
     return salida if salida is not None and salida.rasgo("peligro") < peligro else None
+
+
+def hacia_menos_riesgo(ctx: Contexto) -> Optional[Pieza]:
+    """D27 (``Perfil.riesgo_del_sitio``): el lugar a la vista que inicia el camino al suelo visto más cercano con mucho menos
+    riesgo que este sitio (``Riesgo.mejores_que``), a ``Riesgo.PASOS`` o menos; None si no lo hay o si ya está en uno. Lo
+    comparten ``Huir`` (S1) y ``Refugiarse`` (S2): se calcula una vez por latido."""
+    riesgo = riesgo_de(ctx.memoria)
+    if riesgo is None:
+        return None
+    if "hacia_menos_riesgo" not in ctx.extra:
+        lugar = None
+        suelos = ctx.espacio.entorno_visto(ctx, riesgo.RADIO)
+        mejores = riesgo.mejores_que(suelos.values()) if suelos else set()
+        if mejores and suelos.get(ctx.espacio.posicion(ctx.ubicacion())) not in mejores:
+            ruta = ctx.espacio.ir_a_lo_visto(ctx, mejores, pasos=riesgo.PASOS, entrar=True)
+            lugar = next((x for x in lugares(ctx) if x.id == ruta[0]), None) if ruta is not None else None
+        ctx.extra["hacia_menos_riesgo"] = lugar
+    return cast(Optional[Pieza], ctx.extra["hacia_menos_riesgo"])
 
 
 def _amenaza(ctx: Contexto) -> Optional[Pieza]:
