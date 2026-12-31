@@ -1,0 +1,21 @@
+{
+  "nombre": "estricto",
+  "fuentes": {
+    "especificacion": "Encargo 98: especificación del mundo prado_solar (31/12/2026)"
+  },
+  "hechos": [
+    {
+      "id": "S01",
+      "tipo": "proposicion",
+      "clase": "invariante",
+      "sujeto": "sol",
+      "relacion": "NUTRITIVO",
+      "veredicto": "afirma",
+      "cita": "Carga estando en una casilla al sol, más a mediodía que al amanecer.",
+      "lugar": "Encargo 98, punto 2 (Cuerpo) y punto 5 (Manual mínimo)",
+      "necesidad": "bateria",
+      "cita_necesidad": "La batería es la necesidad que satisface el sol.",
+      "lugar_necesidad": "Encargo 98, punto 4 (Percepción)"
+    }
+  ]
+}

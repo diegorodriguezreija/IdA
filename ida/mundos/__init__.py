@@ -10,6 +10,7 @@ MUNDOS = {
     "camara": "ida.mundos.camara:MundoCamara",
     "pradera": "ida.mundos.pradera:MundoPradera",
     "pradera2": "ida.mundos.pradera2:MundoPradera2",
+    "prado_solar": "ida.mundos.prado_solar:MundoPradoSolar",
     "minihack": "ida.mundos.minihack:MundoMiniHack",
 }
 
