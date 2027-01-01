@@ -73,7 +73,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Defenderse` | estrategia | general | ✓ |  | previo |  |
 | `Sobresalto` | estrategia | general | ✓ |  | previo |  |
 | `QuietoOHuir` | estrategia | general | ✓ |  | previo |  |
-| `Alimentarse` | estrategia | general | ✓ |  | previo | Por necesidad si Apetencia está registrada (ctx.registrado, D15); Perfil.aliestesia ya no existe (A6a) |
+| `Alimentarse` | estrategia | general | ✓ |  | previo | Por necesidad si Apetencia está registrada (ctx.registrado, D15); Perfil.aliestesia ya no existe (A6a). Con Perfil.saciarse_estando (D28), apagado en todos los mundos, lo que sacia por estar encima no se come: va a ponerse encima y espera |
 | `SeguirEnMovimiento` | estrategia | general | ✓ |  | previo |  |
 | `Afrontar` | estrategia | opcional (crafter) | ✓ |  | D15 |  |
 | `Proteger` | estrategia | opcional (crafter) | ✓ |  | D16 |  |

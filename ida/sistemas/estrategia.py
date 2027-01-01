@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from ida.nucleo import estrategia as est
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.estrategia import Catalogo, Definicion
-from ida.nucleo.pieza import Pieza
+from ida.nucleo.pieza import Pieza, acotar
 
 
 class Estrategia(Componente):
@@ -77,6 +77,8 @@ class Estrategia(Componente):
             if p.id == ejecutada:          # el mérito se lo lleva la estrategia que se ejecutó (decisión 23)
                 cambios["merito"] = float(c.get("merito", 0.0)) + float(feedback.get(c["impulso"], 0.0))
             definicion = self.catalogo.get(c["nombre"])
+            if definicion is not None and definicion.rinde(ctx, p):   # D28
+                cambios["agotamiento"] = acotar(float(c["agotamiento"]) - est.BAJADA_AGOTAMIENTO)
             plan = est.estado_plan(p) if perfil.mecanismos.plan and isinstance(definicion, est.Plan) else None
             if plan is not None and (pp := est.progreso_plan(plan)) is not None:
                 cambios["progreso"] = pp      # bloque F, F2: el progreso de un plan es la parte completada

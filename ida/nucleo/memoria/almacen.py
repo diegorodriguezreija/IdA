@@ -72,6 +72,8 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
         self.reloj = 0                                                  # R2 (iteración 3): último latido vivido (reloj del organismo)
         self.tocadas: Set[str] = set()                                 # L2: clases sobre las que se actuó en esta vida
         self.ultimo_descanso = 0                                       # R10 (paso 4): latido del último descanso
+        self.estando: Dict[Tuple[str, str], int] = {}                  # D28: (clase, necesidad) -> veces que la alivió quieta encima
+        self.estando_dicho: Set[Tuple[str, str]] = set()               # D28: los que declara el manual
 
     @property
     def activa(self) -> bool:
@@ -184,6 +186,8 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
                 p = cast(Proposicion, self.proposicion(str(h["sujeto"]), Relacion[h["relacion"]], crear=True))
                 p.aplicar_autoridad(str(h.get("veredicto", "afirma")), self.CONFIANZA_MANUAL, self.PESO_MANUAL, ahora=0)
                 n += 1   # qué necesidad satisface (paso 0b): lo toma la sección «satisface» (Apetencia)
+                if h.get("modo") == "estando" and h.get("necesidad") and str(h.get("veredicto", "afirma")) == "afirma":
+                    self.estando_dicho.add((str(h["sujeto"]), str(h["necesidad"])))   # D28
             elif tipo in ("meta", "requisito"):
                 n += 1   # D7: los toma la sección «requisitos» (Requisito), como el inventario que declara el manual
         self._diferir("manual", manual)   # D7: lo de las secciones, al registrarse cada una (o ya, si lo está)
@@ -234,6 +238,8 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
                 previos.append(previo)
         if previos:
             legado["previos"] = previos
+        if self.estando:   # D28: solo lo vivido (el manual se vuelve a leer)
+            legado["estando"] = [{"clase": c, "necesidad": nec, "n": k} for (c, nec), k in self.estando.items()]
         for _, seccion in sorted(self._secciones.values(), key=lambda d: d[1].orden_legado):   # D7: cada sección, su parte
             legado.update(seccion.legado(ahora))
         return legado
@@ -279,6 +285,9 @@ class Memoria(Proposiciones, Lugares, Mecanismos, Secciones):
             r = Registro(n=max(1, int(d["n"]) // 2))
             r.suma = float(d["media"]) * r.n
             self.registros[(Verbo[d["verbo"]], d["clase"])] = r
+            n += 1
+        for d in legado.get("estando", []):   # D28: como los registros, con la mitad de las veces
+            self.estando[(str(d["clase"]), str(d["necesidad"]))] = max(1, int(d["n"]) // 2)
             n += 1
         n += self._diferir("legado", legado, tasa)   # D7: las secciones toman lo suyo al registrarse (o ya, si lo están)
         self.heredados += n

@@ -395,7 +395,7 @@ clase = "general"
 destino = "S1.Reaccionar"
 hoy = "S1.Reaccionar"
 decision = "previo"
-nota = "Por necesidad si Apetencia está registrada (ctx.registrado, D15); Perfil.aliestesia ya no existe (A6a)"
+nota = "Por necesidad si Apetencia está registrada (ctx.registrado, D15); Perfil.aliestesia ya no existe (A6a). Con Perfil.saciarse_estando (D28), apagado en todos los mundos, lo que sacia por estar encima no se come: va a ponerse encima y espera"
 analogo = { es = "Conducta alimentaria en fase apetitiva y consumatoria: hipotálamo lateral y estriado", en = "Feeding behaviour in its appetitive and consummatory phases: lateral hypothalamus and striatum" }
 descripcion = { es = "Buscar, acercarse y comer: el mejor alimento al alcance o a la vista, por lo nutritivo menos el peligro.", en = "Search, approach and eat: the best food within reach or in sight, by nourishment minus danger." }
 

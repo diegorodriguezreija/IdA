@@ -1,6 +1,6 @@
 """Estrategia Alimentarse."""
 
-from typing import Dict, Hashable, List, Optional, Tuple
+from typing import Dict, FrozenSet, Hashable, List, Optional, Tuple, cast
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.estrategia import Definicion, Propuesta
@@ -27,6 +27,7 @@ from ida.sistemas.motivacion import CALMA_PELIGRO, UMBRAL_NECESIDAD, anotar_cara
 from ida.sistemas.piezas import al_alcance, mejor, objetos
 
 BUSCAR, ACERCARSE, COMER, PROBAR = "buscar", "acercarse", "comer", "probar"
+PONERSE, ESTAR = "ponerse encima", "estar"   # D28
 
 
 def probabilidad_de_probar(urgencia: float, disponible: float, minimo: float) -> float:
@@ -82,6 +83,14 @@ class Alimentarse(Definicion):
     necesidad declarada se satisface con él); si no, se acerca por posición percibida. Sin piezas ``Apetencia`` en el
     latido (no hay ``Apetencia`` o no ha valorado nada), decide por el rasgo ``nutritivo`` de lo percibido: reacciona a
     lo que hay en la Onda, no a lo que hay montado.
+
+    **Saciarse estando** (D28, ``Perfil.saciarse_estando``): hay clases que sacian por estar encima (``Memoria.sacian_estando``:
+    el manual o lo vivido). Con ellas no propone COMER: si pisa una, se queda con ESPERAR mientras haya déficit (**estar**); si
+    ve una, va a ponerse encima por el camino más corto que conoce (**ponerse**), salvo que haya a la vista algo que comer. Si
+    el suelo deja de ser de esa clase, busca otro; la clase no pierde confianza. No lo hace con peligro presente
+    (``CALMA_PELIGRO``) ni si otra necesidad aprieta más. Mientras está encima no se cansa (``rinde``): el alivio es lento.
+    Biología: asolearse, la termorregulación por conducta de los reptiles (Cowles y Bogert, 1944). Rasgo del arquetipo que la
+    modula: ninguno.
     """
 
     nombre = "alimentarse"
@@ -148,10 +157,69 @@ class Alimentarse(Definicion):
         partes = origen.split(":")
         return bool(origen) and not (len(partes) >= 2 and partes[1] == self.nombre)
 
+    # --- D28: saciarse estando ---------------------------------------------------------------------
+    @staticmethod
+    def _clases_estando(ctx: Contexto, impulso: Optional[str] = None) -> FrozenSet[str]:
+        """Las clases que se cree que sacian ``impulso`` (sin él, cualquier necesidad nutritiva) por estar encima y no se creen
+        peligrosas. Vacío con el interruptor apagado o si el mundo no deja esperar."""
+        encendido = getattr(getattr(ctx, "perfil", None), "saciarse_estando", False)   # sin Perfil completo, apagado
+        if not encendido or not ctx.con_experiencia or Verbo.ESPERAR not in ctx.verbos:
+            return frozenset()
+        clave = f"sacian_estando:{impulso}"
+        if clave not in ctx.extra:
+            necesidades = [n.nombre for n in ctx.perfil.necesidades if n.rasgo == Alimentarse.rasgo and impulso in (None, n.nombre)]
+            ctx.extra[clave] = frozenset(
+                c for n in necesidades for c in ctx.memoria.sacian_estando(n)
+                if Valoracion.cree(ctx, c, Relacion.NUTRITIVO) and not ctx.memoria.peligrosa(c, ctx.latido))
+        return cast(FrozenSet[str], ctx.extra[clave])
+
+    def _comible(self, ctx: Contexto) -> Comestible:
+        """``_nutritivo`` sin lo que sacia estando: eso no se come."""
+        estando = self._clases_estando(ctx)
+        return (lambda o: _nutritivo(o) and o.clase not in estando) if estando else _nutritivo
+
+    def _fase_estando(self, ctx: Contexto, impulso: str) -> Optional[str]:
+        """ESTAR si pisa algo que sacia ``impulso`` estando, PONERSE si lo ve, o None."""
+        estando = self._clases_estando(ctx, impulso)
+        if not estando:
+            return None
+        u = self._intensidad(ctx, impulso)
+        if u <= 0.0 or peligro_presente(ctx) >= CALMA_PELIGRO:
+            return None
+        if any(self._intensidad(ctx, n.nombre) > u for n in ctx.perfil.necesidades if n.nombre != impulso):
+            return None
+        if ctx.espacio.entorno_visto(ctx, 0).get(_yo(ctx)) in estando:
+            return ESTAR
+        comestible = self._comestible(ctx, impulso) if self._por_necesidad(ctx) else self._con_habito(ctx, self._comible(ctx))
+        if _al_alcance(ctx, self.rechaza, comestible)[0] or _aceptables_a_la_vista(ctx, self.rechaza, comestible):
+            return None
+        return PONERSE if any(o.clase in estando and not self.rechaza(ctx, o) for o in objetos(ctx)) else None
+
+    def _actuar_estando(self, ctx: Contexto, impulso: str, paso: str) -> Optional[Propuesta]:
+        estando = self._clases_estando(ctx, impulso)
+        ganas = 0.25 + 0.75 * self._intensidad(ctx, impulso)
+        if paso == ESTAR:       # la fuerza de comer
+            clase = ctx.espacio.entorno_visto(ctx, 0).get(_yo(ctx))
+            return Propuesta(Verbo.ESPERAR, "", acotar(0.35 + 0.6 * ganas), 0.7, f"quedarse en {clase}") if clase in estando else None
+        ruta = ctx.espacio.ir_a_lo_visto(ctx, estando, entrar=True)
+        lugar = next((x for x in _lugares_permitidos(ctx) if x.id == ruta[0] and x.rasgo("peligro") < 0.8), None) if ruta else None
+        if lugar is None:       # sin camino conocido: el paso que más acerca a lo más próximo a la vista
+            vista = mejor([o for o in objetos(ctx) if o.clase in estando], lambda o: o.rasgo("proximidad"))
+            lugar = _hacia(ctx, vista) if vista is not None else None
+        if lugar is None:
+            return None
+        clase = ruta[1] if ruta else next(iter(sorted(estando)))
+        return Propuesta(Verbo.MOVER, lugar.id, acotar(0.25 + 0.6 * ganas), 0.6, f"ponerse en {clase}", clase=lugar.clase)
+
+    def rinde(self, ctx: Contexto, estrategia: Pieza) -> bool:
+        return estrategia.carga.get("paso") == ESTAR and self._fase_estando(ctx, str(estrategia.carga["impulso"])) == ESTAR
+
     def _habito(self, ctx: Contexto, o: Pieza, impulso: Optional[str] = None) -> bool:
         """3a / paso 1c: si en este encuentro la cosa cuenta como comestible por el valor de COMER sobre su clase
         (específico de ``impulso`` cuando se distinguen necesidades)."""
         if not ctx.con_experiencia or not ctx.memoria.activa or Verbo.COMER not in ctx.verbos:
+            return False
+        if o.clase in self._clases_estando(ctx, impulso):
             return False
         v = ctx.memoria.valor_accion(Verbo.COMER, o.clase, ctx.latido, necesidad=impulso)
         clave: Hashable = ("habito", impulso, o.clase) if impulso is not None else ("habito", o.clase)
@@ -214,7 +282,11 @@ class Alimentarse(Definicion):
         return ctx.onda.ev("Apetencia").get(o.id)
 
     def _comestible(self, ctx: Contexto, impulso: str) -> Comestible:
+        estando = self._clases_estando(ctx, impulso)
+
         def comestible(o: Pieza) -> bool:
+            if o.clase in estando:
+                return False
             a = self._apetencia(ctx, o)
             if a is not None:
                 return float(a.carga["satisface"].get(impulso, 0.0)) >= SATISFACE_MIN
@@ -440,15 +512,17 @@ class Alimentarse(Definicion):
     def _habituales_a_la_vista(self, ctx: Contexto) -> List[Pieza]:
         """3a: lo que en este encuentro cuenta como comestible solo por el hábito (sin el rasgo ``nutritivo``), a la vista
         y fuera del alcance."""
-        return [o for o in _aceptables_a_la_vista(ctx, self.rechaza, self._con_habito(ctx, _nutritivo)) if not _nutritivo(o)]
+        return [o for o in _aceptables_a_la_vista(ctx, self.rechaza, self._con_habito(ctx, self._comible(ctx))) if not _nutritivo(o)]
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
+        if self._fase_estando(ctx, impulso) is not None:
+            return True
         if self._por_necesidad(ctx):
             return self._elegible_por_necesidad(ctx, impulso)
-        aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
+        aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, self._comible(ctx)))
         return bool(aceptables or rechazados) or _destino_comida(ctx) is not None or bool(self._habituales_a_la_vista(ctx)) \
-            or (ctx.soma.hambre() > 0.0 and bool(self._por_probar(ctx, _nutritivo))) \
-            or (ctx.soma.hambre() > 0.0 and bool(self._nuevas_a_la_vista(ctx, _nutritivo)))
+            or (ctx.soma.hambre() > 0.0 and bool(self._por_probar(ctx, self._comible(ctx)))) \
+            or (ctx.soma.hambre() > 0.0 and bool(self._nuevas_a_la_vista(ctx, self._comible(ctx))))
 
     def _vale_mas_lejos(self, ctx: Contexto, cerca: Optional[Pieza]) -> bool:
         """La ganancia neta (``GANANCIA_NETA``): si el mejor destino de comida (``_destino_comida``, con su clave
@@ -470,40 +544,45 @@ class Alimentarse(Definicion):
         return Valoracion.orden_lugar(ctx, destino) - 1.5 * destino.rasgo("peligro") > neto
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
+        fase = self._fase_estando(ctx, str(estrategia.carga["impulso"]))
+        if fase is not None:
+            return fase
         if self._por_necesidad(ctx):
             return self._paso_por_necesidad(ctx, str(estrategia.carga["impulso"]))
-        aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
+        aceptables, rechazados = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, self._comible(ctx)))
         if aceptables and Verbo.COMER in ctx.verbos and ctx.soma.alimentacion < 95.0 and not self._vale_mas_lejos(
                 ctx, mejor(aceptables, lambda o: Valoracion.orden_cosa(ctx, o) - o.rasgo("peligro"))):
             return COMER
         if rechazados and not aceptables:
-            return ACERCARSE if _aceptables_a_la_vista(ctx, self.rechaza) else BUSCAR
+            return ACERCARSE if _aceptables_a_la_vista(ctx, self.rechaza, self._comible(ctx)) else BUSCAR
         if _destino_comida(ctx) is not None or self._habituales_a_la_vista(ctx):
             return ACERCARSE
-        if ctx.soma.hambre() > 0.0 and self._por_probar(ctx, _nutritivo):
+        if ctx.soma.hambre() > 0.0 and self._por_probar(ctx, self._comible(ctx)):
             return PROBAR
-        if ctx.soma.hambre() > 0.0 and self._nuevas_a_la_vista(ctx, _nutritivo):
+        if ctx.soma.hambre() > 0.0 and self._nuevas_a_la_vista(ctx, self._comible(ctx)):
             return PROBAR
         return BUSCAR
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
+        if estrategia.carga.get("paso") in (PONERSE, ESTAR):
+            return self._actuar_estando(ctx, str(estrategia.carga["impulso"]), str(estrategia.carga["paso"]))
         if self._por_necesidad(ctx):
             return self._actuar_por_necesidad(ctx, estrategia)
         paso = estrategia.carga.get("paso")
         if paso == PROBAR:
-            probar = self._probar(ctx, _nutritivo, ctx.soma.hambre())
+            probar = self._probar(ctx, self._comible(ctx), ctx.soma.hambre())
             if probar is not None or not self.ACERCARSE_A_LO_NUEVO:
                 return probar
-            return self._acercarse_a_lo_nuevo(ctx, _nutritivo, ctx.soma.hambre())
+            return self._acercarse_a_lo_nuevo(ctx, self._comible(ctx), ctx.soma.hambre())
         if paso == COMER:
-            aceptables, _ = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, _nutritivo))
+            aceptables, _ = _al_alcance(ctx, self.rechaza, self._con_habito(ctx, self._comible(ctx)))
             cerca = mejor(aceptables, lambda o: Valoracion.orden_cosa(ctx, o) - o.rasgo("peligro"))   # orden (H.14)
             if cerca is not None:
                 motivo = f"comer {cerca.clase}" + ("" if _nutritivo(cerca) else " (hábito)")
                 return Propuesta(Verbo.COMER, cerca.id, acotar(0.35 + 0.6 * apetito(ctx)), 0.7, motivo, clase=cerca.clase)
         if paso == ACERCARSE:
-            _, rechazados = _al_alcance(ctx, self.rechaza)
-            vista = mejor(_aceptables_a_la_vista(ctx, self.rechaza),   # orden (H.14)
+            _, rechazados = _al_alcance(ctx, self.rechaza, self._comible(ctx))
+            vista = mejor(_aceptables_a_la_vista(ctx, self.rechaza, self._comible(ctx)),   # orden (H.14)
                           lambda o: Valoracion.orden_cosa(ctx, o) * o.rasgo("proximidad") - o.rasgo("peligro"))
             if rechazados and vista is not None:
                 lugar = _hacia(ctx, vista)

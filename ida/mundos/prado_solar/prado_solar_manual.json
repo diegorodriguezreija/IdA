@@ -14,6 +14,7 @@
       "cita": "Carga estando en una casilla al sol, más a mediodía que al amanecer.",
       "lugar": "Encargo 98, punto 2 (Cuerpo) y punto 5 (Manual mínimo)",
       "necesidad": "bateria",
+      "modo": "estando",
       "cita_necesidad": "La batería es la necesidad que satisface el sol.",
       "lugar_necesidad": "Encargo 98, punto 4 (Percepción)"
     }
