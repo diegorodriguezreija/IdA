@@ -28,8 +28,17 @@ MISION_META = "get to the green goal square"                                # pl
 MISION_LLAVE = "use the key to open the door and then get to the goal"      # plantilla M03 del manual
 
 LIMITE_PROVISIONAL = 1000
-# Límite de pasos: 10 × la mediana del resolvedor en las 200 semillas de mapa. Lo fija ``medir.py resolver``.
-LIMITES: Dict[str, int] = {}
+# Límite de pasos: 10 × la mediana del resolvedor en las 200 semillas de mapa. Salen de ``medir.py resolver``.
+LIMITES: Dict[str, int] = {
+    "IdA-Puzle-DosLlaves-v0": 160,
+    "IdA-Puzle-DosPuertas-v0": 280,
+    "IdA-Puzle-PasoTapado-v0": 305,
+    "IdA-Puzle-MetaALaVista-v0": 210,
+    "IdA-Puzle-LlaveInutil-v0": 100,
+    "IdA-Puzle-EscuelaPuerta-v0": 160,
+    "IdA-Puzle-EscuelaCaja-v0": 70,
+    "IdA-Puzle-Examen-v0": 170,
+}
 
 
 class Cristal(Wall):
