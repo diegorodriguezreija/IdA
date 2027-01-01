@@ -364,6 +364,9 @@ class Perfil:
     # D27 (encargo 99): ``Supervivencia`` cuenta en qué clases de suelo está lo peligroso (sección «riesgo») y ``Huir`` y
     # ``Refugiarse`` van hacia el suelo con mucho menos riesgo que conozcan cerca. Apagado, la conducta de siempre.
     riesgo_del_sitio: bool = False
+    # D28 (encargo 101): hay clases que sacian por estar encima, no por actuar sobre ellas. La memoria lo sabe por el manual
+    # (``"modo": "estando"``) o lo aprende quieta, y ``Alimentarse`` va a ponerse encima y espera. Apagado, la conducta de siempre.
+    saciarse_estando: bool = False
 
 
 NUCLEOS = ("actual", "v2")   # D23
@@ -423,7 +426,8 @@ class Mundo(ABC):
         Formato: ``{"hechos": [...], "inventario": [...]}``. Cada hecho es una ``proposicion`` (sujeto,
         relación, veredicto), un ``requisito`` (verbo, objetivo, requiere_inventario, requiere_cerca y,
         si se sabe, efecto) o una ``nota`` (no se carga). ``inventario``, opcional, son las claves del
-        inventario percibido que cuentan como objetos. Entra en la memoria al nacer, antes de heredar."""
+        inventario percibido que cuentan como objetos. Entra en la memoria al nacer, antes de heredar.
+        Una proposición NUTRITIVO con ``necesidad`` puede llevar ``"modo": "estando"`` (D28): sacia por estar encima."""
         return {}
 
     def puntuacion(self) -> Dict[str, Any]:

@@ -1,0 +1,116 @@
+{
+ "puerta": "B",
+ "semilla": 7125,
+ "linajes": 24,
+ "vidas": 10,
+ "desde": 6,
+ "commits": [
+  "3d38f54035459242b44428268479f9427b58fb32"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 440.5,
+  "estando": 566.7
+ },
+ "ic95_pasos": {
+  "base": [
+   428.32,
+   451.83
+  ],
+  "estando": [
+   560.68,
+   573.36
+  ]
+ },
+ "dif": 126.2,
+ "ic95_dif": [
+  115.97,
+  137.51
+ ],
+ "linajes_que_mejoran": 24,
+ "base": {
+  "mediana_pasos": 451.0,
+  "maximo_pasos": 585,
+  "causas": {
+   "bateria": 120
+  },
+  "bateria_baja_%": {
+   "al_sol": 28.6,
+   "mapa_pisable": 18.7,
+   "mapa_todo": 13.7
+  },
+  "bateria_baja_de_dia_%": {
+   "al_sol": 56.5,
+   "mapa_pisable": 37.0,
+   "mapa_todo": 27.0
+  },
+  "totales": {
+   "al_sol": 18677,
+   "anda_de_noche": 4893,
+   "andando": 17928,
+   "baja": 30377,
+   "baja_al_sol": 8694,
+   "baja_de_dia": 15392,
+   "busca": 603,
+   "carga": 4286.0,
+   "come": 1080,
+   "cortados": 0,
+   "latidos": 52249,
+   "mapa_pisable": 5693.8,
+   "mapa_todo": 4152.5,
+   "parada": 34933,
+   "pasos": 52861,
+   "recuerda": 111,
+   "se_pone": 0,
+   "se_queda": 0,
+   "suspendida": 0,
+   "verbo_COMER": 1286,
+   "verbo_ESPERAR": 33462,
+   "verbo_MOVER": 17501
+  }
+ },
+ "estando": {
+  "mediana_pasos": 566.0,
+  "maximo_pasos": 782,
+  "causas": {
+   "bateria": 120
+  },
+  "bateria_baja_%": {
+   "al_sol": 58.5,
+   "mapa_pisable": 23.3,
+   "mapa_todo": 16.8
+  },
+  "bateria_baja_de_dia_%": {
+   "al_sol": 93.9,
+   "mapa_pisable": 37.3,
+   "mapa_todo": 26.9
+  },
+  "totales": {
+   "al_sol": 39368,
+   "anda_de_noche": 14695,
+   "andando": 21645,
+   "baja": 35129,
+   "baja_al_sol": 20542,
+   "baja_de_dia": 21881,
+   "busca": 0,
+   "carga": 8587.4,
+   "come": 0,
+   "cortados": 0,
+   "latidos": 67854,
+   "mapa_pisable": 8170.3,
+   "mapa_todo": 5887.1,
+   "parada": 46360,
+   "pasos": 68005,
+   "recuerda": 9627,
+   "se_pone": 4804,
+   "se_queda": 35920,
+   "suspendida": 0,
+   "verbo_COMER": 207,
+   "verbo_ESPERAR": 46002,
+   "verbo_MOVER": 21645
+  }
+ },
+ "pasa_pasos": true,
+ "pasa_media": false,
+ "pasa": false
+}

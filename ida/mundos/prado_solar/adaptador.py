@@ -4,7 +4,7 @@ Traduce la batería (0-100), las casillas visibles con su clase (``sol``, ``somb
 propia casilla (única pista de la hora) al contrato estándar de ``Mundo`` sobre ``Cuadricula(locomocion="directa")``.
 No altera el núcleo ni introduce atajos para esquivar sus huecos:
 - Cargarse en este mundo ocurre por permanecer en una casilla ``sol``, no por ejecutar ``Verbo.COMER`` (``do``) sobre
-  una casilla vecina.
+  una casilla vecina. Lo dice el manual (``"modo": "estando"``, D28) y lo usa ``Alimentarse`` con ``Perfil.saciarse_estando``.
 - ``Verbo.DORMIR`` (``sleep``) es una suspensión voluntaria paso a paso para ahorrar batería, sin presión de sueño.
 """
 
@@ -144,7 +144,7 @@ class MundoPradoSolar(Mundo):
             "bateria": bat,
             "vitalidad": vivo,
             "alimentacion": bat,
-            "energia": bat,
+            "energia": 100.0,   # la batería es lo que se ingiere (alimentacion), no el cansancio
             "descanso": 100.0,
         }
 
@@ -216,9 +216,9 @@ class MundoPradoSolar(Mundo):
             entidades.append(
                 Entidad(
                     f"celda_{f[0]}_{f[1]}",
-                    "suelo",
+                    vistas.get(c, SOMBRA),
                     {"lugar": 1.0, "proximidad": 1.0},
-                    {"pos": f, "clase_casilla": vistas.get(c, SOMBRA)},
+                    {"pos": f},
                 )
             )
 
@@ -280,7 +280,6 @@ class MundoPradoSolar(Mundo):
         if d_bat:
             delta["bateria"] = d_bat
             delta["alimentacion"] = d_bat
-            delta["energia"] = d_bat
         if d_vivo:
             delta["vitalidad"] = d_vivo
 

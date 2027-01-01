@@ -268,7 +268,7 @@ class Organismo:
                 self.memoria.ver_clase(e.clase)
 
     def _aprender(self, ctx: Contexto) -> None:
-        ubicacion = ctx.ubicacion()
+        ubicacion, suelo = ctx.ubicacion(), self._quieta_en(ctx)   # D28: antes de que el mapa se ponga al día
         if self.con_experiencia and ubicacion:
             if self._ubicacion_previa and self._ubicacion_previa != ubicacion:
                 self.memoria.registrar_transicion(self._ubicacion_previa, ubicacion, ctx.latido)
@@ -289,7 +289,7 @@ class Organismo:
         ap = self.memoria.aprender(verbo, c.get("clase", ""), c.get("delta", {}), causa, c.get("obtenido"), bool(c.get("exito")), ctx.latido,
                                    sacia=self._sacia(c.get("delta", {})), sobre=c.get("sobre"), juicio=c.get("juicio"),
                                    sin_evidencia=c.get("sin_evidencia"), subieron=self._subieron(c.get("delta", {}), ctx.onda),
-                                   persistencia=self.arquetipo.responsabilidad, activas=self._activas(ctx.onda))
+                                   persistencia=self.arquetipo.responsabilidad, activas=self._activas(ctx.onda), quieta_en=suelo)
         ctx.extra["aprendizaje"] = ap   # fase 2, paso 2: el juicio del efecto, para la fase «general» (MemoriaTrabajo)
         if ap.rpe and self.perfil.nucleo != "v2":   # D23: en el núcleo v2 la dopamina fásica es el error de ValorActos
             ctx.soma.error_prediccion(max(-20.0, min(20.0, ap.rpe * 2.0)))
@@ -557,6 +557,18 @@ class Organismo:
         agotadas = [(d, n.nombre) for n in self.perfil.necesidades if "vitalidad" not in n.constantes
                     for d in [n.deficit(valores)] if d is not None and d >= 0.99]
         return max(agotadas)[1] if agotadas else "desgaste"
+
+    def _quieta_en(self, ctx: Contexto) -> Optional[str]:
+        """D28 (``Perfil.saciarse_estando``): la clase del suelo que pisaba al decidir la acción anterior, si se quedó en el
+        sitio sin actuar sobre nada (esperar, acechar, leer o dormir); si no, None. Se lee del mapa del cuerpo antes de que
+        vea este latido: si el suelo acaba de cambiar, cuenta el que había."""
+        if not self.perfil.saciarse_estando or not self.con_experiencia:
+            return None
+        previa, aqui = ctx.onda.ei("Accion").get("Accion"), ctx.ubicacion()
+        if previa is None or not aqui or aqui != self._ubicacion_previa or previa.carga["verbo"] not in (
+                Verbo.ESPERAR, Verbo.ACECHAR, Verbo.LEER, Verbo.DORMIR):
+            return None
+        return ctx.espacio.entorno_visto(ctx, 0).get(ctx.espacio.posicion(aqui))
 
     def _activas(self, onda: Onda) -> Tuple[str, ...]:
         """Paso 1c: las necesidades nutritivas del Perfil con déficit al evaluar el efecto."""

@@ -573,6 +573,8 @@ class Proposiciones:
     reloj: int                             # R2 (iteración 2): el último reloj del cuerpo visto por ``aprender`` (``almacen.py``)
     ultimo_descanso: int                   # R10 (paso 4): el latido del último descanso (``almacen.py``)
     tocadas: Set[str]                      # paso del linaje, L2 (``almacen.py``)
+    estando: Dict[Tuple[str, str], int]    # D28 (``almacen.py``)
+    estando_dicho: Set[Tuple[str, str]]    # D28 (``almacen.py``)
 
     if TYPE_CHECKING:
         @property
@@ -622,6 +624,12 @@ class Proposiciones:
             return 0.0
         r = self.registros.get((verbo, clase))
         return r.neto(self.reloj if ahora is None else ahora, necesidad=necesidad) if r is not None else 0.0
+
+    def sacian_estando(self, necesidad: str) -> Set[str]:
+        """D28: las clases que sacian ``necesidad`` por estar encima: las que lo dice el manual y las que la aliviaron, con el
+        cuerpo quieto sobre ellas, al menos ``Proposicion.CONFIRMACIONES_MINIMAS`` veces."""
+        return ({c for c, n in self.estando_dicho if n == necesidad}
+                | {c for (c, n), k in self.estando.items() if n == necesidad and k >= Proposicion.CONFIRMACIONES_MINIMAS})
 
     def demostrada(self, clase: str, relacion: Relacion, ahora: int) -> bool:
         p = self.saber.get((clase, relacion))
@@ -675,6 +683,7 @@ class Proposiciones:
         subieron: Tuple[str, ...] = (),
         persistencia: float = 0.5,
         activas: Tuple[str, ...] = (),
+        quieta_en: Optional[str] = None,
     ) -> Aprendizaje:
         """Contrasta lo que hizo (``ei``) con lo que le pasó al cuerpo (``ev``).
 
@@ -700,7 +709,11 @@ class Proposiciones:
         Iteración 2 (R11 como valor de la acción): el efecto valioso confirma la creencia con su curso (``confirmar``) y
         refuerza el valor del par (``Registro.reforzar``); el fallo con evidencia alimenta lo inhibitorio de los dos.
         ``reloj``: el tiempo del cuerpo (primitivas ejecutadas) con el que se debilita lo inhibitorio; sin él, ``ahora``.
-        Cada acto sobre una clase cuenta como intento de esta vida (``Registro.intentos``, 3c-c)."""
+        Cada acto sobre una clase cuenta como intento de esta vida (``Registro.intentos``, 3c-c).
+
+        D28: ``quieta_en`` es la clase del suelo sobre el que el cuerpo estuvo quieto sin actuar sobre nada (None si no, o con
+        el interruptor apagado). Si alivió una necesidad nutritiva (``subieron`` y ``activas``), esa clase sacia estando
+        (``estando``) y confirma NUTRITIVO. Que no alivie no es evidencia en contra: el sitio pudo cambiar."""
         ap = Aprendizaje(subieron=tuple(subieron))
         if not self.activa:
             return ap
@@ -791,6 +804,11 @@ class Proposiciones:
               and juicio in (SIN_EFECTO, CON_EFECTO) and sin_evidencia is None):
             # R2, la evidencia depende del efecto (F1-5): el acto que ya sació, ejecutado sin que suba la necesidad
             sin_valor(sobre, verbo)
+        aliviadas = [nec for nec in subieron if nec in activas] if quieta_en else []
+        if quieta_en and aliviadas:   # D28
+            for nec in aliviadas:
+                self.estando[(quieta_en, nec)] = self.estando.get((quieta_en, nec), 0) + 1
+            valioso(quieta_en, Verbo.ESPERAR)
         if causa:
             confirmar(causa, Relacion.PELIGROSO)
             if mortal:   # trauma: lo que mató queda demostrado de una vez (y puede pasar al linaje)

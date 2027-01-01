@@ -95,6 +95,11 @@ class Definicion:
         la búsqueda por necesidad de ``Explorar`` no se agota, como los planes de S3)."""
         return self.agotable
 
+    def rinde(self, ctx: Any, estrategia: Pieza) -> bool:
+        """D28: si en este latido da lo que busca aunque la necesidad baje despacio: entonces no se cansa (su agotamiento baja
+        como con progreso). Por defecto, no: cuenta solo el progreso."""
+        return False
+
     def merito(self, ctx: Any, estrategia: Pieza, estado: str) -> Optional[float]:
         """Lo que enseña al cerrarse con ``estado``: su mérito, en [−1, 1], o None si ese cierre no enseña nada. Por
         defecto, el feedback acumulado mientras se ejecutó (``merito_acumulado``). D24: una búsqueda lo redefine."""

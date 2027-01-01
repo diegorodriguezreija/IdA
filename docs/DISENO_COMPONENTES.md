@@ -445,6 +445,24 @@ Un peligro que se mueve no aparece igual en todos los suelos. El susto (D26) dic
 - **Referente:** el paisaje del miedo: los animales reparten su tiempo entre terrenos según el riesgo de depredación aprendido (Laundré, Hernández y Altendorf, 2001, *Canadian Journal of Zoology* 79, 1401–1409).
 - **Sobriedad (D18).** Ningún Componente ni estrategia nuevos: se amplían `Supervivencia`, `Huir`, `Refugiarse` e `Hipotesis`. Constantes nuevas, con los valores del encargo: `RADIO` (3), `PREVIO` (10), `MITAD` (0,5), `PASOS` (40), `HERENCIA` (0,5) y `CASI_IGUAL` (0,1).
 
+### D28. Saciarse estando en un sitio (encargo 101, 01/01/2027)
+
+`Alimentarse` solo sabía actuar sobre algo que está al lado. Hay necesidades que se alivian por estar en un sitio. Un interruptor en `Perfil`, `saciarse_estando`, apagado por defecto; apagado, no cambia nada.
+
+- **Qué sabe la memoria.** Qué clases sacian una necesidad por estar encima (`Memoria.sacian_estando`). Es del Core, con lo demás que aprende del efecto. Lo sabe de dos formas:
+  - **el manual:** una proposición NUTRITIVO con `necesidad` puede llevar `"modo": "estando"`;
+  - **lo vivido:** si el cuerpo se queda en el sitio sin actuar sobre nada (esperar, acechar, leer o dormir) y sube una necesidad nutritiva que tenía déficit, cuenta una vez para la clase del suelo que pisaba y confirma que es NUTRITIVO. Con 3 veces (`CONFIRMACIONES_MINIMAS`) lo sabe. El linaje hereda la mitad de las veces.
+- **Que no alivie no es evidencia en contra.** El sitio pudo cambiar: la clase no pierde confianza.
+- **Qué hace `Alimentarse`.** Con esas clases no propone COMER. Dos fases nuevas:
+  - **ponerse encima:** si ve una y no hay a la vista nada que comer, va por el camino más corto que conoce;
+  - **estar:** si pisa una y hay déficit, propone ESPERAR con la misma fuerza que comer.
+- **Qué la interrumpe:** un peligro presente (alarma ≥ 0,3), otra necesidad con más déficit, saciarse o que el suelo cambie de clase. Entonces busca otro sitio.
+- **«Seguir aliviando» es seguir sobre una clase que sacia**, no que el saldo de cada paso sea positivo: un alivio menor que el gasto del cuerpo también frena el déficit.
+- **Mientras está encima no se cansa** (`Definicion.rinde`): su agotamiento baja, como con progreso. Sin esto, un alivio lento se abandonaba por falta de progreso.
+- **Rasgo del arquetipo que lo modula:** ninguno.
+- **Referente:** asolearse, la termorregulación por conducta de los reptiles (Cowles y Bogert, 1944, *Bulletin of the American Museum of Natural History* 83, artículo 5).
+- **Sobriedad (D18).** Ningún Componente, estrategia, sección ni constante nuevos: se amplían `Alimentarse` y las proposiciones de la Memoria.
+
 ## 4. Riesgos
 
 | Riesgo | Dónde | Mitigación |
@@ -601,3 +619,4 @@ Los `docs/*_PROGRESO.md` citados abajo se retiraron al cerrar la fase A; siguen 
 | 30/12/2026 | D25 | **S3 prueba cadenas de actos en el núcleo actual.** `Perfil.probar_hipotesis`, apagado por defecto: `Hipotesis` (S3 · Actuar) decide cuando no hay nada sabido que hacer y no suelta la cadena que progresa; `ValorActos` aprende también de las estrategias. Pendiente de la aprobación del autor en su PR | Encargo 90, a partir de los prototipos de A1 |
 | 30/12/2026 | D26 | **Dormir a salvo.** `Perfil.dormir_a_salvo`, apagado por defecto: `Supervivencia` recuerda el último susto y `Refugiarse` se acuesta antes si está a salvo, se aparta de aquel sitio y no duerme tras un susto reciente. `Perfil.cansancio_de_descanso`, también apagado: el cansancio sale solo del descanso. Pendiente de la aprobación del autor en su PR | Encargo 93, a partir de los prototipos de A1 |
 | 31/12/2026 | D27 | **El riesgo del sitio.** `Perfil.riesgo_del_sitio`, apagado por defecto: `Supervivencia` cuenta en qué clases de suelo está lo peligroso, y `Huir` y `Refugiarse` van hacia el suelo cercano con mucho menos riesgo. Con D26, `Hipotesis` no elige dormir tras un susto reciente. Pendiente de la aprobación del autor en su PR | Encargo 99, a partir de los prototipos de A1 |
+| 01/01/2027 | D28 | **Saciarse estando en un sitio.** `Perfil.saciarse_estando`, apagado por defecto: la memoria sabe, por el manual o por lo vivido, qué clases sacian por estar encima, y `Alimentarse` va a ponerse en ellas y espera en vez de comerlas. Pendiente de la aprobación del autor en su PR | Encargo 101 |
