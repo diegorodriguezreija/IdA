@@ -47,7 +47,8 @@ DIRECCIONES: Tuple[Pos, ...] = ((1, 0), (0, 1), (-1, 0), (0, -1))
 
 LIMITE_PROVISIONAL = 1000
 # Límite de pasos: 10 × la mediana del resolvedor en las 200 semillas de medida. Salen de ``medir.py resolver``.
-LIMITES: Dict[str, int] = {}
+# E2a y E2b llevan el mismo, el mayor de los dos (50 y 40): son el mismo episodio con otro objeto.
+LIMITES: Dict[str, int] = {"E1": 90, "E2a": 50, "E2b": 50, "EXAMEN": 60}
 
 ACCIONES = ("izquierda", "derecha", "avanzar", "comer", "usar", "nada")
 PRIMITIVAS_CUERPO = {"izquierda": "izquierda", "derecha": "derecha", "avanzar": "avanzar",
