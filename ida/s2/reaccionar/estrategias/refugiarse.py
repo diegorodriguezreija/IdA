@@ -7,7 +7,7 @@ from ida.nucleo.estrategia import Definicion, Propuesta
 from ida.nucleo.memoria.susto import susto_de
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Verbo
-from ida.s1.comun import _posicion
+from ida.s1.comun import _posicion, hacia_menos_riesgo
 from ida.s1.interpretar.apetencia import intensidades
 from ida.s2.comun import CANSANCIO, SEGURIDAD, _peligro
 from ida.sistemas.piezas import lugares
@@ -26,11 +26,15 @@ class Refugiarse(Definicion):
     - a salvo (ni reciente ni cercano, y sin peligro) se acuesta ya con cansancio ≥ 0,4 (``_a_salvo``);
     - si quiere dormir y el susto es reciente o su sitio está cerca, antes se aleja de allí (paso «apartarse», ``_salida``);
       si ningún paso lo aleja, no se aparta;
-    - con un susto reciente no se acuesta, salvo con poca vitalidad (``Susto.quita_el_sueño``)."""
+    - con un susto reciente no se acuesta, salvo con poca vitalidad (``Susto.quita_el_sueño``).
+
+    D27 (``Perfil.riesgo_del_sitio``): si se acostaría aquí, antes va a un suelo cercano con mucho menos riesgo, si lo hay
+    (paso «a mejor sitio», ``_mejor_sitio``), salvo con cansancio ≥ ``SIN_ESPERA``. Con hogar, solo en él, como siempre."""
 
     nombre = "refugiarse"
     impulsos = (CANSANCIO, SEGURIDAD)
     prioridad = 10
+    SIN_ESPERA = 0.85   # el cansancio con el que ya duerme fuera del hogar (decisión 10) y, con D27, donde esté
 
     @staticmethod
     def _estado(ctx: Contexto) -> Tuple[float, float, Optional[str], str]:
@@ -52,6 +56,17 @@ class Refugiarse(Definicion):
         return puerta
 
     def _descansar(self, ctx: Contexto, impulso: str) -> bool:
+        return self._se_acostaria(ctx, impulso) and self._mejor_sitio(ctx, impulso) is None
+
+    def _mejor_sitio(self, ctx: Contexto, impulso: str) -> Optional[Pieza]:
+        """D27: si se acostaría aquí, el lugar sin peligro que lleva a un suelo con mucho menos riesgo, o None."""
+        _, cansancio, hogar, _ = self._estado(ctx)
+        if hogar is not None or cansancio >= self.SIN_ESPERA or not self._se_acostaria(ctx, impulso):
+            return None
+        lugar = hacia_menos_riesgo(ctx)
+        return lugar if lugar is not None and lugar.rasgo("peligro") < 0.5 else None
+
+    def _se_acostaria(self, ctx: Contexto, impulso: str) -> bool:
         susto = susto_de(ctx.memoria)
         if susto is None:
             return self._con_sueño(ctx, impulso)
@@ -93,7 +108,7 @@ class Refugiarse(Definicion):
 
     def _con_sueño(self, ctx: Contexto, impulso: str) -> bool:
         peligro, cansancio, hogar, aqui = self._estado(ctx)
-        if not (impulso == CANSANCIO and cansancio >= 0.6 and peligro < 0.3 and (hogar is None or hogar == aqui or cansancio >= 0.85)):
+        if not (impulso == CANSANCIO and cansancio >= 0.6 and peligro < 0.3 and (hogar is None or hogar == aqui or cansancio >= self.SIN_ESPERA)):
             return False
         return not (ctx.perfil.no_acostarse_con_necesidad and self._otra_aprieta_mas(ctx))
 
@@ -105,11 +120,13 @@ class Refugiarse(Definicion):
         return any(n.rasgo and deficit.get(n.nombre, 0.0) > cansancio for n in ctx.perfil.necesidades)
 
     def elegible(self, ctx: Contexto, impulso: str, intensidad: float) -> bool:
-        return ctx.perfil.duerme and (self._apartarse(ctx, impulso) or self._descansar(ctx, impulso) or self._puerta(ctx) is not None)
+        return ctx.perfil.duerme and (self._apartarse(ctx, impulso) or self._se_acostaria(ctx, impulso) or self._puerta(ctx) is not None)
 
     def paso(self, ctx: Contexto, estrategia: Pieza) -> str:
         if self._apartarse(ctx, estrategia.carga["impulso"]):
             return "apartarse"
+        if self._mejor_sitio(ctx, estrategia.carga["impulso"]) is not None:
+            return "a mejor sitio"
         return "descansar" if self._descansar(ctx, estrategia.carga["impulso"]) else "volver"
 
     def actuar(self, ctx: Contexto, estrategia: Pieza) -> Optional[Propuesta]:
@@ -122,6 +139,11 @@ class Refugiarse(Definicion):
             if salida is None:
                 return None
             return Propuesta(Verbo.MOVER, salida.id, acotar(0.4 + 0.5 * cansancio), 0.8, "alejarse antes de dormir", clase=salida.clase)
+        if estrategia.carga.get("paso") == "a mejor sitio":
+            sitio = self._mejor_sitio(ctx, estrategia.carga["impulso"])
+            if sitio is None:
+                return None
+            return Propuesta(Verbo.MOVER, sitio.id, acotar(0.4 + 0.5 * cansancio), 0.8, "dormir en un suelo con menos riesgo", clase=sitio.clase)
         puerta = self._puerta(ctx)
         if puerta is None:
             return None

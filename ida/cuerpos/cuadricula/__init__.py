@@ -177,8 +177,9 @@ class Cuadricula(Cuerpo):
     seguir_rumbo = staticmethod(seguir_rumbo)
     entorno_visto = staticmethod(entorno_visto)
 
-    def ir_a_lo_visto(self, ctx: Contexto, clases: Collection[str], borde: bool = False) -> Optional[Tuple[str, str]]:
-        ruta = ir_a_lo_visto(ctx, clases, borde)
+    def ir_a_lo_visto(self, ctx: Contexto, clases: Collection[str], borde: bool = False, pasos: Optional[int] = None,
+                      entrar: bool = False) -> Optional[Tuple[str, str]]:
+        ruta = ir_a_lo_visto(ctx, clases, borde, pasos, entrar)
         lugar = self._lugar_en(ctx, ruta[0]) if ruta is not None else None
         return (lugar, ruta[2]) if ruta is not None and lugar is not None else None
 

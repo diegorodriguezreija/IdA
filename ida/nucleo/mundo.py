@@ -113,9 +113,9 @@ class Cuerpo:
         return None
 
     # --- D24 (encargo 88): volver a lo visto y formas de buscar, si el cuerpo tiene un mapa ---
-    def ir_a_lo_visto(self, ctx: "Contexto", clases: Collection[str], borde: bool = False) -> Optional[Tuple[str, str]]:
-        """(id del lugar a la vista que inicia la ruta, clase) hacia el sitio visto más cercano, por el camino conocido, de
-        una de ``clases``. Con ``borde``, solo cuentan los que lindan con lo no visto. None si no hay ruta."""
+    def ir_a_lo_visto(self, ctx: "Contexto", clases: Collection[str], borde: bool = False, pasos: Optional[int] = None, entrar: bool = False) -> Any:
+        """(id del lugar a la vista que inicia la ruta, clase) al sitio visto más cercano de una de ``clases``, o None. Solo cuentan,
+        con ``borde``, los que lindan con lo no visto; con ``pasos``, los que están a esos o menos; con ``entrar`` (D27), los que se pisan sin peligro."""
         return None
 
     def lo_visto_mas_cerca(self, ctx: "Contexto", clases: Collection[str]) -> Optional[Tuple[Any, str]]:
@@ -361,6 +361,9 @@ class Perfil:
     # del mínimo entre energía y descanso. Apagados, la conducta de siempre.
     dormir_a_salvo: bool = False
     cansancio_de_descanso: bool = False
+    # D27 (encargo 99): ``Supervivencia`` cuenta en qué clases de suelo está lo peligroso (sección «riesgo») y ``Huir`` y
+    # ``Refugiarse`` van hacia el suelo con mucho menos riesgo que conozcan cerca. Apagado, la conducta de siempre.
+    riesgo_del_sitio: bool = False
 
 
 NUCLEOS = ("actual", "v2")   # D23

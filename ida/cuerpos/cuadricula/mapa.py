@@ -181,19 +181,23 @@ def _mapa(ctx: Contexto) -> Optional[MapaCuadricula]:
     return cast(MapaCuadricula, ctx.memoria.seccion("cuadricula"))
 
 
-def ir_a_lo_visto(ctx: Contexto, clases: Collection[str],
-                  borde: bool = False) -> Optional[Tuple[Tuple[int, int], int, str]]:
+def ir_a_lo_visto(ctx: Contexto, clases: Collection[str], borde: bool = False, pasos: Optional[int] = None,
+                  entrar: bool = False) -> Optional[Tuple[Tuple[int, int], int, str]]:
     """(casilla siguiente, pasos, clase) hacia la casilla vista más cercana, por casillas transitables y no peligrosas, de
-    una de ``clases``, a ``MAX_RUTA_VISTO`` pasos o menos. El destino no tiene que ser transitable: basta llegar a su lado.
-    Con ``borde``, solo son destino las que lindan con una casilla nunca vista. None si no hay ruta."""
+    una de ``clases``, a ``pasos`` o menos (por defecto, ``MAX_RUTA_VISTO``). El destino no tiene que ser transitable: basta
+    llegar a su lado; con ``entrar`` (D27), sí, y no peligroso. Con ``borde``, solo son destino las que lindan con una casilla
+    nunca vista. None si no hay ruta."""
     mem, aqui = _mapa(ctx), _pos_propia(ctx)
     if mem is None or aqui is None:
         return None
     casillas = mem.casillas
+    tope = MAX_RUTA_VISTO if pasos is None else pasos
     pasable: Dict[str, bool] = {}
+    if entrar:
+        clases = {c for c in clases if mem.transitable(c) is True and not ctx.memoria.peligrosa(c)}
     previo: Dict[Tuple[int, int], Tuple[int, int]] = {}
     capa, d = [aqui], 0
-    while capa and d < MAX_RUTA_VISTO:
+    while capa and d < tope:
         d += 1
         siguiente = []
         for p in capa:

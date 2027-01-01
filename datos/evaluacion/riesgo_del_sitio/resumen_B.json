@@ -1,0 +1,155 @@
+{
+ "puerta": "B",
+ "mundo": "pradera2",
+ "semilla": 7121,
+ "linajes": 32,
+ "vidas": 10,
+ "desde": 6,
+ "commits": [
+  "09f3cf58c3c1477bf8804f2230547518ccdc21ab"
+ ],
+ "latidos_cortados": 0,
+ "pasos": {
+  "base": 3966.3,
+  "riesgo": 4222.3
+ },
+ "ic95_pasos": {
+  "base": [
+   3641.12,
+   4297.63
+  ],
+  "riesgo": [
+   3908.77,
+   4534.77
+  ]
+ },
+ "dif": 256.1,
+ "ic95_dif": [
+  -35.6,
+  537.46
+ ],
+ "linajes_que_mejoran": 20,
+ "mediana_pasos_base": 4687.5,
+ "causas_base": {
+  "final": 73,
+  "lobo": 53,
+  "sed": 23,
+  "hambre": 11
+ },
+ "mueren_con_energia_0_base": 36,
+ "cuentas_base": {
+  "latidos": 632822,
+  "dormida": 202396,
+  "se_acuesta": 2955,
+  "agotada": 157,
+  "aparta": 2065,
+  "en_vela": 2676,
+  "a_mejor_suelo": 0,
+  "huye": 11236,
+  "huye_a_mejor_suelo": 0
+ },
+ "mediana_pasos_riesgo": 6000.0,
+ "causas_riesgo": {
+  "final": 86,
+  "lobo": 32,
+  "sed": 29,
+  "hambre": 13
+ },
+ "mueren_con_energia_0_riesgo": 43,
+ "cuentas_riesgo": {
+  "latidos": 674018,
+  "dormida": 213985,
+  "se_acuesta": 2962,
+  "agotada": 261,
+  "aparta": 3352,
+  "en_vela": 2701,
+  "a_mejor_suelo": 10931,
+  "huye": 10777,
+  "huye_a_mejor_suelo": 3537
+ },
+ "suelos": {
+  "arida": {
+   "linajes": 32,
+   "riesgo_mediana": 0.29,
+   "riesgo_cuartiles": [
+    0.22,
+    0.48
+   ],
+   "prueba_mediana": 0.71,
+   "encuentros": 13,
+   "linajes_con_la_mitad_o_menos": 24
+  },
+  "llanura": {
+   "linajes": 32,
+   "riesgo_mediana": 1.1,
+   "riesgo_cuartiles": [
+    0.74,
+    1.35
+   ],
+   "prueba_mediana": 0.85,
+   "encuentros": 2556,
+   "linajes_con_la_mitad_o_menos": 2
+  },
+  "orilla": {
+   "linajes": 32,
+   "riesgo_mediana": 1.75,
+   "riesgo_cuartiles": [
+    1.36,
+    2.46
+   ],
+   "prueba_mediana": 0.68,
+   "encuentros": 2062,
+   "linajes_con_la_mitad_o_menos": 0
+  },
+  "rio": {
+   "linajes": 32,
+   "riesgo_mediana": 0.58,
+   "riesgo_cuartiles": [
+    0.42,
+    0.72
+   ],
+   "prueba_mediana": 0.42,
+   "encuentros": 0,
+   "linajes_con_la_mitad_o_menos": 9
+  },
+  "vado": {
+   "linajes": 32,
+   "riesgo_mediana": 1.0,
+   "riesgo_cuartiles": [
+    0.99,
+    1.1
+   ],
+   "prueba_mediana": 0.01,
+   "encuentros": 33,
+   "linajes_con_la_mitad_o_menos": 0
+  }
+ },
+ "mordiscos_dormida": {
+  "base": 59,
+  "riesgo": 45
+ },
+ "mordiscos_dormida_por_1000_pasos": {
+  "base": 0.09,
+  "riesgo": 0.07
+ },
+ "mordiscos_despierta": {
+  "base": 161,
+  "riesgo": 117
+ },
+ "mordiscos_despierta_por_1000_pasos": {
+  "base": 0.25,
+  "riesgo": 0.17
+ },
+ "muertes_por_lobo": {
+  "base": 53,
+  "riesgo": 32
+ },
+ "baja_muertes_por_lobo": 39.6,
+ "ic95_baja": [
+  20.51,
+  55.1
+ ],
+ "pasa_pasos": false,
+ "pasa_lobo": true,
+ "pasa": false
+}

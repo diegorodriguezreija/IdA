@@ -16,6 +16,8 @@ propongan. Progresar es que suba el mejor valor. Se agota con las constantes de 
 seguridad, lo que no viene de una estrategia, una acción de S1 hacia una clase que cree nutritiva y una estrategia de S2 o S3
 que sirve a una necesidad con déficit de ``URGENTE`` o más.
 
+**El sueño (D26).** No elige dormir mientras un susto reciente quite el sueño (``Susto.quita_el_sueño``; encargo 99).
+
 **Metas.** Con metas conocidas pendientes (sección «requisitos»), S3 ya tiene un plan: solo prueba si nadie propone nada, y
 no retiene cadenas.
 
@@ -33,6 +35,7 @@ from ida.core.memoria.pistas import CONFIANZA_SACIA
 from ida.core.memoria.valor_actos import SECCION, PesosActos
 from ida.nucleo import estrategia as est
 from ida.nucleo.arquitectura import Componente, Contexto
+from ida.nucleo.memoria.susto import susto_de
 from ida.nucleo.pieza import Pieza, acotar
 from ida.nucleo.vocabulario import Relacion, Verbo
 from ida.sistemas.valor_actos import ValoracionActos
@@ -129,6 +132,9 @@ class Hipotesis(Componente):
     # --- el acto ---------------------------------------------------------------------------------------------------------
     def _elegir(self, ctx: Contexto, sec: PesosActos, rep: Pieza) -> Dict[str, Any]:
         actos, rasgos = list(rep.carga["actos"]), list(rep.carga["rasgos"])
+        susto = susto_de(ctx.memoria)
+        if susto is not None and susto.quita_el_sueño(ctx.latido, ctx.soma.vitalidad):   # D26 (arreglo del encargo 96)
+            actos = [a for a in actos if a["verbo"] != Verbo.DORMIR] or actos
         cx = list(rep.carga.get("contexto", []))
         valores = [v.valorar(ctx, sec, actos, rasgos, cx) for v in self.valoradores]
         sumas = [sum(v[a["clave"]] for v in valores) for a in actos]

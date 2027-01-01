@@ -308,12 +308,12 @@ def _comprobar_plasticidad(org: "Organismo") -> None:
 def _registrar_secciones(org: "Organismo", cuerpo: Optional[Cuerpo]) -> None:
     """Memoria (D7): las secciones de sus dueños (el cuerpo y después los Componentes montados, en orden), que reciben
     al registrarse el manual y el legado que la Memoria guardó para ellas."""
-    fuentes: List[Tuple[str, Any]] = [(cuerpo.nombre, cuerpo)] if cuerpo is not None else []
-    fuentes += [(c.__class__.__name__, c) for c in org.montados() if not c.de_cuerpo]
-    for dueño, fuente in fuentes:
-        declarada = fuente.seccion_memoria(org.perfil)
-        if declarada is not None and org.memoria.dueño(declarada[0]) != dueño:   # una memoria ya montada por el
-            org.memoria.registrar_seccion(declarada[0], dueño, declarada[1])     # mismo dueño conserva su sección
+    del_cuerpo = cuerpo.seccion_memoria(org.perfil) if cuerpo is not None else None
+    declaradas = [(cuerpo.nombre, *del_cuerpo)] if cuerpo is not None and del_cuerpo is not None else []
+    declaradas += [(c.__class__.__name__, *s) for c in org.montados() if not c.de_cuerpo for s in c.secciones_memoria(org.perfil)]
+    for dueño, nombre, seccion in declaradas:
+        if org.memoria.dueño(nombre) != dueño:   # una memoria ya montada por el mismo dueño conserva su sección
+            org.memoria.registrar_seccion(nombre, dueño, seccion)
 
 
 def _destino(org: "Organismo", destino: str) -> Tuple[Modulo, Optional[List[Componente]], str]:
