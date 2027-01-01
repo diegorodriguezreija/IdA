@@ -1175,3 +1175,71 @@ def test_control_cuesta_abajo_sin_memoria_y_determinista() -> None:
     assert "intentos_cuesta_abajo" in a and "llegadas_agua_cuesta_abajo" in a
 
 
+# --- 7. Encargo 104: daño ajustable y registro del riesgo ---------------------
+
+def _mordisco(dormida: bool, n_lobos: int = 1, **danos: int) -> EntornoPradera2:
+    """Un paso con ``n_lobos`` lobos ya junto a IdA, que empieza con la salud al máximo."""
+    env = EntornoPradera2(n_lobos=3, **danos)
+    env.reiniciar(31)
+    env.lobos = env.lobos[:n_lobos]
+    x, y = env.pos
+    for lobo, (dx, dy) in zip(env.lobos, ((1, 0), (-1, 0), (0, 1)), strict=False):
+        lobo.pos = (x + dx, y + dy)
+        lobo.espera_mordisco = 0
+    env._lobos_por_pos = {lobo.pos: lobo for lobo in env.lobos}
+    if dormida:
+        env.energia = 5
+        env.dormido = True
+    env.step("noop")
+    return env
+
+
+def test_dano_mordisco_por_defecto_y_ajustado() -> None:
+    assert _mordisco(False).salud == 6 and _mordisco(True).salud == 3
+    assert _mordisco(False, dano_mordisco=1, dano_mordisco_dormida=2).salud == 8
+    assert _mordisco(True, dano_mordisco=1, dano_mordisco_dormida=2).salud == 7
+    # Sin regla de «no puede matar»: un mordisco que llega a la salud que queda, mata
+    muerta = _mordisco(False, dano_mordisco=9)
+    assert muerta.terminado and muerta.causa_muerte == "lobo" and muerta.registro_riesgo["mordiscos_despierta"] == 1
+
+
+def test_mordiscos_despierta_y_dormida_se_cuentan_aparte() -> None:
+    d = _mordisco(False, dano_mordisco=1).registro_riesgo
+    assert (d["mordiscos_despierta"], d["mordiscos_dormida"]) == (1, 0)
+    # Dos lobos en el mismo paso: el primero la encuentra dormida y la despierta; el segundo, despierta
+    env = _mordisco(True, n_lobos=2, dano_mordisco=1, dano_mordisco_dormida=2)
+    assert env.salud == 9 - 2 - 1
+    assert (env.registro_riesgo["mordiscos_despierta"], env.registro_riesgo["mordiscos_dormida"]) == (1, 1)
+
+
+@pytest.mark.parametrize("cuerpo", ["simple", "cascada"])
+def test_registro_riesgo_cuadra_con_la_traza(cuerpo: str) -> None:
+    """Los contadores nuevos, contra la traza; y diagnostico() no cambia de claves."""
+    m = MundoPradera2(cuerpo=cuerpo, dano_mordisco=0, dano_mordisco_dormida="1")
+    total = {"bajo": 0, "despierta": 0, "dormida": 0}
+    for semilla in (31, 32, 33):
+        m.reiniciar(semilla)
+        rng = random.Random(semilla)
+        nombres = ["comida", "agua", "energia"] + (["descanso"] if cuerpo == "cascada" else [])
+        bajo = dict.fromkeys(nombres, 0)
+        while not m.terminado():
+            m.ejecutar_primitivas([rng.choice(ACCIONES)])
+            for n in nombres:
+                bajo[n] += getattr(m.env, n) < 3
+        d = m.diagnostico_riesgo()
+        assert d["pasos_bajo_tercio"] == bajo
+        assert d["mordiscos_despierta"] + d["mordiscos_dormida"] == m.diagnostico()["mordiscos_recibidos"]
+        assert (d["dano_mordisco"], d["dano_mordisco_dormida"]) == (0, 1)
+        assert not set(d) & set(m.diagnostico())
+        total["bajo"] += sum(bajo.values())
+        total["despierta"] += d["mordiscos_despierta"]
+        total["dormida"] += d["mordiscos_dormida"]
+    assert all(v > 0 for v in total.values()), total
+
+
+def test_dano_mordisco_opciones_y_limites() -> None:
+    defecto = {o["nombre"]: o["defecto"] for o in MundoPradera2.opciones()}
+    assert (defecto["dano_mordisco"], defecto["dano_mordisco_dormida"]) == (3, 6)
+    for malo in ({"dano_mordisco": -1}, {"dano_mordisco_dormida": 10}):
+        with pytest.raises(ValueError):
+            EntornoPradera2(**malo)

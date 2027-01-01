@@ -136,6 +136,10 @@ class Lobo:
 class EntornoPradera:
     """Entorno determinista de la pradera (96 × 96), sin dibujo."""
 
+    # Salud que quita un mordisco, despierta y dormida (fijo aquí; la pradera 2 lo ajusta por vida, encargo 104)
+    dano_mordisco: int = DANO_MORDISCO
+    dano_mordisco_dormida: int = DANO_MORDISCO * 2
+
     def __init__(
         self,
         n_lobos: int = LOBOS_DEFECTO,
@@ -733,7 +737,7 @@ class EntornoPradera:
 
             # Ataque si está junto a IdA
             if _manhattan(lobo.pos, self.pos) == 1 and lobo.espera_mordisco == 0:
-                dano = DANO_MORDISCO * 2 if self.dormido else DANO_MORDISCO
+                dano = self.dano_mordisco_dormida if self.dormido else self.dano_mordisco
                 self.salud = max(0, self.salud - dano)
                 if self.dormido:
                     self.dormido = False

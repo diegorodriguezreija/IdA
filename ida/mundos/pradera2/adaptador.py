@@ -15,6 +15,8 @@ from ida.mundos.pradera.adaptador import LETRA, MundoPradera, _t, cargar_manual
 from ida.mundos.pradera2.entorno import (
     CUERPOS_PRADERA2,
     CUERPO_DEFECTO,
+    DANO_MORDISCO,
+    DANO_MORDISCO_DORMIDA,
     DIRECCIONES,
     LOBO,
     LOBOS_DEFECTO,
@@ -115,6 +117,30 @@ OPCIONES_PRADERA2 = [
             "Impassable rock clusters (3-5% of plain and arid tiles), without blocking sight or isolating areas.",
         ),
     ),
+    opcion(
+        "dano_mordisco",
+        "entero",
+        DANO_MORDISCO,
+        _t("Daño del mordisco", "Bite damage"),
+        _t(
+            "Salud (de 9) que quita un mordisco despierta (3 por defecto).",
+            "Health (out of 9) lost to a bite while awake (3 default).",
+        ),
+        min=0,
+        max=MAX_NECESIDAD,
+    ),
+    opcion(
+        "dano_mordisco_dormida",
+        "entero",
+        DANO_MORDISCO_DORMIDA,
+        _t("Daño del mordisco dormida", "Bite damage while asleep"),
+        _t(
+            "Salud (de 9) que quita un mordisco dormida (6 por defecto).",
+            "Health (out of 9) lost to a bite while asleep (6 default).",
+        ),
+        min=0,
+        max=MAX_NECESIDAD,
+    ),
 ]
 
 
@@ -131,6 +157,8 @@ class MundoPradera2(MundoPradera):
         cuerpo: Any = CUERPO_DEFECTO,
         relieve: Any = False,
         rocas: Any = False,
+        dano_mordisco: Any = DANO_MORDISCO,
+        dano_mordisco_dormida: Any = DANO_MORDISCO_DORMIDA,
         **_: Any,
     ) -> None:
         cuerpo_str = str(cuerpo).strip()
@@ -152,6 +180,8 @@ class MundoPradera2(MundoPradera):
             cuerpo=self.cuerpo,
             relieve=self.relieve,
             rocas=self.rocas,
+            dano_mordisco=int(dano_mordisco),
+            dano_mordisco_dormida=int(dano_mordisco_dormida),
         )
         self.t = 0
         self.odometria = Odometria()
@@ -324,6 +354,15 @@ class MundoPradera2(MundoPradera):
             cuerpo=cuerpo_obs,
             ambiente={"luz": luz},
         )
+
+    def diagnostico_riesgo(self) -> Dict[str, Any]:
+        """Encargo 104: el daño fijado, los mordiscos despierta y dormida y los pasos con cada necesidad por debajo de un
+        tercio. Solo para medir, como ``diagnostico`` (que no cambia); ningún paquete de ``ida`` lo lee."""
+        return {
+            "dano_mordisco": self.env.dano_mordisco,
+            "dano_mordisco_dormida": self.env.dano_mordisco_dormida,
+            **copy.deepcopy(self.env.registro_riesgo),
+        }
 
     def puntuacion(self) -> Dict[str, Any]:
         base = super().puntuacion()
