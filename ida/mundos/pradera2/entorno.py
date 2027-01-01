@@ -62,6 +62,7 @@ __all__ = [
     "CUERPOS_PRADERA2",
     "CUERPO_DEFECTO",
     "DANO_MORDISCO",
+    "DANO_MORDISCO_DORMIDA",
     "DIRECCIONES",
     "DURACION_DIA",
     "DURACION_MICROSUENO",
@@ -138,6 +139,7 @@ PASOS_ENERGIA_REPOSO = 25
 PASOS_ENERGIA_MOV = 20
 PASOS_ENERGIA_DORMIDA = 11
 
+DANO_MORDISCO_DORMIDA = DANO_MORDISCO * 2
 PASOS_DANO_DESPIERTA = 16
 PASOS_DANO_DORMIDA = 31
 
@@ -211,6 +213,8 @@ class EntornoPradera2(EntornoPradera):
         coef_subida: float = RELIEVE_COEF_SUBIDA,
         altura_colina: float = RELIEVE_ALTURA_COLINA,
         n_hondonadas: Optional[int] = None,
+        dano_mordisco: int = DANO_MORDISCO,
+        dano_mordisco_dormida: int = DANO_MORDISCO_DORMIDA,
     ) -> None:
         if cuerpo not in CUERPOS_PRADERA2:
             raise ValueError(f"cuerpo debe ser uno de {CUERPOS_PRADERA2}, recibido {cuerpo!r}")
@@ -223,6 +227,14 @@ class EntornoPradera2(EntornoPradera):
         if n_hondonadas is not None and int(n_hondonadas) < 0:
             raise ValueError(f"n_hondonadas debe ser >= 0 o None, recibido {n_hondonadas}")
 
+        for nombre_dano, dano in (("dano_mordisco", dano_mordisco), ("dano_mordisco_dormida", dano_mordisco_dormida)):
+            if not (0 <= int(dano) <= MAX_NECESIDAD):
+                raise ValueError(f"{nombre_dano} debe estar entre 0 y {MAX_NECESIDAD}, recibido {dano}")
+
+        self.dano_mordisco = int(dano_mordisco)
+        self.dano_mordisco_dormida = int(dano_mordisco_dormida)
+        # Encargo 104: aparte de ``registro``, cuyas claves fijan las huellas de trazas de ``tests/test_pradera2.py``
+        self.registro_riesgo: Dict[str, Any] = {}
         self.cuerpo = cuerpo
         self.microsuenos = bool(microsuenos)
         self.relieve = bool(relieve)
@@ -339,6 +351,11 @@ class EntornoPradera2(EntornoPradera):
         if self.cuerpo == "cascada":
             self.registro["microsuenos_iniciados"] = 0
             self.registro["pasos_microsueno"] = 0
+        self.registro_riesgo = {
+            "mordiscos_despierta": 0,
+            "mordiscos_dormida": 0,
+            "pasos_bajo_tercio": dict.fromkeys(self._niveles_necesidades(), 0),
+        }
 
         self.altura = []
         self.hondonadas_secas = []
@@ -692,6 +709,26 @@ class EntornoPradera2(EntornoPradera):
         self.registro["causa_muerte"] = self.causa_muerte
         self.registro["necesidades_a_cero"] = list(self.necesidades_a_cero)
 
+    # --- registro del riesgo (encargo 104) -----------------------------------
+    def _niveles_necesidades(self) -> Dict[str, int]:
+        """Nivel (0 a 9) de cada necesidad; el descanso solo cuenta aparte en ``cascada`` (en ``simple`` es la energía)."""
+        niveles = {"comida": self.comida, "agua": self.agua, "energia": self.energia}
+        if self.cuerpo == "cascada":
+            niveles["descanso"] = self.descanso
+        return niveles
+
+    def _actualizar_lobos(self) -> bool:
+        """Los lobos de la pradera; cuenta además los mordiscos recibidos despierta y dormida. El primer mordisco la
+        despierta, así que en un mismo paso solo el primero puede encontrarla dormida."""
+        dormida = self.dormido
+        antes = self.registro["mordiscos_recibidos"]
+        mordido = super()._actualizar_lobos()
+        nuevos = self.registro["mordiscos_recibidos"] - antes
+        en_sueno = 1 if dormida and nuevos else 0
+        self.registro_riesgo["mordiscos_dormida"] += en_sueno
+        self.registro_riesgo["mordiscos_despierta"] += nuevos - en_sueno
+        return mordido
+
     # --- paso del entorno ----------------------------------------------------
     def step(self, accion: str) -> Dict[str, Any]:
         if self.cuerpo == "cascada":
@@ -795,6 +832,9 @@ class EntornoPradera2(EntornoPradera):
         return avance, comio, bebio
 
     def _cerrar_paso_registro(self, *, estaba_despierta: bool, comio: bool, bebio: bool) -> None:
+        for nombre, nivel in self._niveles_necesidades().items():
+            if 3 * nivel < MAX_NECESIDAD:
+                self.registro_riesgo["pasos_bajo_tercio"][nombre] += 1
         if estaba_despierta:
             self.registro["suma_alimentacion_despierta"] += self.comida
 
