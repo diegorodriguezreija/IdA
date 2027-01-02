@@ -50,7 +50,7 @@ DIRECCIONES: Tuple[Pos, ...] = ((1, 0), (0, 1), (-1, 0), (0, -1))
 
 LIMITE_PROVISIONAL = 1000
 # Límite de pasos, el mismo para todos los tipos y variantes. Sale de ``medir.py resolver`` (regla en PUERTAS.md).
-LIMITE: Optional[int] = None
+LIMITE: Optional[int] = 250
 
 ACCIONES = ("izquierda", "derecha", "avanzar", "coger", "usar", "comer", "nada")
 PRIMITIVAS_CUERPO = {"izquierda": "izquierda", "derecha": "derecha", "avanzar": "avanzar", Verbo.COGER.value: "coger",
