@@ -146,7 +146,8 @@ def medir_azar() -> Dict[str, Any]:
                       "despensa_antes": sum(f["despensa_antes"] is True for f in fs),
                       "otra_antes": sum(f["despensa_antes"] is False for f in fs)}
     resumen["mismo_primer_uso"] = sum(len({f["paso_primer_uso"] for f in trio}) == 1 for trio in zip(*filas.values(), strict=True))
-    return {"resumen": resumen, "filas": [f for fs in filas.values() for f in fs]}
+    columnas = list(filas["BUENA"][0])              # una lista por vida, no un diccionario: el fichero ocupa la cuarta parte
+    return {"resumen": resumen, "columnas": columnas, "filas": [[f[c] for c in columnas] for fs in filas.values() for f in fs]}
 
 
 def main() -> None:
