@@ -38,7 +38,9 @@ Con `Perfil.proactiva_s3`, apagado por defecto. Sin `probar_hipotesis`, error al
 
 Lo imaginado vive solo en la pieza `Plan`: nada de lo que aprende la lee. Las vueltas (regla 8) se cuentan solo cuando decidió `Hipotesis` con ese plan, como en el prototipo.
 
-**La pieza `Plan`:** `acto`, `objetivo`, `necesidad` (vacía si es un experimento), `probabilidad`, `coste`, `valor` y `cadena`. Va a `ev` con arousal 0, como la pieza `Repertorio`: cuesta 1 de amplitud y 0 de potencia. Dos efectos pequeños que el prototipo no tenía: con la amplitud llena no entra (S3 decide como hoy), y su 0 baja un poco la media de tensión del latido.
+**La pieza `Plan`:** `acto`, `objetivo`, `necesidad` (vacía si es un experimento), `probabilidad`, `coste`, `valor` y `cadena`. Se registra en `ef`, sin coste de atención: es una intención de acto, no algo percibido.
+
+> **Corregido el 2/1/2027, aprobado por A1.** La primera versión la ponía en `ev`, con 1 de amplitud, y decía que perderla con la amplitud llena era un efecto pequeño. No lo es: en dos vidas de pradera (semilla 31), 24 de las 61 decisiones con plan lo perdían, y la conducta se apartaba de la referencia. Que S3 planee sin pagar atención ni potencia queda declarado como deuda en D29.
 
 ## 4. El contrato del cuerpo
 
