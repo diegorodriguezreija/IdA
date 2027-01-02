@@ -30,9 +30,9 @@ Puerta B, éxito en % de las vidas 1-10, 16 linajes:
 
 LlaveInutil no llega a +30 porque sin la Proactiva ya se resuelve el 72 %. Las demás predicciones se cumplen. 0 latidos cortados en los doce lotes.
 
-## Lo que hay que decidir: la herencia de «efectos»
+## La herencia de «efectos»: se mantiene, provisional
 
-El añadido del encargo fijó que, si F falla, «efectos» no se hereda. **F falla por un linaje. El código de la rama sigue heredando,** tal como se midió: cambiarlo exige medir otra vez con semillas nuevas.
+El añadido del encargo fijó que, si F falla, «efectos» no se hereda. **F no pasa, por un linaje. La herencia se mantiene por decisión del autor (2/1/2027),** con el interruptor apagado, hasta medir la terquedad entre generaciones (encargo 107). El código no cambia: es el que se midió.
 
 **Qué pasa en F.** Éxito en % por vida; el efecto falso entra en la 11 y la puerta mira la 12:
 
@@ -59,13 +59,30 @@ Sin herencia, solo MetaALaVista pasaría de +30: **la puerta B fallaría.** En l
 
 **La lectura de F es mía.** El encargo no dice a quién se le da el efecto falso. Elegí un linaje con 10 vidas vividas y el caso exigente, antes de medir. Con la lectura de recién nacido también falla, pero ahí el linaje sin efecto falso tampoco llega al 90 %.
 
-## Crafter: una bajada pequeña, sin causa demostrada
+## Crafter: una bajada que no se repite en la réplica
+
+**La puerta C sigue constando como no pasada.** Lo medido con su semilla, la 7141:
 
 - **S3 interviene poco:** decide en 286 de 44 578 latidos sin la Proactiva (46 de 144 vidas) y en 347 de 41 444 con ella (45 de 144). En 171 de esas 347 hace el primer acto del plan.
 - **La bajada aparece aunque S3 no decida.** En las 99 vidas en que no decidió nunca, los logros bajan 0,45 por vida; en las 45 en que sí, 0,56.
 - **Las vidas divergen pronto:** solo 2 de las 24 primeras vidas son iguales. Con el interruptor, el `Repertorio` evita lo que hace daño y eso cambia también los sorteos. No he comprobado si es la causa.
 - **No aparece en las vidas 1-6:** 9,90 logros por vida sin y 9,97 con. En las 7-12, 10,41 y 9,92.
-- El intervalo no incluye el 0. Es una sola semilla, pero no puedo descartar que estorbe un poco.
+- El intervalo no incluye el 0, pero es una sola semilla.
+
+**Réplica de A1,** hecha después con el código de esta rama: semilla 7150, 24 linajes de 12 vidas. Son las cifras que dio A1; sus datos no están en esta carpeta y no las he recalculado.
+
+| Score, vidas 7-12 | |
+| --- | ---: |
+| sin | 21,75 |
+| con | 22,29 |
+| Placebo: con, y `ValorPlan` a 0 | 22,09 |
+
+| Con − sin | Diferencia [IC 95 %] |
+| --- | --- |
+| Vidas 7-12 | +0,53 [−1,09; +2,47] |
+| Las 12 vidas | +0,24 [−1,24; +1,71] |
+
+La bajada de la 7141 no se repite. La réplica tampoco demuestra una mejora: los dos intervalos incluyen el 0.
 
 ## Pradera: lobos y mordiscos
 
@@ -130,7 +147,7 @@ El código hace lo mismo acción a acción en 31 corridas (semilla 31), una vez 
 
 ## Límites
 
-- Una sola semilla por puerta, ya gastada: 7140, 7141, 7142, 7143 y 7147.
+- Una sola semilla por puerta, ya gastada: 7140, 7141, 7142, 7143 y 7147. La réplica de Crafter gastó la 7150.
 - No se ha medido por separado cuánto aportan el plan, los experimentos y el daño.
 - Las constantes son las del prototipo. Ninguna se ha ajustado.
 
@@ -138,7 +155,7 @@ El código hace lo mismo acción a acción en 31 corridas (semilla 31), una vez 
 
 - **Componentes:** uno nuevo, `Prevision`, montado solo con el interruptor (el mapa pasa de 90 a 91 elementos). **Secciones de la Memoria:** una, «efectos». **Estrategias:** ninguna. **Piezas propias de un mundo:** 0 antes y 0 después. **Contrato del cuerpo:** un método, `Cuerpo.terreno`.
 - **Interruptores:** 1. **Constantes nuevas:** 15, con los valores del prototipo; la lista está en D29.
-- **Generalidad:** nada nombra clases de un mundo (`test_pureza` en verde; las pruebas de unidad usan clases inventadas). Hay mejora demostrada en los puzles de MiniGrid, MiniHack y las dos cajas; en la pradera no está demostrada y en Crafter empeora. El terreno solo existe en la cuadrícula: un cuerpo sin él no planea.
+- **Generalidad:** nada nombra clases de un mundo (`test_pureza` en verde; las pruebas de unidad usan clases inventadas). Hay mejora demostrada en los puzles de MiniGrid, MiniHack y las dos cajas; en la pradera no está demostrada, y en Crafter bajó con la semilla 7141 y no con la 7150. El terreno solo existe en la cuadrícula: un cuerpo sin él no planea.
 - **Las tres preguntas de D18:** no busca Score. Sirve a S3: saber qué provoca cada acto y usarlo.
 
 ## Cómo repetirlo
