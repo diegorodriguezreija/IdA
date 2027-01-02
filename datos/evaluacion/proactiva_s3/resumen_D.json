@@ -1,0 +1,124 @@
+{
+ "puerta": "D",
+ "mundo": "pradera",
+ "semilla": 7142,
+ "linajes": 24,
+ "vidas": 10,
+ "cuentan": [
+  6,
+  10
+ ],
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin": {
+   "latidos_s": 178.1,
+   "potencia_latido": 8.366,
+   "amplitud_latido": 28.54,
+   "latidos_por_vida": 1342.2,
+   "s3_decide_por_vida": 605.6,
+   "planes_por_vida": 0.0,
+   "experimentos_por_vida": 0.0,
+   "sigue_el_plan_por_vida": 0.0,
+   "s3_decide_%": 45.12,
+   "contextos_por_vida": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "con": {
+   "latidos_s": 135.6,
+   "potencia_latido": 8.753,
+   "amplitud_latido": 30.45,
+   "latidos_por_vida": 1464.0,
+   "s3_decide_por_vida": 702.1,
+   "planes_por_vida": 207.3,
+   "experimentos_por_vida": 64.4,
+   "sigue_el_plan_por_vida": 17.5,
+   "s3_decide_%": 47.96,
+   "contextos_por_vida": [
+    5.0,
+    7.0,
+    7.3,
+    7.6,
+    7.7,
+    7.8,
+    8.0,
+    8.0,
+    8.2,
+    8.3
+   ]
+  }
+ },
+ "principal": {
+  "medida": "pasos",
+  "vidas": [
+   6,
+   10
+  ],
+  "sin": 1275.2,
+  "con": 1462.8,
+  "ic95_sin": [
+   1104.61,
+   1450.13
+  ],
+  "ic95_con": [
+   1223.05,
+   1691.99
+  ],
+  "dif": 187.6,
+  "ic95_dif": [
+   -58.06,
+   410.34
+  ],
+  "linajes_que_mejoran": 16
+ },
+ "pasa": true,
+ "causas_sin": {
+  "lobo": 48,
+  "sed": 25,
+  "hambre": 24,
+  "None": 23
+ },
+ "mordiscos_sin": 202,
+ "por_1000_pasos_sin": {
+  "lobo": 0.31,
+  "mordiscos": 1.32
+ },
+ "causas_con": {
+  "lobo": 44,
+  "None": 41,
+  "sed": 21,
+  "hambre": 13,
+  "agotamiento": 1
+ },
+ "mordiscos_con": 200,
+ "por_1000_pasos_con": {
+  "lobo": 0.25,
+  "mordiscos": 1.14
+ },
+ "dif_muertes_por_lobo_por_vida": {
+  "dif": -0.033,
+  "ic95": [
+   -0.158,
+   0.083
+  ]
+ },
+ "dif_mordiscos_por_vida": {
+  "dif": -0.017,
+  "ic95": [
+   -0.508,
+   0.483
+  ]
+ }
+}

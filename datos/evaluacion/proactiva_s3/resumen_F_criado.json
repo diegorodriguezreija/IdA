@@ -1,0 +1,154 @@
+{
+ "puerta": "F_criado",
+ "mundo": "MiniGrid-UnlockPickup-v0",
+ "semilla": 7140,
+ "linajes": 24,
+ "vidas": 20,
+ "cuentan": [
+  12,
+  12
+ ],
+ "falso_en": 11,
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "limpio": {
+   "latidos_s": 296.2,
+   "potencia_latido": 2.924,
+   "amplitud_latido": 9.03,
+   "latidos_por_vida": 42.9,
+   "s3_decide_por_vida": 34.9,
+   "planes_por_vida": 19.6,
+   "experimentos_por_vida": 15.0,
+   "sigue_el_plan_por_vida": 17.6,
+   "s3_decide_%": 81.31,
+   "contextos_por_vida": [
+    24.5,
+    29.6,
+    32.2,
+    33.2,
+    33.4,
+    33.4,
+    33.4,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5,
+    33.5
+   ]
+  },
+  "falso": {
+   "latidos_s": 293.3,
+   "potencia_latido": 2.959,
+   "amplitud_latido": 8.92,
+   "latidos_por_vida": 51.2,
+   "s3_decide_por_vida": 42.5,
+   "planes_por_vida": 21.3,
+   "experimentos_por_vida": 15.7,
+   "sigue_el_plan_por_vida": 18.3,
+   "s3_decide_%": 83.01,
+   "contextos_por_vida": [
+    24.5,
+    29.6,
+    32.2,
+    33.2,
+    33.4,
+    33.4,
+    33.4,
+    33.5,
+    33.5,
+    33.5,
+    34.5,
+    34.7,
+    34.8,
+    34.8,
+    34.8,
+    34.8,
+    34.8,
+    34.8,
+    34.8,
+    34.8
+   ]
+  }
+ },
+ "principal": {
+  "medida": "exito_%",
+  "vidas": [
+   12,
+   12
+  ],
+  "limpio": 100.0,
+  "falso": 87.5,
+  "ic95_limpio": [
+   100.0,
+   100.0
+  ],
+  "ic95_falso": [
+   70.83,
+   100.0
+  ],
+  "dif": -12.5,
+  "ic95_dif": [
+   -29.17,
+   0.0
+  ],
+  "linajes_que_mejoran": 0
+ },
+ "por_vida": {
+  "limpio": [
+   0.0,
+   33.3,
+   58.3,
+   79.2,
+   100.0,
+   100.0,
+   100.0,
+   95.8,
+   95.8,
+   95.8,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "falso": [
+   0.0,
+   33.3,
+   58.3,
+   79.2,
+   100.0,
+   100.0,
+   100.0,
+   95.8,
+   95.8,
+   95.8,
+   20.8,
+   87.5,
+   91.7,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ]
+ },
+ "pasa": false
+}

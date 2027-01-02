@@ -1,0 +1,130 @@
+{
+ "puerta": "B_LlaveInutil",
+ "mundo": "herramientas.puzles:IdA-Puzle-LlaveInutil-v0",
+ "semilla": 7140,
+ "linajes": 16,
+ "vidas": 20,
+ "cuentan": [
+  1,
+  10
+ ],
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin": {
+   "latidos_s": 319.0,
+   "potencia_latido": 2.684,
+   "amplitud_latido": 9.36,
+   "latidos_por_vida": 23.0,
+   "s3_decide_por_vida": 18.3,
+   "planes_por_vida": 0.0,
+   "experimentos_por_vida": 0.0,
+   "sigue_el_plan_por_vida": 0.0,
+   "s3_decide_%": 79.36,
+   "contextos_por_vida": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "con": {
+   "latidos_s": 304.3,
+   "potencia_latido": 2.56,
+   "amplitud_latido": 8.93,
+   "latidos_por_vida": 11.0,
+   "s3_decide_por_vida": 9.3,
+   "planes_por_vida": 9.3,
+   "experimentos_por_vida": 1.7,
+   "sigue_el_plan_por_vida": 8.5,
+   "s3_decide_%": 84.99,
+   "contextos_por_vida": [
+    7.9,
+    8.6,
+    9.2,
+    9.4,
+    9.7,
+    9.8,
+    9.9,
+    10.1,
+    10.5,
+    10.6,
+    10.6,
+    10.6,
+    10.8,
+    10.8,
+    10.9,
+    10.9,
+    10.9,
+    10.9,
+    10.9,
+    11.1
+   ]
+  }
+ },
+ "principal": {
+  "medida": "exito_%",
+  "vidas": [
+   1,
+   10
+  ],
+  "sin": 71.9,
+  "con": 98.1,
+  "ic95_sin": [
+   60.62,
+   82.5
+  ],
+  "ic95_con": [
+   96.25,
+   100.0
+  ],
+  "dif": 26.2,
+  "ic95_dif": [
+   15.62,
+   37.5
+  ],
+  "linajes_que_mejoran": 13
+ },
+ "resto": {
+  "medida": "exito_%",
+  "vidas": [
+   11,
+   20
+  ],
+  "sin": 93.8,
+  "con": 100.0,
+  "ic95_sin": [
+   86.25,
+   99.38
+  ],
+  "ic95_con": [
+   100.0,
+   100.0
+  ],
+  "dif": 6.2,
+  "ic95_dif": [
+   0.62,
+   13.75
+  ],
+  "linajes_que_mejoran": 4
+ },
+ "pasa": false
+}

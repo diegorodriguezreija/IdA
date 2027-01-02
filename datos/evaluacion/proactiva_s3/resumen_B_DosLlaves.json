@@ -1,0 +1,130 @@
+{
+ "puerta": "B_DosLlaves",
+ "mundo": "herramientas.puzles:IdA-Puzle-DosLlaves-v0",
+ "semilla": 7140,
+ "linajes": 16,
+ "vidas": 20,
+ "cuentan": [
+  1,
+  10
+ ],
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin": {
+   "latidos_s": 314.5,
+   "potencia_latido": 3.55,
+   "amplitud_latido": 12.61,
+   "latidos_por_vida": 87.2,
+   "s3_decide_por_vida": 68.5,
+   "planes_por_vida": 0.0,
+   "experimentos_por_vida": 0.0,
+   "sigue_el_plan_por_vida": 0.0,
+   "s3_decide_%": 78.61,
+   "contextos_por_vida": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "con": {
+   "latidos_s": 282.5,
+   "potencia_latido": 3.243,
+   "amplitud_latido": 11.78,
+   "latidos_por_vida": 37.1,
+   "s3_decide_por_vida": 27.0,
+   "planes_por_vida": 21.0,
+   "experimentos_por_vida": 11.5,
+   "sigue_el_plan_por_vida": 14.4,
+   "s3_decide_%": 72.76,
+   "contextos_por_vida": [
+    13.8,
+    17.2,
+    19.0,
+    20.7,
+    22.4,
+    23.3,
+    24.2,
+    24.9,
+    25.8,
+    26.1,
+    26.2,
+    26.4,
+    26.5,
+    26.6,
+    26.7,
+    26.9,
+    26.9,
+    26.9,
+    27.1,
+    27.1
+   ]
+  }
+ },
+ "principal": {
+  "medida": "exito_%",
+  "vidas": [
+   1,
+   10
+  ],
+  "sin": 25.0,
+  "con": 68.8,
+  "ic95_sin": [
+   19.38,
+   30.0
+  ],
+  "ic95_con": [
+   58.75,
+   78.12
+  ],
+  "dif": 43.8,
+  "ic95_dif": [
+   32.5,
+   54.39
+  ],
+  "linajes_que_mejoran": 16
+ },
+ "resto": {
+  "medida": "exito_%",
+  "vidas": [
+   11,
+   20
+  ],
+  "sin": 25.0,
+  "con": 100.0,
+  "ic95_sin": [
+   18.75,
+   31.88
+  ],
+  "ic95_con": [
+   100.0,
+   100.0
+  ],
+  "dif": 75.0,
+  "ic95_dif": [
+   68.12,
+   81.25
+  ],
+  "linajes_que_mejoran": 16
+ },
+ "pasa": true
+}
