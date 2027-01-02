@@ -1,0 +1,170 @@
+{
+ "puerta": "E",
+ "mundo": "MiniHack-Room-Monster-15x15-v0",
+ "semilla": 7143,
+ "linajes": 24,
+ "vidas": 40,
+ "cuentan": [
+  1,
+  40
+ ],
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin": {
+   "latidos_s": 141.8,
+   "potencia_latido": 4.608,
+   "amplitud_latido": 24.16,
+   "latidos_por_vida": 43.1,
+   "s3_decide_por_vida": 37.0,
+   "planes_por_vida": 0.0,
+   "experimentos_por_vida": 0.0,
+   "sigue_el_plan_por_vida": 0.0,
+   "s3_decide_%": 85.93,
+   "contextos_por_vida": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "con": {
+   "latidos_s": 120.3,
+   "potencia_latido": 5.352,
+   "amplitud_latido": 32.01,
+   "latidos_por_vida": 15.6,
+   "s3_decide_por_vida": 13.4,
+   "planes_por_vida": 13.8,
+   "experimentos_por_vida": 1.5,
+   "sigue_el_plan_por_vida": 11.9,
+   "s3_decide_%": 85.82,
+   "contextos_por_vida": [
+    4.5,
+    5.3,
+    5.5,
+    5.9,
+    6.1,
+    6.2,
+    6.2,
+    6.2,
+    6.3,
+    6.4,
+    6.5,
+    6.6,
+    6.6,
+    6.6,
+    6.6,
+    6.7,
+    6.8,
+    6.8,
+    6.8,
+    6.8,
+    6.9,
+    7.0,
+    7.0,
+    7.0,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.2,
+    7.3,
+    7.4,
+    7.4,
+    7.4,
+    7.4,
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "principal": {
+  "medida": "exito_%",
+  "vidas": [
+   1,
+   40
+  ],
+  "sin": 53.4,
+  "con": 79.2,
+  "ic95_sin": [
+   49.69,
+   56.98
+  ],
+  "ic95_con": [
+   75.73,
+   82.4
+  ],
+  "dif": 25.7,
+  "ic95_dif": [
+   22.4,
+   28.85
+  ],
+  "linajes_que_mejoran": 24
+ },
+ "vidas_21_40": {
+  "medida": "exito_%",
+  "vidas": [
+   21,
+   40
+  ],
+  "sin": 53.3,
+  "con": 80.2,
+  "ic95_sin": [
+   49.79,
+   57.08
+  ],
+  "ic95_con": [
+   76.67,
+   83.75
+  ],
+  "dif": 26.9,
+  "ic95_dif": [
+   22.08,
+   31.04
+  ],
+  "linajes_que_mejoran": 23
+ },
+ "pasa": true
+}

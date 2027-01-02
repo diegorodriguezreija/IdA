@@ -21,6 +21,9 @@ que sirve a una necesidad con déficit de ``URGENTE`` o más.
 **Metas.** Con metas conocidas pendientes (sección «requisitos»), S3 ya tiene un plan: solo prueba si nadie propone nada, y
 no retiene cadenas.
 
+**El plan (D29).** Con ``Perfil.proactiva_s3``, ``ValorPlan`` suma el valor del plan de ``Prevision`` a su primer acto, como
+un valor más. Si ese acto sale elegido, se dirige a la cosa del plan y no a la que sorteó el cuerpo.
+
 **Cómo manda.** No toca el Tribunal: inhibe a los demás candidatos (arousal y confianza a 0, como puede hacer un Componente
 ``Accion`` con las piezas de su tipo) y propone el suyo. El Tribunal arbitra como siempre. Es control de arriba abajo: la
 corteza prefrontal mantiene una meta inhibiendo las respuestas que compiten (Miller y Cohen, 2001).
@@ -160,6 +163,9 @@ class Hipotesis(Componente):
         if not self._decide(ctx, candidatos, mejor):
             return
         a = self._elegir(ctx, sec, rep)
+        plan = ctx.onda.ef("Plan").get("plan")   # D29: si sale el acto del plan, va a la cosa del plan
+        if plan is not None and plan.carga["acto"] == a["clave"] and plan.carga["objetivo"]:
+            a["objetivo"] = plan.carga["objetivo"]
         for c in candidatos:
             self.modificar(ctx, c, arousal=0.0, confianza=0.0)
         self.proponer(ctx, a["verbo"], a["objetivo"], self.AROUSAL, 1.0, "hipotesis", clase=a.get("clase", ""),

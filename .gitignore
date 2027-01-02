@@ -47,6 +47,7 @@ datos/evaluacion/*
 !datos/evaluacion/s3_diagnostico/
 !datos/evaluacion/riesgo_del_sitio/
 !datos/evaluacion/saciarse_estando/
+!datos/evaluacion/proactiva_s3/
 .env
 bin/
 .mypy_cache/

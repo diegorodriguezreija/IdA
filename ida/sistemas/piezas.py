@@ -1,7 +1,7 @@
 """Lecturas comunes de la Onda para los Componentes de los sistemas: lo percibido, lo que está al alcance y la alarma.
 Solo usan el vocabulario común (rasgos)."""
 
-from typing import Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.pieza import Pieza
@@ -43,3 +43,13 @@ def mejor(piezas: Iterable[Pieza], clave) -> Optional[Pieza]:
 
 def alarma(ctx: Contexto) -> Optional[Pieza]:
     return ctx.onda.ev("Supervivencia").get("alarma")
+
+
+def dano_aprendido(ctx: Contexto, clases: Iterable[str]) -> Dict[str, float]:
+    """D29: el daño esperado de cada clase que hace alguno, como fracción de la vitalidad (como mucho 1). Es lo que aprende
+    ``Amenaza`` (sección «peligros»); se lee, no se escribe. Sin esa sección, nada."""
+    if not ctx.memoria.tiene_seccion("peligros"):
+        return {}
+    peligros: Any = ctx.memoria.seccion("peligros")
+    danos = {c: min(1.0, peligros.dano_esperado(c, ctx.memoria.peligrosa) / 100.0) for c in sorted(set(clases)) if c}
+    return {c: d for c, d in danos.items() if d > 0.0}

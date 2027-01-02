@@ -144,6 +144,10 @@ def _nucleo(org: "Organismo") -> bool:
     if perfil.nucleo == "actual" and perfil.probar_hipotesis and not any(
             c.__class__.__name__ == "Hipotesis" for s in org.sistemas for c in s.componentes()):
         raise ValueError("El Perfil pide probar hipótesis (D25) y S3 no tiene Hipotesis: créalo con crear_sistemas(perfil)")
+    if perfil.proactiva_s3 and not (perfil.nucleo == "actual" and perfil.probar_hipotesis):
+        raise ValueError("Perfil.proactiva_s3 (D29) exige Perfil.probar_hipotesis (D25) y el núcleo actual")
+    if perfil.proactiva_s3 and not any(c.__class__.__name__ == "Prevision" for s in org.sistemas for c in s.componentes()):
+        raise ValueError("El Perfil pide la Proactiva de S3 (D29) y S3 no tiene Prevision: créalo con crear_sistemas(perfil)")
     return perfil.nucleo == "v2"
 
 

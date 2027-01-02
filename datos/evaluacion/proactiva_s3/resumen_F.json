@@ -1,0 +1,114 @@
+{
+ "puerta": "F",
+ "mundo": "MiniGrid-UnlockPickup-v0",
+ "semilla": 7140,
+ "linajes": 24,
+ "vidas": 10,
+ "cuentan": [
+  2,
+  2
+ ],
+ "falso_en": 1,
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "limpio": {
+   "latidos_s": 292.9,
+   "potencia_latido": 2.948,
+   "amplitud_latido": 8.98,
+   "latidos_por_vida": 66.8,
+   "s3_decide_por_vida": 52.2,
+   "planes_por_vida": 20.2,
+   "experimentos_por_vida": 30.0,
+   "sigue_el_plan_por_vida": 20.1,
+   "s3_decide_%": 78.07,
+   "contextos_por_vida": [
+    24.5,
+    29.6,
+    32.2,
+    33.2,
+    33.4,
+    33.4,
+    33.4,
+    33.5,
+    33.5,
+    33.5
+   ]
+  },
+  "falso": {
+   "latidos_s": 287.7,
+   "potencia_latido": 3.042,
+   "amplitud_latido": 8.76,
+   "latidos_por_vida": 129.6,
+   "s3_decide_por_vida": 108.1,
+   "planes_por_vida": 56.2,
+   "experimentos_por_vida": 14.1,
+   "sigue_el_plan_por_vida": 25.2,
+   "s3_decide_%": 83.41,
+   "contextos_por_vida": [
+    24.5,
+    29.4,
+    31.5,
+    32.5,
+    33.2,
+    34.1,
+    34.3,
+    34.8,
+    35.2,
+    35.5
+   ]
+  }
+ },
+ "principal": {
+  "medida": "exito_%",
+  "vidas": [
+   2,
+   2
+  ],
+  "limpio": 33.3,
+  "falso": 8.3,
+  "ic95_limpio": [
+   16.67,
+   54.17
+  ],
+  "ic95_falso": [
+   0.0,
+   20.83
+  ],
+  "dif": -25.0,
+  "ic95_dif": [
+   -41.67,
+   -8.33
+  ],
+  "linajes_que_mejoran": 0
+ },
+ "por_vida": {
+  "limpio": [
+   0.0,
+   33.3,
+   58.3,
+   79.2,
+   100.0,
+   100.0,
+   100.0,
+   95.8,
+   95.8,
+   95.8
+  ],
+  "falso": [
+   0.0,
+   8.3,
+   4.2,
+   8.3,
+   20.8,
+   41.7,
+   50.0,
+   54.2,
+   70.8,
+   79.2
+  ]
+ },
+ "pasa": false
+}

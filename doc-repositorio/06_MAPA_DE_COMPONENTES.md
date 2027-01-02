@@ -5,7 +5,7 @@
 
 Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el orden del latido. **Destino** es dónde debe vivir; **Hoy**, dónde está en el código (lo comprueba `tests/test_mapa_componentes.py`). Si no coinciden, **Paso** dice qué paso del plan lo lleva a su destino.
 
-**Total:** 90 · **en su destino:** 79 · **pendientes:** 11 (88: 3, 90: 1, V2: 7)
+**Total:** 91 · **en su destino:** 79 · **pendientes:** 12 (103: 1, 88: 3, 90: 1, V2: 7)
 
 **Clase:** general (todos los mundos) · opcional (general, pero solo lo monta quien lo registra) · cuerpo (familia de cuerpos) · mundo (propio de un mundo).
 
@@ -146,6 +146,7 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Logica` | componente | general | ✓ |  | previo |  |
 | `Creencia` | componente | general | ✓ |  | previo |  |
 | `Requisito` ✱ | componente | general | ✓ |  | D7 | ida/s3/interpretar/requisito.py: dueño de la sección «requisitos» de la Memoria (requisitos, intentos, claves de inventario, metas, fallos seguidos) y de sus tipos RequisitoAccion y Meta (C4); aprende en la fase «efecto» con la traza de elegibilidad (marcar_elegibilidad), sin barridos (D6, A7b, C4). Las transformaciones son del cuerpo (MapaLocal). «delante» y «cerca» los da el cuerpo; la posición relativa de lo cercano y el radio de prueba, su espacio (Contexto.espacio, C1) |
+| `Prevision` ✱ | componente | general | S3.Interpretar · en  | 103 | D29 | ida/s3/interpretar/prevision.py; solo se monta con Perfil.proactiva_s3, apagado en todos los mundos, que exige Perfil.probar_hipotesis. Dueño de la sección «efectos» de la Memoria (ida/s3/interpretar/efectos.py), que se hereda con cada contexto topado a 3. Deja la pieza Plan en ef, sin coste de atención; los caminos los da el cuerpo (Cuerpo.terreno) |
 
 ## S3 · Reaccionar
 
@@ -162,14 +163,14 @@ Cada fila es un Componente, una estrategia o una biblioteca de un cuerpo, en el 
 | `Estudio` | estrategia | general | ✓ |  | previo |  |
 | `PerseguirMetas` | estrategia | general | ✓ |  | previo | General; resuelto en A6b: la búsqueda de material en el mapa es geometría de cuadrícula (ida/cuerpos/cuadricula/mapa.py) y la ofrece el cuerpo (Contexto.cuerpo); sin cuerpo no la hay |
 | `BuscarEnOtraCarpeta` | estrategia | mundo: archivos | ✓ |  | previo |  |
-| `ValorPlan` | componente | general | S3.Reaccionar · en  | V2 | D23 | ida/s3/reaccionar/valor_plan.py: con el núcleo v2, una pieza ValorActo con 0 en todos los actos; los efectos y el plan llegan en el hito 3 |
+| `ValorPlan` | componente | general | S3.Reaccionar · en  | V2 | D23 | ida/s3/reaccionar/valor_plan.py: con el núcleo v2, una pieza ValorActo con 0 en todos los actos. Con Perfil.proactiva_s3 (D29), apagado en todos los mundos, da a su primer acto el valor del plan de Prevision (pieza Plan) |
 
 ## S3 · Actuar
 
 | Componente | Tipo | Clase | Hoy | Paso | Decisión | Nota |
 |---|---|---|---|---|---|---|
 | `Accion` | componente | general | ✓ |  | previo |  |
-| `Hipotesis` | componente | general | S3.Actuar · en  | 90 | D25 | ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual |
+| `Hipotesis` | componente | general | S3.Actuar · en  | 90 | D25 | ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual. Con Perfil.proactiva_s3 (D29), también apagado, si sale el primer acto del plan de Prevision lo dirige a la cosa del plan |
 
 ## 7 · Core · Actuar
 

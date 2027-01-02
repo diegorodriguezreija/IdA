@@ -1,0 +1,143 @@
+{
+ "puerta": "G",
+ "mundo": "dos_cajas",
+ "semilla": 7147,
+ "linajes": 40,
+ "commits": [
+  "d845cef7410a70cc54cc0c86c7c68762aaa086c6"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin": {
+   "latidos_s": 409.1,
+   "potencia_latido": 2.183,
+   "amplitud_latido": 12.63,
+   "latidos_por_vida": 18.0,
+   "s3_decide_por_vida": 6.1,
+   "planes_por_vida": 0.0,
+   "experimentos_por_vida": 0.0,
+   "sigue_el_plan_por_vida": 0.0,
+   "s3_decide_%": 33.96,
+   "contextos_por_vida": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "con": {
+   "latidos_s": 364.0,
+   "potencia_latido": 2.292,
+   "amplitud_latido": 12.83,
+   "latidos_por_vida": 17.6,
+   "s3_decide_por_vida": 6.7,
+   "planes_por_vida": 3.6,
+   "experimentos_por_vida": 10.6,
+   "sigue_el_plan_por_vida": 3.2,
+   "s3_decide_%": 37.75,
+   "contextos_por_vida": [
+    4.4,
+    6.3,
+    8.6,
+    10.1,
+    10.8,
+    11.3,
+    11.7,
+    11.8,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    11.9,
+    12.6,
+    12.5
+   ]
+  }
+ },
+ "con": {
+  "examenes": 80,
+  "abren": 71,
+  "aciertan": 64,
+  "acierto_%_de_los_que_abren": 90.1,
+  "ic95": [
+   81.69,
+   97.18
+  ],
+  "acierto_%_de_todos": 80.0,
+  "saciados": 64,
+  "por_hambre": [
+   31,
+   36
+  ],
+  "por_sed": [
+   33,
+   35
+  ]
+ },
+ "sin": {
+  "examenes": 80,
+  "abren": 69,
+  "aciertan": 31,
+  "acierto_%_de_los_que_abren": 44.9,
+  "ic95": [
+   33.33,
+   56.52
+  ],
+  "acierto_%_de_todos": 38.8,
+  "saciados": 31,
+  "por_hambre": [
+   16,
+   36
+  ],
+  "por_sed": [
+   15,
+   33
+  ]
+ },
+ "intercambiado": {
+  "examenes": 80,
+  "abren": 73,
+  "aciertan": 4,
+  "acierto_%_de_los_que_abren": 5.5,
+  "ic95": [
+   1.33,
+   10.96
+  ],
+  "acierto_%_de_todos": 5.0,
+  "saciados": 4,
+  "por_hambre": [
+   3,
+   37
+  ],
+  "por_sed": [
+   1,
+   36
+  ]
+ },
+ "pasa": true
+}
