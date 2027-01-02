@@ -45,6 +45,7 @@ from ida.cuerpos.cuadricula.core.sentir.repertorio import Repertorio
 from ida.cuerpos.cuadricula.memoria import MapaCuadricula
 from ida.cuerpos.cuadricula.s1.interpretar.mapa_local import MapaLocal
 from ida.cuerpos.cuadricula.motor import MotorCuadricula
+from ida.cuerpos.cuadricula.terreno import TerrenoCuadricula
 
 __all__ = [
     "Cuadricula",
@@ -82,6 +83,7 @@ class Cuadricula(Cuerpo):
         self._motor = MotorCuadricula(max_sinergia, locomocion, primitivas)
         self.radio_prueba = int(radio_prueba)
         self.locomocion = locomocion
+        self._repertorio: Optional[Repertorio] = None   # el de esta vida: el cuerpo nace con ella
 
     # --- espacio (D10, C1) ----------------------------------------------------------
     posicion = staticmethod(pos_de)
@@ -132,7 +134,13 @@ class Cuadricula(Cuerpo):
 
     def repertorio(self) -> Optional[Componente]:
         """D23 (núcleo v2): los actos posibles en cada latido (``Repertorio``, CORE.Sentir), con los de su Motor."""
-        return Repertorio(self._motor)
+        self._repertorio = Repertorio(self._motor)
+        return self._repertorio
+
+    def terreno(self, ctx: Contexto) -> Optional[TerrenoCuadricula]:
+        """D29: lo que recuerda el ``Repertorio`` de esta vida, para planear; None si no está montado o no hay posición."""
+        aqui = pos_de(ctx.ubicacion())
+        return TerrenoCuadricula(self._repertorio, aqui) if self._repertorio is not None and aqui is not None else None
 
     def ir_por_el_mapa(
         self, ctx: Contexto, clase: str, confianza: float = 0.5, excluir: frozenset = frozenset()

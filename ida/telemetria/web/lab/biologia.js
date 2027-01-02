@@ -29,7 +29,7 @@ export const SERIES_BIO = [
   { id: 'peligro', columna: 'indicadores/peligro', analogo: true, codigo: 'ida/core/latido.py:398-401' },
   { id: 'tension', columna: 'indicadores/tension', analogo: false, codigo: 'ida/core/latido.py:403' },
   { id: 'calma', columna: 'indicadores/calma', analogo: false, codigo: 'ida/nucleo/soma.py:99' },
-  { id: 'necesidad', columna: 'necesidad/*', analogo: true, codigo: 'ida/nucleo/mundo.py:258 (Necesidad.deficit)' },
+  { id: 'necesidad', columna: 'necesidad/*', analogo: true, codigo: 'ida/nucleo/mundo.py:317 (Necesidad.deficit)' },
 ];
 const POR_ID = Object.fromEntries(SERIES_BIO.map((s) => [s.id, s]));
 const COLORES = ['s-musgo', 's-sol', 's-foco', 's-arcilla', 's-tinta', 's-violeta'];

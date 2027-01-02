@@ -38,6 +38,9 @@ contiguas a un agente que haya hecho daño si hay otro camino. Los actos se sigu
 un daño, cada acto lleva la cosa que había en su casilla de destino (``hacia``: clase y si es agente) y la pieza lleva la
 clase de debajo (``bajo``) y las clases agente a ``CERCA_AGENTE`` casillas o menos (``cerca``: el alcance del cuerpo más
 lo que se mueve un agente en un paso; encargo 70-B).
+
+Con ``Perfil.proactiva_s3`` (D29), el daño es el que aprende ``Amenaza`` en el núcleo actual (``dano_aprendido``), y el
+cuerpo recuerda además los datos de cada cosa vista, que entrega en su ``Terreno``.
 """
 
 from collections import deque
@@ -46,9 +49,11 @@ from typing import Any, Deque, Dict, List, Optional, Set, Tuple
 from ida.nucleo.arquitectura import Componente, Contexto
 from ida.nucleo.mundo import Motor
 from ida.nucleo.vocabulario import Verbo
+from ida.sistemas.piezas import dano_aprendido
 from ida.cuerpos.cuadricula.geometria import Pos, _manhattan, pos_de
 
 DIRECCIONES: Tuple[Pos, ...] = ((0, -1), (0, 1), (-1, 0), (1, 0))
+NO_COMPARAN = ("pos", "rel", "estado", "por_ver", "clase_casilla")   # datos de dónde está o cómo está una cosa, no de cuál es (D29)
 SECCION_PELIGRO = "peligro"   # la sección de S1 con el daño aprendido por clase (encargo 70); se lee, no se escribe
 
 
@@ -79,6 +84,7 @@ class Repertorio(Componente):
         self.pasables: Set[str] = set()                # clases de casilla por las que el mundo ha ofrecido lugar
         self.bloqueadas: Set[Pos] = set()              # contiguas a la vista que no se ofrecían como lugar
         self.malas: Set[Pos] = set()                   # casillas de una clase inmóvil peligrosa (encargo 70)
+        self.datos: Dict[Pos, Dict[str, Any]] = {}     # D29: los datos comparables de lo último visto en cada casilla
 
     # --- lo que el cuerpo sabe de esta vida ------------------------------------------------------------------------
     def _recordar(self, ctx: Contexto, aqui: Pos, casillas: Dict[Pos, str]) -> Optional[str]:
@@ -93,6 +99,8 @@ class Repertorio(Componente):
             pos = _par(datos.get("pos"))
             if pos is None:
                 continue
+            if ctx.perfil.proactiva_s3 and e.rasgo("lugar") < 0.5:
+                self.datos[pos] = {k: v for k, v in datos.items() if k not in NO_COMPARAN and isinstance(v, (str, int))}
             if e.rasgo("lugar") >= 0.5:
                 if not datos.get("por_ver"):
                     lugares.add(pos)
@@ -240,7 +248,8 @@ class Repertorio(Componente):
 
         # El peligro (encargo 70): no se pisan las casillas de una clase inmóvil con daño de DANO_EVITAR o más, y se evitan
         # las contiguas a un agente que haya hecho daño si hay otro camino
-        dano = self._danos(ctx)
+        dano = (dano_aprendido(ctx, [*clases, *(e.clase for e in ctx.onda.ev("Exterocepcion").values())])
+                if ctx.perfil.proactiva_s3 else self._danos(ctx))
         self.malas = {p for p, (k, g) in self.cosas.items() if not g and dano.get(k, 0.0) >= self.DANO_EVITAR}
         rodean = {(p[0] + i, p[1] + j) for p, (k, g) in self.cosas.items() if g and dano.get(k, 0.0) > 0.0
                   for i in (-1, 0, 1) for j in (-1, 0, 1)}

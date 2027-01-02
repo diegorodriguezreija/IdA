@@ -244,11 +244,11 @@ def test_grabar_no_cambia_la_conducta(tmp_path):
 
 
 # --- mapa de Componentes (O13) -------------------------------------------------------------------------------------------
-def test_los_90_elementos_tienen_descripcion_y_analogo_validos():
+def test_los_91_elementos_tienen_descripcion_y_analogo_validos():
     espec = mc.cargar()
     # G2: + Odometria; fase 2: + Consolidacion, Localizacion, MemoriaTrabajo, MemoriaEpisodica; D23: + 6 del núcleo v2;
-    # encargo 80: + RepertorioGeneral; encargo 88: + 3 formas de buscar; encargo 90: + Hipotesis
-    assert len(espec) == 90
+    # encargo 80: + RepertorioGeneral; encargo 88: + 3 formas de buscar; encargo 90: + Hipotesis; encargo 103: + Prevision
+    assert len(espec) == 91
     for c in espec:
         assert set(c["descripcion"]) == {"es", "en"} and c["descripcion"]["es"].strip() and c["descripcion"]["en"].strip(), c["nombre"]
         assert set(c["analogo"]) == {"es", "en"} and bool(c["analogo"]["es"].strip()) == bool(c["analogo"]["en"].strip()), c["nombre"]
@@ -271,7 +271,7 @@ def test_el_validador_rechaza_textos_mal_formados():
 
 def test_el_catalogo_de_la_api_sale_de_componentes_toml(servidor):
     s, d, _ = _pedir(servidor, "GET", "componentes")
-    assert s == 200 and len(d["componentes"]) == 90   # con Hipotesis (encargo 90)
+    assert s == 200 and len(d["componentes"]) == 91   # con Prevision (encargo 103)
     espec = mc.cargar()
     for c, e in zip(d["componentes"], espec, strict=True):
         assert (c["nombre"], c["destino"], c["decision"]) == (e["nombre"], e["destino"], e["decision"])

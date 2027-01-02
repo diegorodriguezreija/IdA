@@ -11,6 +11,7 @@ from ida.s3.interpretar.agente import Agente
 from ida.s3.interpretar.creencia import Creencia
 from ida.s3.interpretar.logica import Logica
 from ida.s3.interpretar.predicado import Predicado
+from ida.s3.interpretar.prevision import Prevision
 from ida.s3.interpretar.proposicion import Proposicion
 from ida.s3.interpretar.requisito import Requisito
 from ida.s3.interpretar.sentencia import Sentencia
@@ -41,12 +42,14 @@ def _hipotesis() -> Hipotesis:
 
 
 def crear_s3(perfil: Optional[Perfil] = None) -> Sistema:
-    """El de siempre; con ``Perfil.probar_hipotesis`` (D25), además ``Hipotesis``, la última en proponer."""
+    """El de siempre; con ``Perfil.probar_hipotesis`` (D25), además ``Hipotesis``, la última en proponer; con
+    ``Perfil.proactiva_s3`` (D29), también ``Prevision``, que planea antes de que ella decida."""
     catalogo = Catalogo(estrategias_s3())
     hipotesis = [_hipotesis()] if perfil is not None and perfil.probar_hipotesis else []
+    prevision = [Prevision()] if perfil is not None and perfil.proactiva_s3 else []
     return Sistema("S3", "Verdad", [
         Modulo("Sentir", [Comunicacion()]),
-        Modulo("Interpretar", [Agente(), Predicado(), Proposicion(), Sentencia(), Logica(), Creencia(), Requisito()]),
+        Modulo("Interpretar", [Agente(), Predicado(), Proposicion(), Sentencia(), Logica(), Creencia(), Requisito(), *prevision]),
         Modulo("Reaccionar", [Intencion(), Impulso(), Feedback(), Estrategia(catalogo)]),
         Modulo("Actuar", [Accion(catalogo), *hipotesis]),
     ])

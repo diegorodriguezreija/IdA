@@ -26,6 +26,61 @@ class Alta:
     sustituye: Dict[str, Any] = field(default_factory=dict) # nombre de CLASE del general -> sustituto
 
 
+class Terreno:
+    """Lo que el cuerpo sabe del sitio en este latido para quien planea (D29). Las posiciones son del cuerpo: quien las recibe
+    solo las compara y las devuelve. ``cosas``, ``cerrada``, ``pisable`` y ``datos`` son una foto y siguen valiendo en el latido
+    siguiente; lo demás solo vale en el suyo."""
+
+    aqui: Any = None
+    cosas: Dict[Any, Tuple[str, bool]] = {}          # posición -> (clase, si es agente) de lo percibido o recordado en esta vida
+    actos: List[Tuple[str, Verbo]] = []              # lo que el cuerpo sabe hacer sobre una cosa contigua
+
+    def cerrada(self, p: Any) -> bool:
+        """Si el cuerpo no puede pasar por ``p``."""
+        return True
+
+    def pisable(self, p: Any) -> bool:
+        """Si un camino puede pasar por ``p``: no está cerrada, no es peligrosa y no hay un agente."""
+        return False
+
+    def peligrosa(self, p: Any) -> bool:
+        """Si en ``p`` hay algo inmóvil que los caminos evitan por el daño que hace."""
+        return False
+
+    def datos(self, p: Any) -> Dict[str, Any]:
+        """Los datos con los que se comparan dos cosas (p. ej. una marca a la vista), de lo último visto en ``p``."""
+        return {}
+
+    def sitio(self, objetivo: str) -> Any:
+        """La posición a la que iba una acción con ese ``objetivo``, o None."""
+        return None
+
+    def pasos(self, p: Any) -> Optional[int]:
+        """Pasos hasta ponerse junto a ``p``, o None si no hay camino conocido."""
+        return None
+
+    def hacia(self, p: Any) -> str:
+        """El objetivo para dar el primer paso hacia ``p``."""
+        return ""
+
+    def sobre(self, p: Any) -> str:
+        """El objetivo para actuar sobre la cosa que hay en ``p``."""
+        return ""
+
+    def queda_por_ver(self) -> bool:
+        """Si se puede llegar a un sitio desde el que ver algo nunca visto."""
+        return False
+
+    def esconde(self, p: Any) -> bool:
+        """Si junto a ``p`` hay sitio al que no se llega."""
+        return False
+
+    def estorbo(self, metas: Collection[Any], abribles: Collection[str]) -> Optional[Tuple[str, Any]]:
+        """Lo primero que corta el mejor camino hacia una de ``metas``: («cosa», posición) de una clase de ``abribles``,
+        («sin ver», posición), o None si nada lo corta o no hay camino."""
+        return None
+
+
 class Cuerpo:
     """Familia de cuerpos (D10): lo que comparten los mundos con el mismo tipo de cuerpo (p. ej. una cuadrícula 2D con
     orientación). La implementa ``ida/cuerpos/<familia>`` y la registra el mundo (``Registro.cuerpo``): el Core recibe
@@ -131,6 +186,10 @@ class Cuerpo:
     def entorno_visto(self, ctx: "Contexto", radio: int) -> Dict[Any, str]:
         """Posición -> clase de lo visto a ``radio`` o menos del cuerpo (en cada eje), o vacío si el cuerpo no tiene mapa."""
         return {}
+
+    def terreno(self, ctx: "Contexto") -> Optional[Terreno]:
+        """D29: la foto del sitio para planear, o None si el cuerpo no la da. Solo la pide ``Prevision``."""
+        return None
 
     def paso_que_persiste(self, ctx: "Contexto") -> Optional[str]:
         """Fase 2, paso 0c (persistencia de la elección): el id del lugar elegido en el latido anterior que el cuerpo pide
@@ -367,6 +426,9 @@ class Perfil:
     # D28 (encargo 101): hay clases que sacian por estar encima, no por actuar sobre ellas. La memoria lo sabe por el manual
     # (``"modo": "estando"``) o lo aprende quieta, y ``Alimentarse`` va a ponerse encima y espera. Apagado, la conducta de siempre.
     saciarse_estando: bool = False
+    # D29 (encargo 103): S3 aprende qué provoca cada acto, encadena hacia atrás desde lo que necesita y, sin plan, prueba lo que
+    # no sabe (``Prevision``). Exige ``probar_hipotesis``. Apagado, la conducta de siempre.
+    proactiva_s3: bool = False
 
 
 NUCLEOS = ("actual", "v2")   # D23

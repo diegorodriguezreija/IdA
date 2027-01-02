@@ -1005,6 +1005,20 @@ analogo = { es = "Exploración dirigida por la novedad (bono de novedad dopamin�
 descripcion = { es = "Con el núcleo nuevo, S2 puntúa cada acto por lo que lleva encima, le da un plus a lo que aún no ha probado y se cansa de lo que no cambia nada.", en = "With the new core, S2 scores each act by what it is carrying, gives a bonus to what it has not yet tried and tires of what changes nothing." }
 
 [[componente]]
+nombre = "Prevision"
+tipo = "componente"
+clase = "general"
+destino = "S3.Interpretar"
+hoy = "S3.Interpretar"
+hoy_en = []
+paso = "103"
+decision = "D29"
+aprende = true
+nota = "ida/s3/interpretar/prevision.py; solo se monta con Perfil.proactiva_s3, apagado en todos los mundos, que exige Perfil.probar_hipotesis. Dueño de la sección «efectos» de la Memoria (ida/s3/interpretar/efectos.py), que se hereda con cada contexto topado a 3. Deja la pieza Plan en ef, sin coste de atención; los caminos los da el cuerpo (Cuerpo.terreno)"
+analogo = { es = "Acción dirigida a metas: usa la relación aprendida entre un acto y su resultado (Balleine y Dickinson, 1998)", en = "Goal-directed action: uses the learnt relation between an act and its outcome (Balleine and Dickinson, 1998)" }
+descripcion = { es = "Aprende qué provoca cada acto y encadena hacia atrás desde lo que necesita: qué lo alivia, qué hace falta para eso y cómo conseguirlo. Sin plan, prueba lo que aún no sabe.", en = "Learns what each act brings about and chains backwards from what it needs: what relieves it, what that requires and how to get it. Without a plan, it tries what it does not know yet." }
+
+[[componente]]
 nombre = "Hipotesis"
 tipo = "componente"
 clase = "general"
@@ -1013,7 +1027,7 @@ hoy = "S3.Actuar"
 hoy_en = []
 paso = "90"
 decision = "D25"
-nota = "ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual"
+nota = "ida/s3/actuar/hipotesis.py; solo se monta con Perfil.probar_hipotesis, apagado en todos los mundos, junto con el Repertorio del cuerpo y ValorActos en el núcleo actual. Con Perfil.proactiva_s3 (D29), también apagado, si sale el primer acto del plan de Prevision lo dirige a la cosa del plan"
 analogo = { es = "Control de arriba abajo de la corteza prefrontal: mantiene una meta e inhibe las respuestas que compiten (Miller y Cohen, 2001; análogo aproximado)", en = "Top-down control by the prefrontal cortex: holds a goal and inhibits competing responses (Miller and Cohen, 2001; approximate analogue)" }
 descripcion = { es = "Cuando no hay nada sabido que hacer, prueba actos que cree que llevan a algo bueno y no suelta la cadena mientras progresa; cede ante un peligro, el sueño o una necesidad que aprieta.", en = "When there is nothing known to do, tries acts it believes lead to something good and does not let go of the chain while it progresses; yields to danger, sleep or a pressing need." }
 
@@ -1026,9 +1040,9 @@ hoy = "S3.Reaccionar"
 hoy_en = []
 paso = "V2"
 decision = "D23"
-nota = "ida/s3/reaccionar/valor_plan.py: con el núcleo v2, una pieza ValorActo con 0 en todos los actos; los efectos y el plan llegan en el hito 3"
+nota = "ida/s3/reaccionar/valor_plan.py: con el núcleo v2, una pieza ValorActo con 0 en todos los actos. Con Perfil.proactiva_s3 (D29), apagado en todos los mundos, da a su primer acto el valor del plan de Prevision (pieza Plan)"
 analogo = { es = "", en = "" }
-descripcion = { es = "Con el núcleo nuevo, el sitio donde S3 puntuará los actos por lo que espera que produzcan; por ahora no aporta nada.", en = "With the new core, the place where S3 will score acts by what it expects them to produce; for now it adds nothing." }
+descripcion = { es = "Con el núcleo nuevo, el sitio donde S3 puntuará los actos por lo que espera que produzcan; solo aporta con la Proactiva de S3 encendida: el valor del plan para su primer acto.", en = "With the new core, the place where S3 scores acts by what it expects them to produce; it only adds something with S3's Proactive sweep on: the plan's value for its first act." }
 
 [[componente]]
 nombre = "TribunalV2"
