@@ -24,6 +24,10 @@ no retiene cadenas.
 **El plan (D29).** Con ``Perfil.proactiva_s3``, ``ValorPlan`` suma el valor del plan de ``Prevision`` a su primer acto, como
 un valor más. Si ese acto sale elegido, se dirige a la cosa del plan y no a la que sorteó el cuerpo.
 
+**La voz del plan (D29, encargo 106).** Con un plan para una necesidad (no un experimento), no la callan los candidatos que
+solo están probando (``_solo_prueba``): los que lleven la marca ``prueba`` en su origen. Son el primer contacto de S1 con una
+clase que no sabe si alimenta y las pruebas sin plan de ``PerseguirMetas``. Lo demás la calla o la corta como siempre.
+
 **Cómo manda.** No toca el Tribunal: inhibe a los demás candidatos (arousal y confianza a 0, como puede hacer un Componente
 ``Accion`` con las piezas de su tipo) y propone el suyo. El Tribunal arbitra como siempre. Es control de arriba abajo: la
 corteza prefrontal mantiene una meta inhibiendo las respuestas que compiten (Miller y Cohen, 2001).
@@ -103,9 +107,26 @@ class Hipotesis(Componente):
         if impulso == SEGURIDAD or not _estrategia(c):
             return True
         if c.sistema == "S1":   # lo que S1 prueba sin saber si alimenta no interrumpe (decidido por el autor, 30/12/2026)
-            p = ctx.memoria.saber.get((c.carga.get("clase", ""), Relacion.NUTRITIVO))
-            return p is not None and p.confianza_en(ctx.latido) >= CONFIANZA_SACIA
+            return Hipotesis._cree_que_alimenta(ctx, c)
         return impulso in urgentes
+
+    @staticmethod
+    def _cree_que_alimenta(ctx: Contexto, c: Pieza) -> bool:
+        p = ctx.memoria.saber.get((c.carga.get("clase", ""), Relacion.NUTRITIVO))
+        return p is not None and p.confianza_en(ctx.latido) >= CONFIANZA_SACIA
+
+    @staticmethod
+    def _plan_de_necesidad(ctx: Contexto) -> bool:
+        plan = ctx.onda.ef("Plan").get("plan")
+        return plan is not None and bool(plan.carga["necesidad"])
+
+    @staticmethod
+    def _solo_prueba(ctx: Contexto, c: Pieza) -> bool:
+        """Si ``c`` solo está probando, sin saber si sirve: no calla a un plan. Nunca lo de seguridad."""
+        origen = c.carga.get("origen") or {}
+        if not origen.get("prueba") or origen.get("impulso") == SEGURIDAD:
+            return False
+        return c.sistema != "S1" or not Hipotesis._cree_que_alimenta(ctx, c)
 
     @staticmethod
     def _metas_pendientes(ctx: Contexto) -> bool:
@@ -121,6 +142,8 @@ class Hipotesis(Componente):
             return not candidatos
         self._avanzar(ctx, mejor)
         sabidos = [c for c in candidatos if _estrategia(c) not in NO_SABEN]
+        if sabidos and self._plan_de_necesidad(ctx):
+            sabidos = [c for c in sabidos if not self._solo_prueba(ctx, c)]
         if self.activa_desde is not None and sabidos:
             urgentes = self._urgentes(ctx)
             if any(self._corta(ctx, c, urgentes) for c in sabidos):

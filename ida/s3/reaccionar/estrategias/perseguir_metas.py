@@ -634,7 +634,7 @@ class PerseguirMetas(ConPropuestas):
         motivo = f"metas: probar a {verbo.value.lower()} {clase} (sin plan)" + "".join(
             f" ← {m}" for m in paso.motivo if paso.verbo == Verbo.MOVER)
         self.proponer(ctx, paso.verbo, paso.objetivo, acotar(0.3 * float(ctx.soma.curiosidad)), 0.5, motivo, clase=paso.clase,
-                      **paso.datos)
+                      prueba=True, **paso.datos)
 
     def _soltar_para_probar(self, ctx: Contexto) -> None:
         """Paso 3 (``SOLTAR_PARA_PROBAR``): lo que se lleva lo pedía un requisito heredado que esta vida ha refutado
@@ -648,7 +648,7 @@ class PerseguirMetas(ConPropuestas):
         if paso is None:
             return
         self.proponer(ctx, paso.verbo, paso.objetivo, acotar(0.3 * float(ctx.soma.curiosidad)), 0.5,
-                      f"metas: soltar {llevado} para probar con las manos vacías", clase=paso.clase, **paso.datos)
+                      f"metas: soltar {llevado} para probar con las manos vacías", clase=paso.clase, prueba=True, **paso.datos)
 
     def _explorar_efectos(self, ctx: Contexto, alrededor: bool = False) -> None:
         """5.2 c y G3-b: balbuceo motor. Cada ``CADA_EXPLORACION`` latidos, prueba una acción cuyo efecto no conoce
@@ -660,4 +660,5 @@ class PerseguirMetas(ConPropuestas):
         if prueba is None:
             return
         verbo, pieza_id, clase = prueba
-        self.proponer(ctx, verbo, pieza_id, 0.3, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase)
+        self.proponer(ctx, verbo, pieza_id, 0.3, 0.5, f"metas: probar a {verbo.value.lower()} {clase} (sin plan)", clase=clase,
+                      prueba=True)

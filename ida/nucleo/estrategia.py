@@ -50,6 +50,7 @@ class Propuesta:
     motivo: str
     clase: str = ""
     datos: Optional[Dict[str, Any]] = None
+    prueba: bool = False   # solo prueba, sin saber si sirve: un plan de S3 puede hablar por encima (D29, encargo 106)
 
 
 def merito_acumulado(estrategia: Pieza) -> float:
@@ -226,9 +227,9 @@ class ConPropuestas(Definicion):
         pass
 
     def proponer(self, ctx: Any, verbo: Verbo, objetivo: str, arousal: float, confianza: float, motivo: str,
-                 clase: str = "", **datos: Any) -> None:
+                 clase: str = "", prueba: bool = False, **datos: Any) -> None:
         if verbo in ctx.verbos:
-            self._propuestas.append(Propuesta(verbo, objetivo, arousal, confianza, motivo, clase, dict(datos) or None))
+            self._propuestas.append(Propuesta(verbo, objetivo, arousal, confianza, motivo, clase, dict(datos) or None, prueba))
 
 
 def nueva(sistema: str, definicion: Definicion, impulso: str, intensidad: float, objetivo: float, latido: int, paso: Any = 0,

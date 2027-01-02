@@ -394,7 +394,8 @@ class Alimentarse(Definicion):
         if not candidatos:
             return None
         o = candidatos[0] if len(candidatos) == 1 else ctx.azar.eleccion(candidatos)
-        return Propuesta(Verbo.COMER, o.id, acotar(0.15 + 0.35 * acotar(urgencia)), 0.5, f"probar {o.clase}", clase=o.clase)
+        return Propuesta(Verbo.COMER, o.id, acotar(0.15 + 0.35 * acotar(urgencia)), 0.5, f"probar {o.clase}", clase=o.clase,
+                         prueba=True)
 
     def _nuevas_a_la_vista(self, ctx: Contexto, comestible: Comestible, impulso: Optional[str] = None) -> List[Pieza]:
         """Fase 3, paso 1 (cara i): lo no probado nunca en esta vida que está a la vista y fuera del alcance, con los mismos
@@ -432,7 +433,7 @@ class Alimentarse(Definicion):
             return None
         anotar_cara(ctx, "i", impulso or "")
         return Propuesta(Verbo.MOVER, lugar.id, acotar(0.15 + 0.35 * acotar(urgencia)), 0.5, f"acercarse a lo nuevo: {o.clase}",
-                         clase=lugar.clase)
+                         clase=lugar.clase, prueba=True)
 
     def _elegible_por_necesidad(self, ctx: Contexto, impulso: str) -> bool:
         comestible = self._comestible(ctx, impulso)

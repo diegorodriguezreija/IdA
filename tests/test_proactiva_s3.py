@@ -33,7 +33,7 @@ from ida.nucleo.onda import AutorCore, Onda
 from ida.nucleo.pieza import Pieza
 from ida.nucleo.soma import Soma
 from ida.nucleo.vocabulario import Verbo
-from ida.s3.actuar.hipotesis import Hipotesis
+from ida.s3.actuar.hipotesis import NO_SABEN, Hipotesis, _estrategia
 from ida.s3.interpretar.efectos import ALIVIA, APARECE, DESAPARECE, GANA, IGUAL, LLEVO, MANOS_LIBRES, PASO, PIERDE, Efectos
 from ida.s3.interpretar.prevision import Antes, Imaginacion, Prevision
 from ida.sistemas import crear_sistemas
@@ -499,6 +499,24 @@ def test_en_la_escuela_aprende_que_sale_de_una_caja_y_que_quita_cada_cosa() -> N
     de_cajas = {(v[1], v[3]) for v in vistos if v[0] == "usar" and v[2] == APARECE}
     assert de_cajas and de_cajas <= set(MundoDosCajas("E1", 1).contenido.items())
     assert ("comer", "llave", ALIVIA, "hambre") in vistos       # el último acto de la vida también enseña
+
+
+def test_planea_tambien_cuando_otros_estan_probando() -> None:
+    """Encargo 106: con plan para una necesidad, si los demás solo prueban o exploran, ``Hipotesis`` decide."""
+    legado: Dict[str, Any] = {}
+    con_plan: List[bool] = []
+
+    def ver(_o: Any, onda: Onda) -> None:
+        plan = onda.ef("Plan").get("plan")
+        sabidos = [c for c in onda.acc("Accion").values() if c.carga["motivo"] != "hipotesis" and _estrategia(c) not in NO_SABEN]
+        if plan is not None and plan.carga["necesidad"] and sabidos and all(c.carga["origen"].get("prueba") for c in sabidos):
+            con_plan.append(onda.reactiva.ef["Accion"]["Accion"].carga.get("motivo") == "hipotesis")
+
+    for g, tipo in enumerate(("E1",) * 6 + ("E2a", "E2b") * 3 + ("EXAMEN",) * 4, 1):
+        org = _organismo(MundoDosCajas(tipo, 0), 61 + g, legado, probar_hipotesis=True, proactiva_s3=True)
+        org.vivir(300, ver)
+        legado = json.loads(json.dumps(org.memoria.legado(org.ciclo)))
+    assert con_plan and all(con_plan)
 
 
 def test_apagada_no_deja_planes_ni_efectos() -> None:

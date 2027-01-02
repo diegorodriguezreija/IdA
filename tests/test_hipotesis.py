@@ -13,6 +13,7 @@ from ida.core.memoria.valor_actos import SECCION, SECCION_VECES, PesosActos, Val
 from ida.mundos.pradera import MundoPradera
 from ida.nucleo.arquitectura import Contexto
 from ida.nucleo.azar import Azar
+from ida.nucleo.estrategia import Catalogo, ConPropuestas, nueva
 from ida.nucleo.linaje import Arquetipo
 from ida.nucleo.memoria import Memoria
 from ida.nucleo.mundo import Necesidad, Perfil
@@ -23,6 +24,7 @@ from ida.nucleo.vocabulario import Verbo
 from ida.s3 import crear_s3
 from ida.s3.actuar.hipotesis import Hipotesis
 from ida.sistemas import crear_sistemas
+from ida.sistemas.accion import Accion
 
 NECESIDADES = (Necesidad("hambre", ("comida",), 100.0, "nutritivo"), Necesidad("cansancio", ("energia",), 100.0))
 VERBOS = {Verbo.MOVER, Verbo.ESPERAR, Verbo.COMER, Verbo.DORMIR, Verbo.COGER}
@@ -57,8 +59,11 @@ def _memoria(pesos: Optional[Dict[str, float]] = None, metas: Iterable[bool] = (
     return mem
 
 
-def _cand(sistema: str, nombre: str, impulso: str, clase: str = "", verbo: Verbo = Verbo.MOVER, objetivo: str = "celda_5_5") -> Pieza:
+def _cand(sistema: str, nombre: str, impulso: str, clase: str = "", verbo: Verbo = Verbo.MOVER, objetivo: str = "celda_5_5",
+          prueba: bool = False) -> Pieza:
     origen = {"impulso": impulso, "estrategia": f"{sistema}:{nombre}:{impulso}"} if nombre else {"impulso": impulso}
+    if prueba:
+        origen["prueba"] = "si"
     return Pieza(f"{sistema}:{nombre}:{objetivo}", "Accion", 0.9, 0.9, carga={"verbo": verbo, "objetivo": objetivo, "clase": clase,
                  "motivo": nombre, "datos": {}, "origen": origen}, sistema=sistema)
 
@@ -67,7 +72,8 @@ EXPLORAR = ("S2", "explorar", "exploracion")
 
 
 def _latido(hip: Hipotesis, mem: Memoria, *cands: Tuple[Any, ...], latido: int = 1, hambre: float = 0.0, estres: float = 0.0,
-            soma: Optional[Soma] = None, perfil: Optional[Perfil] = None, semilla: int = 1) -> Tuple[Contexto, Pieza]:
+            soma: Optional[Soma] = None, perfil: Optional[Perfil] = None, semilla: int = 1,
+            plan: Optional[str] = None) -> Tuple[Contexto, Pieza]:
     """Un latido desde que los demás han propuesto: S3 y después el Tribunal. Devuelve el contexto y la decisión."""
     onda = Onda(latido, 100, 1e9)
     soma = soma or Soma()
@@ -80,6 +86,9 @@ def _latido(hip: Hipotesis, mem: Memoria, *cands: Tuple[Any, ...], latido: int =
         onda.percibir("Interocepcion", Pieza(nombre, "Interocepcion", carga={"valor": 100.0 * (1.0 - deficit)}))
     for c in cands:
         onda.proponer("Accion", _cand(*c), autor=AutorCore("Accion"))
+    if plan is not None:         # la necesidad del plan; "" es un experimento
+        onda.registrar("Plan", Pieza("plan", "Plan", carga={"acto": "ir:cosa", "objetivo": "celda_0_1", "necesidad": plan, "valor": 0.5}),
+                       autor=AutorCore("Plan"))
     hip.reactiva(ctx)
     tribunal = Tribunal()
     tribunal.sistema = "CORE"
@@ -201,6 +210,64 @@ def test_elige_lo_que_mas_vale_segun_los_tres_valoradores() -> None:
     sec.cansancio["recorrer"] = 10.0                          # el cansancio de lo inútil cuenta (ValorLlevado)
     elegidos = {_latido(_hip(), mem, semilla=s)[1].carga["origen"]["acto"] for s in range(60)}
     assert "recorrer" not in elegidos and len(elegidos) >= 4
+
+
+# --- 2 bis. la voz del plan (D29, encargo 106) ----------------------------------------------------------------------------
+def _prueba(sistema: str, nombre: str, impulso: str, clase: str = "cosa", verbo: Verbo = Verbo.COMER) -> Tuple[Any, ...]:
+    return sistema, nombre, impulso, clase, verbo, "cosa_0_1", True
+
+
+PRUEBA_S1 = _prueba("S1", "alimentarse", "hambre")
+PRUEBA_S3 = _prueba("S3", "perseguir_metas", "saber", verbo=Verbo.COGER)
+
+
+@pytest.mark.parametrize("cands, plan, decide", [
+    ((PRUEBA_S1,), "hambre", True),
+    ((PRUEBA_S3,), "hambre", True),
+    ((PRUEBA_S1, PRUEBA_S3, EXPLORAR), "hambre", True),
+    ((PRUEBA_S1,), "", False),                                               # un experimento no habla por encima
+    ((PRUEBA_S1,), None, False),
+    ((PRUEBA_S3,), None, False),
+    ((("S3", "perseguir_metas", "saber", "cosa", Verbo.COGER),), "hambre", False),     # sin la marca: persigue una meta
+    ((("S1", "alimentarse", "hambre", "suelo"),), "hambre", False),          # va hacia comida: la clase es la del suelo
+    ((_prueba("S1", "alimentarse", "hambre", "comestible"),), "hambre", False),        # ya sabe que alimenta
+    ((_prueba("S1", "huir", "seguridad"),), "hambre", False),
+    ((PRUEBA_S1, ("S1", "huir", "seguridad")), "hambre", False),
+    ((PRUEBA_S1, ("S1", "", "x")), "hambre", False),                         # un reflejo
+    ((PRUEBA_S1, ("S2", "refugiarse", "cansancio", "", Verbo.DORMIR, "")), "hambre", False),
+    ((PRUEBA_S3, ("S2", "buscar_frontera", "hambre")), "hambre", False),
+])
+def test_un_plan_solo_habla_por_encima_de_lo_que_esta_probando(cands: Tuple[Any, ...], plan: Optional[str], decide: bool) -> None:
+    hip = _hip()
+    ctx, d = _latido(hip, _memoria(), *cands, hambre=0.6, plan=plan)
+    assert _de_s3(d) is decide
+    if decide:                       # decide como siempre: por el valor, e inhibiendo a los demás
+        assert all(c.arousal == 0.0 for c in ctx.onda.acc("Accion").values() if c.sistema != "S3" or c.carga["motivo"] != "hipotesis")
+
+
+def test_con_plan_y_sueno_ineludible_o_metas_pendientes_calla_igual_que_antes() -> None:
+    assert not _de_s3(_latido(_hip(), _memoria(), PRUEBA_S1, hambre=0.6, plan="hambre", soma=Soma(descanso=4.0))[1])
+    assert not _de_s3(_latido(_hip(), _memoria(metas=(False,)), PRUEBA_S1, hambre=0.6, plan="hambre")[1])
+    assert not _de_s3(_latido(_hip(), _memoria(metas=(False,)), PRUEBA_S3, hambre=0.6, plan="hambre")[1])
+
+
+@pytest.mark.parametrize("proactiva", [False, True])
+def test_la_marca_va_en_el_origen_y_solo_con_la_proactiva(proactiva: bool) -> None:
+    class Prueba(ConPropuestas):
+        nombre = "tantea"
+
+        def decidir(self, ctx: Any, estrategia: Optional[Pieza]) -> None:
+            self.proponer(ctx, Verbo.COGER, "a_0_1", 0.3, 0.5, "x", prueba=True, n=1)
+            self.proponer(ctx, Verbo.COMER, "a_0_1", 0.3, 0.5, "x")
+
+    tantea = Prueba()
+    accion = Accion(Catalogo([tantea]))
+    accion.sistema = "S3"
+    ctx, _ = _latido(_hip(), _memoria(), perfil=Perfil(probar_hipotesis=True, proactiva_s3=proactiva))
+    ctx.onda.estrategias["S3:tantea:saber"] = nueva("S3", tantea, "saber", 0.5, 0.0, 1)
+    accion.reactiva(ctx)
+    marcas = {c.carga["verbo"]: c.carga["origen"].get("prueba") for c in ctx.onda.acc("Accion").values() if c.carga["motivo"] == "x"}
+    assert marcas == {Verbo.COGER: "si" if proactiva else None, Verbo.COMER: None}
 
 
 # --- 3. metas -------------------------------------------------------------------------------------------------------------
