@@ -1,0 +1,66 @@
+{
+ "puerta": "F_pradera",
+ "mundo": "pradera",
+ "semilla": 31,
+ "linajes": 6,
+ "vidas": 3,
+ "cuentan": [
+  1,
+  3
+ ],
+ "grupos": [
+  "sin_regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 153.0,
+   "potencia_latido": 8.855,
+   "amplitud_latido": 31.0,
+   "latidos_por_vida": 1409.1,
+   "s3_decide_por_vida": 688.9,
+   "planes_por_vida": 161.3,
+   "experimentos_por_vida": 20.1,
+   "sigue_el_plan_por_vida": 12.6,
+   "s3_decide_%": 48.89,
+   "contextos_por_vida": [
+    6.3,
+    6.5,
+    6.8
+   ],
+   "habla_por_vida": 0.0
+  }
+ },
+ "F": {
+  "otra": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 6
+  },
+  "urgencia: S1 hacia lo que cree que sacia": {
+   "cambia con literal": 399,
+   "cambia con regla": 0,
+   "latidos": 4403
+  },
+  "urgencia: S2 o S3 con déficit de 0,35 o más": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 1672
+  },
+  "urgencia: seguridad, reflejo o Core": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 1169
+  },
+  "urgencia: sueño": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 31
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "pasa": true
+}

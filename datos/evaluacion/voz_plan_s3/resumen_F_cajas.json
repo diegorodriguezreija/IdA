@@ -1,0 +1,65 @@
+{
+ "puerta": "F_cajas",
+ "mundo": "dos_cajas",
+ "semilla": 31,
+ "linajes": 20,
+ "grupos": [
+  "sin_regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 360.0,
+   "potencia_latido": 2.277,
+   "amplitud_latido": 12.75,
+   "latidos_por_vida": 17.4,
+   "s3_decide_por_vida": 6.6,
+   "planes_por_vida": 3.1,
+   "experimentos_por_vida": 11.4,
+   "sigue_el_plan_por_vida": 3.2,
+   "s3_decide_%": 38.23,
+   "contextos_por_vida": [
+    4.5,
+    6.5,
+    8.1,
+    9.1,
+    10.6,
+    11.1,
+    11.4,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    11.7,
+    12.6,
+    12.8
+   ],
+   "habla_por_vida": 0.0
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 211,
+   "cambia con regla": 211,
+   "latidos": 1227
+  },
+  "otra": {
+   "cambia con literal": 537,
+   "cambia con regla": 537,
+   "latidos": 3927
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "pasa": true
+}

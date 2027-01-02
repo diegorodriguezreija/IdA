@@ -1,0 +1,189 @@
+{
+ "puerta": "B",
+ "mundo": "dos_cajas",
+ "semilla": 7151,
+ "linajes": 40,
+ "grupos": [
+  "sin_regla",
+  "regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 362.8,
+   "potencia_latido": 2.257,
+   "amplitud_latido": 12.81,
+   "latidos_por_vida": 18.5,
+   "s3_decide_por_vida": 6.6,
+   "planes_por_vida": 3.5,
+   "experimentos_por_vida": 11.1,
+   "sigue_el_plan_por_vida": 3.2,
+   "s3_decide_%": 35.7,
+   "contextos_por_vida": [
+    4.4,
+    6.2,
+    8.1,
+    9.5,
+    10.6,
+    11.2,
+    11.6,
+    11.7,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    12.6,
+    12.5
+   ],
+   "habla_por_vida": 0.0
+  },
+  "regla": {
+   "latidos_s": 369.4,
+   "potencia_latido": 2.274,
+   "amplitud_latido": 12.98,
+   "latidos_por_vida": 17.8,
+   "s3_decide_por_vida": 6.5,
+   "planes_por_vida": 1.9,
+   "experimentos_por_vida": 11.8,
+   "sigue_el_plan_por_vida": 3.4,
+   "s3_decide_%": 36.68,
+   "contextos_por_vida": [
+    4.4,
+    6.2,
+    8.1,
+    9.5,
+    10.6,
+    11.2,
+    11.6,
+    11.7,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    11.8,
+    12.7,
+    12.6
+   ],
+   "habla_por_vida": 0.66
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 337,
+   "cambia con regla": 337,
+   "latidos": 2496
+  },
+  "otra": {
+   "cambia con literal": 1397,
+   "cambia con regla": 1397,
+   "latidos": 8941
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "normal_sin_regla": {
+  "aciertan": 69,
+  "abren": 71,
+  "examenes": 80,
+  "%": 86.2,
+  "ic95": [
+   77.5,
+   93.75
+  ],
+  "saciados": 69,
+  "hambre": [
+   33,
+   40
+  ],
+  "sed": [
+   36,
+   40
+  ]
+ },
+ "intercambiado_sin_regla": {
+  "aciertan": 1,
+  "abren": 70,
+  "examenes": 80,
+  "%": 1.2,
+  "ic95": [
+   0.0,
+   3.75
+  ],
+  "saciados": 1,
+  "hambre": [
+   0,
+   40
+  ],
+  "sed": [
+   1,
+   40
+  ]
+ },
+ "normal_regla": {
+  "aciertan": 80,
+  "abren": 80,
+  "examenes": 80,
+  "%": 100.0,
+  "ic95": [
+   100.0,
+   100.0
+  ],
+  "saciados": 80,
+  "hambre": [
+   40,
+   40
+  ],
+  "sed": [
+   40,
+   40
+  ]
+ },
+ "intercambiado_regla": {
+  "aciertan": 0,
+  "abren": 80,
+  "examenes": 80,
+  "%": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ],
+  "saciados": 0,
+  "hambre": [
+   0,
+   40
+  ],
+  "sed": [
+   0,
+   40
+  ]
+ },
+ "principal": {
+  "antes": 86.2,
+  "despues": 100.0,
+  "dif": 13.8,
+  "ic95": [
+   6.2,
+   22.5
+  ],
+  "linajes_que_suben": 9,
+  "linajes_que_bajan": 0
+ },
+ "pasa": true
+}

@@ -1,0 +1,68 @@
+{
+ "puerta": "F_monster",
+ "mundo": "MiniHack-Room-Monster-15x15-v0",
+ "semilla": 31,
+ "linajes": 6,
+ "vidas": 20,
+ "cuentan": [
+  1,
+  20
+ ],
+ "grupos": [
+  "sin_regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 127.8,
+   "potencia_latido": 5.375,
+   "amplitud_latido": 33.28,
+   "latidos_por_vida": 13.2,
+   "s3_decide_por_vida": 11.6,
+   "planes_por_vida": 11.2,
+   "experimentos_por_vida": 2.0,
+   "sigue_el_plan_por_vida": 10.6,
+   "s3_decide_%": 87.57,
+   "contextos_por_vida": [
+    3.5,
+    4.7,
+    5.5,
+    5.5,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    6.0,
+    6.2,
+    6.3,
+    6.5,
+    6.5,
+    6.5,
+    6.5
+   ],
+   "habla_por_vida": 0.0
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 35,
+   "cambia con regla": 35,
+   "latidos": 48
+  },
+  "otra": {
+   "cambia con literal": 94,
+   "cambia con regla": 94,
+   "latidos": 149
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "pasa": true
+}

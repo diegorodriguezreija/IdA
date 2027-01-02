@@ -1,0 +1,159 @@
+{
+ "puerta": "C",
+ "mundo": "pradera",
+ "semilla": 7152,
+ "linajes": 24,
+ "vidas": 10,
+ "cuentan": [
+  6,
+  10
+ ],
+ "grupos": [
+  "sin_regla",
+  "regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 135.9,
+   "potencia_latido": 8.805,
+   "amplitud_latido": 30.73,
+   "latidos_por_vida": 1554.7,
+   "s3_decide_por_vida": 749.9,
+   "planes_por_vida": 210.1,
+   "experimentos_por_vida": 116.0,
+   "sigue_el_plan_por_vida": 19.5,
+   "s3_decide_%": 48.23,
+   "contextos_por_vida": [
+    4.9,
+    7.4,
+    7.5,
+    7.5,
+    7.7,
+    7.8,
+    7.8,
+    7.9,
+    7.9,
+    8.0
+   ],
+   "habla_por_vida": 0.0
+  },
+  "regla": {
+   "latidos_s": 139.0,
+   "potencia_latido": 8.736,
+   "amplitud_latido": 30.65,
+   "latidos_por_vida": 1576.0,
+   "s3_decide_por_vida": 764.2,
+   "planes_por_vida": 209.9,
+   "experimentos_por_vida": 138.0,
+   "sigue_el_plan_por_vida": 24.4,
+   "s3_decide_%": 48.49,
+   "contextos_por_vida": [
+    4.9,
+    7.2,
+    7.3,
+    7.3,
+    7.3,
+    7.4,
+    7.5,
+    7.6,
+    7.6,
+    7.6
+   ],
+   "habla_por_vida": 0.25
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 49,
+   "cambia con regla": 47,
+   "latidos": 49
+  },
+  "otra": {
+   "cambia con literal": 4,
+   "cambia con regla": 4,
+   "latidos": 87
+  },
+  "urgencia: S1 hacia lo que cree que sacia": {
+   "cambia con literal": 6470,
+   "cambia con regla": 0,
+   "latidos": 59617
+  },
+  "urgencia: S2 o S3 con déficit de 0,35 o más": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 27155
+  },
+  "urgencia: seguridad, reflejo o Core": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 21299
+  },
+  "urgencia: sueño": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 317
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "principal": {
+  "antes": 1643.9,
+  "despues": 1617.0,
+  "dif": -26.9,
+  "ic95": [
+   -158.8,
+   115.6
+  ],
+  "linajes_que_suben": 6,
+  "linajes_que_bajan": 9
+ },
+ "pasa": true,
+ "muertes_por_lobo_por_vida": {
+  "antes": 0.342,
+  "despues": 0.342,
+  "dif": 0.0,
+  "ic95": [
+   -0.092,
+   0.083
+  ],
+  "linajes_que_suben": 6,
+  "linajes_que_bajan": 5
+ },
+ "mordiscos_por_vida": {
+  "antes": 1.575,
+  "despues": 1.458,
+  "dif": -0.117,
+  "ic95": [
+   -0.433,
+   0.167
+  ],
+  "linajes_que_suben": 6,
+  "linajes_que_bajan": 7
+ },
+ "totales_sin_regla": {
+  "vidas": 120,
+  "pasos": 197266,
+  "mordiscos": 189,
+  "causas": {
+   "None": 47,
+   "lobo": 41,
+   "sed": 21,
+   "hambre": 11
+  }
+ },
+ "totales_regla": {
+  "vidas": 120,
+  "pasos": 194040,
+  "mordiscos": 175,
+  "causas": {
+   "None": 45,
+   "lobo": 41,
+   "sed": 21,
+   "hambre": 12,
+   "agotamiento": 1
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "puerta": "E",
+ "mundo": "MiniHack-Room-Monster-15x15-v0",
+ "semilla": 7155,
+ "linajes": 24,
+ "vidas": 40,
+ "cuentan": [
+  1,
+  40
+ ],
+ "grupos": [
+  "sin_regla",
+  "regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 128.8,
+   "potencia_latido": 5.253,
+   "amplitud_latido": 31.86,
+   "latidos_por_vida": 14.0,
+   "s3_decide_por_vida": 12.3,
+   "planes_por_vida": 12.1,
+   "experimentos_por_vida": 1.8,
+   "sigue_el_plan_por_vida": 11.0,
+   "s3_decide_%": 87.97,
+   "contextos_por_vida": [
+    3.9,
+    4.9,
+    5.4,
+    5.7,
+    5.7,
+    5.8,
+    6.0,
+    6.1,
+    6.1,
+    6.2,
+    6.2,
+    6.2,
+    6.3,
+    6.4,
+    6.5,
+    6.5,
+    6.6,
+    6.6,
+    6.6,
+    6.7,
+    6.7,
+    6.7,
+    6.8,
+    7.0,
+    7.0,
+    7.0,
+    7.0,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.2,
+    7.2,
+    7.3,
+    7.3,
+    7.3,
+    7.3,
+    7.3,
+    7.3
+   ],
+   "habla_por_vida": 0.0
+  },
+  "regla": {
+   "latidos_s": 129.1,
+   "potencia_latido": 5.238,
+   "amplitud_latido": 32.08,
+   "latidos_por_vida": 12.4,
+   "s3_decide_por_vida": 12.1,
+   "planes_por_vida": 10.7,
+   "experimentos_por_vida": 1.7,
+   "sigue_el_plan_por_vida": 10.9,
+   "s3_decide_%": 97.55,
+   "contextos_por_vida": [
+    3.9,
+    4.8,
+    5.3,
+    5.5,
+    5.5,
+    5.5,
+    5.6,
+    5.7,
+    5.7,
+    5.7,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.8,
+    5.9,
+    5.9,
+    5.9,
+    5.9,
+    5.9,
+    5.9,
+    6.0,
+    6.0,
+    6.1,
+    6.1,
+    6.1,
+    6.1,
+    6.1
+   ],
+   "habla_por_vida": 0.67
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 449,
+   "cambia con regla": 449,
+   "latidos": 544
+  },
+  "otra": {
+   "cambia con literal": 827,
+   "cambia con regla": 827,
+   "latidos": 979
+  },
+  "urgencia: seguridad, reflejo o Core": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 93
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "principal": {
+  "antes": 81.9,
+  "despues": 85.7,
+  "dif": 3.9,
+  "ic95": [
+   2.3,
+   5.4
+  ],
+  "linajes_que_suben": 18,
+  "linajes_que_bajan": 2
+ },
+ "pasa": true
+}

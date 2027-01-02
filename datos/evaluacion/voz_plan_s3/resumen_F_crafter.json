@@ -1,0 +1,71 @@
+{
+ "puerta": "F_crafter",
+ "mundo": "crafter",
+ "semilla": 31,
+ "linajes": 6,
+ "vidas": 3,
+ "cuentan": [
+  1,
+  3
+ ],
+ "grupos": [
+  "sin_regla"
+ ],
+ "commits": [
+  "8c293ee6c861d18ed4b27990e8df4aec5ae8f639"
+ ],
+ "latidos_cortados": 0,
+ "consumo": {
+  "sin_regla": {
+   "latidos_s": 68.4,
+   "potencia_latido": 12.37,
+   "amplitud_latido": 41.54,
+   "latidos_por_vida": 322.8,
+   "s3_decide_por_vida": 2.6,
+   "planes_por_vida": 6.2,
+   "experimentos_por_vida": 24.8,
+   "sigue_el_plan_por_vida": 1.4,
+   "s3_decide_%": 0.81,
+   "contextos_por_vida": [
+    9.3,
+    13.5,
+    20.5
+   ],
+   "habla_por_vida": 0.0
+  }
+ },
+ "F": {
+  "otra: una prueba marcada": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 38
+  },
+  "otra": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 2057
+  },
+  "urgencia: S1 hacia lo que cree que sacia": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 521
+  },
+  "urgencia: S2 o S3 con déficit de 0,35 o más": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 54
+  },
+  "urgencia: seguridad, reflejo o Core": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 2242
+  },
+  "urgencia: sueño": {
+   "cambia con literal": 0,
+   "cambia con regla": 0,
+   "latidos": 203
+  }
+ },
+ "F_cambian_urgencias": 0,
+ "pasa": true
+}
